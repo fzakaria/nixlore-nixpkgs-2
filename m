@@ -1,29 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to manually replicate/reproduce/obtain the sha256 hash specified in Nix with fetchgit or fetchFromGitHub?
-Date: Mon, 19 Feb 2018 08:11:04 +0000
-Message-ID: <191128.c1246030369@nixpkgs.nixlore.dev>
+Date: Mon, 19 Feb 2018 08:43:42 +0000
+Message-ID: <191128.c1246030381@nixpkgs.nixlore.dev>
 In-Reply-To: <191128@nixpkgs.nixlore.dev>
 References: <191128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191128#issuecomment-1246030369
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191128#issuecomment-1246030381
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's `--unpack`, as documented for `nix-prefetch-url`.
-```
-$ nix-prefetch-url --unpack https://github.com/NixOS/nix/archive/1f795f9f44607cc5bec70d1300150bfefcef2aae.tar.gz
+Your command is not matching the stuff in fetchFromGitHub. Here is a real example (as opposed to example hardcoded in docs): https://github.com/NixOS/nixpkgs/blob/a78a1d61b56405aeaf04c173e4e3eebbc7cc52b8/pkgs/applications/altcoins/bitcoin-unlimited.nix
 
-unpacking...
-path is '/nix/store/74r3qzg6slx4x9lc4v1yvrr7vzjqig3m-1f795f9f44607cc5bec70d1300150bfefcef2aae.tar.gz'
-1i2yxndxb6yc9l6c99pypbd92lfq5aac4klq7y2v93c9qvx2cgpc
+If we look into https://github.com/bitcoinunlimited/bitcoinunlimited, we see that the tag `v1.0.2.0` corresponds to commit `9fcdbf50585744696c74c162398cea4f026efda4`.
 
-$ nix-prefetch-url --unpack https://github.com/NixOS/nix/archive/1f795f9f44607cc5bec70d1300150bfefcef2aae.zip
-unpacking...
-path is '/nix/store/560ws6c0pxr1g67hqpm7w490y1045l31-1f795f9f44607cc5bec70d1300150bfefcef2aae.zip'
-1i2yxndxb6yc9l6c99pypbd92lfq5aac4klq7y2v93c9qvx2cgpc
-```
+If we try your command:
 
-The hash `04yri911rj9j19qqqn6m82266fl05pz98inasni0vxr1cf1gdgv9` is wrong.  The `fetchFromGitHub` call above only works with the hash output above (tested now).
+    $ nix-prefetch-url --unpack https://github.com/bitcoinunlimited/bitcoinunlimited/archive/9fcdbf50585744696c74c162398cea4f026efda4.tar.gz
+    ...
+    0v8gkjwl9ivqkq2gj03gsw4syirwnmgb2mrvix7700cnb3xghzbn
+
+That's a totally different hash than that in the `.nix` file above.
+
+Any ideas?
