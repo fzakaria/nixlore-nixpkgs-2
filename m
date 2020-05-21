@@ -1,35 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.4.1 -> 5.4.2
-Date: Thu, 21 May 2020 22:15:52 +0000
-Message-ID: <88556.patch.54c430bef433@nixpkgs.nixlore.dev>
-In-Reply-To: <88556@nixpkgs.nixlore.dev>
-References: <88556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fontforge: CVE-2020-5395, CVE-2020-5496
+Date: Thu, 21 May 2020 22:21:27 +0000
+Message-ID: <88557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88556/commits/54c430bef4338a16e653fbfcdd7e9e9eabcb1d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88557
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/homebank/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index a34eadde36ea..1f60d7df9277 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -2,10 +2,10 @@
- , libsoup, gnome3 }:
- 
- stdenv.mkDerivation rec {
--  name = "homebank-5.4.1";
-+  name = "homebank-5.4.2";
-   src = fetchurl {
-     url = "http://homebank.free.fr/public/${name}.tar.gz";
--    sha256 = "1m1hpaby6zi8y0vmj2ljklp34a55l2qsr7pxw3852k2m4v5n9zsx";
-+    sha256 = "0bkjvd819kw9cwmr3macggbg8yil3yc8v2za8pjrl6g746s89kn6";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+Close https://github.com/NixOS/nixpkgs/issues/88291.
+
+###### Things done
+
+See the commit message for reasoning.
+
+This needs to be backported to `nixos-20.03`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88557
+base-commit: 99226ad149afad14b4f390662b3e689bb3a55cb5
