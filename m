@@ -1,37 +1,56 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Derpford" <Derpford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: 2.4.0 -> 2.4.1
-Date: Fri, 22 May 2020 10:45:13 +0000
-Message-ID: <88599.patch.19c762bdd846@nixpkgs.nixlore.dev>
-In-Reply-To: <88599@nixpkgs.nixlore.dev>
-References: <88599@nixpkgs.nixlore.dev>
+Subject: sublime-merge cannot push to remote
+Date: Fri, 22 May 2020 10:51:07 +0000
+Message-ID: <88600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88599/commits/19c762bdd84640125c72b8a82ab6cef3e090f720
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88600
+X-GitHub-Login: Derpford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/audacity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When using Sublime-Merge, pushing to remote results in an error message: `.git doesn't look like a git repository.`
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 72669aa183ba..542a1f85188c 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -7,12 +7,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "2.4.0";
-+  version = "2.4.1";
-   pname = "audacity";
- 
-   src = fetchzip {
-     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
--    sha256 = "1f0lbzisqaj4pr9xxsx105a9ibym2qbngalnsb7iwmcvyrpc0l6a";
-+    sha256 = "1xk0piv72d2xd3p7igr916fhcbrm76fhjr418k1rlqdzzg1hfljn";
-   };
- 
-   preConfigure = /* we prefer system-wide libs */ ''
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install both sublime-merge and git.
+2. Open a repository.
+3. Commit something, so that the local master is ahead of the remote.
+4. Attempt a push.
+
+**Expected behavior**
+A password prompt appears, and the push continues as normal.
+
+**Additional context**
+Some earlier discussion occurred in [this issue](https://github.com/sublimehq/sublime_merge/issues/742) on the Sublime team's own github. We eventually found that the default.nix for sublime-merge seems to build, patch, and then discard a copy of `ssh-askpass`. This may be the source of the issue.
+
+**Notify maintainers**
+
+@zookatron
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+Output:
+```
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev
+copying path '/nix/store/hzrq5ccamfkwdkl9gqqsh3ryprzvs044-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.41, NixOS, 20.03.1866.a7c70f2e10b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: sublime-merge
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88600
