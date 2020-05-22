@@ -1,16 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace command-not-found with nix-index
-Date: Fri, 22 May 2020 08:02:48 +0000
-Message-ID: <88590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentoonz: Init at 1.4.0
+Date: Fri, 22 May 2020 08:11:51 +0000
+Message-ID: <88591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88590
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88591
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our command-not-found depends on channels, which is soon replaced by flakes and no longer contain the sqlite database. An alternative could be to ship [nix-index](https://github.com/bennofs/nix-index) which has a [similar functionality](https://github.com/bennofs/nix-index#usage-as-a-command-not-found-replacement). However its index is comparable large (27mb). As an alternative we could split of all filenames in `./bin` into its own database and ship it independently. As an experiment I exported this sqlite database to csv and than compressed it with bzip2. The result is 273.5K large. Users than can unlock the whole feature set of `nix-index` by generating their own index.
+###### Motivation for this change
+Make opentoonz available.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/88590
+GitHub: https://github.com/NixOS/nixpkgs/pull/88591
+base-commit: 68eb2c30856e23cf9349f2b093aa9f2d02ab4a9c
