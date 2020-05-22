@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilv: 0.24.6 -> 0.24.8
-Date: Fri, 22 May 2020 02:37:17 +0000
-Message-ID: <88569.patch.8c52a8171304@nixpkgs.nixlore.dev>
-In-Reply-To: <88569@nixpkgs.nixlore.dev>
-References: <88569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qboot: 20170330 -> 20200423
+Date: Fri, 22 May 2020 02:53:16 +0000
+Message-ID: <88570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88569/commits/8c52a817130417c6d76cef049cad8670e46e717d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88570
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/lilv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
-index 831cd8c2054f..124828b0ff5f 100644
---- a/pkgs/development/libraries/audio/lilv/default.nix
-+++ b/pkgs/development/libraries/audio/lilv/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lilv";
--  version = "0.24.6";
-+  version = "0.24.8";
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "1p3hafsxgs5d4za7n66lf5nz74qssfqpmk520cm7iq2njvvlqm2z";
-+    sha256 = "0063i5zgf3d3accwmyx651hw0wh5ik7kji2hvfkcdbl1qia3dp6a";
-   };
- 
-   patches = [ ./lilv-pkgconfig.patch ];
+qboot has no particular releases, just intermittent commits to master. The latest commit works well for me in qemu, on Intel and AMD hosts.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88570
+base-commit: 288cc42dfca3e7a59b0844cc4d775f56b03eefe0
