@@ -1,15 +1,18 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd: 3.3.21 -> 3.3.22, 3.4.8 -> 3.4.9
-Date: Fri, 22 May 2020 09:19:12 +0000
-Message-ID: <88575.merged.1590139152@nixpkgs.nixlore.dev>
-In-Reply-To: <88575@nixpkgs.nixlore.dev>
-References: <88575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metasploit: 5.0.74 -> 5.0.90
+Date: Fri, 22 May 2020 09:31:23 +0000
+Message-ID: <88564.c632596017@nixpkgs.nixlore.dev>
+In-Reply-To: <88564@nixpkgs.nixlore.dev>
+References: <88564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88575
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88564#issuecomment-632596017
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c641500aaaf0e3eabf0d60319185a429ae371ee5.
+Result of `nixpkgs-review pr 88564` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- metasploit
