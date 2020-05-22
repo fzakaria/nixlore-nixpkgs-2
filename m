@@ -1,31 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] metasploit: 5.0.74 -> 5.0.90
-Date: Fri, 22 May 2020 01:13:31 +0000
-Message-ID: <88564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] metasploit: add libiconv to shell.nix
+Date: Fri, 22 May 2020 01:13:32 +0000
+Message-ID: <88564.patch.aef1ddfbe935@nixpkgs.nixlore.dev>
+In-Reply-To: <88564@nixpkgs.nixlore.dev>
+References: <88564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88564/commits/aef1ddfbe9355a4c229c70abc6adee948ac5e38d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88564
-base-commit: 46b72a23dd12c8e415d9e4e9076f21db597a2c4f
+ pkgs/tools/security/metasploit/shell.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/metasploit/shell.nix b/pkgs/tools/security/metasploit/shell.nix
+index cd7a01214c6a..e4bae57b6866 100644
+--- a/pkgs/tools/security/metasploit/shell.nix
++++ b/pkgs/tools/security/metasploit/shell.nix
+@@ -3,14 +3,15 @@ with import <nixpkgs> {};
+ stdenv.mkDerivation {
+   name = "env";
+   buildInputs = [
+-    ruby.devEnv
++    bundix
+     git
+-    sqlite
++    libiconv
+     libpcap
+-    postgresql
+     libxml2
+     libxslt
+-    pkgconfig
+-    bundix
++    pkg-config
++    postgresql
++    ruby.devEnv
++    sqlite
+   ];
+ }
