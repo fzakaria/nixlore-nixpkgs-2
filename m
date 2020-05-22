@@ -1,40 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moodle: 3.8.2 -> 3.8.3
-Date: Fri, 22 May 2020 08:25:54 +0000
-Message-ID: <88595.patch.865f214e33dd@nixpkgs.nixlore.dev>
-In-Reply-To: <88595@nixpkgs.nixlore.dev>
-References: <88595@nixpkgs.nixlore.dev>
+Subject: How to use Pipewire to replace PulseAudio?
+Date: Fri, 22 May 2020 08:26:05 +0000
+Message-ID: <88596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88595/commits/865f214e33dd61ad2c6371a387c1ccfb10a78d58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88596
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 98bd8e0027f4..62de7620c5e4 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, writeText }:
- 
- let
--  version = "3.8.2";
-+  version = "3.8.3";
-   stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    sha256 = "134vxsbslk7sfalmgcp744aygaxz2k080d14j8nkivk9zhplds53";
-+    sha256 = "1anjv4gvbb6833j04a1b4aaysnl4h0x96sr1hhm4nm5kq2fimjd1";
-   };
- 
-   phpConfig = writeText "config.php" ''
+I have been trying to use PipeWire as a PulseAudio replacement. Here are some things that I have tried:
+1. Enabling the pipewire service, disabling the pulseaudio server. This works, outputs audio, and I can control it with qjackctl. However, this requires running every application prefixed with `pw-pulse` as they do not load the Pulse emulation libraries provided by Pipewire.
+2. I tried replacing pulseaudio with pipewire in an overlay. This went poorly.
+
+What would I need to do to run pipewire as my audio server?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88596
