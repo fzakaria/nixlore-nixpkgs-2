@@ -1,31 +1,69 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xdg-desktop-portal: 1.6.0 -> 1.7.2
-Date: Fri, 22 May 2020 10:41:05 +0000
-Message-ID: <88598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdg-desktop-portal: 1.6.0 -> 1.7.2
+Date: Fri, 22 May 2020 10:41:06 +0000
+Message-ID: <88598.patch.4a0b13b8a017@nixpkgs.nixlore.dev>
+In-Reply-To: <88598@nixpkgs.nixlore.dev>
+References: <88598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88598/commits/4a0b13b8a01791c91cfde6aa6729eed5fab45428
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88598
-base-commit: 06c483e82e2f5f829c4e12455118ec64b5fbfc2d
+ .../libraries/xdg-desktop-portal/default.nix         | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 02c039b8eaba..b06edc632730 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -6,7 +6,7 @@
+ , pkgconfig
+ , libxml2
+ , glib
+-, pipewire_0_2
++, pipewire
+ , fontconfig
+ , flatpak
+ , gsettings-desktop-schemas
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal";
+-  version = "1.6.0";
++  version = "1.7.2";
+ 
+   outputs = [ "out" "installedTests" ];
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "flatpak";
+     repo = pname;
+     rev = version;
+-    sha256 = "0fbsfpilwbv7j6cimsmmz6g0r96bw0ziwyk9z4zg2rd1mfkmmp9a";
++    sha256 = "0rkwpsmbn3d3spkzc2zsd50l2r8pp4la390zcpsawaav8w7ql7xm";
+   };
+ 
+   patches = [
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
+-    pipewire_0_2
++    pipewire
+     fontconfig
+     flatpak
+     acl
+@@ -61,10 +61,6 @@ stdenv.mkDerivation rec {
+     json-glib
+   ];
+ 
+-  # Seems to get stuck after "PASS: test-portals 39 /portal/inhibit/monitor"
+-  # TODO: investigate!
+-  doCheck = false;
+-
+   configureFlags = [
+     "--enable-installed-tests"
+   ];
