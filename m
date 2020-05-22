@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml_extlib: 1.7.6 -> 1.7.7
-Date: Fri, 22 May 2020 20:24:16 +0000
-Message-ID: <88628.patch.c601435b11db@nixpkgs.nixlore.dev>
-In-Reply-To: <88628@nixpkgs.nixlore.dev>
-References: <88628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gen-oath-safe: add dependency on file command
+Date: Fri, 22 May 2020 20:24:40 +0000
+Message-ID: <88629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88628/commits/c601435b11db917fd85fd76b5616b4a1128e4a85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88629
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/extlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
-index 546fc904ffce..5e04c73c3025 100644
---- a/pkgs/development/ocaml-modules/extlib/default.nix
-+++ b/pkgs/development/ocaml-modules/extlib/default.nix
-@@ -3,11 +3,11 @@
- assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.11";
- 
- stdenv.mkDerivation {
--  name = "ocaml${ocaml.version}-extlib-1.7.6";
-+  name = "ocaml${ocaml.version}-extlib-1.7.7";
- 
-   src = fetchurl {
--    url = "http://ygrek.org.ua/p/release/ocaml-extlib/extlib-1.7.6.tar.gz";
--    sha256 = "0wfs20v1yj5apdbj7214wdsr17ayh0qqq7ihidndvc8nmmwfa1dz";
-+    url = "http://ygrek.org.ua/p/release/ocaml-extlib/extlib-1.7.7.tar.gz";
-+    sha256 = "1sxmzc1mx3kg62j8kbk0dxkx8mkf1rn70h542cjzrziflznap0s1";
-   };
- 
-   buildInputs = [ ocaml findlib cppo ];
+`file` was not listed as a dependency, causing the program to throw an error.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88629
+base-commit: 98efbe905242f926471fbdfd008fdf05367d4466
