@@ -1,34 +1,46 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "Benjamin Andresen" <b@lambda.icu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 81.0.4044.69 -> 83.0.4103.39
-Date: Fri, 22 May 2020 11:14:22 +0000
-Message-ID: <88602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 81.0.4044.69 -> 83.0.4103.39
+Date: Fri, 22 May 2020 11:14:23 +0000
+Message-ID: <88602.patch.3960e06ea79e@nixpkgs.nixlore.dev>
+In-Reply-To: <88602@nixpkgs.nixlore.dev>
+References: <88602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88602/commits/3960e06ea79e7b85bb21ca424545ef5c881a165d
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump, as chromedriver has to be the same major version as chromium
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @cillianderoiste @marsam
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88602
-base-commit: 9404c8ee74ebaf36fbd5a1dbb2fe1e7950424586
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 29ed96b778ad..8aad3230003e 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
++      sha256 = "149p43zaz45malmff1274r2bwjcyjwsdickivk3pd0mvnjbfid2r";
+     };
+ 
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
++      sha256 = "1xpyqxpsz3r653ls67s6alv4g2vr4lxf29gyxc162ikywyrx80nr";
+     };
+   };
+ 
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "81.0.4044.69";
++  version = "83.0.4103.39";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
