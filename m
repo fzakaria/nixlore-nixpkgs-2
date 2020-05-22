@@ -1,31 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 2.4.0 -> 2.4.1
-Date: Fri, 22 May 2020 10:45:12 +0000
-Message-ID: <88599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 2.4.0 -> 2.4.1
+Date: Fri, 22 May 2020 10:45:13 +0000
+Message-ID: <88599.patch.19c762bdd846@nixpkgs.nixlore.dev>
+In-Reply-To: <88599@nixpkgs.nixlore.dev>
+References: <88599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88599/commits/19c762bdd84640125c72b8a82ab6cef3e090f720
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88599
-base-commit: e21c3fa6eeefcd7dc59077a41c3cf11ccf49c05c
+ pkgs/applications/audio/audacity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 72669aa183ba..542a1f85188c 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -7,12 +7,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.0";
++  version = "2.4.1";
+   pname = "audacity";
+ 
+   src = fetchzip {
+     url = "https://github.com/audacity/audacity/archive/Audacity-${version}.tar.gz";
+-    sha256 = "1f0lbzisqaj4pr9xxsx105a9ibym2qbngalnsb7iwmcvyrpc0l6a";
++    sha256 = "1xk0piv72d2xd3p7igr916fhcbrm76fhjr418k1rlqdzzg1hfljn";
+   };
+ 
+   preConfigure = /* we prefer system-wide libs */ ''
