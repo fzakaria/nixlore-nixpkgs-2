@@ -1,39 +1,81 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] revert containers pkgs
-Date: Fri, 22 May 2020 18:14:19 +0000
-Message-ID: <88619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-containers: add test checking that overlays work in containers
+Date: Fri, 22 May 2020 18:14:20 +0000
+Message-ID: <88619.patch.0eec48c89a14@nixpkgs.nixlore.dev>
+In-Reply-To: <88619@nixpkgs.nixlore.dev>
+References: <88619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88619/commits/0eec48c89a147ccc057d9512b6b51aef104ae952
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The referred changeset broke overlays inside NixOS containers.
-See nixos/tests/containers-nixpkgs-overlays.nix.
-
-This reverts commit aa72037 on release-20.03 (https://github.com/NixOS/nixpkgs/pull/88402).
-
-CC @adisbladis 
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88619
-base-commit: 8ada044ed469f8f59d964eb68f72f1b24d1103d2
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/containers-nixpkgs-overlays.nix | 43 +++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 nixos/tests/containers-nixpkgs-overlays.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b4a4f450ac4d..3977006c43cd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -52,6 +52,7 @@ in
+   consul = handleTest ./consul.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
++  containers-nixpkgs-overlays.nix = handleTest ./containers-nixpkgs-overlays.nix {};
+   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+   containers-extra_veth = handleTest ./containers-extra_veth.nix {};
+   containers-hosts = handleTest ./containers-hosts.nix {};
+diff --git a/nixos/tests/containers-nixpkgs-overlays.nix b/nixos/tests/containers-nixpkgs-overlays.nix
+new file mode 100644
+index 000000000000..59c50f6ffb13
+--- /dev/null
++++ b/nixos/tests/containers-nixpkgs-overlays.nix
+@@ -0,0 +1,43 @@
++# Test for nixpkgs overlays inside NixOS containers.
++
++import ./make-test-python.nix ({ pkgs, lib, ...} : let
++
++  customHello = pkgs.hello.overrideAttrs(old: {
++    name = "custom-hello";
++  });
++
++in {
++  name = "containers-hosts";
++  meta = with lib.maintainers; {
++    maintainers = [ adisbladis ];
++  };
++
++  machine =
++    { ... }:
++    {
++      virtualisation.memorySize = 256;
++      virtualisation.vlans = [];
++
++      containers.simple = {
++        autoStart = true;
++        config = {pkgs, config, ... }: {
++          nixpkgs.overlays = [(self: super: {
++            hello = customHello;
++          })];
++
++          environment.systemPackages = [
++            pkgs.hello
++          ];
++        };
++      };
++
++    };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("default.target")
++    machine.succeed(
++        "test $(nixos-container run simple -- readlink -f /run/current-system/sw/bin/hello) = ${customHello}/bin/hello"
++    )
++  '';
++})
