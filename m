@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cadquery: 2.0RC0 -> 2.0
-Date: Fri, 22 May 2020 14:34:58 +0000
-Message-ID: <88572.merged.1590158098@nixpkgs.nixlore.dev>
-In-Reply-To: <88572@nixpkgs.nixlore.dev>
-References: <88572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: support /run/current-system/systemd in udevRules
+Date: Fri, 22 May 2020 14:57:58 +0000
+Message-ID: <88607.r416977533@nixpkgs.nixlore.dev>
+In-Reply-To: <88607@nixpkgs.nixlore.dev>
+References: <88607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88572
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88607#pullrequestreview-416977533
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 531eab10a89ae299735490626e206a68552a2b08.
+Approved.
+
+Diff looks OK, the two unstable-small jobs broken on Hydra now succeed (locally).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
