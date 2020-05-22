@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mksh: 59 -> 59b
-Date: Fri, 22 May 2020 12:21:24 +0000
-Message-ID: <88606.patch.dca6325a2b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <88606@nixpkgs.nixlore.dev>
-References: <88606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/udev: support /run/current-system/systemd in udevRules
+Date: Fri, 22 May 2020 12:46:56 +0000
+Message-ID: <88607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88606/commits/dca6325a2b7f19db050c40f524802bf2e24749d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88607
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/mksh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/88492 flipped some references to
+systemctl from config.systemd.package to /run/current-system/systemd/,
+which udevRules obviously isn't able resolve.
 
-diff --git a/pkgs/shells/mksh/default.nix b/pkgs/shells/mksh/default.nix
-index 682d88dbfbd5..7abf75c70f49 100644
---- a/pkgs/shells/mksh/default.nix
-+++ b/pkgs/shells/mksh/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mksh";
--  version = "59";
-+  version = "59b";
- 
-   src = fetchurl {
-     urls = [
-       "https://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
-       "http://pub.allbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
-     ];
--    sha256 = "1flhsdfksvv9gmfkgjwgdia1irv53g9abmq3y22s5a5ycyx2hajr";
-+    sha256 = "1rp0farbylypyiaald2hw5avg5w3m8x7cjnxxyyihzvfb2lx2zlh";
-   };
- 
-   dontConfigure = true;
+If we encounter such references, replace them with
+config.systemd.package before doing the check.
+
+###### Motivation for this change
+Unblock the channels.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88607
+base-commit: 9404c8ee74ebaf36fbd5a1dbb2fe1e7950424586
