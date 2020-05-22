@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman: 1.9.2 -> 1.9.3
-Date: Fri, 22 May 2020 20:16:22 +0000
-Message-ID: <88627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 1.9.2 -> 1.9.3
+Date: Fri, 22 May 2020 20:16:23 +0000
+Message-ID: <88627.patch.9754e3485ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <88627@nixpkgs.nixlore.dev>
+References: <88627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88627/commits/9754e3485ce223656080637a201a6f4c4a0b992f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/libpod/releases/tag/v1.9.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88627
-base-commit: 98efbe905242f926471fbdfd008fdf05367d4466
+ pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index eb7b65d9e2b2..3ed029e55fb4 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "podman";
+-  version = "1.9.2";
++  version = "1.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "libpod";
+     rev = "v${version}";
+-    sha256 = "0jvqzn1q52z6aka98d2i3dyn2i8xld7xvmi2zfxgm9g53wdgi2g2";
++    sha256 = "0gbp12xn1vliyawkw2w2bpn6b5h2cm41g3nj72vk4jyhis0igq1s";
+   };
+ 
+   vendorSha256 = null;
