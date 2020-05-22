@@ -1,46 +1,46 @@
-From: "Benjamin Andresen" <b@lambda.icu>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromedriver: 81.0.4044.69 -> 83.0.4103.39
-Date: Fri, 22 May 2020 11:14:23 +0000
-Message-ID: <88602.patch.3960e06ea79e@nixpkgs.nixlore.dev>
-In-Reply-To: <88602@nixpkgs.nixlore.dev>
-References: <88602@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] enlightenment.enlightenment: 0.23.1 -> 0.24.0, cleanup and fixes
+Date: Fri, 22 May 2020 11:32:48 +0000
+Message-ID: <88603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88602/commits/3960e06ea79e7b85bb21ca424545ef5c881a165d
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88603
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 29ed96b778ad..8aad3230003e 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -6,12 +6,12 @@ let
-   allSpecs = {
-     x86_64-linux = {
-       system = "linux64";
--      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
-+      sha256 = "149p43zaz45malmff1274r2bwjcyjwsdickivk3pd0mvnjbfid2r";
-     };
- 
-     x86_64-darwin = {
-       system = "mac64";
--      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
-+      sha256 = "1xpyqxpsz3r653ls67s6alv4g2vr4lxf29gyxc162ikywyrx80nr";
-     };
-   };
- 
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "chromedriver";
--  version = "81.0.4044.69";
-+  version = "83.0.4103.39";
- 
-   src = fetchurl {
-     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
+~~**Needs testing.**~~
+
+- enlightenment.enlightenment: format
+- enlightenment.enlightenment: 0.23.1 -> [0.24.0](https://www.enlightenment.org/news/e24.0)
+- enlightenment.enlightenment: update dependence list
+- enlightenment.enlightenment: no need to fix edje_cc path
+- enlightenment.enlightenment: provides display manager session
+- nixos/enlightenment: use display manager session packages
+- nixos/enlightenment: no need to explicitly set XDG_MENU_PREFIX
+- nixos/enlightenment: remove some themes and xauth
+- nixos/enlightenment: add ephoto and rage
+- enlightenment.enlightenment: do not explicitly enable parallel building
+- enlightenment.enlightenment: fix setuid wrappers (see also https://github.com/NixOS/nixpkgs/issues
+- nixos/tests/enlightenment: fix some steps in the first time wizard
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88603
+base-commit: fb1c7bf633dc24f6312cb77385bd8549e12fded8
