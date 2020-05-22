@@ -1,15 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] img2pdf: 0.3.4 -> 0.3.6
-Date: Fri, 22 May 2020 00:02:13 +0000
-Message-ID: <88558.merged.1590105733@nixpkgs.nixlore.dev>
-In-Reply-To: <88558@nixpkgs.nixlore.dev>
-References: <88558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.16.0 -> 0.16.1
+Date: Fri, 22 May 2020 00:20:23 +0000
+Message-ID: <88559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88558
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88559
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0a21f12a0da3b9b6ccba93f28cf6edfab9aeb86.
+
+###### Motivation for this change
+Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.16.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88559
+base-commit: a907073aa478d87c020d7a11fb6a22910474f426
