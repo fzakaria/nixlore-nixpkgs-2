@@ -1,33 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeipmi: 1.6.4 -> 1.6.5
-Date: Fri, 22 May 2020 07:28:20 +0000
-Message-ID: <88586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeipmi: 1.6.4 -> 1.6.5
+Date: Fri, 22 May 2020 07:28:21 +0000
+Message-ID: <88586.patch.8b6e00139228@nixpkgs.nixlore.dev>
+In-Reply-To: <88586@nixpkgs.nixlore.dev>
+References: <88586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88586/commits/8b6e001392289d760ae45e4f622fc4eb25f79822
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/lsix/nixpkgs/pull/new/freeipmi-1.6.5 for release announcement.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88586
-base-commit: 571212eb839d482992adb05479b86eeb6a9c7b2f
+ pkgs/tools/system/freeipmi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/freeipmi/default.nix b/pkgs/tools/system/freeipmi/default.nix
+index e51f554ea0fa..35fb630d2380 100644
+--- a/pkgs/tools/system/freeipmi/default.nix
++++ b/pkgs/tools/system/freeipmi/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, stdenv, libgcrypt, readline, libgpgerror }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6.4";
++  version = "1.6.5";
+   pname = "freeipmi";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/freeipmi/${pname}-${version}.tar.gz";
+-    sha256 = "0g0s4iwx0ng4rv7hp5cc3kkx4drahsc89981gwjblf04lfavppv5";
++    sha256 = "1ncf1s84752xaq07h36wrxa5ww1167s2bizkww0igxv8djyddwk1";
+   };
+ 
+   buildInputs = [ libgcrypt readline libgpgerror ];
