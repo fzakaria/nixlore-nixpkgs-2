@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard-go: binary has wrong name, breaks wireguard-tools
-Date: Fri, 22 May 2020 08:43:32 +0000
-Message-ID: <88567.c632575439@nixpkgs.nixlore.dev>
-In-Reply-To: <88567@nixpkgs.nixlore.dev>
-References: <88567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentoonz: Init at 1.4.0
+Date: Fri, 22 May 2020 09:12:02 +0000
+Message-ID: <88591.c632587419@nixpkgs.nixlore.dev>
+In-Reply-To: <88591@nixpkgs.nixlore.dev>
+References: <88591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88567#issuecomment-632575439
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88591#issuecomment-632587419
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to override the buildPhase in `buildGoPackage` to run make. However in this case it might be easier to just perform the remame with a `mv` in `postInstall`.
+qt packages that are built again just for opentoonz due to the modified libtiff:
+
+    qtbase           59.8 MiB
+    qtdeclarative    20.6 MiB
+    qtmultimedia      3.6 MiB
+    qtquickcontrols   4.9 MiB
+    qtscript          3.9 MiB
+    qtsvg             0.5 MiB
+    qttools          16.2 MiB
+    qtwayland         5.3 MiB
