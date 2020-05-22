@@ -1,33 +1,36 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gen-oath-safe: add dependency on file command
-Date: Fri, 22 May 2020 20:24:40 +0000
-Message-ID: <88629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gen-oath-safe: add dependency on file command
+Date: Fri, 22 May 2020 20:24:41 +0000
+Message-ID: <88629.patch.7127dd3fb63f@nixpkgs.nixlore.dev>
+In-Reply-To: <88629@nixpkgs.nixlore.dev>
+References: <88629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88629/commits/7127dd3fb63f179d8ed40ef4884d8cf44278fd27
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`file` was not listed as a dependency, causing the program to throw an error.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88629
-base-commit: 98efbe905242f926471fbdfd008fdf05367d4466
+ pkgs/tools/security/gen-oath-safe/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/gen-oath-safe/default.nix b/pkgs/tools/security/gen-oath-safe/default.nix
+index 15b8820bfd55..68536a519aa3 100644
+--- a/pkgs/tools/security/gen-oath-safe/default.nix
++++ b/pkgs/tools/security/gen-oath-safe/default.nix
+@@ -1,4 +1,4 @@
+-{ coreutils, fetchFromGitHub, libcaca, makeWrapper, python, openssl, qrencode, stdenv, yubikey-manager }:
++{ coreutils, fetchFromGitHub, file, libcaca, makeWrapper, python, openssl, qrencode, stdenv, yubikey-manager }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gen-oath-safe";
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+     let
+       path = stdenv.lib.makeBinPath [
+         coreutils
++        file
+         libcaca.bin
+         openssl.bin
+         python
