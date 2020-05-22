@@ -1,15 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra.nixos.org problems with database (probably)
-Date: Fri, 22 May 2020 19:42:31 +0000
-Message-ID: <88618.c632884616@nixpkgs.nixlore.dev>
-In-Reply-To: <88618@nixpkgs.nixlore.dev>
-References: <88618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifiStable: 5.12.66 -> 5.12.72
+Date: Fri, 22 May 2020 20:04:10 +0000
+Message-ID: <88625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88618#issuecomment-632884616
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88625
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you paste some more info with like links, logs, times, etc. for future reference? Looking in to it.
+###### Motivation for this change
+New Release : https://community.ui.com/releases/UniFi-Network-Controller-5-12-72/9ac72983-5130-4f58-b3ba-909f4d4bb5f9
+
+Installed and tested.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88625
+base-commit: 98efbe905242f926471fbdfd008fdf05367d4466
