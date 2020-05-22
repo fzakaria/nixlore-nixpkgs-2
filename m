@@ -1,13 +1,13 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] WIP: pythonPackages.virtualenv: 16.7.9 -> 20.0.21 fix #66366
-Date: Fri, 22 May 2020 22:44:44 +0000
-Message-ID: <88613.rc429481629@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2020 22:45:26 +0000
+Message-ID: <88613.rc429481725@nixpkgs.nixlore.dev>
 In-Reply-To: <88613.rc429480655@nixpkgs.nixlore.dev>
 References: <88613@nixpkgs.nixlore.dev> <88613.rc429480655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429481629
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429481725
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    six
 > +  ];
 
-Also setuptools_scm is used [only at build time](https://github.com/pypa/virtualenv/blob/20.0.21/setup.py#L8) and needn’t be propagated.
+ok, will look into it after sleep :)
