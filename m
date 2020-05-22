@@ -1,22 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Move all wrappings to a single wrapper Nix function
-Date: Fri, 22 May 2020 18:35:30 +0000
-Message-ID: <88620.rc429398297@nixpkgs.nixlore.dev>
-In-Reply-To: <88620.rc429391812@nixpkgs.nixlore.dev>
-References: <88620@nixpkgs.nixlore.dev> <88620.rc429391812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith: re-enable aarch64
+Date: Fri, 22 May 2020 18:40:11 +0000
+Message-ID: <88616.c632846739@nixpkgs.nixlore.dev>
+In-Reply-To: <88616@nixpkgs.nixlore.dev>
+References: <88616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88620#discussion_r429398297
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88616#issuecomment-632846739
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -302,6 +302,7 @@ mapAliases ({
->    msf = metasploit; # added 2018-04-25
->    libmsgpack = msgpack; # added 2018-08-17
->    mssys = ms-sys; # added 2015-12-13
-> +  mpv-with-scripts = throw "Use wrapMpv for editing the environment of mpv"; # added 20120-05-22
+Thanks :)
 
-LOL. Fixed.
+> @GrahamcOfBorg build zenith
+
+I thought I needed some special permissions to use that.
+
+> don't forget to remove [the other commit] once you'll succeed in making this build work.
+
+:+1: 
+
+> Are you using an aarch64 machine?
+
+I don't have access to an aarch64 machine. Well except my phone or with qemu but that would be slow.
