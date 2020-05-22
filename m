@@ -1,33 +1,35 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add keysmith
-Date: Fri, 22 May 2020 16:14:21 +0000
-Message-ID: <88614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add shamilton
+Date: Fri, 22 May 2020 16:14:22 +0000
+Message-ID: <88614.patch.a780f1c0bbb6@nixpkgs.nixlore.dev>
+In-Reply-To: <88614@nixpkgs.nixlore.dev>
+References: <88614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88614/commits/a780f1c0bbb632fa00a68a3f15beac133abfd09f
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed a simple otp client, while otpgen is still in stand-by.
-
-###### Things done
-Successfully build, tested and added to all-packages.nix
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88614
-base-commit: b00463d40641ea48a8e1dcd954bb3c9511e2e82e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 055f1286c8d4..a1b7a909c6a2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6986,6 +6986,12 @@
+     githubId = 1588288;
+     name = "Shahrukh Khan";
+   };
++  shamilton = {
++    email = "sgn.hamilton@protonmail.com";
++    github = "SCOTT-HAMILTON";
++    githubId = 24496705;
++    name = "Scott Hamilton";
++  };
+   shanemikel = {
+     email = "shanepearlman@pm.me";
+     github = "shanemikel";
