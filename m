@@ -1,123 +1,50 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "nixos-containers: Add support for custom nixpkgs argument"
-Date: Fri, 22 May 2020 18:14:21 +0000
-Message-ID: <88619.patch.8d22d0f43af3@nixpkgs.nixlore.dev>
-In-Reply-To: <88619@nixpkgs.nixlore.dev>
-References: <88619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: Move all wrappings to a single wrapper Nix function
+Date: Fri, 22 May 2020 18:14:34 +0000
+Message-ID: <88620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88619/commits/8d22d0f43af37842086beb9036ec6f6d3c55d612
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88620
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The referred changeset broke overlays inside NixOS containers.
-See nixos/tests/containers-nixpkgs-overlays.nix.
+###### Motivation for this change
 
-This reverts commit aa72037b063f6d3e0335f13fa0aed9a65fada4cb.
+In https://github.com/NixOS/nixpkgs/pull/88136 I concluded that mpv's wrapping was done purely - both the "unwrapped" build had done some wrappings to the two executables in `$out/bin/`, while we already had an external wrapper derivation called `mpv-with-scripts`. This was bad because:
+
+1) Users of `mpv-with-scripts` had their executable wrapped twice.
+2) disabling `youtubeSupport` caused mpv to be wrapped twice while it was a mere change of including `youtube-dl` in the wrapper's `$PATH` or not.
+3) If you'd want `youtubeSupport` enabled, but say you had an override for an updated `youtube-dl`, it was impossible to make mpv use your youtube-dl without recompiling it.
+
+###### Things done
+
+This PR is a rewrite of what was called `mpv-with-scripts` - it's now called `wrapMpv` (inspired by Neovim's `wrapNeovim` Nix function) and it's possible with it to satisfy both "_deterministics_" which want _everything_ to be configured exactly as they want via Nix while it enables everyone to tweak what's possible via an external wrapper which doesn't trigger a rebuild of mpv.
+
+I tested `wrapMpv` with:
+
+- [x] `mpv-unwrapped` was compiled with and without `vapoursynthSupport` enabled - checked that the wrapper got the same environment but:
+  - [ ] I haven't tested functionality of this feature.
+- [x] A certain script - checked that the necessary flags are added to the wrapper and also tested that the script works.
+- [x] Tested that `youtubeSupport` works (of course it works as the exectuable has the same environment).
+
+Besides that, as always:
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @pstch @AndersonTorres @jtojnar
+
 ---
- nixos/modules/virtualisation/containers.nix | 18 +--------
- nixos/tests/all-tests.nix                   |  1 -
- nixos/tests/containers-custom-pkgs.nix      | 42 ---------------------
- 3 files changed, 2 insertions(+), 59 deletions(-)
- delete mode 100644 nixos/tests/containers-custom-pkgs.nix
-
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index dc29e45b8c8f..02de5801da25 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -463,15 +463,10 @@ in
-                 A specification of the desired configuration of this
-                 container, as a NixOS module.
-               '';
--              type = let
--                confPkgs = if config.pkgs == null then pkgs else config.pkgs;
--              in lib.mkOptionType {
-+              type = lib.mkOptionType {
-                 name = "Toplevel NixOS config";
--                merge = loc: defs: (import (confPkgs.path + "/nixos/lib/eval-config.nix") {
-+                merge = loc: defs: (import ../../lib/eval-config.nix {
-                   inherit system;
--                  pkgs = confPkgs;
--                  baseModules = import (confPkgs.path + "/nixos/modules/module-list.nix");
--                  inherit (confPkgs) lib;
-                   modules =
-                     let
-                       extraConfig = {
-@@ -520,15 +515,6 @@ in
-               '';
-             };
- 
--            pkgs = mkOption {
--              type = types.nullOr types.attrs;
--              default = null;
--              example = literalExample "pkgs";
--              description = ''
--                Customise which nixpkgs to use for this container.
--              '';
--            };
--
-             ephemeral = mkOption {
-               type = types.bool;
-               default = false;
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3977006c43cd..c16fbac05041 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -51,7 +51,6 @@ in
-   codimd = handleTest ./codimd.nix {};
-   consul = handleTest ./consul.nix {};
-   containers-bridge = handleTest ./containers-bridge.nix {};
--  containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
-   containers-nixpkgs-overlays.nix = handleTest ./containers-nixpkgs-overlays.nix {};
-   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
-   containers-extra_veth = handleTest ./containers-extra_veth.nix {};
-diff --git a/nixos/tests/containers-custom-pkgs.nix b/nixos/tests/containers-custom-pkgs.nix
-deleted file mode 100644
-index 397a4a905e6d..000000000000
---- a/nixos/tests/containers-custom-pkgs.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--# Test for NixOS' container support.
--
--import ./make-test-python.nix ({ pkgs, lib, ...} : let
--
--  customPkgs = pkgs // {
--    hello = pkgs.hello.overrideAttrs(old: {
--      name = "custom-hello";
--    });
--  };
--
--in {
--  name = "containers-hosts";
--  meta = with lib.maintainers; {
--    maintainers = [ adisbladis ];
--  };
--
--  machine =
--    { ... }:
--    {
--      virtualisation.memorySize = 256;
--      virtualisation.vlans = [];
--
--      containers.simple = {
--        autoStart = true;
--        pkgs = customPkgs;
--        config = {pkgs, config, ... }: {
--          environment.systemPackages = [
--            pkgs.hello
--          ];
--        };
--      };
--
--    };
--
--  testScript = ''
--    start_all()
--    machine.wait_for_unit("default.target")
--    machine.succeed(
--        "test $(nixos-container run simple -- readlink -f /run/current-system/sw/bin/hello) = ${customPkgs.hello}/bin/hello"
--    )
--  '';
--})
+GitHub: https://github.com/NixOS/nixpkgs/pull/88620
+base-commit: fcea6915102e889997c1557f1773156214feaaef
