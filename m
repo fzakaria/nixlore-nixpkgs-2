@@ -1,33 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ocamlPackages: default to OCaml 4.10
-Date: Fri, 22 May 2020 12:17:21 +0000
-Message-ID: <88605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_ocamlPackages.lens:_disable_for_OCaml_=E2=89=A5_4.1?= =?utf-8?q?0?=
+Date: Fri, 22 May 2020 12:17:22 +0000
+Message-ID: <88605.patch.5524309b1141@nixpkgs.nixlore.dev>
+In-Reply-To: <88605@nixpkgs.nixlore.dev>
+References: <88605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88605/commits/5524309b11411e346ad18aa594b510cefa9d79e9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-nixpkgs is ready
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88605
-base-commit: 9404c8ee74ebaf36fbd5a1dbb2fe1e7950424586
+ pkgs/development/ocaml-modules/lens/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/lens/default.nix b/pkgs/development/ocaml-modules/lens/default.nix
+index 4a9706b4ba83..c26b3dbe7374 100644
+--- a/pkgs/development/ocaml-modules/lens/default.nix
++++ b/pkgs/development/ocaml-modules/lens/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, fetchzip, ppx_deriving, ppxfind, buildDunePackage }:
++{ lib, ocaml, fetchzip, ppx_deriving, ppxfind, buildDunePackage }:
++
++if lib.versionAtLeast ocaml.version "4.10"
++then throw "lens is not available for OCaml ${ocaml.version}"
++else
+ 
+ buildDunePackage rec {
+   pname = "lens";
