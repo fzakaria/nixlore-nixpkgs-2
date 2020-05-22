@@ -1,36 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfilezilla: 0.21.0 -> 0.22.0
-Date: Fri, 22 May 2020 05:17:15 +0000
-Message-ID: <88576.patch.b431a190e36b@nixpkgs.nixlore.dev>
-In-Reply-To: <88576@nixpkgs.nixlore.dev>
-References: <88576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sway-contrib: init with grimshot and inactive-windows-transparency
+Date: Fri, 22 May 2020 05:42:56 +0000
+Message-ID: <88577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88576/commits/b431a190e36bea484ab179cd1ffc9cbfaaa44763
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88577
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+no one appears to be against to the solution reached in #87979
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 10f46a67e896..3bd549519943 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "1wjvxi3spkp58lay590bs5s2i8fn94lqkc7qvq4q7ns4l9k9z3av";
-+    sha256 = "0ylgxw1lxdqvayy5285mlfrkr9cvsgasy2zci6g6mv9rng261xn5";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+closes #87831
+
+###### Things done
+add package set `pkgs.sway-contrib` containing
+`sway-contrib.grimshot`, a screenshot utility
+with an alias for `pkgs.grimshot` as this is a fairly fleshed out tool  
+
+`sway-contrib.inactive-windows-transparency`, a script that makes inactive windows transparent
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - `/nix/store/ra8b9q1ihdnp04595ahdl6iczg08drgm-grimshot-2020-05-08	  101551232`
+  - `/nix/store/hd48r6ss5lpvgqch663z1alnbf6s4p72-python3.7-sway-inactive-windows-transparency-1.4	  107722384`
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notes
+`grimshot` may get a rotated screen wrong due to bugs in dependencies that have been fixed upstream
+`inactive-windows-transparency` leaves the last active window on a secondary screen active https://github.com/swaywm/sway/issues/5372
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88577
+base-commit: ea76532bc86185192fbfbfba82d6c5b375f5f870
