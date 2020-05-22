@@ -1,33 +1,32 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifiStable: 5.12.66 -> 5.12.72
-Date: Fri, 22 May 2020 20:04:10 +0000
-Message-ID: <88625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifiStable: 5.12.66 -> 5.12.72
+Date: Fri, 22 May 2020 20:04:11 +0000
+Message-ID: <88625.patch.adeb7ac3813a@nixpkgs.nixlore.dev>
+In-Reply-To: <88625@nixpkgs.nixlore.dev>
+References: <88625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88625/commits/adeb7ac3813af4a78f34207401833a9c5b43433f
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New Release : https://community.ui.com/releases/UniFi-Network-Controller-5-12-72/9ac72983-5130-4f58-b3ba-909f4d4bb5f9
-
-Installed and tested.
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88625
-base-commit: 98efbe905242f926471fbdfd008fdf05367d4466
+ pkgs/servers/unifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 3d49d4d71b5b..56141be5f0ab 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -49,7 +49,7 @@ in {
+   };
+ 
+   unifiStable = generic {
+-    version = "5.12.66";
+-    sha256 = "119jdwk2ys3vzg9wa4h25rwgl6sjly6v52k1g1ycrq0bspzxdhm2";
++    version = "5.12.72";
++    sha256 = "00d7kxn3f1c0i4kg81hz2hf9bdbccb3d1zs7js414rpc5k3xg3kz";
+   };
+ }
