@@ -1,97 +1,38 @@
 From: "Marcus Boyd" <mwb@geosol.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cadquery: 2.0RC0 -> 2.0
-Date: Fri, 22 May 2020 02:57:16 +0000
-Message-ID: <88572.patch.be00210050ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cq-editor: 0.1RC1 -> 0.1RC2
+Date: Fri, 22 May 2020 02:57:17 +0000
+Message-ID: <88572.patch.a2ba99b22fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <88572@nixpkgs.nixlore.dev>
 References: <88572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88572/commits/be00210050ee148dbbafd32f70b5aeb21140b0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88572/commits/a2ba99b22fe225b4da7600b77ebae8b7dc2271e1
 X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cadquery/default.nix       | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ pkgs/applications/graphics/cq-editor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
-index 6f3632f743be..886224d16918 100644
---- a/pkgs/development/python-modules/cadquery/default.nix
-+++ b/pkgs/development/python-modules/cadquery/default.nix
-@@ -2,6 +2,7 @@
-   , buildPythonPackage
-   , isPy3k
-   , pythonOlder
-+  , pythonAtLeast
-   , fetchFromGitHub
-   , pyparsing
-   , opencascade
-@@ -16,9 +17,12 @@
-   , libGLU
-   , libX11
-   , six
-+  , pytest
-+  , makeFontsConf
-+  , freefont_ttf
- }:
+diff --git a/pkgs/applications/graphics/cq-editor/default.nix b/pkgs/applications/graphics/cq-editor/default.nix
+index a6b35b1d8ea6..a6cfd256ac58 100644
+--- a/pkgs/applications/graphics/cq-editor/default.nix
++++ b/pkgs/applications/graphics/cq-editor/default.nix
+@@ -6,13 +6,13 @@
  
--let 
-+let
-   pythonocc-core-cadquery = stdenv.mkDerivation {
-     pname = "pythonocc-core-cadquery";
-     version = "0.18.2";
-@@ -31,7 +35,7 @@ let
-       sha256 = "07zmiiw74dyj4v0ar5vqkvk30wzcpjjzbi04nsdk5mnlzslmyi6c";
-     };
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "cq-editor";
+-  version = "0.1RC1";
++  version = "0.1RC2";
  
--    nativeBuildInputs = [ 
-+    nativeBuildInputs = [
-       cmake
-       swig
-       ninja
-@@ -63,27 +67,34 @@ let
- in
-   buildPythonPackage rec {
-     pname = "cadquery";
--    version = "2.0RC0";
--  
-+    version = "2.0";
-+
-     src = fetchFromGitHub {
-       owner = "CadQuery";
-       repo = pname;
-       rev = version;
--      sha256 = "1xgd00rih0gjcnlrf9s6r5a7ypjkzgf2xij2b6436i76h89wmir3";
-+      sha256 = "1n63b6cjjrdwdfmwq0zx1xabjnhndk9mgfkm4w7z9ardcfpvg84l";
-     };
--  
-+
-     buildInputs = [
-       opencascade
-     ];
--  
-+
-     propagatedBuildInputs = [
-       pyparsing
-       pythonocc-core-cadquery
-     ];
--  
--    # Build errors on 2.7 and >=3.8 (officially only supports 3.6 and 3.7).
--    disabled = !(isPy3k && (pythonOlder "3.8"));
--  
-+
-+    FONTCONFIG_FILE = makeFontsConf {
-+      fontDirectories = [ freefont_ttf ];
-+    };
-+
-+    checkInputs = [
-+      pytest
-+    ];
-+
-+    disabled = pythonOlder "3.6" || pythonAtLeast "3.8";
-+
-     meta = with lib; {
-       description = "Parametric scripting language for creating and traversing CAD models";
-       homepage = "https://github.com/CadQuery/cadquery";
+   src = fetchFromGitHub {
+     owner = "CadQuery";
+     repo = "CQ-editor";
+     rev = version;
+-    sha256 = "0iwcpnj15s64k16948sakvkn1lb4mqwrhmbxk3r03bczs0z33zax";
++    sha256 = "0zima4pmn34s8b2axxwy6qd1f1r5ki34byq4x3rrd7n3g0hagxz5";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
