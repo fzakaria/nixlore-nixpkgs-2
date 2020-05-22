@@ -1,39 +1,18 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard-go: fix executable name
-Date: Fri, 22 May 2020 14:19:38 +0000
-Message-ID: <88610.patch.0f65693e6b63@nixpkgs.nixlore.dev>
-In-Reply-To: <88610@nixpkgs.nixlore.dev>
-References: <88610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cached-nix-shell: 0.1.2 -> 0.1.3
+Date: Fri, 22 May 2020 14:33:31 +0000
+Message-ID: <88601.c632723817@nixpkgs.nixlore.dev>
+In-Reply-To: <88601@nixpkgs.nixlore.dev>
+References: <88601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88610/commits/0f65693e6b63b47c89f5a77cf6b985eb652485a7
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88601#issuecomment-632723817
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's supposed to be `wireguard-go` instead of `wireguard`. Upstream does
-this right in their Makefile, however we use our own build-script which
-creates a wrong file in $out, so it has to be fixed in the
-`postInstall`-hook.
+Result of `nixpkgs-review pr 88601` [1](https://github.com/Mic92/nixpkgs-review)
 
-Closes #88567
----
- pkgs/tools/networking/wireguard-go/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-index 41946b88471d..2913a31e16ad 100644
---- a/pkgs/tools/networking/wireguard-go/default.nix
-+++ b/pkgs/tools/networking/wireguard-go/default.nix
-@@ -17,6 +17,10 @@ buildGoPackage rec {
- 
-   passthru.updateScript = ./update.sh;
- 
-+  postInstall = ''
-+    mv $out/bin/wireguard $out/bin/wireguard-go
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Userspace Go implementation of WireGuard";
-     homepage = "https://git.zx2c4.com/wireguard-go/about/";
+  1 package built:
+- cached-nix-shell
