@@ -1,33 +1,31 @@
-From: "husseinraoouf" <husseinraoouf@users.noreply.github.com>
+From: "El-Hussein Abdelraouf" <hussein@raoufs.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Vscode: Fix "Open in Vscode" in pantheon DE
-Date: Fri, 22 May 2020 18:59:58 +0000
-Message-ID: <88623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add %U to exec command of the desktop item of vscode
+Date: Fri, 22 May 2020 18:59:59 +0000
+Message-ID: <88623.patch.e4cb9739ab20@nixpkgs.nixlore.dev>
+In-Reply-To: <88623@nixpkgs.nixlore.dev>
+References: <88623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88623/commits/e4cb9739ab20e4d691a07ef7032f617edc8e5a7c
 X-GitHub-Login: husseinraoouf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #87948
-
-###### Things done
-- add `%U` to exec command of the desktop item of vscode
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88623
-base-commit: 002d38783ab0b570b296dadd4ee1ecfad21a9367
+ pkgs/applications/editors/vscode/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 30060086fb53..38d695bd74ac 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -24,7 +24,7 @@ in
+       desktopName = longName;
+       comment = "Code Editing. Redefined.";
+       genericName = "Text Editor";
+-      exec = executableName;
++      exec = "${executableName} %U";
+       icon = "code";
+       startupNotify = "true";
+       categories = "Utility;TextEditor;Development;IDE;";
