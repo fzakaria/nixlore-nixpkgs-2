@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbuffer: 20191016 -> 20200505
-Date: Fri, 22 May 2020 07:24:06 +0000
-Message-ID: <88585.patch.d48125c39f71@nixpkgs.nixlore.dev>
-In-Reply-To: <88585@nixpkgs.nixlore.dev>
-References: <88585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeipmi: 1.6.4 -> 1.6.5
+Date: Fri, 22 May 2020 07:28:20 +0000
+Message-ID: <88586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88585/commits/d48125c39f7109a8b312fcdec4692e96797e48b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88586
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mbuffer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/mbuffer/default.nix b/pkgs/tools/misc/mbuffer/default.nix
-index 7edfb280e430..8b1cb938fb74 100644
---- a/pkgs/tools/misc/mbuffer/default.nix
-+++ b/pkgs/tools/misc/mbuffer/default.nix
-@@ -3,12 +3,12 @@
-  } :
- 
- stdenv.mkDerivation rec {
--  version = "20191016";
-+  version = "20200505";
-   pname = "mbuffer";
- 
-   src = fetchurl {
-     url = "http://www.maier-komor.de/software/mbuffer/mbuffer-${version}.tgz";
--    sha256 = "05xyvmbs2x5gbj2njgg7hsj3alb5dh96xhab0w0qkhb58x2i1hld";
-+    sha256 = "02qzy3appah0llg6aa71isl2a5nc93bkzy5r4d682lcy2j1n216c";
-   };
- 
-   buildInputs = [ openssl ];
+See https://github.com/lsix/nixpkgs/pull/new/freeipmi-1.6.5 for release announcement.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88586
+base-commit: 571212eb839d482992adb05479b86eeb6a9c7b2f
