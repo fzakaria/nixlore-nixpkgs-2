@@ -1,49 +1,32 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] nixos/enlightenment: use display manager session packages
-Date: Fri, 22 May 2020 11:32:54 +0000
-Message-ID: <88603.patch.5a73d925ca0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] nixos/enlightenment: no need to explicitly set XDG_MENU_PREFIX
+Date: Fri, 22 May 2020 11:32:55 +0000
+Message-ID: <88603.patch.b1676e5a9686@nixpkgs.nixlore.dev>
 In-Reply-To: <88603@nixpkgs.nixlore.dev>
 References: <88603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88603/commits/5a73d925ca0f4d3ba1f32eb2d7271f40903e10e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88603/commits/b1676e5a96865ea8af63e8db6eba46cc96632b08
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is already set in the source code upstream.
 ---
- .../services/x11/desktop-managers/enlightenment.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ nixos/modules/services/x11/desktop-managers/enlightenment.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 1690a7d51a88..f43dd4538cfb 100644
+index f43dd4538cfb..3a0a8d07f486 100644
 --- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
 +++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -50,9 +50,10 @@ in
-       "/share/locale"
-     ];
+@@ -54,8 +54,6 @@ in
  
--    services.xserver.desktopManager.session = [
--    { name = "Enlightenment";
--      start = ''
-+    services.xserver.displayManager.sessionPackages = [ pkgs.enlightenment.enlightenment ];
-+
-+    services.xserver.displayManager.sessionCommands = ''
-+      if test "$XDG_CURRENT_DESKTOP" = "Enlightenment"; then
-         export XDG_MENU_PREFIX=e-
- 
-         export GST_PLUGIN_PATH="${GST_PLUGIN_PATH}"
-@@ -62,10 +63,8 @@ in
- 
-         # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
-         ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
+     services.xserver.displayManager.sessionCommands = ''
+       if test "$XDG_CURRENT_DESKTOP" = "Enlightenment"; then
+-        export XDG_MENU_PREFIX=e-
 -
--        exec ${e.enlightenment}/bin/enlightenment_start
--      '';
--    }];
-+      fi
-+    '';
+         export GST_PLUGIN_PATH="${GST_PLUGIN_PATH}"
  
-     security.wrappers = (import "${e.enlightenment}/e-wrappers.nix").security.wrappers;
- 
+         # make available for D-BUS user services
