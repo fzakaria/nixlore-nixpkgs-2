@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.6.5 -> 1.6.6
-Date: Fri, 22 May 2020 17:59:45 +0000
-Message-ID: <88617.patch.bc8432f6411e@nixpkgs.nixlore.dev>
-In-Reply-To: <88617@nixpkgs.nixlore.dev>
-References: <88617@nixpkgs.nixlore.dev>
+Subject: Hydra.nixos.org problems with database (probably)
+Date: Fri, 22 May 2020 18:09:05 +0000
+Message-ID: <88618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88617/commits/bc8432f6411eb2de66001f37ebde6c41569087a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88618
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/memcached/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Jobsets now fail to evaluate with errors like this extended example from [trunk-combined](https://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors):
+```
+Errors occurred at 2020-05-22 19:58:57.
 
-diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index fb284970af06..58276ff8632d 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, cyrus_sasl, libevent, nixosTests }:
- 
- stdenv.mkDerivation rec {
--  version = "1.6.5";
-+  version = "1.6.6";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "1pr7igk7ic9wc2yax26wy3ar223vilf2qyzrknz36g61dxqa6k8z";
-+    sha256 = "1xrj7vy05nc6bky4wnrmrbxfibvk5vq4dp2fwk4jk4amzbn0x3wh";
-   };
- 
-   configureFlags = [
+DBIx::Class::Storage::DBI::_dbh_execute(): DBI Exception: DBD::Pg::st execute failed: ERROR:  insert or update on table "builds" violates foreign key constraint "fk3"
+DETAIL:  Key (project, jobset, job)=(nixos, trunk-combined, nixpkgs.xfce.xfce4_eyes_plugin.x86_64-linux) is not present in table "jobs". [for Statement "UPDATE builds SET iscurrent = ? WHERE ( id IN ( SELECT build.id FROM jobsetevalmembers me  JOIN builds build ON build.id = me.build WHERE ( me.eval = ? ) ) )" with ParamValues: 1='1', 2='1588817'] at /nix/store/zwhrmhwqkwwvg6454z320993g6947z0c-hydra-0.1.20200512.15a45f1/bin/.hydra-eval-jobset-wrapped line 750
+```
+It seems very unlikely to have been caused by nixpkgs changes, as I see it on multiple branches.  (I'm opening here anyway, for lack of knowledge of a better place.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88618
