@@ -1,31 +1,19 @@
-From: "Antoine Richard" <Avzgui@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update default.nix
-Date: Fri, 22 May 2020 15:27:35 +0000
-Message-ID: <88612.patch.cef0d5da1223@nixpkgs.nixlore.dev>
-In-Reply-To: <88612@nixpkgs.nixlore.dev>
-References: <88612@nixpkgs.nixlore.dev>
+Subject: Re: sublime-merge cannot push to remote
+Date: Fri, 22 May 2020 15:31:30 +0000
+Message-ID: <88600.c632755607@nixpkgs.nixlore.dev>
+In-Reply-To: <88600@nixpkgs.nixlore.dev>
+References: <88600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88612/commits/cef0d5da1223fda642379b06476774cb9b181d4a
-X-GitHub-Login: a-t-richard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88600#issuecomment-632755607
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/secp256k1/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi @Derpford,
 
-diff --git a/pkgs/development/python-modules/secp256k1/default.nix b/pkgs/development/python-modules/secp256k1/default.nix
-index 98f464725dae..3cd6b2fe3ccd 100644
---- a/pkgs/development/python-modules/secp256k1/default.nix
-+++ b/pkgs/development/python-modules/secp256k1/default.nix
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-   '';
- 
-   postPatch = ''
--    substituteInPlace setup.py --replace "int(i)" "int(i) if i.isdigit() else 0"
-+    sed -i '38,45d' setup.py
-     substituteInPlace setup.py --replace ", 'pytest-runner==2.6.2'" ""
-   '';
- 
+Thanks for letting me know, I've never tried entering a SSH passphrase directly through Sublime Merge before so I've never run into this issue, my ssh-agent just always handles it.
+
+I can say that the `ssh-askpass-sublime` binary IS being included by the nix package and that the `sublime_merge` executable is finding and executing it properly (I confirmed this with strace), however for whatever reason the `ssh-askpass-sublime` executable is just not creating the popup to ask for the passphrase and I don't understand why. I've followed up with the Sublime Merge team in [the issue you created on their Github](https://github.com/sublimehq/sublime_merge/issues/742), hopefully they will get back to me with some context about what the `ssh-askpass-sublime` executable is looking for so that we can update the package to provide that.
