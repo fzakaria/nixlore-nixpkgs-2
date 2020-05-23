@@ -1,74 +1,66 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.bellows: init at 0.7.0
-Date: Sat, 23 May 2020 20:46:48 +0000
-Message-ID: <88715.patch.791c0842416b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.zigpy-cc: init at 0.4.4
+Date: Sat, 23 May 2020 20:46:49 +0000
+Message-ID: <88715.patch.186e2b425f46@nixpkgs.nixlore.dev>
 In-Reply-To: <88715@nixpkgs.nixlore.dev>
 References: <88715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715/commits/791c0842416b92f0c1d8b27576ac3c88950d9e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715/commits/186e2b425f468eefaa0a19e295522b3a7b0d086f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bellows/default.nix        | 35 +++++++++++++++++++
+ .../python-modules/zigpy-cc/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/bellows/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zigpy-cc/default.nix
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
 new file mode 100644
-index 000000000000..39acf154a31f
+index 000000000000..c73fc91394c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/zigpy-cc/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, click-log, pyserial-asyncio, pure-pcapy3, zigpy, pyserial, pycryptodome
-+, voluptuous, aiohttp, crccheck }:
++, aiohttp, pyserial-asyncio, zigpy, pyserial, pycryptodome, voluptuous, crccheck }:
 +
 +let
-+  pname = "bellows";
-+  version = "0.7.0";
++  pname = "zigpy-cc";
++  version = "0.4.4";
 +
-+in buildPythonPackage rec {
++in buildPythonPackage {
 +  inherit pname version;
++
++  buildInputs = [ aiohttp pyserial-asyncio zigpy pyserial pycryptodome voluptuous crccheck ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "13590qafj7286nyjmki3rim07s64ccf90ag97cynwhxf8xxq8bkm";
++    sha256 = "117a9xak4y5nksfk9rgvzd6l7hscvzspl1wf3gydyq2lc7b3ggnl";
 +  };
-+
-+  buildInputs = [
-+    click-log pyserial-asyncio pure-pcapy3 zigpy pyserial pycryptodome
-+    voluptuous aiohttp crccheck
-+  ];
-+
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace "click-log==0.2.0" "click-log>=0.2.0"
-+  '';
 +
 +  doCheck = false; # Tries to do requests to remote locations
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python 3 project to implement EZSP for EmberZNet devices";
-+    homepage = "https://github.com/zigpy/bellows";
-+    license = licenses.gpl3;
++    description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
++    homepage = "http://github.com/sanyatuning/zigpy-cc";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ etu ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eee493409f2e..7199b52f7d8f 100644
+index 7199b52f7d8f..52e36fd54e98 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7213,6 +7213,8 @@ in {
+@@ -2592,6 +2592,8 @@ in {
  
-   behave = callPackage ../development/python-modules/behave { };
+   zigpy = callPackage ../development/python-modules/zigpy { };
  
-+  bellows = callPackage ../development/python-modules/bellows { };
++  zigpy-cc = callPackage ../development/python-modules/zigpy-cc { };
 +
-   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
+   zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
  
-   pyhaversion = callPackage ../development/python-modules/pyhaversion { };
+   zigpy-homeassistant = callPackage ../development/python-modules/zigpy-homeassistant { };
