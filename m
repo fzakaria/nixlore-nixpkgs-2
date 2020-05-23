@@ -1,15 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnch: init at 2017-02-16
-Date: Sat, 23 May 2020 20:18:39 +0000
-Message-ID: <88694.c633131920@nixpkgs.nixlore.dev>
-In-Reply-To: <88694@nixpkgs.nixlore.dev>
-References: <88694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sherpa: 2.2.9 -> 2.2.10
+Date: Sat, 23 May 2020 20:23:06 +0000
+Message-ID: <88713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88694#issuecomment-633131920
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88713
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not quiet understand your use case but it seems that the standard `setsid` utility would fulfill it too.
+###### Motivation for this change
+
+Bump to a bugfix release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88713
+base-commit: efe35454d4c4067bd519cd46be77b21c64ee03e2
