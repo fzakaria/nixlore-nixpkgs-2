@@ -1,32 +1,90 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyspice: init at 1.4.3
-Date: Sat, 23 May 2020 13:36:23 +0000
-Message-ID: <88688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyspice: init at 1.4.3
+Date: Sat, 23 May 2020 13:36:24 +0000
+Message-ID: <88688.patch.dff4eac27517@nixpkgs.nixlore.dev>
+In-Reply-To: <88688@nixpkgs.nixlore.dev>
+References: <88688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88688/commits/dff4eac27517b6c5210f89403c4762adfd53105c
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [PySpice](https://github.com/FabriceSalvaire/PySpice). I tested this on some of the [examples in the doc](https://pyspice.fabrice-salvaire.fr/examples/index.html) and everything worked.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88688
-base-commit: 41e883a6579165972443209a8f472c1c98253e50
+ .../python-modules/pyspice/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspice/default.nix
+
+diff --git a/pkgs/development/python-modules/pyspice/default.nix b/pkgs/development/python-modules/pyspice/default.nix
+new file mode 100644
+index 000000000000..f2cce09c8b38
+--- /dev/null
++++ b/pkgs/development/python-modules/pyspice/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, libngspice
++, numpy
++, ply
++, scipy
++, pyyaml
++, cffi
++, requests
++, matplotlib
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "PySpice";
++  version = "1.4.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0mnyy8nr06d1al99kniyqcm0p9a8dvkg719s42sajl8yf51sayc9";
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++    requests
++    pyyaml
++    cffi
++    matplotlib
++    numpy
++    ply
++    scipy
++    libngspice
++  ];
++
++  doCheck = false;
++  pythonImportsCheck = [ "PySpice" ];
++
++  postPatch = ''
++    substituteInPlace PySpice/Spice/NgSpice/Shared.py --replace \
++        "ffi.dlopen(self.library_path)" \
++        "ffi.dlopen('${libngspice}/lib/libngspice${stdenv.hostPlatform.extensions.sharedLibrary}')"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Simulate electronic circuit using Python and the Ngspice / Xyce simulators";
++    homepage = "https://github.com/FabriceSalvaire/PySpice";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ matthuszagh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2c471d97721..03b751ae2881 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5383,6 +5383,8 @@ in {
+ 
+   pyspf = callPackage ../development/python-modules/pyspf { };
+ 
++  pyspice = callPackage ../development/python-modules/pyspice { };
++
+   pyspinel = callPackage ../development/python-modules/pyspinel { };
+ 
+   pyspotify = callPackage ../development/python-modules/pyspotify { };
