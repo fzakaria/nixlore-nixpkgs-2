@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.nextcloud: Add davfs2 example to the VM test
-Date: Sat, 23 May 2020 22:04:44 +0000
-Message-ID: <88721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.nextcloud: Add davfs2 example to the VM test
+Date: Sat, 23 May 2020 22:04:45 +0000
+Message-ID: <88721.patch.75e18ab32379@nixpkgs.nixlore.dev>
+In-Reply-To: <88721@nixpkgs.nixlore.dev>
+References: <88721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88721/commits/75e18ab32379377d445ebee04d355125627e3d19
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Some people use davfs2 to mount a NextCloud instance, so make sure this
 works as well.
-
-The `/tmp/davfs2-secrets` file needs to be created via an activation script, as `mount.davfs2` doesn't like it to that file world-readable (which it is if it comes from the nix store).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88721
-base-commit: 3ddc56ca145b4079ce0ef2007230a0b318f73182
+ nixos/tests/nextcloud/basic.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index 92ac5c46e8f0..9cbecf01f57b 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -9,7 +9,22 @@ in {
+ 
+   nodes = {
+     # The only thing the client needs to do is download a file.
+-    client = { ... }: {};
++    client = { ... }: {
++      services.davfs2.enable = true;
++      system.activationScripts.davfs2-secrets = ''
++        echo "http://nextcloud/remote.php/webdav/ ${adminuser} ${adminpass}" > /tmp/davfs2-secrets
++        chmod 600 /tmp/davfs2-secrets
++      '';
++      fileSystems = pkgs.lib.mkVMOverride {
++        "/mnt/dav" = {
++          device = "http://nextcloud/remote.php/webdav/";
++          fsType = "davfs";
++          options = let
++            davfs2Conf = (pkgs.writeText "davfs2.conf" "secrets /tmp/davfs2-secrets");
++          in [ "conf=${davfs2Conf}" "x-systemd.automount" "noauto"];
++        };
++      };
++    };
+ 
+     nextcloud = { config, pkgs, ... }: {
+       networking.firewall.allowedTCPPorts = [ 80 ];
+@@ -60,5 +75,6 @@ in {
+     client.succeed(
+         "${withRcloneEnv} ${diffSharedFile}"
+     )
++    assert "hi" in client.succeed("cat /mnt/dav/test-shared-file")
+   '';
+ })
