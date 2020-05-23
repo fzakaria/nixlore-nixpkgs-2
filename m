@@ -1,29 +1,24 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: Return a dummy derivation on unsupported platforms
-Date: Sat, 23 May 2020 23:13:37 +0000
-Message-ID: <88727.rc429585139@nixpkgs.nixlore.dev>
-In-Reply-To: <88727.patch.ea02f3bd9e7f@nixpkgs.nixlore.dev>
-References: <88727@nixpkgs.nixlore.dev> <88727.patch.ea02f3bd9e7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: apply --filter-policy=STRICT to modemmanager service
+Date: Sat, 23 May 2020 23:15:13 +0000
+Message-ID: <88725.rc429585200@nixpkgs.nixlore.dev>
+In-Reply-To: <88725.patch.563a3f5a8128@nixpkgs.nixlore.dev>
+References: <88725@nixpkgs.nixlore.dev> <88725.patch.563a3f5a8128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88727#discussion_r429585139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88725#discussion_r429585200
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-> @@ -161,6 +162,18 @@ let
-> [...]
-> +    >&2 echo "There is no Slack derivation for system ${system}"
-> +    exit 1
-> +  '';
-> +
-> +in {
-> +  x86_64-darwin = darwin;
-> +  x86_64-linux = linux;
-> +}.${system} or dummyDerivation
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -448,6 +448,10 @@ in {
+>      };
+>  
+>      systemd.services.ModemManager.aliases = [ "dbus-org.freedesktop.ModemManager1.service" ];
+> +    systemd.services.ModemManager.serviceConfig.ExecStart = [
+> +      ""
+> +      "${pkgs.modemmanager}/sbin/ModemManager --filter-policy=STRICT"
 
-```suggestion
-}.${system} or throw "No slack derivation for ${stdenv.hostPlatform.system}"
-```
+Can you add a comment here that we're overriding the upstream-provided unit file, and link to the issue (so we know when it's become a default and we can remove our local hack)
