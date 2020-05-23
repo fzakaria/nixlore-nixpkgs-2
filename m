@@ -1,15 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Guile setup hook, use compiled files
-Date: Sat, 23 May 2020 22:05:37 +0000
-Message-ID: <88720.c633146557@nixpkgs.nixlore.dev>
-In-Reply-To: <88720@nixpkgs.nixlore.dev>
-References: <88720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-go: fix executable name
+Date: Sat, 23 May 2020 22:09:09 +0000
+Message-ID: <88610.c633146884@nixpkgs.nixlore.dev>
+In-Reply-To: <88610@nixpkgs.nixlore.dev>
+References: <88610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88720#issuecomment-633146557
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88610#issuecomment-633146884
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something to investigate is why does everything in GUILE_LOAD_COMPILED_PATH there twice
+Fair enough. Done in 404041b20b4db2c176de8db86cabebe4a9d6b10c.
