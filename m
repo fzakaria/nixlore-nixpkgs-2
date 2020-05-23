@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fastd: v18 -> v19
-Date: Sat, 23 May 2020 07:55:20 +0000
-Message-ID: <88630.rc429524836@nixpkgs.nixlore.dev>
-In-Reply-To: <88630.patch.e816880c8fec@nixpkgs.nixlore.dev>
-References: <88630@nixpkgs.nixlore.dev> <88630.patch.e816880c8fec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: pythonPackages.virtualenv: 16.7.9 -> 20.0.21 fix #66366
+Date: Sat, 23 May 2020 08:03:25 +0000
+Message-ID: <88613.rc429525375@nixpkgs.nixlore.dev>
+In-Reply-To: <88613.rc429524082@nixpkgs.nixlore.dev>
+References: <88613@nixpkgs.nixlore.dev> <88613.rc429524082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88630#discussion_r429524836
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429525375
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
-> @@ -1,14 +1,15 @@
+> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+> @@ -1,25 +1,53 @@
 > [...]
-> +  version = "19";
->  
-> -  src = fetchgit {
-> -    url = "git://git.universe-factory.net/fastd";
-> +  src = fetchFromGitHub {
-> +    owner  = "Neoraider";
-> +    repo = "fastd";
->      rev = "refs/tags/v${version}";
+> -  # Tarball doesn't contain tests
+> -  doCheck = false;
+> +  # TODO: remove this once https://github.com/NixOS/nixpkgs/issues/81441 is solved
+> +  postCheck = ''
+> +    for pycache in $(find $out -name __pycache__) ; do
+> +      rm -fr ''${pycache}
+> +    done
+> +  '';
 
-```suggestion
-    rev = "v${version}";
-```
+done in https://github.com/NixOS/nixpkgs/pull/88613/commits/60df53f16be5b65b77476d18a693b86986d2078a
