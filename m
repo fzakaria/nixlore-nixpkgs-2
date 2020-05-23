@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] WIP: pythonPackages.virtualenv: 16.7.9 -> 20.0.21 fix #66366
-Date: Sat, 23 May 2020 08:28:01 +0000
-Message-ID: <88613.c633006846@nixpkgs.nixlore.dev>
-In-Reply-To: <88613@nixpkgs.nixlore.dev>
-References: <88613@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2020 08:28:26 +0000
+Message-ID: <88613.rc429527029@nixpkgs.nixlore.dev>
+In-Reply-To: <88613.rc429526968@nixpkgs.nixlore.dev>
+References: <88613@nixpkgs.nixlore.dev> <88613.rc429526968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#issuecomment-633006846
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429527029
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.virtualenv python3Packages.virtualenv python38Packages.virtualenv
+> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+> @@ -1,25 +1,48 @@
+> [...]
+> -  };
+> +    sha256 = "1kxnxxwa25ghlkpyrxa8pi49v87b7ps2gyla7d1h6kbz9sfn45m1";
+>  
+> -  # Doubt this is needed - FRidh 2017-07-07
+> -  pythonPath = [ recursivePthLoader ];
+> +  };
+>  
+> -  patches = [ ./virtualenv-change-prefix.patch ];
+
+Thanks. Shame on me.
