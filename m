@@ -1,37 +1,57 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: fix zha in home-assistant
-Date: Sat, 23 May 2020 20:46:43 +0000
-Message-ID: <88715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.pure-pcapy3: init at 1.0.1
+Date: Sat, 23 May 2020 20:46:44 +0000
+Message-ID: <88715.patch.781742687cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <88715@nixpkgs.nixlore.dev>
+References: <88715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715/commits/781742687cd808d445672f1643c3a27b094dad32
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHA broke a while ago and I haven't got around to fix it...
-
-But now I've started to sort out some of the mess in the python packaging related to zha and zigpy.
-
-Now it installs fine and loads zha, kinda. But it doesn't manage to actually set it up for me with the following error:
-![image](https://user-images.githubusercontent.com/461970/82740240-34a9bf00-9d47-11ea-8771-7f891e75c1a1.png)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88715
-base-commit: 4d5265b0c5a7c4f6dad94b994d03dbf8e5424349
+ .../python-modules/pure-pcapy3/default.nix     | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pure-pcapy3/default.nix
+
+diff --git a/pkgs/development/python-modules/pure-pcapy3/default.nix b/pkgs/development/python-modules/pure-pcapy3/default.nix
+new file mode 100644
+index 000000000000..71673da7abe0
+--- /dev/null
++++ b/pkgs/development/python-modules/pure-pcapy3/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "pure-pcapy3";
++  version = "1.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "14panfklap6wwi9avw46gvd7wg9mkv9xbixvbvmi1m2adpqlb7mr";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Pure Python reimplementation of pcapy. This package is API compatible and a drop-in replacement.";
++    homepage = "http://bitbucket.org/viraptor/pure-pcapy";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ etu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86339e361cb3..4c8533172d05 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7207,6 +7207,8 @@ in {
+ 
+   pulp  = callPackage ../development/python-modules/pulp { };
+ 
++  pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
++
+   behave = callPackage ../development/python-modules/behave { };
+ 
+   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
