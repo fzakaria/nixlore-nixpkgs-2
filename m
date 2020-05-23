@@ -1,35 +1,34 @@
-From: "Lila" <lila91142@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libusb1: Fix for pkgsMusl
-Date: Sat, 23 May 2020 15:05:17 +0000
-Message-ID: <88692.patch.18eff2d1cff3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_openssh:_don=E2=80=99t_include_fido2_on_musl?=
+Date: Sat, 23 May 2020 15:05:18 +0000
+Message-ID: <88692.patch.59616b291d60@nixpkgs.nixlore.dev>
 In-Reply-To: <88692@nixpkgs.nixlore.dev>
 References: <88692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692/commits/18eff2d1cff3238d08ce66532c9c6b0f251801c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692/commits/59616b291d60886606ca300c20107722f284cdf7
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reintroduces the changes from 370d483 after they were probably accidentally
-removed in b3862e2.
----
- pkgs/development/libraries/libusb1/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+libselinux pulls in openssh transitively, so can’t use fido here
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 650238141718..5d6a20b13a4d 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -33,7 +33,9 @@ stdenv.mkDerivation rec {
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
- 
--  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-+  configureFlags = stdenv.lib.optional (!enableSystemd) "--disable-udev";
-+
-+  preFixup = stdenv.lib.optionalString enableSystemd ''
-     sed 's,-ludev,-L${stdenv.lib.getLib systemd}/lib -ludev,' -i $out/lib/libusb-1.0.la
-   '';
+Fixes #89246
+---
+ pkgs/tools/networking/openssh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index ad5072342f15..1703e8c75594 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -5,7 +5,7 @@
+ , withGssapiPatches ? false
+ , kerberos
+ , libfido2
+-, withFIDO ? stdenv.hostPlatform.isUnix
++, withFIDO ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isMusl
+ , linkOpenssl? true
+ }:
  
