@@ -1,26 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Move all wrappings to a single wrapper Nix function
-Date: Sat, 23 May 2020 22:13:00 +0000
-Message-ID: <88620.rc429582192@nixpkgs.nixlore.dev>
-In-Reply-To: <88620.rc429556115@nixpkgs.nixlore.dev>
-References: <88620@nixpkgs.nixlore.dev> <88620.rc429556115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nextcloud: Add davfs2 example to the VM test
+Date: Sat, 23 May 2020 22:16:50 +0000
+Message-ID: <88721.rc429582404@nixpkgs.nixlore.dev>
+In-Reply-To: <88721.patch.75e18ab32379@nixpkgs.nixlore.dev>
+References: <88721@nixpkgs.nixlore.dev> <88721.patch.75e18ab32379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88620#discussion_r429582192
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88721#discussion_r429582404
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -112,6 +110,21 @@ in stdenv.mkDerivation rec {
->      patchShebangs ./TOOLS/
->    '';
+> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+> @@ -9,7 +9,23 @@ in {
 >  
-> +  passthru = {
-> +    # For the wrapper to know the luaEnv used in the build
-> +    inherit
-> +    luaEnv
-> +    # lua.version is also consulted in the wrapper
+>    nodes = {
+>      # The only thing the client needs to do is download a file.
+> -    client = { ... }: {};
+> +    client = { pkgs, ... }: {
+> +      environment.systemPackages = [ pkgs.hello ];
 
-Less verbose.
+I assume this isn't needed, right?
