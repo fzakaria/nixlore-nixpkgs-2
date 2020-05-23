@@ -1,32 +1,38 @@
-From: "samhza" <samhza@users.noreply.github.com>
+From: "Samuel Hernandez" <sam.hernandez.amador@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraria-server: 1.4.0.3 -> 1.4.0.4
-Date: Sat, 23 May 2020 19:17:40 +0000
-Message-ID: <88706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraria-server: 1.4.0.3 -> 1.4.0.4
+Date: Sat, 23 May 2020 19:17:41 +0000
+Message-ID: <88706.patch.1bd0eec43606@nixpkgs.nixlore.dev>
+In-Reply-To: <88706@nixpkgs.nixlore.dev>
+References: <88706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88706/commits/1bd0eec4360610c2ce2086b2ff8ffef5d1999bc9
 X-GitHub-Login: samhza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88706
-base-commit: efe35454d4c4067bd519cd46be77b21c64ee03e2
+ pkgs/games/terraria-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
+index c61d2733c06c..d3198e2b35c0 100644
+--- a/pkgs/games/terraria-server/default.nix
++++ b/pkgs/games/terraria-server/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "terraria-server";
+-  version = "1.4.0.3";
++  version = "1.4.0.4";
+   urlVersion = lib.replaceChars [ "." ] [ "" ] version;
+ 
+   src = fetchurl {
+-    url = "https://terraria.org/system/dedicated_servers/archives/000/000/037/original/terraria-server-${urlVersion}.zip";
+-    sha256 = "1g9rd0a40gsljk8xp3bkvwy8ngywjzk8chf2x9l43s2kf40ib0p8";
++    url = "https://terraria.org/system/dedicated_servers/archives/000/000/038/original/terraria-server-${urlVersion}.zip";
++    sha256 = "09zkadjd04gbx1yvwpqmm89viydwxqgixbqhbqncb94qb2z5gfxk";
+   };
+ 
+   buildInputs = [ file unzip ];
