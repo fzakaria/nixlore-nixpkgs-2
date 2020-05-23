@@ -1,24 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: apply --filter-policy=STRICT to modemmanager service
-Date: Sat, 23 May 2020 23:15:13 +0000
-Message-ID: <88725.rc429585200@nixpkgs.nixlore.dev>
-In-Reply-To: <88725.patch.563a3f5a8128@nixpkgs.nixlore.dev>
-References: <88725@nixpkgs.nixlore.dev> <88725.patch.563a3f5a8128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-go: fix executable name
+Date: Sat, 23 May 2020 23:16:34 +0000
+Message-ID: <88610.c633152659@nixpkgs.nixlore.dev>
+In-Reply-To: <88610@nixpkgs.nixlore.dev>
+References: <88610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88725#discussion_r429585200
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88610#issuecomment-633152659
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -448,6 +448,10 @@ in {
->      };
->  
->      systemd.services.ModemManager.aliases = [ "dbus-org.freedesktop.ModemManager1.service" ];
-> +    systemd.services.ModemManager.serviceConfig.ExecStart = [
-> +      ""
-> +      "${pkgs.modemmanager}/sbin/ModemManager --filter-policy=STRICT"
+> Huh, didn't get to this before now, but we should probably add the alias for 20.03 to be extra safe of not breaking someones own script in a stable release ;-)
 
-Can you add a comment here that we're overriding the upstream-provided unit file, and link to the issue (so we know when it's become a default and we can remove our local hack)
+More realistically, I kind of doubt anybody uses wireguard-go on Nix. The person who added this package originally disappeared immediately after.
