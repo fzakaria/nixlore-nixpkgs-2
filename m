@@ -1,51 +1,77 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libva-utils: refactor
-Date: Sat, 23 May 2020 17:00:50 +0000
-Message-ID: <88697.patch.a0634c8056bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libva: Switch from GNU Autotools to Meson
+Date: Sat, 23 May 2020 17:00:51 +0000
+Message-ID: <88697.patch.8fadd6e4ccfc@nixpkgs.nixlore.dev>
 In-Reply-To: <88697@nixpkgs.nixlore.dev>
 References: <88697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88697/commits/a0634c8056bfd87220e14f084de529dab4e54793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88697/commits/8fadd6e4ccfc1415d8ba302500b8f025a279b686
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: This doesn't affect the result.
 ---
- pkgs/development/libraries/libva-utils/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/libva/default.nix | 36 ++++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/libva-utils/default.nix b/pkgs/development/libraries/libva-utils/default.nix
-index a4de995ada85..90f1849aee02 100644
---- a/pkgs/development/libraries/libva-utils/default.nix
-+++ b/pkgs/development/libraries/libva-utils/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, pkgconfig
--, libdrm, libva, libX11, libXext, libXfixes, wayland, meson, ninja
-+{ stdenv, fetchFromGitHub, meson, ninja, pkg-config
-+, libdrm, libva, libX11, libXext, libXfixes, wayland
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 86c6a88b1ef4..d0bd2ecc009b 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
+-, libXext, libdrm, libXfixes, wayland, libffi, libX11
+-, libGL, mesa
++{ stdenv, lib, fetchFromGitHub, fetchpatch, meson, pkg-config, ninja, wayland
++, libdrm
+ , minimal ? false, libva-minimal
+-, buildPackages
++, libX11, libXext, libXfixes, libffi, libGL
++, mesa
  }:
  
  stdenv.mkDerivation rec {
-@@ -13,18 +13,10 @@ stdenv.mkDerivation rec {
-     sha256 = "13a0dccphi4cpr2cx45kg4djxsssi3d1fcjrkx27b16xiayp5lx9";
+@@ -17,24 +17,30 @@ stdenv.mkDerivation rec {
+     sha256 = "0ywasac7z3hwggj8szp83sbxi2naa0a3amblx64y7i1hyyrn0csq";
    };
  
--  nativeBuildInputs = [ meson ninja pkgconfig ];
-+  nativeBuildInputs = [ meson ninja pkg-config ];
++  patches = [
++    (fetchpatch { # meson: Allow for libdir and includedir to be absolute paths
++      url = "https://github.com/intel/libva/commit/de902e2905abff635f3bb151718cc52caa3f669c.patch";
++      sha256 = "1lpc8qzvsxnlsh9g0ab5lja204zxz8rr2p973pfihcw7dcxc3gia";
++    })
++  ];
++
++  postPatch = ''
++    # Remove the execute bit from all source code files
++    # https://github.com/intel/libva/commit/dbd2cd635f33af1422cbc2079af0a7e68671c102
++    chmod -x va/va{,_dec_av1,_trace,_vpp}.h
++  '';
++
+   outputs = [ "dev" "out" ];
  
-   buildInputs = [ libdrm libva libX11 libXext libXfixes wayland ];
+-  nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
++  nativeBuildInputs = [ meson pkg-config ninja wayland ];
  
--  mesonFlags = [
--    "-Ddrm=true"
--    "-Dx11=true"
--    "-Dwayland=true"
--  ];
--
+   buildInputs = [ libdrm ]
+     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
+   # TODO: share libs between minimal and !minimal - perhaps just symlink them
+ 
 -  enableParallelBuilding = true;
 -
+-  configureFlags = [
+-    # Add FHS paths for non-NixOS applications.
+-    "--with-drivers-path=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
+-    "ac_cv_path_WAYLAND_SCANNER=${buildPackages.wayland}/bin/wayland-scanner"
+-  ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
+-
+-  installFlags = [
+-    "dummy_drv_video_ladir=$(out)/lib/dri"
++  mesonFlags = [
++    # Add FHS paths for non-NixOS applications:
++    "-Ddriverdir=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
+   ];
+ 
    meta = with stdenv.lib; {
-     description = "A collection of utilities and examples for VA-API";
-     longDescription = ''
