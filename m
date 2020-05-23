@@ -1,27 +1,26 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "Aver1y" <Aver1y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2: init at version 0.2.0-840e020
-Date: Sat, 23 May 2020 16:31:18 +0000
-Message-ID: <88645.rc429559914@nixpkgs.nixlore.dev>
-In-Reply-To: <88645.rc429522121@nixpkgs.nixlore.dev>
-References: <88645@nixpkgs.nixlore.dev> <88645.rc429522121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb1: Fix for pkgsMusl
+Date: Sat, 23 May 2020 16:31:53 +0000
+Message-ID: <88692.rc429559948@nixpkgs.nixlore.dev>
+In-Reply-To: <88692.rc429558682@nixpkgs.nixlore.dev>
+References: <88692@nixpkgs.nixlore.dev> <88692.rc429558682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88645#discussion_r429559914
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692#discussion_r429559948
+X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  prePatch = ''
-> +    patchShebangs --build tests
-> +  '';
-> +
-> +  makeFlags = "PREFIX=$(out)";
-> +
-> +  # The name of the main executable of pkgs.chez is `scheme`
-> +  buildFlags = "bootstrap SCHEME=scheme";
+> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
+>  
+>    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+>  
+> -  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
+> +  configureFlags =
+> +    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
+> +    # disabling udev happens automatically. Remove `isLinux` at next big change!
+> +    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
 
-Done. Thanks!
+That makes sense. I changed it.
