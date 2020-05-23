@@ -1,10 +1,12 @@
-From: "Aver1y" <Aver1y@users.noreply.github.com>
+From: "Lila" <lila91142@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libusb1: Fix for pkgsMusl
-Date: Sat, 23 May 2020 15:05:16 +0000
-Message-ID: <88692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libusb1: Fix for pkgsMusl
+Date: Sat, 23 May 2020 15:05:17 +0000
+Message-ID: <88692.patch.18eff2d1cff3@nixpkgs.nixlore.dev>
+In-Reply-To: <88692@nixpkgs.nixlore.dev>
+References: <88692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692/commits/18eff2d1cff3238d08ce66532c9c6b0f251801c0
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 This reintroduces the changes from 370d483 after they were probably accidentally
 removed in b3862e2.
-
-###### Motivation for this change
-
-Without this `nix-build . -A pkgsMusl.libusb` results in an infinite recursion.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88692
-base-commit: 29d57de30101b51b016310ee51c2c4ec762f88db
+ pkgs/development/libraries/libusb1/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 650238141718..5d6a20b13a4d 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -33,7 +33,9 @@ stdenv.mkDerivation rec {
+ 
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+ 
+-  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
++  configureFlags = stdenv.lib.optional (!enableSystemd) "--disable-udev";
++
++  preFixup = stdenv.lib.optionalString enableSystemd ''
+     sed 's,-ludev,-L${stdenv.lib.getLib systemd}/lib -ludev,' -i $out/lib/libusb-1.0.la
+   '';
+ 
