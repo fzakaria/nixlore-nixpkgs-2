@@ -1,66 +1,74 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.zigpy: init at 0.20.4
-Date: Sat, 23 May 2020 20:46:47 +0000
-Message-ID: <88715.patch.30b60d33f04f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.bellows: init at 0.7.0
+Date: Sat, 23 May 2020 20:46:48 +0000
+Message-ID: <88715.patch.791c0842416b@nixpkgs.nixlore.dev>
 In-Reply-To: <88715@nixpkgs.nixlore.dev>
 References: <88715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715/commits/30b60d33f04f4e44bde961742f204d73b7c76f48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88715/commits/791c0842416b92f0c1d8b27576ac3c88950d9e83
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy/default.nix          | 27 +++++++++++++++++++
+ .../python-modules/bellows/default.nix        | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/zigpy/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bellows/default.nix
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
 new file mode 100644
-index 000000000000..bf7061c0cf58
+index 000000000000..39acf154a31f
 --- /dev/null
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, aiohttp, crccheck, pycryptodome, voluptuous }:
++, click-log, pyserial-asyncio, pure-pcapy3, zigpy, pyserial, pycryptodome
++, voluptuous, aiohttp, crccheck }:
 +
 +let
-+  pname = "zigpy";
-+  version = "0.20.4";
++  pname = "bellows";
++  version = "0.7.0";
 +
-+in buildPythonPackage {
++in buildPythonPackage rec {
 +  inherit pname version;
-+
-+  buildInputs = [ aiohttp crccheck pycryptodome voluptuous ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1idzcsksi1lsy3rn5bbrblipi3sx9zyima3qrh975yvb4wx0vkjv";
++    sha256 = "13590qafj7286nyjmki3rim07s64ccf90ag97cynwhxf8xxq8bkm";
 +  };
++
++  buildInputs = [
++    click-log pyserial-asyncio pure-pcapy3 zigpy pyserial pycryptodome
++    voluptuous aiohttp crccheck
++  ];
++
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "click-log==0.2.0" "click-log>=0.2.0"
++  '';
 +
 +  doCheck = false; # Tries to do requests to remote locations
 +
 +  meta = with stdenv.lib; {
-+    description = "Library implementing a ZigBee stack";
-+    homepage = "https://github.com/zigpy/zigpy";
-+    license = licenses.gpl3Plus;
++    description = "A Python 3 project to implement EZSP for EmberZNet devices";
++    homepage = "https://github.com/zigpy/bellows";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ etu ];
-+    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index beea83a5cf9a..eee493409f2e 100644
+index eee493409f2e..7199b52f7d8f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2590,6 +2590,8 @@ in {
+@@ -7213,6 +7213,8 @@ in {
  
-   zict = callPackage ../development/python-modules/zict { };
+   behave = callPackage ../development/python-modules/behave { };
  
-+  zigpy = callPackage ../development/python-modules/zigpy { };
++  bellows = callPackage ../development/python-modules/bellows { };
 +
-   zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
+   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
  
-   zigpy-homeassistant = callPackage ../development/python-modules/zigpy-homeassistant { };
+   pyhaversion = callPackage ../development/python-modules/pyhaversion { };
