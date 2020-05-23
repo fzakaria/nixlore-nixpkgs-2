@@ -1,26 +1,27 @@
-From: "Aver1y" <Aver1y@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb1: Fix for pkgsMusl
-Date: Sat, 23 May 2020 16:16:54 +0000
-Message-ID: <88692.rc429558948@nixpkgs.nixlore.dev>
-In-Reply-To: <88692.rc429558682@nixpkgs.nixlore.dev>
-References: <88692@nixpkgs.nixlore.dev> <88692.rc429558682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: init at version 0.2.0-840e020
+Date: Sat, 23 May 2020 16:18:34 +0000
+Message-ID: <88645.rc429559069@nixpkgs.nixlore.dev>
+In-Reply-To: <88645.rc429522319@nixpkgs.nixlore.dev>
+References: <88645@nixpkgs.nixlore.dev> <88645.rc429522319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692#discussion_r429558948
-X-GitHub-Login: Aver1y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88645#discussion_r429559069
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
->  
->    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
->  
-> -  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-> +  configureFlags =
-> +    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
-> +    # disabling udev happens automatically. Remove `isLinux` at next big change!
-> +    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
+> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +# Uses scheme to bootstrap the build of idris2
+> +stdenv.mkDerivation {
+> +  name = "idris2";
+> +  version = "0.2.0-840e020";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ clang chez ];
 
-I wasn't sure what next big change is or whether now is a big change. Should I remove it?
+Ah, good point. Thanks!
