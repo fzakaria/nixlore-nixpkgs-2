@@ -1,23 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Move all wrappings to a single wrapper Nix function
-Date: Sat, 23 May 2020 15:41:43 +0000
-Message-ID: <88620.rc429556383@nixpkgs.nixlore.dev>
-In-Reply-To: <88620.rc429556171@nixpkgs.nixlore.dev>
-References: <88620@nixpkgs.nixlore.dev> <88620.rc429556171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update tensorflow-haskell dependencies.
+Date: Sat, 23 May 2020 15:42:59 +0000
+Message-ID: <88604.c633079220@nixpkgs.nixlore.dev>
+In-Reply-To: <88604@nixpkgs.nixlore.dev>
+References: <88604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88620#discussion_r429556383
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88604#issuecomment-633079220
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -112,6 +110,21 @@ in stdenv.mkDerivation rec {
->      patchShebangs ./TOOLS/
->    '';
->  
-> +  passthru = {
-> +    # For the wrapper to know the luaEnv used in the build
-
-Fixed both comments.
+@cdepillabout Done.
