@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] enlightenment.enlightenment: 0.23.1 -> 0.24.0, cleanup and fixes
-Date: Sat, 23 May 2020 16:21:10 +0000
-Message-ID: <88603.c633087002@nixpkgs.nixlore.dev>
-In-Reply-To: <88603@nixpkgs.nixlore.dev>
-References: <88603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnch: init at 2017-02-16
+Date: Sat, 23 May 2020 16:22:01 +0000
+Message-ID: <88694.rc429559286@nixpkgs.nixlore.dev>
+In-Reply-To: <88694.patch.6cbffb93ef91@nixpkgs.nixlore.dev>
+References: <88694@nixpkgs.nixlore.dev> <88694.patch.6cbffb93ef91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88603#issuecomment-633087002
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88694#discussion_r429559286
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that there's only one setuid executable, I suggest fixing #87678 by removing `enlightenment.suid-exes.patch` and manually setting `security.wrappers` in the module rather than using the [existing import-from-derivation](https://github.com/NixOS/nixpkgs/blob/3676aedae0b3312d9db1132bc619e786e8bd7849/nixos/modules/services/x11/desktop-managers/enlightenment.nix#L66). Although the the test doesn't block the channel, there's no reason to unnecessarily prevent it from being able to run on Hydra, and building packages during NixOS system configuration evaluation should generally be avoided where possible.
+> diff --git a/pkgs/tools/misc/lnch/default.nix b/pkgs/tools/misc/lnch/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "oem";
+> +    repo = pname;
+> +    rev = "f24eed5392f01d2c8a9cfe9cdf70dcfbbf4b6b36";
+> +    sha256 = "0skzrjnbxq1yj7y64cq7angp4wqnrgw1xp9v8vw9zp8f8zwmpy0y";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/mitchellh/gox";
+
+Wrong homepage?
