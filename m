@@ -1,32 +1,42 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lieer: 1.1 -> 1.2
-Date: Sat, 23 May 2020 12:34:49 +0000
-Message-ID: <88683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lieer: 1.1 -> 1.2
+Date: Sat, 23 May 2020 12:34:50 +0000
+Message-ID: <88683.patch.cd7f1f97a4db@nixpkgs.nixlore.dev>
+In-Reply-To: <88683@nixpkgs.nixlore.dev>
+References: <88683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88683/commits/cd7f1f97a4db9fff0dde0a495e1bfa6940ba830b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`gmi send` supporting `-t`, thus being compatible with neomutt (https://github.com/gauteh/lieer/pull/154)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88683
-base-commit: 21537c43ab05f6cb16b138282eea74c68ced78ab
+ pkgs/applications/networking/lieer/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/lieer/default.nix b/pkgs/applications/networking/lieer/default.nix
+index fc5214f0d01f..88165b91ee59 100644
+--- a/pkgs/applications/networking/lieer/default.nix
++++ b/pkgs/applications/networking/lieer/default.nix
+@@ -1,14 +1,12 @@
+-{ stdenv, fetchFromGitHub, python3Packages }:
++{ stdenv, python3Packages }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "lieer";
+-  version = "1.1";
++  version = "1.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "gauteh";
+-    repo = "lieer";
+-    rev = "v${version}";
+-    sha256 = "19jx3sm925nrzl26km1bxbp6y5gk1mzwadd79vip2jl70b3xk9f8";
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "1cz0zi85sm3ffbrfn3nap3ad9krfwb1a9apfn0cb6fp2w0kcqrda";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
