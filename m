@@ -1,15 +1,26 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hidpi: Reasonable defaults for high-density displays
-Date: Sat, 23 May 2020 16:11:34 +0000
-Message-ID: <88669.r417288035@nixpkgs.nixlore.dev>
-In-Reply-To: <88669@nixpkgs.nixlore.dev>
-References: <88669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb1: Fix for pkgsMusl
+Date: Sat, 23 May 2020 16:13:10 +0000
+Message-ID: <88692.rc429558682@nixpkgs.nixlore.dev>
+In-Reply-To: <88692.patch.18eff2d1cff3@nixpkgs.nixlore.dev>
+References: <88692@nixpkgs.nixlore.dev> <88692.patch.18eff2d1cff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669#pullrequestreview-417288035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692#discussion_r429558682
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me in general, I'd be happy to enable this on my systems.
+> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
+>  
+>    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+>  
+> -  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
+> +  configureFlags =
+> +    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
+> +    # disabling udev happens automatically. Remove `isLinux` at next big change!
+> +    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
+
+Should probably not re-add the `stdenv.isLinux` here, per the comment.
