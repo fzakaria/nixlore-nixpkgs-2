@@ -1,32 +1,38 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaru-theme: 20.04.6 -> 20.04.7
-Date: Sat, 23 May 2020 11:59:09 +0000
-Message-ID: <88678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaru-theme: 20.04.6 -> 20.04.7
+Date: Sat, 23 May 2020 11:59:10 +0000
+Message-ID: <88678.patch.438aa9edff8e@nixpkgs.nixlore.dev>
+In-Reply-To: <88678@nixpkgs.nixlore.dev>
+References: <88678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88678/commits/438aa9edff8e08ba75931356e5e40c17bff2709e
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88678
-base-commit: 3478f3e2d9715c48704f583f94d761fbc13cd3af
+ pkgs/data/themes/yaru/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
+index 665452a91d85..b63d70b3c69a 100644
+--- a/pkgs/data/themes/yaru/default.nix
++++ b/pkgs/data/themes/yaru/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaru";
+-  version = "20.04.6";
++  version = "20.04.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ubuntu";
+     repo = "yaru";
+     rev = version;
+-    sha256 = "04z16bcv1xdq4acnchd6cq9a8j46zl2bjp50cj90qmd6plpiiz50";
++    sha256 = "05fpr928kgyly7ac3zf6hfw9wqgc7fjn6980ih54iqc2qffcglsk";
+   };
+ 
+   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
