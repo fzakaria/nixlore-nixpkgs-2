@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.4.1159 -> 1.4.1231
-Date: Sat, 23 May 2020 14:07:02 +0000
-Message-ID: <88674.merged.1590242822@nixpkgs.nixlore.dev>
-In-Reply-To: <88674@nixpkgs.nixlore.dev>
-References: <88674@nixpkgs.nixlore.dev>
+Subject: Re: nftables fails to restart after libvirtd gets started
+Date: Sat, 23 May 2020 14:08:32 +0000
+Message-ID: <88643.c633060877@nixpkgs.nixlore.dev>
+In-Reply-To: <88643@nixpkgs.nixlore.dev>
+References: <88643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88674
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88643#issuecomment-633060877
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721d5dcf8951985ffd15f49d7d1d97b5aaa739fa.
+I'm still waiting for this to get merged https://github.com/NixOS/nixpkgs/pull/81172 I guess this will fix nftables+docker for me and might be related to your issue
