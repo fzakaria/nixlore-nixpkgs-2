@@ -1,19 +1,18 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yaru-theme: 20.04.6 -> 20.04.7
-Date: Sat, 23 May 2020 15:30:10 +0000
-Message-ID: <88678.r417287108@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2020 15:32:16 +0000
+Message-ID: <88678.c633077072@nixpkgs.nixlore.dev>
 In-Reply-To: <88678@nixpkgs.nixlore.dev>
 References: <88678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88678#pullrequestreview-417287108
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88678#issuecomment-633077072
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 88678` [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff looks good
-
-Reviewed-by: jD91mZM2 <jD91mZM2@users.noreply.github.com>
+  1 package built:
+- yaru-theme
