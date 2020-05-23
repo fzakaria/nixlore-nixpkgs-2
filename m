@@ -1,77 +1,43 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libva: Switch from GNU Autotools to Meson
-Date: Sat, 23 May 2020 17:00:51 +0000
-Message-ID: <88697.patch.8fadd6e4ccfc@nixpkgs.nixlore.dev>
-In-Reply-To: <88697@nixpkgs.nixlore.dev>
-References: <88697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maestral: 0.6.4 -> 1.1.0
+Date: Sat, 23 May 2020 17:23:30 +0000
+Message-ID: <88698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88697/commits/8fadd6e4ccfc1415d8ba302500b8f025a279b686
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88698
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libva/default.nix | 36 ++++++++++++--------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 86c6a88b1ef4..d0bd2ecc009b 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
--, libXext, libdrm, libXfixes, wayland, libffi, libX11
--, libGL, mesa
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, meson, pkg-config, ninja, wayland
-+, libdrm
- , minimal ? false, libva-minimal
--, buildPackages
-+, libX11, libXext, libXfixes, libffi, libGL
-+, mesa
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,24 +17,30 @@ stdenv.mkDerivation rec {
-     sha256 = "0ywasac7z3hwggj8szp83sbxi2naa0a3amblx64y7i1hyyrn0csq";
-   };
- 
-+  patches = [
-+    (fetchpatch { # meson: Allow for libdir and includedir to be absolute paths
-+      url = "https://github.com/intel/libva/commit/de902e2905abff635f3bb151718cc52caa3f669c.patch";
-+      sha256 = "1lpc8qzvsxnlsh9g0ab5lja204zxz8rr2p973pfihcw7dcxc3gia";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # Remove the execute bit from all source code files
-+    # https://github.com/intel/libva/commit/dbd2cd635f33af1422cbc2079af0a7e68671c102
-+    chmod -x va/va{,_dec_av1,_trace,_vpp}.h
-+  '';
-+
-   outputs = [ "dev" "out" ];
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
-+  nativeBuildInputs = [ meson pkg-config ninja wayland ];
- 
-   buildInputs = [ libdrm ]
-     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
-   # TODO: share libs between minimal and !minimal - perhaps just symlink them
- 
--  enableParallelBuilding = true;
--
--  configureFlags = [
--    # Add FHS paths for non-NixOS applications.
--    "--with-drivers-path=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
--    "ac_cv_path_WAYLAND_SCANNER=${buildPackages.wayland}/bin/wayland-scanner"
--  ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
--
--  installFlags = [
--    "dummy_drv_video_ladir=$(out)/lib/dri"
-+  mesonFlags = [
-+    # Add FHS paths for non-NixOS applications:
-+    "-Ddriverdir=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
-   ];
- 
-   meta = with stdenv.lib; {
+Maestral has seen a new major version released. In this release the GUI is split off into different packages (the GUI didn't work for me at all in the current nixpkgs version if I enabled the `withGUI` flag). So, I've moved the maestral base package to pythonPackages since it's imported as a library by the GUI versions. The cli-maestral is still available via `toPythonApplication`.
+
+Since the program spawns a daemon it seems to need additions to the `PYTHONPATH` to work (but there is probably a better way I don't know about).
+
+I don't have access to a Mac, so the new `maestral-cocoa` package is not packaged. It should be trivial to include in the same way. The package set attribute is the neutral `maestral-gui` to hide `maestal-qt` and `maestral-cocoa`.
+
+This PR will also fix #87315.
+
+I'm using this branch in my system configuration and it Works For Me (TM).
+
+The commits will be cleaned up before I remove the WIP part.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88698
+base-commit: 838822a2e52d8b217711b7e573c5e347139f02e7
