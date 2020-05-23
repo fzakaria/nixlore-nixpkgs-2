@@ -1,27 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: pythonPackages.virtualenv: 16.7.9 -> 20.0.21 fix #66366
-Date: Sat, 23 May 2020 08:08:18 +0000
-Message-ID: <88613.rc429525679@nixpkgs.nixlore.dev>
-In-Reply-To: <88613.rc429523916@nixpkgs.nixlore.dev>
-References: <88613@nixpkgs.nixlore.dev> <88613.rc429523916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PR to test CI error messages
+Date: Sat, 23 May 2020 08:14:55 +0000
+Message-ID: <88594.closed.1590221695@nixpkgs.nixlore.dev>
+In-Reply-To: <88594@nixpkgs.nixlore.dev>
+References: <88594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429525679
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88594
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-> @@ -1,25 +1,53 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    appdirs
-> +    distlib
-> +    filelock
-> +    six
-> +  ] ++ lib.optionals (pythonOlder "3.3") [
-> +    contextlib2
-> +  ] ++ lib.optionals (pythonOlder "3.4" && !lib.stdenv.isWindows) [
-
-changed to your suggestion in https://github.com/NixOS/nixpkgs/pull/88613/commits/bf3ca289f066e946d5d6ca1cced8bda91f5c0323
+Closed without merging.
