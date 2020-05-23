@@ -1,13 +1,13 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] WIP: pythonPackages.virtualenv: 16.7.9 -> 20.0.21 fix #66366
-Date: Sat, 23 May 2020 15:52:37 +0000
-Message-ID: <88613.rc429557214@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2020 15:55:21 +0000
+Message-ID: <88613.rc429557391@nixpkgs.nixlore.dev>
 In-Reply-To: <88613.rc429526968@nixpkgs.nixlore.dev>
 References: <88613@nixpkgs.nixlore.dev> <88613.rc429526968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429557214
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88613#discussion_r429557391
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,19 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  patches = [ ./virtualenv-change-prefix.patch ];
 
-One step forward, python3 has additional [base_exec_prefix](
-https://docs.python.org/3/library/sys.html#sys.base_exec_prefix) and [base_prefix](
-https://docs.python.org/3/library/sys.html#sys.base_prefix) attrs in `sys`. python2 does not have them. In brief explanation, they do point to the original python when in a virtual environment, and in nixos to the unwrapped python.
-```shell
-[nix-shell:~/ws/test-66366]$ python3.5 -c 'import sys; from pprint import pprint; pprint(vars(sys))' | grep prefix
- 'base_exec_prefix': '/nix/store/0df1pj661i4m292b0v82gzp0d0i8m6hf-python3-3.5.9',
- 'base_prefix': '/nix/store/0df1pj661i4m292b0v82gzp0d0i8m6hf-python3-3.5.9',
- 'exec_prefix': '/nix/store/6clz676g768xrshsrwp677nm3n49wsky-python3-3.5.9-env',
- 'prefix': '/nix/store/6clz676g768xrshsrwp677nm3n49wsky-python3-3.5.9-env',
-```
-vs.
-```shell
-[nix-shell:~/ws/test-66366]$ python2.7 -c 'import sys; from pprint import pprint; pprint(vars(sys))' | grep prefix
-'exec_prefix': '/nix/store/20kmxkqlh3556pgk3bawj7pc4ab7hkm2-python-2.7.18-env',
- 'prefix': '/nix/store/20kmxkqlh3556pgk3bawj7pc4ab7hkm2-python-2.7.18-env',
-```
+See also `pkgs/development/interpreters/python/tests.nix` for some tests regarding this behavior and `venv`.
