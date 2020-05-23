@@ -1,71 +1,72 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv crashes with scripts using luasocket
-Date: Sat, 23 May 2020 20:00:33 +0000
-Message-ID: <88584.c633128682@nixpkgs.nixlore.dev>
-In-Reply-To: <88584@nixpkgs.nixlore.dev>
-References: <88584@nixpkgs.nixlore.dev>
+Subject: nodePackages.create-react-app doesn't work
+Date: Sat, 23 May 2020 20:04:45 +0000
+Message-ID: <88712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-633128682
-X-GitHub-Login: cript0nauta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88712
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, I tend to think this is indeed an upstream issue. I tried to investigate it with gdb but I didn't manage to figure out what's going on after I run
+**Describe the bug**
+`nodePackages.create-react-app` does not successfully create an application
 
-I had the same problem with gdb. The problem was that the mpv executable is not an ELF binary, but a shell script wrapping it. I set the wrapped environment variables inside my shell:
+**To Reproduce**
+Steps to reproduce the behavior:
 
-```bash
-export LUA_CPATH='/nix/store/h39qvnwi99vc78c0dzv02ldr9lxa7nay-lua-5.2.4-env/lib/lua/5.2/?.so'${LUA_CPATH:+';'}$LUA_CPATH
-export LUA_PATH='/nix/store/h39qvnwi99vc78c0dzv02ldr9lxa7nay-lua-5.2.4-env/share/lua/5.2/?.lua'${LUA_PATH:+';'}$LUA_PATH
 ```
 
-and then ran gdb to the .mpv-wrapped, that is the actual ELF binary:
+[brian@leungbk-nixos:~]$ nix-shell -p nodePackages.create-react-app nodejs yarn
 
-```gdb
-gdb /nix/store/xgz19jvhjhlrnqnrxlv9ap3w2c0qyfhr-mpv-0.32.0/bin/.mpv-wrapped
-(gdb) r /dev/null --script=/tmp/script.lua
-Starting program: /nix/store/xgz19jvhjhlrnqnrxlv9ap3w2c0qyfhr-mpv-0.32.0/bin/.mpv-wrapped /dev/null --script=/tmp/script.lua
-[Thread debugging using libthread_db enabled]
-Using host libthread_db library "/nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libthread_db.so.1".
-[New Thread 0x7ffff0b34700 (LWP 21676)]
-[New Thread 0x7ffff0333700 (LWP 21677)]
-[New Thread 0x7fffefb32700 (LWP 21678)]
-[New Thread 0x7fffef331700 (LWP 21679)]
-[New Thread 0x7fffeeb30700 (LWP 21680)]
-[New Thread 0x7fffee32f700 (LWP 21681)]
+[nix-shell:~]$ create-react-app hello-world
 
-Thread 7 "mpv/lua script " received signal SIGSEGV, Segmentation fault.
-[Switching to Thread 0x7fffee32f700 (LWP 21681)]
-0x00007ffff15792d0 in socket_getops_byname () from /nix/store/xa0wiy8296y7hi6a45f3hzz13placplp-samba-4.12.2/lib/samba/libsamba-sockets-samba4.so
-(gdb) bt
-#0  0x00007ffff15792d0 in socket_getops_byname () from /nix/store/xa0wiy8296y7hi6a45f3hzz13placplp-samba-4.12.2/lib/samba/libsamba-sockets-samba4.so
-#1  0x00007ffff1579390 in socket_create () from /nix/store/xa0wiy8296y7hi6a45f3hzz13placplp-samba-4.12.2/lib/samba/libsamba-sockets-samba4.so
-#2  0x00007fffedb2573b in inet_trycreate () from /nix/store/h39qvnwi99vc78c0dzv02ldr9lxa7nay-lua-5.2.4-env/lib/lua/5.2/socket/core.so
-#3  0x00007fffedb264ff in tcp_create () from /nix/store/h39qvnwi99vc78c0dzv02ldr9lxa7nay-lua-5.2.4-env/lib/lua/5.2/socket/core.so
-#4  0x00007ffff4f74f6e in luaD_precall () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#5  0x00007ffff4f80c07 in luaV_execute () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#6  0x00007ffff4f75328 in luaD_call () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#7  0x00007ffff4f713db in lua_callk () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#8  0x00000000004a0391 in load_scripts ()
-#9  0x00007ffff4f74f6e in luaD_precall () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#10 0x00007ffff4f752f2 in luaD_call () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#11 0x00007ffff4f7489c in luaD_rawrunprotected () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#12 0x00007ffff4f7557f in luaD_pcall () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#13 0x00007ffff4f714a7 in lua_pcallk () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#14 0x00000000004a1980 in run_lua ()
-#15 0x00007ffff4f74f6e in luaD_precall () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#16 0x00007ffff4f752f2 in luaD_call () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#17 0x00007ffff4f7489c in luaD_rawrunprotected () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#18 0x00007ffff4f7557f in luaD_pcall () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#19 0x00007ffff4f714a7 in lua_pcallk () from /nix/store/w2bz5agszxvwcsq8qps07w4nd9vd8s6j-lua-5.2.4/lib/liblua.so.5.2
-#20 0x00000000004a1df3 in load_lua ()
-#21 0x00000000004a8cd6 in script_thread ()
-#22 0x00007ffff5ed1edd in start_thread () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libpthread.so.0
-#23 0x00007ffff4844a4f in clone () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
+Creating a new React app in /home/brian/hello-world.
+
+Installing packages. This might take a couple of minutes.
+Installing react, react-dom, and react-scripts with cra-template...
+
+yarn add v1.22.4
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+info fsevents@1.2.12: The platform "linux" is incompatible with this module.
+info "fsevents@1.2.12" is an optional dependency and failed compatibility check. Excluding it from installationinfo fsevents@2.1.2: The platform "linux" is incompatible with this module.
+info "fsevents@2.1.2" is an optional dependency and failed compatibility check. Excluding it from installation.[3/4] Linking dependencies...
+warning "react-scripts > @typescript-eslint/eslint-plugin > tsutils@3.17.1" has unmet peer dependency "typescrit@>=2.8.0 || >= 3.2.0-dev || >= 3.3.0-dev || >= 3.4.0-dev || >= 3.5.0-dev || >= 3.6.0-dev || >= 3.6.0-beta || > 3.7.0-dev || >= 3.7.0-beta".
+[4/4] Building fresh packages...
+error An unexpected error occurred: "EACCES: permission denied, open '/home/brian/hello-world/yarn.lock'".
+info If you think this is a bug, please open a bug report with the information provided in "/home/brian/hello-world/yarn-error.log".
+info Visit https://yarnpkg.com/en/docs/cli/add for documentation about this command.
+
+Aborting installation.
+  yarnpkg add --exact react react-dom react-scripts cra-template --cwd /home/brian/hello-world has failed.
+
+Deleting generated file... node_modules
+Deleting generated file... package.json
+Deleting generated file... yarn.lock
+Done.
 ```
 
-The backtrace indicates that luasocket's `inet_trycreate` function is called, and then it calls libsamba's `socket_create`. I guess that `inet_trycreate` tried to call luasocket's `socket_create` but libsmba's `socket_create` was called instead.
+**Expected behavior**
+A working application should be generated.
 
-I don't have any idea why this might be happening.
+**Screenshots**
+See above.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13-gnu, NixOS, 20.09pre226148.0f5ce2fac0c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(brian): `"nixos-20.09pre225673.8ba41a1e149"`
+ - channels(root): `"nixos-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88712
