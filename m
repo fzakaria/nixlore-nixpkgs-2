@@ -1,26 +1,31 @@
-From: "Aver1y" <Aver1y@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb1: Fix for pkgsMusl
-Date: Sat, 23 May 2020 16:41:37 +0000
-Message-ID: <88692.rc429560640@nixpkgs.nixlore.dev>
-In-Reply-To: <88692.rc429558682@nixpkgs.nixlore.dev>
-References: <88692@nixpkgs.nixlore.dev> <88692.rc429558682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlparse: 0.3.0 -> 0.3.1
+Date: Sat, 23 May 2020 16:42:10 +0000
+Message-ID: <88695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692#discussion_r429560640
-X-GitHub-Login: Aver1y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88695
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
->  
->    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
->  
-> -  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-> +  configureFlags =
-> +    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
-> +    # disabling udev happens automatically. Remove `isLinux` at next big change!
-> +    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
+###### Motivation for this change
 
-Or actually, in b3862e2 all of the logic was removed, so Darwin wouldn't use the `--disable-udev` rule, as it did before b3862e2 and 370d483.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88695
+base-commit: 29d57de30101b51b016310ee51c2c4ec762f88db
