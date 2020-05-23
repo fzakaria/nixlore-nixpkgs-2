@@ -1,15 +1,29 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nextcloud: Add davfs2 example to the VM test
-Date: Sat, 23 May 2020 23:08:32 +0000
-Message-ID: <88721.c633151983@nixpkgs.nixlore.dev>
-In-Reply-To: <88721@nixpkgs.nixlore.dev>
-References: <88721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: Return a dummy derivation on unsupported platforms
+Date: Sat, 23 May 2020 23:13:37 +0000
+Message-ID: <88727.rc429585139@nixpkgs.nixlore.dev>
+In-Reply-To: <88727.patch.ea02f3bd9e7f@nixpkgs.nixlore.dev>
+References: <88727@nixpkgs.nixlore.dev> <88727.patch.ea02f3bd9e7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88721#issuecomment-633151983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88727#discussion_r429585139
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, we can also skip the `_netdev` option, as `systemd-fstab-generator` knows `davfs` mounts are networked. Sweet :-)
+> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+> @@ -161,6 +162,18 @@ let
+> [...]
+> +    >&2 echo "There is no Slack derivation for system ${system}"
+> +    exit 1
+> +  '';
+> +
+> +in {
+> +  x86_64-darwin = darwin;
+> +  x86_64-linux = linux;
+> +}.${system} or dummyDerivation
+
+```suggestion
+}.${system} or throw "No slack derivation for ${stdenv.hostPlatform.system}"
+```
