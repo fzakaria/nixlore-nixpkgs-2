@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.geoalchemy2: 0.7.0 -> 0.8.0
-Date: Sat, 23 May 2020 11:49:45 +0000
-Message-ID: <88676.patch.42e3e7434484@nixpkgs.nixlore.dev>
-In-Reply-To: <88676@nixpkgs.nixlore.dev>
-References: <88676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxqt.lxqt-panel: 0.15.0 -> 0.15.1
+Date: Sat, 23 May 2020 11:55:59 +0000
+Message-ID: <88677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88676/commits/42e3e7434484a7702f416b50f923a35dd2426ac1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88677
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geoalchemy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/geoalchemy2/default.nix b/pkgs/development/python-modules/geoalchemy2/default.nix
-index ae2df2ce6070..e4fbb37c966e 100644
---- a/pkgs/development/python-modules/geoalchemy2/default.nix
-+++ b/pkgs/development/python-modules/geoalchemy2/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "GeoAlchemy2";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0lnmj9jky9pz227scmjxgvd8243higl24ndc0cc668mm36cnwapc";
-+    sha256 = "0kqxm9imqjbhjj5imvf2kl57di454xmnnsr3i0cs66ibq90nx5m8";
-   };
- 
-   propagatedBuildInputs = [ sqlalchemy shapely ];
+Update to version [0.15.1](https://github.com/lxqt/lxqt-panel/releases/tag/0.15.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88677
+base-commit: 0958a7bba8b581df6934721282d0adc3f0f994ba
