@@ -1,19 +1,31 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: 2.94 -> 3.00
-Date: Sat, 23 May 2020 19:59:31 +0000
-Message-ID: <88701.r417304813@nixpkgs.nixlore.dev>
-In-Reply-To: <88701@nixpkgs.nixlore.dev>
-References: <88701@nixpkgs.nixlore.dev>
+Subject: Re: How to use Pipewire to replace PulseAudio?
+Date: Sat, 23 May 2020 20:00:06 +0000
+Message-ID: <88596.c633128602@nixpkgs.nixlore.dev>
+In-Reply-To: <88596@nixpkgs.nixlore.dev>
+References: <88596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88701#pullrequestreview-417304813
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88596#issuecomment-633128602
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You can use something like
 
-Builds, runs, and functions as expected on NixOS. Did not test OSX.
+```
+stdenv.mkDerivation {
+  pname = "pipewire-libs";
+  inherit (pipewire) version src;
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+  dontBuild = true;
+
+  installPhase = ''
+    mkdir -p $out/lib
+    cp -pdv ${pipewire.lib}/lib/pipewire-*/pulse/* $out/lib
+  '';
+}
+```
+
+and include it in `systemPackages` with `lowPrio`. Though I never made a lot of progress on testing out Pipewire so can't test it.
