@@ -1,39 +1,38 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lumina.lumina-calculator: 2019-04-27 -> 1.6.0
-Date: Sat, 23 May 2020 11:20:40 +0000
-Message-ID: <88675.patch.46e5b4391672@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lumina.lumina: 1.5.0 -> 1.6.0
+Date: Sat, 23 May 2020 11:20:41 +0000
+Message-ID: <88675.patch.2dc9f2841cca@nixpkgs.nixlore.dev>
 In-Reply-To: <88675@nixpkgs.nixlore.dev>
 References: <88675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88675/commits/46e5b43916720d38a19c396dc42e041d30104df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88675/commits/2dc9f2841ccae5881481f6ddd49b0ed8ade65d0a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lumina/lumina-calculator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/lumina/lumina/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lumina/lumina-calculator/default.nix b/pkgs/desktops/lumina/lumina-calculator/default.nix
-index aa74be8d5f3b..f597087c2324 100644
---- a/pkgs/desktops/lumina/lumina-calculator/default.nix
-+++ b/pkgs/desktops/lumina/lumina-calculator/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
+index 048b559c34a0..d5bf25438902 100644
+--- a/pkgs/desktops/lumina/lumina/default.nix
++++ b/pkgs/desktops/lumina/lumina/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lumina-calculator";
--  version = "2019-04-27";
+   pname = "lumina";
+-  version = "1.5.0";
 +  version = "1.6.0";
  
    src = fetchFromGitHub {
      owner = "lumina-desktop";
      repo = pname;
--    rev = "ccb792fc713aa7163fffd37fc20c83ffe9ca7523";
--    sha256 = "0cdyz94znycsc3qxg5bmg51bwms7586d4ja1bsmj8cb9pd3lv980";
-+    rev = "v${version}";
-+    sha256 = "1238d1m0mjkwkdpgq165a4ql9aql0aji5f41rzdzny6m7ws9nm2y";
+     rev = "v${version}";
+-    sha256 = "0rj2gzifr98db7i82cg3hg7l5yfik810pjpawg6n54qbzq987z25";
++    sha256 = "0bvs12c9pkc6fnkfcr7rrxc8jfbzbslch4nlfjrzwi203fcv4avw";
    };
-   
-   sourceRoot = "source/src-qt5";
+ 
+   nativeBuildInputs = [
