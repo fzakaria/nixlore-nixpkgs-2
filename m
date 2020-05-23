@@ -1,65 +1,29 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnch: init at 2017-02-16
-Date: Sat, 23 May 2020 16:05:02 +0000
-Message-ID: <88694.patch.6cbffb93ef91@nixpkgs.nixlore.dev>
-In-Reply-To: <88694@nixpkgs.nixlore.dev>
-References: <88694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hidpi: Reasonable defaults for high-density displays
+Date: Sat, 23 May 2020 16:10:34 +0000
+Message-ID: <88669.rc429558487@nixpkgs.nixlore.dev>
+In-Reply-To: <88669.r417288035@nixpkgs.nixlore.dev>
+References: <88669@nixpkgs.nixlore.dev> <88669.r417288035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88694/commits/6cbffb93ef91a870ed64ddb292b99051bf39312d
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669#discussion_r429558487
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lnch is a small go app that launches a process and moves it out of the process
-group. It is useful to some scripts that need to launch a process without
-killing the previous one, like custom script app launchers for lightweight
-window managers.
----
- pkgs/tools/misc/lnch/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/lnch/default.nix
+> diff --git a/nixos/modules/hardware/video/high-dpi.nix b/nixos/modules/hardware/video/high-dpi.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +  options.hardware.video.high-dpi.enable = mkEnableOption "Font/DPI configuration optimized for High-DPI displays";
+> +
+> +  config = mkIf config.hardware.video.high-dpi.enable {
+> +    console.font = lib.mkDefault "latarcyrheb-sun32";
+> +
+> +    # Needed when typing in passwords for full disk encryption
+> +    console.earlySetup = mkDefault true;
+> +    boot.loader.systemd-boot.consoleMode = mkDefault "1";
 
-diff --git a/pkgs/tools/misc/lnch/default.nix b/pkgs/tools/misc/lnch/default.nix
-new file mode 100644
-index 000000000000..56372f5c0274
---- /dev/null
-+++ b/pkgs/tools/misc/lnch/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, buildGoPackage }:
-+
-+buildGoPackage rec {
-+  pname = "lnch";
-+  version = "2017-02-16";
-+
-+  goPackagePath = "github.com/oem/${pname}";
-+
-+  src = fetchFromGitHub {
-+    owner = "oem";
-+    repo = pname;
-+    rev = "f24eed5392f01d2c8a9cfe9cdf70dcfbbf4b6b36";
-+    sha256 = "0skzrjnbxq1yj7y64cq7angp4wqnrgw1xp9v8vw9zp8f8zwmpy0y";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/mitchellh/gox";
-+    description = "A small go app that launches a process and moves it out of the process group";
-+    platforms = platforms.all;
-+    license = licenses.publicDomain; # really I don't know
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6cd401b320a..bbe30905f76f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4648,6 +4648,8 @@ in
- 
-   lnav = callPackage ../tools/misc/lnav { };
- 
-+  lnch = callPackage ../tools/misc/lnch { };
-+
-   loadlibrary = callPackage ../tools/misc/loadlibrary { };
- 
-   loc = callPackage ../development/misc/loc { };
+I tried this on a Huawei MateBook X Pro 2018. Unfortunately it resulted in a small bootloader interface centred in the middle of the screen rather than stretching to fill the entire thing, but the default isn't great either; hopefully this will help on some hardware.
+
+I have a minor worry that if changing this from the default of `"keep"` ends up changing the actual display resolution, it'll counteract the general ecosystem efforts towards keeping the native display mode throughout the boot process to achieve a flicker-free boot (see e.g. [Fedora Project Wiki](https://fedoraproject.org/wiki/Changes/FlickerFreeBoot), [Gentoo Wiki](https://wiki.gentoo.org/wiki/Flicker_Free_Boot)). Hopefully since this is an emulated text mode, it'll just be drawn on top of the native panel resolution, but it'd be good to know if there's any visible flicker/mode change delay on firmware that actually supports this mode properly.
