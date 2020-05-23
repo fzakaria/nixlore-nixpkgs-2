@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.mpv: 0.4.5 -> 0.4.6
-Date: Sat, 23 May 2020 18:59:38 +0000
-Message-ID: <88704.patch.ebd51fca0b30@nixpkgs.nixlore.dev>
-In-Reply-To: <88704@nixpkgs.nixlore.dev>
-References: <88704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: 2.94 -> 3.00
+Date: Sat, 23 May 2020 19:01:59 +0000
+Message-ID: <88701.rc429570215@nixpkgs.nixlore.dev>
+In-Reply-To: <88701.patch.83018f4fc6c4@nixpkgs.nixlore.dev>
+References: <88701@nixpkgs.nixlore.dev> <88701.patch.83018f4fc6c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88704/commits/ebd51fca0b30ed274b26c8431fc9d8556aada4f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88701#discussion_r429570215
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+> @@ -1,47 +1,81 @@
+> [...]
+> +    libevent
+> +    zlib
+> +    pcre
+> +  ]
+> +  ++ lib.optionals enableQt [ qt5.qttools qt5.qtbase ]
+> +  ++ lib.optionals enableGTK3 [ gnome3.gtk xorg.libpthreadstubs ]
+> +  ++ lib.optionals enableSystemd [ systemd ]
+> +  ++ lib.optionals stdenv.isLinux [ inotify-tools systemd ]
 
-diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
-index a74150f971b0..e79f16b1c3b7 100644
---- a/pkgs/development/python-modules/mpv/default.nix
-+++ b/pkgs/development/python-modules/mpv/default.nix
-@@ -4,14 +4,14 @@
- 
- buildPythonPackage rec {
-   pname = "mpv";
--  version = "0.4.5";
-+  version = "0.4.6";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "jaseg";
-     repo = "python-mpv";
-     rev = "v${version}";
--    sha256 = "1y80c2k4s42lzvm5dz8wi186i7rsn1vs1wn30hp6v6vs62fb91fi";
-+    sha256 = "1fh0fdv0k2yz7l6a62hf2svpgz34dzn84sh8fnv2x7wrkwd6r8qn";
-   };
- 
-   buildInputs = [ mpv ];
+Now you have `systemd` as a dependency unconditionally (on Linux, at least). It would probably suffice/be better to place an `assert` that only allows `enableSystemd` on Linux.
+
+EDIT: While we're on the topic of asserts, would enabling both GTK and Qt cause problems? If so, that should also be an `assert`, IMO.
+
+```suggestion
+  ++ lib.optionals stdenv.isLinux [ inotify-tools ]
+```
