@@ -1,17 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-go: fix executable name
-Date: Sat, 23 May 2020 23:18:34 +0000
-Message-ID: <88610.c633152844@nixpkgs.nixlore.dev>
-In-Reply-To: <88610@nixpkgs.nixlore.dev>
-References: <88610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nextcloud: Add davfs2 example to the VM test
+Date: Sat, 23 May 2020 23:20:21 +0000
+Message-ID: <88721.merged.1590276021@nixpkgs.nixlore.dev>
+In-Reply-To: <88721@nixpkgs.nixlore.dev>
+References: <88721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88610#issuecomment-633152844
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88721
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fair enough. Done in [404041b](https://github.com/NixOS/nixpkgs/commit/404041b20b4db2c176de8db86cabebe4a9d6b10c).
-
-That commit does not look good. Now the binary is called wireguard but you have a symlink for the real name? That's bonkers. Call it wireguard-go, get rid of the binary called wireguard, and call it a day.
+Merged into master as 946f7d178ca7f6621474a8d9192e67015ab4388a.
