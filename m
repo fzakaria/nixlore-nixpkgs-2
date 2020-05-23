@@ -1,17 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv crashes with scripts using luasocket
-Date: Sat, 23 May 2020 21:57:21 +0000
-Message-ID: <88584.c633145764@nixpkgs.nixlore.dev>
-In-Reply-To: <88584@nixpkgs.nixlore.dev>
-References: <88584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: format arguments and inputs
+Date: Sat, 23 May 2020 21:58:53 +0000
+Message-ID: <88693.c633145891@nixpkgs.nixlore.dev>
+In-Reply-To: <88693@nixpkgs.nixlore.dev>
+References: <88693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88584#issuecomment-633145764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88693#issuecomment-633145891
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well done on getting that stack trace :+1:, I thought I managed to run gdb on the unwrapped executable but I guess I was wrong...
+> Can the individual groups be sorted alphabetically? Or do you want to do that in a followup PR that will do a rebuild?
 
-@cript0nauta I think this should be reported upstream.
+No need for that, as many of the deps will be replaced and/or cleaned in a future PR and there they'll be grouped by a the purpose with even better comments then there are now.
