@@ -1,34 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/hidpi: Reasonable defaults for high-density displays
-Date: Sat, 23 May 2020 08:46:22 +0000
-Message-ID: <88669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos-generate-config: enable hidpi module for displays
+Date: Sat, 23 May 2020 08:46:23 +0000
+Message-ID: <88669.patch.435340ed58ac@nixpkgs.nixlore.dev>
+In-Reply-To: <88669@nixpkgs.nixlore.dev>
+References: <88669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669/commits/435340ed58ac802e53e0651b060123f73c769863
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a smaller subset of https://github.com/NixOS/nixpkgs/pull/87730
-It does not contain any x11 settings yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88669
-base-commit: d8b6e82126b41b13cbead7959f741320a00fe237
+ nixos/modules/installer/tools/nixos-generate-config.pl | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 422c405054d5..88b6b05823cf 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -497,8 +497,8 @@ if (-f $fb_modes_file && -r $fb_modes_file) {
+     $modes =~ m/([0-9]+)x([0-9]+)/;
+     my $console_width = $1, my $console_height = $2;
+     if ($console_width > 1920) {
+-        push @attrs, "# High-DPI console";
+-        push @attrs, 'console.font = lib.mkDefault "${pkgs.terminus_font}/share/consolefonts/ter-u28n.psf.gz";';
++        push @attrs, "# high-resolution display";
++        push @attrs, 'hardware.video.hidpi.enable = lib.mkDefault true;';
+     }
+ }
+ 
