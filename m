@@ -1,26 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb1: Fix for pkgsMusl
-Date: Sat, 23 May 2020 16:25:40 +0000
-Message-ID: <88692.rc429559530@nixpkgs.nixlore.dev>
-In-Reply-To: <88692.rc429558682@nixpkgs.nixlore.dev>
-References: <88692@nixpkgs.nixlore.dev> <88692.rc429558682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hidpi: Reasonable defaults for high-density displays
+Date: Sat, 23 May 2020 16:30:54 +0000
+Message-ID: <88669.rc429559891@nixpkgs.nixlore.dev>
+In-Reply-To: <88669@nixpkgs.nixlore.dev>
+References: <88669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88692#discussion_r429559530
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669#discussion_r429559891
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
->  
->    NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
->  
-> -  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-> +  configureFlags =
-> +    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
-> +    # disabling udev happens automatically. Remove `isLinux` at next big change!
-> +    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
+> diff --git a/nixos/modules/hardware/video/high-dpi.nix b/nixos/modules/hardware/video/high-dpi.nix
+> @@ -0,0 +1,16 @@
+> +{ lib, pkgs, config, ...}:
+> +with lib;
+> +
+> +{
+> +  options.hardware.video.high-dpi.enable = mkEnableOption "Font/DPI configuration optimized for High-DPI displays";
+> +
+> +  config = mkIf config.hardware.video.high-dpi.enable {
+> +    console.font = lib.mkDefault "latarcyrheb-sun32";
 
-In other words, the big change already accidentally(?) happened :)
+Could we use terminus here? It actually makes use of the additional pixels rather than taking a smaller font and naively scaling it up, which is nicer to use and also makes a better first impression.
