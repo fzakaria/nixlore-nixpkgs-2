@@ -1,36 +1,70 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.2.7 -> 0.4.3.5
-Date: Sun, 24 May 2020 14:58:44 +0000
-Message-ID: <88780.patch.906323f0de2f@nixpkgs.nixlore.dev>
-In-Reply-To: <88780@nixpkgs.nixlore.dev>
-References: <88780@nixpkgs.nixlore.dev>
+Subject: Sidequest No GSettings schemas
+Date: Sun, 24 May 2020 15:05:22 +0000
+Message-ID: <88781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88780/commits/906323f0de2fd286482bcb528d73b7c56924fe24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88781
+X-GitHub-Login: NicolasGuilloux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When I go in the "Install APK file from folder" tab on KDE, I get the following critical error and have SideQuest crashed. I tried on another desktop with the same configuration except Gnome installed on it and it works perfectly.
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index e6cd74eda4b1..1e033fa31cee 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.2.7";
-+  version = "0.4.3.5";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "0v82ngwwmmcb7i9563bgsmrjy6xp83xyhqhaljygd0pkvlsxi886";
-+    sha256 = "0s6qspi102drn1nk3gfxs51x992xarc44gkfsi8y3l48wr50wsk1";
-   };
- 
-   outputs = [ "out" "geoip" ];
+I use the 20.03 channel to install SideQuest
+
+```sh
+(sidequest:5848): GLib-GIO-ERROR **: 16:43:17.961: No GSettings schemas are installed on the system
+ ```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use KDE plasma desktop environment
+2. Start SideQuest
+3. Click on the "Install APK file from folder" tab
+
+**Expected behavior**
+Should display a dialog to pick a file
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+![image](https://user-images.githubusercontent.com/4090627/82757177-037ccd80-9ddf-11ea-93d5-648b5bde41d4.png)
+![image](https://user-images.githubusercontent.com/4090627/82757194-15f70700-9ddf-11ea-93be-badba1172887.png)
+
+
+**Additional context**
+I installed SideQuest using Home Manager from the main nixos configuration.
+
+```nix
+{ config, lib, pkgs, ... }:
+{
+	home-manager.users.nover = {
+		# Packages
+		home.packages = with pkgs; [
+			sidequest
+			discord
+			simplenote
+			steam
+			minecraft
+		];
+	};
+}
+```
+
+**Notify maintainers**
+@joepie91 @rvolosatovs 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.41, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(nover): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - channels(root): `"nixos-20.03.1950.48723f48ab9, home-manager-20.03, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88781
