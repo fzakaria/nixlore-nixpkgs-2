@@ -1,22 +1,36 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: extend python test with site-packages import
-Date: Sun, 24 May 2020 16:37:14 +0000
-Message-ID: <88787.rc429653810@nixpkgs.nixlore.dev>
-In-Reply-To: <88787.rc429651145@nixpkgs.nixlore.dev>
-References: <88787@nixpkgs.nixlore.dev> <88787.rc429651145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/lumina: use xsession provided
+Date: Sun, 24 May 2020 16:46:47 +0000
+Message-ID: <88791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88787#discussion_r429653810
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88791
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests/test_python.py b/pkgs/development/interpreters/python/tests/test_python.py
-> @@ -46,6 +46,12 @@ def test_base_prefix(self):
->      def test_python_version(self):
->          self.assertTrue(platform.python_version().startswith(PYTHON_VERSION))
->  
-> +    @unittest.skipIf(IS_NIXENV and IS_VENV, "TODO: Import from site-package does not work in nixenv-venv.")
+###### Motivation for this change
 
-At least `virtualenv` does have the option `--system-site-packages` from which i would expect that this is indeed possible.
+- lumina.lumina: format with nixpkgs-fmt and sort dependence list
+- lumina.lumina: fix desktop files
+- lumina.lumina: desktop-file-utils is not needed
+- nixos/lumina: use xsession provided
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88791
+base-commit: fe3e52c29154d8b8549f58dbd296ba373b7b803d
