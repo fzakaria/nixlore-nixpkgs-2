@@ -1,37 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.zeroconf: 0.26.0 -> 0.26.1
-Date: Sun, 24 May 2020 03:01:18 +0000
-Message-ID: <88740.patch.601f963affba@nixpkgs.nixlore.dev>
-In-Reply-To: <88740@nixpkgs.nixlore.dev>
-References: <88740@nixpkgs.nixlore.dev>
+Subject: nodePackages.swagger doesn't work
+Date: Sun, 24 May 2020 03:09:49 +0000
+Message-ID: <88741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88740/commits/601f963affba339d631ac73f2e1eb543d6ee4044
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88741
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+`nodePackages.swagger` doesn't create an application
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 0985da208024..d293ae449c1d 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.26.0";
-+  version = "0.26.1";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "029wxa50dwf4hsi7w0d8wmywh125aaaa7l4g024z1cyi511iy5h1";
-+    sha256 = "09rvliph7phvgzwmmdv1kwcp3andpiiqfpkrwq1vkxvwqa3mgwji";
-   };
- 
-   propagatedBuildInputs = [ ifaddr ]
+**To Reproduce**
+Steps to reproduce the behavior:
+
+```
+[brian@leungbk-nixos:~]$ nix-shell -p nodePackages.swagger nodejs
+
+[nix-shell:~]$ swagger project create hello-world
+? Framework? connect
+
+/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:756
+      throw new YAMLException('unacceptable kind of an object to dump ' + type);
+      ^
+YAMLException: unacceptable kind of an object to dump [object Error]
+    at writeNode (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:756:13)
+    at writeBlockSequence (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:521:9)
+    at writeNode (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:740:9)
+    at dump (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:817:7)
+    at Object.safeDump (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/node_modules/js-yaml/lib/js-yaml/dumper.js:823:10)
+    at print (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/lib/util/cli.js:100:22)
+    at printAndExit (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/lib/util/cli.js:85:5)
+    at cb (/nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/lib/util/cli.js:155:5)
+    at /nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/lib/commands/project/project.js:105:25
+    at /nix/store/5r6ai2w3mjfz4a43yagh1vr2rzb4ayqw-node_swagger-0.7.5/lib/node_modules/swagger/lib/commands/project/project.js:330:23
+```
+
+
+**Expected behavior**
+Generate an app
+
+**Notify maintainers**
+@adisbladis
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.13-gnu, NixOS, 20.09pre226148.0f5ce2fac0c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(brian): `"nixos-20.09pre225673.8ba41a1e149"`
+ - channels(root): `"nixos-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/88741
