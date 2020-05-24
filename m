@@ -1,22 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: extend python test with site-packages import
-Date: Sun, 24 May 2020 16:26:41 +0000
-Message-ID: <88787.rc429652982@nixpkgs.nixlore.dev>
-In-Reply-To: <88787.rc429651145@nixpkgs.nixlore.dev>
-References: <88787@nixpkgs.nixlore.dev> <88787.rc429651145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 24 May 2020 16:28:55 +0000
+Message-ID: <88767.rc429653150@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429632333@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429632333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88787#discussion_r429652982
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429653150
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests/test_python.py b/pkgs/development/interpreters/python/tests/test_python.py
-> @@ -46,6 +46,12 @@ def test_base_prefix(self):
->      def test_python_version(self):
->          self.assertTrue(platform.python_version().startswith(PYTHON_VERSION))
->  
-> +    @unittest.skipIf(IS_NIXENV and IS_VENV, "TODO: Import from site-package does not work in nixenv-venv.")
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +    domain = "gitlab.gnome.org";
+> +    owner = "GNOME";
+> +    repo = "libgnome-volume-control";
+> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
+> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
+> +  };
+> +
+> +  osk_desktop = writeText "sm.puri.OSK0.desktop" ''
 
-And on another thought, it just feels wrong if `venv` or `virtualenv` is present and usable in `python.withPackages` but one can not access the site-packages.
+Let's carry this discussion over to https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429638492.
