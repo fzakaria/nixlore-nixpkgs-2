@@ -1,95 +1,85 @@
 From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] feedbackd: init at v0.0.0+git20200420
-Date: Sun, 24 May 2020 10:51:36 +0000
-Message-ID: <88767.patch.7da854cc91ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] libcroco: init at 0.6.13
+Date: Sun, 24 May 2020 10:51:37 +0000
+Message-ID: <88767.patch.48c39957f407@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/7da854cc91ed78f69d27f1e5737c8bdae97a87b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/48c39957f407bd51b3eb6c2b782f5f78fa6206e6
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/feedbackd/default.nix | 56 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/misc/feedbackd/default.nix
+ .../libraries/libcroco/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 -
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libcroco/default.nix
 
-diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
 new file mode 100644
-index 000000000000..25d26a8056e9
+index 000000000000..c6f6e350c9f6
 --- /dev/null
-+++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -0,0 +1,56 @@
-+{ stdenv
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkgconfig
-+, cmake
-+, wrapGAppsHook
-+, glib
-+, gsound
-+, libgudev
-+, json-glib
-+, vala
-+, gobject-introspection
-+}:
++++ b/pkgs/development/libraries/libcroco/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, pkgconfig, libxml2, glib, gnome3 }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "feedbackd";
-+  version = "v0.0.0+git20200420";
++  pname = "libcroco";
++  version = "0.6.13";
 +
-+  src = fetchFromGitLab {
-+    domain = "source.puri.sm";
-+    owner = "Librem5";
-+    repo = pname;
-+    rev = "fd5e63c0a0c1b9296249d517c6849402a3a3ca10";
-+    sha256 = "0glzc284wbvwvax52lp6sqr4whhpbqrkn8isidlqz1yrag3phfv9";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1m110rbj5d2raxcdp4iz0qp172284945awrsbdlq99ksmqsc4zkn";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    meson
-+    ninja
-+    pkgconfig
-+    wrapGAppsHook
-+  ];
++  outputs = [ "out" "dev" ];
++  outputBin = "dev";
 +
-+  buildInputs = [
-+    glib
-+    gsound
-+    libgudev
-+    json-glib
-+    vala
-+    gobject-introspection
-+  ];
++  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
 +
-+  configurePhase = "meson build --prefix=$out";
-+  buildPhase = "ninja -C build";
-+  installPhase = "ninja -C build install";
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libxml2 glib ];
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
 +
 +  meta = with stdenv.lib; {
-+    description = "A daemon to provide haptic (and later more) feedback on events";
-+    homepage = https://source.puri.sm/Librem5/feedbackd;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ masipcat ];
-+    platforms = platforms.linux;
++    description = "GNOME CSS2 parsing and manipulation toolkit";
++    homepage = https://gitlab.gnome.org/GNOME/libcroco;
++    license = licenses.lgpl2;
++    platforms = platforms.unix;
 +  };
 +}
++
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1ef754ccba00..4cfd59f4ccf5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -229,7 +229,6 @@ mapAliases ({
+   libcanberra_gtk3 = libcanberra-gtk3; # added 2018-02-25
+   libcap_manpages = libcap.doc; # added 2016-04-29
+   libcap_pam = if stdenv.isLinux then libcap.pam else null; # added 2016-04-29
+-  libcroco = throw "libcroco has been removed as it's no longer used in any derivations."; # added 2020-03-04
+   libindicate = throw "libindacate has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
+   libindicate-gtk3 = throw "libindacate-gtk2 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
+   libindicate-gtk2 = throw "libindacate-gtk3 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a2e3a2cf4c9..d8ce93d9088b 100644
+index d8ce93d9088b..9c4729c9eae8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10398,6 +10398,8 @@ in
+@@ -4611,6 +4611,8 @@ in
  
-   fedpkg = pythonPackages.callPackage ../development/tools/fedpkg { };
+   libcoap = callPackage ../applications/networking/libcoap {};
  
-+  feedbackd = callPackage ../applications/misc/feedbackd { };
++  libcroco = callPackage ../development/libraries/libcroco { };
 +
-   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
-   flex = callPackage ../development/tools/parsing/flex { };
+   libcryptui = callPackage ../development/libraries/libcryptui { };
  
+   libsmi = callPackage ../development/libraries/libsmi { };
