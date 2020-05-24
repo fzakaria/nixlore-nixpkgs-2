@@ -1,27 +1,32 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 15:25:18 +0000
-Message-ID: <88767.rc429647697@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429634890@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429634890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdcat: 0.17.0 -> 0.17.1
+Date: Sun, 24 May 2020 15:26:07 +0000
+Message-ID: <88782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429647697
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88782
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  pname = "phoc";
-> +  version = "0.1.7";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "source.puri.sm";
-> +    owner = "Librem5";
-> +    repo = pname;
-> +    rev = "3d68b091d0075bd549f6fbb84d6c152f01a2354e";
+###### Motivation for this change
+Update to newest version of mdcat.
 
-done!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88782
+base-commit: 919b0554e0bbe0a856f0d2f76d8eb27ea17ab622
