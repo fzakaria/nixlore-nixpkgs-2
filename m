@@ -1,27 +1,17 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 12:48:10 +0000
-Message-ID: <88767.rc429633235@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429626163@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429626163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lieer: 1.1 -> 1.2
+Date: Sun, 24 May 2020 12:56:52 +0000
+Message-ID: <88683.c633227170@nixpkgs.nixlore.dev>
+In-Reply-To: <88683@nixpkgs.nixlore.dev>
+References: <88683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429633235
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88683#issuecomment-633227170
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    gtk3
-> +    gnome3.gnome-desktop
-> +    gnome3.mutter
-> +    wayland
-> +    wlroots
-> +  ];
-> +
-> +  NIX_CFLAGS_COMPILE = "-I${libdrm.dev}/include/libdrm/";
+Updated to fetch the sources from PyPI, as they're published now too (https://github.com/gauteh/lieer/pull/138#issuecomment-633183424).
 
-I don't know what do you mean. Can you give me an example?
+@kirelagin, can you take a look?
