@@ -1,33 +1,41 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipit: enable appindicator support
-Date: Sun, 24 May 2020 15:40:24 +0000
-Message-ID: <88786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipit: enable appindicator support
+Date: Sun, 24 May 2020 15:40:25 +0000
+Message-ID: <88786.patch.65c9bb252dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <88786@nixpkgs.nixlore.dev>
+References: <88786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88786/commits/65c9bb252dcfab942fb52038dd0f514479177d4a
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Makes libayatana-appindicator available to clipit. This pull request depends on #88783.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88786
-base-commit: 546eb60a1041c5ac6228afcad1f98ea3354aafe6
+ pkgs/applications/misc/clipit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/clipit/default.nix b/pkgs/applications/misc/clipit/default.nix
+index 02207fb95806..cc6d7d29fcd4 100644
+--- a/pkgs/applications/misc/clipit/default.nix
++++ b/pkgs/applications/misc/clipit/default.nix
+@@ -1,6 +1,6 @@
+ { fetchFromGitHub, fetchpatch, stdenv
+ , autoreconfHook, intltool, pkgconfig
+-, gtk3, xdotool, which, wrapGAppsHook }:
++, gtk3, libayatana-appindicator, xdotool, which, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clipit";
+@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ pkgconfig wrapGAppsHook autoreconfHook intltool ];
+-  configureFlags = [ "--with-gtk3" ];
+-  buildInputs = [ gtk3 ];
++  configureFlags = [ "--with-gtk3" "--enable-appindicator=yes" ];
++  buildInputs = [ gtk3 libayatana-appindicator ];
+ 
+   gappsWrapperArgs = [
+     "--prefix" "PATH" ":" "${stdenv.lib.makeBinPath [ xdotool which ]}"
