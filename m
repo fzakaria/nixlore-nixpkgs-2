@@ -1,77 +1,90 @@
 From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libayatana-indicator: init at 0.6.3
-Date: Sun, 24 May 2020 15:35:32 +0000
-Message-ID: <88783.patch.628c8ddc909e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libayatana-appindicator: init at 0.5.4
+Date: Sun, 24 May 2020 15:35:33 +0000
+Message-ID: <88783.patch.0f5317a7e0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <88783@nixpkgs.nixlore.dev>
 References: <88783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88783/commits/628c8ddc909e19b64a52c6f6e7a84ba7680217c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88783/commits/0f5317a7e0d26e39546f26693f0d83e3a82f4e71
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libayatana-indicator/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/libayatana-indicator/default.nix
+ .../libayatana-appindicator/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/libayatana-appindicator/default.nix
 
-diff --git a/pkgs/development/libraries/libayatana-indicator/default.nix b/pkgs/development/libraries/libayatana-indicator/default.nix
+diff --git a/pkgs/development/libraries/libayatana-appindicator/default.nix b/pkgs/development/libraries/libayatana-appindicator/default.nix
 new file mode 100644
-index 000000000000..778e06aa95ce
+index 000000000000..84ecbc81ca57
 --- /dev/null
-+++ b/pkgs/development/libraries/libayatana-indicator/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/libraries/libayatana-appindicator/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv, fetchFromGitHub, lib
-+, pkgconfig, autoreconfHook
++, pkgconfig, autoreconfHook , gtk-doc
 +, gtkVersion ? "3"
-+, gtk2
-+, gtk3
-+, ayatana-ido
++, gtk2, libayatana-indicator-gtk2, libdbusmenu-gtk2
++, gtk3, libayatana-indicator-gtk3, libdbusmenu-gtk3
++, dbus-glib, python2, python2Packages
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libayatana-indicator-gtk${gtkVersion}";
-+  version = "0.6.3";
++  pname = "libayatana-appindicator-gtk${gtkVersion}";
++  version = "0.5.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "AyatanaIndicators";
-+    repo = "libayatana-indicator";
++    repo = "libayatana-appindicator";
 +    rev = version;
-+    sha256 = "1q9wmaw6pckwyrv0s7wkqzm1yrk031pbz4xbr8cwn75ixqyfcb28";
++    sha256 = "0bqjqb7gabdk7mifk8azi630qw39z978f973fx2ylgdgr4a66j1v";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  patchPhase = ''
++    substituteInPlace configure.ac \
++      --replace "codegendir pygtk-2.0" "codegendir pygobject-2.0"
++  '';
 +
-+  buildInputs = [ ayatana-ido ]
-+    ++ lib.lists.optionals (gtkVersion == "2") [ gtk2 ]
-+    ++ lib.lists.optionals (gtkVersion == "3") [ gtk3 ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook gtk-doc ];
++
++  buildInputs = [ dbus-glib python2 python2Packages.pygtk ]
++    ++ lib.lists.optional (gtkVersion == "2") libayatana-indicator-gtk2
++    ++ lib.lists.optional (gtkVersion == "3") libayatana-indicator-gtk3;
++
++  propagatedBuildInputs =
++    lib.lists.optionals (gtkVersion == "2") [ gtk2 libdbusmenu-gtk2 ]
++    ++ lib.lists.optionals (gtkVersion == "3") [ gtk3 libdbusmenu-gtk3 ];
++
++  preAutoreconf = ''
++    gtkdocize
++  '';
 +
 +  configureFlags = [ "--with-gtk=${gtkVersion}" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Ayatana Indicators Shared Library";
-+    homepage = "https://github.com/AyatanaIndicators/libayatana-indicator";
-+    changelog = "https://github.com/AyatanaIndicators/libayatana-indicator/blob/${version}/ChangeLog";
-+    license = licenses.gpl3;
++    description = "Ayatana Application Indicators Shared Library";
++    homepage = "https://github.com/AyatanaIndicators/libayatana-appindicator";
++    changelog = "https://github.com/AyatanaIndicators/libayatana-appindicator/blob/${version}/ChangeLog";
++    license = [ licenses.gpl3 licenses.lgpl21 ];
 +    maintainers = [ maintainers.nickhu ];
 +    platforms = platforms.x86_64;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8dc5b4e71e3c..cc5d394338d7 100644
+index cc5d394338d7..c37efb78d570 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13010,6 +13010,10 @@ in
-   libindicator-gtk3 = libindicator.override { gtkVersion = "3"; };
-   libindicator = callPackage ../development/libraries/libindicator { };
+@@ -12575,6 +12575,10 @@ in
+   libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
+   libappindicator = callPackage ../development/libraries/libappindicator { };
  
-+  libayatana-indicator-gtk2 = libayatana-indicator.override { gtkVersion = "2"; };
-+  libayatana-indicator-gtk3 = libayatana-indicator.override { gtkVersion = "3"; };
-+  libayatana-indicator = callPackage ../development/libraries/libayatana-indicator { };
++  libayatana-appindicator-gtk2 = libayatana-appindicator.override { gtkVersion = "2"; };
++  libayatana-appindicator-gtk3 = libayatana-appindicator.override { gtkVersion = "3"; };
++  libayatana-appindicator = callPackage ../development/libraries/libayatana-appindicator { };
 +
-   libinotify-kqueue = callPackage ../development/libraries/libinotify-kqueue { };
+   libarchive = callPackage ../development/libraries/libarchive { };
  
-   libiodbc = callPackage ../development/libraries/libiodbc {
+   libasr = callPackage ../development/libraries/libasr { };
