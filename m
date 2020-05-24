@@ -1,25 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.x11.videoDrivers: Don't include vmware driver on non-x86 platforms
-Date: Sun, 24 May 2020 11:17:32 +0000
-Message-ID: <88718.rc429625614@nixpkgs.nixlore.dev>
-In-Reply-To: <88718.rc429602022@nixpkgs.nixlore.dev>
-References: <88718@nixpkgs.nixlore.dev> <88718.rc429602022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 24 May 2020 11:19:20 +0000
+Message-ID: <88767.c633215841@nixpkgs.nixlore.dev>
+In-Reply-To: <88767@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88718#discussion_r429625614
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#issuecomment-633215841
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -246,7 +246,11 @@ in
->        videoDrivers = mkOption {
->          type = types.listOf types.str;
->          # !!! We'd like "nv" here, but it segfaults the X server.
-> -        default = [ "radeon" "cirrus" "vesa" "vmware" "modesetting" ];
-> +        default =
-> +          [ "radeon" "cirrus" "vesa" ]
-> +          ++ lib.optional (pkgs.stdenv.hostPlatform.isx86_32 || pkgs.stdenv.hostPlatform.isx86_64) "vmware"
-
-I went for the better option of check `meta` on the driver derivation.
+Please change the commit message of the last commit to `maintainers: add masipcat`
