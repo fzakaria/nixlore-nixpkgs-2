@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 14:21:40 +0000
-Message-ID: <88767.rc429641784@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429635397@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429635397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.x11.videoDrivers: Don't include vmware driver on non-x86 platforms
+Date: Sun, 24 May 2020 14:26:33 +0000
+Message-ID: <88718.c633239105@nixpkgs.nixlore.dev>
+In-Reply-To: <88718@nixpkgs.nixlore.dev>
+References: <88718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429641784
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88718#issuecomment-633239105
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    glib.dev
-> +    gtk3.dev
-> +    gnome3.gnome-desktop
-> +    wayland
-> +    wayland-protocols
-> +    libcroco
-
-Cool. Please report this/open an upstream MR.
+I've opted to simply remove `vmware` from the default drivers, there is a vmware guest module that sets this driver and it doesn't make sense to have it in the defaults list.
