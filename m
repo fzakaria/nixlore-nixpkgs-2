@@ -1,33 +1,50 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python: fix virtualenv with Python 2.
-Date: Sun, 24 May 2020 07:38:37 +0000
-Message-ID: <88756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Python tests: fix use of is_virtualenv
+Date: Sun, 24 May 2020 07:38:38 +0000
+Message-ID: <88756.patch.7562122cf536@nixpkgs.nixlore.dev>
+In-Reply-To: <88756@nixpkgs.nixlore.dev>
+References: <88756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756/commits/7562122cf536d2a3896bffdfdda43dc786bb247d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @calbrecht
-
+Too many tests set it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88756
-base-commit: d5782486111f3ed319b53d13240fb2b51088146e
+ pkgs/development/interpreters/python/tests.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+index 6c4a6ae8e21c..35da373e79c5 100644
+--- a/pkgs/development/interpreters/python/tests.nix
++++ b/pkgs/development/interpreters/python/tests.nix
+@@ -39,7 +39,7 @@ let
+       interpreter = env.interpreter;
+       is_venv = "False";
+       is_nixenv = "True";
+-      is_virtualenv = "True";
++      is_virtualenv = "False";
+     };
+   } // lib.optionalAttrs (python.isPy3k && (!python.isPyPy)) rec {
+     # Venv built using plain Python
+@@ -52,7 +52,7 @@ let
+       interpreter = "${env}/bin/${python.executable}";
+       is_venv = "True";
+       is_nixenv = "False";
+-      is_virtualenv = "True";
++      is_virtualenv = "False";
+     };
+ 
+   } // lib.optionalAttrs (python.pythonAtLeast "3.8") {
+@@ -66,7 +66,7 @@ let
+       interpreter = "${env}/bin/${pythonEnv.executable}";
+       is_venv = "True";
+       is_nixenv = "True";
+-      is_virtualenv = "True";
++      is_virtualenv = "False";
+     };
+   };
+ 
