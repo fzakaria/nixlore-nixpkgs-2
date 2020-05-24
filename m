@@ -1,30 +1,38 @@
 From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] removed unneeded pam rule
-Date: Sun, 24 May 2020 10:52:05 +0000
-Message-ID: <88767.patch.dd8182839424@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] Removed glib from squeekboard
+Date: Sun, 24 May 2020 10:52:06 +0000
+Message-ID: <88767.patch.8a98331aa8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/dd8182839424ecadb18d6f516439d535870a97c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/8a98331aa8dc386632461107549a9348afcc4f16
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/phosh-ui.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/misc/squeekboard/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/phosh-ui.nix b/nixos/modules/programs/phosh-ui.nix
-index 9e4c458a81ec..f186d17747d0 100644
---- a/nixos/modules/programs/phosh-ui.nix
-+++ b/nixos/modules/programs/phosh-ui.nix
-@@ -47,7 +47,6 @@ in
-         auth    required        pam_succeed_if.so user != root quiet_success
-         auth    required        pam_securetty.so
-         auth    requisite       pam_nologin.so
--        auth    optional        ${pkgs.gnome3.gnome_keyring}/lib/security/pam_gnome_keyring.so
-       '';
-     };
+diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+index a60d289d20be..b27e0550b72f 100644
+--- a/pkgs/applications/misc/squeekboard/default.nix
++++ b/pkgs/applications/misc/squeekboard/default.nix
+@@ -51,14 +51,12 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+     rustc
+     cargo
+-    glib.dev
+-    gtk3.dev
++    gtk3
+     wayland
+     makeWrapper
+   ];
  
+   buildInputs = [
+-    glib
+     gtk3
+     gnome3.gnome-desktop
+     wayland
