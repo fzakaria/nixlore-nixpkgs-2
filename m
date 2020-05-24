@@ -1,53 +1,26 @@
-From: "Aycan Irican" <iricanaycan@gmail.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guid: fix compilation of Setup.hs and disable tests
-Date: Sun, 24 May 2020 06:48:02 +0000
-Message-ID: <88754.patch.74a6889e3723@nixpkgs.nixlore.dev>
-In-Reply-To: <88754@nixpkgs.nixlore.dev>
-References: <88754@nixpkgs.nixlore.dev>
+Subject: Re: python37.withPackages has broken venv module
+Date: Sun, 24 May 2020 07:04:41 +0000
+Message-ID: <88711.c633189801@nixpkgs.nixlore.dev>
+In-Reply-To: <88711@nixpkgs.nixlore.dev>
+References: <88711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88754/commits/74a6889e37236f0efad418da1db424ebae418e76
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88711#issuecomment-633189801
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guid: fix compilation of Setup.hs and disable tests
+One can observe what `virtualenv` thinks and how it decides by running
+```
+virtualenv python3.6 -vv --clear .virtualenv >&1 2>&1 | grep 'get interpreter info'
+```
+and then executing one of the resulting output lines like
+```
+# this is a valid base, as virtualenv detects
+/nix/store/ihr1vd2n26y5kgilv5cp924fi5jp77ya-python3-3.6.10/bin/python3.6 /nix/store/yg66p78h4xdi8wmgpkm5rhq56p65sn1d-python3-3.7.7-env/lib/python3.7/site-packages/virtualenv/discovery/py_info.py
 
-Add more docs
-
-Remove guid from broken-packages
----
- .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix    | 8 ++++++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 7ce6eff9acc3..5d18e1b8087c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5310,7 +5310,6 @@ broken-packages:
-   - gtksourceview3
-   - guarded-rewriting
-   - guess-combinator
--  - guid
-   - GuiHaskell
-   - GuiTV
-   - gulcii
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2487ea8b07a9..5bf21e1d1d0a 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -761,4 +761,12 @@ self: super: builtins.intersectAttrs super {
-   rebase_1_6_1 = super.rebase_1_6_1.override {
-     selective = super.selective_0_4_1;
-   };
-+
-+  # Fix compilation of Setup.hs by removing the module declaration.
-+  # See: https://github.com/tippenein/guid/issues/1
-+  guid = overrideCabal (super.guid) (drv: {
-+    prePatch = "sed -i '1d' Setup.hs"; # 1st line is module declaration, remove it
-+    doCheck = false;
-+  });
-+
- }
+# this is an invalid base, as virtualenv detects
+/nix/store/km8gd09ghl4i2ryjph1dh3r01xz78q4q-python3-3.6.10-env/bin/python3 /nix/store/yg66p78h4xdi8wmgpkm5rhq56p65sn1d-python3-3.7.7-env/lib/python3.7/site-packages/virtualenv/discovery/py_info.py
+```
