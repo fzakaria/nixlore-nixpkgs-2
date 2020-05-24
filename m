@@ -1,27 +1,15 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: fix virtualenv with Python 2.
-Date: Sun, 24 May 2020 16:54:52 +0000
-Message-ID: <88756.rc429655128@nixpkgs.nixlore.dev>
-In-Reply-To: <88756.rc429613118@nixpkgs.nixlore.dev>
-References: <88756@nixpkgs.nixlore.dev> <88756.rc429613118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.6.1 -> 3.6.2
+Date: Sun, 24 May 2020 16:54:53 +0000
+Message-ID: <88790.merged.1590339293@nixpkgs.nixlore.dev>
+In-Reply-To: <88790@nixpkgs.nixlore.dev>
+References: <88790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756#discussion_r429655128
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88790
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-> @@ -21,9 +21,11 @@
-> [...]
-> -# Check whether we are in a venv. 
-> -# Note Python 2 does not support base_prefix so we assume we are not in a venv.
-> -in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
-> +# Check whether we are in a venv or virtualenv. 
-> +# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
-> +# For Python 2 we check whether the non-standard `real_prefix` is set.
-> +# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
-> +in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
-
-Ay, ok. that i never did before and was scared because of so many changes when github compared against master by default.
+Merged into master as f2f2dec26ec22167fbc18a185519db01c475319a.
