@@ -1,41 +1,19 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipit: enable appindicator support
-Date: Sun, 24 May 2020 15:40:25 +0000
-Message-ID: <88786.patch.65c9bb252dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <88786@nixpkgs.nixlore.dev>
-References: <88786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lieer: 1.1 -> 1.2
+Date: Sun, 24 May 2020 15:42:14 +0000
+Message-ID: <88683.c633249687@nixpkgs.nixlore.dev>
+In-Reply-To: <88683@nixpkgs.nixlore.dev>
+References: <88683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88786/commits/65c9bb252dcfab942fb52038dd0f514479177d4a
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88683#issuecomment-633249687
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/clipit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We prefer to fetch from git when tests are missing from the PyPI releases, but usually, PyPI is the more canonical location.
 
-diff --git a/pkgs/applications/misc/clipit/default.nix b/pkgs/applications/misc/clipit/default.nix
-index 02207fb95806..cc6d7d29fcd4 100644
---- a/pkgs/applications/misc/clipit/default.nix
-+++ b/pkgs/applications/misc/clipit/default.nix
-@@ -1,6 +1,6 @@
- { fetchFromGitHub, fetchpatch, stdenv
- , autoreconfHook, intltool, pkgconfig
--, gtk3, xdotool, which, wrapGAppsHook }:
-+, gtk3, libayatana-appindicator, xdotool, which, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "clipit";
-@@ -18,8 +18,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook autoreconfHook intltool ];
--  configureFlags = [ "--with-gtk3" ];
--  buildInputs = [ gtk3 ];
-+  configureFlags = [ "--with-gtk3" "--enable-appindicator=yes" ];
-+  buildInputs = [ gtk3 libayatana-appindicator ];
- 
-   gappsWrapperArgs = [
-     "--prefix" "PATH" ":" "${stdenv.lib.makeBinPath [ xdotool which ]}"
+As lieer doesn't have tests, we don't need to worry about missing tests :see_no_evil: 
+
+https://github.com/gauteh/lieer/pull/138 reads like PyPI should soon be always up to date on releases, but I'll ask back.
