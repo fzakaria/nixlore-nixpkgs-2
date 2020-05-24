@@ -1,39 +1,95 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 10:51:35 +0000
-Message-ID: <88767@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/36] feedbackd: init at v0.0.0+git20200420
+Date: Sun, 24 May 2020 10:51:36 +0000
+Message-ID: <88767.patch.7da854cc91ed@nixpkgs.nixlore.dev>
+In-Reply-To: <88767@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/7da854cc91ed78f69d27f1e5737c8bdae97a87b7
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use this amazing applications from Librem on PinePhone running Mobile NixOS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Custom:
-- [x] Tested on a PinePhone running Mobile NixOS 20.09-unstable
-
-Closes https://github.com/NixOS/nixpkgs/issues/72715
-Based on PR https://github.com/NixOS/nixpkgs/pull/57614 from @jtojnar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88767
-base-commit: 2c91b4358afab290a9e0e5a0b03deece03551dfd
+ pkgs/applications/misc/feedbackd/default.nix | 56 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/misc/feedbackd/default.nix
+
+diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+new file mode 100644
+index 000000000000..25d26a8056e9
+--- /dev/null
++++ b/pkgs/applications/misc/feedbackd/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkgconfig
++, cmake
++, wrapGAppsHook
++, glib
++, gsound
++, libgudev
++, json-glib
++, vala
++, gobject-introspection
++}:
++
++stdenv.mkDerivation rec {
++  pname = "feedbackd";
++  version = "v0.0.0+git20200420";
++
++  src = fetchFromGitLab {
++    domain = "source.puri.sm";
++    owner = "Librem5";
++    repo = pname;
++    rev = "fd5e63c0a0c1b9296249d517c6849402a3a3ca10";
++    sha256 = "0glzc284wbvwvax52lp6sqr4whhpbqrkn8isidlqz1yrag3phfv9";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    meson
++    ninja
++    pkgconfig
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gsound
++    libgudev
++    json-glib
++    vala
++    gobject-introspection
++  ];
++
++  configurePhase = "meson build --prefix=$out";
++  buildPhase = "ninja -C build";
++  installPhase = "ninja -C build install";
++
++  meta = with stdenv.lib; {
++    description = "A daemon to provide haptic (and later more) feedback on events";
++    homepage = https://source.puri.sm/Librem5/feedbackd;
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ masipcat ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a2e3a2cf4c9..d8ce93d9088b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10398,6 +10398,8 @@ in
+ 
+   fedpkg = pythonPackages.callPackage ../development/tools/fedpkg { };
+ 
++  feedbackd = callPackage ../applications/misc/feedbackd { };
++
+   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
+   flex = callPackage ../development/tools/parsing/flex { };
+ 
