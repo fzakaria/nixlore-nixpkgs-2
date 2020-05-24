@@ -1,86 +1,80 @@
 From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] Revert "libcroco: init at 0.6.13"
-Date: Sun, 24 May 2020 10:51:49 +0000
-Message-ID: <88767.patch.d8ad99d3f565@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] Use tag instead of commit hash in field 'rev'
+Date: Sun, 24 May 2020 10:51:50 +0000
+Message-ID: <88767.patch.a0ef9aaefc7e@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/d8ad99d3f56582484c07def707dd908986a014c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/a0ef9aaefc7ea1a0cdf3e875cdd11fa0bcc470be
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c75b6d16b32f6b840bbe1fbd7b653a79276aaadf.
 ---
- .../libraries/libcroco/default.nix            | 33 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/development/libraries/libcroco/default.nix
+ pkgs/applications/misc/feedbackd/default.nix        | 4 ++--
+ pkgs/applications/misc/phoc/default.nix             | 2 +-
+ pkgs/applications/misc/squeekboard/default.nix      | 2 +-
+ pkgs/applications/window-managers/phosh/default.nix | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
-deleted file mode 100644
-index 5b2e6a841476..000000000000
---- a/pkgs/development/libraries/libcroco/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, libxml2, glib, gnome3 }:
--
--stdenv.mkDerivation rec {
--  pname = "libcroco";
--  version = "0.6.13";
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1m110rbj5d2raxcdp4iz0qp172284945awrsbdlq99ksmqsc4zkn";
--  };
--
--  outputs = [ "out" "dev" ];
--  outputBin = "dev";
--
--  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libxml2 glib ];
--
--  passthru = {
--    updateScript = gnome3.updateScript {
--      packageName = pname;
--    };
--  };
--
--  meta = with stdenv.lib; {
--    description = "GNOME CSS2 parsing and manipulation toolkit";
--    homepage = "https://gitlab.gnome.org/GNOME/libcroco";
--    license = licenses.lgpl2;
--    platforms = platforms.unix;
--  };
--}
--
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4cfd59f4ccf5..1ef754ccba00 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -229,6 +229,7 @@ mapAliases ({
-   libcanberra_gtk3 = libcanberra-gtk3; # added 2018-02-25
-   libcap_manpages = libcap.doc; # added 2016-04-29
-   libcap_pam = if stdenv.isLinux then libcap.pam else null; # added 2016-04-29
-+  libcroco = throw "libcroco has been removed as it's no longer used in any derivations."; # added 2020-03-04
-   libindicate = throw "libindacate has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libindicate-gtk3 = throw "libindacate-gtk2 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libindicate-gtk2 = throw "libindacate-gtk3 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9281e050f90..77a72eedc28f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4611,8 +4611,6 @@ in
+diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+index 27af14ed337e..ecd1f1f8df19 100644
+--- a/pkgs/applications/misc/feedbackd/default.nix
++++ b/pkgs/applications/misc/feedbackd/default.nix
+@@ -15,13 +15,13 @@
  
-   libcoap = callPackage ../applications/networking/libcoap {};
+ stdenv.mkDerivation rec {
+   pname = "feedbackd";
+-  version = "v0.0.0+git20200420";
++  version = "0.0.0+git20200420";
  
--  libcroco = callPackage ../development/libraries/libcroco { };
--
-   libcryptui = callPackage ../development/libraries/libcryptui { };
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "fd5e63c0a0c1b9296249d517c6849402a3a3ca10";
++    rev = "v${version}";
+     sha256 = "0glzc284wbvwvax52lp6sqr4whhpbqrkn8isidlqz1yrag3phfv9";
+   };
  
-   libsmi = callPackage ../development/libraries/libsmi { };
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+index 724823917b20..d42219c91c4f 100644
+--- a/pkgs/applications/misc/phoc/default.nix
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "3d68b091d0075bd549f6fbb84d6c152f01a2354e";
++    rev = "v${version}";
+     sha256 = "1007kxap87h1bi79sz45lfb478d93pq0676cr5rnhbanljm1n28n";
+   };
+ 
+diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+index 99a383f994bc..b9d0fbf8f506 100644
+--- a/pkgs/applications/misc/squeekboard/default.nix
++++ b/pkgs/applications/misc/squeekboard/default.nix
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "334898c5a5d45a5883654b4f2f07f28ac8f2bfc4";
++    rev = "v${version}";
+     sha256 = "1nrihpffr91p3ipif5k5z9vcvkwxk6qy8hp93w13s7gnwl2g93hx";
+   };
+ 
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index 6fa0312f2077..5b80e028a7d2 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -64,7 +64,7 @@ in stdenv.mkDerivation rec {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "cf51f31039d0781d965e9d57455786e635a0660d";
++    rev = "v${version}";
+     sha256 = "07fw1310y5r3kgcry6ac1j2p4v2lkjy3pwxw2hkaqf67whnsh95i";
+   };
+ 
