@@ -1,25 +1,113 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: extend python test with site-packages import
-Date: Sun, 24 May 2020 16:01:38 +0000
-Message-ID: <88787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Extend python test with site-packages import
+Date: Sun, 24 May 2020 16:01:39 +0000
+Message-ID: <88787.patch.fc4541a12980@nixpkgs.nixlore.dev>
+In-Reply-To: <88787@nixpkgs.nixlore.dev>
+References: <88787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88787/commits/fc4541a129806d056bda959cb767b1a2532d1042
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 To aid in finding a solution for the issues where python.withPackage
 is expected to be able to import from site-packages inside venv or virtualenv
-
-###### Things done
-
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88787
-base-commit: 34b39335f6be77c004e960087e884e00e7adb092
+ pkgs/development/interpreters/python/tests.nix       | 12 +++++++++---
+ .../python/tests/site-pkg-python/default.nix         |  9 +++++++++
+ .../python/tests/site-pkg-python/setup.py            |  6 ++++++
+ .../site-pkg-python/site_pkg_python/__init__.py      |  0
+ .../tests/site-pkg-python/site_pkg_python/success.py |  1 +
+ .../interpreters/python/tests/test_python.py         |  6 ++++++
+ 6 files changed, 31 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/tests/site-pkg-python/default.nix
+ create mode 100644 pkgs/development/interpreters/python/tests/site-pkg-python/setup.py
+ create mode 100644 pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/__init__.py
+ create mode 100644 pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/success.py
+
+diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+index 6c4a6ae8e21c..bdb59c2e1cc5 100644
+--- a/pkgs/development/interpreters/python/tests.nix
++++ b/pkgs/development/interpreters/python/tests.nix
+@@ -8,8 +8,14 @@
+ let
+   envs = let
+     inherit python;
+-    pythonEnv = python.withPackages(ps: with ps; [ ]);
+-    pythonVirtualEnv = python.withPackages(ps: with ps; [ virtualenv ]);
++    pythonWithSitePackage = python.override {
++      packageOverrides = (self: super: {
++        site-pkg-python = super.callPackage ./tests/site-pkg-python {};
++      });
++      self = python;
++    };
++    pythonEnv = pythonWithSitePackage.withPackages(ps: with ps; [ site-pkg-python ]);
++    pythonVirtualEnv = pythonWithSitePackage.withPackages(ps: with ps; [ site-pkg-python virtualenv ]);
+   in {
+     # Plain Python interpreter
+     plain = rec {
+@@ -27,7 +33,7 @@ let
+       env = runCommand "${python.name}-virtualenv" {} ''
+         ${pythonVirtualEnv.interpreter} -m virtualenv $out
+       '';
+-      interpreter = "${env}/bin/${python.executable}";
++      interpreter = "${env}/bin/${pythonVirtualEnv.executable}";
+       is_venv = "False";
+       is_nixenv = "True";
+       is_virtualenv = "True";
+diff --git a/pkgs/development/interpreters/python/tests/site-pkg-python/default.nix b/pkgs/development/interpreters/python/tests/site-pkg-python/default.nix
+new file mode 100644
+index 000000000000..bcba68821eb4
+--- /dev/null
++++ b/pkgs/development/interpreters/python/tests/site-pkg-python/default.nix
+@@ -0,0 +1,9 @@
++{ buildPythonPackage }:
++
++buildPythonPackage {
++
++  pname = "site_pkg_python";
++  version = "0.0.1";
++
++  src = ./.;
++}
+diff --git a/pkgs/development/interpreters/python/tests/site-pkg-python/setup.py b/pkgs/development/interpreters/python/tests/site-pkg-python/setup.py
+new file mode 100644
+index 000000000000..5325e851162e
+--- /dev/null
++++ b/pkgs/development/interpreters/python/tests/site-pkg-python/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="site_pkg_python",
++    version="0.0.1",
++    packages=find_packages(),
++)
+diff --git a/pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/__init__.py b/pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/__init__.py
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/success.py b/pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/success.py
+new file mode 100644
+index 000000000000..0ca95142bb71
+--- /dev/null
++++ b/pkgs/development/interpreters/python/tests/site-pkg-python/site_pkg_python/success.py
+@@ -0,0 +1 @@
++True
+diff --git a/pkgs/development/interpreters/python/tests/test_python.py b/pkgs/development/interpreters/python/tests/test_python.py
+index 41a7e687d263..9a3b29571728 100644
+--- a/pkgs/development/interpreters/python/tests/test_python.py
++++ b/pkgs/development/interpreters/python/tests/test_python.py
+@@ -46,6 +46,12 @@ class TestCasePython(unittest.TestCase):
+     def test_python_version(self):
+         self.assertTrue(platform.python_version().startswith(PYTHON_VERSION))
+ 
++    @unittest.skipIf(IS_NIXENV and IS_VENV, "TODO: Import from site-package does not work in nixenv-venv.")
++    @unittest.skipIf(IS_NIXENV and IS_VIRTUALENV, "TODO: Import from site-package does not work in nixenv-virtualenv.")
++    @unittest.skipUnless(IS_NIXENV, "Plain python has no site-packages.")
++    def test_site_package_import(self):
++        from site_pkg_python import success
++        self.assertTrue(success)
+ 
+ if __name__ == "__main__":
+     unittest.main()
