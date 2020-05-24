@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 13:43:22 +0000
-Message-ID: <88767.rc429638212@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429635397@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429635397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lieer: 1.1 -> 1.2
+Date: Sun, 24 May 2020 13:43:38 +0000
+Message-ID: <88683.c633232969@nixpkgs.nixlore.dev>
+In-Reply-To: <88683@nixpkgs.nixlore.dev>
+References: <88683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429638212
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88683#issuecomment-633232969
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    glib.dev
-> +    gtk3.dev
-> +    gnome3.gnome-desktop
-> +    wayland
-> +    wayland-protocols
-> +    libcroco
-
-I do not actually see it mentioned in the source code: https://source.puri.sm/search?utf8=%E2%9C%93&snippets=&scope=blobs&repository_ref=master&search=libcroco&project_id=626
-
-Could you try removing the line in the meson file and see if it still builds?
+I once tried to add a new Python package, and someone [suggested](https://github.com/NixOS/nixpkgs/pull/59609#issuecomment-486969738) that I use GitLab instead of PyPi. I’m not sure what the policy in nixpkgs currently is, but the argument that the source repository is usually more up-to-date than PyPi sounds justified...
