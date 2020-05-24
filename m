@@ -1,27 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: fix virtualenv with Python 2.
-Date: Sun, 24 May 2020 15:14:10 +0000
-Message-ID: <88756.rc429646681@nixpkgs.nixlore.dev>
-In-Reply-To: <88756.rc429613118@nixpkgs.nixlore.dev>
-References: <88756@nixpkgs.nixlore.dev> <88756.rc429613118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 24 May 2020 15:22:23 +0000
+Message-ID: <88767.rc429647436@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756#discussion_r429646681
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429647436
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-> @@ -21,9 +21,11 @@
+> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> -# Check whether we are in a venv. 
-> -# Note Python 2 does not support base_prefix so we assume we are not in a venv.
-> -in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
-> +# Check whether we are in a venv or virtualenv. 
-> +# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
-> +# For Python 2 we check whether the non-standard `real_prefix` is set.
-> +# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
-> +in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
+> +    libxkbcommon
+> +  ];
+> +
+> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+> +
+> +  configurePhase = "meson . _build/";
 
-@FRidh i have done it. But am waiting right now until my local staging is build to check if everything applies. Btw. as the change somehow depends on the merged commits to staging should this PR be opened against staging or master?
+I tried building the derivation without using custom `configurePhase`, `buildPhase` and `installPhase` and it builts, but the output bin is `test_layout` and I can't find where is the `squeekboard` binary. Any idea?
