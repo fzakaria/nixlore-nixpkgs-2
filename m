@@ -1,26 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guid: fix compilation of Setup.hs and disable tests
-Date: Sun, 24 May 2020 07:42:00 +0000
-Message-ID: <88754.rc429609008@nixpkgs.nixlore.dev>
-In-Reply-To: <88754.patch.74a6889e3723@nixpkgs.nixlore.dev>
-References: <88754@nixpkgs.nixlore.dev> <88754.patch.74a6889e3723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.8.0 -> 68.8.1
+Date: Sun, 24 May 2020 07:45:05 +0000
+Message-ID: <88657.r417335086@nixpkgs.nixlore.dev>
+In-Reply-To: <88657@nixpkgs.nixlore.dev>
+References: <88657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88754#discussion_r429609008
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88657#pullrequestreview-417335086
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -750,4 +750,9 @@ self: super: builtins.intersectAttrs super {
->      '';
->    });
->  
-> +  # Fix compilation of Setup.hs and disable tests since it's empty
-> +  guid = overrideCabal (super.guid) (drv: {
-> +    prePatch = "sed -i '1d' Setup.hs";
+Approved.
 
-What is this doing?
+Both work fine for me.  The release notes are minimal.
 
-Also, is this an upstream problem?  If so, please report it upstream.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
