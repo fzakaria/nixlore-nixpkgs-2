@@ -1,85 +1,123 @@
 From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] libcroco: init at 0.6.13
-Date: Sun, 24 May 2020 10:51:37 +0000
-Message-ID: <88767.patch.48c39957f407@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] squeekboard: init at 1.9.1
+Date: Sun, 24 May 2020 10:51:38 +0000
+Message-ID: <88767.patch.5c23eb6ab884@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/48c39957f407bd51b3eb6c2b782f5f78fa6206e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/5c23eb6ab884cb0c0b34926065f999a938f0c1a2
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libcroco/default.nix            | 33 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 -
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/libcroco/default.nix
+ .../applications/misc/squeekboard/default.nix | 84 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/applications/misc/squeekboard/default.nix
 
-diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
+diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
 new file mode 100644
-index 000000000000..c6f6e350c9f6
+index 000000000000..d22695029232
 --- /dev/null
-+++ b/pkgs/development/libraries/libcroco/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, pkgconfig, libxml2, glib, gnome3 }:
++++ b/pkgs/applications/misc/squeekboard/default.nix
+@@ -0,0 +1,84 @@
++{ stdenv
++, pkgs
++, fetchFromGitLab
++, cmake
++, meson
++, ninja
++, pkgconfig
++, gnome3
++, glib
++, gtk3
++, wayland
++, wayland-protocols
++, rustc
++, cargo
++, libcroco
++, libxml2
++, libxkbcommon
++, rustPlatform
++, makeWrapper
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "libcroco";
-+  version = "0.6.13";
++rustPlatform.buildRustPackage rec {
++  pname = "squeekboard";
++  version = "1.9.1";
 +
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1m110rbj5d2raxcdp4iz0qp172284945awrsbdlq99ksmqsc4zkn";
++  src = fetchFromGitLab {
++    domain = "source.puri.sm";
++    owner = "Librem5";
++    repo = pname;
++    rev = "334898c5a5d45a5883654b4f2f07f28ac8f2bfc4";
++    sha256 = "1nrihpffr91p3ipif5k5z9vcvkwxk6qy8hp93w13s7gnwl2g93hx";
 +  };
 +
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    rustc
++    cargo
++    glib.dev
++    gtk3.dev
++    wayland
++    gnome3.gnome-desktop
++    makeWrapper
++  ];
 +
-+  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
++  buildInputs = [
++    glib.dev
++    gtk3.dev
++    gnome3.gnome-desktop
++    wayland
++    wayland-protocols
++    libcroco
++    libxml2
++    libxkbcommon
++  ];
 +
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libxml2 glib ];
++  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
 +
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
++  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
++
++  configurePhase = "meson . _build/";
++  buildPhase = ''
++    ninja -C _build test
++  '';
++  installPhase = ''
++    runHook preInstall && DESTDIR="$out" ninja -C _build install && runHook postInstall
++  '';
++
++  postFixup = ''
++    mkdir -p $out/bin
++    cp _build/src/squeekboard $out/bin/
++  '';
++
++  check = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "GNOME CSS2 parsing and manipulation toolkit";
-+    homepage = https://gitlab.gnome.org/GNOME/libcroco;
-+    license = licenses.lgpl2;
-+    platforms = platforms.unix;
++    description = "Squeekboard is a virtual keyboard supporting Wayland";
++    homepage = https://source.puri.sm/Librem5/squeekboard;
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ masipcat ];
++    platforms = platforms.linux;
 +  };
 +}
-+
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1ef754ccba00..4cfd59f4ccf5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -229,7 +229,6 @@ mapAliases ({
-   libcanberra_gtk3 = libcanberra-gtk3; # added 2018-02-25
-   libcap_manpages = libcap.doc; # added 2016-04-29
-   libcap_pam = if stdenv.isLinux then libcap.pam else null; # added 2016-04-29
--  libcroco = throw "libcroco has been removed as it's no longer used in any derivations."; # added 2020-03-04
-   libindicate = throw "libindacate has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libindicate-gtk3 = throw "libindacate-gtk2 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libindicate-gtk2 = throw "libindacate-gtk3 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8ce93d9088b..9c4729c9eae8 100644
+index 9c4729c9eae8..3dca018018ad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4611,6 +4611,8 @@ in
+@@ -6759,6 +6759,8 @@ in
  
-   libcoap = callPackage ../applications/networking/libcoap {};
+   squashfuse = callPackage ../tools/filesystems/squashfuse { };
  
-+  libcroco = callPackage ../development/libraries/libcroco { };
++  squeekboard = callPackage ../applications/misc/squeekboard { };
 +
-   libcryptui = callPackage ../development/libraries/libcryptui { };
+   srcml = callPackage ../applications/version-management/srcml { };
  
-   libsmi = callPackage ../development/libraries/libsmi { };
+   srt-to-vtt-cl = callPackage ../tools/cd-dvd/srt-to-vtt-cl { };
