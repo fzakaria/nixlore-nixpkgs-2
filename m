@@ -1,70 +1,27 @@
-From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sidequest No GSettings schemas
-Date: Sun, 24 May 2020 15:05:22 +0000
-Message-ID: <88781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: fix virtualenv with Python 2.
+Date: Sun, 24 May 2020 15:14:10 +0000
+Message-ID: <88756.rc429646681@nixpkgs.nixlore.dev>
+In-Reply-To: <88756.rc429613118@nixpkgs.nixlore.dev>
+References: <88756@nixpkgs.nixlore.dev> <88756.rc429613118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88781
-X-GitHub-Login: NicolasGuilloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756#discussion_r429646681
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I go in the "Install APK file from folder" tab on KDE, I get the following critical error and have SideQuest crashed. I tried on another desktop with the same configuration except Gnome installed on it and it works perfectly.
+> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
+> @@ -21,9 +21,11 @@
+> [...]
+> -# Check whether we are in a venv. 
+> -# Note Python 2 does not support base_prefix so we assume we are not in a venv.
+> -in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
+> +# Check whether we are in a venv or virtualenv. 
+> +# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
+> +# For Python 2 we check whether the non-standard `real_prefix` is set.
+> +# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
+> +in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
 
-I use the 20.03 channel to install SideQuest
-
-```sh
-(sidequest:5848): GLib-GIO-ERROR **: 16:43:17.961: No GSettings schemas are installed on the system
- ```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use KDE plasma desktop environment
-2. Start SideQuest
-3. Click on the "Install APK file from folder" tab
-
-**Expected behavior**
-Should display a dialog to pick a file
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-![image](https://user-images.githubusercontent.com/4090627/82757177-037ccd80-9ddf-11ea-93d5-648b5bde41d4.png)
-![image](https://user-images.githubusercontent.com/4090627/82757194-15f70700-9ddf-11ea-93be-badba1172887.png)
-
-
-**Additional context**
-I installed SideQuest using Home Manager from the main nixos configuration.
-
-```nix
-{ config, lib, pkgs, ... }:
-{
-	home-manager.users.nover = {
-		# Packages
-		home.packages = with pkgs; [
-			sidequest
-			discord
-			simplenote
-			steam
-			minecraft
-		];
-	};
-}
-```
-
-**Notify maintainers**
-@joepie91 @rvolosatovs 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.41, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(nover): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
- - channels(root): `"nixos-20.03.1950.48723f48ab9, home-manager-20.03, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/88781
+@FRidh i have done it. But am waiting right now until my local staging is build to check if everything applies. Btw. as the change somehow depends on the merged commits to staging should this PR be opened against staging or master?
