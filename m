@@ -1,34 +1,52 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plano-theme: 3.34-2 -> 3.36-1
-Date: Sun, 24 May 2020 17:07:13 +0000
-Message-ID: <88792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plano-theme: format with nixpkgs-fmt
+Date: Sun, 24 May 2020 17:07:14 +0000
+Message-ID: <88792.patch.5f1c96b12f12@nixpkgs.nixlore.dev>
+In-Reply-To: <88792@nixpkgs.nixlore.dev>
+References: <88792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88792/commits/5f1c96b12f12d6cbd84b14a0a8f5276f1aa9f3b6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- plano-theme: format with nixpkgs-fmt
-- plano-theme: 3.34-2 -> [3.36-1](https://github.com/lassekongo83/plano-theme/releases/tag/v3.36-1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88792
-base-commit: 98886c9fac7311cedccfb67624b9025b42c5d5f2
+ pkgs/data/themes/plano/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/plano/default.nix b/pkgs/data/themes/plano/default.nix
+index ff1825f63410..6c0d3a13529c 100644
+--- a/pkgs/data/themes/plano/default.nix
++++ b/pkgs/data/themes/plano/default.nix
+@@ -1,4 +1,10 @@
+-{ stdenv, fetchFromGitHub, gdk-pixbuf, gtk_engines, gtk-engine-murrine, librsvg }:
++{ stdenv
++, fetchFromGitHub
++, gdk-pixbuf
++, gtk_engines
++, gtk-engine-murrine
++, librsvg
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "plano-theme";
+@@ -11,9 +17,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0spbyvzb47vyfhcn3gr0z1gdb5xrprynm6442y1z32znai2bgpnd";
+   };
+ 
+-  buildInputs = [ gdk-pixbuf gtk_engines librsvg ];
++  buildInputs = [
++    gdk-pixbuf
++    gtk_engines
++    librsvg
++  ];
+ 
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
+ 
+   dontBuild = true;
+ 
