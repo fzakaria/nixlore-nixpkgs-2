@@ -1,39 +1,77 @@
-From: "Jordi Masip" <masipcat@users.noreply.github.com>
+From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] Update pkgs/applications/misc/squeekboard/default.nix
-Date: Sun, 24 May 2020 10:52:01 +0000
-Message-ID: <88767.patch.7f18b96cee98@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] requested changes
+Date: Sun, 24 May 2020 10:52:02 +0000
+Message-ID: <88767.patch.214dec376ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/7f18b96cee9807e1b047545573f9896b678151bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/214dec376ef06d42fc55a4864e7ac559d31bb6af
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/applications/misc/squeekboard/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/phoc/default.nix             | 4 ++--
+ pkgs/applications/misc/squeekboard/default.nix      | 2 --
+ pkgs/applications/window-managers/phosh/default.nix | 4 ++--
+ 3 files changed, 4 insertions(+), 6 deletions(-)
 
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+index 36e668dd1c0c..99161bb9a8e4 100644
+--- a/pkgs/applications/misc/phoc/default.nix
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -2,7 +2,7 @@
+ , fetchFromGitLab
+ , meson
+ , ninja
+-, pkgconfig
++, pkg-config
+ , wrapGAppsHook
+ , libinput
+ , gnome3
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     meson
+     ninja
+-    pkgconfig
++    pkg-config
+     wrapGAppsHook
+   ];
+ 
 diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-index dd17b45a2e37..a99214c30d64 100644
+index a99214c30d64..a60d289d20be 100644
 --- a/pkgs/applications/misc/squeekboard/default.nix
 +++ b/pkgs/applications/misc/squeekboard/default.nix
-@@ -33,9 +33,13 @@ rustPlatform.buildRustPackage rec {
-   };
+@@ -71,8 +71,6 @@ rustPlatform.buildRustPackage rec {
  
-   patches = [
-+    # Use absolute exec path in the desktop file.
-+    # https://source.puri.sm/Librem5/squeekboard/merge_requests/352
-     ./desktop-in.patch
--    # This patch removes the unused dependency 'libcroco' the from meson.build
--    ( fetchpatch {
-+
-+    # Remove the unused dependency 'libcroco' the from meson.build.
-+    # https://source.puri.sm/Librem5/squeekboard/merge_requests/351
-+    (fetchpatch {
-       url = "https://source.puri.sm/Librem5/squeekboard/commit/f473a47eb8f394ab6f36704850e7e2bfa74ce8a1.patch";
-       sha256 = "0mlp8c38s4mbza8czf4kdg86kvqw294nbpqfk9apbl92nq0a26zr";
-     })
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+-  mesonFlags = [ "-Ddepdatadir=${placeholder "out"}/usr/share" ];
+-
+   # Don't use buildRustPackage phases, only use it for rust deps setup
+   configurePhase = null;
+   buildPhase = null;
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index 1e8a70ec68da..810c66a0da6a 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -4,7 +4,7 @@
+ , substituteAll
+ , meson
+ , ninja
+-, pkgconfig
++, pkg-config
+ , wrapGAppsHook
+ , libhandy
+ , pulseaudio
+@@ -59,7 +59,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     meson
+     ninja
+-    pkgconfig
++    pkg-config
+     wrapGAppsHook
+   ];
+ 
