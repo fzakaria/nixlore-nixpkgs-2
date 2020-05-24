@@ -1,27 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: fix virtualenv with Python 2.
-Date: Sun, 24 May 2020 16:02:18 +0000
-Message-ID: <88756.rc429650934@nixpkgs.nixlore.dev>
-In-Reply-To: <88756.rc429613118@nixpkgs.nixlore.dev>
-References: <88756@nixpkgs.nixlore.dev> <88756.rc429613118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: extend python test with site-packages import
+Date: Sun, 24 May 2020 16:05:02 +0000
+Message-ID: <88787.rc429651145@nixpkgs.nixlore.dev>
+In-Reply-To: <88787.patch.fc4541a12980@nixpkgs.nixlore.dev>
+References: <88787@nixpkgs.nixlore.dev> <88787.patch.fc4541a12980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756#discussion_r429650934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88787#discussion_r429651145
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-> @@ -21,9 +21,11 @@
-> [...]
-> -# Check whether we are in a venv. 
-> -# Note Python 2 does not support base_prefix so we assume we are not in a venv.
-> -in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
-> +# Check whether we are in a venv or virtualenv. 
-> +# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
-> +# For Python 2 we check whether the non-standard `real_prefix` is set.
-> +# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
-> +in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
+> diff --git a/pkgs/development/interpreters/python/tests/test_python.py b/pkgs/development/interpreters/python/tests/test_python.py
+> @@ -46,6 +46,12 @@ def test_base_prefix(self):
+>      def test_python_version(self):
+>          self.assertTrue(platform.python_version().startswith(PYTHON_VERSION))
+>  
+> +    @unittest.skipIf(IS_NIXENV and IS_VENV, "TODO: Import from site-package does not work in nixenv-venv.")
 
-against staging
+Todo or not supported? I'd say we should not support this, but at the same time, I know those that really like such feature.
