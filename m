@@ -1,19 +1,19 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 16:28:55 +0000
-Message-ID: <88767.rc429653150@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429632333@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429632333@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2020 16:30:38 +0000
+Message-ID: <88767.rc429653289@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429636138@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429636138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429653150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429653289
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -0,0 +1,147 @@
+> @@ -0,0 +1,150 @@
 > [...]
 > +    domain = "gitlab.gnome.org";
 > +    owner = "GNOME";
@@ -22,6 +22,7 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
 > +  };
 > +
-> +  osk_desktop = writeText "sm.puri.OSK0.desktop" ''
+> +  # The upstream desktop file in phosh repo points to a stub executable
 
-Let's carry this discussion over to https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429638492.
+Reading the merge request description, we shouldn't install the stub, or can just ignore it? (backref https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429652505).
+At least, we probably don't need to provide synthesize own here pointing to Squeakboard.
