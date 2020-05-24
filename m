@@ -1,29 +1,29 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 16:20:57 +0000
-Message-ID: <88767.rc429652505@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429632333@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429632333@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2020 16:23:05 +0000
+Message-ID: <88767.rc429652683@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.patch.fa88c7e933aa@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.patch.fa88c7e933aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429652505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429652683
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -0,0 +1,147 @@
+> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +    domain = "gitlab.gnome.org";
-> +    owner = "GNOME";
-> +    repo = "libgnome-volume-control";
-> +    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
-> +    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
-> +  };
+> +  '';
+> +  installPhase = ''
+> +    runHook preInstall && DESTDIR="$out" ninja -C _build install && runHook postInstall
+> +  '';
 > +
-> +  osk_desktop = writeText "sm.puri.OSK0.desktop" ''
+> +  postFixup = ''
+> +    mkdir -p $out/bin
+> +    cp _build/src/squeekboard $out/bin/
 
-I misunderstood. The build system produces `$out/share/applications/sm.puri.OSK0.desktop` and `$out/share/applications/sm.puri.Phosh.desktop`, with proper translations and everything.
+There's a `$out/usr/local/share/applications/sm.puri.Squeekboard.desktop` generated with a non-absolute `Exec=squeekboard`, which probably needs to be fixed too.
 
-`$out/share/applications/sm.puri.OSK0.desktop` however refers to a non-existing `$out/bin/phosh-osk-stub`. This sounds like a bug in their build system, or where's that stub supposed to come from?
+The weird `/usr/local` stuff probably is due to this derivation not using the meson and ninja setup hooks.
