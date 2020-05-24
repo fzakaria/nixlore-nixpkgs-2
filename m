@@ -1,17 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: apply --filter-policy=STRICT to modemmanager service
-Date: Sun, 24 May 2020 13:01:32 +0000
-Message-ID: <88725.r417356738@nixpkgs.nixlore.dev>
-In-Reply-To: <88725@nixpkgs.nixlore.dev>
-References: <88725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Librem 5 phone packages
+Date: Sun, 24 May 2020 13:02:35 +0000
+Message-ID: <88767.rc429634474@nixpkgs.nixlore.dev>
+In-Reply-To: <88767.rc429633084@nixpkgs.nixlore.dev>
+References: <88767@nixpkgs.nixlore.dev> <88767.rc429633084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88725#pullrequestreview-417356738
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429634474
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    libxkbcommon
+> +  ];
+> +
+> +  cargoSha256 = "1fkhj4i2l2hdk9wvld6ryvnm1mxfwx3s555r7n42pg9f5namn1sr";
+> +
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+> +
+> +  configurePhase = "meson . _build/";
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+This is sometimes needed when the project uses `build` directory for auxiliary build scripts (not a good idea since `build` directory is conventionally used as Meson out-of-tree build directory, `build-aux` should be used instead). We should really make it directory name configurable in https://github.com/NixOS/nixpkgs/blob/fffa6e8c1872d8e6f7dfb94577b871a2952505d4/pkgs/development/tools/build-managers/meson/setup-hook.sh#L23-L24
+
+But here, I do not see `build` directory in the repo, so there should not be a conflict.
