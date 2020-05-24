@@ -1,36 +1,85 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/lumina: use xsession provided
-Date: Sun, 24 May 2020 16:46:47 +0000
-Message-ID: <88791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lumina.lumina: format with nixpkgs-fmt and sort dependence list
+Date: Sun, 24 May 2020 16:46:48 +0000
+Message-ID: <88791.patch.20fe2fa5adc6@nixpkgs.nixlore.dev>
+In-Reply-To: <88791@nixpkgs.nixlore.dev>
+References: <88791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88791/commits/20fe2fa5adc674426f54900b2889dc405e8ba32e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- lumina.lumina: format with nixpkgs-fmt and sort dependence list
-- lumina.lumina: fix desktop files
-- lumina.lumina: desktop-file-utils is not needed
-- nixos/lumina: use xsession provided
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/88791
-base-commit: fe3e52c29154d8b8549f58dbd296ba373b7b803d
+ pkgs/desktops/lumina/lumina/default.nix | 48 ++++++++++++-------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
+index fb5a0cbea5c1..842d077921d8 100644
+--- a/pkgs/desktops/lumina/lumina/default.nix
++++ b/pkgs/desktops/lumina/lumina/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv,
+-  mkDerivation,
+-  fetchFromGitHub,
+-  desktop-file-utils,
+-  fluxbox,
+-  numlockx,
+-  qmake,
+-  qtbase,
+-  qtmultimedia,
+-  qtsvg,
+-  qttools,
+-  qtx11extras,
+-  xorg,
+-  xscreensaver,
+-  wrapGAppsHook
++{ stdenv
++, mkDerivation
++, fetchFromGitHub
++, desktop-file-utils
++, fluxbox
++, numlockx
++, qmake
++, qtbase
++, qtmultimedia
++, qtsvg
++, qttools
++, qtx11extras
++, xorg
++, xscreensaver
++, wrapGAppsHook
+ }:
+ 
+ mkDerivation rec {
+@@ -33,19 +33,19 @@ mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    xorg.libxcb
+-    xorg.libXcursor
+-    xorg.libXdamage
+-    xorg.xcbutilwm
+-    xorg.xcbutilimage
++    desktop-file-utils
++    fluxbox # window manager for Lumina DE
++    numlockx # required for changing state of numlock at login
+     qtbase
+-    qtsvg
+     qtmultimedia
++    qtsvg
+     qtx11extras
+-    fluxbox
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libxcb
++    xorg.xcbutilimage
++    xorg.xcbutilwm
+     xscreensaver
+-    desktop-file-utils
+-    numlockx
+   ];
+ 
+   patches = [
