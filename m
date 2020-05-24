@@ -1,27 +1,29 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: fix virtualenv with Python 2.
-Date: Sun, 24 May 2020 08:52:05 +0000
-Message-ID: <88756.rc429614124@nixpkgs.nixlore.dev>
-In-Reply-To: <88756.rc429613118@nixpkgs.nixlore.dev>
-References: <88756@nixpkgs.nixlore.dev> <88756.rc429613118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] sigal: 2.0 -> 2.1
+Date: Sun, 24 May 2020 08:54:01 +0000
+Message-ID: <88759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88756#discussion_r429614124
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88759
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-> @@ -21,9 +21,11 @@
-> [...]
-> -# Check whether we are in a venv. 
-> -# Note Python 2 does not support base_prefix so we assume we are not in a venv.
-> -in_venv = sys.version_info.major == 3 and sys.prefix != sys.base_prefix
-> +# Check whether we are in a venv or virtualenv. 
-> +# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
-> +# For Python 2 we check whether the non-standard `real_prefix` is set.
-> +# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
-> +in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
+###### Things done
 
-I mean, maybe there is a chance `venv` and `virtualenv` just doing the right thing if we put that `pyvenv.cfg` into the wrapped python folder. I don't know. What do you think? Is this something worth to investigate?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/88759
+base-commit: a9832e5fbc7b3e640e09e80aaf30183e4d6aaa59
