@@ -1,40 +1,41 @@
 From: "Jordi Masip" <jordi@masip.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] Use pkg-config instead of pkgconfig
-Date: Sun, 24 May 2020 10:51:45 +0000
-Message-ID: <88767.patch.1fb9989a654f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] feedbackd: removed cmake
+Date: Sun, 24 May 2020 10:51:46 +0000
+Message-ID: <88767.patch.aaf39f9f519b@nixpkgs.nixlore.dev>
 In-Reply-To: <88767@nixpkgs.nixlore.dev>
 References: <88767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/1fb9989a654f7ed2bc1a685a20e5b500b428753b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767/commits/aaf39f9f519b04feee0247170a97be7d193127cd
 X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/feedbackd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/feedbackd/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
-index d9e2cf739630..575b50bcae99 100644
+index 575b50bcae99..27af14ed337e 100644
 --- a/pkgs/applications/misc/feedbackd/default.nix
 +++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -2,7 +2,7 @@
- , fetchFromGitLab
- , meson
- , ninja
--, pkgconfig
-+, pkg-config
- , cmake
- , wrapGAppsHook
- , glib
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     cmake
+@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    cmake
      meson
      ninja
--    pkgconfig
-+    pkg-config
-     wrapGAppsHook
+     pkg-config
+@@ -42,10 +41,6 @@ stdenv.mkDerivation rec {
+     gobject-introspection
    ];
  
+-  configurePhase = "meson build --prefix=$out";
+-  buildPhase = "ninja -C build";
+-  installPhase = "ninja -C build install";
+-
+   meta = with stdenv.lib; {
+     description = "A daemon to provide haptic (and later more) feedback on events";
+     homepage = "https://source.puri.sm/Librem5/feedbackd";
