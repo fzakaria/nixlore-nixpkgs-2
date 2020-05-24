@@ -1,27 +1,26 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Librem 5 phone packages
-Date: Sun, 24 May 2020 14:37:47 +0000
-Message-ID: <88767.rc429643249@nixpkgs.nixlore.dev>
-In-Reply-To: <88767.rc429635397@nixpkgs.nixlore.dev>
-References: <88767@nixpkgs.nixlore.dev> <88767.rc429635397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hidpi: Reasonable defaults for high-density displays
+Date: Sun, 24 May 2020 14:39:08 +0000
+Message-ID: <88669.rc429643383@nixpkgs.nixlore.dev>
+In-Reply-To: <88669.rc429559891@nixpkgs.nixlore.dev>
+References: <88669@nixpkgs.nixlore.dev> <88669.rc429559891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88767#discussion_r429643249
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88669#discussion_r429643383
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/squeekboard/default.nix b/pkgs/applications/misc/squeekboard/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
+> diff --git a/nixos/modules/hardware/video/high-dpi.nix b/nixos/modules/hardware/video/high-dpi.nix
+> @@ -0,0 +1,16 @@
+> +{ lib, pkgs, config, ...}:
+> +with lib;
 > +
-> +  buildInputs = [
-> +    glib.dev
-> +    gtk3.dev
-> +    gnome3.gnome-desktop
-> +    wayland
-> +    wayland-protocols
-> +    libcroco
+> +{
+> +  options.hardware.video.high-dpi.enable = mkEnableOption "Font/DPI configuration optimized for High-DPI displays";
+> +
+> +  config = mkIf config.hardware.video.high-dpi.enable {
+> +    console.font = lib.mkDefault "latarcyrheb-sun32";
 
-Done https://source.puri.sm/Librem5/squeekboard/-/merge_requests/351
+The font that was used before was more blurry than this Terminus. I have not tested `spleen` yet.
