@@ -1,36 +1,74 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubioath-desktop: 5.0.3 -> 5.0.4
-Date: Wed, 27 May 2020 22:10:14 +0000
-Message-ID: <89056.patch.9e9d6d8bf865@nixpkgs.nixlore.dev>
-In-Reply-To: <89056@nixpkgs.nixlore.dev>
-References: <89056@nixpkgs.nixlore.dev>
+Subject: bacula: systemd unit for bacula fights over permissions for /var/lib/bacula
+Date: Wed, 27 May 2020 22:14:16 +0000
+Message-ID: <89057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89056/commits/9e9d6d8bf865c3a9295099c8c143102841db461a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89057
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/yubioath-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The application's "Working Directory" is hard-coded to /var/lib/bacula through the service modules.
+The service module adds the user 'bacula' with a home-diretory of /var/lib/bacula
 
-diff --git a/pkgs/applications/misc/yubioath-desktop/default.nix b/pkgs/applications/misc/yubioath-desktop/default.nix
-index 2fffee0f0bbb..c6a1022288f7 100644
---- a/pkgs/applications/misc/yubioath-desktop/default.nix
-+++ b/pkgs/applications/misc/yubioath-desktop/default.nix
-@@ -6,11 +6,11 @@
- 
- mkDerivation rec {
-   pname = "yubioath-desktop";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchurl {
-     url = "https://developers.yubico.com/yubioath-desktop/Releases/yubioath-desktop-${version}.tar.gz";
--    sha256 = "1g0jd7mmch6a6n8k5pp3w27qd5cijnvzk05lwraf0i96m68h7x1k";
-+    sha256 = "1aw88xvg6gjsfwmmlcrdcgyycn2cp7b8vxjzj14h7igcj02xh84h";
-   };
- 
-   doCheck = false;
+The application tries to write all its state-files as the user bacula.
+
+Unfortunately, the package defined the following:
+```
+        StateDirectory = "bacula";
+```
+(https://github.com/NixOS/nixpkgs/blob/93b68c7cc5a4a84f83ee00020bf216a35d645e5e/nixos/modules/services/backup/bacula.nix#L525)
+
+... that causes systemd to take ownership of /var/lib/bacula and chroot everything in it to root:root which causes the director to fail to start with ERR=Permission denied
+
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Attempt a fresh install of bacula
+
+**Expected behavior**
+I don't know - how are the maintainer's systems running?
+
+What am I missing?
+
+**Additional context**
+FYI - I also had to add to my configuration.nix file:
+
+systemd.services.bacula-dir.path = [ pkgs.gawk pkgs.mtx pkgs.mt-st pkgs.su ];
+
+pkgs.su is needed so the pre-scripts can su to postgres to install/update the schemas.
+pkgs.gawk is needed in some support scripts.
+
+**Notify maintainers**
+
+@domenkozar  lovek323 eleanor
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.42, NixOS, 20.09pre227068.bfdb43f1c37 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(red): `""`
+ - channels(root): `"nixos-20.09pre227068.bfdb43f1c37"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89057
