@@ -1,74 +1,36 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bacula: systemd unit for bacula fights over permissions for /var/lib/bacula
-Date: Wed, 27 May 2020 22:14:16 +0000
-Message-ID: <89057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palp: fix hash
+Date: Wed, 27 May 2020 22:22:17 +0000
+Message-ID: <89058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89057
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89058
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The application's "Working Directory" is hard-coded to /var/lib/bacula through the service modules.
-The service module adds the user 'bacula' with a home-diretory of /var/lib/bacula
+###### Motivation for this change
 
-The application tries to write all its state-files as the user bacula.
+The file was modified for the second time now. I'll try to contact
+upstream about this. Maybe 2.11 is not actually a finished product yet.
 
-Unfortunately, the package defined the following:
-```
-        StateDirectory = "bacula";
-```
-(https://github.com/NixOS/nixpkgs/blob/93b68c7cc5a4a84f83ee00020bf216a35d645e5e/nixos/modules/services/backup/bacula.nix#L525)
+Previous iteration: https://github.com/NixOS/nixpkgs/pull/88177
 
-... that causes systemd to take ownership of /var/lib/bacula and chroot everything in it to root:root which causes the director to fail to start with ERR=Permission denied
+###### Things done
 
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Attempt a fresh install of bacula
-
-**Expected behavior**
-I don't know - how are the maintainer's systems running?
-
-What am I missing?
-
-**Additional context**
-FYI - I also had to add to my configuration.nix file:
-
-systemd.services.bacula-dir.path = [ pkgs.gawk pkgs.mtx pkgs.mt-st pkgs.su ];
-
-pkgs.su is needed so the pre-scripts can su to postgres to install/update the schemas.
-pkgs.gawk is needed in some support scripts.
-
-**Notify maintainers**
-
-@domenkozar  lovek323 eleanor
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.42, NixOS, 20.09pre227068.bfdb43f1c37 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(red): `""`
- - channels(root): `"nixos-20.09pre227068.bfdb43f1c37"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89057
+GitHub: https://github.com/NixOS/nixpkgs/pull/89058
+base-commit: 9cb0fd80bcba35e89e2d548f9a5bca6cdd3248fd
