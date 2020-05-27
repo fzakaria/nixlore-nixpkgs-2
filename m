@@ -1,36 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palp: fix hash
-Date: Wed, 27 May 2020 22:22:17 +0000
-Message-ID: <89058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palp: fix hash
+Date: Wed, 27 May 2020 22:22:18 +0000
+Message-ID: <89058.patch.b74991703a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <89058@nixpkgs.nixlore.dev>
+References: <89058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89058/commits/b74991703a1fe64160738a2d84a75a747adc7443
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The file was modified for the second time now. I'll try to contact
 upstream about this. Maybe 2.11 is not actually a finished product yet.
-
-Previous iteration: https://github.com/NixOS/nixpkgs/pull/88177
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89058
-base-commit: 9cb0fd80bcba35e89e2d548f9a5bca6cdd3248fd
+ pkgs/applications/science/math/palp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/palp/default.nix b/pkgs/applications/science/math/palp/default.nix
+index c0100422c64a..c383438002f4 100644
+--- a/pkgs/applications/science/math/palp/default.nix
++++ b/pkgs/applications/science/math/palp/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://hep.itp.tuwien.ac.at/~kreuzer/CY/palp/palp-${version}.tar.gz";
+-    sha256 = "0pv3rmgk8xc8z98w173f1jxc1cd67cdl8mjjgmgp3mcvifcfsrjl";
++    sha256 = "00jpm73fw9jjq58z6rysr1mwv489j6rpfqqlhm9ab0dln4kyhh05";
+   };
+ 
+   hardeningDisable = [
