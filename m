@@ -1,10 +1,12 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findutils: fix undeclared xargs dep on echo
-Date: Wed, 27 May 2020 23:52:04 +0000
-Message-ID: <89063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findutils: fix undeclared xargs dep on echo
+Date: Wed, 27 May 2020 23:52:05 +0000
+Message-ID: <89063.patch.488a7d95f71c@nixpkgs.nixlore.dev>
+In-Reply-To: <89063@nixpkgs.nixlore.dev>
+References: <89063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89063/commits/488a7d95f71cc705c2131e4e7742aae804e822dc
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 When invoked without a command parameter, xargs runs echo from PATH.
 This change patches xargs to use a specific Nix-built echo.
-###### Motivation for this change
-Fix #89055
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89063
-base-commit: cc1af0751f580f847fedf2c36a26e8063a3042ca
+ pkgs/tools/misc/findutils/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index 1b69b80be70f..230e401ef82f 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "16kqz9yz98dasmj70jwf5py7jk558w96w0vgp3zf9xsqk3gzpzn5";
+   };
+ 
++  postPatch = ''
++    substituteInPlace xargs/xargs.c --replace 'char default_cmd[] = "echo";' 'char default_cmd[] = "${coreutils}/bin/echo";'
++  '';
++
+   patches = [
+     ./no-install-statedir.patch
+   ];
