@@ -1,45 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texlab: install manpage
-Date: Wed, 27 May 2020 22:42:24 +0000
-Message-ID: <89060.patch.57800e9b0071@nixpkgs.nixlore.dev>
-In-Reply-To: <89060@nixpkgs.nixlore.dev>
-References: <89060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] klavaro: 3.08 -> 3.09
+Date: Wed, 27 May 2020 22:54:08 +0000
+Message-ID: <89061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89060/commits/57800e9b0071380ca7965b9912fefb9638470229
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89061
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texlab/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 61f4f6bf73a9..8185b14cd73f 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , rustPlatform
- , fetchFromGitHub
-+, installShellFiles
- , Security
- }:
- 
-@@ -17,8 +18,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "0iibjh2ll181j69vld1awvjgyv3xwmq0abh10651la4k4jpppx46";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
-+  postInstall = ''
-+    installManPage texlab.1
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "An implementation of the Language Server Protocol for LaTeX";
-     homepage = "https://texlab.netlify.com/";
+Update
+
+![Screenshot from 2020-05-28 00 44 18](https://user-images.githubusercontent.com/91113/83080082-ab172b80-a07d-11ea-9a05-28274c60eb62.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc maintainer @mimame
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89061
+base-commit: d34fa6ed4434c5b18f4e4ec4b9a11f5e6f6d2400
