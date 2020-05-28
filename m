@@ -1,28 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
-Date: Thu, 28 May 2020 09:30:43 +0000
-Message-ID: <89084.rc431704408@nixpkgs.nixlore.dev>
-In-Reply-To: <89084.rc431676581@nixpkgs.nixlore.dev>
-References: <89084@nixpkgs.nixlore.dev> <89084.rc431676581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] haskellPackages.shh: Disable tests
+Date: Thu, 28 May 2020 09:32:18 +0000
+Message-ID: <89092.c635230577@nixpkgs.nixlore.dev>
+In-Reply-To: <89092@nixpkgs.nixlore.dev>
+References: <89092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431704408
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89092#issuecomment-635230577
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "ech2";
-> +      repo = "airwindows-ports";
-> +      rev = "0.4.0";
-> +      sha256 = "1ya4qbc63sb52nzisdapsydrnnpqnjsl5kgxibbr3dxf32474g89";
-> +    };
-> +    installPhase = "cp -r . $out";
-> +  };
+@maralorn Thanks for sending this PR.
 
-Thanks for the feedback, I'm working on it.
-I think you mean line 23, in vst-sdk, right?
+Two things:
+
+- The correct branch is actually `release-20.03` (not `nixos-20.03`).  I realize this is confusing, and it seems like everyone is making this mistake recently.
+- You'll have to directly edit the `pkgs/development/haskell-modules/hackage-packages.nix` file and remove the `broken = true;` and `hydraPlatforms = [];` lines for `shh`.  The process for doing this is different from the `haskell-updates` branch.  It is not automated on the release branches.
