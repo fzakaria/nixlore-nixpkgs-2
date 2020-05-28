@@ -1,18 +1,22 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage: replace radare2+jq with readelf+awk+sha256sum
-Date: Thu, 28 May 2020 19:46:00 +0000
-Message-ID: <89122.c635557966@nixpkgs.nixlore.dev>
-In-Reply-To: <89122@nixpkgs.nixlore.dev>
-References: <89122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: init at 0.17.1
+Date: Thu, 28 May 2020 19:50:34 +0000
+Message-ID: <89106.c635560072@nixpkgs.nixlore.dev>
+In-Reply-To: <89106@nixpkgs.nixlore.dev>
+References: <89106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89122#issuecomment-635557966
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89106#issuecomment-635560072
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build some appimage packages from your code and I get `readelf: command not found`
-I don't know why that would happen, since it looks like binutils is in the path for the appimage-exec.sh. Maybe it's called wrong or needs to be included as a input somewhere.
+One missing optional dependency that sound quite important:
 
-I'm just curious about the problem your solving, when would the existing radare based code fail? Would it happen from spaces in the name of the appimage or package name or something else?
+> WARNING: cannot pinpoint dependency: detect-character-encoding, context: /nix/store/jzbn2xqzvyxph7sjpgh26sbrz8lzr9h0-node_matrix-appservice-irc-0.17.1/lib/node_modules/matrix-appservice-irc/node_modules/irc
+
+[...]
+
+> npm WARN optional SKIPPING OPTIONAL DEPENDENCY: detect-character-encoding@^0.8.0 (node_modules/irc/node_modules/detect-character-encoding):
+> npm WARN optional SKIPPING OPTIONAL DEPENDENCY: request to https://registry.npmjs.org/detect-character-encoding failed: cache mode is 'only-if-cached' but no cached response available.
