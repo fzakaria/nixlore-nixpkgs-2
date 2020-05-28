@@ -1,56 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 20.0.2 -> 20.0.7
-Date: Thu, 28 May 2020 12:01:37 +0000
-Message-ID: <89105.patch.2bde87923edf@nixpkgs.nixlore.dev>
-In-Reply-To: <89105@nixpkgs.nixlore.dev>
-References: <89105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-irc: init at 0.17.1
+Date: Thu, 28 May 2020 12:05:17 +0000
+Message-ID: <89106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89105/commits/2bde87923edf101db95436b8709f35540bcaadca
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89106
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index aa70e9e5a549..9c49695258bb 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,9 @@
- with stdenv.lib;
- 
- let
--  version = "20.0.2";
-+  # Release calendar: https://www.mesa3d.org/release-calendar.html
-+  # Release frequency: https://www.mesa3d.org/releasing.html#schedule
-+  version = "20.0.7"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
-   branch  = versions.major version;
- in
- 
-@@ -37,12 +39,12 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     urls = [
-+      "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
--      "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0vz8k07d23qdwy67fnna9y0ynnni0m8lgswcmdm60l4mcv5z2m5a";
-+    sha256 = "0y517qpdg6v6dsdgzb365p03m30511sbyh8pq0mcvhvjwy7javpy";
-   };
- 
-   prePatch = "patchShebangs .";
-@@ -215,6 +217,6 @@ stdenv.mkDerivation {
-     changelog = "https://www.mesa3d.org/relnotes/${version}.html";
-     license = licenses.mit; # X11 variant, in most files
-     platforms = platforms.mesaPlatforms;
--    maintainers = with maintainers; [ vcunat ];
-+    maintainers = with maintainers; [ primeos vcunat ]; # Help is welcome :)
-   };
- }
+Another attempt at #62864.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89106
+base-commit: ad0df8414e35ffbc73fdb884f546c472b02ea7c8
