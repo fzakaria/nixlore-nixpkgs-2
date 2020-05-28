@@ -1,32 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] gap: remove explicit configreFlags
-Date: Thu, 28 May 2020 14:13:03 +0000
-Message-ID: <89111.patch.6579f814cfd2@nixpkgs.nixlore.dev>
-In-Reply-To: <89111@nixpkgs.nixlore.dev>
-References: <89111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: include libc.musl-$arch
+Date: Thu, 28 May 2020 14:51:39 +0000
+Message-ID: <89112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89111/commits/6579f814cfd2bcaf277d33edab9b6ee7409bd82b
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89112
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-System gmp is now the default.
----
- pkgs/applications/science/math/gap/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-index a2432e9827c3..04a49becc973 100644
---- a/pkgs/applications/science/math/gap/default.nix
-+++ b/pkgs/applications/science/math/gap/default.nix
-@@ -73,8 +73,6 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
- 
--  configureFlags = [ "--with-gmp=system" ];
--
-   buildInputs = [
-     readline
-     gmp
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89112
+base-commit: 3d746848477b0ee2173ac3039a59a8499ef73904
