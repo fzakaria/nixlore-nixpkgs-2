@@ -1,21 +1,35 @@
-From: "reirob" <reirob@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pokerth in gnome3 crashes, but works in plasma5
-Date: Thu, 28 May 2020 15:34:18 +0000
-Message-ID: <89113.c635424243@nixpkgs.nixlore.dev>
-In-Reply-To: <89113@nixpkgs.nixlore.dev>
-References: <89113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmt: 6.2.0 -> 6.2.1, fix cmake config
+Date: Thu, 28 May 2020 15:45:15 +0000
+Message-ID: <89114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89113#issuecomment-635424243
-X-GitHub-Login: reirob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89114
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just installed the unstable package and I can confirm that it works in gnome, after having logged out and restarting the display manager. However the HiDPI scaling does not work for this application under gnome (in KDE it works).
+###### Motivation for this change
 
-I don't know if this can be fixed too, but as a workaround I can start it from the terminal with:
+Fixes #86622
+Fixes #87473
+Closes #88723
 
-`QT_SCALE_FACTOR=1.8 pokerth`
+###### Things done
 
-and it seems to be reasonable.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89114
+base-commit: da60549504f23c7ee03f72e8ce8bef9ccf6f79b7
