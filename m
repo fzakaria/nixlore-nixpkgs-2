@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.12.3 -> 0.12.4
-Date: Thu, 28 May 2020 10:18:59 +0000
-Message-ID: <89080.merged.1590661139@nixpkgs.nixlore.dev>
-In-Reply-To: <89080@nixpkgs.nixlore.dev>
-References: <89080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport] nix-build-uncached: init at 0.1.1
+Date: Thu, 28 May 2020 10:19:35 +0000
+Message-ID: <89094.c635252925@nixpkgs.nixlore.dev>
+In-Reply-To: <89094@nixpkgs.nixlore.dev>
+References: <89094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89080
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89094#issuecomment-635252925
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a2a0c36169883e9d8e5969d33693221f8dfc5a.
+CI is failing
