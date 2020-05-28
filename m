@@ -1,47 +1,74 @@
 From: "Brandon Black" <freedom@reardencode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] base58: Version bump
-Date: Thu, 28 May 2020 18:04:49 +0000
-Message-ID: <89119.patch.569a354a380c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bitbox02: new python package
+Date: Thu, 28 May 2020 18:04:50 +0000
+Message-ID: <89119.patch.d704e893c79d@nixpkgs.nixlore.dev>
 In-Reply-To: <89119@nixpkgs.nixlore.dev>
 References: <89119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89119/commits/569a354a380cbb1fb385d725b508a9e7c5b5d73e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89119/commits/d704e893c79d677ab7fdf5af3cd08ecb5352abbb
 X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/base58/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/bitbox02/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitbox02/default.nix
 
-diff --git a/pkgs/development/python-modules/base58/default.nix b/pkgs/development/python-modules/base58/default.nix
-index 8f26a3340a7a..4deb2abf25e8 100644
---- a/pkgs/development/python-modules/base58/default.nix
-+++ b/pkgs/development/python-modules/base58/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchPypi, buildPythonPackage, pytest, pyhamcrest }:
-+{ stdenv, fetchPypi, isPy27, buildPythonPackage, pytest, pyhamcrest }:
- 
- buildPythonPackage rec {
-   pname = "base58";
--  version = "1.0.3";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9a793c599979c497800eb414c852b80866f28daaed5494703fc129592cc83e60";
-+    sha256 = "0zhp8iwgiapaqwpy67agzfg1lwnj59zi61s3cgfm5p0pp6l88df8";
-   };
- 
-   checkInputs = [ pytest pyhamcrest ];
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-     pytest
-   '';
- 
-+  disabled = isPy27;
+diff --git a/pkgs/development/python-modules/bitbox02/default.nix b/pkgs/development/python-modules/bitbox02/default.nix
+new file mode 100644
+index 000000000000..e221c69e588f
+--- /dev/null
++++ b/pkgs/development/python-modules/bitbox02/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, buildPythonPackage
++, hidapi
++, noiseprotocol
++, protobuf
++, ecdsa
++, semver
++, typing-extensions
++, base58
++, pyserial
++, fetchPypi
++, pythonOlder
++}:
 +
-   meta = with stdenv.lib; {
-     description = "Base58 and Base58Check implementation";
-     homepage = "https://github.com/keis/base58";
++buildPythonPackage rec {
++  pname = "bitbox02";
++  version = "2.0.3";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1mcbg7bvlsii1kj2mm5686z01pwcc36qbqlhz4a8syjrzjm6pl2k";
++  };
++
++  doCheck = false; # No tests present, which causes check phase to fail
++
++  propagatedBuildInputs = [ hidapi noiseprotocol protobuf ecdsa semver typing-extensions base58 pyserial ];
++
++  meta = with stdenv.lib; {
++    description = "Communicate with your BitBox02 using Python";
++    homepage = "https://github.com/digitalbitbox/bitbox02-firmware";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ reardencode ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 043e60bc2cb5..400dba0d5bff 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -518,6 +518,8 @@ in {
+ 
+   bitarray = callPackage ../development/python-modules/bitarray { };
+ 
++  bitbox02 = callPackage ../development/python-modules/bitbox02 { };
++
+   bitcoinlib = callPackage ../development/python-modules/bitcoinlib { };
+ 
+   bitcoin-price-api = callPackage ../development/python-modules/bitcoin-price-api { };
