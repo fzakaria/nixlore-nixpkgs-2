@@ -1,45 +1,41 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "reirob" <reirob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: include libc.musl-$arch
-Date: Thu, 28 May 2020 14:51:40 +0000
-Message-ID: <89112.patch.107f7ba0263d@nixpkgs.nixlore.dev>
-In-Reply-To: <89112@nixpkgs.nixlore.dev>
-References: <89112@nixpkgs.nixlore.dev>
+Subject: pokerth in gnome3 crashes, but works in plasma5
+Date: Thu, 28 May 2020 15:10:25 +0000
+Message-ID: <89113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89112/commits/107f7ba0263dc6225cc0d3bafa10f7581c5444d0
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89113
+X-GitHub-Login: reirob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/musl/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+**pokerth does not work in gnome 3, on NixOS 20.03**
+Installed pokerth on 20.03, it works nicely in KDE (plasma5), but when I am in Gnome (gnome3) then it crashes
 
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 51dcf4cfca33..422ad5c1cb50 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -26,6 +26,12 @@ let
-     sha256 = "1mzxnc2ncq8lw9x6n7p00fvfklc9p3wfv28m68j0dfz5l8q2k6pp";
-   };
- 
-+  arch = if stdenv.hostPlatform.isx86_64
-+    then "x86_64"
-+    else if stdenv.hostPlatform.isx86_32
-+      then "i386"
-+      else null;
-+
- in
- stdenv.mkDerivation rec {
-   pname = "musl";
-@@ -102,6 +108,9 @@ stdenv.mkDerivation rec {
-       -lc \
-       -B $out/lib \
-       -Wl,-dynamic-linker=$(ls $out/lib/ld-*)
-+  '' + lib.optionalString (arch != null) ''
-+    # Create 'libc.musl-$arch' symlink
-+    ln -rs $out/lib/libc.so $out/lib/libc.musl-${arch}.so.1
-   '' + lib.optionalString useBSDCompatHeaders ''
-     install -D ${queue_h} $dev/include/sys/queue.h
-     install -D ${cdefs_h} $dev/include/sys/cdefs.h
+**To Reproduce**
+
+1. On NixOS 20.03, log in to Gnome 3 Desktop
+2. Open a terminal
+3. Type pokerth
+You should get:
+
+> #> pokerth
+> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> 
+> Available platform plugins are: wayland-org.kde.kwin.qpa.
+> 
+> Aborted (core dumped)
+
+**Expected behavior**
+pokerth should start. It should be as well possible to start it without the terminal but from the gnome application start menu.
+
+**Additional context**
+
+I spoke with people in IRC on #nixos channel and they said that the issue is resolved in unstable and provided the link to this pull request: [](https://github.com/NixOS/nixpkgs/pull/84612).
+
+And they adviced me to open this issue so that the solution might be backported to 20.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89113
