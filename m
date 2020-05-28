@@ -1,84 +1,32 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.diagrams: init at 0.12.0
-Date: Thu, 28 May 2020 21:13:11 +0000
-Message-ID: <89127.patch.f9c57ffd122b@nixpkgs.nixlore.dev>
-In-Reply-To: <89127@nixpkgs.nixlore.dev>
-References: <89127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadd-notification-center: init at 1.7.2
+Date: Thu, 28 May 2020 21:15:15 +0000
+Message-ID: <89118.c635611890@nixpkgs.nixlore.dev>
+In-Reply-To: <89118@nixpkgs.nixlore.dev>
+References: <89118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89127/commits/f9c57ffd122bc16d39c2ea82bb23af091139408d
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89118#issuecomment-635611890
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/diagrams/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/diagrams/default.nix
+>or it might be useless, as it might be better to package it as deadd-notification-center as that's what it's referred to in the README a lot and on the AUR
 
-diff --git a/pkgs/development/python-modules/diagrams/default.nix b/pkgs/development/python-modules/diagrams/default.nix
-new file mode 100644
-index 000000000000..944350063d2c
---- /dev/null
-+++ b/pkgs/development/python-modules/diagrams/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, graphviz
-+, jinja2
-+, isPy27
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "diagrams";
-+  version = "0.12.0";
-+
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8cfc6554c79c9dc2372f144a857819e0ef982082cb690b0ac22c255e5177ee4a";
-+  };
-+
-+  postConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace "'graphviz>=0.13.2,<0.14.0'" "'graphviz'"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    graphviz
-+    jinja2
-+  ];
-+
-+  # add image resources to build
-+  postInstall = ''
-+    cp -r resources $out/${python.sitePackages}/
-+  '';
-+
-+  # tests not included with PyPi Release
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Diagram as Code";
-+    homepage = "https://diagrams.mingrammer.com";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8d529fe23b4..4088ece660ff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -642,6 +642,8 @@ in {
- 
-   dkimpy = callPackage ../development/python-modules/dkimpy { };
- 
-+  diagrams = callPackage ../development/python-modules/diagrams { };
-+
-   dictionaries = callPackage ../development/python-modules/dictionaries { };
- 
-   diff_cover = callPackage ../development/python-modules/diff_cover { };
+Makes sense to me, I renamed everything. 
+
+> Here's something I was trying based on carp:
+
+Wow that looks great! Without the broken system-locale, it would probably work. Not sure how to test that theory though.
+
+From source would be nice, but I'll keep it as a binary package for now, because of the time issue. I think it makes sense, since that is how the author released the program. Maybe if they release it to hackage it can packaged with that or as a haskell derivation if the time issue is fixed.
+
+
+>This is a nifty line you can keep for if you get it building from source: repo = builtins.replaceStrings ["-"] ["_"] pname;
+(or you can put it in the fetchurl string)
+
+Thats cool, I might be able to use that somewhere else
+>Also I only found one other package using haskellPackages.mkDerivation like this, taskell and even taskell is in configuration-hackage2nix.yaml (note: might need to remove the nix derivation in favor of the hackage2nix stuff?)
+
+The hackage taskell is marked as broken, so I guess that is why the separate derivation was created.
