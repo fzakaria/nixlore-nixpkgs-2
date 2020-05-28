@@ -1,25 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add bitbox02
-Date: Thu, 28 May 2020 22:04:03 +0000
-Message-ID: <89119.rc432149855@nixpkgs.nixlore.dev>
-In-Reply-To: <89119.patch.d704e893c79d@nixpkgs.nixlore.dev>
-References: <89119@nixpkgs.nixlore.dev> <89119.patch.d704e893c79d@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2020 22:05:33 +0000
+Message-ID: <89119.r420524634@nixpkgs.nixlore.dev>
+In-Reply-To: <89119@nixpkgs.nixlore.dev>
+References: <89119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89119#discussion_r432149855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89119#pullrequestreview-420524634
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6821,6 +6821,10 @@ in {
->  
->    ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
->  
-> +  bitbox02 = callPackage ../development/python-modules/bitbox02 { };
-> +
-> +  noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
-> +
+each package change should be it's own commit, I see 2 package additions, 1 bump, 1 modification, and one maintainer addition. so there should roughly be 5 commits
 
-please attempt to sort these with the other packages, don't want to contribute more to the mess
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
+```
+<pkg-name>: <subject-line>
+```
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
