@@ -1,15 +1,28 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.51.0 -> 1.52.0
-Date: Thu, 28 May 2020 11:06:19 +0000
-Message-ID: <89071.merged.1590663979@nixpkgs.nixlore.dev>
-In-Reply-To: <89071@nixpkgs.nixlore.dev>
-References: <89071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
+Date: Thu, 28 May 2020 11:23:04 +0000
+Message-ID: <89084.rc431763817@nixpkgs.nixlore.dev>
+In-Reply-To: <89084.rc431676809@nixpkgs.nixlore.dev>
+References: <89084@nixpkgs.nixlore.dev> <89084.rc431676809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89071
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431763817
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb2a77adc3ff0130efb6ad851c51d2a6c16243a2.
+> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    done;
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Handsewn bespoke linuxvst plugins";
+> +    homepage = http://www.airwindows.com/airwindows-linux/;
+> +    # airwindows is mit, but the vst sdk is unfree
+> +    license = licenses.unfree;
+
+OK, thanks.
+All done.
