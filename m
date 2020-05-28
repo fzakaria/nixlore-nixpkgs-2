@@ -1,37 +1,71 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport] nix-build-uncached: init at 0.1.1
-Date: Thu, 28 May 2020 09:44:55 +0000
-Message-ID: <89094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-build-uncached: init at 0.1.1
+Date: Thu, 28 May 2020 09:44:56 +0000
+Message-ID: <89094.patch.777b80ff26ee@nixpkgs.nixlore.dev>
+In-Reply-To: <89094@nixpkgs.nixlore.dev>
+References: <89094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89094/commits/777b80ff26ee0fbeec1736654daab8e3c5476ec7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 021662cf1357b204af3f66f65d5c72876ebdc32c)
-
-###### Motivation for this change
-
-People want to do CI builds for 20.03 as well.
-This has been tested for a while in master.
-cc @domenkozar
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89094
-base-commit: 64a59a5b300bf044513a391164a641675288045d
+ .../tools/misc/nix-build-uncached/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/nix-build-uncached/default.nix
+
+diff --git a/pkgs/development/tools/misc/nix-build-uncached/default.nix b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+new file mode 100644
+index 000000000000..e9a0e7ec8717
+--- /dev/null
++++ b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildGoModule, fetchFromGitHub, nix, makeWrapper }:
++
++buildGoModule rec {
++  pname = "nix-build-uncached";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "Mic92";
++    repo = "nix-build-uncached";
++    rev = "v${version}";
++    sha256 = "0jkpg3ab56lg2kdms9w9ka9ba89py3ajksjsi1rd3iqi74zz2mmh";
++  };
++
++  goPackagePath = "github.com/Mic92/nix-build-uncached";
++  modSha256 = "1fl0wb1xj4v4whqm6ivzqjpac1iwpq7m12g37gr4fpgqp8kzi6cn";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/nix-build-uncached \
++      --prefix PATH ":" ${lib.makeBinPath [ nix ]}
++  '';
++
++  meta = with lib; {
++    description = "A CI friendly wrapper around nix-build";
++    license = licenses.mit;
++    homepage = "https://github.com/Mic92/nix-build-uncached";
++    maintainers = [ maintainers.mic92 ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0b39d8e5d5b..22e1d839beb1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10413,6 +10413,8 @@ in
+     pythonPackages = python3Packages;
+   };
+ 
++  nix-build-uncached = callPackage ../development/tools/misc/nix-build-uncached { };
++
+   nexus = callPackage ../development/tools/repository-managers/nexus { };
+ 
+   nwjs = callPackage ../development/tools/nwjs {
