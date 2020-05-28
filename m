@@ -1,35 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
-Date: Thu, 28 May 2020 11:01:20 +0000
-Message-ID: <89084.rc431753052@nixpkgs.nixlore.dev>
-In-Reply-To: <89084.rc431676809@nixpkgs.nixlore.dev>
-References: <89084@nixpkgs.nixlore.dev> <89084.rc431676809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-tui: 0.19.0 -> 0.20.0
+Date: Thu, 28 May 2020 11:01:27 +0000
+Message-ID: <89102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431753052
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89102
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    done;
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Handsewn bespoke linuxvst plugins";
-> +    homepage = http://www.airwindows.com/airwindows-linux/;
-> +    # airwindows is mit, but the vst sdk is unfree
-> +    license = licenses.unfree;
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/pull/45430#issuecomment-415680981
+###### Things done
 
-> The best solution would be to make the vst sdk a separate unfree package and make airwave and airwindows reference it as a dependency. That would correctly describe the licensing situation.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-is essentially what I'm suggesting. Adding `unfree` to just the internally used sdk derivation and setting this to `mit` accurately describes the licensing afaict, and I believe it will still act like an `unfree` package overall due to depending on one.
-
-Since your linked PR, https://github.com/NixOS/nixpkgs/commit/dfc27a84302db6a2d798b99a8e35dedf2690a82b did just that: the sdk was marked as `unfree` and the main derivation itself continues being `mit`.
-
-So I think it should be fine?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89102
+base-commit: 3f8a8debc5848bf4cbf9780101ef09779e18cd59
