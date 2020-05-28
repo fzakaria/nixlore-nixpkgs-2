@@ -1,33 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: init at 0.17.1
-Date: Thu, 28 May 2020 18:10:44 +0000
-Message-ID: <89106.rc432027409@nixpkgs.nixlore.dev>
-In-Reply-To: <89106.patch.fd424c9105ed@nixpkgs.nixlore.dev>
-References: <89106@nixpkgs.nixlore.dev> <89106.patch.fd424c9105ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadd-notification-center: init at 1.7.2
+Date: Thu, 28 May 2020 18:11:26 +0000
+Message-ID: <89118.c635511253@nixpkgs.nixlore.dev>
+In-Reply-To: <89118@nixpkgs.nixlore.dev>
+References: <89118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89106#discussion_r432027409
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89118#issuecomment-635511253
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-appservice-irc.nix b/nixos/modules/services/misc/matrix-appservice-irc.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +        PrivateDevices = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectKernelModules = true;
-> +        ProtectControlGroups = true;
-> +        StateDirectory = "matrix-appservice-irc";
-> +        StateDirectoryMode = "755";
-> +
-> +        User = "appservice-matrix-irc";
-
-This seems to be reversed?
-
-```suggestion
-        User = "matrix-appservice-irc";
-```
-
-Same for group.
+I am very inexperienced with haskell, but it seems like [this](https://github.com/NixOS/nixpkgs/blob/effa3742b1f6a1acca09c2723ba8ff57af68b442/doc/languages-frameworks/haskell.section.md#how-to-build-a-haskell-project-using-stack) might help with that stack problem
