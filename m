@@ -1,34 +1,37 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henrimenke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unbound: 1.10.0 -> 1.10.1
-Date: Thu, 28 May 2020 05:11:30 +0000
-Message-ID: <89079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Unbound: 1.10.0 -> 1.10.1
+Date: Thu, 28 May 2020 05:11:31 +0000
+Message-ID: <89079.patch.b981cd271778@nixpkgs.nixlore.dev>
+In-Reply-To: <89079@nixpkgs.nixlore.dev>
+References: <89079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89079/commits/b981cd2717784d7548dcb73628f94f6b914b6ddf
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- CVE-2020-12662 Unbound can be tricked into amplifying an incoming query into a large number of queries directed to a target.
-- CVE-2020-12663 Malformed answers from upstream name servers can be used to make Unbound unresponsive.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89079
-base-commit: 51a8c23e4fe8546d5c55ba754fcecfaf843a2cd9
+ pkgs/tools/networking/unbound/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index c03f68c36e2f..1feb3d4c71a1 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unbound";
+-  version = "1.10.0";
++  version = "1.10.1";
+ 
+   src = fetchurl {
+-    url = "https://unbound.net/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "0mg9divpysr42sp0m693a70693dp8025v6c9dv1yabr4g1jlhbqm";
++    url = "https://nlnetlabs.nl/downloads/unbound/unbound-${version}.tar.gz";
++    sha256 = "0dnmh9jjh2v274f0hl31bgv40pl77mmfgky8bkqr5kvi3b17fdmp";
+   };
+ 
+   # https://github.com/NLnetLabs/unbound/pull/90
