@@ -1,30 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
-Date: Thu, 28 May 2020 08:43:43 +0000
-Message-ID: <89084.rc431676809@nixpkgs.nixlore.dev>
-In-Reply-To: <89084.patch.e277c523d147@nixpkgs.nixlore.dev>
-References: <89084@nixpkgs.nixlore.dev> <89084.patch.e277c523d147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update gitAndTools.gita and add bash completion
+Date: Thu, 28 May 2020 08:44:57 +0000
+Message-ID: <89085.r419900537@nixpkgs.nixlore.dev>
+In-Reply-To: <89085@nixpkgs.nixlore.dev>
+References: <89085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431676809
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89085#pullrequestreview-419900537
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    done;
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Handsewn bespoke linuxvst plugins";
-> +    homepage = http://www.airwindows.com/airwindows-linux/;
-> +    # airwindows is mit, but the vst sdk is unfree
-> +    license = licenses.unfree;
+Approved.
 
-See earlier with the unfree license.
-```suggestion
-    license = licenses.mit;
-```
+Looks like the completion file is not in release tarballs. LGTM
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
