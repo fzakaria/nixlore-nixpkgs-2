@@ -1,32 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
-Date: Thu, 28 May 2020 08:49:47 +0000
-Message-ID: <89084.rc431680509@nixpkgs.nixlore.dev>
-In-Reply-To: <89084.patch.e277c523d147@nixpkgs.nixlore.dev>
-References: <89084@nixpkgs.nixlore.dev> <89084.patch.e277c523d147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Calculate sha256 on the fly on dockerTools.buildLayeredImage
+Date: Thu, 28 May 2020 08:52:27 +0000
+Message-ID: <89075.c635210456@nixpkgs.nixlore.dev>
+In-Reply-To: <89075@nixpkgs.nixlore.dev>
+References: <89075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431680509
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89075#issuecomment-635210456
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "airwindows";
-> +    repo = "airwindows";
-> +    rev = "897c0830e603a950e838a3753f89334bdf56bb71";
-> +    sha256 = "1mh7c176fdl5y5ixkgzj2j2b7qifp3lgnxmbn6b7bvg3sv5wsxg3";
-> +  };
-> +
-> +  vst-sdk = stdenv.mkDerivation rec {
+Thank you @nlewo.
 
-I see this duplicated over in the already existing `airwave` distribution, just in a different version.
+> * are you sure it is related to this patchset? Can you confirm you are not able reproduce without this patch?
 
-https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/applications/audio/airwave/default.nix#L16-L26
-And a PR with the SDK part updated to the very version you're requiring here, #82380
+I think so. The error is not deterministic, so I can't be 100% sure, but I ran things without this patch multiple times and couldn't reproduce the error.
 
-I think I'd rather see this as a separate derivation, but there were objections to that a long while ago (#10006). I wonder if these still exist? Just commenting on this situation, not requesting any change in particular.
+> * is it always on layer 0?
+
+No, I just got the same error for layer 6.
