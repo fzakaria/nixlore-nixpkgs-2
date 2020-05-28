@@ -1,23 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
-Date: Thu, 28 May 2020 10:30:56 +0000
-Message-ID: <89084.rc431737687@nixpkgs.nixlore.dev>
-In-Reply-To: <89084.rc431662924@nixpkgs.nixlore.dev>
-References: <89084@nixpkgs.nixlore.dev> <89084.rc431662924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.3 -> 3.8.4
+Date: Thu, 28 May 2020 10:33:48 +0000
+Message-ID: <89093.c635259271@nixpkgs.nixlore.dev>
+In-Reply-To: <89093@nixpkgs.nixlore.dev>
+References: <89093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431737687
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89093#issuecomment-635259271
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,62 @@
-> +{ stdenv, fetchFromGitHub, requireFile, unzip, cmake }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "airwindows-${version}";
-> +  version = "2020-05-25";
-
-Done.
+@GrahamcOfBorg build rabbitmq-server rabbitmq-server.tests
