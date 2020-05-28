@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: vendoring doesn't copy C sources
-Date: Thu, 28 May 2020 21:46:41 +0000
-Message-ID: <89128.c635625732@nixpkgs.nixlore.dev>
-In-Reply-To: <89128@nixpkgs.nixlore.dev>
-References: <89128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage: replace radare2+jq with readelf+awk+sha256sum
+Date: Thu, 28 May 2020 21:47:34 +0000
+Message-ID: <89122.c635626060@nixpkgs.nixlore.dev>
+In-Reply-To: <89122@nixpkgs.nixlore.dev>
+References: <89122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89128#issuecomment-635625732
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89122#issuecomment-635626060
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @c00w
+Changed `binutils` to `binutils-unwrapped` in 56ec381dad348ae63b8aca09d403a555093de598
