@@ -1,31 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 0.12.25 -> 0.12.26
-Date: Thu, 28 May 2020 02:57:31 +0000
-Message-ID: <89073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 0.12.25 -> 0.12.26
+Date: Thu, 28 May 2020 02:57:32 +0000
+Message-ID: <89073.patch.5dc661aa10b9@nixpkgs.nixlore.dev>
+In-Reply-To: <89073@nixpkgs.nixlore.dev>
+References: <89073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89073/commits/5dc661aa10b924520c72947fd7d54a65de9de94d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89073
-base-commit: 95105fd37e1f61f1d61009a93bc96dc00e191c1a
+ pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index ec9f02fe9e2f..080bc832544a 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -118,13 +118,13 @@ in rec {
+   terraform_0_11-full = terraform_0_11.full;
+ 
+   terraform_0_12 = pluggable (generic {
+-    version = "0.12.25";
+-    sha256 = "0xq4327386x6isw82d4xyq70pw7xxlh4sgmqas0b2pvyz85jxdch";
++    version = "0.12.26";
++    sha256 = "1f0n2zdk1jyqcmchsprqfkiivmsmdlpsf5b7x5f1dmvms9jw3268";
+     patches = [
+         ./provider-path.patch
+         (fetchpatch {
+             name = "fix-mac-mojave-crashes.patch";
+-            url = "https://github.com/hashicorp/terraform/pull/24562.patch";
++            url = "https://github.com/hashicorp/terraform/commit/cd65b28da051174a13ac76e54b7bb95d3051255c.patch";
+             sha256 = "1k70kk4hli72x8gza6fy3vpckdm3sf881w61fmssrah3hgmfmbrs";
+         }) ];
+     passthru = { inherit plugins; };
