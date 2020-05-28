@@ -1,33 +1,40 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] gap: move to new source URL
-Date: Thu, 28 May 2020 14:12:58 +0000
-Message-ID: <89111.patch.c269b51c38b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] gap: remove m4 dependency
+Date: Thu, 28 May 2020 14:12:59 +0000
+Message-ID: <89111.patch.e2e45e163c3d@nixpkgs.nixlore.dev>
 In-Reply-To: <89111@nixpkgs.nixlore.dev>
 References: <89111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89111/commits/c269b51c38b7262aff38f82adb9ca6592b8910e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89111/commits/e2e45e163c3d00ad977a2491da813e72b70f7b20
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GAP downloads moved to a new subdomain. The old one still redirects, but
-the new one is the "source of truth" so we should switch to that.
+No longer necessary, since the build system was significantly overhauled
+/ replaced by Max Horn.
 ---
- pkgs/applications/science/math/gap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/math/gap/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-index 2c3e4d9917ca..52554e9af369 100644
+index 52554e9af369..280288754f2b 100644
 --- a/pkgs/applications/science/math/gap/default.nix
 +++ b/pkgs/applications/science/math/gap/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   version = "4.10.2";
+@@ -3,7 +3,6 @@
+ , fetchurl
+ , fetchpatch
+ , makeWrapper
+-, m4
+ , gmp
+ # one of
+ # - "minimal" (~400M):
+@@ -76,7 +75,6 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-gmp=system" ];
  
-   src = fetchurl {
--    url = "https://www.gap-system.org/pub/gap/gap-${lib.versions.major version}.${lib.versions.minor version}/tar.bz2/gap-${version}.tar.bz2";
-+    url = "https://files.gap-system.org/gap-${lib.versions.major version}.${lib.versions.minor version}/tar.bz2/gap-${version}.tar.bz2";
-     sha256 = "0cp6ddk0469zzv1m1vair6gm27ic6c5m77ri8rn0znq3gaps6x94";
-   };
+   buildInputs = [
+-    m4
+     gmp
+   ];
  
