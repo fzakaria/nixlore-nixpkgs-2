@@ -1,17 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fritzing: Use wrapQtAppsHook
-Date: Thu, 28 May 2020 18:24:25 +0000
-Message-ID: <89117.c635517825@nixpkgs.nixlore.dev>
-In-Reply-To: <89117@nixpkgs.nixlore.dev>
-References: <89117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deadd-notification-center: init at 1.7.2
+Date: Thu, 28 May 2020 18:24:42 +0000
+Message-ID: <89118.c635517951@nixpkgs.nixlore.dev>
+In-Reply-To: <89118@nixpkgs.nixlore.dev>
+References: <89118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89117#issuecomment-635517825
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89118#issuecomment-635517951
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't QT's `mkDerivation` be used instead of `wrapQtAppsHook`? As the manual states 
+@IvarWithoutBones https://github.com/phuhl/linux_notification_center/pull/28 the nix section for stack is supposed to be added. Even then I'm not sure how to package with stack compilation.
 
-`Qt applications need to be wrapped to find runtime dependencies. If you cannot use mkDerivation or mkDerivationWith above, include wrapQtAppsHook in nativeBuildInputs.`
+I can try it with `haskell.lib.buildStackProject`, but is it okay to create a package with that? I thought it was meant for development purposes.
