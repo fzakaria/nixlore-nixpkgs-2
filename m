@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.3 -> 3.8.4
-Date: Thu, 28 May 2020 10:47:13 +0000
-Message-ID: <89093.c635265106@nixpkgs.nixlore.dev>
-In-Reply-To: <89093@nixpkgs.nixlore.dev>
-References: <89093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update spdlog to 1.6.0
+Date: Thu, 28 May 2020 10:49:43 +0000
+Message-ID: <89087.merged.1590662983@nixpkgs.nixlore.dev>
+In-Reply-To: <89087@nixpkgs.nixlore.dev>
+References: <89087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89093#issuecomment-635265106
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89087
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good bot
+Merged into master as 3f8a8debc5848bf4cbf9780101ef09779e18cd59.
