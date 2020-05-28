@@ -1,31 +1,33 @@
-From: "georgthegreat" <georgthegreat@users.noreply.github.com>
+From: "Yuriy Chernyshov" <georgthegreat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update spdlog to 1.6.0
-Date: Thu, 28 May 2020 08:00:17 +0000
-Message-ID: <89087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update spdlog to 1.6.0
+Date: Thu, 28 May 2020 08:00:18 +0000
+Message-ID: <89087.patch.331ce6981b00@nixpkgs.nixlore.dev>
+In-Reply-To: <89087@nixpkgs.nixlore.dev>
+References: <89087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89087/commits/331ce6981b002baba1140cbcaaa8884ba7db17e1
 X-GitHub-Login: georgthegreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89087
-base-commit: 8b2dfcb795f94a48f8bd678add0f2986bff901fd
+ pkgs/development/libraries/spdlog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
+index 1839bb7bff16..add1dcf10cb0 100644
+--- a/pkgs/development/libraries/spdlog/default.nix
++++ b/pkgs/development/libraries/spdlog/default.nix
+@@ -35,8 +35,8 @@ let
+ in
+ {
+   spdlog_1 = generic {
+-    version = "1.4.2";
+-    sha256 = "1qc3rphvik44136ms0gjq2wmkl6qglri4fqxlhr2l5jwm8zhr8fc";
++    version = "1.6.0";
++    sha256 = "15fn8nd9xj7wrxcg9n4fjffid790qg2m366rx2lq2fc9v9walrxs";
+   };
+ 
+   spdlog_0 = generic {
