@@ -1,33 +1,42 @@
-From: "Dema" <Dema@users.noreply.github.com>
+From: "Dmitry Olyenyov" <dmitry.olyenyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: 1.45.0 -> 1.45.1
-Date: Fri, 29 May 2020 07:26:30 +0000
-Message-ID: <89154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.45.0 -> 1.45.1
+Date: Fri, 29 May 2020 07:26:31 +0000
+Message-ID: <89154.patch.12902610406e@nixpkgs.nixlore.dev>
+In-Reply-To: <89154@nixpkgs.nixlore.dev>
+References: <89154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89154/commits/12902610406e60852602536565f28b5552f154b3
 X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Works on linux.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89154
-base-commit: 1c5386fa1deea85037c0799954b9d81d02f7bb1e
+ pkgs/applications/editors/vscode/vscode.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 5aa5881ec5a8..e6e767c7db22 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "16zchjp72m6n6za4ak5kn2ax1s5pjfn7l082d6gfbb2y62isvs7q";
+-    x86_64-darwin = "0w35s6nxagcnd6xcm6bp0m63agkqxffig61cr3nnmpbcgj9zc969";
++    x86_64-linux = "0zdg6z6h0h8vvwdrnihwd76bik41spv6xbw7cdh7hz97sjsh15zq";
++    x86_64-darwin = "1c5c24vj8nqsxx8hwfj04as7vsl9gnl97yniw36pdfgv88v8qzin";
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+@@ -21,7 +21,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.45.0";
++    version = "1.45.1";
+     pname = "vscode";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
