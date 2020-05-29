@@ -1,65 +1,31 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.pkgconfig broken on staging due to pkg-config changes
-Date: Fri, 29 May 2020 13:48:34 +0000
-Message-ID: <89170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
+Date: Fri, 29 May 2020 13:48:45 +0000
+Message-ID: <89171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89170
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Trying to build `python37Packages.cython` on macOS fails with an error in a setup hook:
-```bash
-$ nix-build . -QA python37Packages.cython 
-these derivations will be built:
-  /nix/store/daka1dk1fz1brphs16fscv0d95ib9ii4-python3.7-Cython-0.29.14.drv
-building '/nix/store/daka1dk1fz1brphs16fscv0d95ib9ii4-python3.7-Cython-0.29.14.drv'...
-builder for '/nix/store/daka1dk1fz1brphs16fscv0d95ib9ii4-python3.7-Cython-0.29.14.drv' failed with exit code 1; last 10 log lines:
-  Sourcing python-remove-bin-bytecode-hook.sh
-  Sourcing setuptools-build-hook
-  Using setuptoolsBuildPhase
-  Using setuptoolsShellHook
-  Sourcing pip-install-hook
-  Using pipInstallPhase
-  Sourcing python-imports-check-hook.sh
-  Using pythonImportsCheckPhase
-  Sourcing python-namespaces-hook
-  /nix/store/m6416k2rx74ms13mpjxx7lwhb6i8kyjf-python3.7-pkgconfig-1.5.1/nix-support/setup-hook: line 61: export: `NIX_@wrapperName@_TARGET_HOST_@suffixSalt@=1': not a valid identifier
-error: build of '/nix/store/daka1dk1fz1brphs16fscv0d95ib9ii4-python3.7-Cython-0.29.14.drv' failed
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build . -QA python37Packages.cython`
+###### Motivation for this change
 
-**Expected behavior**
-The package should be built and packages that depend on it should build as well.
+###### Things done
 
-**Additional context**
-`git bisect` revealed commit c71ab32a678a98ce1ec069956bc55d6ea606f55c. Other Python versions (tested 2.7) seem to have the same problem.
-
-**Notify maintainers**
-@Ericson2314
-
-**Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.4.0, macOS 10.15.4`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.3`
- - channels(parthy): `"nixpkgs-20.09pre226586.571212eb839"`
- - nixpkgs: `<HOME>/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89170
+GitHub: https://github.com/NixOS/nixpkgs/pull/89171
+base-commit: 9e3b2a9a593aa41fccfb599acc424dffb7536d18
