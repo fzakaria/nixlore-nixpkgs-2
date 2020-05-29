@@ -1,19 +1,23 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geekbench5: add compute benchmark support
-Date: Fri, 29 May 2020 17:05:54 +0000
-Message-ID: <89124.r421134735@nixpkgs.nixlore.dev>
-In-Reply-To: <89124@nixpkgs.nixlore.dev>
-References: <89124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
+Date: Fri, 29 May 2020 17:28:01 +0000
+Message-ID: <89175.rc432632792@nixpkgs.nixlore.dev>
+In-Reply-To: <89175@nixpkgs.nixlore.dev>
+References: <89175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89124#pullrequestreview-421134735
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89175#discussion_r432632792
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/ardour/ffmpeg_harvid.nix b/pkgs/applications/audio/ardour/ffmpeg_harvid.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, ffmpeg }:
+> +
+> +stdenv.mkDerivation {
 
-Great, thank you! :heart_eyes_cat:
-
-Reviewed-by: michalrus <michalrus@users.noreply.github.com>
+```suggestion
+stdenvNoCC.mkDerivation {
+```
