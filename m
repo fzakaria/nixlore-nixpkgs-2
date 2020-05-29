@@ -1,84 +1,108 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtpms: init at 0.7.1
-Date: Fri, 29 May 2020 04:08:46 +0000
-Message-ID: <89143.patch.589d8bfee68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swtpm: init at 0.3.1
+Date: Fri, 29 May 2020 04:08:47 +0000
+Message-ID: <89143.patch.3ceb5efad98d@nixpkgs.nixlore.dev>
 In-Reply-To: <89143@nixpkgs.nixlore.dev>
 References: <89143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89143/commits/589d8bfee68c64f6f2bdfe2b4ab5f56c72ba0489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89143/commits/3ceb5efad98da65539c4a18b40c24e500b95a0bd
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libtpms/default.nix | 45 +++++++++++++++++++
+ .../virtualization/swtpm/default.nix          | 69 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/libtpms/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/swtpm/default.nix
 
-diff --git a/pkgs/development/libraries/libtpms/default.nix b/pkgs/development/libraries/libtpms/default.nix
+diff --git a/pkgs/applications/virtualization/swtpm/default.nix b/pkgs/applications/virtualization/swtpm/default.nix
 new file mode 100644
-index 000000000000..6ff11fffe65e
+index 000000000000..293aaf87c6e4
 --- /dev/null
-+++ b/pkgs/development/libraries/libtpms/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/applications/virtualization/swtpm/default.nix
+@@ -0,0 +1,69 @@
 +{ stdenv
 +, fetchFromGitHub
++, expect
++, fuse
++, nettools
++, python3Packages
++, trousers
++, tpm-tools
++, gnutls
 +, openssl
-+, libtool
-+, perl
++, glib
++, socat
++, pkgconfig
 +, autoconf
 +, automake
 +, autoreconfHook
++, libtool
++, libtpms
++, libtasn1
++, libseccomp
++, file
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libtpms";
-+  version = "0.7.1";
++  pname = "swtpm";
++  version = "0.3.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "stefanberger";
-+    repo = "libtpms";
++    repo = "swtpm";
 +    rev = "v${version}";
-+    sha256 = "182i75igc6khwkidaqy8rbvxdz30z1p9g126mi3a0mvnwhg6g8rq";
++    sha256 = "06frkaxdsnxy4a71ym9wd933fl7mvvnmxcm2jbqb8k5niz135p1x";
 +  };
 +
-+  configureFlags = [
-+    "--with-tpm2"
-+    "--with-openssl"
-+  ];
-+
 +  buildInputs = [
++    expect
++    fuse
++    nettools
++    python3Packages.python
++    python3Packages.twisted
++    trousers
++    tpm-tools
++    gnutls
 +    openssl
-+    libtool
++    glib
++    socat
 +  ];
 +  nativeBuildInputs = [
-+    perl
++    pkgconfig
 +    autoconf
 +    automake
 +    autoreconfHook
++
++    libtool
++    libtpms
++    libtasn1
++    libseccomp
++
++    file
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "The libtpms library provides software emulation of a Trusted Platform Module (TPM 1.2 and TPM 2.0)";
-+    homepage = "https://github.com/stefanberger/libtpms";
++    description = "Libtpms-based TPM emulator with socket, character device, and Linux CUSE interface.";
++    homepage = "https://github.com/stefanberger/swtpm";
 +    license = licenses.bsd3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 933a7544fb77..27c138951b23 100644
+index 27c138951b23..6d053c196906 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13813,6 +13813,8 @@ in
+@@ -15198,6 +15198,8 @@ in
  
-   libtgvoip = callPackage ../development/libraries/libtgvoip { };
+   swiftclient = python3.pkgs.callPackage ../tools/admin/swiftclient { };
  
-+  libtpms = callPackage ../development/libraries/libtpms { };
++  swtpm = callPackage ../applications/virtualization/swtpm { };
 +
-   libtsm = callPackage ../development/libraries/libtsm { };
+   sword = callPackage ../development/libraries/sword { };
  
-   libgeotiff = callPackage ../development/libraries/libgeotiff { };
+   biblesync = callPackage ../development/libraries/biblesync { };
