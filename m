@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pkgconfig broken on staging due to pkg-config changes
-Date: Fri, 29 May 2020 14:23:49 +0000
-Message-ID: <89170.c636000013@nixpkgs.nixlore.dev>
-In-Reply-To: <89170@nixpkgs.nixlore.dev>
-References: <89170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.45.0 -> 1.45.1
+Date: Fri, 29 May 2020 14:29:30 +0000
+Message-ID: <89154.r421008779@nixpkgs.nixlore.dev>
+In-Reply-To: <89154@nixpkgs.nixlore.dev>
+References: <89154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89170#issuecomment-636000013
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89154#pullrequestreview-421008779
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the same on x86_64-linux, and IIRC also for other python versions.
+Approved.
 
-EDIT: we also mentioned it here: https://github.com/NixOS/nixpkgs/pull/87814#issuecomment-633483878
+Verified hashes
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
