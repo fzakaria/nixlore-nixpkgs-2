@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop: use LLVM 10
-Date: Fri, 29 May 2020 10:40:51 +0000
-Message-ID: <89100.c635904075@nixpkgs.nixlore.dev>
-In-Reply-To: <89100@nixpkgs.nixlore.dev>
-References: <89100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.buildEnv: Let enabled extensions to pass through by default
+Date: Fri, 29 May 2020 11:03:36 +0000
+Message-ID: <89132.r420855047@nixpkgs.nixlore.dev>
+In-Reply-To: <89132@nixpkgs.nixlore.dev>
+References: <89132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89100#issuecomment-635904075
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89132#pullrequestreview-420855047
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How extensively have you tested this?
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
