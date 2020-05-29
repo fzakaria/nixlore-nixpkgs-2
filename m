@@ -1,31 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] ffmpeg{_4,-full}, ffmpeg_2_8
-Date: Fri, 29 May 2020 05:45:06 +0000
-Message-ID: <89149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ffmpeg_2_8: 2.8.15 -> 2.8.16
+Date: Fri, 29 May 2020 05:45:07 +0000
+Message-ID: <89149.patch.e696f114eeb4@nixpkgs.nixlore.dev>
+In-Reply-To: <89149@nixpkgs.nixlore.dev>
+References: <89149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89149/commits/e696f114eeb487706999c79f876d99e0edb9b155
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit cfaa8035d721dc526d4d719a506de15771add05d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89149
-base-commit: e985ffea2d640bb6fe7d5ef7aa968b2b7d107f47
+ pkgs/development/libraries/ffmpeg/2.8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/2.8.nix b/pkgs/development/libraries/ffmpeg/2.8.nix
+index 3b3fc900edea..5d1f93a9e049 100644
+--- a/pkgs/development/libraries/ffmpeg/2.8.nix
++++ b/pkgs/development/libraries/ffmpeg/2.8.nix
+@@ -1,7 +1,7 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (rec {
+-  version = "${branch}.15";
++  version = "${branch}.16";
+   branch = "2.8";
+-  sha256 = "08gf493a1ici1rn6gda6bxkcsk3fqbs6pdr0phcifjkd3xn7yr1m";
++  sha256 = "0lfmfd6rhywis9rblkxv33rpwfga9xv261fq4cn3pkx1izih7ybk";
+ } // args)
