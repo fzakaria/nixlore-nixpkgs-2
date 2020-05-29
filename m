@@ -1,33 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.custom_printf: remove at 112.24.00
-Date: Fri, 29 May 2020 06:36:35 +0000
-Message-ID: <89151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.custom_printf: remove at 112.24.00
+Date: Fri, 29 May 2020 06:36:36 +0000
+Message-ID: <89151.patch.aece762f32f8@nixpkgs.nixlore.dev>
+In-Reply-To: <89151@nixpkgs.nixlore.dev>
+References: <89151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89151/commits/aece762f32f8d3ff53873ac2dfd3cdce716c513a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
 This is a legacy package for OCaml 4.02
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+custom_printf is deprecated, use ppx_custom_printf instead
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89151
-base-commit: f0d985cf9ca2e0b735b4fe52fe69c5ac6facfbed
+ .../ocaml-modules/custom_printf/default.nix   | 23 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/custom_printf/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/custom_printf/default.nix b/pkgs/development/ocaml-modules/custom_printf/default.nix
+deleted file mode 100644
+index 8f8a0a5c8865..000000000000
+--- a/pkgs/development/ocaml-modules/custom_printf/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{stdenv, buildOcaml, fetchurl, type_conv, sexplib_p4, pa_ounit}:
+-
+-buildOcaml rec {
+-  name = "custom_printf";
+-  version = "112.24.00";
+-
+-  minimumSupportedOcamlVersion = "4.02";
+-
+-  src = fetchurl {
+-    url = "https://github.com/janestreet/custom_printf/archive/${version}.tar.gz";
+-    sha256 = "dad3aface92c53e8fbcc12cc9358c4767cb1cb09857d4819a10ed98eccaca8f9";
+-  };
+-
+-  buildInputs = [ pa_ounit ];
+-  propagatedBuildInputs = [ type_conv sexplib_p4 ];
+-
+-  meta = with stdenv.lib; {
+-    homepage = "https://github.com/janestreet/custom_printf";
+-    description = "Syntax extension for printf format strings";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.ericbmerritt ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index c19e0b612b04..cca067557d20 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -191,8 +191,6 @@ let
+ 
+     curses = callPackage ../development/ocaml-modules/curses { };
+ 
+-    custom_printf = callPackage ../development/ocaml-modules/custom_printf { };
+-
+     ctypes = callPackage ../development/ocaml-modules/ctypes { };
+ 
+     decompress =  callPackage ../development/ocaml-modules/decompress { };
