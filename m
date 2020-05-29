@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zuki-themes: 3.36-2 -> 3.36-3
-Date: Fri, 29 May 2020 11:25:00 +0000
-Message-ID: <89162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zuki-themes: 3.36-2 -> 3.36-3
+Date: Fri, 29 May 2020 11:25:01 +0000
+Message-ID: <89162.patch.4e19cd6c972b@nixpkgs.nixlore.dev>
+In-Reply-To: <89162@nixpkgs.nixlore.dev>
+References: <89162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89162/commits/4e19cd6c972bc5d866b8ea5645cda3b8fa9f7afe
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version  [3.36-3](https://github.com/lassekongo83/zuki-themes/releases/tag/v3.36-3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89162
-base-commit: 4eb9c625913fb06988365720235747feb87300be
+ pkgs/data/themes/zuki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/zuki/default.nix b/pkgs/data/themes/zuki/default.nix
+index f68f23831273..628708b23870 100644
+--- a/pkgs/data/themes/zuki/default.nix
++++ b/pkgs/data/themes/zuki/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zuki-themes";
+-  version = "3.36-2";
++  version = "3.36-3";
+ 
+   src = fetchFromGitHub {
+     owner = "lassekongo83";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "02gfik9g6kkwcf9h2xlb9nbniajkczhj1xzdnsyk5rlabbvllxcd";
++    sha256 = "19cxbrjkyk7ndpd5hnznpprlbp7dqqrs0qg0ry80rpfj0nw0gyhi";
+   };
+ 
+   nativeBuildInputs = [ meson ninja sassc ];
