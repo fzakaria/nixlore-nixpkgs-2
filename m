@@ -1,27 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
-Date: Fri, 29 May 2020 20:23:26 +0000
-Message-ID: <89175.rc432717503@nixpkgs.nixlore.dev>
-In-Reply-To: <89175.rc432637044@nixpkgs.nixlore.dev>
-References: <89175@nixpkgs.nixlore.dev> <89175.rc432637044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nodePackages: Switch to 12.x and 14.x, continue #85764
+Date: Fri, 29 May 2020 20:34:47 +0000
+Message-ID: <89184.rc432722192@nixpkgs.nixlore.dev>
+In-Reply-To: <89184.patch.6149df8fd095@nixpkgs.nixlore.dev>
+References: <89184@nixpkgs.nixlore.dev> <89184.patch.6149df8fd095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89175#discussion_r432717503
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89184#discussion_r432722192
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/ffmpeg_harvid.nix b/pkgs/applications/audio/ardour/ffmpeg_harvid.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A link to ffmpeg 2 under a different name, needed for Ardour format conversion";
-> +    longDescription = ''
-> +      Two binaries called ffmpeg_harvid and ffprobe_harvid are part of http://x42.github.io/harvid/,
-> +      which Ardpour uses for it's video timeline, but also some other file format conversions.
-> +      If you don't need the video timeline, this pkg will enable format conversion.
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -3,7 +3,6 @@
+>  , "@antora/cli"
+>  , "@antora/site-generator-default"
+>  , "@bitwarden/cli"
+> -, "@vue/cli"
 
-Works like a charm!
+i am adding this, right now. Don't know how they went missing.
