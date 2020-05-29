@@ -1,136 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add conjure vim plugin
-Date: Fri, 29 May 2020 03:42:17 +0000
-Message-ID: <89140.r420632630@nixpkgs.nixlore.dev>
-In-Reply-To: <89140@nixpkgs.nixlore.dev>
-References: <89140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swtpm: init at 0.3.1
+Date: Fri, 29 May 2020 04:08:45 +0000
+Message-ID: <89143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89140#pullrequestreview-420632630
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89143
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Works as far as I can tell for the Windows VM I pulled up? Not sure how to explicitly test it.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 89140 [1](https://github.com/Mic92/nixpkgs-review)  115 packages built:
-- vimPlugins.SpaceCamp
-- vimPlugins.YouCompleteMe
-- vimPlugins.alchemist-vim
-- vimPlugins.ale
-- vimPlugins.ansible-vim
-- vimPlugins.calendar-vim
-- vimPlugins.caw-vim
-- vimPlugins.clang_complete
-- vimPlugins.coc-fzf
-- vimPlugins.coc-go
-- vimPlugins.coc-nvim
-- vimPlugins.coc-spell-checker
-- vimPlugins.command-t
-- vimPlugins.committia-vim
-- vimPlugins.conjure
-- vimPlugins.context_filetype-vim
-- vimPlugins.csv-vim
-- vimPlugins.ctrlp-vim
-- vimPlugins.dart-vim-plugin
-- vimPlugins.defx-nvim
-- vimPlugins.denite-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.editorconfig-vim
-- vimPlugins.emmet-vim
-- vimPlugins.ferret
-- vimPlugins.fzf-vim
-- vimPlugins.ghcid
-- vimPlugins.gruvbox-community
-- vimPlugins.gv-vim
-- vimPlugins.iceberg-vim
-- vimPlugins.julia-vim
-- vimPlugins.lf-vim
-- vimPlugins.lh-brackets
-- vimPlugins.lh-vim-lib
-- vimPlugins.lightline-ale
-- vimPlugins.lightline-bufferline
-- vimPlugins.lightline-vim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neoformat
-- vimPlugins.neosnippet-snippets
-- vimPlugins.neosnippet-vim
-- vimPlugins.neoterm
-- vimPlugins.nerdtree
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-lsp
-- vimPlugins.onehalf
-- vimPlugins.open-browser-vim
-- vimPlugins.plantuml-syntax
-- vimPlugins.quick-scope
-- vimPlugins.rainbow
-- vimPlugins.rust-vim
-- vimPlugins.splitjoin-vim
-- vimPlugins.tagbar
-- vimPlugins.tcomment_vim
-- vimPlugins.thumbnail-vim
-- vimPlugins.ultisnips
-- vimPlugins.verilog_systemverilog-vim
-- vimPlugins.vim
-- vimPlugins.vim-SyntaxRange
-- vimPlugins.vim-addon-actions
-- vimPlugins.vim-addon-nix
-- vimPlugins.vim-airline
-- vimPlugins.vim-android
-- vimPlugins.vim-bazel
-- vimPlugins.vim-beancount
-- vimPlugins.vim-bufkill
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-colorschemes
-- vimPlugins.vim-cue
-- vimPlugins.vim-cursorword
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-dasht
-- vimPlugins.vim-devicons
-- vimPlugins.vim-dirvish
-- vimPlugins.vim-elixir
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-ghost
-- vimPlugins.vim-gitgutter
-- vimPlugins.vim-go
-- vimPlugins.vim-graphql
-- vimPlugins.vim-gutentags
-- vimPlugins.vim-hardtime
-- vimPlugins.vim-html-template-literals
-- vimPlugins.vim-javascript
-- vimPlugins.vim-jsdoc
-- vimPlugins.vim-ledger
-- vimPlugins.vim-localvimrc
-- vimPlugins.vim-lsc
-- vimPlugins.vim-maktaba
-- vimPlugins.vim-monokai-pro
-- vimPlugins.vim-mucomplete
-- vimPlugins.vim-multiple-cursors
-- vimPlugins.vim-orgmode
-- vimPlugins.vim-pandoc
-- vimPlugins.vim-plug
-- vimPlugins.vim-polyglot
-- vimPlugins.vim-projectionist
-- vimPlugins.vim-quickrun
-- vimPlugins.vim-signify
-- vimPlugins.vim-snippets
-- vimPlugins.vim-subversive
-- vimPlugins.vim-table-mode
-- vimPlugins.vim-test
-- vimPlugins.vim-unimpaired
-- vimPlugins.vim-visual-increment
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-which-key
-- vimPlugins.vim-xkbswitch
-- vimPlugins.vimtex
-- vimPlugins.vimwiki
-- vimPlugins.vista-vim
-- vimPlugins.yats-vim
-- vimPlugins.zig-vim
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89143
+base-commit: 2807aa9672e7182a3a60f6dd41c77b6e6c775368
