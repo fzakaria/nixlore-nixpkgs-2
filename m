@@ -1,30 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Metrics job failure blocks nixpkgs-unstable
-Date: Fri, 29 May 2020 06:58:57 +0000
-Message-ID: <89152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.stable: 3.6.3.0 -> 4.0.0.16
+Date: Fri, 29 May 2020 07:03:53 +0000
+Message-ID: <89153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89152
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89153
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Metrics job fails for nixpkgs:trunk https://hydra.nixos.org/build/120792505
+###### Motivation for this change
+Update Android Studio to new major stable version and bump canary version.
 
-I think it's the following command where it fails:
-```
-$ nix-env -f . -qa --drv-path --meta --xml --show-trace
+###### Things done
 
-error: while querying the derivation named 'chunkwm-0.4.9':
-while evaluating the attribute 'buildInputs' of the derivation 'chunkwm-0.4.9' at /home/freddy/Code/libraries/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:192:11:
-while evaluating the attribute 'propagatedBuildInputs' of the derivation 'apple-framework-Cocoa' at /home/freddy/Code/libraries/nixpkgs/pkgs/os-specific/darwin/apple-sdk/default.nix:57:5:
-while evaluating the attribute '__propagatedImpureHostDeps' of the derivation 'apple-framework-AppKit' at /home/freddy/Code/libraries/nixpkgs/pkgs/os-specific/darwin/apple-sdk/default.nix:57:5:
-attribute '__propagatedImpureHostDeps' missing, at /home/freddy/Code/libraries/nixpkgs/pkgs/os-specific/darwin/apple-sdk/default.nix:191:36
-```
-
-cc @NixOS/darwin-maintainers  @vcunat
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89152
+GitHub: https://github.com/NixOS/nixpkgs/pull/89153
+base-commit: 1c5386fa1deea85037c0799954b9d81d02f7bb1e
