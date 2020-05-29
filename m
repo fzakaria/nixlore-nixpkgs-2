@@ -1,108 +1,31 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swtpm: init at 0.3.1
-Date: Fri, 29 May 2020 04:08:47 +0000
-Message-ID: <89143.patch.3ceb5efad98d@nixpkgs.nixlore.dev>
-In-Reply-To: <89143@nixpkgs.nixlore.dev>
-References: <89143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libvirt: 6.2.0 -> 6.3.0
+Date: Fri, 29 May 2020 04:09:12 +0000
+Message-ID: <89144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89143/commits/3ceb5efad98da65539c4a18b40c24e500b95a0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89144
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/swtpm/default.nix          | 69 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/applications/virtualization/swtpm/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/swtpm/default.nix b/pkgs/applications/virtualization/swtpm/default.nix
-new file mode 100644
-index 000000000000..293aaf87c6e4
---- /dev/null
-+++ b/pkgs/applications/virtualization/swtpm/default.nix
-@@ -0,0 +1,69 @@
-+{ stdenv
-+, fetchFromGitHub
-+, expect
-+, fuse
-+, nettools
-+, python3Packages
-+, trousers
-+, tpm-tools
-+, gnutls
-+, openssl
-+, glib
-+, socat
-+, pkgconfig
-+, autoconf
-+, automake
-+, autoreconfHook
-+, libtool
-+, libtpms
-+, libtasn1
-+, libseccomp
-+, file
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "swtpm";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "stefanberger";
-+    repo = "swtpm";
-+    rev = "v${version}";
-+    sha256 = "06frkaxdsnxy4a71ym9wd933fl7mvvnmxcm2jbqb8k5niz135p1x";
-+  };
-+
-+  buildInputs = [
-+    expect
-+    fuse
-+    nettools
-+    python3Packages.python
-+    python3Packages.twisted
-+    trousers
-+    tpm-tools
-+    gnutls
-+    openssl
-+    glib
-+    socat
-+  ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    autoconf
-+    automake
-+    autoreconfHook
-+
-+    libtool
-+    libtpms
-+    libtasn1
-+    libseccomp
-+
-+    file
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Libtpms-based TPM emulator with socket, character device, and Linux CUSE interface.";
-+    homepage = "https://github.com/stefanberger/swtpm";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27c138951b23..6d053c196906 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15198,6 +15198,8 @@ in
- 
-   swiftclient = python3.pkgs.callPackage ../tools/admin/swiftclient { };
- 
-+  swtpm = callPackage ../applications/virtualization/swtpm { };
-+
-   sword = callPackage ../development/libraries/sword { };
- 
-   biblesync = callPackage ../development/libraries/biblesync { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89144
+base-commit: 4b0e7b1201c557bb82e570c44d1cecb6631cd0e4
