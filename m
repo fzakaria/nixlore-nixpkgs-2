@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskell: Fix with-packages-wrapper MacOS linker hack for GHC 8.8
-Date: Fri, 29 May 2020 19:39:49 +0000
-Message-ID: <89156.c636151995@nixpkgs.nixlore.dev>
-In-Reply-To: <89156@nixpkgs.nixlore.dev>
-References: <89156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geant4: 10.6.1 -> 10.6.2
+Date: Fri, 29 May 2020 19:39:57 +0000
+Message-ID: <89181.rc432696279@nixpkgs.nixlore.dev>
+In-Reply-To: <89181.rc432686886@nixpkgs.nixlore.dev>
+References: <89181@nixpkgs.nixlore.dev> <89181.rc432686886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89156#issuecomment-636151995
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89181#discussion_r432696279
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged the PR just now. I just trust that you know what you are doing. :-)
+> diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+> @@ -37,76 +44,84 @@ in
+> [...]
+> +      envvars = [ "REALSURFACE" ];
+> +    }
+> +
+> +    {
+> +      name = "G4TENDL";
+> +      version = "1.3.2";
+> +      sha256 = "0jdqmz3rz5a7yrq1mli6dj3bnmn73igf4fdxwfbl3rxywg38fa9v";
+> +      envvars = [ "PROTONHP" "DEUTERONHP" "TRITONHP" "HE3HP" "ALPHAHP" ];
+
+It does?  If so, that would simplify a lot.  I was merely going by the example in STCyclotron.
