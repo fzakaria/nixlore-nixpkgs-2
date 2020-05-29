@@ -1,51 +1,33 @@
-From: "Andrei Lapshin" <alapshin@fastmail.com>
+From: "Dema" <Dema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.stable: 3.6.3.0 -> 4.0.0.16
-Date: Fri, 29 May 2020 07:03:54 +0000
-Message-ID: <89153.patch.6e513d3a05cc@nixpkgs.nixlore.dev>
-In-Reply-To: <89153@nixpkgs.nixlore.dev>
-References: <89153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.45.0 -> 1.45.1
+Date: Fri, 29 May 2020 07:26:30 +0000
+Message-ID: <89154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89153/commits/6e513d3a05cc7db17b3f66e93b3dd8b2625492fe
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89154
+X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/android-studio/default.nix         | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index cd6b46880b44..a64b361f8a77 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -8,19 +8,19 @@ let
-     inherit (gnome2) GConf gnome_vfs;
-   };
-   stableVersion = {
--    version = "3.6.3.0"; # "Android Studio 3.6.3"
--    build = "192.6392135";
--    sha256Hash = "0apxmp341m7mbpm2df3qvsbaifwy6yqq746kbhbwlw8bn9hrzv1k";
-+    version = "4.0.0.16"; # "Android Studio 4.0"
-+    build = "193.6514223";
-+    sha256Hash = "1sqj64vddwfrr9821habfz7dms9csvbp7b8gf1d027188b2lvh3h";
-   };
-   betaVersion = {
--    version = "4.0.0.14"; # "Android Studio 4.0 Beta 5"
--    build = "193.6401094";
--    sha256Hash = "11fmpf58z44i78ldkapzivz6md65744vqczzbwv8mkjkv9nz95rs";
-+    version = "4.0.0.16"; # "Android Studio 4.0"
-+    build = "193.6514223";
-+    sha256Hash = "1sqj64vddwfrr9821habfz7dms9csvbp7b8gf1d027188b2lvh3h";
-   };
-   latestVersion = { # canary & dev
--    version = "4.1.0.8"; # "Android Studio 4.1 Canary 8"
--    build = "193.6423924";
--    sha256Hash = "0ksgmhz9vhkw2mxzjapli0w6203ssd8ddgb0dq06rck8v7ysy8bp";
-+    version = "4.1.0.10"; # "Android Studio 4.1 Canary 10"
-+    build = "201.6507185";
-+    sha256Hash = "19yawwsjsdqc0brr0ahviljv4v4p085k3izdpmm915c0bjm89y72";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Works on linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89154
+base-commit: 1c5386fa1deea85037c0799954b9d81d02f7bb1e
