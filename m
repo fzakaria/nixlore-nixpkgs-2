@@ -1,55 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-bindata: use fetchFromGitHub
-Date: Fri, 29 May 2020 01:59:41 +0000
-Message-ID: <89138.c635712546@nixpkgs.nixlore.dev>
-In-Reply-To: <89138@nixpkgs.nixlore.dev>
-References: <89138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbec: 0.11.0 -> 0.11.2
+Date: Fri, 29 May 2020 02:00:45 +0000
+Message-ID: <89091.r420605379@nixpkgs.nixlore.dev>
+In-Reply-To: <89091@nixpkgs.nixlore.dev>
+References: <89091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89138#issuecomment-635712546
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89091#pullrequestreview-420605379
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 89138` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
-- docker-machine-xhyve
+LGTM
 
-  18 packages built:
-- browsh
-
-- docker-machine-kvm2
-
-- documize-community
-
-- go-bindata
-
-- go2nix
-
-- hydron
-
-- kops
-
-- kops_1_15
-
-- kubectl
-
-- kubectx
-
-- kubernetes
-
-- magnetico
-
-- minikube
-
-- minishift
-
-- morph
-
-- ngrok-1
-
-- openshift
-
-- traefik
+Reviewed-by: groodt <groodt@users.noreply.github.com>
