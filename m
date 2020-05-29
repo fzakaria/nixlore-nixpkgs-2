@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Metrics job failure blocks nixpkgs-unstable
-Date: Fri, 29 May 2020 08:50:18 +0000
-Message-ID: <89152.c635855508@nixpkgs.nixlore.dev>
-In-Reply-To: <89152@nixpkgs.nixlore.dev>
-References: <89152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.diagrams: init at 0.12.0
+Date: Fri, 29 May 2020 09:00:53 +0000
+Message-ID: <89127.rc432351556@nixpkgs.nixlore.dev>
+In-Reply-To: <89127.patch.f9c57ffd122b@nixpkgs.nixlore.dev>
+References: <89127@nixpkgs.nixlore.dev> <89127.patch.f9c57ffd122b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89152#issuecomment-635855508
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89127#discussion_r432351556
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if there's some error like this (as well), but in the past few days I suspected that the job is starting to hit RAM limit.  (When I started the box, it was OK with 4G RAM, now it has 6G for a long time.)
+> diff --git a/pkgs/development/python-modules/diagrams/default.nix b/pkgs/development/python-modules/diagrams/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ];
+> +
+> +  # add image resources to build
+> +  postInstall = ''
+> +    cp -r resources $out/${python.sitePackages}/
+> +  '';
+> +
+> +  # tests not included with PyPi Release
+
+Can you ask the project to distribute them?
