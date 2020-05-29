@@ -1,94 +1,32 @@
-From: "Super Bo" <supernbo@gmail.com>
+From: "foxit64" <foxit64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ibus-bamboo: init at 0.6.6 Add IBus Bamboo engine for Vietnamese
-Date: Fri, 29 May 2020 14:45:46 +0000
-Message-ID: <89176.patch.fdda893a8a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <89176@nixpkgs.nixlore.dev>
-References: <89176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopacked - init at 0.4.1
+Date: Fri, 29 May 2020 15:04:03 +0000
+Message-ID: <89177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89176/commits/fdda893a8a5e4eee5f97c8bf0ca174a4d8bdd8ee
-X-GitHub-Login: SuperBo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89177
+X-GitHub-Login: foxit64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ibus-engines/ibus-bamboo/default.nix      | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+###### Motivation for this change
+This tool is not yet available at nixpkgs.
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-new file mode 100644
-index 000000000000..b34206e6cf6d
---- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, fetchFromGitHub
-+, gettext
-+, xorg
-+, pkgconfig
-+, wrapGAppsHook
-+, ibus
-+, gtk3
-+, go
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ibus-bamboo";
-+  version = "0.6.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "BambooEngine";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0bjcc2dm6c6s0v271nyslmwf5z0xxpcbvmk4lyirs48hc1bzv3n6";
-+  };
-+
-+  nativeBuildInputs = [
-+    gettext
-+    pkgconfig
-+    wrapGAppsHook
-+    go
-+  ];
-+
-+  buildInputs = [
-+    xorg.libX11
-+    xorg.xorgproto
-+    xorg.libXtst
-+    xorg.libXi
-+  ];
-+
-+  preConfigure = ''
-+    export GOCACHE="$TMPDIR/go-cache"
-+    sed -i "s,/usr,$out," bamboo.xml
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+
-+  meta = with stdenv.lib; {
-+    isIbusEngine = true;
-+    description = "A Vietnamese IME for IBus";
-+    homepage = "https://github.com/BambooEngine/ibus-bamboo";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ superbo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca2f2b22b864..77b25f0ea598 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2806,6 +2806,8 @@ in
-   ibus-engines = recurseIntoAttrs {
-     anthy = callPackage ../tools/inputmethods/ibus-engines/ibus-anthy { };
- 
-+    bamboo = callPackage ../tools/inputmethods/ibus-engines/ibus-bamboo { };
-+
-     hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
- 
-     kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89177
+base-commit: 14fceb03d584c7ece13688591a812aa19c2516e3
