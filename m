@@ -1,59 +1,33 @@
-From: "Konstantin Alekseev" <mail@kalekseev.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipenv: 2018.11.26 -> 2020.5.28
-Date: Fri, 29 May 2020 12:15:43 +0000
-Message-ID: <89164.patch.730deaddcff3@nixpkgs.nixlore.dev>
-In-Reply-To: <89164@nixpkgs.nixlore.dev>
-References: <89164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direnv: fix missing BASH_PATH
+Date: Fri, 29 May 2020 12:16:04 +0000
+Message-ID: <89165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89164/commits/730deaddcff3df1d1ea9cd4e562970afda00b693
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89165
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pipenv/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
-index 37d5c8a7890d..4176db2940cf 100644
---- a/pkgs/development/tools/pipenv/default.nix
-+++ b/pkgs/development/tools/pipenv/default.nix
-@@ -14,29 +14,28 @@ let
-     virtualenv-clone
-   ];
- 
--  pythonEnv = python3.withPackages(ps: with ps; [ virtualenv ]);
-+  pythonEnv = python3.withPackages(ps: with ps; runtimeDeps);
- 
- in buildPythonApplication rec {
-   pname = "pipenv";
--  version = "2018.11.26";
-+  version = "2020.5.28";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ip8zsrwmhrankrix0shig9g8q2knmr7b63sh7lqa8a5x03fcwx6";
-+    sha256 = "072lc4nywcf9q9irvanwcz7w0sd9dcyannz208jm6glyj8a271l1";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
- 
-   postPatch = ''
-     # pipenv invokes python in a subprocess to create a virtualenv
--    # it uses sys.executable which will point in our case to a python that
--    # does not have virtualenv.
-+    # and to call setup.py.
-+    # It would use sys.executable, which in our case points to a python that
-+    # does not have the required dependencies.
-     substituteInPlace pipenv/core.py \
--      --replace "vistir.compat.Path(sys.executable).absolute().as_posix()" "vistir.compat.Path('${pythonEnv.interpreter}').absolute().as_posix()"
-+      --replace "sys.executable" "'${pythonEnv.interpreter}'"
-   '';
- 
--  nativeBuildInputs = [ invoke parver ];
--
-   propagatedBuildInputs = runtimeDeps;
- 
-   doCheck = true;
+Fix #89129
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89165
+base-commit: 7c74817881708ad44d9591d74729eb410fff529c
