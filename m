@@ -1,20 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mini-graph-card: init at v0.9.3; mini-media-player: init at v1.8.1
-Date: Fri, 29 May 2020 06:36:06 +0000
-Message-ID: <89136.rc432282791@nixpkgs.nixlore.dev>
-In-Reply-To: <89136.patch.bd7e29b11fef@nixpkgs.nixlore.dev>
-References: <89136@nixpkgs.nixlore.dev> <89136.patch.bd7e29b11fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.custom_printf: remove at 112.24.00
+Date: Fri, 29 May 2020 06:36:35 +0000
+Message-ID: <89151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136#discussion_r432282791
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89151
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json
-> @@ -0,0 +1,4 @@
-> +[
-> +    {"mini-media-player": "git+https://github.com/kalkih/mini-media-player.git#v1.8.1" }
+##### Motivation for this change
 
-You should be able do drop this line into our `node-packages` file as well.
+This is a legacy package for OCaml 4.02
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89151
+base-commit: f0d985cf9ca2e0b735b4fe52fe69c5ac6facfbed
