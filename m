@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "soareschen" <soareschen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fldigi: 4.1.12 -> 4.1.13
-Date: Fri, 29 May 2020 09:40:09 +0000
-Message-ID: <89130.merged.1590745209@nixpkgs.nixlore.dev>
-In-Reply-To: <89130@nixpkgs.nixlore.dev>
-References: <89130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskell: Fix with-packages-wrapper MacOS linker hack for GHC 8.8
+Date: Fri, 29 May 2020 09:47:32 +0000
+Message-ID: <89156.c635881994@nixpkgs.nixlore.dev>
+In-Reply-To: <89156@nixpkgs.nixlore.dev>
+References: <89156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89130
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89156#issuecomment-635881994
+X-GitHub-Login: soareschen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9902e76594c71050ce551b0545d7b7b780afd1.
+@cdepillabout yes I think this fixes the same issue as #78738 (didn't know about it) but in Nix shells.
+
+> It seems like this is similar to #78738, but I don't understand why this PR is so much simpler than #78738.
+
+This is probably because I gone around Stack Overflow trying to do multi-line pattern matching in `grep` and `awk`, which are not that straightforward. Either way I think both approaches are pretty ugly hacks, and we should instead write proper scripts to parse the package conf file. The code should also be deduplicated from `with-packages-wrapper.nix` and `generic-builder.nix` so that we do not miss updating one but not the other the next time round.
