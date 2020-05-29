@@ -1,24 +1,25 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopacked - init at 0.4.1
-Date: Fri, 29 May 2020 22:40:09 +0000
-Message-ID: <89177.rc432770049@nixpkgs.nixlore.dev>
-In-Reply-To: <89177.patch.7c7fc820777a@nixpkgs.nixlore.dev>
-References: <89177@nixpkgs.nixlore.dev> <89177.patch.7c7fc820777a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ashuffle: init at version 3.4.0
+Date: Fri, 29 May 2020 22:44:11 +0000
+Message-ID: <89186.rc432771216@nixpkgs.nixlore.dev>
+In-Reply-To: <89186.patch.559a45c128b6@nixpkgs.nixlore.dev>
+References: <89186@nixpkgs.nixlore.dev> <89186.patch.559a45c128b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89177#discussion_r432770049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89186#discussion_r432771216
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gopacked/default.nix b/pkgs/applications/misc/gopacked/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
+> diff --git a/pkgs/applications/audio/ashuffle/default.nix b/pkgs/applications/audio/ashuffle/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchgit, cmake, git, pkg-config, mpd_clientlib, meson, ninja }:
 > +
-> +buildGoModule rec {
-> +  pname = "gopacked";
-> +  version = "0.4.1";
-> +  rev = "34820d249ca43d64e15c07108ea25db1fb522c1d";
+> +stdenv.mkDerivation rec {
+> +  pname = "ashuffle";
+> +  version = "3.4.0";
+> +
+> +  src = fetchgit {
 
-This doesn't seem to be used anywhere
+is it possible to use `fetchFromGitHub` instead?
