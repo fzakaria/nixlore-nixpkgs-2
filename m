@@ -1,19 +1,19 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ashuffle: init at version 3.4.0
-Date: Fri, 29 May 2020 22:47:54 +0000
-Message-ID: <89186.r421335709@nixpkgs.nixlore.dev>
-In-Reply-To: <89186@nixpkgs.nixlore.dev>
-References: <89186@nixpkgs.nixlore.dev>
+Subject: Re: Update libclc
+Date: Fri, 29 May 2020 22:58:22 +0000
+Message-ID: <89187.c636227881@nixpkgs.nixlore.dev>
+In-Reply-To: <89187@nixpkgs.nixlore.dev>
+References: <89187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89186#pullrequestreview-421335709
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89187#issuecomment-636227881
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>I'm not sure what you mean by "included in the LLVM infrastructure"
 
-Your commits should be titled:
-- `maintainers: add tcbravo`
-- `ashuffle: init at version 3.4.0`
+maintain it as LLVM subproject, like https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/llvm/10/openmp.nix in that directory, so it will get updated when LLVM is
+
+thanks for looking into it!
