@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.05.08 -> 2020.05.29
-Date: Fri, 29 May 2020 10:04:54 +0000
-Message-ID: <89131.c635889620@nixpkgs.nixlore.dev>
-In-Reply-To: <89131@nixpkgs.nixlore.dev>
-References: <89131@nixpkgs.nixlore.dev>
+Subject: Re: Metrics job failure blocks nixpkgs-unstable
+Date: Fri, 29 May 2020 10:16:38 +0000
+Message-ID: <89152.c635894601@nixpkgs.nixlore.dev>
+In-Reply-To: <89152@nixpkgs.nixlore.dev>
+References: <89152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89131#issuecomment-635889620
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89152#issuecomment-635894601
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also ported to stable: 6fe8bd0255b05c852307aadc38e7990221d5614e
+> BTW, any idea why https://status.nixos.org/ is showing old commits despite the channels having advanced?
+
+The [scraper](https://status.nixos.org/grafana/d/fBW4tL1Wz/scheduled-task-state-channels-website?orgId=1&refresh=10s&fullscreen&panelId=6&from=now-7d&to=now) gets stuck sometimes.
