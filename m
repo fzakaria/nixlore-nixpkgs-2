@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.core_kernel: remove at 112.24.00
-Date: Fri, 29 May 2020 06:23:43 +0000
-Message-ID: <89086.merged.1590733423@nixpkgs.nixlore.dev>
-In-Reply-To: <89086@nixpkgs.nixlore.dev>
-References: <89086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mini-graph-card: init at v0.9.3; mini-media-player: init at v1.8.1
+Date: Fri, 29 May 2020 06:27:49 +0000
+Message-ID: <89136.c635786386@nixpkgs.nixlore.dev>
+In-Reply-To: <89136@nixpkgs.nixlore.dev>
+References: <89136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89086
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136#issuecomment-635786386
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1992d68551d903078fa0fc2deb426d7f9fa22e45.
+I think the easiest ways to manage those is to have home-assistant manage the whole `www` directory in home-assistant (symlinkJoin ?).
