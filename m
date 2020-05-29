@@ -1,27 +1,55 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enable Microsoft python language server on Darwin
-Date: Fri, 29 May 2020 01:55:51 +0000
-Message-ID: <89139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-bindata: use fetchFromGitHub
+Date: Fri, 29 May 2020 01:59:41 +0000
+Message-ID: <89138.c635712546@nixpkgs.nixlore.dev>
+In-Reply-To: <89138@nixpkgs.nixlore.dev>
+References: <89138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89139
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89138#issuecomment-635712546
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-In https://github.com/NixOS/nixpkgs/pull/85930, Darwin support was not included because of the lack of dotnet core support. As of https://github.com/NixOS/nixpkgs/pull/88750, that is now addressed and unavailable in unstable.
+Result of `nixpkgs-review pr 89138` [1](https://github.com/Mic92/nixpkgs-review)
 
-I managed to get python-language-server built by substituting the dependencies for osx-64 and disabling the post fixup phase of the derivation.
-```
-  postFixup = ''
-    patchelf --set-rpath ${icu}/lib $out/lib/System.Globalization.Native.so
-    patchelf --set-rpath ${openssl.out}/lib $out/lib/System.Security.Cryptography.Native.OpenSsl.so
-  '';
-```
+  1 package marked as broken and skipped:
+- docker-machine-xhyve
 
-Which patch libraries distributed as  dylib's under darwin. @thomasjm I know you had tested this on macOS, so I'm not sure if you already had the correct patch enabled.
+  18 packages built:
+- browsh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/89139
+- docker-machine-kvm2
+
+- documize-community
+
+- go-bindata
+
+- go2nix
+
+- hydron
+
+- kops
+
+- kops_1_15
+
+- kubectl
+
+- kubectx
+
+- kubernetes
+
+- magnetico
+
+- minikube
+
+- minishift
+
+- morph
+
+- ngrok-1
+
+- openshift
+
+- traefik
