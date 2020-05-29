@@ -1,37 +1,22 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.SysVirt: 6.2.0 -> 6.3.0
-Date: Fri, 29 May 2020 04:09:15 +0000
-Message-ID: <89144.patch.2f0962dea43b@nixpkgs.nixlore.dev>
-In-Reply-To: <89144@nixpkgs.nixlore.dev>
-References: <89144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: include libc.musl-$arch
+Date: Fri, 29 May 2020 04:12:45 +0000
+Message-ID: <89112.rc432245917@nixpkgs.nixlore.dev>
+In-Reply-To: <89112.patch.107f7ba0263d@nixpkgs.nixlore.dev>
+References: <89112@nixpkgs.nixlore.dev> <89112.patch.107f7ba0263d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89144/commits/2f0962dea43becd2a265f2bb06762df8ad2d70b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89112#discussion_r432245917
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+> @@ -26,6 +26,12 @@ let
+>      sha256 = "1mzxnc2ncq8lw9x6n7p00fvfklc9p3wfv28m68j0dfz5l8q2k6pp";
+>    };
+>  
+> +  arch = if stdenv.hostPlatform.system == "x86_64-linux"
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f405d879c347..ef272e2ab3f5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17519,11 +17519,11 @@ let
- 
-   SysVirt = buildPerlModule rec {
-     pname = "Sys-Virt";
--    version = "6.2.0";
-+    version = "6.3.0";
-     src = assert version == pkgs.libvirt.version; pkgs.fetchgit {
-       url = "git://libvirt.org/libvirt-perl.git";
--      rev = "799b243230163ff4f8dde6293da8a0e31e7c900e";
--      sha256 = "1k38d1ycx3ibgfzcr1iym7cvpwvygh6a2i5548m4qjb47vfi12rz";
-+      rev = "v${version}";
-+      sha256 = "0m75g0kf2dmllx5c1wxzszm1zakiqjighcsjbgq66674pvqf5mk7";
-     };
-     nativeBuildInputs = [ pkgs.pkgconfig ];
-     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
+Is there an easy way to tell if this is 64 bit or 32 bit?
