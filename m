@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.6.1 -> 10.6.2
-Date: Fri, 29 May 2020 19:20:03 +0000
-Message-ID: <89181.rc432686886@nixpkgs.nixlore.dev>
-In-Reply-To: <89181.patch.caf9a876dfea@nixpkgs.nixlore.dev>
-References: <89181@nixpkgs.nixlore.dev> <89181.patch.caf9a876dfea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
+Date: Fri, 29 May 2020 19:21:49 +0000
+Message-ID: <89178.rc432687635@nixpkgs.nixlore.dev>
+In-Reply-To: <89178.patch.a27789287831@nixpkgs.nixlore.dev>
+References: <89178@nixpkgs.nixlore.dev> <89178.patch.a27789287831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89181#discussion_r432686886
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#discussion_r432687635
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
-> @@ -37,76 +44,84 @@ in
-> [...]
-> +      envvars = [ "REALSURFACE" ];
-> +    }
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -900,4 +890,13 @@ in
+>        services.postfix.mapFiles.client_access = checkClientAccessFile;
+>      })
+>    ]);
 > +
-> +    {
-> +      name = "G4TENDL";
-> +      version = "1.3.2";
-> +      sha256 = "0jdqmz3rz5a7yrq1mli6dj3bnmn73igf4fdxwfbl3rxywg38fa9v";
-> +      envvars = [ "PROTONHP" "DEUTERONHP" "TRITONHP" "HE3HP" "ALPHAHP" ];
+> +  imports = [
+> +   (mkRemovedOptionModule [ "services" "postfix" "sslCACert" ]
+> +     "services.postfix.sslCACert was replaced by services.postfix.clientTlsCAFile. In case you intend to add trusted server CA use services.postfix.config.")
 
-Just `PARTICLEHPDATA` doesn't work?
+```suggestion
+     "services.postfix.sslCACert was replaced by services.postfix.clientTlsCAFile. In case you intend to add trusted server CA use services.postfix.extraConfig.")
+```
