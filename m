@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: code-server
-Date: Fri, 29 May 2020 18:37:52 +0000
-Message-ID: <89110.c636125705@nixpkgs.nixlore.dev>
-In-Reply-To: <89110@nixpkgs.nixlore.dev>
-References: <89110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add ardour 6 and make it the default
+Date: Fri, 29 May 2020 18:38:32 +0000
+Message-ID: <89175.rc432668088@nixpkgs.nixlore.dev>
+In-Reply-To: <89175.rc432637044@nixpkgs.nixlore.dev>
+References: <89175@nixpkgs.nixlore.dev> <89175.rc432637044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89110#issuecomment-636125705
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89175#discussion_r432668088
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related PR https://github.com/NixOS/nixpkgs/pull/87258
+> diff --git a/pkgs/applications/audio/ardour/ffmpeg_harvid.nix b/pkgs/applications/audio/ardour/ffmpeg_harvid.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A link to ffmpeg 2 under a different name, needed for Ardour format conversion";
+> +    longDescription = ''
+> +      Two binaries called ffmpeg_harvid and ffprobe_harvid are part of http://x42.github.io/harvid/,
+> +      which Ardpour uses for it's video timeline, but also some other file format conversions.
+> +      If you don't need the video timeline, this pkg will enable format conversion.
+
+ping @x42
