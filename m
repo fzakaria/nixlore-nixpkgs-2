@@ -1,33 +1,49 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Wtf 0.30.0
-Date: Fri, 29 May 2020 14:05:04 +0000
-Message-ID: <89174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wtf: 0.29.0 -> 0.30.0
+Date: Fri, 29 May 2020 14:05:05 +0000
+Message-ID: <89174.patch.b742305f54ac@nixpkgs.nixlore.dev>
+In-Reply-To: <89174@nixpkgs.nixlore.dev>
+References: <89174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89174/commits/b742305f54ac854d345367de1f3f6c2938ed6be0
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-wtf was released 20 days ago.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89174
-base-commit: bc3b694a39174ceed2fd711f404ff53e0f12f56a
+ pkgs/applications/misc/wtf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
+index 330d778c5de8..aeece53e779b 100644
+--- a/pkgs/applications/misc/wtf/default.nix
++++ b/pkgs/applications/misc/wtf/default.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "wtf";
+-  version = "0.29.0";
++  version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wtfutil";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0v6yafpz3sycq6yb7w4dyxqclszvdgwbyhqs5ii8ckynqcf6ifn7";
++    sha256 = "11vy39zygk1gxb1nc1zmxlgs6fn7yq68090fwm2jar0lsxx8a83i";
+    };
+ 
+-  vendorSha256 = "1q54bl1z9ljpsf63i5r6vzv7f143slja0n8lyppaxxdcg18h8gn0";
++  vendorSha256 = "0qfb352gmsmy5glrsjwc3w57di5k2kjdsyfqn4xf7p4v12yg88va";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+ 
+@@ -36,4 +36,4 @@ buildGoModule rec {
+     maintainers = with maintainers; [ kalbasit ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+-}
+\ No newline at end of file
++}
