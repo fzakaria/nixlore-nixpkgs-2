@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mini-graph-card: init at v0.9.3
-Date: Fri, 29 May 2020 00:25:34 +0000
-Message-ID: <89136.patch.832f65129eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mini-media-player: init at v1.8.1
+Date: Fri, 29 May 2020 00:25:35 +0000
+Message-ID: <89136.patch.bd7e29b11fef@nixpkgs.nixlore.dev>
 In-Reply-To: <89136@nixpkgs.nixlore.dev>
 References: <89136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136/commits/832f65129eecdbac6d844f8d9e0a3157d14a0b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136/commits/bd7e29b11fef20188afbab895609fde57df7f098
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mini-graph-card/default.nix               |   26 +
- .../mini-graph-card/generate-dependencies.sh  |   12 +
- .../mini-graph-card/node-composition.nix      |   17 +
- .../mini-graph-card/node-packages.nix         | 4818 +++++++++++++++++
- .../mini-graph-card/package.json              |    4 +
+ .../mini-media-player/default.nix             |   26 +
+ .../generate-dependencies.sh                  |   12 +
+ .../mini-media-player/node-composition.nix    |   17 +
+ .../mini-media-player/node-packages.nix       | 4748 +++++++++++++++++
+ .../mini-media-player/package.json            |    4 +
  pkgs/top-level/all-packages.nix               |    2 +
- 6 files changed, 4879 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/default.nix
- create mode 100755 pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/generate-dependencies.sh
- create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-composition.nix
- create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-packages.nix
- create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/package.json
+ 6 files changed, 4809 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-media-player/default.nix
+ create mode 100755 pkgs/servers/home-assistant/lovelaceModules/mini-media-player/generate-dependencies.sh
+ create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-composition.nix
+ create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-packages.nix
+ create mode 100644 pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json
 
-diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/default.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/default.nix
+diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/default.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/default.nix
 new file mode 100644
-index 000000000000..0a0e64f10327
+index 000000000000..9472af14cf4e
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/default.nix
++++ b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/default.nix
 @@ -0,0 +1,26 @@
 +{ pkgs, nodejs, stdenv, lib, ... }:
 +
@@ -51,18 +51,18 @@ index 000000000000..0a0e64f10327
 +  '';
 +
 +  meta = with lib; {
-+    description = "Minimalistic graph card for Home Assistant Lovelace UI";
-+    homepage = "https://github.com/kalkih/mini-graph-card";
++    description = "Minimalistic media card for Home Assistant Lovelace UI";
++    homepage = "https://github.com/kalkih/mini-media-player";
 +    maintainers = with maintainers; [ hexa ];
 +    license = licenses.mit;
 +  };
 +}
 +
-diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/generate-dependencies.sh b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/generate-dependencies.sh
+diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/generate-dependencies.sh b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/generate-dependencies.sh
 new file mode 100755
 index 000000000000..b4682bce8d66
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/generate-dependencies.sh
++++ b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/generate-dependencies.sh
 @@ -0,0 +1,12 @@
 +#!/usr/bin/env bash
 +
@@ -76,11 +76,11 @@ index 000000000000..b4682bce8d66
 +  --output node-packages.nix \
 +  --composition node-composition.nix
 +
-diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-composition.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-composition.nix
+diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-composition.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-composition.nix
 new file mode 100644
 index 000000000000..4af496ab7de1
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-composition.nix
++++ b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-composition.nix
 @@ -0,0 +1,17 @@
 +# This file has been generated by node2nix 1.8.0. Do not edit!
 +
@@ -100,12 +100,12 @@ index 000000000000..4af496ab7de1
 +  inherit nodeEnv;
 +}
 \ No newline at end of file
-diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-packages.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-packages.nix
+diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-packages.nix b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-packages.nix
 new file mode 100644
-index 000000000000..11774171fa0f
+index 000000000000..4761cbf70a27
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/node-packages.nix
-@@ -0,0 +1,4818 @@
++++ b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/node-packages.nix
+@@ -0,0 +1,4748 @@
 +# This file has been generated by node2nix 1.8.0. Do not edit!
 +
 +{nodeEnv, fetchurl, fetchgit, globalBuildInputs ? []}:
@@ -904,15 +904,6 @@ index 000000000000..11774171fa0f
 +        sha512 = "qxXzvBO//jO9ZnoasKF1uJzHd2+M6Q2ZPIVfnFps8JJvXy0ZBbwbNOmE6SGIY5XOY6d1Bo5lb9d9RJ8nv3WSeA==";
 +      };
 +    };
-+    "@kalkih/lz-string-1.4.5" = {
-+      name = "_at_kalkih_slash_lz-string";
-+      packageName = "@kalkih/lz-string";
-+      version = "1.4.5";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/@kalkih/lz-string/-/lz-string-1.4.5.tgz";
-+        sha512 = "F5eIc4ER1sYItRMyIjpmvbV9hb25ydPCOB+2YN+jwljugEf0s+jfEqSpvnmrPYvSRogNkJtVHc2g+NucmLvGHg==";
-+      };
-+    };
 +    "@types/estree-0.0.39" = {
 +      name = "_at_types_slash_estree";
 +      packageName = "@types/estree";
@@ -1057,15 +1048,6 @@ index 000000000000..11774171fa0f
 +        sha1 = "e39b09aea9def866a8f206e288af63919bae39c4";
 +      };
 +    };
-+    "array-includes-3.1.1" = {
-+      name = "array-includes";
-+      packageName = "array-includes";
-+      version = "3.1.1";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/array-includes/-/array-includes-3.1.1.tgz";
-+        sha512 = "c2VXaCHl7zPsvpkFsw4nxvFie4fh1ur9bpcgsVkIjqn0H/Xwdg+7fv3n2r/isyS8EBj5b06M9kHyZuIr4El6WQ==";
-+      };
-+    };
 +    "array-unique-0.3.2" = {
 +      name = "array-unique";
 +      packageName = "array-unique";
@@ -1073,15 +1055,6 @@ index 000000000000..11774171fa0f
 +      src = fetchurl {
 +        url = "https://registry.npmjs.org/array-unique/-/array-unique-0.3.2.tgz";
 +        sha1 = "a894b75d4bc4f6cd679ef3244a9fd8f46ae2d428";
-+      };
-+    };
-+    "array.prototype.flat-1.2.3" = {
-+      name = "array.prototype.flat";
-+      packageName = "array.prototype.flat";
-+      version = "1.2.3";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/array.prototype.flat/-/array.prototype.flat-1.2.3.tgz";
-+        sha512 = "gBlRZV0VSmfPIeWfuuy56XZMvbVfbEUnOXUvt3F/eUUUSyzlgLxhEX4YAEpxNAogRGehPSnfXyPtYyKAhkzQhQ==";
 +      };
 +    };
 +    "assign-symbols-1.0.0" = {
@@ -1948,13 +1921,13 @@ index 000000000000..11774171fa0f
 +        sha512 = "6j9xxegbqe8/kZY8cYpcp0xhbK0EgJlg3g9mib3/miLaExuuwc3n5UEfSnU6hWMbT0FAYVvDbL9RrRgpUeQIvA==";
 +      };
 +    };
-+    "eslint-plugin-import-2.20.2" = {
++    "eslint-plugin-import-2.16.0" = {
 +      name = "eslint-plugin-import";
 +      packageName = "eslint-plugin-import";
-+      version = "2.20.2";
++      version = "2.16.0";
 +      src = fetchurl {
-+        url = "https://registry.npmjs.org/eslint-plugin-import/-/eslint-plugin-import-2.20.2.tgz";
-+        sha512 = "FObidqpXrR8OnCh4iNsxy+WACztJLXAHBO5hK79T1Hc77PgQZkyDGA5Ag9xAvRpglvLNxhH/zSmZ70/pZ31dHg==";
++        url = "https://registry.npmjs.org/eslint-plugin-import/-/eslint-plugin-import-2.16.0.tgz";
++        sha512 = "z6oqWlf1x5GkHIFgrSvtmudnqM6Q60KM4KvpWi5ubonMjycLjndvd5+8VAZIsTlHC03djdgJuyKG6XO577px6A==";
 +      };
 +    };
 +    "eslint-scope-4.0.3" = {
@@ -2407,15 +2380,6 @@ index 000000000000..11774171fa0f
 +        sha512 = "cyFDKrqc/YdcWFniJhzI42+AzS+gNwmUzOSFcRCQYwySuBBBy/KjuxWLZ/FHEH6Moq1NizMOBWyTcv8O4OZIMg==";
 +      };
 +    };
-+    "immediate-3.0.6" = {
-+      name = "immediate";
-+      packageName = "immediate";
-+      version = "3.0.6";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz";
-+        sha1 = "9db1dbd0faf8de6fbe0f5dd5e56bb606280de69b";
-+      };
-+    };
 +    "import-fresh-3.2.1" = {
 +      name = "import-fresh";
 +      packageName = "import-fresh";
@@ -2659,15 +2623,6 @@ index 000000000000..11774171fa0f
 +        sha512 = "vlKW17SNq44owv5AQR3Cq0bQPEb8+kF3UKZ2fiZNOWtztYE5i0CzCZxFDwO58qAOWtxdBRVO/V5Qin1wjCqFYQ==";
 +      };
 +    };
-+    "is-string-1.0.5" = {
-+      name = "is-string";
-+      packageName = "is-string";
-+      version = "1.0.5";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/is-string/-/is-string-1.0.5.tgz";
-+        sha512 = "buY6VNRjhQMiF1qWDouloZlQbRhDPCebwxSjxMjxgemYT46YMd2NR0/H+fBhEfWX4A/w9TBJ+ol+okqJKFE6vQ==";
-+      };
-+    };
 +    "is-symbol-1.0.3" = {
 +      name = "is-symbol";
 +      packageName = "is-symbol";
@@ -2857,15 +2812,6 @@ index 000000000000..11774171fa0f
 +        sha1 = "3b09924edf9f083c0490fdd4c0bc4421e04764ee";
 +      };
 +    };
-+    "lie-3.1.1" = {
-+      name = "lie";
-+      packageName = "lie";
-+      version = "3.1.1";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/lie/-/lie-3.1.1.tgz";
-+        sha1 = "9a436b2cc7746ca59de7a41fa469b3efb76bd87e";
-+      };
-+    };
 +    "lit-element-2.3.1" = {
 +      name = "lit-element";
 +      packageName = "lit-element";
@@ -2891,15 +2837,6 @@ index 000000000000..11774171fa0f
 +      src = fetchurl {
 +        url = "https://registry.npmjs.org/load-json-file/-/load-json-file-2.0.0.tgz";
 +        sha1 = "7947e42149af80d696cbf797bcaabcfe1fe29ca8";
-+      };
-+    };
-+    "localforage-1.7.3" = {
-+      name = "localforage";
-+      packageName = "localforage";
-+      version = "1.7.3";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/localforage/-/localforage-1.7.3.tgz";
-+        sha512 = "1TulyYfc4udS7ECSBT2vwJksWbkwwTX8BzeUIiq8Y07Riy7bDAAnxDaPU/tWyOVmQAcWJIEIFP9lPfBGqVoPgQ==";
 +      };
 +    };
 +    "locate-path-2.0.0" = {
@@ -3170,15 +3107,6 @@ index 000000000000..11774171fa0f
 +      src = fetchurl {
 +        url = "https://registry.npmjs.org/object.pick/-/object.pick-1.3.0.tgz";
 +        sha1 = "87a10ac4c1694bd2e1cbf53591a66141fb5dd747";
-+      };
-+    };
-+    "object.values-1.1.1" = {
-+      name = "object.values";
-+      packageName = "object.values";
-+      version = "1.1.1";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/object.values/-/object.values-1.1.1.tgz";
-+        sha512 = "WTa54g2K8iu0kmS/us18jEmdv1a4Wi//BZ/DTVYEcH0XhLM5NYdpDHja3gt57VrZLcNAO2WGA+KpWsDBaHt6eA==";
 +      };
 +    };
 +    "once-1.4.0" = {
@@ -3575,6 +3503,15 @@ index 000000000000..11774171fa0f
 +      src = fetchurl {
 +        url = "https://registry.npmjs.org/repeat-string/-/repeat-string-1.6.1.tgz";
 +        sha1 = "8dcae470e1c88abc2d600fff4a776286da75e637";
++      };
++    };
++    "resize-observer-polyfill-1.5.1" = {
++      name = "resize-observer-polyfill";
++      packageName = "resize-observer-polyfill";
++      version = "1.5.1";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/resize-observer-polyfill/-/resize-observer-polyfill-1.5.1.tgz";
++        sha512 = "LwZrotdHOo12nQuZlHEmtuXdqGoOD0OhaxopaNFxWzInpEgaLWoVuAMbTzixuosCx2nEG58ngzW3vxdWoxIgdg==";
 +      };
 +    };
 +    "resolve-1.17.0" = {
@@ -4255,14 +4192,14 @@ index 000000000000..11774171fa0f
 +  };
 +in
 +{
-+  "mini-graph-card-git+https://github.com/kalkih/mini-graph-card.git#v0.9.3" = nodeEnv.buildNodePackage {
-+    name = "mini-graph-card";
-+    packageName = "mini-graph-card";
-+    version = "0.9.3";
++  "mini-media-player-git+https://github.com/kalkih/mini-media-player.git#v1.8.1" = nodeEnv.buildNodePackage {
++    name = "mini-media-player";
++    packageName = "mini-media-player";
++    version = "v1.8.1";
 +    src = fetchgit {
-+      url = "https://github.com/kalkih/mini-graph-card.git";
-+      rev = "5f4213e49926a2b37c1df0ef098025b5b8e8213c";
-+      sha256 = "2ce85f7bfed223595b29cc8968044268f1a9fe47ac24e28caaeaa6525fc3ea49";
++      url = "https://github.com/kalkih/mini-media-player.git";
++      rev = "4925a6b7ccbb3da528f4d9fc870abf78e7b3834b";
++      sha256 = "d54123947f15f3b3ad07b80fc7416f9d66d974480f1c61ea59a0e8dfc159caf5";
 +    };
 +    dependencies = [
 +      sources."@babel/cli-7.8.4"
@@ -4363,7 +4300,6 @@ index 000000000000..11774171fa0f
 +        ];
 +      })
 +      sources."@babel/types-7.9.6"
-+      sources."@kalkih/lz-string-1.4.5"
 +      sources."@types/estree-0.0.39"
 +      sources."@types/node-14.0.5"
 +      sources."acorn-6.4.1"
@@ -4381,9 +4317,7 @@ index 000000000000..11774171fa0f
 +      sources."arr-diff-4.0.0"
 +      sources."arr-flatten-1.1.0"
 +      sources."arr-union-3.1.0"
-+      sources."array-includes-3.1.1"
 +      sources."array-unique-0.3.2"
-+      sources."array.prototype.flat-1.2.3"
 +      sources."assign-symbols-1.0.0"
 +      sources."astral-regex-1.0.0"
 +      sources."async-each-1.0.3"
@@ -4530,7 +4464,7 @@ index 000000000000..11774171fa0f
 +      sources."eslint-config-airbnb-base-13.2.0"
 +      sources."eslint-import-resolver-node-0.3.3"
 +      sources."eslint-module-utils-2.6.0"
-+      (sources."eslint-plugin-import-2.20.2" // {
++      (sources."eslint-plugin-import-2.16.0" // {
 +        dependencies = [
 +          sources."doctrine-1.5.0"
 +        ];
@@ -4621,7 +4555,6 @@ index 000000000000..11774171fa0f
 +      sources."hosted-git-info-2.8.8"
 +      sources."iconv-lite-0.4.24"
 +      sources."ignore-4.0.6"
-+      sources."immediate-3.0.6"
 +      sources."import-fresh-3.2.1"
 +      sources."imurmurhash-0.1.4"
 +      sources."inflight-1.0.6"
@@ -4653,7 +4586,6 @@ index 000000000000..11774171fa0f
 +      })
 +      sources."is-plain-object-2.0.4"
 +      sources."is-regex-1.0.5"
-+      sources."is-string-1.0.5"
 +      sources."is-symbol-1.0.3"
 +      sources."is-windows-1.0.2"
 +      sources."isarray-1.0.0"
@@ -4669,7 +4601,6 @@ index 000000000000..11774171fa0f
 +      sources."leven-3.1.0"
 +      sources."levenary-1.1.1"
 +      sources."levn-0.3.0"
-+      sources."lie-3.1.1"
 +      sources."lit-element-2.3.1"
 +      sources."lit-html-1.2.1"
 +      (sources."load-json-file-2.0.0" // {
@@ -4677,7 +4608,6 @@ index 000000000000..11774171fa0f
 +          sources."pify-2.3.0"
 +        ];
 +      })
-+      sources."localforage-1.7.3"
 +      sources."locate-path-2.0.0"
 +      sources."lodash-4.17.15"
 +      sources."loose-envify-1.4.0"
@@ -4718,7 +4648,6 @@ index 000000000000..11774171fa0f
 +      sources."object.assign-4.1.0"
 +      sources."object.entries-1.1.2"
 +      sources."object.pick-1.3.0"
-+      sources."object.values-1.1.1"
 +      sources."once-1.4.0"
 +      sources."onetime-2.0.1"
 +      sources."optionator-0.8.3"
@@ -4769,6 +4698,7 @@ index 000000000000..11774171fa0f
 +      sources."remove-trailing-separator-1.1.0"
 +      sources."repeat-element-1.1.3"
 +      sources."repeat-string-1.6.1"
++      sources."resize-observer-polyfill-1.5.1"
 +      sources."resolve-1.17.0"
 +      sources."resolve-from-4.0.0"
 +      sources."resolve-url-0.2.1"
@@ -4916,7 +4846,7 @@ index 000000000000..11774171fa0f
 +    ];
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "A minimalistic and customizable graph card for Home Assistant Lovelace UI";
++      description = "A minimalistic yet customizable media player card for Home Assistant Lovelace UI";
 +      license = "MIT";
 +    };
 +    production = false;
@@ -4925,25 +4855,25 @@ index 000000000000..11774171fa0f
 +  };
 +}
 \ No newline at end of file
-diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/package.json b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/package.json
+diff --git a/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json
 new file mode 100644
-index 000000000000..86d3ed6c4163
+index 000000000000..eb068e419a20
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/lovelaceModules/mini-graph-card/package.json
++++ b/pkgs/servers/home-assistant/lovelaceModules/mini-media-player/package.json
 @@ -0,0 +1,4 @@
 +[
-+    {"mini-graph-card": "git+https://github.com/kalkih/mini-graph-card.git#v0.9.3" }
++    {"mini-media-player": "git+https://github.com/kalkih/mini-media-player.git#v1.8.1" }
 +]
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a81d39e9a9b..bc52edc1b31b 100644
+index bc52edc1b31b..bce89ca61f15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5209,6 +5209,8 @@ in
+@@ -5211,6 +5211,8 @@ in
  
-   minetime = callPackage ../applications/office/minetime { };
+   mini-graph-card = callPackage ../servers/home-assistant/lovelaceModules/mini-graph-card {};
  
-+  mini-graph-card = callPackage ../servers/home-assistant/lovelaceModules/mini-graph-card {};
++  mini-media-player = callPackage ../servers/home-assistant/lovelaceModules/mini-media-player {};
 +
    minio-client = callPackage ../tools/networking/minio-client { };
  
