@@ -1,31 +1,48 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd: install manpages
-Date: Sat, 30 May 2020 04:42:24 +0000
-Message-ID: <89200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd: install manpages
+Date: Sat, 30 May 2020 04:42:25 +0000
+Message-ID: <89200.patch.61a11fb1ab7a@nixpkgs.nixlore.dev>
+In-Reply-To: <89200@nixpkgs.nixlore.dev>
+References: <89200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89200/commits/61a11fb1ab7a8275d30c26795e044f2fe80eb987
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89200
-base-commit: 0f114432d4a9399e0b225d5be1599c7ebc5e2772
+ pkgs/servers/mpd/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index 8d862373b995..89ccd45f8477 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, glib, systemd, boost, darwin
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, glib, systemd, boost, darwin, installShellFiles
+ # Inputs
+ , curl, libmms, libnfs, samba
+ # Archive support
+@@ -116,7 +116,7 @@ let
+         ++ (lib.concatLists (lib.attrVals features_ featureDependencies))
+         ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.AudioToolbox darwin.apple_sdk.frameworks.AudioUnit ];
+ 
+-      nativeBuildInputs = [ meson ninja pkgconfig ];
++      nativeBuildInputs = [ meson ninja pkgconfig installShellFiles ];
+ 
+       enableParallelBuilding = true;
+ 
+@@ -129,6 +129,10 @@ let
+         ++ lib.optional (builtins.elem "systemd" features_)
+           "-Dsystemd_system_unit_dir=etc/systemd/system";
+ 
++      postInstall = ''
++        installManPage $src/doc/mpd.1 $src/doc/mpd.conf.5
++      '';
++
+       passthru.tests.nixos = nixosTests.mpd;
+ 
+       meta = with stdenv.lib; {
