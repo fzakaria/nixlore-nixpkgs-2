@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: follow up track/clean/fix broken packages after switch to 12.x and 14.x in #89184
-Date: Sat, 30 May 2020 10:35:48 +0000
-Message-ID: <89205.c636312064@nixpkgs.nixlore.dev>
-In-Reply-To: <89205@nixpkgs.nixlore.dev>
-References: <89205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nodePackages: Switch to 12.x and 14.x, continue #85764
+Date: Sat, 30 May 2020 10:36:57 +0000
+Message-ID: <89184.merged.1590835017@nixpkgs.nixlore.dev>
+In-Reply-To: <89184@nixpkgs.nixlore.dev>
+References: <89184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89205#issuecomment-636312064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89184
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would remove dnschain. It is no longer developed.
+Merged into master as 87908c374347c2761d672bcb5f9c5258a1b48f4c.
