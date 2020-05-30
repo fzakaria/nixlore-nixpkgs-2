@@ -1,21 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.8 -> 0.2.9
-Date: Sat, 30 May 2020 18:37:21 +0000
-Message-ID: <89228.r421434312@nixpkgs.nixlore.dev>
-In-Reply-To: <89228@nixpkgs.nixlore.dev>
-References: <89228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-media-sdk: remove samples
+Date: Sat, 30 May 2020 18:40:12 +0000
+Message-ID: <89223.rc432877454@nixpkgs.nixlore.dev>
+In-Reply-To: <89223.patch.4983263166a9@nixpkgs.nixlore.dev>
+References: <89223@nixpkgs.nixlore.dev> <89223.patch.4983263166a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89228#pullrequestreview-421434312
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432877454
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, fetchurl, autoPatchelfHook, cmake, pkgconfig, libdrm, libpciaccess
+> -, libva , libX11, libXau, libXdmcp, libpthreadstubs
+> -}:
+> +{ stdenv, fetchurl, cmake, pkgconfig, gtest, libdrm, libpciaccess, libva
+> +, libX11 , libXau, libXdmcp, libpthreadstubs
+> +, doCheck ? true }:
 
-diff LGTM
-`nixpkgs-review` passes
-executable reports version
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+I don't think the `doCheck` switch is even necessary. If someone will want to disable tests they'll always be able to use `overrideAttrs`.
