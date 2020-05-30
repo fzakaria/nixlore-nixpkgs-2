@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DataULID: init at 1.0.0
-Date: Sat, 30 May 2020 11:03:06 +0000
-Message-ID: <89189.merged.1590836586@nixpkgs.nixlore.dev>
-In-Reply-To: <89189@nixpkgs.nixlore.dev>
-References: <89189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
+Date: Sat, 30 May 2020 11:11:54 +0000
+Message-ID: <89178.r421397738@nixpkgs.nixlore.dev>
+In-Reply-To: <89178@nixpkgs.nixlore.dev>
+References: <89178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89189
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#pullrequestreview-421397738
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b2e19215ca1a7f12571d0eef4677f9cefa7aed.
+I am confused by this PR. Is my understanding correct that you change the default configuration such that in situation where Postfix *could* authenticate itself with a proper TLS certificate it *won't*? How is that beneficial for anyone?
