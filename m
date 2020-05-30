@@ -1,23 +1,41 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia_13: The lapackProvider couldn't link liblapack.so
-Date: Sat, 30 May 2020 07:48:23 +0000
-Message-ID: <89155.c636294428@nixpkgs.nixlore.dev>
-In-Reply-To: <89155@nixpkgs.nixlore.dev>
-References: <89155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: Add missing inputs qtgraphicaleffects, qtquickcontrols2
+Date: Sat, 30 May 2020 07:54:58 +0000
+Message-ID: <89204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89155#issuecomment-636294428
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89204
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the default setting of Blas/ALTS. it has been changed to 
-```
- "LIBBLAS=-lblas"
- "LIBLAPACK=-llapack"
-```
+###### Motivation for this change
 
-So, Does the  args `assert blas.implementation == "openblas" && lapack.implementation == "openblas";` need to replace ` assert (!blas.isILP64) && (!lapack.isILP64);` ? also, adding the `openblas` in buildInputs and changing default blas.implementation to `openblas`. 
+Although MuseScore builds and starts without these, it’s unusable because the left palette fails to render, with these errors:
+```
+qrc:/qml/palettes/PalettesWidget.qml:21:1: module "QtQuick.Controls" version 2.1 is not installed
+```
+or
+```
+qrc:/qml/palettes/PalettesWidget.qml:47:5: Type PalettesWidgetHeader unavailable
+qrc:/qml/palettes/PalettesWidgetHeader.qml:37:5: Type StyledButton unavailable
+qrc:/qml/palettes/StyledButton.qml:22:1: module "QtGraphicalEffects" is not installed
+```
+###### Things done
 
-fixed liblapack link by https://github.com/GTrunSec/nixpkgs/commit/84c9fd7c468982bef3238d5363d7b1b5977f1f1f
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89204
+base-commit: 89e60f61ab6f09362433fd23370c590cd47e9c72
