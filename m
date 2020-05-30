@@ -1,24 +1,15 @@
-From: "foxit64" <foxit64@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopacked - init at 0.4.1
-Date: Sat, 30 May 2020 08:44:41 +0000
-Message-ID: <89177.rc432823781@nixpkgs.nixlore.dev>
-In-Reply-To: <89177.rc432770049@nixpkgs.nixlore.dev>
-References: <89177@nixpkgs.nixlore.dev> <89177.rc432770049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mini-graph-card: init at v0.9.3; mini-media-player: init at v1.8.1
+Date: Sat, 30 May 2020 08:51:18 +0000
+Message-ID: <89136.c636301112@nixpkgs.nixlore.dev>
+In-Reply-To: <89136@nixpkgs.nixlore.dev>
+References: <89136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89177#discussion_r432823781
-X-GitHub-Login: foxit64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136#issuecomment-636301112
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gopacked/default.nix b/pkgs/applications/misc/gopacked/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "gopacked";
-> +  version = "0.4.1";
-> +  rev = "34820d249ca43d64e15c07108ea25db1fb522c1d";
-
-Yeah, you're right. I removed the line.
+I documented this lovelaceModules stuff in the wiki: https://nixos.wiki/wiki/Home-assistant
