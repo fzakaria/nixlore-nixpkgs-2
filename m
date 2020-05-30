@@ -1,41 +1,53 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: Add missing inputs qtgraphicaleffects, qtquickcontrols2
-Date: Sat, 30 May 2020 07:54:58 +0000
-Message-ID: <89204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: Add missing inputs qtgraphicaleffects, qtquickcontrols2
+Date: Sat, 30 May 2020 07:54:59 +0000
+Message-ID: <89204.patch.7ed1ae0d6b64@nixpkgs.nixlore.dev>
+In-Reply-To: <89204@nixpkgs.nixlore.dev>
+References: <89204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89204/commits/7ed1ae0d6b64e2599f3f9c24458aa5ec52f9bf6d
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Although MuseScore builds and starts without these, it’s unusable
+because the left palette fails to render, with these errors:
 
-Although MuseScore builds and starts without these, it’s unusable because the left palette fails to render, with these errors:
-```
 qrc:/qml/palettes/PalettesWidget.qml:21:1: module "QtQuick.Controls" version 2.1 is not installed
-```
+
 or
-```
+
 qrc:/qml/palettes/PalettesWidget.qml:47:5: Type PalettesWidgetHeader unavailable
 qrc:/qml/palettes/PalettesWidgetHeader.qml:37:5: Type StyledButton unavailable
 qrc:/qml/palettes/StyledButton.qml:22:1: module "QtGraphicalEffects" is not installed
-```
-###### Things done
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89204
-base-commit: 89e60f61ab6f09362433fd23370c590cd47e9c72
+ pkgs/applications/audio/musescore/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 063a05a72f3a..0561a0179a61 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, mkDerivation, lib, fetchzip, cmake, pkgconfig
+ , alsaLib, freetype, libjack2, lame, libogg, libpulseaudio, libsndfile, libvorbis
+-, portaudio, portmidi, qtbase, qtdeclarative, qtscript, qtsvg, qttools
++, portaudio, portmidi, qtbase, qtdeclarative, qtgraphicaleffects
++, qtquickcontrols2, qtscript, qtsvg, qttools
+ , qtwebengine, qtxmlpatterns
+ }:
+ 
+@@ -26,7 +27,8 @@ mkDerivation rec {
+   buildInputs = [
+     alsaLib libjack2 freetype lame libogg libpulseaudio libsndfile libvorbis
+     portaudio portmidi # tesseract
+-    qtbase qtdeclarative qtscript qtsvg qttools qtwebengine qtxmlpatterns
++    qtbase qtdeclarative qtgraphicaleffects qtquickcontrols2
++    qtscript qtsvg qttools qtwebengine qtxmlpatterns
+   ];
+ 
+   meta = with stdenv.lib; {
