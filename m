@@ -1,27 +1,24 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Yggdrasil manual section
-Date: Sat, 30 May 2020 19:04:35 +0000
-Message-ID: <89209.rc432879197@nixpkgs.nixlore.dev>
-In-Reply-To: <89209.patch.72333242dbcb@nixpkgs.nixlore.dev>
-References: <89209@nixpkgs.nixlore.dev> <89209.patch.72333242dbcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legendary-gl: init at 0.0.14
+Date: Sat, 30 May 2020 19:04:49 +0000
+Message-ID: <89142.rc432879214@nixpkgs.nixlore.dev>
+In-Reply-To: <89142.patch.c56b2821a1b6@nixpkgs.nixlore.dev>
+References: <89142@nixpkgs.nixlore.dev> <89142.patch.c56b2821a1b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89209#discussion_r432879197
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89142#discussion_r432879214
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.xml b/nixos/modules/services/networking/yggdrasil.xml
-> @@ -0,0 +1,167 @@
-> [...]
-> +}
-> +</programlisting>
-> +  </para>
-> +    </section>
-> +    <section xml:id="module-services-networking-yggdrasil-configuration-container">
-> +      <title>Yggdrasil attached Container</title>
-> +      <para>
-> +A NixOS container attached to the Yggdrasil network via a node running on the
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23755,6 +23755,8 @@ in
+>  
+>    leela-zero = libsForQt5.callPackage ../games/leela-zero { };
+>  
+> +  legendary-gl = callPackage ../games/legendary-gl { };
 
-There is no such thing as a NixOS container. I think it would be less confusing to just call it a container.
+```suggestion
+  legendary-gl = python3Packages.callPackage ../games/legendary-gl { };
+```
