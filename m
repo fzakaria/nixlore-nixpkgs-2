@@ -1,49 +1,30 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vscode-utils: remove extra whitespace
-Date: Sat, 30 May 2020 02:28:32 +0000
-Message-ID: <89196.patch.3704ed1750c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-with-extensions: fix extension directory
+Date: Sat, 30 May 2020 02:28:33 +0000
+Message-ID: <89196.patch.0717848d7bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <89196@nixpkgs.nixlore.dev>
 References: <89196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89196/commits/3704ed1750c31733a9d46580cc406dac622905bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89196/commits/0717848d7bb5adb01c7a9f293ed07676099de6f2
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/vscode-utils.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/with-extensions.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
-index 743ae13a3e4a..7ea76309f145 100644
---- a/pkgs/misc/vscode-extensions/vscode-utils.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-utils.nix
-@@ -18,7 +18,7 @@ let
-     buildInputs ? [],
-     ...
-   }:
--  stdenv.mkDerivation ((removeAttrs a [ "vscodeExtUniqueId" ]) //  {
-+  stdenv.mkDerivation ((removeAttrs a [ "vscodeExtUniqueId" ]) // {
- 
-     name = namePrefix + name;
- 
-@@ -80,7 +80,7 @@ let
-    vscodeDefault = vscode;
-   };
- 
--  
-+
-   vscodeExts2nix = import ./vscodeExts2nix.nix {
-     inherit lib writeShellScriptBin;
-     vscodeDefault = vscode;
-@@ -90,7 +90,7 @@ let
-     inherit lib buildEnv writeShellScriptBin extensionsFromVscodeMarketplace jq;
-     vscodeDefault = vscode;
-   };
--in 
-+in
- {
-   inherit fetchVsixFromVscodeMarketplace buildVscodeExtension
-           buildVscodeMarketplaceExtension extensionFromVscodeMarketplace
+diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+index 5dcd1f6fb783..c30b52782ef3 100644
+--- a/pkgs/applications/editors/vscode/with-extensions.nix
++++ b/pkgs/applications/editors/vscode/with-extensions.nix
+@@ -70,6 +70,6 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+   ln -sT "${vscode}/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
+   ln -sT "${vscode}/share/applications/${executableName}-url-handler.desktop" "$out/share/applications/${executableName}-url-handler.desktop"
+   makeWrapper "${vscode}/bin/${executableName}" "$out/bin/${executableName}" ${lib.optionalString (vscodeExtensions != []) ''
+-    --add-flags "--extensions-dir ${combinedExtensionsDrv}"
++    --add-flags "--extensions-dir ${combinedExtensionsDrv}/share/vscode/extensions"
+   ''}
+ ''
