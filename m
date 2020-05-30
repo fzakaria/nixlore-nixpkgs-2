@@ -1,33 +1,35 @@
-From: "shardulbee" <shardulbee@users.noreply.github.com>
+From: "Shardul Baral" <shardul@baral.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yabai: 3.0.1 -> 3.0.2
-Date: Sat, 30 May 2020 21:17:59 +0000
-Message-ID: <89229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add shardy to maintainers
+Date: Sat, 30 May 2020 21:18:00 +0000
+Message-ID: <89229.patch.b320474779d4@nixpkgs.nixlore.dev>
+In-Reply-To: <89229@nixpkgs.nixlore.dev>
+References: <89229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89229/commits/b320474779d4634d07b7fa5ad81e2881d06ec620
 X-GitHub-Login: shardulbee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Motivation for this change
-
-New release. 3.0.1 is broken on Catalina 10.15.5
-
-# Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89229
-base-commit: b19590a880204daac307dabe959fb984f5255a31
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7163f1a9f2c2..5329efeab87e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8809,6 +8809,12 @@
+     github = "ngerstle";
+     githubId = 1023752;
+   };
++  shardy = {
++    email = "shardul@baral.ca";
++    github = "shardulbee";
++    githubId = 16765155;
++    name = "Shardul Baral";
++  };
+   xavierzwirtz = {
+     email = "me@xavierzwirtz.com";
+     github = "xavierzwirtz";
