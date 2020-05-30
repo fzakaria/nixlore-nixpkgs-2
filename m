@@ -1,46 +1,34 @@
-From: "midchildan" <git@midchildan.org>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] intel-media-sdk: enable unit tests
-Date: Sat, 30 May 2020 16:54:30 +0000
-Message-ID: <89223.patch.4983263166a9@nixpkgs.nixlore.dev>
-In-Reply-To: <89223@nixpkgs.nixlore.dev>
-References: <89223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unit: Expose PHP expressions used so it can easily be accessed for configs
+Date: Sat, 30 May 2020 16:56:03 +0000
+Message-ID: <89224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223/commits/4983263166a933eed9c5c818794608a77eea6403
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89224
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-sdk/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Since the used PHP derivation contains all the extensions and the configuration of the extensions it kinda makes sense which PHP is used to be able to access this.
 
-diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-index a43c93ca7fc0..03b3b936f261 100644
---- a/pkgs/development/libraries/intel-media-sdk/default.nix
-+++ b/pkgs/development/libraries/intel-media-sdk/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, cmake, pkgconfig, libdrm, libpciaccess, libva
--, libX11 , libXau, libXdmcp, libpthreadstubs }:
-+{ stdenv, fetchurl, cmake, pkgconfig, gtest, libdrm, libpciaccess, libva, libX11
-+, libXau, libXdmcp, libpthreadstubs }:
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-sdk";
-@@ -14,11 +14,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libdrm libva libpciaccess libX11 libXau libXdmcp libpthreadstubs
-   ];
-+  checkInputs = [ gtest ];
- 
-   cmakeFlags = [
-     "-DBUILD_SAMPLES=OFF"
-+    "-DBUILD_TESTS=${if doCheck then "ON" else "OFF"}"
-+    "-DUSE_SYSTEM_GTEST=ON"
-   ];
- 
-+  doCheck = true;
-   enableParallelBuild = true;
- 
-   meta = with stdenv.lib; {
+Another way would be to symlink in this ini file into the `unit` derivation for easy access. But I kinda like this way...
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89224
+base-commit: f75d62941d8ad616bfc334ae19d71a0a6677dd19
