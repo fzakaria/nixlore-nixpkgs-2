@@ -1,23 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mini-graph-card: init at v0.9.3; mini-media-player: init at v1.8.1
-Date: Sat, 30 May 2020 13:58:21 +0000
-Message-ID: <89136.c636334730@nixpkgs.nixlore.dev>
-In-Reply-To: <89136@nixpkgs.nixlore.dev>
-References: <89136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncdu: 1.14.2 -> 1.15
+Date: Sat, 30 May 2020 14:07:12 +0000
+Message-ID: <89217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136#issuecomment-636334730
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89217
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I documented this lovelaceModules stuff in the wiki: https://nixos.wiki/wiki/Home-assistant
+https://dev.yorhel.nl/ncdu/changes
 
-Thanks, though slight hickup. The internal webservers serving the `www` directory does not follow symlinks. See https://github.com/home-assistant/core/blob/dev/homeassistant/components/http/static.py#L28-L29. I haven't dug too deep yet on how to overwrite this, but if that's not exposed we might want to patch that.
+###### Motivation for this change
 
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Thanks. I still see value in having a common abstraction that makes it easy to add custom cards though!
-
-So do I, just not in this pull request. Same goes for themes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89217
+base-commit: 35142ce3a4067f54b4c2f43bf073323d645ac787
