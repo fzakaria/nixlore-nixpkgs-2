@@ -1,21 +1,30 @@
-From: "justin-gerhardt" <justin-gerhardt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: fix #76427 fallout
-Date: Sat, 30 May 2020 20:01:01 +0000
-Message-ID: <89196.c636377278@nixpkgs.nixlore.dev>
-In-Reply-To: <89196@nixpkgs.nixlore.dev>
-References: <89196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legendary-gl: init at 0.0.14
+Date: Sat, 30 May 2020 20:06:09 +0000
+Message-ID: <89142.rc432883061@nixpkgs.nixlore.dev>
+In-Reply-To: <89142.patch.c56b2821a1b6@nixpkgs.nixlore.dev>
+References: <89142@nixpkgs.nixlore.dev> <89142.patch.c56b2821a1b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89196#issuecomment-636377278
-X-GitHub-Login: justin-gerhardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89142#discussion_r432883061
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/76427 seems have undone the changes from https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66 (It was commited before https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66 was merged) to vscode-utils.nix but didn't touch  pkgs/applications/editors/vscode/with-extensions.nix. 
-Your commit hardcodes the path as https://github.com/NixOS/nixpkgs/blob/0717848d7bb5adb01c7a9f293ed07676099de6f2/pkgs/applications/editors/vscode/with-extensions.nix#L73
-but "vscode" isn't guaranteed in the current version
-https://github.com/NixOS/nixpkgs/blob/319418f226ea214c3852c172e600fb8cd2aa79d9/pkgs/misc/vscode-extensions/vscode-utils.nix#L28
+> diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "derrod";
+> +    repo = "legendary";
+> +    rev = version;
+> +    sha256 = "05r88qi8mmbj07wxcpb3fhbl40qscbq1aqb0mnj9bpmi9gf5zll5";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests ];
+> +
 
+```suggestion
 
-As far as I can tell reverting the changes from https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66 wasn't deliberate. Either reapplying https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66 to update vscode-utils.nix or reverting https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66 changes to with-extensions.nix seems like a better course of action
+  disabled = pythonOlder "3.8";
+```
