@@ -1,28 +1,33 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nodePackages: Switch to 12.x and 14.x, continue #85764
-Date: Sat, 30 May 2020 10:37:09 +0000
-Message-ID: <89184.c636312206@nixpkgs.nixlore.dev>
-In-Reply-To: <89184@nixpkgs.nixlore.dev>
-References: <89184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add Yggdrasil manual section
+Date: Sat, 30 May 2020 10:39:18 +0000
+Message-ID: <89209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89184#issuecomment-636312206
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89209
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak, yes @Mic92 is right, that would be something that has to be tackled in `node2nix` with, as there is already some abstraction over generating/converting [sha](https://github.com/svanderburg/node2nix/search?q=sha1&unscoped_q=sha1) sums.
+###### Motivation for this change
 
-Also i did the following to check the status:
-```
-tutnix ~/ws/nixpkgs-upstream (git) 6149df8fd095 U continue-pull-85764
-% rg -o -c 'sha1' pkgs/development/node-packages/node-packages.nix
-2342
-tutnix ~/ws/nixpkgs-upstream (git) 6149df8fd095 U continue-pull-85764
-% rg -o -c 'sha256' pkgs/development/node-packages/node-packages.nix
-18
-tutnix ~/ws/nixpkgs-upstream (git) 6149df8fd095 U continue-pull-85764
-% rg -o -c 'sha512' pkgs/development/node-packages/node-packages.nix
-3399
-```
+Document the Yggdrasil module, include dynamic and static prefix configuration.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89209
+base-commit: a1aecffc971202acaca5882e87510d2a15a000f7
