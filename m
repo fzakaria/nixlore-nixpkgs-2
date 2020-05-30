@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperBo" <SuperBo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merge-request-notifier: init at 1.7.0
-Date: Sat, 30 May 2020 08:33:16 +0000
-Message-ID: <89203.c636299252@nixpkgs.nixlore.dev>
-In-Reply-To: <89203@nixpkgs.nixlore.dev>
-References: <89203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-bamboo: init at 0.6.6
+Date: Sat, 30 May 2020 08:35:30 +0000
+Message-ID: <89176.rc432823150@nixpkgs.nixlore.dev>
+In-Reply-To: <89176.rc432769193@nixpkgs.nixlore.dev>
+References: <89176@nixpkgs.nixlore.dev> <89176.rc432769193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89203#issuecomment-636299252
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89176#discussion_r432823150
+X-GitHub-Login: SuperBo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a chance you could build it from source? Try to use `yarn2nix`
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8821,4 +8821,10 @@
+>      github = "cpcloud";
+>      githubId = 417981;
+>    };
+> +  superbo = {
+
+@alexarice : thank you, I just reformat my commits.
