@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ashuffle: init at version 3.4.0
-Date: Sat, 30 May 2020 09:41:53 +0000
-Message-ID: <89186.rc432827175@nixpkgs.nixlore.dev>
-In-Reply-To: <89186.rc432771869@nixpkgs.nixlore.dev>
-References: <89186@nixpkgs.nixlore.dev> <89186.rc432771869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2018.11.26 -> 2020.5.28
+Date: Sat, 30 May 2020 09:47:02 +0000
+Message-ID: <89164.c636306908@nixpkgs.nixlore.dev>
+In-Reply-To: <89164@nixpkgs.nixlore.dev>
+References: <89164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89186#discussion_r432827175
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89164#issuecomment-636306908
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ashuffle/default.nix b/pkgs/applications/audio/ashuffle/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    url = "https://github.com/joshkunz/ashuffle";
-> +    deepClone = true;
-> +    rev = "v${version}";
-> +    sha256 = "1k295fhhjq9n6ag605qzgxpfrr0h0xi9aggph3cy5s5i81pg7c92";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config meson ];
-> +  buildInputs = [ cmake git mpd_clientlib ninja ];
-
-ah ok that makes sense, I still feel it should be a `nativeBuildInput`. Maybe there is someway to get cmake as a dependency without running the hook
+They were in setup_requires https://github.com/pypa/pipenv/blob/v2018.11.26/setup.py#L135, now it's empty https://github.com/pypa/pipenv/blob/v2020.5.28/setup.py#L148
