@@ -1,25 +1,15 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: init at 0.0.14
-Date: Sat, 30 May 2020 22:02:46 +0000
-Message-ID: <89142.rc432890787@nixpkgs.nixlore.dev>
-In-Reply-To: <89142.rc432883151@nixpkgs.nixlore.dev>
-References: <89142@nixpkgs.nixlore.dev> <89142.rc432883151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulp: fix build
+Date: Sat, 30 May 2020 23:05:47 +0000
+Message-ID: <89210.c636396185@nixpkgs.nixlore.dev>
+In-Reply-To: <89210@nixpkgs.nixlore.dev>
+References: <89210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89142#discussion_r432890787
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89210#issuecomment-636396185
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildPythonApplication
-> +, requests
-> +}:
-> +
-> +# Requires python >= 3.8
-
-Done :)
+It is the upstream expectation though to bundle it. Hence they made purescript installed with pulp. That's why I added it in the end.
