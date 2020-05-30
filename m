@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pulp: fix build
-Date: Sat, 30 May 2020 11:31:41 +0000
-Message-ID: <89210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodePackages.pulp: fix build
+Date: Sat, 30 May 2020 11:31:42 +0000
+Message-ID: <89210.patch.fee8e7991a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <89210@nixpkgs.nixlore.dev>
+References: <89210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89210/commits/fee8e7991a2fcd94a57360fb658d9d3f7509fdfc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89210
-base-commit: a7b2e19215ca1a7f12571d0eef4677f9cefa7aed
+ pkgs/development/node-packages/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index ac442e2e07f2..271df4449bc3 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -117,7 +117,7 @@ nodePackages // {
+   };
+ 
+   pulp = nodePackages.pulp.override {
+-    meta.broken = since "10";
++    npmFlags = "--ignore-scripts";
+   };
+ 
+   ssb-server = nodePackages.ssb-server.override {
