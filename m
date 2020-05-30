@@ -1,32 +1,50 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-media-sdk: remove samples
-Date: Sat, 30 May 2020 16:54:28 +0000
-Message-ID: <89223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-media-sdk: remove samples
+Date: Sat, 30 May 2020 16:54:29 +0000
+Message-ID: <89223.patch.22ff7852057f@nixpkgs.nixlore.dev>
+In-Reply-To: <89223@nixpkgs.nixlore.dev>
+References: <89223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223/commits/22ff7852057f2a4961a408dd88d982a5ce1ea811
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #88939. Also enable unit tests.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fix #88939
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89223
-base-commit: 17b5c029759502b3a02bd4b2310c5bfef3f7c41c
+ .../libraries/intel-media-sdk/default.nix            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
+index 411cc227b304..a43c93ca7fc0 100644
+--- a/pkgs/development/libraries/intel-media-sdk/default.nix
++++ b/pkgs/development/libraries/intel-media-sdk/default.nix
+@@ -1,6 +1,5 @@
+-{ stdenv, fetchurl, autoPatchelfHook, cmake, pkgconfig, libdrm, libpciaccess
+-, libva , libX11, libXau, libXdmcp, libpthreadstubs
+-}:
++{ stdenv, fetchurl, cmake, pkgconfig, libdrm, libpciaccess, libva
++, libX11 , libXau, libXdmcp, libpthreadstubs }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-media-sdk";
+@@ -11,12 +10,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1p13b4abslq31pbgqf0bzs2ixns85yfdsm94326h2vcg0q7hqc24";
+   };
+ 
+-  # patchelf is needed for binaries in $out/share/samples
+-  nativeBuildInputs = [ autoPatchelfHook cmake pkgconfig ];
++  nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [
+     libdrm libva libpciaccess libX11 libXau libXdmcp libpthreadstubs
+   ];
+ 
++  cmakeFlags = [
++    "-DBUILD_SAMPLES=OFF"
++  ];
++
+   enableParallelBuild = true;
+ 
+   meta = with stdenv.lib; {
