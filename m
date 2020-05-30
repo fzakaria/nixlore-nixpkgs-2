@@ -1,57 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgpgerror: 1.36 -> 1.38
-Date: Sat, 30 May 2020 14:32:44 +0000
-Message-ID: <89219.patch.6ac5435e1acd@nixpkgs.nixlore.dev>
-In-Reply-To: <89219@nixpkgs.nixlore.dev>
-References: <89219@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages: follow up track/clean/fix broken packages after switch to 12.x and 14.x in #89184
+Date: Sat, 30 May 2020 14:33:34 +0000
+Message-ID: <89205.c636339129@nixpkgs.nixlore.dev>
+In-Reply-To: <89205@nixpkgs.nixlore.dev>
+References: <89205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89219/commits/6ac5435e1acd010f479aeb52cc7ccdaeb74c5c0b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89205#issuecomment-636339129
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gpg/libgpg-error/blob/libgpg-error-1.38/NEWS
----
- .../libraries/libgpg-error/default.nix          | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+It seems the `dat` issue has been already reported here: https://github.com/datproject/dat/issues/1162
 
-diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
-index e170e4931b83..1e49a72096a3 100644
---- a/pkgs/development/libraries/libgpg-error/default.nix
-+++ b/pkgs/development/libraries/libgpg-error/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPackages, fetchurl, gettext, fetchpatch
-+{ stdenv, lib, buildPackages, fetchurl, gettext
- , genPosixLockObjOnly ? false
- }: let
-   genPosixLockObjOnlyAttrs = lib.optionalAttrs genPosixLockObjOnly {
-@@ -17,25 +17,14 @@
-   };
- in stdenv.mkDerivation (rec {
-   pname = "libgpg-error";
--  version = "1.36";
-+  version = "1.38";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "0z696dmhfxm2n6pmr8b857wwljq9h633yi99bhbn7h88f91rigds";
-+    sha256 = "00px79xzyc5lj8aig7i4fhk29h1lkqp4840wjfgi9mv9m9sq566q";
-   };
- 
--  # Remove gawk buildfix on > 1.36
--  patches = [
--    (fetchpatch {
--      url = "https://dev.gnupg.org/rE7865041c77f4f7005282f10f9b6666b19072fbdf?diff=1";
--      sha256 = "0hs4rpwqq2afpsbqliq451jjaysq2iyzxvd9sx3992b4vnllgqqq";
--    })
--  ];
--
-   postPatch = ''
--    # Remove on > 1.36 release: gawk upgrade fix didn't include Makefile regeneration
--    sed 's/-v namespace=errnos_/-v pkg_namespace=errnos_/' -i src/Makefile.in
--
-     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
-   '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
-     ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
+Oddly enough it's been closed as `utp-native` is an optional dependency.
