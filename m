@@ -1,51 +1,43 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "volb" <volb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.vscode-utils: reapply some changes from bb24faf
-Date: Sat, 30 May 2020 02:28:34 +0000
-Message-ID: <89196.patch.4f99c5725e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <89196@nixpkgs.nixlore.dev>
-References: <89196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?NixOS_can=E2=80=99t_be_installed_on_MBR+UEFI_system?=
+Date: Sat, 30 May 2020 03:44:01 +0000
+Message-ID: <89197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89196/commits/4f99c5725e8a01f0d31a90e880495c19f6b530e7
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89197
+X-GitHub-Login: volb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/bb24fafbfad04cd23431de14176cdc581a906f66
----
- pkgs/misc/vscode-extensions/vscode-utils.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+**Describe the bug**
+NixOS does not install on MBR+UEFI systems with default instructions (or any I’ve found).
 
-diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
-index 7ea76309f145..1de3bce3d0db 100644
---- a/pkgs/misc/vscode-extensions/vscode-utils.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-utils.nix
-@@ -1,12 +1,7 @@
- { stdenv, lib, buildEnv, writeShellScriptBin, fetchurl, vscode, unzip, jq }:
- let
--  extendedPkgVersion = lib.getVersion vscode;
--  extendedPkgName = lib.removeSuffix "-${extendedPkgVersion}" vscode.name;
--
--
-   buildVscodeExtension = a@{
-     name,
--    namePrefix ? "${extendedPkgName}-extension-",
-     src,
-     # Same as "Unique Identifier" on the extension's web page.
-     # For the moment, only serve as unique extension dir.
-@@ -20,12 +15,12 @@ let
-   }:
-   stdenv.mkDerivation ((removeAttrs a [ "vscodeExtUniqueId" ]) // {
- 
--    name = namePrefix + name;
-+    name = "vscode-extension-${name}";
- 
-     inherit vscodeExtUniqueId;
-     inherit configurePhase buildPhase dontPatchELF dontStrip;
- 
--    installPrefix = "share/${extendedPkgName}/extensions/${vscodeExtUniqueId}";
-+    installPrefix = "share/vscode/extensions/${vscodeExtUniqueId}";
- 
-     buildInputs = [ unzip ] ++ buildInputs;
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+
+I have a laptop with Windows 10 and until recently it also had a Fedora dual boot with an ext4 /boot partition. I deleted Fedora and the /boot partition and nixos-install complains whether I follow the GPT/UEFI instructions or the MBR/BIOS instructions. Either it complains that I don’t have GPT (which I cannot switch to without wiping my computer) or it can’t find /boot (which I am not supposed to have according to the MBR instructions).
+
+**Expected behavior**
+It should not complain about a /boot partition if I do not need one.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89197
