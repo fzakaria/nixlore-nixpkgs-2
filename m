@@ -1,17 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mattermost service does not work or is not well-explained
-Date: Fri, 29 May 2020 23:53:35 +0000
-Message-ID: <89194.c636239980@nixpkgs.nixlore.dev>
-In-Reply-To: <89194@nixpkgs.nixlore.dev>
-References: <89194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mini-graph-card: init at v0.9.3; mini-media-player: init at v1.8.1
+Date: Sat, 30 May 2020 00:04:12 +0000
+Message-ID: <89136.c636241941@nixpkgs.nixlore.dev>
+In-Reply-To: <89136@nixpkgs.nixlore.dev>
+References: <89136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89194#issuecomment-636239980
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89136#issuecomment-636241941
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cherry-picking #69125, which upgrades to **5.15** still exhibits the same problem
+I tried quickly to move it into nodePackages, but that's not really working, since the package needs it's development dependencies to be built and nodePackages (rightfully) don't include that.
 
-Hmm, I seem to be wrong with that version, it does seem to work for me: After logout and re-login (or full refresh via Shift+Ctrl+R in Firefox?), the `Create a team` link appears.
+The npmjs version of these packages are immensly outdated, so I can track the git version. But then I'd need to overwrite `"mini-graph-card-git+https://github.com/kalkih/mini-graph-card.git#v0.9.3" ` in `default-v10.nix`, which carries another version reference, which puts burden on other maintainers, when `generate.sh` is called. 
+
+Node is just a very dissatisfactory ecosystem. I'll probably try out NUR next.
