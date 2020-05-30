@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "tcbravo" <tcbravo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ashuffle: init at version 3.4.0
-Date: Sat, 30 May 2020 09:32:33 +0000
-Message-ID: <89186.rc432826613@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2020 09:40:19 +0000
+Message-ID: <89186.rc432827075@nixpkgs.nixlore.dev>
 In-Reply-To: <89186.rc432771869@nixpkgs.nixlore.dev>
 References: <89186@nixpkgs.nixlore.dev> <89186.rc432771869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89186#discussion_r432826613
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89186#discussion_r432827075
+X-GitHub-Login: tcbravo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ pkg-config meson ];
 > +  buildInputs = [ cmake git mpd_clientlib ninja ];
 
-This seems surprising, what error do you get when cmake isn't present
+Meson spits out some configuration, and then it blows up with:
+
+```
+|Executing subproject absl method cmake
+|
+|Did not find CMake 'cmake'
+|Found CMake: NO
+
+meson.build:37:4: ERROR: Unable to find CMake
+```
+
+So it's a submodule dependency that needs `cmake` to build.
