@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon module: do not rely on the daemon being running
-Date: Sat, 30 May 2020 19:47:38 +0000
-Message-ID: <89191.merged.1590868058@nixpkgs.nixlore.dev>
-In-Reply-To: <89191@nixpkgs.nixlore.dev>
-References: <89191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulp: fix build
+Date: Sat, 30 May 2020 19:49:23 +0000
+Message-ID: <89210.c636375788@nixpkgs.nixlore.dev>
+In-Reply-To: <89210@nixpkgs.nixlore.dev>
+References: <89210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89191
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89210#issuecomment-636375788
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as acba0f12f8da57fb94c899f69a3016c0182770bc.
+> I am not sure we should do this. We also do not bundle make with a C compiler. What is the common expectation here? An alternative would be to suffix $PATH to include purescript.
+
+That is a good point. I did not look at it this way :) Also it is very easy to overcome. I just haven't thought much about it.
