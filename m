@@ -1,33 +1,57 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpgerror: 1.36 -> 1.38
-Date: Sat, 30 May 2020 14:32:43 +0000
-Message-ID: <89219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpgerror: 1.36 -> 1.38
+Date: Sat, 30 May 2020 14:32:44 +0000
+Message-ID: <89219.patch.6ac5435e1acd@nixpkgs.nixlore.dev>
+In-Reply-To: <89219@nixpkgs.nixlore.dev>
+References: <89219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89219/commits/6ac5435e1acd010f479aeb52cc7ccdaeb74c5c0b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/gpg/libgpg-error/blob/libgpg-error-1.38/NEWS
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89219
-base-commit: 3f08d642feb52ec08b09cff2ef668f3753a1803a
+ .../libraries/libgpg-error/default.nix          | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index e170e4931b83..1e49a72096a3 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPackages, fetchurl, gettext, fetchpatch
++{ stdenv, lib, buildPackages, fetchurl, gettext
+ , genPosixLockObjOnly ? false
+ }: let
+   genPosixLockObjOnlyAttrs = lib.optionalAttrs genPosixLockObjOnly {
+@@ -17,25 +17,14 @@
+   };
+ in stdenv.mkDerivation (rec {
+   pname = "libgpg-error";
+-  version = "1.36";
++  version = "1.38";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "0z696dmhfxm2n6pmr8b857wwljq9h633yi99bhbn7h88f91rigds";
++    sha256 = "00px79xzyc5lj8aig7i4fhk29h1lkqp4840wjfgi9mv9m9sq566q";
+   };
+ 
+-  # Remove gawk buildfix on > 1.36
+-  patches = [
+-    (fetchpatch {
+-      url = "https://dev.gnupg.org/rE7865041c77f4f7005282f10f9b6666b19072fbdf?diff=1";
+-      sha256 = "0hs4rpwqq2afpsbqliq451jjaysq2iyzxvd9sx3992b4vnllgqqq";
+-    })
+-  ];
+-
+   postPatch = ''
+-    # Remove on > 1.36 release: gawk upgrade fix didn't include Makefile regeneration
+-    sed 's/-v namespace=errnos_/-v pkg_namespace=errnos_/' -i src/Makefile.in
+-
+     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+   '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
+     ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
