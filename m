@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.17.0 -> 1.18.0
-Date: Sat, 30 May 2020 19:14:25 +0000
-Message-ID: <89222.merged.1590866065@nixpkgs.nixlore.dev>
-In-Reply-To: <89222@nixpkgs.nixlore.dev>
-References: <89222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Yggdrasil manual section
+Date: Sat, 30 May 2020 19:15:37 +0000
+Message-ID: <89209.rc432879947@nixpkgs.nixlore.dev>
+In-Reply-To: <89209.patch.24a68bf1607d@nixpkgs.nixlore.dev>
+References: <89209@nixpkgs.nixlore.dev> <89209.patch.24a68bf1607d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89222
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89209#discussion_r432879947
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78775bacf0744d111fcff3db016f10c7771c9c05.
+> diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
+> @@ -69,6 +71,41 @@ in import ./make-test-python.nix ({ pkgs, ... }: {
+> [...]
+> +        interfaces.br0 = {
+> +          ipv6.addresses = [{
+> +            address = bobPrefix + "::1";
+> +            prefixLength = 64;
+> +          }];
+> +        };
+> +      };
+> +
+
+```suggestion
+# dan is a node inside a container running on bob's host.
+```
