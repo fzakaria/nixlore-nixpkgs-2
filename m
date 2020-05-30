@@ -1,17 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: follow up track/clean/fix broken packages after switch to 12.x and 14.x in #89184
-Date: Sat, 30 May 2020 14:33:34 +0000
-Message-ID: <89205.c636339129@nixpkgs.nixlore.dev>
-In-Reply-To: <89205@nixpkgs.nixlore.dev>
-References: <89205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 1.14.2 -> 1.15
+Date: Sat, 30 May 2020 14:43:44 +0000
+Message-ID: <89217.r421415118@nixpkgs.nixlore.dev>
+In-Reply-To: <89217@nixpkgs.nixlore.dev>
+References: <89217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89205#issuecomment-636339129
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89217#pullrequestreview-421415118
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the `dat` issue has been already reported here: https://github.com/datproject/dat/issues/1162
+Approved.
 
-Oddly enough it's been closed as `utp-native` is an optional dependency.
+LGTM
+
+Tested `ncdu` binary
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
