@@ -1,22 +1,15 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: init at 0.0.14
-Date: Sat, 30 May 2020 19:28:15 +0000
-Message-ID: <89142.rc432880702@nixpkgs.nixlore.dev>
-In-Reply-To: <89142.rc432879214@nixpkgs.nixlore.dev>
-References: <89142@nixpkgs.nixlore.dev> <89142.rc432879214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon module: do not rely on the daemon being running
+Date: Sat, 30 May 2020 19:47:38 +0000
+Message-ID: <89191.merged.1590868058@nixpkgs.nixlore.dev>
+In-Reply-To: <89191@nixpkgs.nixlore.dev>
+References: <89191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89142#discussion_r432880702
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89191
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23755,6 +23755,8 @@ in
->  
->    leela-zero = libsForQt5.callPackage ../games/leela-zero { };
->  
-> +  legendary-gl = callPackage ../games/legendary-gl { };
-
-Thanks :)
+Merged into release-20.03 as acba0f12f8da57fb94c899f69a3016c0182770bc.
