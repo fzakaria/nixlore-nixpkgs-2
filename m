@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "robaca" <robaca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: don't use generated luasocket
-Date: Sat, 30 May 2020 12:33:09 +0000
-Message-ID: <89145.c636324927@nixpkgs.nixlore.dev>
-In-Reply-To: <89145@nixpkgs.nixlore.dev>
-References: <89145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merge-request-notifier: init at 1.7.0
+Date: Sat, 30 May 2020 12:33:39 +0000
+Message-ID: <89203.c636324982@nixpkgs.nixlore.dev>
+In-Reply-To: <89203@nixpkgs.nixlore.dev>
+References: <89203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89145#issuecomment-636324927
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89203#issuecomment-636324982
+X-GitHub-Login: robaca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fair enough. I understand having duplicated luasocket versions could be counterproductive. But I don't have a better idea of how could be #88584 fixed
-
-I do see a way, but it'll require rewriting a lot of the Lua modules ecosystem and it's orthogonal to https://github.com/NixOS/nixpkgs/pull/85103 and https://github.com/NixOS/nixpkgs/issues/56398 ...
+@doronbehar I will give it a try
