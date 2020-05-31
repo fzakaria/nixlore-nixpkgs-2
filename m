@@ -1,15 +1,17 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: don't use generated luasocket
-Date: Sun, 31 May 2020 19:39:49 +0000
-Message-ID: <89145.closed.1590953989@nixpkgs.nixlore.dev>
-In-Reply-To: <89145@nixpkgs.nixlore.dev>
-References: <89145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: add missing tools
+Date: Sun, 31 May 2020 19:41:44 +0000
+Message-ID: <89195.c636518747@nixpkgs.nixlore.dev>
+In-Reply-To: <89195@nixpkgs.nixlore.dev>
+References: <89195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89145
-X-GitHub-Login: cript0nauta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89195#issuecomment-636518747
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That's interesting. It builds fine on my local machine (NixOS 20.03, Linux 5.6.14, ZFS) and breaks on my remote builder (NixOS 20.03, Linux 5.6.14, ext4 in a KVM).
+
+Unless we find the culprit, I'd suggest to skip the flaky test.
