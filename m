@@ -1,80 +1,150 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prometheus-bitcoin-exporter: init at 0.5.0
-Date: Sun, 31 May 2020 20:52:12 +0000
-Message-ID: <89267.patch.dbb07aba88ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/prometheus-bitcoin-exporter: init
+Date: Sun, 31 May 2020 20:52:13 +0000
+Message-ID: <89267.patch.6b028bcf358f@nixpkgs.nixlore.dev>
 In-Reply-To: <89267@nixpkgs.nixlore.dev>
 References: <89267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89267/commits/dbb07aba88caa08ac4fc0a1ec2dd1ca344615b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89267/commits/6b028bcf358fbba1f48db6e380d3348e8bd5210a
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/bitcoin-exporter.nix           | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/bitcoin.nix          | 82 +++++++++++++++++++
+ nixos/tests/prometheus-exporters.nix          | 18 ++++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix b/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 5f6a86afdcd9..7dc7630ac0ab 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -25,6 +25,7 @@ let
+     "artifactory"
+     "bind"
+     "bird"
++    "bitcoin"
+     "blackbox"
+     "collectd"
+     "dnsmasq"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix b/nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix
 new file mode 100644
-index 000000000000..333be3732112
+index 000000000000..43721f70b499
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
-@@ -0,0 +1,42 @@
-+{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
++++ b/nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix
+@@ -0,0 +1,82 @@
++{ config, lib, pkgs, options }:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "bitcoin-prometheus-exporter";
-+  version = "0.5.0";
++with lib;
 +
-+  format = "other";
++let
++  cfg = config.services.prometheus.exporters.bitcoin;
++in
++{
++  port = 9332;
++  extraOpts = {
++    rpcUser = mkOption {
++      type = types.str;
++      default = "bitcoinrpc";
++      description = ''
++        RPC user name.
++      '';
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "jvstein";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0l0j6dyb0vflh386z3g8srysay5sf47g5rg2f5xrkckv86rjr115";
++    rpcPasswordFile = mkOption {
++      type = types.path;
++      description = ''
++        File containing RPC password.
++      '';
++    };
++
++    rpcScheme = mkOption {
++      type = types.enum [ "http" "https" ];
++      default = "http";
++      description = ''
++        Whether to connect to bitcoind over http or https.
++      '';
++    };
++
++    rpcHost = mkOption {
++      type = types.str;
++      default = "localhost";
++      description = ''
++        RPC host.
++      '';
++    };
++
++    rpcPort = mkOption {
++      type = types.port;
++      default = 8332;
++      description = ''
++        RPC port number.
++      '';
++    };
++
++    refreshSeconds = mkOption {
++      type = types.ints.unsigned;
++      default = 300;
++      description = ''
++        How often to ask bitcoind for metrics.
++      '';
++    };
++
++    extraEnv = mkOption {
++      type = types.attrsOf types.str;
++      default = {};
++      description = ''
++        Extra environment variables for the exporter.
++      '';
++    };
 +  };
++  serviceOpts = {
++    script = ''
++      export BITCOIN_RPC_PASSWORD=$(cat ${cfg.rpcPasswordFile})
++      exec ${pkgs.prometheus-bitcoin-exporter}/bin/bitcoind-monitor.py
++    '';
 +
-+  patches = [
-+    # remove after update to new release
-+    (fetchpatch {
-+      name = "configurable-listening-address.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/jvstein/bitcoin-prometheus-exporter/pull/11.patch";
-+      sha256 = "0a2l8aqgprc1d5k8yg1gisn6imh9hzg6j0irid3pjvp5i5dcnhyq";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [ prometheus_client bitcoinlib riprova ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bitcoind-monitor.py $out/bin/
-+
-+    mkdir -p $out/share/${pname}
-+    cp -r dashboard README.md $out/share/${pname}/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Prometheus exporter for Bitcoin Core nodes";
-+    homepage = "https://github.com/jvstein/bitcoin-prometheus-exporter";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mmilata ];
-+    platforms = platforms.all;
++    environment = {
++      BITCOIN_RPC_USER = cfg.rpcUser;
++      BITCOIN_RPC_SCHEME = cfg.rpcScheme;
++      BITCOIN_RPC_HOST = cfg.rpcHost;
++      BITCOIN_RPC_PORT = toString cfg.rpcPort;
++      METRICS_ADDR = cfg.listenAddress;
++      METRICS_PORT = toString cfg.port;
++      REFRESH_SECONDS = toString cfg.refreshSeconds;
++    } // cfg.extraEnv;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d49a2ec7f70..ce99161e3450 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18863,6 +18863,7 @@ in
-   prometheus-aws-s3-exporter = callPackage ../servers/monitoring/prometheus/aws-s3-exporter.nix { };
-   prometheus-bind-exporter = callPackage ../servers/monitoring/prometheus/bind-exporter.nix { };
-   prometheus-bird-exporter = callPackage ../servers/monitoring/prometheus/bird-exporter.nix { };
-+  prometheus-bitcoin-exporter = callPackage ../servers/monitoring/prometheus/bitcoin-exporter.nix { };
-   prometheus-blackbox-exporter = callPackage ../servers/monitoring/prometheus/blackbox-exporter.nix { };
-   prometheus-collectd-exporter = callPackage ../servers/monitoring/prometheus/collectd-exporter.nix { };
-   prometheus-consul-exporter = callPackage ../servers/monitoring/prometheus/consul-exporter.nix { };
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index c32cd341e5e5..b921090f5272 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -136,6 +136,24 @@ let
+       '';
+     };
+ 
++    bitcoin = {
++      exporterConfig = {
++        enable = true;
++        rpcUser = "bitcoinrpc";
++        rpcPasswordFile = pkgs.writeText "password" "hunter2";
++      };
++      metricProvider = {
++        services.bitcoind.default.enable = true;
++        services.bitcoind.default.rpc.users.bitcoinrpc.passwordHMAC = "e8fe33f797e698ac258c16c8d7aadfbe$872bdb8f4d787367c26bcfd75e6c23c4f19d44a69f5d1ad329e5adf3f82710f7";
++      };
++      exporterTest = ''
++        wait_for_unit("prometheus-bitcoin-exporter.service")
++        wait_for_unit("bitcoind-default.service")
++        wait_for_open_port(9332)
++        succeed("curl -sSf http://localhost:9332/metrics | grep -q '^bitcoin_blocks '")
++      '';
++    };
++
+     blackbox = {
+       exporterConfig = {
+         enable = true;
