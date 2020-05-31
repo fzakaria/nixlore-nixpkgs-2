@@ -1,31 +1,20 @@
-From: "GTrunsec" <gtrunsec@hardenedlinux.org>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia: fix missing LDlib lapack
-Date: Sun, 31 May 2020 21:46:07 +0000
-Message-ID: <89270.patch.ce5d2286770b@nixpkgs.nixlore.dev>
-In-Reply-To: <89270@nixpkgs.nixlore.dev>
-References: <89270@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule: vendoring doesn't copy C sources
+Date: Sun, 31 May 2020 21:53:18 +0000
+Message-ID: <89128.c636535710@nixpkgs.nixlore.dev>
+In-Reply-To: <89128@nixpkgs.nixlore.dev>
+References: <89128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270/commits/ce5d2286770b91f252d2ea42ed09ca90f24f4767
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89128#issuecomment-636535710
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.3.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Honestly this is never going to work. The upstream go issue is
+https://github.com/golang/go/issues/26366
+but in short, go is stripping the c code semi intentionally and you really shouldn't be distributing c via go :)
+If you look in the tree there are multiple cases where c code had to manually be copied into the vendor folder.
 
-diff --git a/pkgs/development/compilers/julia/1.3.nix b/pkgs/development/compilers/julia/1.3.nix
-index b67a78b4a5ab..15694734d487 100644
---- a/pkgs/development/compilers/julia/1.3.nix
-+++ b/pkgs/development/compilers/julia/1.3.nix
-@@ -114,7 +114,7 @@ stdenv.mkDerivation rec {
- 
-   LD_LIBRARY_PATH = makeLibraryPath [
-     arpack fftw fftwSinglePrec gmp libgit2 mpfr blas openlibm
--    openspecfun pcre2
-+    openspecfun pcre2 lapack
-   ];
- 
-   enableParallelBuilding = true;
+@betawaffle The simplest solution if you're using your own source code is to make a vendor folder with the correct source, then set ```vendorSha256 = null;``` in your nix derivation. Alternatively, manually constructing the vendor directory within nix may also solve your problem.
