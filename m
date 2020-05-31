@@ -1,17 +1,31 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: don't use generated luasocket
-Date: Sun, 31 May 2020 05:25:00 +0000
-Message-ID: <89145.c636424362@nixpkgs.nixlore.dev>
-In-Reply-To: <89145@nixpkgs.nixlore.dev>
-References: <89145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.10.8 -> 13.0.3
+Date: Sun, 31 May 2020 05:29:26 +0000
+Message-ID: <89239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89145#issuecomment-636424362
-X-GitHub-Login: cript0nauta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89239
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently mpv won't use samba anymore: https://github.com/mpv-player/mpv/commit/3b8b7cb9d481828953f105f92bacc07a3cb2f332. This commit is in master but not released yet. This means the issue I reported will go away in the next mpv version.
+###### Things done
 
-I still want to know why this happens so I'll keep investigating. But at least I know in a few weeks (based on mpv's relased cycle) I won't be experiencing this bug and there won't be a duplicated luasocket package in nixpkgs!
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @petabyteboy @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89239
+base-commit: b64205d164acb49cc85cb069fdbfbe1f1c3eacae
