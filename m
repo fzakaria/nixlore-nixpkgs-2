@@ -1,33 +1,36 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: =?utf-8?q?Mat=C3=ADas_Lang?= <matiasl@infobytesec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpvScripts.simple-mpv-webui: init at 1.0.0
-Date: Sun, 31 May 2020 19:51:43 +0000
-Message-ID: <89262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpv: disable samba support by default
+Date: Sun, 31 May 2020 19:51:44 +0000
+Message-ID: <89262.patch.164985ab68e3@nixpkgs.nixlore.dev>
+In-Reply-To: <89262@nixpkgs.nixlore.dev>
+References: <89262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262/commits/164985ab68e3a10b75c58dd00bd325f8f219025d
 X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+samba support will be dropped in mpv upstream in its next release (see
+https://github.com/mpv-player/mpv/commit/3b8b7cb9d481828953f105f92bacc07a3cb2f332).
+Also, using it triggered segmentation faults when using luasocket.
 
-Adding the simple-mpv-webui mpv plugin and fix #88584
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Closes #88584
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89262
-base-commit: 029a5de08390bb03c3f44230b064fd1850c6658a
+ pkgs/applications/video/mpv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 9cb39d681401..ff837756e3db 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -39,7 +39,7 @@
+ , libpngSupport      ? true,           libpng        ? null
+ , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ , rubberbandSupport  ? stdenv.isLinux, rubberband    ? null
+-, sambaSupport       ? stdenv.isLinux, samba         ? null
++, sambaSupport       ? false,          samba         ? null
+ , screenSaverSupport ? true,           libXScrnSaver ? null
+ , sdl2Support        ? true,           SDL2          ? null
+ , sndioSupport       ? true,           sndio         ? null
