@@ -1,37 +1,32 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "jakobrs" <jakobrs100@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: correct spelling
-Date: Sun, 31 May 2020 06:43:44 +0000
-Message-ID: <89240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: correct spelling
+Date: Sun, 31 May 2020 06:43:45 +0000
+Message-ID: <89240.patch.3052b4eafba0@nixpkgs.nixlore.dev>
+In-Reply-To: <89240@nixpkgs.nixlore.dev>
+References: <89240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89240/commits/3052b4eafba0a69764bae24c8ad8e250fa1acfae
 X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 formally -> formerly
-
-###### Motivation for this change
-
-It's a spelling error.
-
-###### Things done
-
-I can't imagine this is going to break anything, but I'll try to build the manual soon myself.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89240
-base-commit: 2d689dca07125a43b74b8c3d7db1fb971249add1
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index f89e5d544b22..43b5fcfa8fae 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -114,7 +114,7 @@ in {
+         Specifies the action to be done to / on the guests when the host boots.
+         The "start" option starts all guests that were running prior to shutdown
+         regardless of their autostart settings. The "ignore" option will not
+-        start the formally running guest on boot. However, any guest marked as
++        start the formerly running guest on boot. However, any guest marked as
+         autostart will still be automatically started by libvirtd.
+       '';
+     };
