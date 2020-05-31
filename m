@@ -1,44 +1,19 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.opentimestamps: relax bitcoinlib dependency
-Date: Sun, 31 May 2020 11:40:34 +0000
-Message-ID: <89247.patch.e1f4e114d5ec@nixpkgs.nixlore.dev>
-In-Reply-To: <89247@nixpkgs.nixlore.dev>
-References: <89247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: install literate files
+Date: Sun, 31 May 2020 11:41:46 +0000
+Message-ID: <89245.c636459679@nixpkgs.nixlore.dev>
+In-Reply-To: <89245@nixpkgs.nixlore.dev>
+References: <89245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89247/commits/e1f4e114d5ecff7e224764ecf64d49ecc8fb610f
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89245#issuecomment-636459679
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream: https://github.com/opentimestamps/python-opentimestamps/pull/43
----
- .../python-modules/opentimestamps/default.nix          | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> > Would it be better to manually list the different extensions for literate agda files (`.lagda.org`, `.lagda.md`, and `.lagda.rst`) rather than using `.lagda.*`?
+> 
+> How about having an option for a list of extension to search for, and append that to a conservative whitelist? As example value, you can then give `.lagda.*`.
 
-diff --git a/pkgs/development/python-modules/opentimestamps/default.nix b/pkgs/development/python-modules/opentimestamps/default.nix
-index e9dce6b23222..f132614d1ca0 100644
---- a/pkgs/development/python-modules/opentimestamps/default.nix
-+++ b/pkgs/development/python-modules/opentimestamps/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
-+{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, isPy3k
- , bitcoinlib, GitPython, pysha3, git }:
- 
- buildPythonPackage rec {
-@@ -15,6 +15,14 @@ buildPythonPackage rec {
-     sha256 = "0c45ij8absfgwizq6dfgg81siq3y8605sgg184vazp292w8nqmqr";
-   };
- 
-+  patches = [
-+    # build against bitcoinlib-0.11
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/opentimestamps/python-opentimestamps/pull/43.patch";
-+      sha256 = "0bxzk4pzpqk7zrk2x7vn2bj2n3pc5whf8ijbd225s6674q450zbg";
-+    })
-+  ];
-+
-   # Remove a failing test which expects the test source file to reside in the
-   # project's Git repo
-   postPatch = ''
+There are already quite a few options and I think the list I have put in now should cover everything for now
