@@ -1,37 +1,39 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efivar: fix Could not parse device path: Invalid Argument
-Date: Sun, 31 May 2020 14:31:59 +0000
-Message-ID: <89251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efivar: fix Could not parse device path: Invalid Argument
+Date: Sun, 31 May 2020 14:32:00 +0000
+Message-ID: <89251.patch.177e04e3c4a9@nixpkgs.nixlore.dev>
+In-Reply-To: <89251@nixpkgs.nixlore.dev>
+References: <89251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89251/commits/177e04e3c4a9283845842d0236ecdcf6ee02dcdd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Running `efibootmgr -v` is broken on unstable as efibootmgr returns `Could not parse device path: Invalid Argument.`
-
-Upstream issue: https://github.com/rhboot/efibootmgr/issues/133
-
-Fixed by 2 additional patches to efivar.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89251
-base-commit: b19590a880204daac307dabe959fb984f5255a31
+ pkgs/tools/system/efivar/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
+index 71389af7423e..ea0ed8afcfd0 100644
+--- a/pkgs/tools/system/efivar/default.nix
++++ b/pkgs/tools/system/efivar/default.nix
+@@ -28,6 +28,16 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/rhboot/efivar/commit/c3c553db85ff10890209d0fe48fb4856ad68e4e0.patch";
+       sha256 = "0lc38npydp069nlcga25wzzm204ww9l6mpjfn6wmhdfhn0pgjwky";
+     })
++    (fetchurl {
++      name = "remove_unused_variable.patch";
++      url = "https://github.com/rhboot/efivar/commit/fdb803402fb32fa6d020bac57a40c7efe4aabb7d.patch";
++      sha256 = "1xhy8v8ff9lyxb830n9hci2fbh7rfps6rwsqrjh4lw7316gwllsd";
++    })
++    (fetchurl {
++      name = "check_string_termination.patch";
++      url = "https://github.com/rhboot/efivar/commit/4e04afc2df9bbc26e5ab524b53a6f4f1e61d7c9e.patch";
++      sha256 = "1ajj11wwsvamfspq4naanvw08h63gr0g71q0dfbrrywrhc0jlmdw";
++    })
+   ];
+   # We have no LTO here since commit 22284b07.
+   postPatch = if stdenv.isi686 then "sed '/^OPTIMIZE /s/-flto//' -i Make.defaults" else null;
