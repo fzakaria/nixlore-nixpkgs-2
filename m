@@ -1,24 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] intel-media-sdk: remove samples
-Date: Sun, 31 May 2020 17:15:47 +0000
-Message-ID: <89223.rc432966343@nixpkgs.nixlore.dev>
-In-Reply-To: <89223.rc432877454@nixpkgs.nixlore.dev>
-References: <89223@nixpkgs.nixlore.dev> <89223.rc432877454@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 17:25:41 +0000
+Message-ID: <89223.c636501623@nixpkgs.nixlore.dev>
+In-Reply-To: <89223@nixpkgs.nixlore.dev>
+References: <89223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432966343
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#issuecomment-636501623
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-> @@ -1,6 +1,6 @@
-> -{ stdenv, fetchurl, autoPatchelfHook, cmake, pkgconfig, libdrm, libpciaccess
-> -, libva , libX11, libXau, libXdmcp, libpthreadstubs
-> -}:
-> +{ stdenv, fetchurl, cmake, pkgconfig, gtest, libdrm, libpciaccess, libva
-> +, libX11 , libXau, libXdmcp, libpthreadstubs
-> +, doCheck ? true }:
-
-Thanks, I have now set `doCheck = true` back again.
+@GrahamcOfBorg build ffmpeg-full
