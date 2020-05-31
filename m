@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] intel-media-sdk: remove samples
-Date: Sun, 31 May 2020 05:51:11 +0000
-Message-ID: <89223.rc432912548@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 05:56:11 +0000
+Message-ID: <89223.rc432912810@nixpkgs.nixlore.dev>
 In-Reply-To: <89223.rc432877454@nixpkgs.nixlore.dev>
 References: <89223@nixpkgs.nixlore.dev> <89223.rc432877454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432912548
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432912810
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, libX11 , libXau, libXdmcp, libpthreadstubs
 > +, doCheck ? true }:
 
-Hmm, so now I see you don't want to enable the tests by default? Why not?
+I wasn't aware of `config.doCheckByDefault` until today. If there is a configuration, I think it's best to respect it.
