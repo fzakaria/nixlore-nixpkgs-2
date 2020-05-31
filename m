@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperfine: install man and shell completion
-Date: Sun, 31 May 2020 14:53:10 +0000
-Message-ID: <89225.merged.1590936790@nixpkgs.nixlore.dev>
-In-Reply-To: <89225@nixpkgs.nixlore.dev>
-References: <89225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: 3.0.1 -> 3.0.2
+Date: Sun, 31 May 2020 14:53:32 +0000
+Message-ID: <89229.merged.1590936812@nixpkgs.nixlore.dev>
+In-Reply-To: <89229@nixpkgs.nixlore.dev>
+References: <89229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89229
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aecb84807a6683549a15299db20253ac40681e6.
+Merged into master as 8a73ac0f342e6fadd5cd2bb8d3cc8c778caf6958.
