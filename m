@@ -1,33 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipenv: 2018.11.26 -> 2020.5.28
-Date: Sun, 31 May 2020 09:01:49 +0000
-Message-ID: <89164.rc432925678@nixpkgs.nixlore.dev>
-In-Reply-To: <89164.rc432925561@nixpkgs.nixlore.dev>
-References: <89164@nixpkgs.nixlore.dev> <89164.rc432925561@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2020 09:02:58 +0000
+Message-ID: <89164.c636442919@nixpkgs.nixlore.dev>
+In-Reply-To: <89164@nixpkgs.nixlore.dev>
+References: <89164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89164#discussion_r432925678
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89164#issuecomment-636442919
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
-> @@ -14,29 +14,28 @@ let
-> [...]
->    };
->  
->    LC_ALL = "en_US.UTF-8";
->  
->    postPatch = ''
->      # pipenv invokes python in a subprocess to create a virtualenv
-> +    # and to call setup.py
->      # it uses sys.executable which will point in our case to a python that
-
-Combining the two suggestions above:
-
-```suggestion
-    # pipenv invokes python in a subprocess to create a virtualenv
-    # and to call setup.py.
-    # It would use sys.executable, which in our case points to a python that
-```
+Are the issues resolved now?
