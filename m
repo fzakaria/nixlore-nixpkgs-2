@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Metrics job failure blocks nixpkgs-unstable
-Date: Sun, 31 May 2020 15:40:56 +0000
-Message-ID: <89152.closed.1590939656@nixpkgs.nixlore.dev>
-In-Reply-To: <89152@nixpkgs.nixlore.dev>
-References: <89152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.13 ->! 2.4.2
+Date: Sun, 31 May 2020 15:50:54 +0000
+Message-ID: <89198.c636489333@nixpkgs.nixlore.dev>
+In-Reply-To: <89198@nixpkgs.nixlore.dev>
+References: <89198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89152
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89198#issuecomment-636489333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/166
