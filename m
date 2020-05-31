@@ -1,54 +1,44 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.bitcoinlib: 0.9.0 -> 0.11.0
-Date: Sun, 31 May 2020 11:40:33 +0000
-Message-ID: <89247.patch.50bf5e5d8c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.opentimestamps: relax bitcoinlib dependency
+Date: Sun, 31 May 2020 11:40:34 +0000
+Message-ID: <89247.patch.e1f4e114d5ec@nixpkgs.nixlore.dev>
 In-Reply-To: <89247@nixpkgs.nixlore.dev>
 References: <89247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89247/commits/50bf5e5d8c4b426c54bcb67913371349b6d823e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89247/commits/e1f4e114d5ecff7e224764ecf64d49ecc8fb610f
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is python3-only now.
+Upstream: https://github.com/opentimestamps/python-opentimestamps/pull/43
 ---
- .../python-modules/bitcoinlib/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/opentimestamps/default.nix          | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bitcoinlib/default.nix b/pkgs/development/python-modules/bitcoinlib/default.nix
-index dd85789c59e0..71b032a34e49 100644
---- a/pkgs/development/python-modules/bitcoinlib/default.nix
-+++ b/pkgs/development/python-modules/bitcoinlib/default.nix
-@@ -1,15 +1,17 @@
--{ stdenv, lib, buildPythonPackage, fetchFromGitHub, openssl }:
-+{ stdenv, lib, buildPythonPackage, isPy3k, fetchFromGitHub, openssl }:
+diff --git a/pkgs/development/python-modules/opentimestamps/default.nix b/pkgs/development/python-modules/opentimestamps/default.nix
+index e9dce6b23222..f132614d1ca0 100644
+--- a/pkgs/development/python-modules/opentimestamps/default.nix
++++ b/pkgs/development/python-modules/opentimestamps/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
++{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, isPy3k
+ , bitcoinlib, GitPython, pysha3, git }:
  
- let ext = if stdenv.isDarwin then "dylib" else "so";
- in buildPythonPackage rec {
-   pname = "bitcoinlib";
--  version = "0.9.0";
-+  version = "0.11.0";
+ buildPythonPackage rec {
+@@ -15,6 +15,14 @@ buildPythonPackage rec {
+     sha256 = "0c45ij8absfgwizq6dfgg81siq3y8605sgg184vazp292w8nqmqr";
+   };
+ 
++  patches = [
++    # build against bitcoinlib-0.11
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/opentimestamps/python-opentimestamps/pull/43.patch";
++      sha256 = "0bxzk4pzpqk7zrk2x7vn2bj2n3pc5whf8ijbd225s6674q450zbg";
++    })
++  ];
 +
-+  disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner  = "petertodd";
--    rev    = "7a8a47ec6b722339de1d0a8144e55b400216f90f";
-     repo   = "python-bitcoinlib";
--    sha256 = "1s1jm2nid7ab7yiwlp1n2v3was9i4q76xmm07wvzpd2zvn5zb91z";
-+    rev    = "python-${pname}-v${version}";
-+    sha256 = "0pwypd966zzivb37fvg4l6yr7ihplqnr1jwz9zm3biip7x89bdzm";
-   };
- 
+   # Remove a failing test which expects the test source file to reside in the
+   # project's Git repo
    postPatch = ''
-@@ -21,7 +23,7 @@ in buildPythonPackage rec {
-   meta = {
-     homepage = src.meta.homepage;
-     description = "Easy interface to the Bitcoin data structures and protocol";
--    license = with lib.licenses; [ gpl3 ];
-+    license = with lib.licenses; [ lgpl3 ];
-     maintainers = with lib.maintainers; [ jb55 ];
-   };
- }
