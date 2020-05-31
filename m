@@ -1,31 +1,35 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuchess: 6.2.6 -> 6.2.7
-Date: Sun, 31 May 2020 17:28:01 +0000
-Message-ID: <89258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuchess: 6.2.6 -> 6.2.7
+Date: Sun, 31 May 2020 17:28:02 +0000
+Message-ID: <89258.patch.7c3ff4de9a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <89258@nixpkgs.nixlore.dev>
+References: <89258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89258/commits/7c3ff4de9a1e9b2a418d8325c84b8a3d2a2bcf42
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89258
-base-commit: 17b5c029759502b3a02bd4b2310c5bfef3f7c41c
+ pkgs/games/gnuchess/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gnuchess/default.nix b/pkgs/games/gnuchess/default.nix
+index 478da6dc32a1..a7b279334966 100644
+--- a/pkgs/games/gnuchess/default.nix
++++ b/pkgs/games/gnuchess/default.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="gnuchess";
+-    version="6.2.6";
++    version="6.2.7";
+     name="${baseName}-${version}";
+     url="mirror://gnu/chess/${name}.tar.gz";
+-    sha256="0kxhdv01ia91v2y0cmzbll391ns2vbmn65jjrv37h4s1srszh5yn";
++    sha256="0ilq4bfl0lwyzf11q7n2skydjhalfn3bgxhrp5hjxs5bc5d6fdp5";
+   };
+   buildInputs = [
+     flex
