@@ -1,35 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.cachix: dontCheck
-Date: Sun, 31 May 2020 21:57:15 +0000
-Message-ID: <89272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.cachix: dontCheck
+Date: Sun, 31 May 2020 21:57:16 +0000
+Message-ID: <89272.patch.a03e04834841@nixpkgs.nixlore.dev>
+In-Reply-To: <89272@nixpkgs.nixlore.dev>
+References: <89272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89272/commits/a03e04834841ec739004f7cac9b380415172d622
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I guess since it's a channel blocker, it can go to `master` instead of `haskell-updates`? cc: @cdepillabout
-
-Fixes https://github.com/NixOS/nixpkgs/issues/89255
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89272
-base-commit: 56a111cec16de2d01f8bd251718238fd420c91b0
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e231e7d6bcb9..fac090010873 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -137,6 +137,9 @@ self: super: {
+     then super.conduit-extra.overrideAttrs (drv: { __darwinAllowLocalNetworking = true; })
+     else super.conduit-extra;
+ 
++  # https://github.com/cachix/cachix/issues/308
++  cachix = dontCheck super.cachix;
++
+   # Fix Darwin build.
+   halive = if pkgs.stdenv.isDarwin
+     then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
