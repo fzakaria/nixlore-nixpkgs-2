@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopacked - init at 0.4.1
-Date: Sun, 31 May 2020 18:35:40 +0000
-Message-ID: <89177.rc432972481@nixpkgs.nixlore.dev>
-In-Reply-To: <89177.patch.7c7fc820777a@nixpkgs.nixlore.dev>
-References: <89177@nixpkgs.nixlore.dev> <89177.patch.7c7fc820777a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem: init at 2020-03-26
+Date: Sun, 31 May 2020 18:36:11 +0000
+Message-ID: <89192.c636510434@nixpkgs.nixlore.dev>
+In-Reply-To: <89192@nixpkgs.nixlore.dev>
+References: <89192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89177#discussion_r432972481
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89192#issuecomment-636510434
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gopacked/default.nix b/pkgs/applications/misc/gopacked/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "gopacked";
-> +  version = "0.4.1";
-> +
-> +  subPackages = [ ];
-
-What happens if you remove this?
+@doronbehar thanks for the review - updated!
