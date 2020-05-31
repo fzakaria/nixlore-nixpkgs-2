@@ -1,38 +1,63 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lxqt.lxqt-qtplugin: 0.15.0 -> 0.15.1
-Date: Sun, 31 May 2020 19:53:08 +0000
-Message-ID: <89263.patch.e238cf45171a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lxqt.lxqt-qtplugin: sort dependencies
+Date: Sun, 31 May 2020 19:53:09 +0000
+Message-ID: <89263.patch.146d626d529c@nixpkgs.nixlore.dev>
 In-Reply-To: <89263@nixpkgs.nixlore.dev>
 References: <89263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89263/commits/e238cf45171a960be516839413d00414613f9a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89263/commits/146d626d529c480b6b682ff4e3f4bf65e6ad3f84
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 22 ++++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-index 02a43b4a8c17..863ac1ab5c23 100644
+index 863ac1ab5c23..7bdd628f4589 100644
 --- a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
 +++ b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-@@ -15,13 +15,13 @@
+@@ -2,15 +2,15 @@
+ , mkDerivation
+ , fetchFromGitHub
+ , cmake
+-, lxqt-build-tools
+-, qtbase
+-, qtx11extras
+-, qttools
+-, qtsvg
+ , libdbusmenu
+-, libqtxdg
+ , libfm-qt
++, libqtxdg
++, lxqt-build-tools
+ , lxqtUpdateScript
++, qtbase
++, qtsvg
++, qttools
++, qtx11extras
+ }:
  
  mkDerivation rec {
-   pname = "lxqt-qtplugin";
--  version = "0.15.0";
-+  version = "0.15.1";
+@@ -30,13 +30,13 @@ mkDerivation rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = pname;
-     rev = version;
--    sha256 = "17x5jr78rbsf4pbvc4y3wwkpvsmynzkxy2ifvwhqyc2gmjspp8il";
-+    sha256 = "0if01bdhz8ph4k1mwvjjjw0fw6mxzprgz17ap23xbsdr009hxdf0";
-   };
+   buildInputs = [
+-    qtbase
+-    qtx11extras
+-    qttools
+-    qtsvg
+     libdbusmenu
+-    libqtxdg
+     libfm-qt
++    libqtxdg
++    qtbase
++    qtsvg
++    qttools
++    qtx11extras
+   ];
  
-   nativeBuildInputs = [
+   postPatch = ''
