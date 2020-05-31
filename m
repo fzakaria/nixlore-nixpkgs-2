@@ -1,30 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: add missing tools
-Date: Sun, 31 May 2020 15:53:15 +0000
-Message-ID: <89195.r421506564@nixpkgs.nixlore.dev>
-In-Reply-To: <89195@nixpkgs.nixlore.dev>
-References: <89195@nixpkgs.nixlore.dev>
+Subject: Re: phpExtensions.mysqlnd: compression not supported
+Date: Sun, 31 May 2020 16:18:45 +0000
+Message-ID: <89226.c636492927@nixpkgs.nixlore.dev>
+In-Reply-To: <89226@nixpkgs.nixlore.dev>
+References: <89226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89195#pullrequestreview-421506564
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89226#issuecomment-636492927
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing for me like this:
+Not supported gzip compression and OpenSSL signatures on phar package
 ```
-diffoscope> =================================== FAILURES ===================================
-diffoscope> _________________________________ test_content _________________________________
-diffoscope> differences = [<Difference dir -- dir [<Difference stat {} -- stat {} []>, <Difference text -- text [<Difference stat {} -- stat {} []>]>, <Difference stat {} -- stat {} []>]>]
-diffoscope>     def test_content(differences):
-diffoscope>         assert differences[0].source1 == 'dir'
-diffoscope> >       assert differences[0].details[0].source1 == 'text'
-diffoscope> E       AssertionError: assert 'stat {}' == 'text'
-diffoscope> E         - stat {}
-diffoscope> E         + text
-diffoscope> tests/comparators/test_directory.py:71: AssertionError
-diffoscope> ============= 1 failed, 344 passed, 98 skipped in 83.97s (0:01:23) =============
-diffoscope> builder for '/nix/store/7gnvgnbj2qs3k2792x69k9fss6f4jv2i-diffoscope-144.drv' failed with exit code 1
+phar version
+PHP Version:               7.4.6
+phar.phar version:         $Id: 341e5f3465f7f0cabb2fbde9d0551527ec7e8da3 $
+Phar EXT version:          7.4.6
+Phar API version:          1.1.1
+Phar-based phar archives:  enabled
+Tar-based phar archives:   enabled
+ZIP-based phar archives:   enabled
+gzip compression:          disabled
+bzip2 compression:         disabled
+supported signatures:      MD5, SHA-1, SHA-256, SHA-512
+```
+before update
+```
+PHP Version:               7.4.6
+phar.phar version:         $Id: 341e5f3465f7f0cabb2fbde9d0551527ec7e8da3 $
+Phar EXT version:          7.4.6
+Phar API version:          1.1.1
+Phar-based phar archives:  enabled
+Tar-based phar archives:   enabled
+ZIP-based phar archives:   enabled
+gzip compression:          enabled
+bzip2 compression:         disabled
+supported signatures:      MD5, SHA-1, SHA-256, SHA-512, OpenSSL
 
 ```
