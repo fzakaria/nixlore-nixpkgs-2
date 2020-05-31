@@ -1,20 +1,37 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: vendoring doesn't copy C sources
-Date: Sun, 31 May 2020 21:53:18 +0000
-Message-ID: <89128.c636535710@nixpkgs.nixlore.dev>
-In-Reply-To: <89128@nixpkgs.nixlore.dev>
-References: <89128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eliot-tree: init at 19.0.1
+Date: Sun, 31 May 2020 21:56:38 +0000
+Message-ID: <89271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89128#issuecomment-636535710
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89271
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly this is never going to work. The upstream go issue is
-https://github.com/golang/go/issues/26366
-but in short, go is stripping the c code semi intentionally and you really shouldn't be distributing c via go :)
-If you look in the tree there are multiple cases where c code had to manually be copied into the vendor folder.
+dependencies:
 
-@betawaffle The simplest solution if you're using your own source code is to make a vendor folder with the correct source, then set ```vendorSha256 = null;``` in your nix derivation. Alternatively, manually constructing the vendor directory within nix may also solve your problem.
+* eliot: init at 1.12.0
+
+###### Motivation for this change
+
+[eliot-tree](https://github.com/jonathanj/eliottree) is a command line tool for formatting JSON log messages produced by the [eliot](https://github.com/itamarst/eliot) logging library for Python. Also adds eliot itself.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89271
+base-commit: 6e4d33a0019282c1d3c1bcd5c2fb2a0dba43bb46
