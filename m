@@ -1,31 +1,82 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "Patrick Winter" <patrickwinter@posteo.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
-Date: Sun, 31 May 2020 13:10:03 +0000
-Message-ID: <89248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.pytest-factoryboy: init at 2.0.3
+Date: Sun, 31 May 2020 13:10:04 +0000
+Message-ID: <89248.patch.ca175376602b@nixpkgs.nixlore.dev>
+In-Reply-To: <89248@nixpkgs.nixlore.dev>
+References: <89248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248/commits/ca175376602b0a24a8d921ac29ec830235166877
 X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89248
-base-commit: 09da70f1f47d9b24c0a7b6a441739c2bb533d12f
+ .../pytest-factoryboy/default.nix             | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-factoryboy/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+new file mode 100644
+index 000000000000..44a59730146c
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv
++, fetchFromGitHub
++, buildPythonPackage
++, pytestCheckHook
++, pytest
++, inflection
++, factory_boy
++, pytestcache
++, pytestcov
++, pytestpep8
++, mock
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-factoryboy";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "pytest-dev";
++    repo = "pytest-factoryboy";
++    rev = version;
++    sha256 = "0m1snyybq2k51khlydhisq300vzys897vdbsicph628iran950hn";
++  };
++
++  propagatedBuildInputs = [ factory_boy inflection pytest ];
++
++  # The project uses tox, which we can't. So we simply run pytest manually.
++  checkInputs = [
++    mock
++    pytestCheckHook
++    pytestcache
++    pytestcov
++    pytestpep8
++  ];
++  pytestFlagsArray = [ "--ignore=docs" ];
++
++  meta = with stdenv.lib; {
++    description = "Integration of factory_boy into the pytest runner.";
++    homepage = "https://pytest-factoryboy.readthedocs.io/en/latest/";
++    maintainers = with maintainers; [ winpat ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b772561929c..885622b9be95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1343,6 +1343,8 @@ in {
+ 
+   pytest-env = callPackage ../development/python-modules/pytest-env { };
+ 
++  pytest-factoryboy = callPackage ../development/python-modules/pytest-factoryboy { };
++
+   pytest-flask = callPackage ../development/python-modules/pytest-flask { };
+ 
+   pytest-mypy = callPackage ../development/python-modules/pytest-mypy { };
