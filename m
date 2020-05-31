@@ -1,25 +1,24 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: Expose PHP expressions used so it can easily be accessed for configs
-Date: Sun, 31 May 2020 14:09:12 +0000
-Message-ID: <89224.rc432951012@nixpkgs.nixlore.dev>
-In-Reply-To: <89224.patch.a4bf2cc16660@nixpkgs.nixlore.dev>
-References: <89224@nixpkgs.nixlore.dev> <89224.patch.a4bf2cc16660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-media-sdk: remove samples
+Date: Sun, 31 May 2020 14:10:23 +0000
+Message-ID: <89223.rc432951116@nixpkgs.nixlore.dev>
+In-Reply-To: <89223.rc432877454@nixpkgs.nixlore.dev>
+References: <89223@nixpkgs.nixlore.dev> <89223.rc432877454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89224#discussion_r432951012
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432951116
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/unit-php.nix b/nixos/tests/web-servers/unit-php.nix
-> @@ -23,7 +23,10 @@ in {
->                "user": "testuser",
->                "group": "testgroup",
->                "root": "${testdir}/www",
-> -              "index": "info.php"
-> +              "index": "info.php",
-> +              "options": {
-> +                "file": "${pkgs.unit.usedPhp74}/lib/php.ini"
+> diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, fetchurl, autoPatchelfHook, cmake, pkgconfig, libdrm, libpciaccess
+> -, libva , libX11, libXau, libXdmcp, libpthreadstubs
+> -}:
+> +{ stdenv, fetchurl, cmake, pkgconfig, gtest, libdrm, libpciaccess, libva
+> +, libX11 , libXau, libXdmcp, libpthreadstubs
+> +, doCheck ? true }:
 
-You can reference the ini file with the `phpIni` attribute, which should be more future proof.
+If there's not a specific reason not to, derivations should always run unit tests, as it facilitates spotting errors during version bumps. When someone wants to bump the package, and tests suddenly fail, most likely getting the tests back to work requires editing the derivation anyhow, so we should just set `doCheck = true;` here.
