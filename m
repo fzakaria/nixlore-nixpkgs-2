@@ -1,35 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpeg: default to ffmpeg_4
-Date: Sun, 31 May 2020 19:57:17 +0000
-Message-ID: <89264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpeg: default to ffmpeg_4
+Date: Sun, 31 May 2020 19:57:18 +0000
+Message-ID: <89264.patch.5bfd3b1062f3@nixpkgs.nixlore.dev>
+In-Reply-To: <89264@nixpkgs.nixlore.dev>
+References: <89264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89264/commits/5bfd3b1062f340207e190161e137513dc88b7b1d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Libraries without a version suffix should point to their latest version upstream! See https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026
-
-This PR intends to make `ffmpeg` point to `ffmpeg4`. To make the review easier, I renamed the inputs where necessary for all derivations that used `ffmpeg` (without a version suffix) and as seen by the PR's labels, ofborg didn't detect any paths changed, besides of course `ffmpeg` itself.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89264
-base-commit: 77d893eea3a5dcc035b92123be44aae82b5014c8
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc405432704d..62bb035e4f34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11707,7 +11707,9 @@ in
+   # Aliases
+   ffmpeg_2 = ffmpeg_2_8;
+   ffmpeg_3 = ffmpeg_3_4;
+-  ffmpeg = ffmpeg_3;
++  # Please make sure this is updated to the latest version on the next major
++  # update to ffmpeg
++  ffmpeg = ffmpeg_4;
+ 
+   ffmpeg-full = callPackage ../development/libraries/ffmpeg-full {
+     ffmpeg = ffmpeg_4;
