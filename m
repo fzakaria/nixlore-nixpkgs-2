@@ -1,72 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: don't reference gcc in binaries from /share and other locations
-Date: Sun, 31 May 2020 20:42:35 +0000
-Message-ID: <89265.patch.c59e8d3fb305@nixpkgs.nixlore.dev>
-In-Reply-To: <89265@nixpkgs.nixlore.dev>
-References: <89265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
+Date: Sun, 31 May 2020 20:47:52 +0000
+Message-ID: <89266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89265/commits/c59e8d3fb305aabe5c4a532f04a05ecb4b4d3bd2
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/hplip/3.18.5.nix  |  5 +++++
- pkgs/misc/drivers/hplip/default.nix | 10 +++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/drivers/hplip/3.18.5.nix b/pkgs/misc/drivers/hplip/3.18.5.nix
-index 80cd39b92334..f9064720fb64 100644
---- a/pkgs/misc/drivers/hplip/3.18.5.nix
-+++ b/pkgs/misc/drivers/hplip/3.18.5.nix
-@@ -199,6 +199,11 @@ python2Packages.buildPythonApplication {
-     done
-   '';
- 
-+  # There are some binaries there, which reference gcc-unwrapped otherwise.
-+  stripDebugList = [
-+    "share/hplip"
-+  ];
-+
-   postFixup = ''
-     substituteInPlace $out/etc/hp/hplip.conf --replace /usr $out
-     # Patch udev rules:
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index b1853e28589c..7c9eb35b9af4 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -4,6 +4,8 @@
- , dbus, file, ghostscript, usbutils
- , net-snmp, openssl, perl, nettools
- , bash, coreutils, utillinux
-+# To remove references to gcc-unwrapped
-+, removeReferencesTo
- , withQt5 ? true
- , withPlugin ? false
- , withStaticPPDInstall ? false
-@@ -65,7 +67,7 @@ python3Packages.buildPythonApplication {
-     zlib
-   ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig removeReferencesTo ];
- 
-   pythonPath = with python3Packages; [
-     dbus
-@@ -216,8 +218,14 @@ python3Packages.buildPythonApplication {
-       --replace /usr/bin/nohup "" \
-       --replace {,${utillinux}/bin/}logger \
-       --replace {/usr,$out}/bin
-+    remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/lib/*.so)
-   '';
- 
-+  # There are some binaries there, which reference gcc-unwrapped otherwise.
-+  stripDebugList = [
-+    "share/hplip" "lib/cups/backend" "lib/cups/filter" "lib/python3.7/site-packages" "lib/sane"
-+  ];
-+
-   meta = with stdenv.lib; {
-     description = "Print, scan and fax HP drivers for Linux";
-     homepage = "https://developers.hp.com/hp-linux-imaging-and-printing";
+###### Motivation for this change
+`HAVE_ZLIB` has to be defined in `mysqlnd.h` for compression support to be turned on, but the `configure` script doesn't actually define it even when `zlib` is available.
+
+Fixes #89226.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89266
+base-commit: f53752834a3bfbf85554cf8ba850739fc93af133
