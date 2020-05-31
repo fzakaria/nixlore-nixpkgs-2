@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxqt.lxqt-qtplugin: 0.15.0 -> 0.15.1
-Date: Sun, 31 May 2020 19:53:07 +0000
-Message-ID: <89263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxqt.lxqt-qtplugin: 0.15.0 -> 0.15.1
+Date: Sun, 31 May 2020 19:53:08 +0000
+Message-ID: <89263.patch.e238cf45171a@nixpkgs.nixlore.dev>
+In-Reply-To: <89263@nixpkgs.nixlore.dev>
+References: <89263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89263/commits/e238cf45171a960be516839413d00414613f9a19
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.15.1](https://github.com/lxqt/lxqt-qtplugin/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89263
-base-commit: 5e898d1cb86ef524e1000de7732ecccc4a616b2d
+ pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+index 02a43b4a8c17..863ac1ab5c23 100644
+--- a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+@@ -15,13 +15,13 @@
+ 
+ mkDerivation rec {
+   pname = "lxqt-qtplugin";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = pname;
+     rev = version;
+-    sha256 = "17x5jr78rbsf4pbvc4y3wwkpvsmynzkxy2ifvwhqyc2gmjspp8il";
++    sha256 = "0if01bdhz8ph4k1mwvjjjw0fw6mxzprgz17ap23xbsdr009hxdf0";
+   };
+ 
+   nativeBuildInputs = [
