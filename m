@@ -1,35 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradio: 3.7.13.4 -> 3.7.14.0
-Date: Sun, 31 May 2020 09:01:12 +0000
-Message-ID: <89244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradio: 3.7.13.4 -> 3.7.14.0
+Date: Sun, 31 May 2020 09:01:13 +0000
+Message-ID: <89244.patch.93f30ea3168e@nixpkgs.nixlore.dev>
+In-Reply-To: <89244@nixpkgs.nixlore.dev>
+References: <89244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89244/commits/93f30ea3168ec34c87614369a5065de898155df3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/82263
-
-Update to a compatible version without introducing breaking changes that will brake packages. (Reduce the scope of https://github.com/NixOS/nixpkgs/pull/84401 ).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89244
-base-commit: 2defee2981107428aae547773ddcf2cab65d2c6f
+ pkgs/applications/radio/gnuradio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index 7863cf84fb12..dec968cd32d7 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -45,13 +45,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnuradio";
+-  version = "3.7.13.4";
++  version = "3.7.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gnuradio";
+     repo = "gnuradio";
+     rev = "v${version}";
+-    sha256 = "0ybfn2zfr9lc1bi3c794l4bzpj8y6vas9c4rbcj4nqlx0zf3p8fn";
++    sha256 = "1nh4f9dmygprlbqybd3j1byg9fsr6065n140mvc4b0v8qqygmhrc";
+     fetchSubmodules = true;
+   };
+ 
