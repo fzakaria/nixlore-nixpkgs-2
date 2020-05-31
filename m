@@ -1,17 +1,32 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cawbird: 1.0.5 -> 1.1.0
-Date: Sun, 31 May 2020 18:18:19 +0000
-Message-ID: <89259.c636507955@nixpkgs.nixlore.dev>
-In-Reply-To: <89259@nixpkgs.nixlore.dev>
-References: <89259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
+Date: Sun, 31 May 2020 18:22:16 +0000
+Message-ID: <89171.rc432971406@nixpkgs.nixlore.dev>
+In-Reply-To: <89171.patch.f0e9e1b3a2cb@nixpkgs.nixlore.dev>
+References: <89171@nixpkgs.nixlore.dev> <89171.patch.f0e9e1b3a2cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89259#issuecomment-636507955
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#discussion_r432971406
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> changes: https://github.com/IBBoard/cawbird/releases/tag/v1.1.0
+> diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
+> @@ -0,0 +1,75 @@
+> +{ stdenv, fetchgit, pkgconfig, libjack2, liblo, libGL, libX11, lv2, fftw }:
 
-Oh, I guess I should include a changelog link in future version bumps, sorry.
+Personal preferences that make future diffs easier to review:
+
+```suggestion
+{ stdenv
+, fetchgit
+, pkgconfig
+, libjack2
+, liblo
+, libGL
+, libX11
+, lv2
+, fftw
+}:
+```
