@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq: fix darwin build
-Date: Sun, 31 May 2020 17:14:28 +0000
-Message-ID: <89254.c636500186@nixpkgs.nixlore.dev>
-In-Reply-To: <89254@nixpkgs.nixlore.dev>
-References: <89254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-media-sdk: remove samples
+Date: Sun, 31 May 2020 17:15:47 +0000
+Message-ID: <89223.rc432966343@nixpkgs.nixlore.dev>
+In-Reply-To: <89223.rc432877454@nixpkgs.nixlore.dev>
+References: <89223@nixpkgs.nixlore.dev> <89223.rc432877454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89254#issuecomment-636500186
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89223#discussion_r432966343
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rabbitmq-server
+> diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, fetchurl, autoPatchelfHook, cmake, pkgconfig, libdrm, libpciaccess
+> -, libva , libX11, libXau, libXdmcp, libpthreadstubs
+> -}:
+> +{ stdenv, fetchurl, cmake, pkgconfig, gtest, libdrm, libpciaccess, libva
+> +, libX11 , libXau, libXdmcp, libpthreadstubs
+> +, doCheck ? true }:
+
+Thanks, I have now set `doCheck = true` back again.
