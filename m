@@ -1,35 +1,54 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
-Date: Sun, 31 May 2020 20:47:52 +0000
-Message-ID: <89266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php.extensions: Apply patches from the php source root by default
+Date: Sun, 31 May 2020 20:47:53 +0000
+Message-ID: <89266.patch.5db5b25c63f9@nixpkgs.nixlore.dev>
+In-Reply-To: <89266@nixpkgs.nixlore.dev>
+References: <89266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266/commits/5db5b25c63f920d49a8934107a8ddf97892684e9
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-`HAVE_ZLIB` has to be defined in `mysqlnd.h` for compression support to be turned on, but the `configure` script doesn't actually define it even when `zlib` is available.
-
-Fixes #89226.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89266
-base-commit: f53752834a3bfbf85554cf8ba850739fc93af133
+ pkgs/top-level/php-packages.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 82c68c2127d7..9ba2e21305a0 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -854,6 +854,9 @@ in
+       inherit configureFlags internalDeps buildInputs
+         zendExtension doCheck;
+ 
++      prePatch = "pushd ../..";
++      postPatch = "popd";
++
+       preConfigure = ''
+         nullglobRestore=$(shopt -p nullglob)
+         shopt -u nullglob   # To make ?-globbing work
+@@ -989,8 +992,8 @@ in
+         # included by all .c-files.
+         patches = [
+           (pkgs.writeText "mysqlnd_config.patch" ''
+-            --- a/mysqlnd.h
+-            +++ b/mysqlnd.h
++            --- a/ext/mysqlnd/mysqlnd.h
++            +++ b/ext/mysqlnd/mysqlnd.h
+             @@ -1,3 +1,6 @@
+             +#ifdef HAVE_CONFIG_H
+             +#include "config.h"
+@@ -1013,8 +1016,8 @@ in
+         # included after the ifdef...
+         patches = lib.optional (lib.versionOlder php.version "7.4") [
+           (pkgs.writeText "zend_file_cache_config.patch" ''
+-            --- a/zend_file_cache.c
+-            +++ b/zend_file_cache.c
++            --- a/ext/opcache/zend_file_cache.c
++            +++ b/ext/opcache/zend_file_cache.c
+             @@ -27,9 +27,9 @@
+              #include "ext/standard/md5.h"
+              #endif
