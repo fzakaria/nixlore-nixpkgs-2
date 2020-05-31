@@ -1,17 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 12.10.8 -> 13.0.3
-Date: Sun, 31 May 2020 12:08:29 +0000
-Message-ID: <89239.c636462438@nixpkgs.nixlore.dev>
-In-Reply-To: <89239@nixpkgs.nixlore.dev>
-References: <89239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: install literate files
+Date: Sun, 31 May 2020 12:10:02 +0000
+Message-ID: <89245.c636462617@nixpkgs.nixlore.dev>
+In-Reply-To: <89245@nixpkgs.nixlore.dev>
+References: <89245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89239#issuecomment-636462438
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89245#issuecomment-636462617
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, interesting.
+> There are already quite a few options and I think the list I have put in now should cover everything for now
 
-Ah, I see. Well, it's good to document it for future reference anyway, so I would still suggest adding the link or your own observation. :)
+It's just a hunch that it might be useful to leave this configurable. Sometimes a new markdown format pops up, and people start using it before these settings are adjusted. For example in Haskell it's annoying that literate programming in `*.md` is so poorly supported.
