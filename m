@@ -1,23 +1,37 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: install literate files
-Date: Sun, 31 May 2020 11:34:32 +0000
-Message-ID: <89245.rc432937692@nixpkgs.nixlore.dev>
-In-Reply-To: <89245.rc432937612@nixpkgs.nixlore.dev>
-References: <89245@nixpkgs.nixlore.dev> <89245.rc432937612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.bitcoinlib: 0.9.0 -> 0.11.0
+Date: Sun, 31 May 2020 11:40:32 +0000
+Message-ID: <89247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89245#discussion_r432937692
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89247
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-> @@ -59,7 +59,12 @@ let
->          installPhase = if installPhase != null then installPhase else ''
->            runHook preInstall
->            mkdir -p $out
-> -          find \( -name '*.agda' -or -name '*.agdai' -or -name '*.agda-lib' \) -exec cp -p --parents -t "$out" {} +
-> +          find \( -name '*.agda' \
+Switch to py3-only. Also changed the license which seems to be [LGPL3](https://github.com/petertodd/python-bitcoinlib/blob/master/LICENSE).
 
-sure
+###### Motivation for this change
+
+Trying to package [bitcoin-prometheus-exporter](https://github.com/jvstein/bitcoin-prometheus-exporter) which needs slightly newer version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @jb55
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89247
+base-commit: 1607e821ff226800dad176545eeee759edf87578
