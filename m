@@ -1,36 +1,27 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartmontools-db: 4883 -> 5033
-Date: Mon, 01 Jun 2020 23:55:48 +0000
-Message-ID: <89335.patch.ece733fe59e9@nixpkgs.nixlore.dev>
-In-Reply-To: <89335@nixpkgs.nixlore.dev>
-References: <89335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-neb: init
+Date: Mon, 01 Jun 2020 23:58:44 +0000
+Message-ID: <89327.rc433549455@nixpkgs.nixlore.dev>
+In-Reply-To: <89327.rc433544023@nixpkgs.nixlore.dev>
+References: <89327@nixpkgs.nixlore.dev> <89327.rc433544023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89335/commits/ece733fe59e9adfe47d8202853e69f532fe89072
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327#discussion_r433549455
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/smartmontools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/go-neb.nix b/nixos/modules/services/networking/go-neb.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    };
+> +
+> +    baseUrl = mkOption {
+> +      type = types.str;
+> +      description = "Public-facing endpoint that can receive webhooks.";
+> +    };
+> +
+> +    config = mkOption {
 
-diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
-index 034564949c93..f4941df8ebd3 100644
---- a/pkgs/tools/system/smartmontools/default.nix
-+++ b/pkgs/tools/system/smartmontools/default.nix
-@@ -4,11 +4,11 @@
- let
-   version = "7.1";
- 
--  dbrev = "5033";
-+  dbrev = "5062";
-   drivedbBranch = "RELEASE_7_0_DRIVEDB";
-   driverdb = fetchurl {
-     url    = "https://sourceforge.net/p/smartmontools/code/${dbrev}/tree/branches/${drivedbBranch}/smartmontools/drivedb.h?format=raw";
--    sha256 = "029j118lwiazn56vg6d3i7ayv73wrpv1fypw3ff4nd4hgs2mlcrg";
-+    sha256 = "0gggl55h9gq0z846ndhyd7xrpxh8lqfbidblx0598q2wlh9rvlww";
-     name   = "smartmontools-drivedb.h";
-   };
- 
+The only secret worth protecting would be `clients.*.AccessToken`. I'm not sure how I would keep that out of the nix store when the program does not support reading secrets from dedicated files.
