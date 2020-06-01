@@ -1,17 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] firmwareLinuxNonfree: 2020-01-22 -> 2020-05-19
-Date: Mon, 01 Jun 2020 19:31:32 +0000
-Message-ID: <89311.r422121484@nixpkgs.nixlore.dev>
-In-Reply-To: <89311@nixpkgs.nixlore.dev>
-References: <89311@nixpkgs.nixlore.dev>
+Subject: Re: git subcommands display uncolored output in all terminals under xfce
+Date: Mon, 01 Jun 2020 19:31:55 +0000
+Message-ID: <89315.c637059113@nixpkgs.nixlore.dev>
+In-Reply-To: <89315@nixpkgs.nixlore.dev>
+References: <89315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89311#pullrequestreview-422121484
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89315#issuecomment-637059113
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry, typed wrong. I meant:
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+```
+eval "$(dircolors)"
+```
+
+But that's irrelevant, because the issue is that you don't have any colors set on your terminal. What is your `$TERM`?
