@@ -1,46 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problematic behavior of `buildGoModule` in conjunction with `vendorSha256`
-Date: Mon, 01 Jun 2020 14:57:54 +0000
-Message-ID: <89310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] firmwareLinuxNonfree: 2020-01-22 -> 2020-05-19
+Date: Mon, 01 Jun 2020 15:05:57 +0000
+Message-ID: <89311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89310
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89311
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I figured that it may be better to move further discussion about the recent `buildGoModule`-changes (https://github.com/NixOS/nixpkgs/pull/86376#issuecomment-632759937) to a new issue.
+###### Motivation for this change
 
-I see the following problems with the switch to `-mod=vendor`:
+* Backport of https://github.com/NixOS/nixpkgs/pull/89307
+* Cherry pick of 46f2bf63a4d522cdad468dc872169103bf90a3fa
 
-* A lot of packages[1] now have to override dependencies using `overrideModAttrs`. In my opinion this is a serious regression since we now push the task of solving dependency problems to our package maintainers, previously the build-script was able to do this automatically.
+###### Things done
 
-* I also don't understand why those huge `vendor.patch`-files are needed, in that case I think that it's even easier to just use a generated `deps.nix`. To be fair, this seems to be only relevant for `documize-community` atm where I was able to remove it during the last update[2].
-
-I'd like to know why those hacks are even needed and discuss about better alternatives (AFAICS `modSha256` will be removed in the upcoming release and we now seem to prefer `buildGoModule` over `buildGoPackage`).
-
-Also relevant: #86282, #89128, #52469 & #84826
-
-**Notify folks who are probably interested/involved into this topic**
-
-cc @Mic92 @c00w @nlewo  @zimbatm @doronbehar @kalbasit @emilazy 
-
------
-
-[1] When grepping for `overrideModAttrs`, I found the following packages:
-  * `mautrix-whatsapp`
-  * `tailscale`
-  * `blockbook`
-  * `go-ethereum`
-  * `gobetween`
-  * `tinygo`
-  * `saml2aws`
-  * `hugo`
-  * `aerc`
-
-[2] 7857634d3feb4a98720630cb8ba232ea8b65930a
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89310
+GitHub: https://github.com/NixOS/nixpkgs/pull/89311
+base-commit: 4a2da013899d8f73d498a07d119b7ed3d7514151
