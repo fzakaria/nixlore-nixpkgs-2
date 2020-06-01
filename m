@@ -1,32 +1,42 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "YI" <uuuuuu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt-extras: 2019-10-21 -> 2020-06-01
-Date: Mon, 01 Jun 2020 07:47:49 +0000
-Message-ID: <89289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt-extras: 2019-10-21 -> 2020-06-01
+Date: Mon, 01 Jun 2020 07:47:50 +0000
+Message-ID: <89289.patch.dcd3a5ba8e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <89289@nixpkgs.nixlore.dev>
+References: <89289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89289/commits/dcd3a5ba8e7a8512fcb121c50e87092c6d4f0f8a
 X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update sbt-extras to use sbt 1.3.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89289
-base-commit: 5e8e887e0e8b3284c97c4c52309887f70c54be6d
+ .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+index 105012d1c8ff..968907c0d51b 100644
+--- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
++++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, which, curl, makeWrapper, jdk }:
+ 
+ let
+-  rev = "f0669e9b6745b65fae3ec58c2d6a2bef133db456";
+-  version = "2019-10-21";
++  rev = "fa06c268993aa72fc094dce06a71182827aad395";
++  version = "2020-06-01";
+ in
+ stdenv.mkDerivation {
+   name = "sbt-extras-${version}";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+     owner = "paulp";
+     repo = "sbt-extras";
+     inherit rev;
+-    sha256 = "1pc8l78qp51ixa26z0n1djwmazpxw1p4j4w4njil7ywxl9xvr92i";
++    sha256 = "0a4dxpvw21yi3pji1s31pp17xplmczn2f2yijn58an9m2angw83j";
+   };
+ 
+   dontBuild = true;
