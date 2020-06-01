@@ -1,33 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lucky-cli: 0.20.0 -> 0.21.0
-Date: Mon, 01 Jun 2020 12:27:19 +0000
-Message-ID: <89304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lucky-cli: 0.20.0 -> 0.21.0
+Date: Mon, 01 Jun 2020 12:27:20 +0000
+Message-ID: <89304.patch.7913a86e0cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <89304@nixpkgs.nixlore.dev>
+References: <89304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89304/commits/7913a86e0cb4bdf97c84b8909edb05e639573420
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update. Works here.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89304
-base-commit: 48fc7fce1ca8aef3d7ceb33716e71c901438f0d2
+ pkgs/development/web/lucky-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/lucky-cli/default.nix b/pkgs/development/web/lucky-cli/default.nix
+index 76f40de4ed13..f2f6ab0f35db 100644
+--- a/pkgs/development/web/lucky-cli/default.nix
++++ b/pkgs/development/web/lucky-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "lucky-cli";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "luckyframework";
+     repo = "lucky_cli";
+     rev = "v${version}";
+-    sha256 = "0n7fgnsivf39bkxpf7xgg9dqkam08axdn1j45wl1n0r4qmfkjs94";
++    sha256 = "0g0arf13brh6g0hynxs8bsp8jh3dd66rmf2d3qh2qjvk10101g0r";
+   };
+ 
+   # the integration tests will try to clone a remote repos
