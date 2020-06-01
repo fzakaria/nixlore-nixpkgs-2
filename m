@@ -1,31 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
-Date: Mon, 01 Jun 2020 17:39:57 +0000
-Message-ID: <89171.rc433385916@nixpkgs.nixlore.dev>
-In-Reply-To: <89171.patch.f0e9e1b3a2cb@nixpkgs.nixlore.dev>
-References: <89171@nixpkgs.nixlore.dev> <89171.patch.f0e9e1b3a2cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.4.2 -> 0.4.3
+Date: Mon, 01 Jun 2020 17:43:42 +0000
+Message-ID: <89321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#discussion_r433385916
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89321
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  installPhase = ''
-> +        mkdir -p $out/lib/lv2/
-> +        mkdir -p $out/lib/lxvst/
-> +        mkdir -p $out/bin
-> +        cd bin
-> +    ls
+https://github.com/alacritty/alacritty/compare/v0.4.2...v0.4.3
 
-Make sure this comes out right.
+###### Motivation for this change
 
-```suggestion
-         ls
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+~~Something interesting is that apparently 0.4.3 was already present on the cache? No clue how that happened, but `--check`ing it showed it was different...~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89321
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
