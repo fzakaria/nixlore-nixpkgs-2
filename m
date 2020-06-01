@@ -1,19 +1,18 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: 2020-04-16 -> 2020-06-01
-Date: Mon, 01 Jun 2020 21:25:46 +0000
-Message-ID: <89297.r422193739@nixpkgs.nixlore.dev>
-In-Reply-To: <89297@nixpkgs.nixlore.dev>
-References: <89297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: fix broken patch hash
+Date: Mon, 01 Jun 2020 21:28:41 +0000
+Message-ID: <89326.c637114453@nixpkgs.nixlore.dev>
+In-Reply-To: <89326@nixpkgs.nixlore.dev>
+References: <89326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89297#pullrequestreview-422193739
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89326#issuecomment-637114453
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Tests did execute locally but I haven't actually tried to upgrade a hydra instance to this PR.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Probably not that much, but I've certainly seen these parts change on some git upgrades:
+```
+@@ -537,26 +537,26 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
+```
