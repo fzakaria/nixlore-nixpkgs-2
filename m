@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/stale.yml: quote labels
-Date: Mon, 01 Jun 2020 05:18:06 +0000
-Message-ID: <89278.c636618016@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 05:28:45 +0000
+Message-ID: <89278.c636620755@nixpkgs.nixlore.dev>
 In-Reply-To: <89278@nixpkgs.nixlore.dev>
 References: <89278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89278#issuecomment-636618016
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89278#issuecomment-636620755
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we disable it for pull requests that are drafts? I have many pull requests in my queue but sometimes they are hanging there for years until I find time to finish them.
+The bot doesn't consider draft PRs to be different currently.
+
+Having a WIP label and adding that to `exemptLabels` would be the closest we can do for now.
