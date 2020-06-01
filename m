@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
-Date: Mon, 01 Jun 2020 21:01:02 +0000
-Message-ID: <89171.rc433487666@nixpkgs.nixlore.dev>
-In-Reply-To: <89171.rc433482396@nixpkgs.nixlore.dev>
-References: <89171@nixpkgs.nixlore.dev> <89171.rc433482396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
+Date: Mon, 01 Jun 2020 21:01:49 +0000
+Message-ID: <89266.c637099753@nixpkgs.nixlore.dev>
+In-Reply-To: <89266@nixpkgs.nixlore.dev>
+References: <89266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#discussion_r433487666
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266#issuecomment-637099753
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  version = "unstable-2020-05-27";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/ryukau/LV2Plugins";
-> +    rev = "f20d1c8a624d3a757f820b5c41c70f6f9bb6dc22";
-> +    deepClone = true;
-> +    sha256 = "12g9j4rrhkw91sbnqi8xg8wkl5j34m0l7fdwhqa2ny526n52lq7k";
-> +  };
+@jtojnar Yes, that seems relevant - it just didn't go all the way, likely because it's not needed when building the extension as a part of PHP...
 
-It has `fetchSubmodules = true;`.
+@Izorkin Well, the `mysqlnd` extension doesn't use the `zlib` extension, but links to `zlib` on its own, so that's expected behavior.
