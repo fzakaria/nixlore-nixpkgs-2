@@ -1,32 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nslcd: pull in network-online.target
-Date: Mon, 01 Jun 2020 19:35:31 +0000
-Message-ID: <89323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nslcd: pull in network-online.target
+Date: Mon, 01 Jun 2020 19:35:32 +0000
+Message-ID: <89323.patch.c1bbb61e1c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <89323@nixpkgs.nixlore.dev>
+References: <89323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89323/commits/c1bbb61e1c2ff053a7023c07fa6efcce19a998b6
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`ldap` queries require a network connection. It might be reasonable to backport this change to `20.03` as well...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89323
-base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
+ nixos/modules/config/ldap.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+index b554f197dc4b..8c8c455eb613 100644
+--- a/nixos/modules/config/ldap.nix
++++ b/nixos/modules/config/ldap.nix
+@@ -257,6 +257,8 @@ in
+     systemd.services = mkIf cfg.daemon.enable {
+       nslcd = {
+         wantedBy = [ "multi-user.target" ];
++        wants = [ "network-online.target" ];
++        after = [ "network-online.target" ];
+ 
+         preStart = ''
+           umask 0077
