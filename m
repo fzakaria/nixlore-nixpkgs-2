@@ -1,17 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: install literate files
-Date: Mon, 01 Jun 2020 19:52:06 +0000
-Message-ID: <89245.r422134500@nixpkgs.nixlore.dev>
-In-Reply-To: <89245@nixpkgs.nixlore.dev>
-References: <89245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qv2ray: Init at 2.6.3
+Date: Mon, 01 Jun 2020 19:54:44 +0000
+Message-ID: <89322.r422136223@nixpkgs.nixlore.dev>
+In-Reply-To: <89322@nixpkgs.nixlore.dev>
+References: <89322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89245#pullrequestreview-422134500
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322#pullrequestreview-422136223
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: turion <turion@users.noreply.github.com>
+compiles fine with nix-review and a window shows up when launched.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
