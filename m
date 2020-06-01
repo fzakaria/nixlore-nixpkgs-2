@@ -1,17 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problematic behavior of `buildGoModule` in conjunction with `vendorSha256`
-Date: Mon, 01 Jun 2020 17:15:56 +0000
-Message-ID: <89310.c636995350@nixpkgs.nixlore.dev>
-In-Reply-To: <89310@nixpkgs.nixlore.dev>
-References: <89310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sane-airscan: 0.99.0 -> 0.99.3
+Date: Mon, 01 Jun 2020 17:23:00 +0000
+Message-ID: <89319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89310#issuecomment-636995350
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89319
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to know why those hacks are even needed and discuss about better alternatives (AFAICS modSha256 will be removed in the upcoming release and we now seem to prefer buildGoModule over buildGoPackage).
+###### Motivation for this change
 
-Maybe you'd be interested in https://discourse.nixos.org/t/creating-vendor-directories-directly-in-srcs-of-go-and-rust-packages-so-fixed-output-derivations-wont-be-needed/7367/6
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89319
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
