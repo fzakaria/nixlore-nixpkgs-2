@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: fix broken patch hash
-Date: Mon, 01 Jun 2020 21:39:30 +0000
-Message-ID: <89326.c637126430@nixpkgs.nixlore.dev>
-In-Reply-To: <89326@nixpkgs.nixlore.dev>
-References: <89326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_13: fix julia_13 missing Lib of lapack.
+Date: Mon, 01 Jun 2020 21:41:36 +0000
+Message-ID: <89270.rc433505955@nixpkgs.nixlore.dev>
+In-Reply-To: <89270.rc433486702@nixpkgs.nixlore.dev>
+References: <89270@nixpkgs.nixlore.dev> <89270.rc433486702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89326#issuecomment-637126430
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270#discussion_r433505955
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last time I got pissed by such a breakage and didn't want to cause a rebuild nor increase nixpkgs repo size, I created a [bit-perfect mirror](https://github.com/vcunat/patch-mirror) for that patch.  I could add this one as well (`nix build -f . libssh2.patches` got it for me), but I wasn't being completely rational at that moment and I'm not yet perfectly sure if the approach is a good one.
+> diff --git a/pkgs/development/compilers/julia/1.3.nix b/pkgs/development/compilers/julia/1.3.nix
+> @@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
+> [...]
+> +    openspecfun pcre2 lapack
+>    ];
+>  
+>    enableParallelBuilding = true;
+>  
+>    doCheck = !stdenv.isDarwin;
+> -  checkTarget = "testall";
+> +  checkTarget = "";
+
+last build on [hydra test](http://221.4.35.244:8300/build/11/nixlog/1/tail)
