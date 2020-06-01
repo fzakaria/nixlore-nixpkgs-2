@@ -1,22 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utf8cpp: init at 3.1.1
-Date: Mon, 01 Jun 2020 12:24:34 +0000
-Message-ID: <89276.rc433203208@nixpkgs.nixlore.dev>
-In-Reply-To: <89276.patch.51273a0f73d7@nixpkgs.nixlore.dev>
-References: <89276@nixpkgs.nixlore.dev> <89276.patch.51273a0f73d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucky-cli: 0.20.0 -> 0.21.0
+Date: Mon, 01 Jun 2020 12:27:19 +0000
+Message-ID: <89304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89276#discussion_r433203208
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89304
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3646,6 +3646,12 @@
->      githubId = 1102396;
->      name = "Jussi Maki";
->    };
-> +  jobojeha = {
+###### Motivation for this change
 
-This should be in a seperate commit
+Upstream update. Works here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89304
+base-commit: 48fc7fce1ca8aef3d7ceb33716e71c901438f0d2
