@@ -1,17 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: deterministic .desktop file
-Date: Mon, 01 Jun 2020 09:40:28 +0000
-Message-ID: <89179.c636742049@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 09:45:36 +0000
+Message-ID: <89179.c636745370@nixpkgs.nixlore.dev>
 In-Reply-To: <89179@nixpkgs.nixlore.dev>
 References: <89179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-636742049
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-636745370
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the difficulty is that `home-manager` has to work on non nixos machines, and this makes it hard to integrate with nixos options.
+This might be similar to what has already been suggested, but I think the necessary changes for home-manager are:
+- Make `sway.package` be nullable
+- Update the documentation on `sway.package` to say that if you are using the nixos sway module you should set this to null to avoid overwriting this
 
-Right, I didn't considered that case
+Would this fix all the issues?
