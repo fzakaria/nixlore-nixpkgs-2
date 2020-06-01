@@ -1,12 +1,12 @@
 From: "maksbotan" <maksbotan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tracy: init at 0.6.3
-Date: Mon, 01 Jun 2020 12:46:00 +0000
-Message-ID: <89292.rc433212553@nixpkgs.nixlore.dev>
-In-Reply-To: <89292.rc433209250@nixpkgs.nixlore.dev>
-References: <89292@nixpkgs.nixlore.dev> <89292.rc433209250@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2020 12:47:26 +0000
+Message-ID: <89292.rc433213208@nixpkgs.nixlore.dev>
+In-Reply-To: <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
+References: <89292@nixpkgs.nixlore.dev> <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292#discussion_r433212553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292#discussion_r433213208
 X-GitHub-Login: maksbotan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
 > @@ -0,0 +1,35 @@
-> +{ stdenv, fetchFromGitHub, tbb, gtk2, glfw, pkgconfig}:
-> +stdenv.mkDerivation rec {
-> +  name    = "tracy-${version}";
-> +  version = "0.6.3";
+> [...]
+> +    mkdir -p $out/bin
+> +    cp ./profiler/build/unix/Tracy-release $out/bin/Tracy
+> +    cp ./import-chrome/build/unix/import-chrome-release $out/bin/import-chrome
+> +  '';
 > +
-> +  buildInputs = [tbb gtk2 glfw pkgconfig];
+> +
+> +  src = fetchFromGitHub {
+> +    owner    = "wolfpld";
 
-Also, for macos you need to add `Carbon AppKit` from `pkgs.darwing.apple_sdk.frameworks`.
-I've seen somewhere snippets for conditional adding of these deps...
-
-`gtk`, on the other hand, is not needed on macOS.
+Strange looking spaces :)
