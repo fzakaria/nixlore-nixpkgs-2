@@ -1,45 +1,32 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.1.4 -> 3.1.5
-Date: Mon, 01 Jun 2020 07:47:08 +0000
-Message-ID: <89288.patch.841efb063315@nixpkgs.nixlore.dev>
-In-Reply-To: <89288@nixpkgs.nixlore.dev>
-References: <89288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt-extras: 2019-10-21 -> 2020-06-01
+Date: Mon, 01 Jun 2020 07:47:49 +0000
+Message-ID: <89289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89288/commits/841efb0633153212b86d1792e8f2d1f68fd118dc
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89289
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gerrit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update sbt-extras to use sbt 1.3.12
 
-diff --git a/pkgs/applications/version-management/gerrit/default.nix b/pkgs/applications/version-management/gerrit/default.nix
-index 4382a638893e..fc69ea7f65f6 100644
---- a/pkgs/applications/version-management/gerrit/default.nix
-+++ b/pkgs/applications/version-management/gerrit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gerrit";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${version}.war";
--    sha256 = "1pi4252hsx1zcmarzzimds1pw34x3fwi96nh9xvxqvv2cjjlr2c1";
-+    sha256 = "0gyh6a0p8gcrfnkm0sdjvzg6is9iirxjyffgza6k4v9rz6pjx8i8";
-   };
- 
-   buildCommand = ''
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.gerritcodereview.com/index.md";
-     license = licenses.asl20;
-     description = "A web based code review and repository management for the git version control system";
--    maintainers = with maintainers; [ jammerful ];
-+    maintainers = with maintainers; [ jammerful zimbatm ];
-     platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89289
+base-commit: 5e8e887e0e8b3284c97c4c52309887f70c54be6d
