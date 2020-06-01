@@ -1,25 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove sri hashes
-Date: Mon, 01 Jun 2020 16:32:27 +0000
-Message-ID: <89308.rc433350082@nixpkgs.nixlore.dev>
-In-Reply-To: <89308.patch.8d705d9f116a@nixpkgs.nixlore.dev>
-References: <89308@nixpkgs.nixlore.dev> <89308.patch.8d705d9f116a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray: 4.23.2 -> 4.23.3
+Date: Mon, 01 Jun 2020 16:34:55 +0000
+Message-ID: <89318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89308#discussion_r433350082
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89318
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-> @@ -146,7 +146,7 @@ let
->      else
->        pkgs.fetchurl {
->          url = predictURLFromPypi { inherit pname file hash kind; };
-> -        inherit hash;
-> +        sha256 = builtins.elemAt (builtins.match "sha256:(.*)" hash) 0; # nix 2.0 backwards compatibility.
+###### Motivation for this change
+An emergency fix for protocol weakness.
 
-If we go this route, poetry2nix should probably be updated to handle this properly.
+###### Things done
 
-/cc @adisbladis
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89318
+base-commit: 29062cec8d214013a8e1f944d16e32c36294e0d0
