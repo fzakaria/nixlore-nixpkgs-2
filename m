@@ -1,33 +1,66 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] petsc: add fotran build argument
-Date: Mon, 01 Jun 2020 11:18:56 +0000
-Message-ID: <89299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] petsc: 3.13.1 -> 3.13.2
+Date: Mon, 01 Jun 2020 11:18:57 +0000
+Message-ID: <89299.patch.dc5113fb0694@nixpkgs.nixlore.dev>
+In-Reply-To: <89299@nixpkgs.nixlore.dev>
+References: <89299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89299/commits/dc5113fb06941f88c84a9f58d38eeaf0b8c1399a
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I stumbled up on some piece of software which needs this, so I added it quickly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
++ add fortran build argument
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89299
-base-commit: 049b68becfcc04fadb846c07f42306692fb0ddb3
+ .../libraries/science/math/petsc/default.nix  | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+index 6eeeda9e9284..a4d0850c77f7 100644
+--- a/pkgs/development/libraries/science/math/petsc/default.nix
++++ b/pkgs/development/libraries/science/math/petsc/default.nix
+@@ -2,27 +2,37 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "petsc";
+-  version = "3.13.1";
++  version = "3.13.2";
+ 
+   src = fetchurl {
+     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
+-    sha256 = "0pr604b9pnryl9q0q5arlhs0xdx7wslca0sbz0pzs9qylmz775qp";
++    sha256 = "0yf5lm8dqpbz1yq9nvd5g2iy2w0rgjp9vcj44ba63rwig37j3clp";
+   };
+ 
+-  nativeBuildInputs = [ blas gfortran.cc.lib lapack python ];
++  nativeBuildInputs = [ blas gfortran gfortran.cc.lib lapack python ];
+ 
+-  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  # Upstream does some hot she-py-bang stuff, this change streamlines that
++  # process. The original script in upstream is both a shell script and a
++  # python script, where the shellscript just finds a suitable python
++  # interpreter to execute the python script. See
++  # https://github.com/NixOS/nixpkgs/pull/89299#discussion_r450203444 
++  # for more details.
++  prePatch = ''
++    substituteInPlace configure \
++      --replace /bin/sh /usr/bin/python
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace config/install.py \
+       --replace /usr/bin/install_name_tool install_name_tool
+   '';
+ 
+   preConfigure = ''
++    export FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
+     patchShebangs .
+     configureFlagsArray=(
+       $configureFlagsArray
+       "--CC=$CC"
+       "--with-cxx=$CXX"
+-      "--with-fc=0"
++      "--with-fc=$FC"
+       "--with-mpi=0"
+       "--with-blas-lib=[${blas}/lib/libblas.so,${gfortran.cc.lib}/lib/libgfortran.a]"
+       "--with-lapack-lib=[${lapack}/lib/liblapack.so,${gfortran.cc.lib}/lib/libgfortran.a]"
