@@ -1,15 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: deterministic .desktop file
-Date: Mon, 01 Jun 2020 09:54:37 +0000
-Message-ID: <89179.c636750402@nixpkgs.nixlore.dev>
-In-Reply-To: <89179@nixpkgs.nixlore.dev>
-References: <89179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_p11: add
+Date: Mon, 01 Jun 2020 09:57:08 +0000
+Message-ID: <89206.r421725705@nixpkgs.nixlore.dev>
+In-Reply-To: <89206@nixpkgs.nixlore.dev>
+References: <89206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-636750402
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89206#pullrequestreview-421725705
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll make a PR on home-manager then, I think this pr is probably a good idea too
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
