@@ -1,16 +1,18 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] klavaro: 3.08 -> 3.09
-Date: Mon, 01 Jun 2020 16:57:15 +0000
-Message-ID: <89061.c636985142@nixpkgs.nixlore.dev>
-In-Reply-To: <89061@nixpkgs.nixlore.dev>
-References: <89061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: refactor runtimeDeps
+Date: Mon, 01 Jun 2020 16:59:53 +0000
+Message-ID: <89293.c636986430@nixpkgs.nixlore.dev>
+In-Reply-To: <89293@nixpkgs.nixlore.dev>
+References: <89293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89061#issuecomment-636985142
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89293#issuecomment-636986430
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the linked Sourceforge page, the author mentions releasing 3.10. Would prefer to merge 3.10 vs 3.09. Looks like 3.10 is available on https://sourceforge.net/projects/klavaro/files/
-Also, general best practice is to fetch a patch from the web vs including it in the Nix tree, though it looks like this patch will be redundant in v3.10.
+> Would you like to add yourself as a maintainer?
+> cc @berdario maintainer @kalekseev from original PR.
+
+Hi @drewrisinger, thanks for the proposal but I've just started using nix and I'm not sure if I will stick with it or not so it's too early for me to become a maintainer of the package.
