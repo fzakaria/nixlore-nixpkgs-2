@@ -1,15 +1,35 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_13: fix julia_13 missing Lib of lapack.
-Date: Mon, 01 Jun 2020 20:56:00 +0000
-Message-ID: <89270.c637097089@nixpkgs.nixlore.dev>
-In-Reply-To: <89270@nixpkgs.nixlore.dev>
-References: <89270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libssh2: fix broken patch hash
+Date: Mon, 01 Jun 2020 20:56:40 +0000
+Message-ID: <89326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270#issuecomment-637097089
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89326
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like title should be changed to ``julia_13: ...``
+Patches from direct URLs on github are not stable (comment headers change w/
+server settings), hence why we usually use `fetchpatch`. In lieu of that, vendor
+the unstable patch.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89326
+base-commit: 3f08d642feb52ec08b09cff2ef668f3753a1803a
