@@ -1,75 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitstatus: unstable-2020-04-21 -> 1.1.3
-Date: Mon, 01 Jun 2020 00:36:08 +0000
-Message-ID: <89279.patch.43e6a42da833@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsh-powerlevel10k: 1.7.0 -> 1.11.0
+Date: Mon, 01 Jun 2020 00:36:09 +0000
+Message-ID: <89279.patch.5cb2c6985999@nixpkgs.nixlore.dev>
 In-Reply-To: <89279@nixpkgs.nixlore.dev>
 References: <89279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89279/commits/43e6a42da833e1a962f5063ecead474707edb0e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89279/commits/5cb2c698599932a655e2a3ea216b62f7e825a3fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/gitstatus/default.nix                  | 9 ++++-----
- .../git-and-tools/gitstatus/romkatv_libgit2.nix          | 7 ++++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix      | 7 +++----
+ pkgs/shells/zsh/zsh-powerlevel10k/gitstatusd.patch | 5 ++---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index eab382386ef6..33048c95b670 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -1,14 +1,14 @@
- { callPackage, stdenv, fetchFromGitHub, ...}:
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index 169173a42e87..7b6684092bae 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -5,13 +5,13 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "gitstatus";
--  version = "unstable-2020-04-21";
-+  version = "1.1.3";
+ stdenv.mkDerivation rec {
+   pname = "powerlevel10k";
+-  version = "1.7.0";
++  version = "1.11.0";
  
    src = fetchFromGitHub {
      owner = "romkatv";
-     repo = "gitstatus";
--    rev = "3494f25b0b3b2eac241cf669d1fea2b49ea42fb3";
--    sha256 = "0b4g14dkkgih6zps2w1krl9xf44ysj02617zj1k51z127v2lpm1f";
-+    rev = "v${version}";
-+    sha256 = "16s09d2kpw0v0kyr2ada99qmsi0pqnsiis22mzq69hay0hdg8p1n";
+     repo = "powerlevel10k";
+     rev = "v${version}";
+-    sha256 = "04j37qmgzj62gixysj3di9dccfib4hx1c4ld9kcms3ag7k403bgj";
++    sha256 = "1z6abvp642n40biya88n86ff1wiry00dlwawqwxp7q5ds55jhbv1";
    };
  
-   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
-@@ -24,7 +24,6 @@ stdenv.mkDerivation {
-     description = "10x faster implementation of `git status` command";
-     homepage = "https://github.com/romkatv/gitstatus";
-     license = [ licenses.gpl3 ];
+   patches = [
+@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
+     install -D powerlevel10k.zsh-theme --target-directory=$out/share/zsh-powerlevel10k
+     install -D config/* --target-directory=$out/share/zsh-powerlevel10k/config
+     install -D internal/* --target-directory=$out/share/zsh-powerlevel10k/internal
+-    rm -r gitstatus/bin
+-    install -D gitstatus/* --target-directory=$out/share/zsh-powerlevel10k/gitstatus
++    cp -R gitstatus $out/share/zsh-powerlevel10k/gitstatus
+   '';
+ 
+   meta = {
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/gitstatusd.patch b/pkgs/shells/zsh/zsh-powerlevel10k/gitstatusd.patch
+index a4440079e4bb..3d1c1eaa36d4 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/gitstatusd.patch
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/gitstatusd.patch
+@@ -1,8 +1,8 @@
+ diff --git a/gitstatus/gitstatus.plugin.zsh b/gitstatus/gitstatus.plugin.zsh
+-index 46d0b3c..b082e24 100644
++index b469072..eb1e3be 100644
+ --- a/gitstatus/gitstatus.plugin.zsh
+ +++ b/gitstatus/gitstatus.plugin.zsh
+-@@ -53,6 +53,8 @@
++@@ -44,6 +44,8 @@
+  
+  [[ -o 'interactive' ]] || 'return'
+  
+@@ -11,4 +11,3 @@ index 46d0b3c..b082e24 100644
+  # Temporarily change options.
+  'builtin' 'local' '-a' '_gitstatus_opts'
+  [[ ! -o 'aliases'         ]] || _gitstatus_opts+=('aliases')
 -
-     maintainers = with maintainers; [ mmlb hexa ];
-   };
- }
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-index e4cd58bf0f02..2f99c88a37bc 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-@@ -6,16 +6,17 @@ libgit2.overrideAttrs (oldAttrs: {
-     "-DBUILD_SHARED_LIBS=OFF"
-     "-DREGEX_BACKEND=builtin"
-     "-DUSE_BUNDLED_ZLIB=ON"
-+    "-DUSE_GSSAPI=OFF"
-     "-DUSE_HTTPS=OFF"
-     "-DUSE_HTTP_PARSER=builtin"  # overwritten from libgit2
--    "-DUSE_ICONV=OFF"
-+    "-DUSE_NTLMCLIENT=OFF"
-     "-DUSE_SSH=OFF"
-     "-DZERO_NSEC=ON"
-   ];
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "libgit2";
--    rev = "bb77509f4436901f3958e30272026f63d2247d7d";
--    sha256 = "06iypr0sc6g11xipwfbgm6f039d4qy9krmwb3zww8k4y004s5jcv";
-+    rev = "tag-005f77dca6dbe8788e55139fa1199fc94cc04f9a";
-+    sha256 = "1h5bnisk4ljdpfzlv8g41m8js9841xyjhfywc5cn8pmyv58c50il";
-   };
- })
