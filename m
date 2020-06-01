@@ -1,39 +1,41 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
-Date: Mon, 01 Jun 2020 16:17:17 +0000
-Message-ID: <89248.rc433341438@nixpkgs.nixlore.dev>
-In-Reply-To: <89248.patch.ca175376602b@nixpkgs.nixlore.dev>
-References: <89248@nixpkgs.nixlore.dev> <89248.patch.ca175376602b@nixpkgs.nixlore.dev>
+Subject: mkl-paradiso support
+Date: Mon, 01 Jun 2020 16:17:37 +0000
+Message-ID: <89316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248#discussion_r433341438
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89316
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  # The project uses tox, which we can't. So we simply run pytest manually.
-> +  checkInputs = with pythonPackages; [
-> +    pytest
-> +    pytestcache
-> +    pytestcov
-> +    pytestpep8
-> +    mock
-> +  ];
+**Describe the bug**
 
-When you make these all single arguments, then you can remove ``pythonPackages``:
-```suggestion
-  checkInputs = [
-    pytestCheckHook
-    pytestcache
-    pytestcov
-    pytestpep8
-    mock
-  ];
+I'm currently hacking together a nix-expression for a legacy fortran tool. This tool links against mkl, and specifically mkl-paradiso. AFAIK neither mkl-paradiso nor anything fortran related is in the mkl package. What is the way to go here?
+
+**Notify maintainers**
+
+@bhipple
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.14, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1950.48723f48ab9, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - channels(wucke13): `"nixos-unstable-20.09pre227577.135073a87b7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - mkl
+# a list of nixos modules affected by the problem
+module:
 ```
-I also suggest using ``pytestCheckHook`` to run pytest in the check phase.
 
-Also, is pep8 necessary to run? That's more a backend formatting thing, and it could cause undesired Nix errors if something is slightly malformatted. I would suggest removing ``pytestpep8`` here and ``--pep8`` from ``pytestFlagsArray``.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89316
