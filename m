@@ -1,33 +1,41 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qv2ray: Init at 2.6.3
-Date: Mon, 01 Jun 2020 17:49:36 +0000
-Message-ID: <89322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add poscat
+Date: Mon, 01 Jun 2020 17:49:37 +0000
+Message-ID: <89322.patch.ca03063a0b01@nixpkgs.nixlore.dev>
+In-Reply-To: <89322@nixpkgs.nixlore.dev>
+References: <89322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322/commits/ca03063a0b01694d6f783d6bc2408163f6b924bb
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-qv2ray is a GUI frontend to the network proxying tool v2ray.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89322
-base-commit: 77e3f79a627cdec74506fa6a283efe62323727a1
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f2e33938e051..0684b8d596d3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6953,6 +6953,18 @@
+     githubId = 138074;
+     name = "Pedro Pombeiro";
+   };
++  poscat = {
++    email = "poscat@mail.poscat.moe";
++    github = "poscat0x04";
++    githubId = 53291983;
++    name = "Poscat Tarski";
++    keys = [
++      {
++        longkeyid = "rsa4096/2D2595A00D08ACE0";
++        fingerprint = "48AD DE10 F27B AFB4 7BB0  CCAF 2D25 95A0 0D08 ACE0";
++      }
++    ];
++  };
+   pradeepchhetri = {
+     email = "pradeep.chhetri89@gmail.com";
+     github = "pradeepchhetri";
