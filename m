@@ -1,61 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: deterministic .desktop file
-Date: Mon, 01 Jun 2020 09:18:57 +0000
-Message-ID: <89179.c636727627@nixpkgs.nixlore.dev>
-In-Reply-To: <89179@nixpkgs.nixlore.dev>
-References: <89179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tracy: init at 0.6.3
+Date: Mon, 01 Jun 2020 09:22:32 +0000
+Message-ID: <89292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-636727627
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me, there are 2 ways to install sway with home-manager:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- Use home-manager to manage only the sway config files. In this case, the changes in this PR are needed. (or alternatively add an option to home-manager's module to install sway optionally) 
-
-- Manage sway only with home-manager. I don't like this options too much, because to me it looks like a duplication of effort between NixOS and home-manager, and also because I think it is easier to manage the integration between sway and a display manager in NixOS config. If you want to go this way, you don't need to do anything, since the default value for `programs.sway.enable` is false. But if anyways you want to install 2 sway versions, one with NixOS and one with home-manager, it should be possible if you have something like this in your NixOS config:
-```nix
-services.xserver.desktopManager.session = [
-  {
-    name = "home-manager";
-    start = ''
-      ${pkgs.runtimeShell} $HOME/.hm-session &
-      waitPID=$!
-    '';
-  }
-];
-```
-and this in your home-manager config:
-```nix
-xsession.enable = true;
-xsession.scriptPath = ".hm-session";
-xsession.windowManager.command = mySwayPackage;
-```
-2 notes: `services.xserver.desktopManager.session` doesn't generate wayland sessions, but it should be an easy fix, and `mySwayPackage` refers to the same sway package you define in `wayland.windowmanager.sway.package` option. 
-
-
-@alexarice To my understanding, systemd is not involve in this, I don't have any suggestions to improve the systemd part, it looks good to me :)
-I'll try to clarify the issue with an example, let's say you have this config in you NixOS `configuration.nix`:
-```nix
-programs.sway = {
-     enable = true;
-     extraSessionCommands =
-       ''
-       export MYVAR=nixos
-       '';
-};
-```
-and this on your home-manager config:
-```nix
-wayland.windowmanager.sway = {
-     enable = true;
-     extraSessionCommands =
-       ''
-       export MYVAR=home-manager
-       '';
-};
-```
-after login, `MYVAR` value will be `home-manager`. As long as you mix NixOS and home-manger sway options, it is not possible to start the NixOS sway version from a display manager
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89292
+base-commit: 71adcb757b1a955fdbecdd2e39f827d70d660fcf
