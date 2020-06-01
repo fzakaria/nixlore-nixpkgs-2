@@ -1,40 +1,33 @@
-From: "Francesco Zanini" <francesco@zanini.me>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-airscan: 0.99.0 -> 0.99.3
-Date: Mon, 01 Jun 2020 17:23:01 +0000
-Message-ID: <89319.patch.07d3ca8112d5@nixpkgs.nixlore.dev>
-In-Reply-To: <89319@nixpkgs.nixlore.dev>
-References: <89319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] sane-airscan: 0.99.0 -> 0.99.3
+Date: Mon, 01 Jun 2020 17:25:04 +0000
+Message-ID: <89320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89319/commits/07d3ca8112d5cf69a509fdeb6e6b622344795a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89320
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends/airscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/sane/backends/airscan/default.nix b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-index 75f4a466b27d..0615b00f135e 100644
---- a/pkgs/applications/graphics/sane/backends/airscan/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-@@ -2,7 +2,7 @@
- , sane-backends, meson, ninja }:
- stdenv.mkDerivation rec {
-   pname = "sane-airscan";
--  version = "0.99.0";
-+  version = "0.99.3";
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
-   buildInputs = [ avahi libsoup libjpeg libpng sane-backends ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "alexpevzner";
-     repo = pname;
-     rev = version;
--    sha256 = "0bbw3s95v5fmkpmmd26v9cf1c40dm85bgxlhs06ski5my803ck0a";
-+    sha256 = "1sxp207vzjzi0ad5202n46acbha4dfmzcijl2v0b9j9lj4k42a8k";
-   };
- 
-   meta = with lib; {
+Backport of #89319. Includes important bugfixes and it's backward-compatible.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89320
+base-commit: 4340dd7225f1d421346020c180dc66e88652c8df
