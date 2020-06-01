@@ -1,17 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove sri hashes
-Date: Mon, 01 Jun 2020 15:35:32 +0000
-Message-ID: <89308.c636927054@nixpkgs.nixlore.dev>
-In-Reply-To: <89308@nixpkgs.nixlore.dev>
-References: <89308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-async: Init at 2020-03-17
+Date: Mon, 01 Jun 2020 15:35:33 +0000
+Message-ID: <89312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89308#issuecomment-636927054
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89312
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lowest release with SRI support is 2.2 (Jan 2019), if I look right, which is not that long.  Perhaps `minver.nix` should contain some hint about the lag we'll maintain here, e.g. it might say that we want at least two years margin.
+###### Motivation for this change
+Needed for vim-lsp
 
-Another issue is how to maintain the state; my suggestion: https://github.com/NixOS/ofborg/issues/513
+###### Things done
+Packaged and Tested. 
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89312
+base-commit: fac1d3c4a7321cf068d2677c948f3987086e10e0
