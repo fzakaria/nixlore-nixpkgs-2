@@ -1,15 +1,32 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Node packages include peer dependencies
-Date: Mon, 01 Jun 2020 19:35:15 +0000
-Message-ID: <89269.r422114413@nixpkgs.nixlore.dev>
-In-Reply-To: <89269@nixpkgs.nixlore.dev>
-References: <89269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nslcd: pull in network-online.target
+Date: Mon, 01 Jun 2020 19:35:31 +0000
+Message-ID: <89323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89269#pullrequestreview-422114413
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89323
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is really what we want. PeerDependencies are ment to be installed next to module and not inside it's node_modules. See https://classic.yarnpkg.com/en/docs/dependency-types#toc-peerdependencies
+###### Motivation for this change
+`ldap` queries require a network connection. It might be reasonable to backport this change to `20.03` as well...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89323
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
