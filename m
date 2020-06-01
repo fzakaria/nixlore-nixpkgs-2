@@ -1,26 +1,25 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "maksbotan" <maksbotan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra-unstable-2020-04-16 is broken on 20.03
-Date: Mon, 01 Jun 2020 12:34:05 +0000
-Message-ID: <89305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracy: init at 0.6.3
+Date: Mon, 01 Jun 2020 12:38:33 +0000
+Message-ID: <89292.rc433209250@nixpkgs.nixlore.dev>
+In-Reply-To: <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
+References: <89292@nixpkgs.nixlore.dev> <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89305
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292#discussion_r433209250
+X-GitHub-Login: maksbotan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, fetchFromGitHub, tbb, gtk2, glfw, pkgconfig}:
+> +stdenv.mkDerivation rec {
+> +  name    = "tracy-${version}";
+> +  version = "0.6.3";
+> +
+> +  buildInputs = [tbb gtk2 glfw pkgconfig];
 
-See https://hydra.nixos.org/build/120698774.
-
-This seems to have been broken by 29cc418d945856b0ae3d25e8d7d4f3d75d176618.
-
-Maybe #89297 needs to be backported?
-
-**Notify maintainers**
-
-cc @edolstra @Ma27
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/89305
+Why is `freetype` missing from here?
+Also, I suppose that `pkgconfig` should go to `nativeBuildInputs`.
