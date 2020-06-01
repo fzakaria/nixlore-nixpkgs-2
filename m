@@ -1,38 +1,33 @@
-From: "Soares Chen" <soares.chen@maybevoid.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zbar: use libintl on darwin
-Date: Mon, 01 Jun 2020 11:01:59 +0000
-Message-ID: <89298.patch.72135fdddbe3@nixpkgs.nixlore.dev>
-In-Reply-To: <89298@nixpkgs.nixlore.dev>
-References: <89298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] petsc: add fotran build argument
+Date: Mon, 01 Jun 2020 11:18:56 +0000
+Message-ID: <89299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89298/commits/72135fdddbe31e7d61c573324d306cf3cd2b8014
-X-GitHub-Login: soareschen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89299
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/zbar/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
-index 229d3f3cdbdb..8e5d687d2adc 100644
---- a/pkgs/tools/graphics/zbar/default.nix
-+++ b/pkgs/tools/graphics/zbar/default.nix
-@@ -16,6 +16,7 @@
- , dbus
- , enableVideo ? stdenv.isLinux
- , enableDbus ? stdenv.isLinux
-+, libintl
- }:
- 
- stdenv.mkDerivation rec {
-@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     imagemagickBig
-     libX11
-+    libintl
-   ] ++ lib.optionals enableDbus [
-     dbus
-   ] ++ lib.optionals enableVideo [
+I stumbled up on some piece of software which needs this, so I added it quickly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89299
+base-commit: 049b68becfcc04fadb846c07f42306692fb0ddb3
