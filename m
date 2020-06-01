@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cachix: dontCheck
-Date: Mon, 01 Jun 2020 11:46:10 +0000
-Message-ID: <89272.merged.1591011970@nixpkgs.nixlore.dev>
-In-Reply-To: <89272@nixpkgs.nixlore.dev>
-References: <89272@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs has (SRI?) hashes that the Nix version in use on travis-ci (2.0.4) can't handle
+Date: Mon, 01 Jun 2020 11:48:14 +0000
+Message-ID: <89275.c636810785@nixpkgs.nixlore.dev>
+In-Reply-To: <89275@nixpkgs.nixlore.dev>
+References: <89275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89272
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89275#issuecomment-636810785
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48fc7fce1ca8aef3d7ceb33716e71c901438f0d2.
+For the record, a workaround for Travis users is to add an explicit `nix: 2.3.5`.
