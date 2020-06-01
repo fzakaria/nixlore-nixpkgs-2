@@ -1,37 +1,37 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: Add XDG support
-Date: Mon, 01 Jun 2020 10:38:08 +0000
-Message-ID: <89296.patch.0af1a7cbb0e0@nixpkgs.nixlore.dev>
-In-Reply-To: <89296@nixpkgs.nixlore.dev>
-References: <89296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra-unstable: 2020-04-16 -> 2020-06-01
+Date: Mon, 01 Jun 2020 10:55:58 +0000
+Message-ID: <89297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89296/commits/0af1a7cbb0e0168e291588605ab8780532d30ecd
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89297
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 43376322cc77..519d4e3a7419 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchzip, pkgconfig, SDL2, libpng, zlib, xz, freetype, fontconfig
-+{ stdenv, fetchurl, fetchzip, pkgconfig, SDL2, libpng, zlib, xz, freetype, fontconfig, libxdg_basedir
- , withOpenGFX ? true, withOpenSFX ? true, withOpenMSX ? true
- , withFluidSynth ? true, audioDriver ? "alsa", fluidsynth, soundfont-fluid, procps
- , writeScriptBin, makeWrapper, runtimeShell
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
--  buildInputs = [ SDL2 libpng xz zlib freetype fontconfig ]
-+  buildInputs = [ SDL2 libpng xz zlib freetype fontconfig libxdg_basedir ]
-     ++ stdenv.lib.optionals withFluidSynth [ fluidsynth soundfont-fluid ];
- 
-   prefixKey = "--prefix-dir=";
+Update Hydra to [latest `master`](https://github.com/NixOS/hydra/tree/750e2e618ac6d3df02c57a2cf8758bc66a27c40a).
+
+----
+
+<del>Should we also backport this?</del> Needs backport for #89305.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89297
+base-commit: f53752834a3bfbf85554cf8ba850739fc93af133
