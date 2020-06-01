@@ -1,36 +1,31 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Agda builder ignores deprecated modules
-Date: Mon, 01 Jun 2020 07:39:50 +0000
-Message-ID: <89287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerrit: 3.1.4 -> 3.1.5
+Date: Mon, 01 Jun 2020 07:47:07 +0000
+Message-ID: <89288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89287
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89288
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Agda builder doesn't build deprecated modules
+###### Motivation for this change
 
-**To Reproduce**
-1. Build Standard library
-2. Realise Data.List.Any.agdai is not there
+###### Things done
 
-**Expected behavior**
-I'm not sure if these should be included by i expect it is a good idea. This issue may be specific to standard library. We build the `Everything.agda` which does not include deprecated modules. However I have had a quick look and cannot see an alternative to this.
-
-**Notify maintainers**
-@turion 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.43, NixOS, 20.09pre227577.135073a87b7 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.5`
- - channels(root): `"nixos-20.09pre227577.135073a87b7, all-hies, emacs, home-manager, nixpkgs-wayland"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89287
+GitHub: https://github.com/NixOS/nixpkgs/pull/89288
+base-commit: 5e8e887e0e8b3284c97c4c52309887f70c54be6d
