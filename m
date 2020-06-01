@@ -1,17 +1,35 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
-Date: Mon, 01 Jun 2020 21:01:49 +0000
-Message-ID: <89266.c637099753@nixpkgs.nixlore.dev>
-In-Reply-To: <89266@nixpkgs.nixlore.dev>
-References: <89266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/go-neb: init
+Date: Mon, 01 Jun 2020 21:03:45 +0000
+Message-ID: <89327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266#issuecomment-637099753
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Yes, that seems relevant - it just didn't go all the way, likely because it's not needed when building the extension as a part of PHP...
+###### Motivation for this change
 
-@Izorkin Well, the `mysqlnd` extension doesn't use the `zlib` extension, but links to `zlib` on its own, so that's expected behavior.
+Go-neb is a matrix bot that was packaged in #87854. Now we deliver a simple module to easily set this up.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@tilpner @maralorn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89327
+base-commit: 4f9053c6050e958205be41a6cd3a71a279ef5fa5
