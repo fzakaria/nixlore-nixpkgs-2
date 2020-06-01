@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: fix broken patch hash
-Date: Mon, 01 Jun 2020 21:28:41 +0000
-Message-ID: <89326.c637114453@nixpkgs.nixlore.dev>
-In-Reply-To: <89326@nixpkgs.nixlore.dev>
-References: <89326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nslcd: pull in network-online.target
+Date: Mon, 01 Jun 2020 21:34:11 +0000
+Message-ID: <89323.c637120568@nixpkgs.nixlore.dev>
+In-Reply-To: <89323@nixpkgs.nixlore.dev>
+References: <89323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89326#issuecomment-637114453
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89323#issuecomment-637120568
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not that much, but I've certainly seen these parts change on some git upgrades:
-```
-@@ -537,26 +537,26 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-```
+In manual cases (like user logins) there isn't a problem: a query fails and then tries again. I ran into issues when having services (managed by `systemd`) depend on `ldap` users, though.
