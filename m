@@ -1,33 +1,41 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-async: Init at 2020-03-17
-Date: Mon, 01 Jun 2020 15:35:33 +0000
-Message-ID: <89312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-async: Init at 2020-03-17
+Date: Mon, 01 Jun 2020 15:35:34 +0000
+Message-ID: <89312.patch.e12768b0fed2@nixpkgs.nixlore.dev>
+In-Reply-To: <89312@nixpkgs.nixlore.dev>
+References: <89312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89312/commits/e12768b0fed2c45630eea6d1f3c39ac9fd47b602
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed for vim-lsp
-
-###### Things done
-Packaged and Tested. 
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89312
-base-commit: fac1d3c4a7321cf068d2677c948f3987086e10e0
+ pkgs/misc/vim-plugins/generated.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index dd105b8e74cb..962c0eb9a034 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -3853,6 +3853,18 @@ let
+     meta.homepage = "https://github.com/haya14busa/vim-asterisk/";
+   };
+ 
++  vim-async = buildVimPluginFrom2Nix {
++    pname = "vim-async";
++    version = "2020-03-17";
++    src = fetchFromGitHub {
++      owner = "prabirshrestha";
++      repo = "async.vim";
++      rev = "42371b5fb2cc07254295ff6beb3ca7cf235b7ede";
++      sha256 = "1c6ymxm28hpai1ki5y5a2m6qh5129nqn1fxiq9xnlzfrlbjl8vil";
++    };
++    meta.homepage = "https://github.com/prabirshrestha/async.vim";
++  };
++
+   vim-auto-save = buildVimPluginFrom2Nix {
+     pname = "vim-auto-save";
+     version = "2019-03-19";
