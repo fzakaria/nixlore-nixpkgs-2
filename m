@@ -1,28 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_13: fix julia_13 missing Lib of lapack.
-Date: Mon, 01 Jun 2020 20:59:16 +0000
-Message-ID: <89270.rc433486702@nixpkgs.nixlore.dev>
-In-Reply-To: <89270.patch.ce5d2286770b@nixpkgs.nixlore.dev>
-References: <89270@nixpkgs.nixlore.dev> <89270.patch.ce5d2286770b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
+Date: Mon, 01 Jun 2020 21:01:02 +0000
+Message-ID: <89171.rc433487666@nixpkgs.nixlore.dev>
+In-Reply-To: <89171.rc433482396@nixpkgs.nixlore.dev>
+References: <89171@nixpkgs.nixlore.dev> <89171.rc433482396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270#discussion_r433486702
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#discussion_r433487666
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.3.nix b/pkgs/development/compilers/julia/1.3.nix
-> @@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
-> +    openspecfun pcre2 lapack
->    ];
->  
->    enableParallelBuilding = true;
->  
->    doCheck = !stdenv.isDarwin;
-> -  checkTarget = "testall";
-> +  checkTarget = "";
+> +  version = "unstable-2020-05-27";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/ryukau/LV2Plugins";
+> +    rev = "f20d1c8a624d3a757f820b5c41c70f6f9bb6dc22";
+> +    deepClone = true;
+> +    sha256 = "12g9j4rrhkw91sbnqi8xg8wkl5j34m0l7fdwhqa2ny526n52lq7k";
+> +  };
 
-From your [hydra log](http://221.4.35.244:8300/build/6/nixlog/24), it looks like this line just disables all tests. If that's what you want to do, you should change this to ``doCheck = false``, vs obfuscating this by setting ``checkTarget = ""``.
-I'm not comfortable approving anything that disables ALL tests, especially for something as big as a programming language.
+It has `fetchSubmodules = true;`.
