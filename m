@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git subcommands display uncolored output in all terminals under xfce
-Date: Mon, 01 Jun 2020 18:33:22 +0000
-Message-ID: <89315.c637032446@nixpkgs.nixlore.dev>
-In-Reply-To: <89315@nixpkgs.nixlore.dev>
-References: <89315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] firmwareLinuxNonfree: 2020-01-22 -> 2020-05-19
+Date: Mon, 01 Jun 2020 18:52:34 +0000
+Message-ID: <89311.c637041523@nixpkgs.nixlore.dev>
+In-Reply-To: <89311@nixpkgs.nixlore.dev>
+References: <89311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89315#issuecomment-637032446
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89311#issuecomment-637041523
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the output of `dircolors` on the terminals you tested? I think you should also try `eval "$(dircolors)"`.
+Sorry! I did not see CONTRIBUTING.md initially. I see now it's sort of hidden in .github. I will update accordingly.
