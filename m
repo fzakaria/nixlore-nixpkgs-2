@@ -1,19 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: check interface state files exist before acting on them
-Date: Mon, 01 Jun 2020 08:13:52 +0000
-Message-ID: <89159.r421667438@nixpkgs.nixlore.dev>
-In-Reply-To: <89159@nixpkgs.nixlore.dev>
-References: <89159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.29 -> 7.30
+Date: Mon, 01 Jun 2020 08:16:07 +0000
+Message-ID: <89290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89159#pullrequestreview-421667438
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89290
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+* [Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
+* Fix qt translations path (https://github.com/NixOS/nixpkgs/issues/86054)
 
-Diff LGTM, not tested myself but I trust the networking tests :)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89290
+base-commit: a8bc56251238e3fc29843d12b6a54f4f8fb9f40c
