@@ -1,35 +1,38 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 19.03.10 -> 19.03.11
-Date: Mon, 01 Jun 2020 15:51:52 +0000
-Message-ID: <89314.patch.a4ea8abae6a2@nixpkgs.nixlore.dev>
-In-Reply-To: <89314@nixpkgs.nixlore.dev>
-References: <89314@nixpkgs.nixlore.dev>
+Subject: git subcommands display uncolored output in all terminals under xfce
+Date: Mon, 01 Jun 2020 15:55:30 +0000
+Message-ID: <89315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89314/commits/a4ea8abae6a2a679daf4c76f211713a11ac460c0
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89315
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+`git status`, `git pull` shows (red and green) colors, whereas `git diff`,`git show`,`git log` no longer do.
+I first noticed this issue when I updated unstable to commit 3320a06049f
+PS: This has nothing to do with `dircolors` or git's color configuration.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index a6921eb4f03c..da414cd55464 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -197,9 +197,9 @@ rec {
-   };
- 
-   docker_19_03 = makeOverridable dockerGen {
--    version = "19.03.10";
--    rev = "9424aeaee927a5ddd19ee10702159cd91cc3f48e";
--    sha256 = "1nbx29xkdxmfrrmf77k9n68rmrp5x40wqhhh5w9p0nk75s62iawk";
-+    version = "19.03.11";
-+    rev = "42e35e61f352e527082521280d5ea3761f0dee50";
-+    sha256 = "0q4l4z2bg269hj1dqaq02f84zgp3p8idw1cxczw383cjl0ra8xgq";
-     runcRev = "dc9208a3303feef5b3839f4323d9beb36df0a9dd"; # v1.0.0-rc10
-     runcSha256 = "0pi3rvj585997m4z9ljkxz2z9yxf9p2jr0pmqbqrc7bc95f5hagk";
-     containerdRev = "7ad184331fa3e55e52b890ea95e65ba581ae3429"; # v1.2.13
+**To Reproduce**
+Steps to reproduce the behavior:
+1. open a terminal emulator. Tested with xterm, xfce-terminal and alacritty under xfce
+
+**Expected behavior**
+git diff/ git show have colored output, unless you have changed this in preferences
+
+**Notify maintainers**
+@peti @wmertens @globin 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.15, NixOS, 20.09pre227577.135073a87b7 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(root): `"nixos-20.09pre227577.135073a87b7, nixpkgs-20.09pre218717.05f0934825c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89315
