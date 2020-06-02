@@ -1,27 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.10
-Date: Tue, 02 Jun 2020 13:58:46 +0000
-Message-ID: <89352.rc433896665@nixpkgs.nixlore.dev>
-In-Reply-To: <89352.rc433850791@nixpkgs.nixlore.dev>
-References: <89352@nixpkgs.nixlore.dev> <89352.rc433850791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.0.0-rc10 -> 1.0.0-rc90
+Date: Tue, 02 Jun 2020 13:59:04 +0000
+Message-ID: <89339.c637561429@nixpkgs.nixlore.dev>
+In-Reply-To: <89339@nixpkgs.nixlore.dev>
+References: <89339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89352#discussion_r433896665
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89339#issuecomment-637561429
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/klavaro/default.nix b/pkgs/games/klavaro/default.nix
-> @@ -17,14 +17,19 @@ stdenv.mkDerivation rec {
-> [...]
->      description = "Just another free touch typing tutor program";
->      homepage = "http://klavaro.sourceforge.net/";
-> -    license = stdenv.lib.licenses.gpl3Plus;
-> -    platforms = stdenv.lib.platforms.linux;
-> -    maintainers = [stdenv.lib.maintainers.mimame];
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ mimame ];
-
-ok, why not
+This is a weird release, but umm.. Ok. :P
