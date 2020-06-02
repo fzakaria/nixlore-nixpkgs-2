@@ -1,56 +1,71 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.celery: 4.4.2 -> 4.4.4, fix tests
-Date: Tue, 02 Jun 2020 22:21:13 +0000
-Message-ID: <89376.patch.0fc103ca7254@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.flower: add missing dependencies
+Date: Tue, 02 Jun 2020 22:21:14 +0000
+Message-ID: <89376.patch.77f51d134af6@nixpkgs.nixlore.dev>
 In-Reply-To: <89376@nixpkgs.nixlore.dev>
 References: <89376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/0fc103ca725480267e9b4e48e685902c076fa2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/77f51d134af6b02845f1bd1f709fa76335f884b5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/celery/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/flower/default.nix         | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index d0d4f2e69fb8..740023c1fdb9 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -4,14 +4,16 @@
+diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
+index 2b5781341742..3a2f987ed510 100644
+--- a/pkgs/development/python-modules/flower/default.nix
++++ b/pkgs/development/python-modules/flower/default.nix
+@@ -1,22 +1,42 @@
+-{ lib, buildPythonPackage, fetchPypi, Babel, celery, importlib-metadata, pytz, tornado, mock }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, Babel
++, celery
++, future
++, humanize
++, importlib-metadata
++, mock
++, pytz
++, tornado
++}:
  
  buildPythonPackage rec {
-   pname = "celery";
--  version = "4.4.2";
-+  version = "4.4.4";
- 
+   pname = "flower";
+   version = "0.9.4";
+-  
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ps1c6ill7q0m5kzb87hisgshdk3kzpa6cvcjch1d1wa07whp2hh";
-+    sha256 = "0zk42fxznrhww0dxak9b6nkfqg02z49zr839k6ql7nk3him7n0y2";
+     sha256 = "25782840f7ffc25dcf478d94535a2d815448de4aa6c71426be6abfa9ca417448";
    };
  
-   postPatch = ''
-+    substituteInPlace requirements/default.txt \
-+      --replace "kombu>=4.6.10,<4.7" "kombu"
-     substituteInPlace requirements/test.txt \
-       --replace "moto==1.3.7" moto \
-       --replace "pytest>=4.3.1,<4.4.0" pytest
-@@ -20,9 +22,13 @@ buildPythonPackage rec {
-   # ignore test that's incompatible with pytest5
-   # test_eventlet touches network
-   # test_mongodb requires pymongo
-+  # test_multi tries to create directories under /var
-   checkPhase = ''
--    pytest -k 'not restore_current_app_fallback and not msgpack and not on_apply' \
-+    pytest -k 'not restore_current_app_fallback and not msgpack and not on_apply and not pytest' \
-+      --ignore=t/unit/contrib/test_pytest.py \
-       --ignore=t/unit/concurrency/test_eventlet.py \
-+      --ignore=t/unit/bin/test_multi.py \
-+      --ignore=t/unit/apps/test_multi.py \
-       --ignore=t/unit/backends/test_mongodb.py
-   '';
- 
+-  propagatedBuildInputs = [ Babel celery importlib-metadata pytz tornado ];
+-  
++  # flower and humanize aren't listed in setup.py but imported
++  propagatedBuildInputs = [
++    Babel
++    celery
++    future
++    importlib-metadata
++    pytz
++    tornado
++    humanize
++  ];
++
+   checkInputs = [ mock ];
+-  
++
+   meta = with lib; {
+     description = "Celery Flower";
+     homepage = "https://github.com/mher/flower";
+-    license = licenses.bsdOriginal;    
++    license = licenses.bsdOriginal;
+     maintainers = [ maintainers.arnoldfarkas ];
+   };
+ }
