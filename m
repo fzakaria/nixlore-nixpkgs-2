@@ -1,36 +1,67 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/testing: Add support for specialArgs
-Date: Tue, 02 Jun 2020 14:28:58 +0000
-Message-ID: <89361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/testing: Add support for specialArgs
+Date: Tue, 02 Jun 2020 14:28:59 +0000
+Message-ID: <89361.patch.9f33ab62d99c@nixpkgs.nixlore.dev>
+In-Reply-To: <89361@nixpkgs.nixlore.dev>
+References: <89361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89361/commits/9f33ab62d99c98e3f5bddd64532f15f482cf01b2
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since using flakes disallows the usage of `<unstable>` (which I use in
+Since using flakes disallows the usage of <unstable> (which I use in
 some tests), this adds an alternative. By setting specialArgs, all VMs
 can get the `unstable` flake input as an arg. This is not possible with
 extraConfigurations, as that would lead to infinite recursions.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89361
-base-commit: 5457fc7c76bd46a791ec02a52eebc274c9ce542f
+ nixos/lib/build-vms.nix      | 8 +++++---
+ nixos/lib/testing-python.nix | 4 +++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index 1bad63b9194c..b1575fc13bbd 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -3,8 +3,10 @@
+   minimal ? false
+ , # Ignored
+   config ? null
+-  # Nixpkgs, for qemu, lib and more
+-, pkgs
++, # Nixpkgs, for qemu, lib and more
++  pkgs
++, # !!! See comment about args in lib/modules.nix
++  specialArgs ? {}
+ , # NixOS configuration to add to the VMs
+   extraConfigurations ? []
+ }:
+@@ -31,7 +33,7 @@ rec {
+     nodes: configurations:
+ 
+     import ./eval-config.nix {
+-      inherit system;
++      inherit system specialArgs;
+       modules = configurations ++ extraConfigurations;
+       baseModules =  (import ../modules/module-list.nix) ++
+         [ ../modules/virtualisation/qemu-vm.nix
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 76a2022082c5..498f97336c02 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -4,10 +4,12 @@
+ , minimal ? false
+   # Ignored
+ , config ? {}
++  # !!! See comment about args in lib/modules.nix
++, specialArgs ? {}
+   # Modules to add to each VM
+ , extraConfigurations ? [] }:
+ 
+-with import ./build-vms.nix { inherit system pkgs minimal extraConfigurations; };
++with import ./build-vms.nix { inherit system pkgs minimal specialArgs extraConfigurations; };
+ with pkgs;
+ 
+ rec {
