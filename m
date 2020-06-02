@@ -1,15 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
-Date: Tue, 02 Jun 2020 13:48:58 +0000
-Message-ID: <89266.c637555556@nixpkgs.nixlore.dev>
-In-Reply-To: <89266@nixpkgs.nixlore.dev>
-References: <89266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_13: 1.13.11 -> 1.13.12
+Date: Tue, 02 Jun 2020 13:49:08 +0000
+Message-ID: <89333.c637555672@nixpkgs.nixlore.dev>
+In-Reply-To: <89333@nixpkgs.nixlore.dev>
+References: <89333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266#issuecomment-637555556
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89333#issuecomment-637555672
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I changed the patching behavior, so that `mkExtension` always patches from the PHP source root, like you did in your patch. I kept my patch, though, since it works for all versions of PHP, not only 7.4. I also feel like removing `HAVE_ZLIB` might be the way to go for upstream as well, since it's probably just a leftover from before php/php-src@ee4295b - if you specify that you want compression support enabled, the extension won't build without `zlib`, since the `PKG_CHECK_MODULES` check will fail...
+FYI, I get following build failure on Ubuntu 18.04 (x86-64) using ``nix-review pr 89333``:
+Looks similar issue to #89334 failure on OfBorg aarch64.
+
+```bash
+code 1; last 10 log lines:
+  ok       cmd/link        6.427s
+  ok     cmd/link/internal/ld    2.493s
+  ok     cmd/link/internal/sym   0.031s
+  ok     cmd/nm  5.123s
+  ok     cmd/objdump     3.774s
+  ok     cmd/pack        2.343s
+  ok     cmd/trace       0.044s
+  ok     cmd/vet 7.083s
+  FAIL
+  2020/06/02 13:18:28 Failed: exit status 1
+cannot build derivation '/nix/store/1945w6li2vqcvp2s3mbiy4qzjqk2p8hb-env.drv': 1 dependencies couldn't be built
+[1 built (1 failed), 10 copied (287.6 MiB), 46.8 MiB DL]
+error: build of '/nix/store/1945w6li2vqcvp2s3mbiy4qzjqk2p8hb-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/89333
+1 package failed to build:
+go_1_13
+```
