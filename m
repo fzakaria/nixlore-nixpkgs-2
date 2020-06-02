@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: use wrapQtAppsHook
-Date: Tue, 02 Jun 2020 20:47:39 +0000
-Message-ID: <89345.c637797164@nixpkgs.nixlore.dev>
-In-Reply-To: <89345@nixpkgs.nixlore.dev>
-References: <89345@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs has (SRI?) hashes that the Nix version in use on travis-ci (2.0.4) can't handle
+Date: Tue, 02 Jun 2020 21:01:51 +0000
+Message-ID: <89275.c637804328@nixpkgs.nixlore.dev>
+In-Reply-To: <89275@nixpkgs.nixlore.dev>
+References: <89275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89345#issuecomment-637797164
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89275#issuecomment-637804328
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #85866?
+@jtojnar Indeed, making a follow up pr to replace those.
