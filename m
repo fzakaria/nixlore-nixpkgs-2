@@ -1,35 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeself: add which to nativeBuildInputs
-Date: Tue, 02 Jun 2020 08:10:51 +0000
-Message-ID: <89343.c637369950@nixpkgs.nixlore.dev>
-In-Reply-To: <89343@nixpkgs.nixlore.dev>
-References: <89343@nixpkgs.nixlore.dev>
+Subject: Package request: timeshift (System restore tool for Linux)
+Date: Tue, 02 Jun 2020 08:12:42 +0000
+Message-ID: <89348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89343#issuecomment-637369950
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is something only required for tests, it should be part of `checkInputs`.
+**Project description**
+_System restore tool for Linux_
 
-But: this seems to build for me on current master, even without this PR.
-It complains about `which` not available, but the tests still succeed.
+This program takes snapshots for the root directory periodically or when told to using either `rsync` or `btrfs`, and allow the user restore them if need be. It is capable to do cross-distribution restore, or 
+to work from a live CD/USB.
 
-I assume that failure on Hydra was caused by something else - further up in the logs, there's the following:
+![Screenshot of Timeshift GUI listing the snapshots](https://raw.githubusercontent.com/teejee2008/timeshift/master/images/main_window.png)
 
-> Not enough space left in /build (2600707200 KB) to decompress ./makeself-test.run (1 KB)
-> Use --nodiskspace option to skip this check and proceed anyway
-> Consider setting TMPDIR to a directory with more free space.
-> testQuiet:20:Failed
+Not sure if snapshots are important for NixOS, but it saves the day when you need to restore _another distribution_ to the previous state inside NixOS, or if you are using nix package manager on other distributions.
 
-This seems to be a faulty comparison? 2600707200 clearly is greater than 1…
+**Metadata**
 
-Digging further, there's also the following:
+* homepage URL: https://github.com/teejee2008/timeshift
+* source URL: https://github.com/teejee2008/timeshift
+* license: gpl3
+* platforms: linux
 
-> tail: invalid number of lines: '+'
-> 
-> gzip: stdin: unexpected end of file
-
-I wonder if more is crashing here, but the test suite doesn't properly exit…
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89348
