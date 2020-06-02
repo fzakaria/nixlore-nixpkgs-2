@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-neb: init
-Date: Tue, 02 Jun 2020 13:21:43 +0000
-Message-ID: <89327.rc433869399@nixpkgs.nixlore.dev>
-In-Reply-To: <89327.rc433801725@nixpkgs.nixlore.dev>
-References: <89327@nixpkgs.nixlore.dev> <89327.rc433801725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.14.3 -> 1.14.4
+Date: Tue, 02 Jun 2020 13:23:22 +0000
+Message-ID: <89334.c637539448@nixpkgs.nixlore.dev>
+In-Reply-To: <89334@nixpkgs.nixlore.dev>
+References: <89334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327#discussion_r433869399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89334#issuecomment-637539448
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/go-neb.nix b/nixos/modules/services/networking/go-neb.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +    baseUrl = mkOption {
-> +      type = types.str;
-> +      description = "Public-facing endpoint that can receive webhooks.";
-> +    };
-> +
-> +    config = mkOption {
-> +      type = types.attrs;
-
-In fact i don't see that used anywhere. Wild!
+@ofborg build go
