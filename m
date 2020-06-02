@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.0.0-rc10 -> 1.0.0-rc90
-Date: Tue, 02 Jun 2020 13:59:09 +0000
-Message-ID: <89339.merged.1591106349@nixpkgs.nixlore.dev>
-In-Reply-To: <89339@nixpkgs.nixlore.dev>
-References: <89339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.10
+Date: Tue, 02 Jun 2020 14:06:30 +0000
+Message-ID: <89352.c637565940@nixpkgs.nixlore.dev>
+In-Reply-To: <89352@nixpkgs.nixlore.dev>
+References: <89352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89339
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89352#issuecomment-637565940
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd522311dd5af5b9e3f9ca023b748438341616c9.
+@drewrisinger you can test with:
+
+`nix run -f https://api.github.com/repos/davidak/nixpkgs/tarball/klavaro10 klavaro`
