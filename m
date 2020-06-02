@@ -1,71 +1,30 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.flower: add missing dependencies
-Date: Tue, 02 Jun 2020 22:21:14 +0000
-Message-ID: <89376.patch.77f51d134af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] octoprint: freeze watchdog
+Date: Tue, 02 Jun 2020 22:21:15 +0000
+Message-ID: <89376.patch.ba9cf1753c84@nixpkgs.nixlore.dev>
 In-Reply-To: <89376@nixpkgs.nixlore.dev>
 References: <89376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/77f51d134af6b02845f1bd1f709fa76335f884b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/ba9cf1753c8470bbc21a9aeef97aa2edfaa81ee1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flower/default.nix         | 32 +++++++++++++++----
- 1 file changed, 26 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/octoprint/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
-index 2b5781341742..3a2f987ed510 100644
---- a/pkgs/development/python-modules/flower/default.nix
-+++ b/pkgs/development/python-modules/flower/default.nix
-@@ -1,22 +1,42 @@
--{ lib, buildPythonPackage, fetchPypi, Babel, celery, importlib-metadata, pytz, tornado, mock }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, Babel
-+, celery
-+, future
-+, humanize
-+, importlib-metadata
-+, mock
-+, pytz
-+, tornado
-+}:
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 3c192c124cbe..7d613f376758 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -20,6 +20,7 @@ let
+       (mkOverride "flaskbabel"  "0.12.2" "11jwp8vvq1gnm31qh6ihy2h393hy18yn9yjp569g60r0wj1x2sii")
+       (mkOverride "tornado"     "4.5.3"  "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d")
+       (mkOverride "psutil"      "5.6.7"  "ffad8eb2ac614518bbe3c0b8eb9dffdb3a8d2e3a7d5da51c5b974fb723a5c5aa")
++      (mkOverride "watchdog"    "0.9.0"  "07cnvvlpif7a6cg4rav39zq8fxa5pfqawchr46433pij0y6napwn")
  
- buildPythonPackage rec {
-   pname = "flower";
-   version = "0.9.4";
--  
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "25782840f7ffc25dcf478d94535a2d815448de4aa6c71426be6abfa9ca417448";
-   };
- 
--  propagatedBuildInputs = [ Babel celery importlib-metadata pytz tornado ];
--  
-+  # flower and humanize aren't listed in setup.py but imported
-+  propagatedBuildInputs = [
-+    Babel
-+    celery
-+    future
-+    importlib-metadata
-+    pytz
-+    tornado
-+    humanize
-+  ];
-+
-   checkInputs = [ mock ];
--  
-+
-   meta = with lib; {
-     description = "Celery Flower";
-     homepage = "https://github.com/mher/flower";
--    license = licenses.bsdOriginal;    
-+    license = licenses.bsdOriginal;
-     maintainers = [ maintainers.arnoldfarkas ];
-   };
- }
+       # Octoprint holds back jinja2 to 2.8.1 due to breaking changes.
+       # This old version does not have updated test config for pytest 4,
