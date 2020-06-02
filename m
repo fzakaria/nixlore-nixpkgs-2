@@ -1,17 +1,33 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openresty: make compatible with nixos nginx module
-Date: Tue, 02 Jun 2020 09:58:06 +0000
-Message-ID: <89342.c637431736@nixpkgs.nixlore.dev>
-In-Reply-To: <89342@nixpkgs.nixlore.dev>
-References: <89342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] haskellPackages.tdlib: Fix system dependencies
+Date: Tue, 02 Jun 2020 10:01:56 +0000
+Message-ID: <89350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89342#issuecomment-637431736
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89350
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nginx-variants
+###### Motivation for this change
 
-@Izorkin done :+1:
+Fix tdlib
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89350
+base-commit: ad62b57855fcf8989d8401ba0b9e744cb6850350
