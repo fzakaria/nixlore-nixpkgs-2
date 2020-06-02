@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: 7.30 -> 7.43
-Date: Tue, 02 Jun 2020 13:57:59 +0000
-Message-ID: <89242.merged.1591106279@nixpkgs.nixlore.dev>
-In-Reply-To: <89242@nixpkgs.nixlore.dev>
-References: <89242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.10
+Date: Tue, 02 Jun 2020 13:58:46 +0000
+Message-ID: <89352.rc433896665@nixpkgs.nixlore.dev>
+In-Reply-To: <89352.rc433850791@nixpkgs.nixlore.dev>
+References: <89352@nixpkgs.nixlore.dev> <89352.rc433850791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89242
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89352#discussion_r433896665
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e1bdc6af05131836a8a9da567976aaa8f2f2174.
+> diff --git a/pkgs/games/klavaro/default.nix b/pkgs/games/klavaro/default.nix
+> @@ -17,14 +17,19 @@ stdenv.mkDerivation rec {
+> [...]
+>      description = "Just another free touch typing tutor program";
+>      homepage = "http://klavaro.sourceforge.net/";
+> -    license = stdenv.lib.licenses.gpl3Plus;
+> -    platforms = stdenv.lib.platforms.linux;
+> -    maintainers = [stdenv.lib.maintainers.mimame];
+> +    license = licenses.gpl3Plus;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ mimame ];
+
+ok, why not
