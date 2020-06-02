@@ -1,23 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/home-assistant: allow arbitrary yaml functions
-Date: Tue, 02 Jun 2020 13:34:36 +0000
-Message-ID: <89337.rc433878633@nixpkgs.nixlore.dev>
-In-Reply-To: <89337.rc433643894@nixpkgs.nixlore.dev>
-References: <89337@nixpkgs.nixlore.dev> <89337.rc433643894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubuntu-themes: init at 19.04
+Date: Tue, 02 Jun 2020 13:41:51 +0000
+Message-ID: <89358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89337#discussion_r433878633
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89358
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -13,7 +13,7 @@ let
->      ${pkgs.remarshal}/bin/json2yaml -i ${configJSON} -o $out
->      # Hack to support secrets, that are encoded as custom yaml objects,
->      # https://www.home-assistant.io/docs/configuration/secrets/
-> -    sed -i -e "s/'\!secret \(.*\)'/\!secret \1/" $out
-> +    sed -i -e "s/'\!\([^[:space:]]\+\) \(.*\)'/\!\1 \2/" $out
+###### Motivation for this change
 
-My mistake, probably didn't properly update the nixpkgs checkout when testing.
+Add [ubuntu-themes](https://launchpad.net/ubuntu-themes), with the Ubuntu monochrome and Suru icon themes, Ambiance and Radiance themes, and Ubuntu artwork
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89358
+base-commit: f53752834a3bfbf85554cf8ba850739fc93af133
