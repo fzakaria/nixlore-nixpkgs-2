@@ -1,29 +1,31 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problematic behavior of `buildGoModule` in conjunction with `vendorSha256`
-Date: Tue, 02 Jun 2020 18:27:22 +0000
-Message-ID: <89310.c637726656@nixpkgs.nixlore.dev>
-In-Reply-To: <89310@nixpkgs.nixlore.dev>
-References: <89310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unbreak haskellPackages.qtah-qt5 and related packages
+Date: Tue, 02 Jun 2020 18:45:34 +0000
+Message-ID: <89371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89310#issuecomment-637726656
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89371
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not seeing vendor.patch files?
-```
-% git show && grep vendor.patch . -r                                                                       ~/nixpkgs
-commit 467ce5a9f45aaf96110b41eb863a56866e1c2c3c (HEAD -> master, origin/master, origin/HEAD)
-Merge: aabcd40fdc2 5f2eb9ae102
-Author: Lassulus <github@lassul.us>
-Date:   Tue Jun 2 20:00:15 2020 +0200
+###### Motivation for this change
 
-    Merge pull request #88929 from geistesk/hash_extender-20200324
-    
-    hash_extender: 2017-04-10 -> unstable-2020-03-24
+###### Things done
 
-./pkgs/tools/misc/peep/default.nix:  cargoPatches = [ ./0001-Add-Cargo.lock-by-running-cargo-vendor.patch ];
-Binary file ./.git/index matches
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89371
+base-commit: 70ec72737f5b0f4f937b6f02f0cbf9e3ac3413c2
