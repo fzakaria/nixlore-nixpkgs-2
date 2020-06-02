@@ -1,21 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_13: fix julia_13 missing Lib of lapack.
-Date: Tue, 02 Jun 2020 13:08:45 +0000
-Message-ID: <89270.r422657320@nixpkgs.nixlore.dev>
-In-Reply-To: <89270@nixpkgs.nixlore.dev>
-References: <89270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-neb: init
+Date: Tue, 02 Jun 2020 13:11:40 +0000
+Message-ID: <89327.c637532682@nixpkgs.nixlore.dev>
+In-Reply-To: <89327@nixpkgs.nixlore.dev>
+References: <89327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270#pullrequestreview-422657320
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327#issuecomment-637532682
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-With ``nix-review pr 89270``, **doesn't build**. Seems to be b/c of upstream test failures. However, this is a strict improvement and it would likely build if tests disabled. See comments in thread for status of Julia testing in Nix @twhitehead.
-Fixes fallout from #83888
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+@tilpner the bot has two modes. Statefully saving the config in an sqlite DB or reading the config from a config file. So the DB you are mentioning is not data state but only for config state. We opted to support only the second option, because it supports the same features and is much more nix like.
