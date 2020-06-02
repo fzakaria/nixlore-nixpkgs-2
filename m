@@ -1,31 +1,37 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: timeshift (System restore tool for Linux)
-Date: Tue, 02 Jun 2020 08:12:42 +0000
-Message-ID: <89348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hlint: fix evaluation problems
+Date: Tue, 02 Jun 2020 08:39:35 +0000
+Message-ID: <89349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89349
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_System restore tool for Linux_
+###### Motivation for this change
 
-This program takes snapshots for the root directory periodically or when told to using either `rsync` or `btrfs`, and allow the user restore them if need be. It is capable to do cross-distribution restore, or 
-to work from a live CD/USB.
+`haskell-packages` was failing to evaluate.  This was because of some finicky overrides for the new `hlint`.
 
-![Screenshot of Timeshift GUI listing the snapshots](https://raw.githubusercontent.com/teejee2008/timeshift/master/images/main_window.png)
+I've added some packages to our `extra-packages` so that this problem doesn't happy again in the near future.
 
-Not sure if snapshots are important for NixOS, but it saves the day when you need to restore _another distribution_ to the previous state inside NixOS, or if you are using nix package manager on other distributions.
+I've checked that `haskell-updates` can now safely evaluate with the `nix-env -qa --out-path -f.` command.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/teejee2008/timeshift
-* source URL: https://github.com/teejee2008/timeshift
-* license: gpl3
-* platforms: linux
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89348
+GitHub: https://github.com/NixOS/nixpkgs/pull/89349
+base-commit: 470787c6cd33072d456c33be4a525c2ead41a7a4
