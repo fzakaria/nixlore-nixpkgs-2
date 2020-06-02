@@ -1,30 +1,35 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Plover plugins
-Date: Tue, 02 Jun 2020 05:05:22 +0000
-Message-ID: <89341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openresty: make compatible with nixos nginx module
+Date: Tue, 02 Jun 2020 05:07:03 +0000
+Message-ID: <89342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89341
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89342
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Summary
+##### Motivation for this change
 
-Plover, the open source stenography software, has a number of plugins that help extend it and make it even more useful.
+Openresty currently fails to start when provided to services.nginx, as it can't load fastcgi.conf.
 
-Typically, when you install plover, the `plover-plugin-manager` plugin is going to be installed with it. This is not the case, and my efforts to override plover with it as a dependency have had me failing to even build it using Nix due to a number of vague errors.
+This PR resolves that, and adds a test to ensure that all nginx variants in nixpkgs (or at least the ones I'm aware of...) can start and serve a simple request.
 
-# Implementation options
+###### Things done
 
-  1. Package `plover-plugin-manager` and add it as a dependency to Plover and go on with your day, letting Plover manage its own plugins imperatively. I'm not entirely certain just adding plugins as dependencies works, as I'm yet to be able to get a Python package to build with `plover.dev` as a dependency.
-  2. Package all Plover plugins and add something like `ploverWithPlugins` for a working Plover installation with a set of plugins installed.
-
-# Notable issues
-
-  1. It looks like in a PR a bit back Plover moved out of the python packages set based on nothing depending on it as a library. That situation has changed, and plover plugins use Plover as a dependency.
-  2. I've been completely unable to get `plover-plugin-manager` to build or install, even from wheel and most of the issues seem to center around having `plover.dev` as a propagatedBuildInput.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89341
+GitHub: https://github.com/NixOS/nixpkgs/pull/89342
+base-commit: 53d0dc663895d11bbbea9a78ce8bca6899acdee8
