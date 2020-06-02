@@ -1,34 +1,40 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stage-1: retry mounting ZFS root a few times
-Date: Tue, 02 Jun 2020 10:31:32 +0000
-Message-ID: <89353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stage-1: retry mounting ZFS root a few times
+Date: Tue, 02 Jun 2020 10:31:33 +0000
+Message-ID: <89353.patch.e2341359953d@nixpkgs.nixlore.dev>
+In-Reply-To: <89353@nixpkgs.nixlore.dev>
+References: <89353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89353/commits/e2341359953dcf1361c47e80d6ca3bdb83cfbdc6
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a workaround for NixOS/nixpkgs#25383.
-I've been running my ZFS and non-ZFS systems with this change for years but had forgotten to submit a PR.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is a workaround for NixOS/nixpkgs#25383
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89353
-base-commit: 3327b9a385f5ec2e219bf93b48896772b3f66afc
+ nixos/modules/system/boot/stage-1-init.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index 607aec87f01e..0f6648b4dca7 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -370,12 +370,14 @@ mountFS() {
+ 
+     mkdir -p "/mnt-root$mountPoint"
+ 
+-    # For CIFS mounts, retry a few times before giving up.
++    # For ZFS and CIFS mounts, retry a few times before giving up.
++    # We do this for ZFS as a workaround for issue NixOS/nixpkgs#25383.
+     local n=0
+     while true; do
+         mount "/mnt-root$mountPoint" && break
+-        if [ "$fsType" != cifs -o "$n" -ge 10 ]; then fail; break; fi
++        if [ \( "$fsType" != cifs -a "$fsType" != zfs \) -o "$n" -ge 10 ]; then fail; break; fi
+         echo "retrying..."
++        sleep 1
+         n=$((n + 1))
+     done
+ 
