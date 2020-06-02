@@ -1,49 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.zope_lifecycleevent: fix tests
-Date: Tue, 02 Jun 2020 22:21:11 +0000
-Message-ID: <89376.patch.9ef462604d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.clickclick: fix tests
+Date: Tue, 02 Jun 2020 22:21:12 +0000
+Message-ID: <89376.patch.f6ee2b7fab78@nixpkgs.nixlore.dev>
 In-Reply-To: <89376@nixpkgs.nixlore.dev>
 References: <89376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/9ef462604d133c0f757422cb6e61b4ffedf89b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376/commits/f6ee2b7fab7806f9545764352d9606f8380eaa41
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope_lifecycleevent/default.nix    | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/clickclick/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zope_lifecycleevent/default.nix b/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-index 2beabc8a61c7..6494aa7a71af 100644
---- a/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-+++ b/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-@@ -1,8 +1,10 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, isPy3k
- , zope_event
- , zope_component
-+, zope_interface
- }:
+diff --git a/pkgs/development/python-modules/clickclick/default.nix b/pkgs/development/python-modules/clickclick/default.nix
+index d35c356c8220..b2e23dc55bdb 100644
+--- a/pkgs/development/python-modules/clickclick/default.nix
++++ b/pkgs/development/python-modules/clickclick/default.nix
+@@ -14,8 +14,10 @@ buildPythonPackage rec {
+   checkInputs = [ pytestCheckHook pytestcov ];
+   propagatedBuildInputs = [ flake8 click pyyaml six ];
  
- buildPythonPackage rec {
-@@ -16,6 +18,15 @@ buildPythonPackage rec {
+-  disabledTests = lib.optionals isPy36 [
++  # test_cli asserts on exact quoting style of output
++  disabledTests = [
+     "test_cli"
++  ] ++ lib.optionals isPy36 [
+     "test_choice_default"
+   ];
  
-   propagatedBuildInputs = [ zope_event zope_component ];
- 
-+  # namespace colides with local directory
-+  doCheck = false;
-+
-+  # zope uses pep 420 namespaces for python3, doesn't work with nix + python2
-+  pythonImportsCheck = stdenv.lib.optionals isPy3k [
-+    "zope.lifecycleevent"
-+    "zope.interface"
-+  ];
-+
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/zopefoundation/zope.lifecycleevent";
-     description = "Object life-cycle events";
