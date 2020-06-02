@@ -1,71 +1,19 @@
-From: "Jamie McClymont" <jamie@kwiius.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nginx: ensure all variants have a basic level of testing
-Date: Tue, 02 Jun 2020 05:07:05 +0000
-Message-ID: <89342.patch.44007dec5c96@nixpkgs.nixlore.dev>
-In-Reply-To: <89342@nixpkgs.nixlore.dev>
-References: <89342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Node packages include peer dependencies
+Date: Tue, 02 Jun 2020 05:20:08 +0000
+Message-ID: <89269.c637282466@nixpkgs.nixlore.dev>
+In-Reply-To: <89269@nixpkgs.nixlore.dev>
+References: <89269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89342/commits/44007dec5c96dbfa3aa2aa5850a4c05804eae38e
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89269#issuecomment-637282466
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix      |  1 +
- nixos/tests/nginx-variants.nix | 33 +++++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 nixos/tests/nginx-variants.nix
+I see, the thing is packages would need to have their peerDependencies to work, but to do it the nix way we would want those packages to be installed as their own derivations and then linked in. But in that case we would have to do something like this:
+https://github.com/terlar/nixpkgs/commit/040444a1c1b3e6830e64b8eb081825a2a93b11f7
+For every such package, would we prefer that instead? That was my first idea.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 796c626f3dde..30aa15c3d53f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -233,6 +233,7 @@ in
-   nginx-pubhtml = handleTest ./nginx-pubhtml.nix {};
-   nginx-sandbox = handleTestOn ["x86_64-linux"] ./nginx-sandbox.nix {};
-   nginx-sso = handleTest ./nginx-sso.nix {};
-+  nginx-variants = handleTest ./nginx-variants.nix {};
-   nix-ssh-serve = handleTest ./nix-ssh-serve.nix {};
-   nixos-generate-config = handleTest ./nixos-generate-config.nix {};
-   novacomd = handleTestOn ["x86_64-linux"] ./novacomd.nix {};
-diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
-new file mode 100644
-index 000000000000..ca4655391bc5
---- /dev/null
-+++ b/nixos/tests/nginx-variants.nix
-@@ -0,0 +1,33 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../.. { inherit system config; }
-+}:
-+
-+with import ../lib/testing-python.nix { inherit system pkgs; };
-+
-+builtins.listToAttrs (
-+  builtins.map
-+    (nginxName:
-+      {
-+        name = nginxName;
-+        value = makeTest {
-+          name = "nginx-variant-${nginxName}";
-+
-+          machine = { pkgs, ... }: {
-+            services.nginx = {
-+              enable = true;
-+              virtualHosts.localhost.locations."/".return = "200 'foo'";
-+              package = pkgs."${nginxName}";
-+            };
-+          };
-+
-+          testScript = ''
-+            machine.wait_for_unit("nginx")
-+            machine.wait_for_open_port(80)
-+            machine.succeed('test "$(curl -fvvv http://localhost/)" = foo')
-+          '';
-+        };
-+      }
-+    )
-+    [ "nginxStable" "nginxUnstable" "nginxShibboleth" "openresty" "tengine" ]
-+)
+The drawback of doing like this is only that the package is bundled together with the package and therefore duplicated across the store in every place where that peer dependency is used. But is that really so bad?
