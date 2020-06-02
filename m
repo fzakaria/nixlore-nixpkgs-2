@@ -1,19 +1,21 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
-Date: Tue, 02 Jun 2020 10:31:51 +0000
-Message-ID: <89248.rc433778255@nixpkgs.nixlore.dev>
-In-Reply-To: <89248.rc433340630@nixpkgs.nixlore.dev>
-References: <89248@nixpkgs.nixlore.dev> <89248.rc433340630@nixpkgs.nixlore.dev>
+Subject: Re: Package request: timeshift (System restore tool for Linux)
+Date: Tue, 02 Jun 2020 10:35:01 +0000
+Message-ID: <89348.c637449643@nixpkgs.nixlore.dev>
+In-Reply-To: <89348@nixpkgs.nixlore.dev>
+References: <89348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248#discussion_r433778255
-X-GitHub-Login: winpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348#issuecomment-637449643
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchFromGitHub, buildPythonPackage, pythonPackages }:
+>Not sure if snapshots are important for NixOS
 
-Done.
+from their readme:
+
+>It is designed to protect only system files and settings. User files such as documents, pictures and music are excluded.
+
+that is not really usefull since nixos already allows rollbacks
