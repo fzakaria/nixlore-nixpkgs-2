@@ -1,27 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 2.2.1 -> 3.2.0
-Date: Tue, 02 Jun 2020 22:58:21 +0000
-Message-ID: <89357.rc434219761@nixpkgs.nixlore.dev>
-In-Reply-To: <89357.patch.cd712e625e7b@nixpkgs.nixlore.dev>
-References: <89357@nixpkgs.nixlore.dev> <89357.patch.cd712e625e7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: fix configuration on aarch64
+Date: Tue, 02 Jun 2020 23:30:56 +0000
+Message-ID: <89356.c637860608@nixpkgs.nixlore.dev>
+In-Reply-To: <89356@nixpkgs.nixlore.dev>
+References: <89356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89357#discussion_r434219761
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89356#issuecomment-637860608
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-> @@ -2,15 +2,15 @@
-> [...]
->      owner = "bazelbuild";
->      repo = "buildtools";
->      rev = version;
-> -    sha256 = "165jvn7r7bxivb8mpvp6dni5a5ns9a3vm6y5clyxdbjhfkll8wra";
-> +    sha256 = "1zv3nagam2x1w072yiv7314183z0saabhj9g7yvlfs8ld1m01xss";
->    };
->  
->    goDeps = ./deps.nix;
+That's because on aarch64 `haveDell` gets evaluated to `false` and therefore the `dell` plugin doesn't get built and the  `/nix/store/fwupd-.../etc/fwupd/remotes.d/dell-esrt.conf` file doesn't get installed, so we end up with a symlink in `/etc` pointing to a non-existent `/nix/store/fwupd-.../etc/.../dell-esrt.conf` file.
 
-From what I can tell in the repo the deps didn't change, but I don't remember how this file was generated in the first place. Especially the protobuf dependency come from a transitive dependency.
+The failure to open the symlink causes the `fwupd` service to fail to start.
