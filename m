@@ -1,51 +1,32 @@
-From: "jakobrs" <jakobrs100@gmail.com>
+From: "Rovanion" <Rovanion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/manual: clarify what `exit` does with shell_on_fail
-Date: Tue, 02 Jun 2020 15:05:06 +0000
-Message-ID: <89365.patch.891a71a18c38@nixpkgs.nixlore.dev>
-In-Reply-To: <89365@nixpkgs.nixlore.dev>
-References: <89365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcm: 202003 -> 202005
+Date: Tue, 02 Jun 2020 15:20:00 +0000
+Message-ID: <89366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89365/commits/891a71a18c38ae4a96713c66612bc4101d401539
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89366
+X-GitHub-Login: Rovanion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/administration/boot-problems.xml | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The latest release of PCM claims to include a prometheus exporter that I want to use.
 
-diff --git a/nixos/doc/manual/administration/boot-problems.xml b/nixos/doc/manual/administration/boot-problems.xml
-index 75a8c4b46650..badc374ebcfd 100644
---- a/nixos/doc/manual/administration/boot-problems.xml
-+++ b/nixos/doc/manual/administration/boot-problems.xml
-@@ -19,9 +19,9 @@
-     </term>
-     <listitem>
-      <para>
--      Start a root shell if something goes wrong in stage 1 of the boot process
--      (the initial ramdisk). This is disabled by default because there is no
--      authentication for the root shell.
-+      Allows the user to start a root shell if something goes wrong in stage 1
-+      of the boot process (the initial ramdisk). This is disabled by default
-+      because there is no authentication for the root shell.
-      </para>
-     </listitem>
-    </varlistentry>
-@@ -106,6 +106,15 @@
-   <manvolnum>1</manvolnum></citerefentry>.
-  </para>
- 
-+ <para>
-+  Notice that for <literal>boot.shell_on_fail</literal>,
-+  <literal>boot.debug1</literal>, <literal>boot.debug1devices</literal>, and
-+  <literal>boot.debug1mounts</literal>, if you did <emphasis>not</emphasis>
-+  select "start the new shell as pid 1", and you <literal>exit</literal> from
-+  the new shell, boot will proceed normally from the point where it failed, as
-+  if you'd chosen "ignore the error and continue".
-+ </para>
-+
-  <para>
-   If no login prompts or X11 login screens appear (e.g. due to hanging
-   dependencies), you can press Alt+ArrowUp. If you’re lucky, this will start
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89366
+base-commit: 9f15e95ff22ee1254485118979a6bd4b2b5bcd6d
