@@ -1,27 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: use wrapQtAppsHook
-Date: Tue, 02 Jun 2020 13:47:00 +0000
-Message-ID: <89345.c637554461@nixpkgs.nixlore.dev>
-In-Reply-To: <89345@nixpkgs.nixlore.dev>
-References: <89345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
+Date: Tue, 02 Jun 2020 13:48:58 +0000
+Message-ID: <89266.c637555556@nixpkgs.nixlore.dev>
+In-Reply-To: <89266@nixpkgs.nixlore.dev>
+References: <89266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89345#issuecomment-637554461
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266#issuecomment-637555556
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to launch on Ubuntu 18.04. Had similar troubles with other GTK apps on Ubuntu before, so take with a grain of salt.
-```bash
-[nix-shell:~/.cache/nixpkgs-review/pr-89345]$ olive-editor
-
-(process:980): Gtk-WARNING **: 09:45:56.615: Locale not supported by C library.
-        Using the fallback 'C' locale.
-Gtk-Message: 09:45:56.812: Failed to load module "canberra-gtk-module"
-Gtk-Message: 09:45:56.812: Failed to load module "canberra-gtk-module"
-2020-06-02T09:45:56 [WARNING] qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 0, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-2020-06-02T09:45:56 [WARNING] qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 0, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-2020-06-02T09:45:56 [FATAL] Could not initialize GLX
-Aborted (core dumped)
-```
+@jtojnar I changed the patching behavior, so that `mkExtension` always patches from the PHP source root, like you did in your patch. I kept my patch, though, since it works for all versions of PHP, not only 7.4. I also feel like removing `HAVE_ZLIB` might be the way to go for upstream as well, since it's probably just a leftover from before php/php-src@ee4295b - if you specify that you want compression support enabled, the extension won't build without `zlib`, since the `PKG_CHECK_MODULES` check will fail...
