@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.0.0-rc10 -> 1.0.0-rc90
-Date: Tue, 02 Jun 2020 07:48:07 +0000
-Message-ID: <89339.r422423644@nixpkgs.nixlore.dev>
-In-Reply-To: <89339@nixpkgs.nixlore.dev>
-References: <89339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-haskell: Remove tensorflow-mnist
+Date: Tue, 02 Jun 2020 07:58:08 +0000
+Message-ID: <89347.c637363069@nixpkgs.nixlore.dev>
+In-Reply-To: <89347@nixpkgs.nixlore.dev>
+References: <89347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89339#pullrequestreview-422423644
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89347#issuecomment-637363069
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :tiger:
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+@mikesperber LGTM, thanks for following up here!
