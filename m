@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.enlightenment: 0.24.0 -> 0.24.1
-Date: Tue, 02 Jun 2020 10:39:52 +0000
-Message-ID: <89294.merged.1591094392@nixpkgs.nixlore.dev>
-In-Reply-To: <89294@nixpkgs.nixlore.dev>
-References: <89294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
+Date: Tue, 02 Jun 2020 10:40:28 +0000
+Message-ID: <89248.c637452331@nixpkgs.nixlore.dev>
+In-Reply-To: <89248@nixpkgs.nixlore.dev>
+References: <89248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89294
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248#issuecomment-637452331
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23429b6991413a71552261864dab1b3fdce64e33.
+@drewrisinger Thank you for your feedback. I always learn something new when contributing a new package.
