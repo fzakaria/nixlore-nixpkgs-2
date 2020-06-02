@@ -1,43 +1,37 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "roman" <roman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Unbreak qtah
-Date: Tue, 02 Jun 2020 18:45:35 +0000
-Message-ID: <89371.patch.537f32adb0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <89371@nixpkgs.nixlore.dev>
-References: <89371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gotools: update comments regarding gopls
+Date: Tue, 02 Jun 2020 18:46:32 +0000
+Message-ID: <89372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89371/commits/537f32adb0c353c3c2e1bbd2080e43379c4d95cd
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89372
+X-GitHub-Login: roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix.yaml         | 7 -------
- 1 file changed, 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e775618cf904..ddf311b0f622 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6050,9 +6050,6 @@ broken-packages:
-   - hOpenPGP
-   - hopenpgp-tools
-   - hopfield
--  - hoppy-docs
--  - hoppy-generator
--  - hoppy-std
-   - hops
-   - hoq
-   - horizon
-@@ -8577,10 +8574,6 @@ broken-packages:
-   - qr-imager
-   - qr-repa
-   - qsem
--  - qtah-cpp-qt5
--  - qtah-examples
--  - qtah-generator
--  - qtah-qt5
-   - QuadEdge
-   - QuadTree
-   - quantfin
+Update documentation of the gotools derivation to inform users that were relying this derivation to get the gopls binary where to get it now.
+
+Closes #88716
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+NOTE: Given the changes are only documentation, I did not bother the derivation result is misbehaving.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89372
+base-commit: 467ce5a9f45aaf96110b41eb863a56866e1c2c3c
