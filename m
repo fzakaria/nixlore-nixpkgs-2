@@ -1,17 +1,15 @@
-From: "soareschen" <soareschen@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbar: use libintl on darwin
-Date: Tue, 02 Jun 2020 09:17:11 +0000
-Message-ID: <89298.c637409245@nixpkgs.nixlore.dev>
-In-Reply-To: <89298@nixpkgs.nixlore.dev>
-References: <89298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopacked - init at 0.4.1
+Date: Tue, 02 Jun 2020 09:19:34 +0000
+Message-ID: <89177.merged.1591089574@nixpkgs.nixlore.dev>
+In-Reply-To: <89177@nixpkgs.nixlore.dev>
+References: <89177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89298#issuecomment-637409245
-X-GitHub-Login: soareschen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89177
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "libintlOrEmpty" seemed to be phased out in 2018, according to its entry in pkgs/top-level/aliases.nix.
-
-Got it. I have updated it to use `libintl` following the pattern in #37012.
+Merged into master as 00df2371122aeb96b4ca80451b1ac7b9b7b8d847.
