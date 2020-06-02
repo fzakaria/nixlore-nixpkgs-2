@@ -1,27 +1,15 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
-Date: Tue, 02 Jun 2020 10:37:10 +0000
-Message-ID: <89248.rc433780791@nixpkgs.nixlore.dev>
-In-Reply-To: <89248.rc433343570@nixpkgs.nixlore.dev>
-References: <89248@nixpkgs.nixlore.dev> <89248.rc433343570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.enlightenment: 0.24.0 -> 0.24.1
+Date: Tue, 02 Jun 2020 10:39:52 +0000
+Message-ID: <89294.merged.1591094392@nixpkgs.nixlore.dev>
+In-Reply-To: <89294@nixpkgs.nixlore.dev>
+References: <89294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248#discussion_r433780791
-X-GitHub-Login: winpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89294
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    pytest -vv -l --pep8 --ignore docs
-> +  '';
-> +
-> +  propagatedBuildInputs = with pythonPackages; [ pytest inflection factory_boy ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Integration of factory_boy into the pytest runner.";
-> +    homepage = "https://github.com/pytest-dev/pytest-factoryboy";
-
-Done.
+Merged into master as 23429b6991413a71552261864dab1b3fdce64e33.
