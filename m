@@ -1,71 +1,64 @@
 From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/nginx: ensure all variants have a basic level of testing
-Date: Tue, 02 Jun 2020 05:37:45 +0000
-Message-ID: <89344.patch.44007dec5c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nginx: change how the perl module is configured
+Date: Tue, 02 Jun 2020 05:37:46 +0000
+Message-ID: <89344.patch.dca001e92312@nixpkgs.nixlore.dev>
 In-Reply-To: <89344@nixpkgs.nixlore.dev>
 References: <89344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89344/commits/44007dec5c96dbfa3aa2aa5850a4c05804eae38e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89344/commits/dca001e92312a4bc837f2a087c24fbea4069d8ca
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously, http_perl_module was disabled by overriding perl=null -- this means
+it is impossible to disable http_perl_module in openresty, since openresty
+requires perl for its configure scripts.
 ---
- nixos/tests/all-tests.nix      |  1 +
- nixos/tests/nginx-variants.nix | 33 +++++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 nixos/tests/nginx-variants.nix
+ pkgs/servers/http/nginx/generic.nix | 3 ++-
+ pkgs/top-level/all-packages.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 796c626f3dde..30aa15c3d53f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -233,6 +233,7 @@ in
-   nginx-pubhtml = handleTest ./nginx-pubhtml.nix {};
-   nginx-sandbox = handleTestOn ["x86_64-linux"] ./nginx-sandbox.nix {};
-   nginx-sso = handleTest ./nginx-sso.nix {};
-+  nginx-variants = handleTest ./nginx-variants.nix {};
-   nix-ssh-serve = handleTest ./nix-ssh-serve.nix {};
-   nixos-generate-config = handleTest ./nixos-generate-config.nix {};
-   novacomd = handleTestOn ["x86_64-linux"] ./novacomd.nix {};
-diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
-new file mode 100644
-index 000000000000..ca4655391bc5
---- /dev/null
-+++ b/nixos/tests/nginx-variants.nix
-@@ -0,0 +1,33 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../.. { inherit system config; }
-+}:
-+
-+with import ../lib/testing-python.nix { inherit system pkgs; };
-+
-+builtins.listToAttrs (
-+  builtins.map
-+    (nginxName:
-+      {
-+        name = nginxName;
-+        value = makeTest {
-+          name = "nginx-variant-${nginxName}";
-+
-+          machine = { pkgs, ... }: {
-+            services.nginx = {
-+              enable = true;
-+              virtualHosts.localhost.locations."/".return = "200 'foo'";
-+              package = pkgs."${nginxName}";
-+            };
-+          };
-+
-+          testScript = ''
-+            machine.wait_for_unit("nginx")
-+            machine.wait_for_open_port(80)
-+            machine.succeed('test "$(curl -fvvv http://localhost/)" = foo')
-+          '';
-+        };
-+      }
-+    )
-+    [ "nginxStable" "nginxUnstable" "nginxShibboleth" "openresty" "tengine" ]
-+)
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 80bc1458ad7a..6ec5b0a78510 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -4,6 +4,7 @@
+ , withDebug ? false
+ , withStream ? true
+ , withMail ? false
++, withPerl ? true
+ , modules ? []
+ , ...
+ }:
+@@ -87,7 +88,7 @@ stdenv.mkDerivation {
+   ] ++ optionals withMail [
+     "--with-mail"
+     "--with-mail_ssl_module"
+-  ] ++ optional (perl != null) [
++  ] ++ optionals withPerl [
+     "--with-http_perl_module"
+     "--with-perl=${perl}/bin/perl"
+     "--with-perl_modules_path=lib/perl5"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 072c892ccd60..7159c101d387 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15847,14 +15847,14 @@ in
+   nginx = nginxStable;
+ 
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+-    perl = null;
++    withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
+     modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+   };
+ 
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+-    perl = null;
++    withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
+     modules = [ nginxModules.dav nginxModules.moreheaders ];
