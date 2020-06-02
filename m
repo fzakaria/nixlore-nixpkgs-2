@@ -1,19 +1,28 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.10
-Date: Tue, 02 Jun 2020 12:55:28 +0000
-Message-ID: <89352.r422643199@nixpkgs.nixlore.dev>
-In-Reply-To: <89352@nixpkgs.nixlore.dev>
-References: <89352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-factoryboy: init at 2.0.3
+Date: Tue, 02 Jun 2020 12:59:58 +0000
+Message-ID: <89248.rc433855374@nixpkgs.nixlore.dev>
+In-Reply-To: <89248.rc433341438@nixpkgs.nixlore.dev>
+References: <89248@nixpkgs.nixlore.dev> <89248.rc433341438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89352#pullrequestreview-422643199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89248#discussion_r433855374
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  # The project uses tox, which we can't. So we simply run pytest manually.
+> +  checkInputs = with pythonPackages; [
+> +    pytest
+> +    pytestcache
+> +    pytestcov
+> +    pytestpep8
+> +    mock
+> +  ];
 
-- [x] Squash 3.09 & 3.10 commits (could honestly squash all these commits together)
-- [x] Rename PR to something like ``klavaro: 3.08 -> 3.10``
-- [ ] Haven't tested build locally
+Huh, interesting. I've never seen that done before. In that case, I would either remove the addopts in ``postPatch`` (i.e. ``substituteInPlace tox.ini --replace "oldstring" ""``, or just leave it as is b/c it doesn't hurt anything.
+Also, please mark other comments as resolved, it makes it easier to read this PR.
