@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: 7.30 -> 7.43
-Date: Tue, 02 Jun 2020 10:13:50 +0000
-Message-ID: <89242.c637439856@nixpkgs.nixlore.dev>
-In-Reply-To: <89242@nixpkgs.nixlore.dev>
-References: <89242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbar: use libintl on darwin
+Date: Tue, 02 Jun 2020 10:18:47 +0000
+Message-ID: <89298.c637442137@nixpkgs.nixlore.dev>
+In-Reply-To: <89298@nixpkgs.nixlore.dev>
+References: <89298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89242#issuecomment-637439856
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89298#issuecomment-637442137
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit message should be: `yquake2: 7.30 -> 7.43`
+Please squash commits, then I'll merge.
