@@ -1,17 +1,19 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: check interface state files exist before acting on them
-Date: Tue, 02 Jun 2020 06:30:23 +0000
-Message-ID: <89159.c637308039@nixpkgs.nixlore.dev>
-In-Reply-To: <89159@nixpkgs.nixlore.dev>
-References: <89159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.0.0-rc10 -> 1.0.0-rc90
+Date: Tue, 02 Jun 2020 06:43:19 +0000
+Message-ID: <89339.r422383257@nixpkgs.nixlore.dev>
+In-Reply-To: <89339@nixpkgs.nixlore.dev>
+References: <89339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89159#issuecomment-637308039
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89339#pullrequestreview-422383257
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIUC this should happen when static routes are configured but no static addresses are given or vice versa. Can you confirm?
+Approved.
 
-I can only confirm the case I have mentioned in the issue #89158: I have configured a `bond0` bond with `ens33` and `ens34` interfaces. I configured static IPs for `networking.interfaces.bond0` and I don't configure anything for `networking.interfaces.ens33` or `networking.interfaces.ens34`.
+LGTM :grin:
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
