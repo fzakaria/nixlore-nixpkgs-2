@@ -1,31 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/tools/gotools/default.nix
-Date: Tue, 02 Jun 2020 18:46:35 +0000
-Message-ID: <89372.patch.79e055eb3b70@nixpkgs.nixlore.dev>
-In-Reply-To: <89372@nixpkgs.nixlore.dev>
-References: <89372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinnwand: 1.1.0 -> 1.1.1
+Date: Tue, 02 Jun 2020 18:53:21 +0000
+Message-ID: <89373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89372/commits/79e055eb3b70a16df924b369b8ebc9d319c6c287
-X-GitHub-Login: roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89373
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-index 255b664d95e3..f3cc37fa64aa 100644
---- a/pkgs/development/tools/gotools/default.nix
-+++ b/pkgs/development/tools/gotools/default.nix
-@@ -15,7 +15,7 @@ buildGoModule rec {
-   # Given that, we can't have the gopls binary be part of the gotools
-   # derivation.
-   #
--  # We have a seperate derivation to build the gopls tool.
-+  # The attribute "gopls" provides the gopls binary.
-   #
-   # Related
-   #
+New upstream release: https://github.com/supakeen/pinnwand/releases/tag/v1.1.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89373
+base-commit: 467ce5a9f45aaf96110b41eb863a56866e1c2c3c
