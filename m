@@ -1,25 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: use wrapQtAppsHook
-Date: Tue, 02 Jun 2020 13:16:37 +0000
-Message-ID: <89345.rc433866012@nixpkgs.nixlore.dev>
-In-Reply-To: <89345.patch.654d1ca4b9f6@nixpkgs.nixlore.dev>
-References: <89345@nixpkgs.nixlore.dev> <89345.patch.654d1ca4b9f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-neb: init
+Date: Tue, 02 Jun 2020 13:21:43 +0000
+Message-ID: <89327.rc433869399@nixpkgs.nixlore.dev>
+In-Reply-To: <89327.rc433801725@nixpkgs.nixlore.dev>
+References: <89327@nixpkgs.nixlore.dev> <89327.rc433801725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89345#discussion_r433866012
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327#discussion_r433869399
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
-> @@ -1,6 +1,6 @@
-> -{ stdenv, fetchFromGitHub, pkgconfig, which, qmake, mkDerivation,
-> -  qtbase, qtmultimedia, frei0r, opencolorio, ffmpeg-full,
-> -  CoreFoundation  }:
-> +{ stdenv, fetchFromGitHub, pkgconfig, which, qmake, mkDerivation, qtbase,
-> +  qtmultimedia, wrapQtAppsHook, frei0r, opencolorio, ffmpeg-full,
+> diff --git a/nixos/modules/services/networking/go-neb.nix b/nixos/modules/services/networking/go-neb.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +    baseUrl = mkOption {
+> +      type = types.str;
+> +      description = "Public-facing endpoint that can receive webhooks.";
+> +    };
+> +
+> +    config = mkOption {
+> +      type = types.attrs;
 
-Do you need both qtbase & qtmultimedia? They're not explicitly used.
-
-Otherwise, diff LGTM. Building locally currently.
+In fact i don't see that used anywhere. Wild!
