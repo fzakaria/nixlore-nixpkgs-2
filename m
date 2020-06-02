@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-neb: init
-Date: Tue, 02 Jun 2020 00:22:58 +0000
-Message-ID: <89327.rc433556056@nixpkgs.nixlore.dev>
-In-Reply-To: <89327.rc433555509@nixpkgs.nixlore.dev>
-References: <89327@nixpkgs.nixlore.dev> <89327.rc433555509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 0.17.1 -> 0.18.2
+Date: Tue, 02 Jun 2020 01:33:35 +0000
+Message-ID: <89295.merged.1591061615@nixpkgs.nixlore.dev>
+In-Reply-To: <89295@nixpkgs.nixlore.dev>
+References: <89295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89327#discussion_r433556056
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89295
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/go-neb.nix b/nixos/modules/services/networking/go-neb.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.go-neb = {
-> +      description = "Extensible matrix bot written in Go";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment = {
-> +        BASE_URL = "${cfg.baseUrl}";
-
-Indeed!
+Merged into master as cfa5a0c0e09e62780c627fddcfb9b23ee1a893fe.
