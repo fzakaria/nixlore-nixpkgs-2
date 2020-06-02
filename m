@@ -1,35 +1,17 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzip: set default flag through alias
-Date: Tue, 02 Jun 2020 16:39:24 +0000
-Message-ID: <89368.patch.0e8230427b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <89368@nixpkgs.nixlore.dev>
-References: <89368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.08 -> 3.10
+Date: Tue, 02 Jun 2020 16:40:49 +0000
+Message-ID: <89352.c637671993@nixpkgs.nixlore.dev>
+In-Reply-To: <89352@nixpkgs.nixlore.dev>
+References: <89352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89368/commits/0e8230427b4a3255080a48130e0d6ef090cf2196
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89352#issuecomment-637671993
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/gzip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+``nixpkgs-review`` must not be creating a pure shell, I must have some dependencies installed as Snaps.
 
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index eb680ff8a061..7234a34e115f 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -30,10 +30,10 @@ stdenv.mkDerivation rec {
-     }' $out/bin/*
-   '';
- 
--  # set GZIP env variable to "-n" to stop gzip from adding timestamps
-+  # use flag "-n" to stop gzip from adding timestamps
-   # to archive headers: https://github.com/NixOS/nixpkgs/issues/86348
-   setupHook = writeText "setup-hook" ''
--    export GZIP="-n"
-+    alias gzip="gzip -n"
-   '';
- 
-   meta = {
+I don't particularly care about this application, mostly just trying to review & confirm that the GUI app is working before approving.
