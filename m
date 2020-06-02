@@ -1,69 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] docker: use installShellFiles
-Date: Tue, 02 Jun 2020 00:08:09 +0000
-Message-ID: <89336.patch.52cc58777840@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] docker: 19.03.8 -> 19.03.9
+Date: Tue, 02 Jun 2020 00:08:10 +0000
+Message-ID: <89336.patch.1e1b0acd2817@nixpkgs.nixlore.dev>
 In-Reply-To: <89336@nixpkgs.nixlore.dev>
 References: <89336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89336/commits/52cc587778404999771597af7893337cbafbde80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89336/commits/1e1b0acd28176ba479385c7f4ee974576441f978
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 764dd5c875fa225b554e613aaca7fb93c1920a0d)
+(cherry picked from commit fb3039d91b7c59fadd519524244d605859ecd8b3)
 ---
- .../virtualization/docker/default.nix         | 21 ++++++-------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ pkgs/applications/virtualization/docker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index f3054cd8691a..664abc0360c4 100644
+index 664abc0360c4..b36b358b2aac 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, removeReferencesTo, pkgconfig
-+{ stdenv, lib, fetchFromGitHub, makeWrapper, removeReferencesTo, installShellFiles, pkgconfig
- , go-md2man, go, containerd, runc, docker-proxy, tini, libtool
- , sqlite, iproute, lvm2, systemd
- , btrfs-progs, iptables, e2fsprogs, xz, utillinux, xfsprogs, git
-@@ -78,7 +78,7 @@ rec {
-       sha256 = sha256;
-     };
+@@ -197,9 +197,9 @@ rec {
+   };
  
--    nativeBuildInputs = [ pkgconfig ];
-+    nativeBuildInputs = [ installShellFiles pkgconfig ];
-     buildInputs = [
-       makeWrapper removeReferencesTo go-md2man go libtool
-     ] ++ optionals (stdenv.isLinux) [
-@@ -147,9 +147,9 @@ rec {
-         --prefix PATH : "$out/libexec/docker:$extraPath"
- 
-       # completion (cli)
--      install -Dm644 ./components/cli/contrib/completion/bash/docker $out/share/bash-completion/completions/docker
--      install -Dm644 ./components/cli/contrib/completion/fish/docker.fish $out/share/fish/vendor_completions.d/docker.fish
--      install -Dm644 ./components/cli/contrib/completion/zsh/_docker $out/share/zsh/site-functions/_docker
-+      installShellCompletion --bash ./components/cli/contrib/completion/bash/docker
-+      installShellCompletion --fish ./components/cli/contrib/completion/fish/docker.fish
-+      installShellCompletion --zsh ./components/cli/contrib/completion/zsh/_docker
- 
-       # Include contributed man pages (cli)
-       # Generate man pages from cobra commands
-@@ -163,16 +163,7 @@ rec {
-       echo "Generate legacy manpages"
-       ./man/md2man-all.sh -q
- 
--      manRoot="$man/share/man"
--      mkdir -p "$manRoot"
--      for manDir in ./man/man?; do
--        manBase="$(basename "$manDir")" # "man1"
--        for manFile in "$manDir"/*; do
--          manName="$(basename "$manFile")" # "docker-build.1"
--          mkdir -p "$manRoot/$manBase"
--          gzip -c "$manFile" > "$manRoot/$manBase/$manName.gz"
--        done
--      done
-+      installManPage man/*/*.[1-9]
-     '';
- 
-     preFixup = ''
+   docker_19_03 = makeOverridable dockerGen {
+-    version = "19.03.8";
+-    rev = "afacb8b7f0d8d4f9d2a8e8736e9c993e672b41f3";
+-    sha256 = "15iq16rlnkw78lvapcfpbnsnxhdjbvfvgzg3xzxhpdg1dmq40b6j";
++    version = "19.03.9";
++    rev = "9d988398e765e4b97f27f93c4d04b272ac64c9c7";
++    sha256 = "0g2jpmqryfpvhdkapl8syi4hccx6czpihp1p1gsp1mfwz9aycsqv";
+     runcRev = "dc9208a3303feef5b3839f4323d9beb36df0a9dd"; # v1.0.0-rc10
+     runcSha256 = "0pi3rvj585997m4z9ljkxz2z9yxf9p2jr0pmqbqrc7bc95f5hagk";
+     containerdRev = "7ad184331fa3e55e52b890ea95e65ba581ae3429"; # v1.2.13
