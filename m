@@ -1,34 +1,42 @@
-From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
+From: "Emilio Perez" <emilio.perez-juarez@diamond.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix missing dependency for cookiecutter
-Date: Wed, 03 Jun 2020 14:03:43 +0000
-Message-ID: <89412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix missing dependency for cookiecutter
+Date: Wed, 03 Jun 2020 14:03:44 +0000
+Message-ID: <89412.patch.41f1a26d0139@nixpkgs.nixlore.dev>
+In-Reply-To: <89412@nixpkgs.nixlore.dev>
+References: <89412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89412/commits/41f1a26d013929ce11271920532222d35424da36
 X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cookiecutter fails to be built due to a missing dependency, I'm not sure why it built at some point (possibly the PyPI package was replaced)
-
-###### Things done
-- Add missing dependency: python-slugify
-- Test executable after building using Nix in Arch Linux
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89412
-base-commit: 977c6ac9d2c1bd216771f038fd2eef09e76cc9ca
+ pkgs/development/python-modules/cookiecutter/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
+index 34c21372aee1..039ac88077fa 100644
+--- a/pkgs/development/python-modules/cookiecutter/default.nix
++++ b/pkgs/development/python-modules/cookiecutter/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, buildPythonPackage, fetchPypi, isPyPy
+ , pytest, pytestcov, pytest-mock, freezegun
+-, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests }:
++, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests
++, python-slugify }:
+ 
+ buildPythonPackage rec {
+   pname = "cookiecutter";
+@@ -17,8 +18,9 @@ buildPythonPackage rec {
+   checkInputs = [ pytest pytestcov pytest-mock freezegun ];
+   propagatedBuildInputs = [
+     jinja2 future binaryornot click whichcraft poyo jinja2_time requests
++    python-slugify
+   ];
+-  
++
+   # requires network access for cloning git repos
+   doCheck = false;
+   checkPhase = ''
