@@ -1,15 +1,15 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: 2.3.2 -> 2.4
-Date: Wed, 03 Jun 2020 11:18:11 +0000
-Message-ID: <89362.c638130331@nixpkgs.nixlore.dev>
-In-Reply-To: <89362@nixpkgs.nixlore.dev>
-References: <89362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 03 Jun 2020 11:18:46 +0000
+Message-ID: <89388.c638130648@nixpkgs.nixlore.dev>
+In-Reply-To: <89388@nixpkgs.nixlore.dev>
+References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89362#issuecomment-638130331
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-638130648
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, unfortunately I have no idea how I should convert this "sri" hash to the old style of hash.
+That's kind of a last resort solution (aside from reverting the update). Surely upstream must have seen the same issue?
