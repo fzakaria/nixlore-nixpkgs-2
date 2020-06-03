@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.tenacity: 6.0.0 -> 6.2.0
-Date: Wed, 03 Jun 2020 05:26:51 +0000
-Message-ID: <89147.r423227380@nixpkgs.nixlore.dev>
-In-Reply-To: <89147@nixpkgs.nixlore.dev>
-References: <89147@nixpkgs.nixlore.dev>
+Subject: Re: Investigate deduplication to reduce storage and transfer
+Date: Wed, 03 Jun 2020 05:55:27 +0000
+Message-ID: <89380.c637971576@nixpkgs.nixlore.dev>
+In-Reply-To: <89380@nixpkgs.nixlore.dev>
+References: <89380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89147#pullrequestreview-423227380
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89380#issuecomment-637971576
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/89147
-5 packages failed to build:
-apache-airflow google-music-scripts python37Packages.google-music python38Packages.apache-airflow python38Packages.google-music
-
-7 packages built:
-python27Packages.papermill python27Packages.tenacity python37Packages.papermill python37Packages.tenacity python38Packages.papermill python38Packages.tenacity rapid-photo-downloader
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There is also work going on to support ipfs with nix to make downloads more efficient: https://discourse.nixos.org/t/obsidian-systems-is-excited-to-bring-ipfs-support-to-nix/7375
