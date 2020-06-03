@@ -1,32 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.azure-servicebus: add imports check
-Date: Wed, 03 Jun 2020 00:37:29 +0000
-Message-ID: <89379.patch.ed937f6cba25@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.uamqp: 1.2.7 -> 1.2.8
+Date: Wed, 03 Jun 2020 00:37:30 +0000
+Message-ID: <89379.patch.0b72ff689129@nixpkgs.nixlore.dev>
 In-Reply-To: <89379@nixpkgs.nixlore.dev>
 References: <89379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/ed937f6cba257acece36536e6ba467dae53e1c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/0b72ff689129ca5504e8a238042ae54276a2420d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-servicebus/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/uamqp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
-index e58577577974..2a3552d1fb5f 100644
---- a/pkgs/development/python-modules/azure-servicebus/default.nix
-+++ b/pkgs/development/python-modules/azure-servicebus/default.nix
-@@ -29,6 +29,9 @@ buildPythonPackage rec {
-   # has no tests
-   doCheck = false;
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index 35ef67326ce7..e1527ea27e69 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -11,11 +11,11 @@
  
-+  # python2 will fail due to pep 420
-+  pythonImportsCheck = lib.optionals isPy3k [ "azure.servicebus" ];
-+
-   meta = with lib; {
-     description = "This is the Microsoft Azure Service Bus Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
+ buildPythonPackage rec {
+   pname = "uamqp";
+-  version = "1.2.7";
++  version = "1.2.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d5ac4f6e66baf466cb1c5e00d52f5da3a42bf811724522475b7e2125fbae4aae";
++    sha256 = "12yq435h27iv1kzgq3gl7c7hxdivvc2sl0l1kslgf2wxw53n7jgj";
+   };
+ 
+   buildInputs = [
