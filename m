@@ -1,67 +1,56 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] wayland: Simplify cross build
-Date: Wed, 03 Jun 2020 07:27:17 +0000
-Message-ID: <89388.patch.f005272623ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] mesa: Fix cross build
+Date: Wed, 03 Jun 2020 07:27:18 +0000
+Message-ID: <89388.patch.62e6d73a0987@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/f005272623abfb9eb470b0317a9d18250daa3526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/62e6d73a09870174a891d2a8d29a38e62b05efd5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that we have a pkg-config wrapper, we can get build-time deps via
-pkg-config.
 ---
- pkgs/development/libraries/wayland/default.nix     |  7 ++++---
- .../wayland/fix-wayland-cross-compilation.patch    | 14 --------------
- 2 files changed, 4 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
+ pkgs/development/libraries/mesa/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index e3b2941e8eee..402177b899c3 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -23,16 +23,17 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 7eb18dd31c1b..aa70e9e5a549 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch
++{ stdenv, lib, fetchurl, fetchpatch, buildPackages
+ , pkgconfig, intltool, ninja, meson
+ , file, flex, bison, expat, libdrm, xorg, wayland, wayland-protocols, openssl
+ , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+@@ -73,6 +73,12 @@ stdenv.mkDerivation {
+       })
+     ];
  
-   mesonFlags = [ "-Ddocumentation=${lib.boolToString withDocumentation}" ];
++  postPatch = ''
++    substituteInPlace meson.build --replace \
++      "find_program('pkg-config')" \
++      "find_program('${buildPackages.pkg-config.targetPrefix}pkg-config')"
++  '';
++
+   outputs = [ "out" "dev" "drivers" "osmesa" ];
  
--  patches = lib.optional isCross ./fix-wayland-cross-compilation.patch;
--
-   postPatch = lib.optionalString withDocumentation ''
-     patchShebangs doc/doxygen/gen-doxygen.py
--  '' + lib.optionalString isCross ''
-     substituteInPlace egl/meson.build --replace \
-       "find_program('nm').path()" \
-       "find_program('${stdenv.cc.targetPrefix}nm').path()"
-   '';
+   # TODO: Figure out how to enable opencl without having a runtime dependency on clang
+@@ -112,10 +118,14 @@ stdenv.mkDerivation {
+     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal ]
+     ++ lib.optional withValgrind valgrind-light;
  
-+  depsBuildBuild = [
-+    pkgconfig
-+  ];
++  depsBuildBuild = [ pkgconfig ];
 +
    nativeBuildInputs = [
-     meson pkgconfig ninja
-   ] ++ lib.optionals isCross [
-diff --git a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch b/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
-deleted file mode 100644
-index 77639acb6530..000000000000
---- a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/src/meson.build b/src/meson.build
--index 3e8c9bf..75241cb 100644
----- a/src/meson.build
--+++ b/src/meson.build
--@@ -55,8 +55,7 @@ pkgconfig.generate(
-- )
-- 
-- if meson.is_cross_build()
---	scanner_dep = dependency('wayland-scanner', native: true, version: '>=1.14.0')
---	wayland_scanner_for_build = find_program(scanner_dep.get_pkgconfig_variable('wayland_scanner'))
--+	wayland_scanner_for_build = find_program('wayland-scanner', native: true, version: '>=1.14.0')
-- else
-- 	wayland_scanner_for_build = wayland_scanner
-- endif
+     pkgconfig meson ninja
+     intltool bison flex file
+     python3Packages.python python3Packages.Mako
++  ] ++ lib.optionals (elem "wayland" eglPlatforms) [
++    wayland # For wayland-scanner during the build
+   ];
+ 
+   propagatedBuildInputs = with xorg; [
