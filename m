@@ -1,13 +1,13 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages: fix a bunch of broken packages
-Date: Wed, 03 Jun 2020 07:47:32 +0000
-Message-ID: <89376.rc434373334@nixpkgs.nixlore.dev>
-In-Reply-To: <89376.patch.2336d08a3aac@nixpkgs.nixlore.dev>
-References: <89376@nixpkgs.nixlore.dev> <89376.patch.2336d08a3aac@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 07:49:50 +0000
+Message-ID: <89376.rc434374558@nixpkgs.nixlore.dev>
+In-Reply-To: <89376.rc434373334@nixpkgs.nixlore.dev>
+References: <89376@nixpkgs.nixlore.dev> <89376.rc434373334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376#discussion_r434373334
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376#discussion_r434374558
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # TestMirrorIndexThings tries to write to /var through ngnix
 > +  # nginx tests try to write to /var
 
-that stuff is super creepy!
+nginx wants to open a `/var/log/nginx/error.log`, which kind of makes sense
