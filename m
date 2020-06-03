@@ -1,15 +1,21 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ktouch graphical glitches
-Date: Wed, 03 Jun 2020 22:07:30 +0000
-Message-ID: <89430.c638486516@nixpkgs.nixlore.dev>
-In-Reply-To: <89430@nixpkgs.nixlore.dev>
-References: <89430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newtonwars: symlink nw to newtonwars
+Date: Wed, 03 Jun 2020 22:10:08 +0000
+Message-ID: <89446.r423972748@nixpkgs.nixlore.dev>
+In-Reply-To: <89446@nixpkgs.nixlore.dev>
+References: <89446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89430#issuecomment-638486516
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89446#pullrequestreview-423972748
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak You might wanna try https://github.com/NixOS/nixpkgs/issues/79713#issuecomment-628775987
+Approved.
+
+Thanks for your contribution. This looks innocuous enough, but I just wanted to point out that it seems like the binary is deliberately called `nw`, and e.g. in the [Arch PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=newtonwars) this symlink doesn't get made.
+
+I'll leave it open for a day or two to give people a chance to raise concerns, but otherwise I'll merge it after.
+
+Reviewed-by: NickHu <NickHu@users.noreply.github.com>
