@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tachyon: install header files
-Date: Wed, 03 Jun 2020 22:44:36 +0000
-Message-ID: <89285.merged.1591224276@nixpkgs.nixlore.dev>
-In-Reply-To: <89285@nixpkgs.nixlore.dev>
-References: <89285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add python packages: pyensembl and its dependencies, gffutils
+Date: Wed, 03 Jun 2020 22:47:48 +0000
+Message-ID: <89213.c638500604@nixpkgs.nixlore.dev>
+In-Reply-To: <89213@nixpkgs.nixlore.dev>
+References: <89213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89285
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89213#issuecomment-638500604
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9053c6050e958205be41a6cd3a71a279ef5fa5.
+@jonringer After having applied all the requested changes, I wanted to da a final rebase on master so I did
+
+> git checkout python-packages
+> git pull --rebase official master  # official points to github.com/NIXOS/nixpgs.git
+
+This resulted in a merge commit and now the PR is blown up with 370 commits. Is this an issue and if yes, would you mind telling me what went wrong?
