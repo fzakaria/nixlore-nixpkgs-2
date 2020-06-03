@@ -1,85 +1,32 @@
-From: "Farid Zakaria" <fmzakari@google.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbenv: init at 1.1.2
-Date: Wed, 03 Jun 2020 19:39:27 +0000
-Message-ID: <89433.patch.5d1f37f65d85@nixpkgs.nixlore.dev>
-In-Reply-To: <89433@nixpkgs.nixlore.dev>
-References: <89433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.10.8 -> 12.10.9
+Date: Wed, 03 Jun 2020 19:39:29 +0000
+Message-ID: <89434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89433/commits/5d1f37f65d85136a743140073c176039e8dd833d
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89434
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new derivation for rbenv -- a ruby environment manager.
+###### Motivation for this change
+https://about.gitlab.com/releases/2020/06/03/critical-security-release-13-0-4-released
 
-Apply suggestions from code review
+###### Things done
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../ruby-modules/rbenv/default.nix            | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ruby-modules/rbenv/default.nix
-
-diff --git a/pkgs/development/ruby-modules/rbenv/default.nix b/pkgs/development/ruby-modules/rbenv/default.nix
-new file mode 100644
-index 000000000000..dd6b1d95b4b6
---- /dev/null
-+++ b/pkgs/development/ruby-modules/rbenv/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, fetchFromGitHub, bash, installShellFiles }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rbenv";
-+  version = "1.1.2";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  src = fetchFromGitHub {
-+    owner = "rbenv";
-+    repo = "rbenv";
-+    rev = "v${version}";
-+    sha256 = "12i050vs35iiblxga43zrj7xwbaisv3mq55y9ikagkr8pj1vmq53";
-+  };
-+
-+  postPatch = ''
-+     patchShebangs src/configure
-+     pushd src
-+  '';
-+
-+  installPhase = ''
-+    popd
-+    mkdir -p $out/bin
-+    mv libexec $out
-+    ln -s $out/libexec/rbenv $out/bin/rbenv
-+
-+    installShellCompletion completions/rbenv.{bash,zsh}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Groom your app’s Ruby environment";
-+    longDescription = ''
-+      Use rbenv to pick a Ruby version for your application and guarantee that your development environment matches production.
-+      Put rbenv to work with Bundler for painless Ruby upgrades and bulletproof deployments.
-+    '';
-+    homepage = "https://github.com/rbenv/rbenv";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fzakaria ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e0c31ce6216..4504c4e1bdd0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10646,6 +10646,8 @@ in
- 
-   solargraph = callPackage ../development/ruby-modules/solargraph { };
- 
-+  rbenv = callPackage ../development/ruby-modules/rbenv { };
-+
-   inherit (callPackage ../development/interpreters/ruby {
-     inherit (darwin) libiconv libobjc libunwind;
-     inherit (darwin.apple_sdk.frameworks) Foundation;
+GitHub: https://github.com/NixOS/nixpkgs/pull/89434
+base-commit: f7036e2cfc8127d0d8eac3d3bb230280bfb645de
