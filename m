@@ -1,64 +1,44 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.ci-py: init at 1.0.0
-Date: Wed, 03 Jun 2020 19:43:13 +0000
-Message-ID: <89436.patch.3c6637c433da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.etelemetry: 0.1.2 -> 0.2.1
+Date: Wed, 03 Jun 2020 19:43:14 +0000
+Message-ID: <89436.patch.8db503032f1c@nixpkgs.nixlore.dev>
 In-Reply-To: <89436@nixpkgs.nixlore.dev>
 References: <89436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89436/commits/3c6637c433dae03e5d3c9920f62cd3dfd8ec61a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89436/commits/8db503032f1c9d113c018efacfb385b3bd369abf
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ci-py/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/ci-py/default.nix
+ pkgs/development/python-modules/etelemetry/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ci-py/default.nix b/pkgs/development/python-modules/ci-py/default.nix
-new file mode 100644
-index 000000000000..41498b5366c2
---- /dev/null
-+++ b/pkgs/development/python-modules/ci-py/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, pytest, pytestrunner, pytestCheckHook }:
-+
-+buildPythonPackage rec {
-+  version = "1.0.0";
-+  pname = "ci-py";
-+
+diff --git a/pkgs/development/python-modules/etelemetry/default.nix b/pkgs/development/python-modules/etelemetry/default.nix
+index 2323a4dcd579..219ea3d07bbe 100644
+--- a/pkgs/development/python-modules/etelemetry/default.nix
++++ b/pkgs/development/python-modules/etelemetry/default.nix
+@@ -1,15 +1,17 @@
+-{ lib, buildPythonPackage, fetchPypi, requests, pytest }:
++{ lib, buildPythonPackage, isPy27, fetchPypi, requests, ci-info, ci-py, pytest }:
+ 
+ buildPythonPackage rec {
+-  version = "0.1.2";
++  version = "0.2.1";
+   pname = "etelemetry";
+ 
 +  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "12ax07n81vxbyayhwzi1q6x7gfmwmvrvwm1n4ii6qa6fqlp9pzj7";
-+  };
-+
-+  checkInputs = [ pytest pytestrunner pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "ci" ];
-+
-+  meta = with lib; {
-+    description = "Library for working with Continuous Integration services";
-+    homepage = "https://github.com/grantmcconnaughey/ci.py";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b49566027ad8..303ea38a7d5d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1989,6 +1989,8 @@ in {
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0m3dqvs3xbckmjiwppy366qmgzx0z917j1d7dadfl3bprgipy51j";
++    sha256 = "1rw8im09ppnb7z7p7rx658rp5ib8zca8byxg1kiflqwgx5c8zddz";
+   };
  
-   ci-info = callPackage ../development/python-modules/ci-info { };
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ ci-info ci-py requests ];
  
-+  ci-py = callPackage ../development/python-modules/ci-py { };
-+
-   cli-helpers = callPackage ../development/python-modules/cli-helpers {};
- 
-   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
+   # all 2 of the tests both try to pull down from a url
+   doCheck = false;
