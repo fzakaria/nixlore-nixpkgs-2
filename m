@@ -1,68 +1,147 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] git-doc: init
-Date: Wed, 03 Jun 2020 07:26:22 +0000
-Message-ID: <89388.patch.9f2faa1f6f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] gdk-pixbuf: clean up
+Date: Wed, 03 Jun 2020 07:26:23 +0000
+Message-ID: <89388.patch.5787e9a0352e@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/9f2faa1f6f14b977e4b91523b6c2621bb77f7b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/5787e9a0352e2e200ee4c5de768813a3a41290a5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* format with nixpkgs-fmt
+* reorder the attributes
+* replace aliases
+* inline pname & version
+* add GNOME maintainers
+* update homepage from devdocs to repo
 ---
- nixos/doc/manual/release-notes/rl-2009.xml                | 5 +++++
- .../version-management/git-and-tools/default.nix          | 8 ++++++++
- pkgs/top-level/all-packages.nix                           | 2 +-
- 3 files changed, 14 insertions(+), 1 deletion(-)
+ .../libraries/gdk-pixbuf/default.nix          | 78 ++++++++++++++-----
+ 1 file changed, 58 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 0ed440d79c63..a6c3c2033c38 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -391,6 +391,11 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-       This matches the autotools convention for env vars which standard for these things, making interfacing with other tools easier.
-    </para>
-    </listitem>
-+   <listitem>
-+   <para>
-+     Additional Git documentation (HTML and text files) is now available via the <literal>git-doc</literal> package.
-+   </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index c591ef554ee4..48fa002463b3 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -82,6 +82,14 @@ let
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index 82fbbc967efc..64a1adef0c4a 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -1,23 +1,44 @@
+-{ stdenv, fetchurl, nixosTests, fixDarwinDylibNames, meson, ninja, pkgconfig, gettext, python3, libxml2, libxslt, docbook_xsl
+-, docbook_xml_dtd_43, gtk-doc, glib, libtiff, libjpeg, libpng, libX11, gnome3
+-, gobject-introspection, doCheck ? false, makeWrapper
++{ stdenv
++, fetchurl
++, nixosTests
++, fixDarwinDylibNames
++, meson
++, ninja
++, pkg-config
++, gettext
++, python3
++, libxml2
++, libxslt
++, docbook-xsl-nons
++, docbook_xml_dtd_43
++, gtk-doc
++, glib
++, libtiff
++, libjpeg
++, libpng
++, libX11
++, gnome3
++, gobject-introspection
++, doCheck ? false
++, makeWrapper
+ , fetchpatch
+ }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "gdk-pixbuf";
+   version = "2.40.0";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++
++  outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "1rnlx9yfw970maxi2x6niaxmih5la11q1ilr7gzshz2kk585k0hm";
    };
  
-+  git-doc = lib.addMetaAttrs {
-+    description = "Additional documentation for Git";
-+    longDescription = ''
-+      This package contains additional documentation (HTML and text files) that
-+      is referenced in the man pages of Git.
-+    '';
-+  } gitFull.doc;
+   patches = [
+     # Move installed tests to a separate output
+     ./installed-tests-path.patch
 +
-   git-extras = callPackage ./git-extras { };
+     # Temporary until the fix is released.
+     (fetchpatch {
+       name = "tests-circular-table.patch";
+@@ -26,20 +47,35 @@ in stdenv.mkDerivation rec {
+     })
+   ];
  
-   git-fame = callPackage ./git-fame {};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 680177a2610a..7df73a2ec1c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19720,7 +19720,7 @@ in
+-  outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
+-
+-  setupHook = ./setup-hook.sh;
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gettext
++    python3
++    libxml2
++    libxslt
++    docbook-xsl-nons
++    docbook_xml_dtd_43
++    gtk-doc
++    gobject-introspection
++    makeWrapper
++    glib
++  ] ++ stdenv.lib.optional stdenv.isDarwin [
++    fixDarwinDylibNames
++  ];
  
-   gitAndTools = recurseIntoAttrs (callPackage ../applications/version-management/git-and-tools {});
+   # !!! We might want to factor out the gdk-pixbuf-xlib subpackage.
+-  buildInputs = [ libX11 ];
+-
+-  nativeBuildInputs = [
+-    meson ninja pkgconfig gettext python3 libxml2 libxslt docbook_xsl docbook_xml_dtd_43
+-    gtk-doc gobject-introspection makeWrapper glib
+-  ]
+-    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
++  buildInputs = [
++    libX11
++  ];
  
--  inherit (gitAndTools) git gitFull gitSVN git-cola svn2git git-radar git-secret git-secrets transcrypt git-crypt ghq;
-+  inherit (gitAndTools) git gitFull gitSVN git-cola git-doc svn2git git-radar git-secret git-secrets transcrypt git-crypt ghq;
+-  propagatedBuildInputs = [ glib libtiff libjpeg libpng ];
++  propagatedBuildInputs = [
++    glib
++    libtiff
++    libjpeg
++    libpng
++  ];
  
-   gitMinimal = git.override {
-     withManual = false;
+   mesonFlags = [
+     "-Ddocs=true"
+@@ -87,6 +123,8 @@ in stdenv.mkDerivation rec {
+   # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
+   inherit doCheck;
+ 
++  setupHook = ./setup-hook.sh;
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
+@@ -102,8 +140,8 @@ in stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "A library for image loading and manipulation";
+-    homepage = "http://library.gnome.org/devel/gdk-pixbuf/";
+-    maintainers = [ maintainers.eelco ];
++    homepage = "https://gitlab.gnome.org/GNOME/gdk-pixbuf";
++    maintainers = [ maintainers.eelco ] ++ teams.gnome.members;
+     license = licenses.lgpl21;
+     platforms = platforms.unix;
+   };
