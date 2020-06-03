@@ -1,15 +1,33 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 03 Jun 2020 11:08:38 +0000
-Message-ID: <89388.c638125511@nixpkgs.nixlore.dev>
-In-Reply-To: <89388@nixpkgs.nixlore.dev>
-References: <89388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mint-x-icons: init at 1.5.5
+Date: Wed, 03 Jun 2020 11:11:40 +0000
+Message-ID: <89401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-638125511
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89401
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a quick look, it seems that the `bison` version bump causes the Ruby issues. We should probably keep the previous version in nixpkgs alongside for now...
+###### Motivation for this change
+
+Add [mint-x-icons](https://github.com/linuxmint/mint-x-icons). Icon theme built for Linux Mint. Uses elements of Faenza and Elementary.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89401
+base-commit: 7f013bade8c09269b3f632f3efd702b5c2c36c73
