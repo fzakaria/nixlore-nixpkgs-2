@@ -1,29 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add python packages: pyensembl and its dependencies, gffutils
-Date: Wed, 03 Jun 2020 18:51:51 +0000
-Message-ID: <89213.rc434783242@nixpkgs.nixlore.dev>
-In-Reply-To: <89213.rc432884100@nixpkgs.nixlore.dev>
-References: <89213@nixpkgs.nixlore.dev> <89213.rc432884100@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?gimp:_"volume_doesn=E2=80=99t_implement_mount"_on_"Open_Locatio?= =?utf-8?q?n"?=
+Date: Wed, 03 Jun 2020 19:06:54 +0000
+Message-ID: <89428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89213#discussion_r434783242
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89428
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gffutils/default.nix b/pkgs/development/python-modules/gffutils/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  checkInputs = [ nose wget ];
-> +  propagatedBuildInputs = [ pyfaidx six argh argcomplete simplejson ];
-> +
-> +  checkPhase = ''
-> +    # sh gffutils/test/data/download-large-annotation-files.sh
-> +    # nosetests
+**Describe the bug**
+Gimp seems to fail opening remote locations
 
-general consensus is to just ignore test cases that fail due to sandbox environment. But some test failures may be indications that the package is in an actual broken state.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open gimp from terminal
+2. Select File > Open Location from the menu
+3. Paste any http(s) source and select Open
+4. Check terminal output:
+```
+file_open_image: mounting remote volume failed, trying to downloadthe file: volume doesn’t implement mount
+```
 
-tests are also very useful for verifying that dependency bumps don't cause regressions.
+**Expected behavior**
+GIMP should download and open the resource from given location
+
+**Notify maintainers**
+@jtojnar maybe?
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.15, NixOS, 20.03.2015.e7752db2fb6 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(root): `"nixos-20.03.2015.e7752db2fb6"`
+ - channels(gurkan): `"home-manager-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89428
