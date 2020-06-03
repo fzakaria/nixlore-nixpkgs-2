@@ -1,15 +1,29 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tracy: init at 0.6.3
-Date: Wed, 03 Jun 2020 06:58:40 +0000
-Message-ID: <89292.c637998522@nixpkgs.nixlore.dev>
-In-Reply-To: <89292@nixpkgs.nixlore.dev>
-References: <89292@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2020 06:59:17 +0000
+Message-ID: <89292.rc434348226@nixpkgs.nixlore.dev>
+In-Reply-To: <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
+References: <89292@nixpkgs.nixlore.dev> <89292.patch.59eaa4a590e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292#issuecomment-637998522
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89292#discussion_r434348226
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tracy
+> diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "wolfpld";
+> +    repo = "tracy";
+> +    rev = "v${version}";
+> +    sha256 = "0pgq8h5gq141zq1k4cgj6cp74kh4zqbp7h4wh29q4grjb04yy06i";
+> +  };
+> +
+> +
+
+```suggestion
+
+```
