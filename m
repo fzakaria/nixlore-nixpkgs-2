@@ -1,35 +1,39 @@
-From: "wnklmnn" <wnklmnn@users.noreply.github.com>
+From: "Pascal Winkelmann" <pascal@wnklmnn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Keepass
-Date: Wed, 03 Jun 2020 08:50:24 +0000
-Message-ID: <89393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] keepass: Fix Keepass plugin loading.
+Date: Wed, 03 Jun 2020 08:50:25 +0000
+Message-ID: <89393.patch.d3009e1ff337@nixpkgs.nixlore.dev>
+In-Reply-To: <89393@nixpkgs.nixlore.dev>
+References: <89393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89393/commits/d3009e1ff337308671010a3b6b63e79e72ffce53
 X-GitHub-Login: wnklmnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/88999
-https://github.com/NixOS/nixpkgs/pull/88157#pullrequestreview-420659712
-
-With my previous PR i broke the way keepass load plugins.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89393
-base-commit: c976124d1d3dc028db65d6c24e6d3cee92ce132a
+ pkgs/applications/misc/keepass/keepass-plugins-load.patch | 2 +-
+ pkgs/applications/misc/keepass/keepass-plugins.patch      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins-load.patch b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
+index ca52e7ef191a..e6a6bff8dad3 100644
+--- a/pkgs/applications/misc/keepass/keepass-plugins-load.patch
++++ b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
+@@ -1 +1 @@
+-+			m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", SearchOption.TopDirectoryOnly, new string[] {});
+++			m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", System.IO.SearchOption.TopDirectoryOnly, new string[] {});
+diff --git a/pkgs/applications/misc/keepass/keepass-plugins.patch b/pkgs/applications/misc/keepass/keepass-plugins.patch
+index 9a7e3fe99832..891be1ffa314 100644
+--- a/pkgs/applications/misc/keepass/keepass-plugins.patch
++++ b/pkgs/applications/misc/keepass/keepass-plugins.patch
+@@ -11,7 +11,7 @@ diff --git a/KeePass/Forms/MainForm.cs b/KeePass/Forms/MainForm.cs
+ index 347eaf5..b92e1e2 100644
+ --- a/KeePass/Forms/MainForm.cs
+ +++ b/KeePass/Forms/MainForm.cs
+-@@ -440,7 +440,7 @@ namespace KeePass.Forms
++@@ -440,7 +440,$OUTPUT_LC$ @@ namespace KeePass.Forms
+  				ToolStripItemCollection tsicT = m_ctxTray.Items;
+  				ToolStripItem tsiPrevT = m_ctxTrayOptions;
+  
