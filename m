@@ -1,87 +1,38 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] compiler-rt{6..10}: fix compilation on Darwin addendum to https://github.com/NixOS/nixpkgs/pull/85945
-Date: Wed, 03 Jun 2020 07:26:32 +0000
-Message-ID: <89388.patch.d54bfa2a932b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] libarchive: 3.4.2 -> 3.4.3
+Date: Wed, 03 Jun 2020 07:26:33 +0000
+Message-ID: <89388.patch.52ed8e3bf234@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/d54bfa2a932b81594c967e2c8a1fcf444bf66644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/52ed8e3bf234786ed4c2c1e341399e0f4ed7569c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/10/compiler-rt.nix | 2 +-
- pkgs/development/compilers/llvm/6/compiler-rt.nix  | 2 +-
- pkgs/development/compilers/llvm/7/compiler-rt.nix  | 2 +-
- pkgs/development/compilers/llvm/8/compiler-rt.nix  | 2 +-
- pkgs/development/compilers/llvm/9/compiler-rt.nix  | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libarchive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/compiler-rt.nix b/pkgs/development/compilers/llvm/10/compiler-rt.nix
-index 68f64ef42560..00c4f0677ebc 100644
---- a/pkgs/development/compilers/llvm/10/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/10/compiler-rt.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-   # a flag and turn the flag off during the stdenv build.
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/development/compilers/llvm/6/compiler-rt.nix b/pkgs/development/compilers/llvm/6/compiler-rt.nix
-index 5ae8bb01f050..13abf6d95611 100644
---- a/pkgs/development/compilers/llvm/6/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/6/compiler-rt.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation {
-   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-   # a flag and turn the flag off during the stdenv build.
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
-index e9853c58ca57..84ca6af3b36d 100644
---- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation {
-   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-   # a flag and turn the flag off during the stdenv build.
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-index 1f58cb98e3d3..15e55800dc8e 100644
---- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation {
-   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-   # a flag and turn the flag off during the stdenv build.
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
-index 3b92264ad692..0183754a2fd4 100644
---- a/pkgs/development/compilers/llvm/9/compiler-rt.nix
-+++ b/pkgs/development/compilers/llvm/9/compiler-rt.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-   # a flag and turn the flag off during the stdenv build.
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index 0f6b196d1507..118adc61623a 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -10,13 +10,13 @@ assert xarSupport -> libxml2 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libarchive";
+-  version = "3.4.2";
++  version = "3.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${version}";
+-    sha256 = "0mjm77wbqs8sbn9j44lj39nwbg6anmgz6pkyfxsww54a4rs0p3iz";
++    sha256 = "1y0v03p6zyv6plr2p0pid1qfgmk8hd427spj8xa93mcdmq5yc3s0";
+   };
+ 
+   outputs = [ "out" "lib" "dev" ];
