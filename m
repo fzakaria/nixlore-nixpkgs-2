@@ -1,31 +1,31 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alttab: fix malformed enableParallelBuilding
-Date: Wed, 03 Jun 2020 10:44:03 +0000
-Message-ID: <89400.patch.2fe1574410d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] intel-media-sdk: fix malformed enableParallelBuilding
+Date: Wed, 03 Jun 2020 10:44:04 +0000
+Message-ID: <89400.patch.1a41ae8148fc@nixpkgs.nixlore.dev>
 In-Reply-To: <89400@nixpkgs.nixlore.dev>
 References: <89400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89400/commits/2fe1574410d64ab992abcddb6e80f3537c1d39fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89400/commits/1a41ae8148fcb33f42618698afd0d55fc7ec28f0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+enableParallelBuilding is already implied true by using cmake
 ---
- pkgs/tools/X11/alttab/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/intel-media-sdk/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/alttab/default.nix b/pkgs/tools/X11/alttab/default.nix
-index 28c8efffa2a5..d77f2f1c71b9 100644
---- a/pkgs/tools/X11/alttab/default.nix
-+++ b/pkgs/tools/X11/alttab/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     xorg.libXrender
+diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
+index 03b3b936f261..a49320fef498 100644
+--- a/pkgs/development/libraries/intel-media-sdk/default.nix
++++ b/pkgs/development/libraries/intel-media-sdk/default.nix
+@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
    ];
  
+   doCheck = true;
 -  enableParallelBuild = true;
-+  enableParallelBuilding = true;
  
    meta = with stdenv.lib; {
-     homepage = "https://github.com/sagb/alttab";
+     description = "Intel Media SDK.";
