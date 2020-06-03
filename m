@@ -1,37 +1,45 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.telethon: 1.10.10 -> 1.14.0
-Date: Wed, 03 Jun 2020 15:00:16 +0000
-Message-ID: <89417.patch.aa692d2d636f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mautrix-telegram: 0.7.2 -> 0.8.0
+Date: Wed, 03 Jun 2020 15:00:17 +0000
+Message-ID: <89417.patch.a3e48793961f@nixpkgs.nixlore.dev>
 In-Reply-To: <89417@nixpkgs.nixlore.dev>
 References: <89417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89417/commits/aa692d2d636fdbf8fda79657825b6dcdfd6861f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89417/commits/a3e48793961fd45f02cebf299af87484e58405d9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tulir/mautrix-telegram/releases/tag/v0.8.0
 ---
- pkgs/development/python-modules/telethon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-telegram/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index a125cfd9bff3..f8c0661f0cd8 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 1b64fb73184b..2b8c418a261e 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -4,18 +4,16 @@ with python3.pkgs;
  
  buildPythonPackage rec {
-   pname = "telethon";
--  version = "1.10.10";
-+  version = "1.14.0";
+   pname = "mautrix-telegram";
+-  version = "0.7.2";
++  version = "0.8.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     inherit version;
-     pname = "Telethon";
--    sha256 = "0zm3577f1l5g0i0gcxr3s0nrqy0i81ppr6vp31p550vvnlnkjsqj";
-+    sha256 = "1fg12gcg6ca7rjh7m3g48m30cx4aaw5g09855nlyz2sa1kw3gfyq";
+     inherit pname version;
+-    sha256 = "1ahchkhrhyd160fwlg6g0d2v8v56j9f3h9rnm71nxibgfjcb6m3n";
++    sha256 = "10r644ddprnhadv2jfb1xxp0rcqi65n3hv7dv7j9znnnykgnwvls";
    };
+ 
+   postPatch = ''
+-    sed -i -e '/alembic>/d' setup.py
+-    substituteInPlace setup.py \
+-      --replace "telethon>=1.9,<1.10" "telethon~=1.9"
++    sed -i -e '/alembic>/d' requirements.txt
+   '';
  
    propagatedBuildInputs = [
