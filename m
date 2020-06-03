@@ -1,73 +1,35 @@
-From: "Scott Hamilton" <sgn.hamilton@protonmail.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keysmith: Init at v0.1
-Date: Wed, 03 Jun 2020 14:08:30 +0000
-Message-ID: <89413.patch.f432da28f931@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add shamilton
+Date: Wed, 03 Jun 2020 14:08:31 +0000
+Message-ID: <89413.patch.5b4f98ba5dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <89413@nixpkgs.nixlore.dev>
 References: <89413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89413/commits/f432da28f931202a77ffb3f14cac8fee86f599a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89413/commits/5b4f98ba5dcb3aedaeaf72a8714262da4c9b0b38
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keysmith/default.nix | 34 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/keysmith/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/security/keysmith/default.nix b/pkgs/tools/security/keysmith/default.nix
-new file mode 100644
-index 000000000000..57e19a4f9a2c
---- /dev/null
-+++ b/pkgs/tools/security/keysmith/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, extra-cmake-modules
-+, qtbase
-+, qtquickcontrols2
-+, kirigami2
-+, oathToolkit
-+}:
-+mkDerivation rec {
-+
-+  pname = "keysmith";
-+  version = "0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "KDE";
-+    repo = "keysmith";
-+    rev = "v${version}";
-+    sha256 = "15fzf0bvarivm32zqa5w71mscpxdac64ykiawc5hx6kplz93bsgx";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1877720d034e..a6ac445606ef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6980,6 +6980,12 @@
+     githubId = 1588288;
+     name = "Shahrukh Khan";
+   };
++  shamilton = {
++    email = "sgn.hamilton@protonmail.com";
++    github = "SCOTT-HAMILTON";
++    githubId = 24496705;
++    name = "Scott Hamilton";
 +  };
-+
-+  nativeBuildInputs = [ cmake extra-cmake-modules ];
-+
-+  buildInputs = [ oathToolkit kirigami2 qtquickcontrols2 qtbase ];
-+
-+  meta = with lib; {
-+    description = "OTP client for Plasma Mobile and Desktop";
-+    license = licenses.gpl3;
-+    homepage = "https://github.com/KDE/keysmith";
-+    maintainers = with maintainers; [ shamilton ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f95c26e52123..fd8d1a884074 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4849,6 +4849,8 @@ in
- 
-   kea = callPackage ../tools/networking/kea { };
- 
-+  keysmith = libsForQt5.callPackage ../tools/security/keysmith { };
-+
-   ispell = callPackage ../tools/text/ispell {};
- 
-   jumanpp = callPackage ../tools/text/jumanpp {};
+   shanemikel = {
+     email = "shanepearlman@pm.me";
+     github = "shanemikel";
