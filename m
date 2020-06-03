@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add {pkgsMusl,pkgsStatic}.stdenv to build on hydra
-Date: Wed, 03 Jun 2020 18:45:08 +0000
-Message-ID: <89425.c638389709@nixpkgs.nixlore.dev>
-In-Reply-To: <89425@nixpkgs.nixlore.dev>
-References: <89425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add python packages: pyensembl and its dependencies, gffutils
+Date: Wed, 03 Jun 2020 18:50:46 +0000
+Message-ID: <89213.rc434782665@nixpkgs.nixlore.dev>
+In-Reply-To: <89213.rc432884423@nixpkgs.nixlore.dev>
+References: <89213@nixpkgs.nixlore.dev> <89213.rc432884423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89425#issuecomment-638389709
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89213#discussion_r434782665
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who will looking at fixing the builds in case a channel blocks? I am a bit hesitant making them blocking unless there multiple people invested in maintaining and fixing on a short notice.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7405,6 +7405,25 @@ in {
+> [...]
+> +
+> +  pyensembl = callPackage ../development/python-modules/pyensembl { };
+> +
+> +  gffutils = callPackage ../development/python-modules/gffutils { };
+> +
+> +  scikit-plot = callPackage ../development/python-modules/scikit-plot { };
+> +
+> +  pybedtools = callPackage ../development/python-modules/pybedtools { };
+
+it has been evolving over time... some people grouped similar packages, some people just dropped them anywhere. At the very least, random listings should be avoided
