@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] Merge pull request #84032 from teto/fix_kernel_merge
-Date: Wed, 03 Jun 2020 07:26:54 +0000
-Message-ID: <89388.patch.cfb4d0dfe329@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Merge staging-next into staging
+Date: Wed, 03 Jun 2020 07:26:55 +0000
+Message-ID: <89388.patch.8a77c900ddf7@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/cfb4d0dfe329fd5a20f74c4763ddfa3cf571192a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/8a77c900ddf7477e5e2ffbdb41008f37f4ef0188
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cfb4d0dfe329fd5a20f74c4763ddfa3cf571192a is a merge and has no patch of its own.]
+[nixlore: commit 8a77c900ddf7477e5e2ffbdb41008f37f4ef0188 is a merge and has no patch of its own.]
