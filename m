@@ -1,47 +1,32 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] mkDerivation: Don't need to specify pkg-config for meson any more
-Date: Wed, 03 Jun 2020 07:27:15 +0000
-Message-ID: <89388.patch.162c0c3e6100@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] lazarus: Fix eval
+Date: Wed, 03 Jun 2020 07:27:16 +0000
+Message-ID: <89388.patch.ffe57c4e3e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/162c0c3e6100461b5ed59144e6a69c179dfde84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/ffe57c4e3e5cb535dff2da7ab311444a37ce390a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Env var will work fine.
+Unclean merge between d201270d0f2eb42181560949704d620d3679c1fa and 1ac5398589916a6a433e845342c9b85c4c52f5dc.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/fpc/lazarus.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 09879451d8e4..993ae68e9e81 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -262,7 +262,7 @@ in rec {
-               else if isx86_32  then "x86"
-               else if isx86_64  then "x86_64"
-               else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
--            crossFile = builtins.toFile "cross-file.conf" (''
-+            crossFile = builtins.toFile "cross-file.conf" ''
-               [properties]
-               needs_exe_wrapper = true
- 
-@@ -271,13 +271,7 @@ in rec {
-               cpu_family = '${cpuFamily stdenv.targetPlatform}'
-               cpu = '${stdenv.targetPlatform.parsed.cpu.name}'
-               endian = ${if stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
--            ''
--            # TODO should have target prefix too, issue #86077
--            + ''
--
--              [binaries]
--              pkgconfig = 'pkg-config'
--            '');
-+            '';
-           in [ "--cross-file=${crossFile}" ] ++ mesonFlags;
-         } // lib.optionalAttrs (attrs.enableParallelBuilding or false) {
-           enableParallelChecking = attrs.enableParallelChecking or true;
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+index 701dcae2fcfe..31a0727da90b 100644
+--- a/pkgs/development/compilers/fpc/lazarus.nix
++++ b/pkgs/development/compilers/fpc/lazarus.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     wrapProgram $out/bin/startlazarus --prefix NIX_LDFLAGS ' ' \
+       "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
+-      --prefix NIX_${binutils.infixSalt}_LDFLAGS ' ' \
++      --prefix NIX_LDFLAGS_${binutils.suffixSalt} ' ' \
+       "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
+       --prefix LCL_PLATFORM ' ' "$LCL_PLATFORM" \
+       --prefix PATH ':' "${fpc}/bin:${gdb}/bin:${gnumake}/bin:${binutils}/bin"
