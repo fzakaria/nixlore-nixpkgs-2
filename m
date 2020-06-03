@@ -1,53 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.google_auth: 1.11.3 -> 1.16.0
-Date: Wed, 03 Jun 2020 14:03:19 +0000
-Message-ID: <89411.patch.52c6501e6e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <89411@nixpkgs.nixlore.dev>
-References: <89411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix missing dependency for cookiecutter
+Date: Wed, 03 Jun 2020 14:03:43 +0000
+Message-ID: <89412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89411/commits/52c6501e6e8c8c9b3fdb6db76317c9b2a78e77ac
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89412
+X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google_auth/default.nix         | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Cookiecutter fails to be built due to a missing dependency, I'm not sure why it built at some point (possibly the PyPI package was replaced)
 
-diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
-index d8c6a12aeaaf..92369abec6d3 100644
---- a/pkgs/development/python-modules/google_auth/default.nix
-+++ b/pkgs/development/python-modules/google_auth/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-auth";
--  version = "1.11.3";
-+  version = "1.16.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05av4clwv7kdk1v55ibcv8aim6dwfg1mi4wy0vv91fr6wq3205zc";
-+    sha256 = "1xd7fi7vhqbbkvwjg5fgj8bkbfjwxx4f2bb0zsnj8wci46qk4dqv";
-   };
- 
-   propagatedBuildInputs = [ six pyasn1-modules cachetools rsa setuptools ];
-@@ -43,8 +43,14 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "This library simplifies using Google’s various server-to-server authentication mechanisms to access Google APIs.";
--    homepage = "https://google-auth.readthedocs.io/en/latest/";
-+    description = "Google Auth Python Library";
-+    longDescription = ''
-+      This library simplifies using Google’s various server-to-server
-+      authentication mechanisms to access Google APIs.
-+    '';
-+    homepage = "https://github.com/googleapis/google-auth-library-python";
-+    changelog = "https://github.com/googleapis/google-auth-library-python/blob/v${version}/CHANGELOG.md";
-+    # Documentation: https://googleapis.dev/python/google-auth/latest/index.html
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+###### Things done
+- Add missing dependency: python-slugify
+- Test executable after building using Nix in Arch Linux
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89412
+base-commit: 977c6ac9d2c1bd216771f038fd2eef09e76cc9ca
