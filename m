@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] glib: 2.64.1 -> 2.64.3
-Date: Wed, 03 Jun 2020 07:26:44 +0000
-Message-ID: <89388.patch.c174be1005ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] isocodes: 4.4 -> 4.5.0
+Date: Wed, 03 Jun 2020 07:26:45 +0000
+Message-ID: <89388.patch.53ae02943503@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/c174be1005acb065579930ec7db8629159690e21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/53ae029435036cc9b9d6596319d1e21e80da0a4a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
+ pkgs/development/libraries/iso-codes/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index d74bd0c4067a..47e372cf9a36 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
+index 9ab25b410b4a..8ba9ea31b801 100644
+--- a/pkgs/development/libraries/iso-codes/default.nix
++++ b/pkgs/development/libraries/iso-codes/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.64.1";
-+  version = "2.64.3";
+   pname = "iso-codes";
+-  version = "4.4";
++  version = "4.5.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ixvjmsrj45xq9bq3chhj98jhgcsqa08v627mjx6sjxlph1pd5hp";
-+    sha256 = "08pbgiv5m3rica4ydvwvpq5mrxbyswx7l1jzjc2ch52xjabvr77y";
+     url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/${pname}-${version}/${pname}-${pname}-${version}.tar.bz2";
+-    sha256 = "02x0wcz783ammkdrmrh31wsmww481xbkbz70vf766ivbnn5sfxn6";
++    sha256 = "17nnyx07q8vbyqsxbvp4m5s2nrc4fxl3dvgbgmkqww2wl4x1fv9y";
    };
  
-   patches = optionals stdenv.isDarwin [
+   patchPhase = ''
