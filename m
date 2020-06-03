@@ -1,25 +1,28 @@
 From: "dmarcoux" <dmarcoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing desktop file for vim
-Date: Wed, 03 Jun 2020 19:20:23 +0000
-Message-ID: <89431@nixpkgs.nixlore.dev>
+Subject: Missing desktop file for ranger
+Date: Wed, 03 Jun 2020 19:33:11 +0000
+Message-ID: <89432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89432
 X-GitHub-Login: dmarcoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-When installing vim with [vim_configurable](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/configurable.nix), vim's desktop file exists, but it's not symlinked under `/run/current-system/sw/share/applications/`.
+The desktop file for ranger exists, but it's not symlinked under `/run/current-system/sw/share/applications/`.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Install vim with `vim_configurable`
-2. `vim.desktop` isn't under `/run/current-system/sw/share/applications/`
+1. Install ranger
+2. `ranger.desktop` isn't under `/run/current-system/sw/share/applications/`
 
 **Expected behavior**
-I expect `vim.desktop` to be symlinked under `/run/current-system/sw/share/applications/`
+I expect `ranger.desktop` to be symlinked under `/run/current-system/sw/share/applications/`
+
+**Notify maintainers**
+@toonn @magnetophon
 
 **Metadata**
  - system: `"x86_64-linux"`
@@ -33,10 +36,10 @@ I expect `vim.desktop` to be symlinked under `/run/current-system/sw/share/appli
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: vim_configurable
+attribute: ranger
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89431
+GitHub: https://github.com/NixOS/nixpkgs/issues/89432
