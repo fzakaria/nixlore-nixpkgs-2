@@ -1,158 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests/pinnwand: init
-Date: Wed, 03 Jun 2020 21:14:34 +0000
-Message-ID: <89444.patch.cb50679f0e9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pinnwand: 1.1.2 -> 1.2.0
+Date: Wed, 03 Jun 2020 21:14:35 +0000
+Message-ID: <89444.patch.433db3a30c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <89444@nixpkgs.nixlore.dev>
 References: <89444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444/commits/cb50679f0e9cc9e5711e229c15e71817ecd46d14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444/commits/433db3a30c5f779c4abe5a72a62595ca0af2d520
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build the package from Git using pyproject.toml and enable tests.
 ---
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/pinnwand.nix          | 86 +++++++++++++++++++++++++++++++
- pkgs/servers/pinnwand/default.nix |  4 +-
- pkgs/servers/pinnwand/steck.nix   |  2 +
- 4 files changed, 92 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/pinnwand.nix
+ pkgs/servers/pinnwand/add-build-backend.patch | 12 +++++++++
+ pkgs/servers/pinnwand/default.nix             | 27 ++++++++++++++-----
+ 2 files changed, 32 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/servers/pinnwand/add-build-backend.patch
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 31dad3be8145..3ca48dff3ed4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -268,6 +268,7 @@ in
-   pgjwt = handleTest ./pgjwt.nix {};
-   pgmanage = handleTest ./pgmanage.nix {};
-   php = handleTest ./php {};
-+  pinnwand = handleTest ./pinnwand.nix {};
-   plasma5 = handleTest ./plasma5.nix {};
-   plotinus = handleTest ./plotinus.nix {};
-   podman = handleTestOn ["x86_64-linux"] ./podman.nix {};
-diff --git a/nixos/tests/pinnwand.nix b/nixos/tests/pinnwand.nix
+diff --git a/pkgs/servers/pinnwand/add-build-backend.patch b/pkgs/servers/pinnwand/add-build-backend.patch
 new file mode 100644
-index 000000000000..2204e74b2c28
+index 000000000000..2236cb5fc086
 --- /dev/null
-+++ b/nixos/tests/pinnwand.nix
-@@ -0,0 +1,86 @@
-+import ./make-test-python.nix ({ pkgs, ...}:
-+let
-+  pythonEnv = pkgs.python3.withPackages (py: with py; [ appdirs toml ]);
-+
-+  port = 8000;
-+  baseUrl = "http://server:${toString port}";
-+
-+  configureSteck = pkgs.writeScript "configure.py" ''
-+    #!${pythonEnv.interpreter}
-+    import appdirs
-+    import toml
-+    import os
-+
-+    CONFIG = {
-+      "base": "${baseUrl}/",
-+      "confirm": False,
-+      "magic": True,
-+      "ignore": True
-+    }
-+
-+    os.makedirs(appdirs.user_config_dir('steck'))
-+    with open(os.path.join(appdirs.user_config_dir('steck'), 'steck.toml'), "w") as fd:
-+        toml.dump(CONFIG, fd)
-+    '';
-+in
-+{
-+  name = "pinnwand";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers =[ hexa ];
-+  };
-+
-+  nodes = {
-+    server = { config, ... }:
-+    {
-+      networking.firewall.allowedTCPPorts = [
-+        port
-+      ];
-+
-+      services.pinnwand = {
-+        enable = true;
-+        port = port;
-+      };
-+    };
-+
-+    client = { pkgs, ... }:
-+    {
-+      environment.systemPackages = [ pkgs.steck ];
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    server.wait_for_unit("pinnwand.service")
-+    client.wait_for_unit("network.target")
-+
-+    # create steck.toml config file
-+    client.succeed("${configureSteck}")
-+
-+    # wait until the server running pinnwand is reachable
-+    client.wait_until_succeeds("ping -c1 server")
-+
-+    # make sure pinnwand is listening
-+    server.wait_until_succeeds("ss -lnp | grep ${toString port}")
-+
-+    # send the contents of /etc/machine-id
-+    response = client.succeed("steck paste /etc/machine-id")
-+
-+    # parse the steck response
-+    raw_url = None
-+    removal_link = None
-+    for line in response.split("\n"):
-+        if line.startswith("View link:"):
-+            raw_url = f"${baseUrl}/raw/{line.split('/')[-1]}"
-+        if line.startswith("Removal link:"):
-+            removal_link = line.split(":", 1)[1]
-+
-+    # check whether paste matches what we sent
-+    client.succeed(f"curl {raw_url} > /tmp/machine-id")
-+    client.succeed("diff /tmp/machine-id /etc/machine-id")
-+
-+    # remove paste and check that it's not available any more
-+    client.succeed(f"curl {removal_link}")
-+    client.fail(f"curl --fail {raw_url}")
-+  '';
-+})
++++ b/pkgs/servers/pinnwand/add-build-backend.patch
+@@ -0,0 +1,12 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 3c4e87e..af27304 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -58,5 +58,6 @@ exclude = '''
++ pinnwand = 'pinnwand.__main__:main'
++ 
++ [build-system]
++-requires = ["setuptools", "wheel"]
+++requires = ["poetry>=0.12"]
+++build-backend = "poetry.masonry.api"
++ 
 diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
-index 563c539c825e..436a599b17e0 100644
+index 436a599b17e0..6c80ba82a114 100644
 --- a/pkgs/servers/pinnwand/default.nix
 +++ b/pkgs/servers/pinnwand/default.nix
 @@ -1,4 +1,4 @@
--{ lib, python3, fetchFromGitHub }:
-+{ lib, python3, fetchFromGitHub, nixosTests }:
+-{ lib, python3, fetchFromGitHub, nixosTests }:
++{ lib, python3, fetchFromGitHub, poetry, nixosTests }:
  
  let
    python = python3.override {
-@@ -35,6 +35,8 @@ in with python.pkgs; buildPythonApplication rec {
-     $out/bin/pinnwand --help > /dev/null
-   '';
+@@ -14,13 +14,25 @@ let
+   };
+ in with python.pkgs; buildPythonApplication rec {
+   pname = "pinnwand";
+-  version = "1.1.2";
++  version = "1.2.0";
++  format = "pyproject";
  
-+  passthru.tests = nixosTests.pinnwand;
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0iincxkfyyx85ggx9ilms2f8aq4lcbg3rkqgrr4wlsflzhljqd0p";
++  src = fetchFromGitHub {
++    owner = "supakeen";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "n5PH21QmU8YAb0WKXAKZR4wjfFTSSOtvlRq7yxRVZNE=";
+   };
+ 
++  patches = [
++    # https://github.com/supakeen/pinnwand/issues/93
++    ./add-build-backend.patch
++  ];
 +
-   meta = with lib; {
-     homepage = "https://supakeen.com/project/pinnwand/";
-     license = licenses.mit;
-diff --git a/pkgs/servers/pinnwand/steck.nix b/pkgs/servers/pinnwand/steck.nix
-index 642c72326f4d..09b20efc36ee 100644
---- a/pkgs/servers/pinnwand/steck.nix
-+++ b/pkgs/servers/pinnwand/steck.nix
-@@ -19,6 +19,8 @@ python3Packages.buildPythonApplication rec {
-     toml
++  nativeBuildInputs = [
++    poetry
++  ];
++
+   propagatedBuildInputs = [
+     click
+     docutils
+@@ -30,9 +42,10 @@ in with python.pkgs; buildPythonApplication rec {
+     sqlalchemy
    ];
  
-+  passthru.tests = nixosTests.pinnwand;
+-  # tests are only available when fetching from GitHub, where they in turn don't have a setup.py :(
++  checkInputs = [ pytest ];
 +
-   meta = with lib; {
-     homepage = "https://github.com/supakeen/steck";
-     license = licenses.mit;
+   checkPhase = ''
+-    $out/bin/pinnwand --help > /dev/null
++    pytest
+   '';
+ 
+   passthru.tests = nixosTests.pinnwand;
