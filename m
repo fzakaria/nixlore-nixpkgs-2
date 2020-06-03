@@ -1,57 +1,48 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nss: 3.52 -> 3.52.1
-Date: Wed, 03 Jun 2020 19:51:48 +0000
-Message-ID: <89438.patch.785cdcddd7b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] firefox: 76.0.1 -> 77.0.1
+Date: Wed, 03 Jun 2020 19:51:49 +0000
+Message-ID: <89438.patch.dd334ebabb7d@nixpkgs.nixlore.dev>
 In-Reply-To: <89438@nixpkgs.nixlore.dev>
 References: <89438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438/commits/785cdcddd7b81a79ab85c809def71ebfb7ac3770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438/commits/dd334ebabb7deefa98c24c025afb50ee8c3a1c4b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 5 -----
- pkgs/development/libraries/nss/default.nix               | 4 ++--
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix   | 1 -
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 817d17e8fad0..5dc791631d8b 100644
+index 5dc791631d8b..8060895a2e0f 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -94,11 +94,6 @@ stdenv.mkDerivation ({
+@@ -138,7 +138,6 @@ stdenv.mkDerivation ({
+     "-Wno-error=format-security");
  
-   patches = [
-     ./env_var_for_system_dir.patch
--    # Fix for NSS 3.52 (add missing CK_GCM_PARMS field)
--    (fetchpatch {
--      url = "https://hg.mozilla.org/mozilla-central/raw-rev/463069687b3d";
--      sha256 = "00yhz67flnkww3rbry0kqn6z6bm7vxfb2sgf7qikgbjcm3ysvpsm";
--    })
-   ]
-   ++ patches;
+   postPatch = ''
+-    substituteInPlace third_party/prio/prio/rand.c --replace 'nspr/prinit.h' 'prinit.h'
+     rm -rf obj-x86_64-pc-linux-gnu
+   '';
  
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index d48b5a6ba735..07dd97c9e020 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -5,7 +5,7 @@ let
-     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.52";
-+  version = "3.52.1";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 092f4342e158..53924272db16 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "76.0.1";
++    ffversion = "77.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "0gnhfcgrz6022xf3vqia3s3639xa5pjp13h343d3c09mn8r919cmm6s38vzj1v3734fm25zb68acyarsp72xqq8z1420rh02b2pv38q";
++      sha512 = "ngLihC0YuclLJEV3iPEX+tRzDKIdBe+CCOuFxvWNo7DnX8royOvTj2m4YyWyZoTQ5UCbPTQYmP4otgfovZSe8g==";
+     };
  
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0q8m9jf6zgkbhx71myjb7y0gcl5ib3gj6qkl9yvdqpd6vl6fn2ha";
-+    sha256 = "0y4jb9095f7bbgw7d7kvzm4c3g4p5i6y68fwhb8wlkpb7b1imj5w";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+     patches = [
