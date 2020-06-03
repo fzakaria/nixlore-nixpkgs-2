@@ -1,21 +1,40 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf: increase the page size alignment on Aarch64 to support 64K pages
-Date: Wed, 03 Jun 2020 15:47:42 +0000
-Message-ID: <89317.c638283994@nixpkgs.nixlore.dev>
-In-Reply-To: <89317@nixpkgs.nixlore.dev>
-References: <89317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] grafana: 6.7.1 -> 6.7.4
+Date: Wed, 03 Jun 2020 15:49:57 +0000
+Message-ID: <89422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89317#issuecomment-638283994
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89422
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there are basically 2 approaches for a long term fix in patchelf.
-1. What's done in patchelf#80, which is adding some minimal alignment per architecture in patchelf. I don't think there is much work to do on that patch, it probably just needs to be rebased, but it seems fine.
-2. Changing patchelf to just never decrease the alignment when relocating segments -- basically, if a segment has alignment 0x10000, don't pick a new alignment, just reuse the 0x10000. I *think* this would be a better solution, but not knowing about patchelf I don't know how involved this is.
+###### Motivation for this change
 
-(1) will still require changes to patchelf for each new architecture with page size != 4K. (2) is theoretically better IMO by just following whatever the toolchain generated.
+https://github.com/grafana/grafana/releases/tag/v6.7.4
 
-Both of these options would fix the cross-compilation problem and the reproducibility problem.
+Important security fix release, details in https://grafana.com/blog/2020/06/03/grafana-6.7.4-and-7.0.2-released-with-important-security-fix/
+
+We've already switched Grafana to 7.x in master, so, I've prepared the update separately for 20.03. Let me know if backporting 7.x is preferred.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/89422)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89422
+base-commit: 08c346a724ebd91f8a5ff58262d33b8cdf2c434c
