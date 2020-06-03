@@ -1,15 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nextcloud: use php.ini for cron job as well
-Date: Wed, 03 Jun 2020 08:43:16 +0000
-Message-ID: <89392.c638052885@nixpkgs.nixlore.dev>
-In-Reply-To: <89392@nixpkgs.nixlore.dev>
-References: <89392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: build from github source
+Date: Wed, 03 Jun 2020 08:47:34 +0000
+Message-ID: <89329.rc434408209@nixpkgs.nixlore.dev>
+In-Reply-To: <89329.rc434389433@nixpkgs.nixlore.dev>
+References: <89329@nixpkgs.nixlore.dev> <89329.rc434389433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89392#issuecomment-638052885
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89329#discussion_r434408209
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nextcloud
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9635,6 +9635,8 @@ in
+>      stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+>    }) php74 php73 php72;
+>  
+> +  php-pearweb-phars = callPackage ../development/interpreters/php/pearweb-phars.nix { };
+
+Fixed
