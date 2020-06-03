@@ -1,17 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.extensions.mysqlnd: Fix compression support
-Date: Wed, 03 Jun 2020 14:06:59 +0000
-Message-ID: <89266.c638221326@nixpkgs.nixlore.dev>
-In-Reply-To: <89266@nixpkgs.nixlore.dev>
-References: <89266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Keysmith Init at v0.1 (resquashed)
+Date: Wed, 03 Jun 2020 14:08:29 +0000
+Message-ID: <89413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89266#issuecomment-638221326
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89413
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I kept my patch, though, since it works for all versions of PHP, not only 7.4. I also feel like removing `HAVE_ZLIB` might be the way to go for upstream as well
+###### Motivation for this change
+A clean, squashed commit history for keysmith as asked here https://github.com/NixOS/nixpkgs/pull/88614#pullrequestreview-423222781
 
-Upstream agrees, could you try to PR your patch then?
+###### Things done
+Packaged Keysmith at v0.1
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89413
+base-commit: e2b0fd0b1d75525b12eea446b4bc9074105ebb05
