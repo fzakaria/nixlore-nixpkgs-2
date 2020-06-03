@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Allow empty hostnames again
-Date: Wed, 03 Jun 2020 13:24:56 +0000
-Message-ID: <89407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Allow empty hostnames again
+Date: Wed, 03 Jun 2020 13:24:57 +0000
+Message-ID: <89407.patch.a6afdbb70bad@nixpkgs.nixlore.dev>
+In-Reply-To: <89407@nixpkgs.nixlore.dev>
+References: <89407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89407/commits/a6afdbb70bad2c8c400de8288155f8cb325cadd6
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,20 @@ if the user wants to obtain it from a DHCP server. This is even required
 by a few modules/images (e.g. Amazon EC2, Azure, and Google Compute).
 
 [0]: https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-638138666
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89407
-base-commit: aef2bc1330982264cb533896557bd547e6b39ec7
+ nixos/modules/tasks/network-interfaces.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index a28111049447..78d669669499 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -381,7 +381,7 @@ in
+       # syntax). Note: We also allow underscores for compatibility/legacy
+       # reasons (as undocumented feature):
+       type = types.strMatching
+-        "^[[:alpha:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$";
++        "^$|^[[:alpha:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$";
+       description = ''
+         The name of the machine. Leave it empty if you want to obtain it from a
+         DHCP server (if using DHCP). The hostname must be a valid DNS label (see
