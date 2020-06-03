@@ -1,37 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] go: 1.14.2 -> 1.14.3
-Date: Wed, 03 Jun 2020 07:26:04 +0000
-Message-ID: <89388.patch.8d41f9f281a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pulseaudio: enable soxr (resampler) support
+Date: Wed, 03 Jun 2020 07:26:05 +0000
+Message-ID: <89388.patch.e7d4b315daf7@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/8d41f9f281a8317faa45c4270e8d48bf657cc1a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/e7d4b315daf79752a1d6df1754395f68fdb90484
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://golang.org/doc/devel/release.html#go1.14.minor
 ---
- pkgs/development/compilers/go/1.14.nix | 4 ++--
+ pkgs/servers/pulseaudio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index 4d83e12b3b2a..9aaf85c598fc 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -30,11 +30,11 @@ in
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index b9fb104d5f6c..e15efd4b47d1 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -3,7 +3,7 @@
+ , xorg, libcap, alsaLib, glib, dconf
+ , avahi, libjack2, libasyncns, lirc, dbus
+ , sbc, bluez5, udev, openssl, fftwFloat
+-, speexdsp, systemd, webrtc-audio-processing
++, soxr, speexdsp, systemd, webrtc-audio-processing
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.2";
-+  version = "1.14.3";
+ , x11Support ? false
  
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0z3zxsnhmsxplnwfw1l9gr6jgglwp50sr3p5njknv9i6jzk89plq";
-+    sha256 = "0mmgf74snprdiajgh99jjliwjl5im71qcgm5qrxpnyfisiw3f0lk";
-   };
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     lib.optionals stdenv.isLinux [ libcap ];
  
-   # perl is used for testing go vet
+   buildInputs =
+-    [ libtool libsndfile speexdsp fftwFloat ]
++    [ libtool libsndfile soxr speexdsp fftwFloat ]
+     ++ lib.optionals stdenv.isLinux [ glib dbus ]
+     ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit Cocoa ]
+     ++ lib.optionals (!libOnly) (
