@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.azure-mgmt-imagebuilder: 0.3.0 -> 0.4.0
-Date: Wed, 03 Jun 2020 00:37:24 +0000
-Message-ID: <89379.patch.5b454207ba93@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.azure-mgmt-loganalytics: 0.5.0 -> 0.6.0
+Date: Wed, 03 Jun 2020 00:37:25 +0000
+Message-ID: <89379.patch.d2a04e3f6c92@nixpkgs.nixlore.dev>
 In-Reply-To: <89379@nixpkgs.nixlore.dev>
 References: <89379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/5b454207ba93713773858867344e81636b638fc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/d2a04e3f6c922923c3ecccd773b30283dd1dc392
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-imagebuilder/default.nix        | 4 ++--
+ .../python-modules/azure-mgmt-loganalytics/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-imagebuilder/default.nix b/pkgs/development/python-modules/azure-mgmt-imagebuilder/default.nix
-index f5b04c36b0d6..404caf4ebf5b 100644
---- a/pkgs/development/python-modules/azure-mgmt-imagebuilder/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-imagebuilder/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
+index eb4772ce5439..69c1aaffada3 100644
+--- a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
--  version = "0.3.0";
-+  version = "0.4.0";
-   pname = "azure-mgmt-imagebuilder";
-   disabled = isPy27;
+   pname = "azure-mgmt-loganalytics";
+-  version = "0.5.0";
++  version = "0.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0r4sxr3pbcci5qif1ip1lrix3cryj0b3asqch3zds4q705jiakc4";
-+    sha256 = "4c9291bf16b40b043637e5e4f15650f71418ac237393e62219cab478a7951733";
      extension = "zip";
+-    sha256 = "16f4c4f676ea718b7e1c59bd9a516fcfc796f1aff844b183a7ce9afe69fb214d";
++    sha256 = "a1527fe8b1e8a47558bfa03bd6c587706d8fb9213142aea42da07397daa2d039";
    };
  
+   propagatedBuildInputs = [
