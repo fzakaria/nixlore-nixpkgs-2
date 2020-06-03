@@ -1,15 +1,53 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge pull request #87891 from Izorkin/connector-c
-Date: Wed, 03 Jun 2020 07:26:20 +0000
-Message-ID: <89388.patch.682b7c2a1936@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] git: Add a doc output for the HTML and text files
+Date: Wed, 03 Jun 2020 07:26:21 +0000
+Message-ID: <89388.patch.54918d6366fd@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/682b7c2a1936c4d4298ce10629f2bd99d2fb54fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/54918d6366fd6b2946b869f2f5a0645e5477c859
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 682b7c2a1936c4d4298ce10629f2bd99d2fb54fb is a merge and has no patch of its own.]
+This will install the HTML and text documentation into a separate output
+so that users can install it without having to rebuild Git.
+Previously only `doc/git/git-subtree.html` was installed (which is now
+in $doc as well).
+The current output sizes are as follows:
+```
+$ du -sh $(nix-build -A git)
+47M     /nix/store/wyqgalp61kmavx06rams7z8jz177nd8y-git-2.26.2
+$ du -sh $(nix-build -A git.doc)
+14M     /nix/store/6zi22fl5xc3sg23d9shsviinvwk89wvq-git-2.26.2-doc
+```
+
+Fixes #86022 (at least partly since the output has to be installed).
+---
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 9c1a01f42ae8..140a273e342e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation {
+     sha256 = "0j685w6pzkn926z5nf5r8fij4ziipvw4c9yb0wc577nzf4j16rbd";
+   };
+ 
+-  outputs = [ "out" ];
++  outputs = [ "out" "doc" ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -234,7 +234,7 @@ stdenv.mkDerivation {
+       '')
+ 
+    + stdenv.lib.optionalString withManual ''# Install man pages and Info manual
+-       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-info \
++       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-html install-info \
+          -C Documentation ''
+ 
+    + (if guiSupport then ''
