@@ -1,36 +1,66 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] bison: 3.5.4 -> 3.6.2
-Date: Wed, 03 Jun 2020 07:26:30 +0000
-Message-ID: <89388.patch.6af533e456c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] libaom: 1.0.0-errata1 -> 2.0.0
+Date: Wed, 03 Jun 2020 07:26:31 +0000
+Message-ID: <89388.patch.f6373d28e15e@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/6af533e456c6c4297c23aaae75048e6174bea574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/f6373d28e15e5405989cb80a826eea0e4184bf98
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/bison/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libaom/default.nix | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index c9758fe21e31..5302f7ca6441 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index 04b1c810c085..edc9df718159 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "bison";
--  version = "3.5.4";
-+  version = "3.6.2";
+   pname = "libaom";
+-  version = "1.0.0-errata1";
++  version = "2.0.0";
  
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0a2cbrqh7mgx2dwf5qm10v68iakv1i0dqh9di4x5aqxsz96ibpf0";
-+    sha256 = "16h8panwpljwdq902v9x7inpnks51fn0kqlbyqfjvpilv6md73p2";
+   src = fetchgit {
+     url = "https://aomedia.googlesource.com/aom";
+     rev	= "v${version}";
+-    sha256 = "090phh4jl9z6m2pwpfpwcjh6iyw0byngb2n112qxkg6a3gsaa62f";
++    sha256 = "1616xjhj6770ykn82ml741h8hx44v507iky3s9h7a5lnk9d4cxzy";
    };
  
-   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
+   nativeBuildInputs = [
+@@ -24,10 +24,26 @@ stdenv.mkDerivation rec {
+     export PATH=$NIX_BUILD_TOP:$PATH
+   '';
+ 
++  # Configuration options:
++  # https://aomedia.googlesource.com/aom/+/refs/heads/master/build/cmake/aom_config_defaults.cmake
++
++  cmakeFlags = [
++    # For libaom these must be relative instead of absolute paths:
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
+   meta = with stdenv.lib; {
+-    description = "AV1 Bitstream and Decoding Library";
++    description = "Alliance for Open Media AV1 codec library";
++    longDescription = ''
++      Libaom is the reference implementation of the AV1 codec from the Alliance
++      for Open Media. It contains an AV1 library as well as applications like
++      an encoder (aomenc) and a decoder (aomdec).
++    '';
+     homepage    = "https://aomedia.org/av1-features/get-started/";
+-    maintainers = with maintainers; [ kiloreux ];
++    changelog   = "https://aomedia.googlesource.com/aom/+/refs/tags/v${version}/CHANGELOG";
++    maintainers = with maintainers; [ primeos kiloreux ];
+     platforms   = platforms.all;
+     license = licenses.bsd2;
+   };
