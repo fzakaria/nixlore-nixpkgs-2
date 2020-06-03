@@ -1,39 +1,47 @@
 From: "Pascal Winkelmann" <pascal@wnklmnn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keepass: Fix Keepass plugin loading.
-Date: Wed, 03 Jun 2020 08:50:25 +0000
-Message-ID: <89393.patch.d3009e1ff337@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keepass: pbpaste and pbcopy do not need to be replaced. Those are command builtin to MacOS
+Date: Wed, 03 Jun 2020 08:50:26 +0000
+Message-ID: <89393.patch.6842a7e725fa@nixpkgs.nixlore.dev>
 In-Reply-To: <89393@nixpkgs.nixlore.dev>
 References: <89393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89393/commits/d3009e1ff337308671010a3b6b63e79e72ffce53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89393/commits/6842a7e725fa9c7fb638dd10f2ff4e3b8b6546c2
 X-GitHub-Login: wnklmnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/keepass/keepass-plugins-load.patch | 2 +-
- pkgs/applications/misc/keepass/keepass-plugins.patch      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/keepass/fix-paths.patch | 18 ------------------
+ 1 file changed, 18 deletions(-)
 
-diff --git a/pkgs/applications/misc/keepass/keepass-plugins-load.patch b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
-index ca52e7ef191a..e6a6bff8dad3 100644
---- a/pkgs/applications/misc/keepass/keepass-plugins-load.patch
-+++ b/pkgs/applications/misc/keepass/keepass-plugins-load.patch
-@@ -1 +1 @@
--+			m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", SearchOption.TopDirectoryOnly, new string[] {});
-++			m_pluginManager.LoadAllPlugins("$PATH$/lib/dotnet/keepass", System.IO.SearchOption.TopDirectoryOnly, new string[] {});
-diff --git a/pkgs/applications/misc/keepass/keepass-plugins.patch b/pkgs/applications/misc/keepass/keepass-plugins.patch
-index 9a7e3fe99832..891be1ffa314 100644
---- a/pkgs/applications/misc/keepass/keepass-plugins.patch
-+++ b/pkgs/applications/misc/keepass/keepass-plugins.patch
-@@ -11,7 +11,7 @@ diff --git a/KeePass/Forms/MainForm.cs b/KeePass/Forms/MainForm.cs
- index 347eaf5..b92e1e2 100644
- --- a/KeePass/Forms/MainForm.cs
- +++ b/KeePass/Forms/MainForm.cs
--@@ -440,7 +440,7 @@ namespace KeePass.Forms
-+@@ -440,7 +440,$OUTPUT_LC$ @@ namespace KeePass.Forms
-  				ToolStripItemCollection tsicT = m_ctxTray.Items;
-  				ToolStripItem tsiPrevT = m_ctxTrayOptions;
-  
+diff --git a/pkgs/applications/misc/keepass/fix-paths.patch b/pkgs/applications/misc/keepass/fix-paths.patch
+index 0a99f506b94b..5ff36a21c002 100644
+--- a/pkgs/applications/misc/keepass/fix-paths.patch
++++ b/pkgs/applications/misc/keepass/fix-paths.patch
+@@ -56,24 +56,6 @@ diff --git a/KeePass/Util/ClipboardUtil.Unix.cs b/KeePass/Util/ClipboardUtil.Uni
+ index ab49ee2..7f6c50f 100644
+ --- a/KeePass/Util/ClipboardUtil.Unix.cs
+ +++ b/KeePass/Util/ClipboardUtil.Unix.cs
+-@@ -42,7 +42,7 @@ namespace KeePass.Util
+- 			// string strGtk = GtkGetString();
+- 			// if(strGtk != null) return strGtk;
+- 
+--			return (NativeLib.RunConsoleApp("pbpaste", "-pboard general") ??
+-+			return (NativeLib.RunConsoleApp("@pbpaste@", "-pboard general") ??
+- 				string.Empty);
+- 		}
+- 
+-@@ -50,7 +50,7 @@ namespace KeePass.Util
+- 		{
+- 			// if(GtkSetString(str)) return;
+- 
+--			NativeLib.RunConsoleApp("pbcopy", "-pboard general", str);
+-+			NativeLib.RunConsoleApp("@pbcopy@", "-pboard general", str);
+- 		}
+- 
+- 		private static string GetStringU()
+ @@ -62,7 +62,7 @@ namespace KeePass.Util
+  			//	"-out -selection clipboard");
+  			// if(str != null) return str;
