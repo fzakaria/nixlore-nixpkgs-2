@@ -1,32 +1,31 @@
-From: "Lucas Abel" <lucas.abel@yandex.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains: update
-Date: Wed, 03 Jun 2020 09:43:26 +0000
-Message-ID: <89394.patch.3b605eaee6aa@nixpkgs.nixlore.dev>
-In-Reply-To: <89394@nixpkgs.nixlore.dev>
-References: <89394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-qt: init at 6.4.3.2
+Date: Wed, 03 Jun 2020 09:45:07 +0000
+Message-ID: <89395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89394/commits/3b605eaee6aa6dc039baa4570eba36ea100f522a
-X-GitHub-Login: uael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89395
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed missing zlib path to rpath in the clion bundled clangd binary
----
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 1d3904ae5a17..a2bf2cbf1de6 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -66,7 +66,7 @@ let
-             bin/gdb/linux/bin/gdbserver
- 
-           patchelf --set-interpreter $interp \
--            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
-             bin/clang/linux/clangd
-           patchelf --set-interpreter $interp \
-             --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89395
+base-commit: ecb7d7adf727e9631d02a772b4bb20c12913a718
