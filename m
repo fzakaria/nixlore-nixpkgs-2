@@ -1,31 +1,65 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "Greg Roodt" <greg@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildkite-cli: init at 1.1.0
-Date: Wed, 03 Jun 2020 10:43:48 +0000
-Message-ID: <89399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildkite-cli: init at 1.1.0
+Date: Wed, 03 Jun 2020 10:43:49 +0000
+Message-ID: <89399.patch.e4d5ff0d3fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <89399@nixpkgs.nixlore.dev>
+References: <89399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89399/commits/e4d5ff0d3fa913b66914588b6e558ca4b94e4aa5
 X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89399
-base-commit: a55f6b46d8f7cfa7c95738a4f326cbeafe663ac1
+ .../buildkite-cli/default.nix                 | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
+
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix b/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
+new file mode 100644
+index 000000000000..06d69c152bad
+--- /dev/null
++++ b/pkgs/development/tools/continuous-integration/buildkite-cli/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "buildkite-cli";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "buildkite";
++    repo = "cli";
++    rev = "v${version}";
++    sha256 = "05hz59qzadkk4ji5icv5sxih31pnn0abnmiwcyfa2mr3l5jaqjnd";
++  };
++
++  vendorSha256 = "0jxh3yhh0sdvaykhinxngpipk369hw8z1y3g2z4c1115m5rjp2bb";
++
++  subPackages = [ "cmd/bk" ];
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
++
++  meta = with lib; {
++    description = "A command line interface for Buildkite";
++    homepage = "https://github.com/buildkite/cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ groodt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62f5aca336b0..6aa699c9d274 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10145,6 +10145,8 @@ in
+   buildkite-agent2 = throw "pkgs.buildkite-agent2 has been discontinued. Please use pkgs.buildkite-agent (v3.x)";
+   buildkite-agent3 = callPackage ../development/tools/continuous-integration/buildkite-agent { };
+ 
++  buildkite-cli = callPackage ../development/tools/continuous-integration/buildkite-cli { };
++
+   libbpf = callPackage ../os-specific/linux/libbpf { };
+ 
+   bpftool = callPackage ../os-specific/linux/bpftool { };
