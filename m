@@ -1,66 +1,87 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] libaom: 1.0.0-errata1 -> 2.0.0
-Date: Wed, 03 Jun 2020 07:26:31 +0000
-Message-ID: <89388.patch.f6373d28e15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] compiler-rt{6..10}: fix compilation on Darwin addendum to https://github.com/NixOS/nixpkgs/pull/85945
+Date: Wed, 03 Jun 2020 07:26:32 +0000
+Message-ID: <89388.patch.d54bfa2a932b@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/f6373d28e15e5405989cb80a826eea0e4184bf98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/d54bfa2a932b81594c967e2c8a1fcf444bf66644
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libaom/default.nix | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/llvm/10/compiler-rt.nix | 2 +-
+ pkgs/development/compilers/llvm/6/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/7/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/8/compiler-rt.nix  | 2 +-
+ pkgs/development/compilers/llvm/9/compiler-rt.nix  | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 04b1c810c085..edc9df718159 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "1.0.0-errata1";
-+  version = "2.0.0";
- 
-   src = fetchgit {
-     url = "https://aomedia.googlesource.com/aom";
-     rev	= "v${version}";
--    sha256 = "090phh4jl9z6m2pwpfpwcjh6iyw0byngb2n112qxkg6a3gsaa62f";
-+    sha256 = "1616xjhj6770ykn82ml741h8hx44v507iky3s9h7a5lnk9d4cxzy";
-   };
- 
-   nativeBuildInputs = [
-@@ -24,10 +24,26 @@ stdenv.mkDerivation rec {
-     export PATH=$NIX_BUILD_TOP:$PATH
-   '';
- 
-+  # Configuration options:
-+  # https://aomedia.googlesource.com/aom/+/refs/heads/master/build/cmake/aom_config_defaults.cmake
-+
-+  cmakeFlags = [
-+    # For libaom these must be relative instead of absolute paths:
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ];
-+
-   meta = with stdenv.lib; {
--    description = "AV1 Bitstream and Decoding Library";
-+    description = "Alliance for Open Media AV1 codec library";
-+    longDescription = ''
-+      Libaom is the reference implementation of the AV1 codec from the Alliance
-+      for Open Media. It contains an AV1 library as well as applications like
-+      an encoder (aomenc) and a decoder (aomdec).
-+    '';
-     homepage    = "https://aomedia.org/av1-features/get-started/";
--    maintainers = with maintainers; [ kiloreux ];
-+    changelog   = "https://aomedia.googlesource.com/aom/+/refs/tags/v${version}/CHANGELOG";
-+    maintainers = with maintainers; [ primeos kiloreux ];
-     platforms   = platforms.all;
-     license = licenses.bsd2;
-   };
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt.nix b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+index 68f64ef42560..00c4f0677ebc 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt.nix b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+index 5ae8bb01f050..13abf6d95611 100644
+--- a/pkgs/development/compilers/llvm/6/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+index e9853c58ca57..84ca6af3b36d 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+index 1f58cb98e3d3..15e55800dc8e 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+index 3b92264ad692..0183754a2fd4 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
