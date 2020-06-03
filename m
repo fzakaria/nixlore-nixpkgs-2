@@ -1,75 +1,33 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.nipype: 1.4.2 -> 1.5.0
-Date: Wed, 03 Jun 2020 19:43:15 +0000
-Message-ID: <89436.patch.68477f8f7397@nixpkgs.nixlore.dev>
-In-Reply-To: <89436@nixpkgs.nixlore.dev>
-References: <89436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasabiwallet: 1.1.9.2 -> 1.1.11.1
+Date: Wed, 03 Jun 2020 19:47:28 +0000
+Message-ID: <89437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89436/commits/68477f8f73972926f47fbc4fda20b2abb12da9ab
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89437
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/nipype/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 06c6f9cb0c1f..845c571c0721 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -2,16 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , isPy3k
--, isPy38
- # python dependencies
- , click
--, configparser ? null
- , dateutil
- , etelemetry
- , filelock
- , funcsigs
- , future
--, futures
- , mock
- , networkx
- , nibabel
-@@ -39,8 +36,6 @@
- , callPackage
- }:
- 
--assert !isPy3k -> configparser != null;
--
- let
- 
-  # This is a temporary convenience package for changes waiting to be merged into the primary rdflib repo.
-@@ -50,11 +45,13 @@ in
- 
- buildPythonPackage rec {
-   pname = "nipype";
--  version = "1.4.2";
-+  version = "1.5.0";
-+
-+  disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1nr0z0k4xx1vswkp03g1lf8141mr4j2fbwd7wmpay4vz46qcp786";
-+    sha256 = "1a9xapw2cvpbs9dvrg5bzx7hw8fr5j50r8mc27cqb3m6vappx0wc";
-   };
- 
-   postPatch = ''
-@@ -85,10 +82,6 @@ buildPythonPackage rec {
-     simplejson
-     traits
-     xvfbwrapper
--  ] ++ stdenv.lib.optionals (!isPy3k) [
--    configparser
--    futures
--    pathlib2 # darwin doesn't receive this transitively, but it is in install_requires
-   ];
- 
-   checkInputs = [
+Version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89437
+base-commit: b084cf2d3096cd600d0d4d21c733bdb78646ee9a
