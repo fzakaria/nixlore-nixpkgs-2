@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django2_2: 2.2.11 -> 2.2.13
-Date: Wed, 03 Jun 2020 16:25:18 +0000
-Message-ID: <89418.merged.1591201518@nixpkgs.nixlore.dev>
-In-Reply-To: <89418@nixpkgs.nixlore.dev>
-References: <89418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxappearance: default to Gtk3
+Date: Wed, 03 Jun 2020 16:26:21 +0000
+Message-ID: <89420.c638307686@nixpkgs.nixlore.dev>
+In-Reply-To: <89420@nixpkgs.nixlore.dev>
+References: <89420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89418
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89420#issuecomment-638307686
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36e9412f8d779f03f90f923318c99782d99e3b8.
+@romildo Do you recall why we need to keep both variants and not just drop the gtk2 one?
