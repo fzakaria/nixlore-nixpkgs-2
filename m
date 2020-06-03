@@ -1,32 +1,67 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] lazarus: Fix eval
-Date: Wed, 03 Jun 2020 07:27:16 +0000
-Message-ID: <89388.patch.ffe57c4e3e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] wayland: Simplify cross build
+Date: Wed, 03 Jun 2020 07:27:17 +0000
+Message-ID: <89388.patch.f005272623ab@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/ffe57c4e3e5cb535dff2da7ab311444a37ce390a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/f005272623abfb9eb470b0317a9d18250daa3526
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unclean merge between d201270d0f2eb42181560949704d620d3679c1fa and 1ac5398589916a6a433e845342c9b85c4c52f5dc.
+Now that we have a pkg-config wrapper, we can get build-time deps via
+pkg-config.
 ---
- pkgs/development/compilers/fpc/lazarus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/wayland/default.nix     |  7 ++++---
+ .../wayland/fix-wayland-cross-compilation.patch    | 14 --------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
 
-diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
-index 701dcae2fcfe..31a0727da90b 100644
---- a/pkgs/development/compilers/fpc/lazarus.nix
-+++ b/pkgs/development/compilers/fpc/lazarus.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram $out/bin/startlazarus --prefix NIX_LDFLAGS ' ' \
-       "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
--      --prefix NIX_${binutils.infixSalt}_LDFLAGS ' ' \
-+      --prefix NIX_LDFLAGS_${binutils.suffixSalt} ' ' \
-       "$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g')" \
-       --prefix LCL_PLATFORM ' ' "$LCL_PLATFORM" \
-       --prefix PATH ':' "${fpc}/bin:${gdb}/bin:${gnumake}/bin:${binutils}/bin"
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index e3b2941e8eee..402177b899c3 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -23,16 +23,17 @@ in stdenv.mkDerivation rec {
+ 
+   mesonFlags = [ "-Ddocumentation=${lib.boolToString withDocumentation}" ];
+ 
+-  patches = lib.optional isCross ./fix-wayland-cross-compilation.patch;
+-
+   postPatch = lib.optionalString withDocumentation ''
+     patchShebangs doc/doxygen/gen-doxygen.py
+-  '' + lib.optionalString isCross ''
+     substituteInPlace egl/meson.build --replace \
+       "find_program('nm').path()" \
+       "find_program('${stdenv.cc.targetPrefix}nm').path()"
+   '';
+ 
++  depsBuildBuild = [
++    pkgconfig
++  ];
++
+   nativeBuildInputs = [
+     meson pkgconfig ninja
+   ] ++ lib.optionals isCross [
+diff --git a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch b/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
+deleted file mode 100644
+index 77639acb6530..000000000000
+--- a/pkgs/development/libraries/wayland/fix-wayland-cross-compilation.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/src/meson.build b/src/meson.build
+-index 3e8c9bf..75241cb 100644
+---- a/src/meson.build
+-+++ b/src/meson.build
+-@@ -55,8 +55,7 @@ pkgconfig.generate(
+- )
+- 
+- if meson.is_cross_build()
+--	scanner_dep = dependency('wayland-scanner', native: true, version: '>=1.14.0')
+--	wayland_scanner_for_build = find_program(scanner_dep.get_pkgconfig_variable('wayland_scanner'))
+-+	wayland_scanner_for_build = find_program('wayland-scanner', native: true, version: '>=1.14.0')
+- else
+- 	wayland_scanner_for_build = wayland_scanner
+- endif
