@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.9 -> 9.5
-Date: Wed, 03 Jun 2020 10:56:33 +0000
-Message-ID: <89398.c638120275@nixpkgs.nixlore.dev>
-In-Reply-To: <89398@nixpkgs.nixlore.dev>
-References: <89398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubuntu-themes: init at 19.04
+Date: Wed, 03 Jun 2020 11:04:55 +0000
+Message-ID: <89358.merged.1591182295@nixpkgs.nixlore.dev>
+In-Reply-To: <89358@nixpkgs.nixlore.dev>
+References: <89358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89398#issuecomment-638120275
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89358
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tor-browser-bundle-bin
+Merged into master as c6aa729b68ef6f0a371a0c1f734cfbe0a10dfd72.
