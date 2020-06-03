@@ -1,61 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gobject-introspection: add docs
-Date: Wed, 03 Jun 2020 07:26:11 +0000
-Message-ID: <89388.patch.fd5ea9d5f20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Merge pull request #87583 from Gaelan/single-llvm
+Date: Wed, 03 Jun 2020 07:26:12 +0000
+Message-ID: <89388.patch.fb35227b8cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/fd5ea9d5f20bbb79ace51abeb411efb17556a60d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/fb35227b8cbfa9435ac4941ea147eed65ba517ae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gobject-introspection/default.nix       | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 42c2b42f948c..5c7ad4bbac7e 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -5,6 +5,10 @@
- , bison
- , meson
- , ninja
-+, gtk-doc
-+, docbook-xsl-nons
-+, docbook_xml_dtd_43
-+, docbook_xml_dtd_45
- , pkg-config
- , libffi
- , python3
-@@ -26,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-   # by pygobject3 (and maybe others), but it's only searched in $out
--  outputs = [ "out" "dev" "man" ];
-+  outputs = [ "out" "dev" "devdoc" "man" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-@@ -55,6 +59,10 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
-+    gtk-doc
-+    docbook-xsl-nons
-+    docbook_xml_dtd_43
-+    docbook_xml_dtd_45
-   ];
- 
-   buildInputs = [
-@@ -75,6 +83,7 @@ stdenv.mkDerivation rec {
-     "--datadir=${placeholder "dev"}/share"
-     "-Ddoctool=disabled"
-     "-Dcairo=disabled"
-+    "-Dgtk_doc=true"
-   ];
- 
-   doCheck = !stdenv.isAarch64;
+[nixlore: commit fb35227b8cbfa9435ac4941ea147eed65ba517ae is a merge and has no patch of its own.]
