@@ -1,33 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python: Google API updates (google_{auth,api_core,api_python_client})
-Date: Wed, 03 Jun 2020 14:03:16 +0000
-Message-ID: <89411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.google_api_python_client: 1.8.3 -> 1.9.1
+Date: Wed, 03 Jun 2020 14:03:17 +0000
+Message-ID: <89411.patch.c8a89064670b@nixpkgs.nixlore.dev>
+In-Reply-To: <89411@nixpkgs.nixlore.dev>
+References: <89411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89411/commits/c8a89064670bbb1ca6dcef0b6ada690e3ea14098
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`python3Packages.google_api_python_client: 1.8.3 -> 1.9.1` which requires the other updates as well. I've also started a `nix-review` job that is currently rebuilding 118 packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89411
-base-commit: 977c6ac9d2c1bd216771f038fd2eef09e76cc9ca
+ .../python-modules/google-api-python-client/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index 12668e979d2d..c70496b2b9fa 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-api-python-client";
+-  version = "1.8.4";
++  version = "1.9.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "06csvbpdv3kl806nqvh5hpag86wpafp1q9r07m7kc1fw3xhi5qmv";
++    sha256 = "0nfqf62g3l7ij779ind41p800ahdjijkhqx8nq6y029p98672c52";
+   };
+ 
+   # No tests included in archive
