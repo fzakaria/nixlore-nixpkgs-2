@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak haskellPackages.qtah-qt5 and related packages
-Date: Wed, 03 Jun 2020 02:14:52 +0000
-Message-ID: <89371.merged.1591150492@nixpkgs.nixlore.dev>
-In-Reply-To: <89371@nixpkgs.nixlore.dev>
-References: <89371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs: 10.20.1 -> 10.21.0, 12.17.0 -> 12.18.0, 14.3.0 -> 14.4.0
+Date: Wed, 03 Jun 2020 03:15:27 +0000
+Message-ID: <89381.merged.1591154127@nixpkgs.nixlore.dev>
+In-Reply-To: <89381@nixpkgs.nixlore.dev>
+References: <89381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89371
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89381
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d1862df4abb3a54c61a519670c0c63190b44eb0f.
+Merged into master as 33d5340769efd7a079cebb75a88aecd4b025e048.
