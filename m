@@ -1,44 +1,75 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.etelemetry: 0.1.2 -> 0.2.1
-Date: Wed, 03 Jun 2020 19:43:14 +0000
-Message-ID: <89436.patch.8db503032f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.nipype: 1.4.2 -> 1.5.0
+Date: Wed, 03 Jun 2020 19:43:15 +0000
+Message-ID: <89436.patch.68477f8f7397@nixpkgs.nixlore.dev>
 In-Reply-To: <89436@nixpkgs.nixlore.dev>
 References: <89436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89436/commits/8db503032f1c9d113c018efacfb385b3bd369abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89436/commits/68477f8f73972926f47fbc4fda20b2abb12da9ab
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/etelemetry/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../development/python-modules/nipype/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/etelemetry/default.nix b/pkgs/development/python-modules/etelemetry/default.nix
-index 2323a4dcd579..219ea3d07bbe 100644
---- a/pkgs/development/python-modules/etelemetry/default.nix
-+++ b/pkgs/development/python-modules/etelemetry/default.nix
-@@ -1,15 +1,17 @@
--{ lib, buildPythonPackage, fetchPypi, requests, pytest }:
-+{ lib, buildPythonPackage, isPy27, fetchPypi, requests, ci-info, ci-py, pytest }:
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 06c6f9cb0c1f..845c571c0721 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -2,16 +2,13 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy3k
+-, isPy38
+ # python dependencies
+ , click
+-, configparser ? null
+ , dateutil
+ , etelemetry
+ , filelock
+ , funcsigs
+ , future
+-, futures
+ , mock
+ , networkx
+ , nibabel
+@@ -39,8 +36,6 @@
+ , callPackage
+ }:
+ 
+-assert !isPy3k -> configparser != null;
+-
+ let
+ 
+  # This is a temporary convenience package for changes waiting to be merged into the primary rdflib repo.
+@@ -50,11 +45,13 @@ in
  
  buildPythonPackage rec {
--  version = "0.1.2";
-+  version = "0.2.1";
-   pname = "etelemetry";
- 
-+  disabled = isPy27;
+   pname = "nipype";
+-  version = "1.4.2";
++  version = "1.5.0";
 +
++  disabled = !isPy3k;
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0m3dqvs3xbckmjiwppy366qmgzx0z917j1d7dadfl3bprgipy51j";
-+    sha256 = "1rw8im09ppnb7z7p7rx658rp5ib8zca8byxg1kiflqwgx5c8zddz";
+-    sha256 = "1nr0z0k4xx1vswkp03g1lf8141mr4j2fbwd7wmpay4vz46qcp786";
++    sha256 = "1a9xapw2cvpbs9dvrg5bzx7hw8fr5j50r8mc27cqb3m6vappx0wc";
    };
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [ ci-info ci-py requests ];
+   postPatch = ''
+@@ -85,10 +82,6 @@ buildPythonPackage rec {
+     simplejson
+     traits
+     xvfbwrapper
+-  ] ++ stdenv.lib.optionals (!isPy3k) [
+-    configparser
+-    futures
+-    pathlib2 # darwin doesn't receive this transitively, but it is in install_requires
+   ];
  
-   # all 2 of the tests both try to pull down from a url
-   doCheck = false;
+   checkInputs = [
