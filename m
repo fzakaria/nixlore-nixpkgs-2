@@ -1,36 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubberband: 1.8.1 -> 1.8.2
-Date: Wed, 03 Jun 2020 04:22:24 +0000
-Message-ID: <89168.rc434299542@nixpkgs.nixlore.dev>
-In-Reply-To: <89168.patch.6d651f2bb6e4@nixpkgs.nixlore.dev>
-References: <89168@nixpkgs.nixlore.dev> <89168.patch.6d651f2bb6e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cryptpad: allow config with attrset
+Date: Wed, 03 Jun 2020 05:07:53 +0000
+Message-ID: <89384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89168#discussion_r434299542
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89384
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rubberband/default.nix b/pkgs/development/libraries/rubberband/default.nix
-> @@ -1,20 +1,28 @@
-> [...]
->  
-> +  # https://github.com/breakfastquay/rubberband/issues/17
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace \
-> +    'cp -f $(JNI_TARGET) $(DESTDIR)$(INSTALL_LIBDIR)/$(JNINAME)$(DYNAMIC_EXTENSION)' \
-> +    'test -f $(JNI_TARGET) && cp -f $(JNI_TARGET) $(DESTDIR)$(INSTALL_LIBDIR)/$(JNINAME)$(DYNAMIC_EXTENSION) || true'
-> +  '';
-> +
+Compared generated `config.js` with the original `config.example.js`.
+###### Motivation for this change
 
-do you mind doing a fetchpatch on https://github.com/breakfastquay/rubberband/commit/419a9bcf7066473b0d31e9a8a81fe0b2a8e41fed 
-```suggestion
-  # https://github.com/breakfastquay/rubberband/issues/17
-  # In master, but there hasn't been an official release
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/breakfastquay/rubberband/commit/419a9bcf7066473b0d31e9a8a81fe0b2a8e41fed.patch";
-      sha256 = ...;
-   })
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89384
+base-commit: 3d746848477b0ee2173ac3039a59a8499ef73904
