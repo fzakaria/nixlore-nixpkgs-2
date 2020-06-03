@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] jansson: 2.12 -> 2.13.1
-Date: Wed, 03 Jun 2020 07:26:47 +0000
-Message-ID: <89388.patch.84b6ace626ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] lilv: 0.24.6 -> 0.24.8
+Date: Wed, 03 Jun 2020 07:26:48 +0000
+Message-ID: <89388.patch.8c52a8171304@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/84b6ace626eef8275b3cb07b1e9a3614281b44d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/8c52a817130417c6d76cef049cad8670e46e717d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jansson/default.nix | 4 ++--
+ pkgs/development/libraries/audio/lilv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/jansson/default.nix b/pkgs/development/libraries/jansson/default.nix
-index c1653ea5d1be..7ecf7579a307 100644
---- a/pkgs/development/libraries/jansson/default.nix
-+++ b/pkgs/development/libraries/jansson/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
+diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
+index 831cd8c2054f..124828b0ff5f 100644
+--- a/pkgs/development/libraries/audio/lilv/default.nix
++++ b/pkgs/development/libraries/audio/lilv/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  name = "jansson-2.12";
-+  name = "jansson-2.13.1";
+   pname = "lilv";
+-  version = "0.24.6";
++  version = "0.24.8";
  
    src = fetchurl {
-     url = "http://www.digip.org/jansson/releases/${name}.tar.gz";
--    sha256 = "1jfj4xq3rdgnkxval1x2gqwhaam34qdxbplsj5fsrvs8a1vfr3az";
-+    sha256 = "0ks7gbs0j8p4dmmi2sq129mxy5gfg0z6220i1jk020mi2zd7gwzl";
+     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
+-    sha256 = "1p3hafsxgs5d4za7n66lf5nz74qssfqpmk520cm7iq2njvvlqm2z";
++    sha256 = "0063i5zgf3d3accwmyx651hw0wh5ik7kji2hvfkcdbl1qia3dp6a";
    };
  
-   meta = with stdenv.lib; {
+   patches = [ ./lilv-pkgconfig.patch ];
