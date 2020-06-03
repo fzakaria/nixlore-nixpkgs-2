@@ -1,31 +1,33 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.justusadam.language-haskell: 3.0.3 -> 3.2.1
-Date: Wed, 03 Jun 2020 11:43:45 +0000
-Message-ID: <89402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.justusadam.language-haskell: 3.0.3 -> 3.2.1
+Date: Wed, 03 Jun 2020 11:43:46 +0000
+Message-ID: <89402.patch.9fd8715bb685@nixpkgs.nixlore.dev>
+In-Reply-To: <89402@nixpkgs.nixlore.dev>
+References: <89402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89402/commits/9fd8715bb6852b93c07353cfc9fce7c0d2e51544
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89402
-base-commit: d7f33701937710e496857efc60d50acf815c0ceb
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index cb145ade054c..9feecd1c60fe 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -76,8 +76,8 @@ in
+     mktplcRef = {
+       name = "language-haskell";
+       publisher = "justusadam";
+-      version = "3.0.3";
+-      sha256 = "1sg4g8h1gww4y67zix5f33v2gf121k2fcm6l1m7lygpkn40a8dsj";
++      version = "3.2.1";
++      sha256 = "0lxp8xz17ciy93nj4lzxqvz71vw1zdyamrnh2n792yair8890rr6";
+     };
+     meta = {
+       license = stdenv.lib.licenses.bsd3;
