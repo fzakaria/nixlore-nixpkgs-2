@@ -1,33 +1,60 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus-lnd-exporter: init
-Date: Wed, 03 Jun 2020 23:45:32 +0000
-Message-ID: <89449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-lnd-exporter: init at unstable-2020-01-09
+Date: Wed, 03 Jun 2020 23:45:33 +0000
+Message-ID: <89449.patch.0a5eab269288@nixpkgs.nixlore.dev>
+In-Reply-To: <89449@nixpkgs.nixlore.dev>
+References: <89449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89449/commits/0a5eab269288d15ca9a8d5ca1fe7bb4b0d3efd1d
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fort-nix/nix-bitcoin#186 + would like to take advantage of the nice prometheus exporters infrastructure that nixpkgs has
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89449
-base-commit: f6243aba728206c88b11318ec097bd5bb7f82e93
+ .../monitoring/prometheus/lnd-exporter.nix    | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/lnd-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/lnd-exporter.nix b/pkgs/servers/monitoring/prometheus/lnd-exporter.nix
+new file mode 100644
+index 000000000000..225e7c575436
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/lnd-exporter.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "lndmon-unstable";
++  version = "2020-01-09";
++
++  src = fetchFromGitHub {
++    owner = "lightninglabs";
++    repo = "lndmon";
++    sha256 = "0d4z8yv2459wsi4c91qs5an13acn73fd8s321xya5vxxiyf51q24";
++    rev = "2c7c5ce0fcb4e7eef4df60efe8a644587a309f6c";
++  };
++
++  vendorSha256 = "083h2ksnqmcr48958r5pag9a28xvljpc3prip6wn70ifp2wpjpin";
++
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "Prometheus exporter for lnd (Lightning Network Daemon)";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mmilata ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2ee0786ee75..590c6a88f05a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16170,6 +16170,7 @@ in
+   prometheus-haproxy-exporter = callPackage ../servers/monitoring/prometheus/haproxy-exporter.nix { };
+   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
+   prometheus-keylight-exporter = callPackage ../servers/monitoring/prometheus/keylight-exporter.nix { };
++  prometheus-lnd-exporter = callPackage ../servers/monitoring/prometheus/lnd-exporter.nix { };
+   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
+   prometheus-mesos-exporter = callPackage ../servers/monitoring/prometheus/mesos-exporter.nix { };
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
