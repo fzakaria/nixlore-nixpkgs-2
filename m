@@ -1,46 +1,74 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 7.0.2 -> 7.0.3
-Date: Wed, 03 Jun 2020 19:09:22 +0000
-Message-ID: <89429.patch.f1bf95f834f2@nixpkgs.nixlore.dev>
-In-Reply-To: <89429@nixpkgs.nixlore.dev>
-References: <89429@nixpkgs.nixlore.dev>
+Subject: ktouch graphical glitches
+Date: Wed, 03 Jun 2020 19:16:23 +0000
+Message-ID: <89430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89429/commits/f1bf95f834f2e85ef84e940a71eaf836896ad5de
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89430
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+ktouch has graphical glitches. at least on my system
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 55504101ffc8..cb1bff7ba88f 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.0.2";
-+  version = "7.0.3";
- 
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "0ijaljj4c5bvv6z2dzsdr3d1rbza4lw29hy6gh805d01aadyag18";
-+    sha256 = "1s5hq7icfnaiq7msk7vdz30wdhw13s115vg8ws7gqv5sl1hi0vlg";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "1rfzzsv087pq0fnfz27sddrz29j06bm9m136mkwbhcic8csykndw";
-+    sha256 = "1wk991nvm6a18mah37dh0sdi72gdshpzdi367v7fpz2b9vd65b4g";
-   };
- 
-   vendorSha256 = "00xvpxhnvxdf030978paywl794mlmgqzd94b64hh67946acnbjcl";
+can you reproduce it?
+
+terminal output:
+
+```
+(ktouch:27904): dbind-WARNING **: 21:09:19.541: Couldn't connect to accessibility bus: Failed to connect to socket /tmp/dbus-JTQXBdtPJW: Connection refused
+qCoreApp Application(0x7ffe10c6e0f0)
+Fetched layout groups from X server: 	layouts: ("de", "us") 	variants: ("", "")
+Fetched layout groups from X server: 	layouts: ("de", "us") 	variants: ("", "")
+qrc:/ktouch/qml/main.qml:129:9: QML HomeScreen: Binding loop detected for property "activeKeyboardLayoutName"
+Fetched layout groups from X server: 	layouts: ("de", "us") 	variants: ("", "")
+Fetched layout groups from X server: 	layouts: ("de", "us") 	variants: ("", "")
+qrc:/ktouch/qml/keyboard/KeyItem.qml:235: TypeError: Cannot read property 'width' of null
+qrc:/ktouch/qml/keyboard/KeyItem.qml:237: TypeError: Cannot read property 'width' of null
+qrc:/ktouch/qml/keyboard/KeyLabel.qml:63: TypeError: Type error
+qrc:/ktouch/qml/keyboard/KeyLabel.qml:63: TypeError: Type error
+qrc:/ktouch/qml/keyboard/KeyLabel.qml:63: TypeError: Type error
+qrc:/ktouch/qml/keyboard/KeyLabel.qml:63: TypeError: Type error
+qrc:/ktouch/qml/keyboard/KeyItem.qml:204: TypeError: Cannot read property 'height' of null
+qrc:/ktouch/qml/homescreen/CourseSelector.qml:69: TypeError: Type error
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix run nixpkgs.ktouch -c ktouch`
+
+**Expected behavior**
+no graphical glitches
+
+**Screenshots**
+![Screenshot from 2020-06-03 21-10-18](https://user-images.githubusercontent.com/91113/83678905-ca164000-a5de-11ea-9549-a4a483237160.png)
+
+
+**Additional context**
+my desktop is pantheon
+
+**Notify maintainers**
+@schmittlauch
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.14, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-hardware, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: ktouch
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89430
