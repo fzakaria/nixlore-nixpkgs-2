@@ -1,40 +1,31 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] pulseaudio: enable soxr (resampler) support
-Date: Wed, 03 Jun 2020 07:26:05 +0000
-Message-ID: <89388.patch.e7d4b315daf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] mariadb-connector-c: 3.1.7 -> 3.1.8
+Date: Wed, 03 Jun 2020 07:26:06 +0000
+Message-ID: <89388.patch.c1983f71a275@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/e7d4b315daf79752a1d6df1754395f68fdb90484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/c1983f71a275f8d68ab8bbe9c99f5870235434db
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/pulseaudio/default.nix | 4 ++--
+ pkgs/servers/sql/mariadb/connector-c/3_1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index b9fb104d5f6c..e15efd4b47d1 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -3,7 +3,7 @@
- , xorg, libcap, alsaLib, glib, dconf
- , avahi, libjack2, libasyncns, lirc, dbus
- , sbc, bluez5, udev, openssl, fftwFloat
--, speexdsp, systemd, webrtc-audio-processing
-+, soxr, speexdsp, systemd, webrtc-audio-processing
+diff --git a/pkgs/servers/sql/mariadb/connector-c/3_1.nix b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+index e3fc66045301..fb6835775fbf 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/3_1.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
  
- , x11Support ? false
- 
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     lib.optionals stdenv.isLinux [ libcap ];
- 
-   buildInputs =
--    [ libtool libsndfile speexdsp fftwFloat ]
-+    [ libtool libsndfile soxr speexdsp fftwFloat ]
-     ++ lib.optionals stdenv.isLinux [ glib dbus ]
-     ++ lib.optionals stdenv.isDarwin [ CoreServices AudioUnit Cocoa ]
-     ++ lib.optionals (!libOnly) (
+ callPackage ./. (args // {
+-  version = "3.1.7";
+-  sha256 = "16pmdms454jbralaw6rpx0rjlf2297p6h3q8wfk0n87kbn7vrxv4";
++  version = "3.1.8";
++  sha256 = "0yrzhsxmjiwkhchagx8dymzhvxl3k5h40wn9wpicqjvgjb9k8523";
+ })
