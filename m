@@ -1,40 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] wavpack: 5.2.0 -> 5.3.0
-Date: Wed, 03 Jun 2020 07:25:58 +0000
-Message-ID: <89388.patch.58d0719bddfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] sysstat: 12.3.1 -> 12.3.2
+Date: Wed, 03 Jun 2020 07:25:59 +0000
+Message-ID: <89388.patch.ee2922a4b473@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/58d0719bddfdd24afa4031aef50085fc26818ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/ee2922a4b4733bf74cdc5bac1de98a255d553447
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wavpack/default.nix | 4 ++--
+ pkgs/os-specific/linux/sysstat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-index 329de97d39e1..78794430860c 100644
---- a/pkgs/development/libraries/wavpack/default.nix
-+++ b/pkgs/development/libraries/wavpack/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index a27f65852023..258da07c40b6 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, gettext, bzip2 }:
  
  stdenv.mkDerivation rec {
-   pname = "wavpack";
--  version = "5.2.0";
-+  version = "5.3.0";
- 
-   enableParallelBuilding = true;
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+-  name = "sysstat-12.3.1";
++  name = "sysstat-12.3.2";
  
    src = fetchurl {
-     url = "http://www.wavpack.com/${pname}-${version}.tar.bz2";
--    sha256 = "062f97bvm466ygvix3z0kbgffvvrc5cg2ak568jaq8r56v28q8rw";
-+    sha256 = "00baiag7rlkzc6545dqdp4p5sr7xc3n97n7qdkgx58c544x0pw5n";
+     url = "http://pagesperso-orange.fr/sebastien.godard/${name}.tar.xz";
+-    sha256 = "1hf1sy7akribmgavadqccxpy49yv0zfb3m81d2bj6jf8pyzwcrbq";
++    sha256 = "0gaas16q2f7qmrv4sbqk2l2mrc7yr64s33bzw4094p59fkylm7k4";
    };
  
-   meta = with stdenv.lib; {
+   buildInputs = [ gettext ];
