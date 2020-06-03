@@ -1,48 +1,35 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] firefox: 76.0.1 -> 77.0.1
-Date: Wed, 03 Jun 2020 19:51:49 +0000
-Message-ID: <89438.patch.dd334ebabb7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] firefox-esr-68: 68.8.0esr -> 68.9.0esr
+Date: Wed, 03 Jun 2020 19:51:50 +0000
+Message-ID: <89438.patch.7fc793091b19@nixpkgs.nixlore.dev>
 In-Reply-To: <89438@nixpkgs.nixlore.dev>
 References: <89438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438/commits/dd334ebabb7deefa98c24c025afb50ee8c3a1c4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438/commits/7fc793091b19ae37c5b48325dcbc48344554aad4
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/common.nix   | 1 -
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5dc791631d8b..8060895a2e0f 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -138,7 +138,6 @@ stdenv.mkDerivation ({
-     "-Wno-error=format-security");
- 
-   postPatch = ''
--    substituteInPlace third_party/prio/prio/rand.c --replace 'nspr/prinit.h' 'prinit.h'
-     rm -rf obj-x86_64-pc-linux-gnu
-   '';
- 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 092f4342e158..53924272db16 100644
+index 53924272db16..f0ca1c7cd154 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "76.0.1";
-+    ffversion = "77.0.1";
+@@ -35,10 +35,10 @@ rec {
+ 
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.8.0esr";
++    ffversion = "68.9.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "0gnhfcgrz6022xf3vqia3s3639xa5pjp13h343d3c09mn8r919cmm6s38vzj1v3734fm25zb68acyarsp72xqq8z1420rh02b2pv38q";
-+      sha512 = "ngLihC0YuclLJEV3iPEX+tRzDKIdBe+CCOuFxvWNo7DnX8royOvTj2m4YyWyZoTQ5UCbPTQYmP4otgfovZSe8g==";
+-      sha512 = "2rl5irkamxi8caa8krj0wng93lb82kk9mf09mgci87mj9hy6fxzcrlmiiffp14s03rv0raagrn4w54pbx1336mylq6saxmfhpf676hk";
++      sha512 = "mEMYANgPfGgK757t4p34IXgQkSoxmn9/jC5jfEPs1PTikiOkF6+ypjFegl+XlFP/bmtaV1ZJq6XMY85ZVjdbuA==";
      };
  
      patches = [
