@@ -1,25 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages: fix a bunch of broken packages
-Date: Wed, 03 Jun 2020 07:49:50 +0000
-Message-ID: <89376.rc434374558@nixpkgs.nixlore.dev>
-In-Reply-To: <89376.rc434373334@nixpkgs.nixlore.dev>
-References: <89376@nixpkgs.nixlore.dev> <89376.rc434373334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.0.0 -> 13.0.1
+Date: Wed, 03 Jun 2020 07:54:03 +0000
+Message-ID: <89391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376#discussion_r434374558
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89391
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
-> @@ -32,12 +32,17 @@ python3Packages.buildPythonApplication rec {
->      webtest
->    ] ++ stdenv.lib.optionals isPy27 [ mock ];
->  
-> -  # test_genconfig.py needs devpi-server on PATH
->    # root_passwd_hash tries to write to store
-> +  # TestMirrorIndexThings tries to write to /var through ngnix
-> +  # nginx tests try to write to /var
+###### Motivation for this change
 
-nginx wants to open a `/var/log/nginx/error.log`, which kind of makes sense
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.0.1/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bachp @zimbatm @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89391
+base-commit: 71adcb757b1a955fdbecdd2e39f827d70d660fcf
