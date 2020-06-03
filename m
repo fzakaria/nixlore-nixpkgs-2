@@ -1,36 +1,43 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softmaker-office: 976 -> 1014
-Date: Wed, 03 Jun 2020 12:57:27 +0000
-Message-ID: <89406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softmaker-office: 976 -> 1014
+Date: Wed, 03 Jun 2020 12:57:28 +0000
+Message-ID: <89406.patch.87e8f73633b9@nixpkgs.nixlore.dev>
+In-Reply-To: <89406@nixpkgs.nixlore.dev>
+References: <89406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89406/commits/87e8f73633b9e44964985e29138142727649f3a9
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The edition also changed from 2018 to 2021, since this is a major new
 release. Changes:
 
 https://www.softmaker.com/en/softmaker-office-whatsnew
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89406
-base-commit: 86a8c3f48591257f2fe4f25dddcc5958f287ebd4
+ pkgs/applications/office/softmaker/softmaker_office.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
+index 77634efebe82..b04ef89769c6 100644
+--- a/pkgs/applications/office/softmaker/softmaker_office.nix
++++ b/pkgs/applications/office/softmaker/softmaker_office.nix
+@@ -2,13 +2,13 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   pname = "softmaker-office";
+-  version = "976";
+-  edition = "2018";
++  version = "1014";
++  edition = "2021";
+   suiteName = "SoftMaker Office";
+ 
+   src = fetchurl {
+     url = "https://www.softmaker.net/down/softmaker-office-${edition}-${version}-amd64.tgz";
+-    sha256 = "0j6zm0cbxrcgm7glk84hvvbp4z0ys6v8bkwwhl5r7dbphyi72fw8";
++    sha256 = "0wqaxng6s7lxwz6v2j6y1m5h4g4v63m0lscj7l2fpx5ksjlamp55";
+   };
+ 
+   archive = "office${edition}.tar.lzma";
