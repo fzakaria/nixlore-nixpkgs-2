@@ -1,42 +1,18 @@
-From: "Emilio Perez" <emilio.perez-juarez@diamond.ac.uk>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix missing dependency for cookiecutter
-Date: Wed, 03 Jun 2020 14:03:44 +0000
-Message-ID: <89412.patch.41f1a26d0139@nixpkgs.nixlore.dev>
-In-Reply-To: <89412@nixpkgs.nixlore.dev>
-References: <89412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
+Date: Wed, 03 Jun 2020 14:04:56 +0000
+Message-ID: <89171.c638220121@nixpkgs.nixlore.dev>
+In-Reply-To: <89171@nixpkgs.nixlore.dev>
+References: <89171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89412/commits/41f1a26d013929ce11271920532222d35424da36
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#issuecomment-638220121
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cookiecutter/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+@magnetophon you are not addressing the request to add comments indicating some of the issues I talked with you about:
 
-diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
-index 34c21372aee1..039ac88077fa 100644
---- a/pkgs/development/python-modules/cookiecutter/default.nix
-+++ b/pkgs/development/python-modules/cookiecutter/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, buildPythonPackage, fetchPypi, isPyPy
- , pytest, pytestcov, pytest-mock, freezegun
--, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests }:
-+, jinja2, future, binaryornot, click, whichcraft, poyo, jinja2_time, requests
-+, python-slugify }:
- 
- buildPythonPackage rec {
-   pname = "cookiecutter";
-@@ -17,8 +18,9 @@ buildPythonPackage rec {
-   checkInputs = [ pytest pytestcov pytest-mock freezegun ];
-   propagatedBuildInputs = [
-     jinja2 future binaryornot click whichcraft poyo jinja2_time requests
-+    python-slugify
-   ];
--  
-+
-   # requires network access for cloning git repos
-   doCheck = false;
-   checkPhase = ''
+- https://github.com/NixOS/nixpkgs/pull/89171#discussion_r433385174
+- https://github.com/NixOS/nixpkgs/pull/89171#discussion_r433385471
