@@ -1,32 +1,34 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] gitlab: increase webpack memory limit
-Date: Wed, 03 Jun 2020 19:40:04 +0000
-Message-ID: <89435.patch.2968e6fd54c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/gitlab: use new structure.sql
+Date: Wed, 03 Jun 2020 19:40:05 +0000
+Message-ID: <89435.patch.3069def9791e@nixpkgs.nixlore.dev>
 In-Reply-To: <89435@nixpkgs.nixlore.dev>
 References: <89435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89435/commits/2968e6fd54c20954470b6769916e67fc524c2b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89435/commits/3069def9791e6f1fdce58c04336528d1586d9a97
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 755554808fb691c039d9164ddcc3560e9b2b188d)
+According to https://gitlab.com/gitlab-org/gitlab/-/issues/211487
+
+(cherry picked from commit 47c8e52a220e8a84f67042e58e0578e0b6548a91)
 ---
- pkgs/applications/version-management/gitlab/default.nix | 2 +-
+ nixos/modules/services/misc/gitlab.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 36859892e8c4..cc43e0113e1e 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -89,7 +89,7 @@ let
- 
-       bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
-       bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
--      bundle exec rake webpack:compile RAILS_ENV=production NODE_ENV=production NODE_OPTIONS="--max_old_space_size=2048"
-+      bundle exec rake webpack:compile RAILS_ENV=production NODE_ENV=production NODE_OPTIONS="--max_old_space_size=3072"
-       bundle exec rake gitlab:assets:fix_urls RAILS_ENV=production NODE_ENV=production
- 
-       runHook postBuild
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 730166b04d20..7b2bbf89a446 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -129,7 +129,7 @@ let
+     HOME = "${cfg.statePath}/home";
+     UNICORN_PATH = "${cfg.statePath}/";
+     GITLAB_PATH = "${cfg.packages.gitlab}/share/gitlab/";
+-    SCHEMA = "${cfg.statePath}/db/schema.rb";
++    SCHEMA = "${cfg.statePath}/db/structure.sql";
+     GITLAB_UPLOADS_PATH = "${cfg.statePath}/uploads";
+     GITLAB_LOG_PATH = "${cfg.statePath}/log";
+     GITLAB_REDIS_CONFIG_FILE = pkgs.writeText "redis.yml" (builtins.toJSON redisConfig);
