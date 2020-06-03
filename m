@@ -1,33 +1,73 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "Scott Hamilton" <sgn.hamilton@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Keysmith Init at v0.1 (resquashed)
-Date: Wed, 03 Jun 2020 14:08:29 +0000
-Message-ID: <89413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keysmith: Init at v0.1
+Date: Wed, 03 Jun 2020 14:08:30 +0000
+Message-ID: <89413.patch.f432da28f931@nixpkgs.nixlore.dev>
+In-Reply-To: <89413@nixpkgs.nixlore.dev>
+References: <89413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89413/commits/f432da28f931202a77ffb3f14cac8fee86f599a5
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A clean, squashed commit history for keysmith as asked here https://github.com/NixOS/nixpkgs/pull/88614#pullrequestreview-423222781
-
-###### Things done
-Packaged Keysmith at v0.1
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89413
-base-commit: e2b0fd0b1d75525b12eea446b4bc9074105ebb05
+ pkgs/tools/security/keysmith/default.nix | 34 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/security/keysmith/default.nix
+
+diff --git a/pkgs/tools/security/keysmith/default.nix b/pkgs/tools/security/keysmith/default.nix
+new file mode 100644
+index 000000000000..57e19a4f9a2c
+--- /dev/null
++++ b/pkgs/tools/security/keysmith/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, extra-cmake-modules
++, qtbase
++, qtquickcontrols2
++, kirigami2
++, oathToolkit
++}:
++mkDerivation rec {
++
++  pname = "keysmith";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "KDE";
++    repo = "keysmith";
++    rev = "v${version}";
++    sha256 = "15fzf0bvarivm32zqa5w71mscpxdac64ykiawc5hx6kplz93bsgx";
++  };
++
++  nativeBuildInputs = [ cmake extra-cmake-modules ];
++
++  buildInputs = [ oathToolkit kirigami2 qtquickcontrols2 qtbase ];
++
++  meta = with lib; {
++    description = "OTP client for Plasma Mobile and Desktop";
++    license = licenses.gpl3;
++    homepage = "https://github.com/KDE/keysmith";
++    maintainers = with maintainers; [ shamilton ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f95c26e52123..fd8d1a884074 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4849,6 +4849,8 @@ in
+ 
+   kea = callPackage ../tools/networking/kea { };
+ 
++  keysmith = libsForQt5.callPackage ../tools/security/keysmith { };
++
+   ispell = callPackage ../tools/text/ispell {};
+ 
+   jumanpp = callPackage ../tools/text/jumanpp {};
