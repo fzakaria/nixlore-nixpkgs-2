@@ -1,17 +1,26 @@
-From: "arnoldfarkas" <arnoldfarkas@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages: fix a bunch of broken packages
-Date: Wed, 03 Jun 2020 08:58:04 +0000
-Message-ID: <89376.r423353556@nixpkgs.nixlore.dev>
-In-Reply-To: <89376@nixpkgs.nixlore.dev>
-References: <89376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotools: update comments regarding gopls
+Date: Wed, 03 Jun 2020 09:07:26 +0000
+Message-ID: <89372.rc434420562@nixpkgs.nixlore.dev>
+In-Reply-To: <89372.patch.79e055eb3b70@nixpkgs.nixlore.dev>
+References: <89372@nixpkgs.nixlore.dev> <89372.patch.79e055eb3b70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89376#pullrequestreview-423353556
-X-GitHub-Login: arnoldfarkas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89372#discussion_r434420562
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
+> @@ -11,12 +11,16 @@ buildGoModule rec {
+>      sha256 = "0a8c7j4w784w441j3j3bh640vy1g6g214641qv485wyi0xj49anf";
+>    };
+>  
+> -  # Build of golang.org/x/tools/gopls fails with:
+> -  #   can't load package: package golang.org/x/tools/gopls: unknown import path "golang.org/x/tools/gopls": cannot find module providing package golang.org/x/tools/gopls
+> -  # That is most probably caused by golang.org/x/tools/gopls containing a separate Go module.
+> -  # In order to fix this, we simply remove the module.
+> -  # Note that build of golang.org/x/tools/cmd/gopls provides identical binary as golang.org/x/tools/gopls.
 
-Reviewed-by: arnoldfarkas <arnoldfarkas@users.noreply.github.com>
+I guess just removing this line and adding additional references could be enough
