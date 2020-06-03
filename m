@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: timeshift (System restore tool for Linux)
-Date: Wed, 03 Jun 2020 00:08:03 +0000
-Message-ID: <89348.c637878575@nixpkgs.nixlore.dev>
-In-Reply-To: <89348@nixpkgs.nixlore.dev>
-References: <89348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpuid: 0.4.1 -> 0.5.0
+Date: Wed, 03 Jun 2020 00:09:19 +0000
+Message-ID: <89081.c637878918@nixpkgs.nixlore.dev>
+In-Reply-To: <89081@nixpkgs.nixlore.dev>
+References: <89081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348#issuecomment-637878575
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89081#issuecomment-637878918
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could be useful with Nix on non-NixOS Linux but you might as well use the native package manager to install Timeshift in that case.
+The mentioned change is this (new fields added to a struct):
 
-Being able to offline timeshift non-NixOS distros from your NixOS installation seems like the most sensible use-case.
+https://github.com/anrieff/libcpuid/commit/25d0614811991c855ce7db0d898dbc6200dfa840#diff-6697d48673dac72fc55791c7736709a7
+
+This looks OK; changelog looks good and the bot has built all packages that depend on this.
