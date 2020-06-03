@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.azure-mgmt-signalr: 0.3.0 -> 0.4.0
-Date: Wed, 03 Jun 2020 00:37:26 +0000
-Message-ID: <89379.patch.5dd4394e52cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.azure-servicebus: 0.50.2 -> 0.50.3
+Date: Wed, 03 Jun 2020 00:37:27 +0000
+Message-ID: <89379.patch.928f8d4f6aee@nixpkgs.nixlore.dev>
 In-Reply-To: <89379@nixpkgs.nixlore.dev>
 References: <89379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/5dd4394e52cfc291dd0639b1c28491f47eba0218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89379/commits/928f8d4f6aee30bee99a44339b792af63f48674f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-signalr/default.nix | 4 ++--
+ pkgs/development/python-modules/azure-servicebus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-signalr/default.nix b/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-index 2ccb773c105a..8192064626ea 100644
---- a/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
+index 02460b27952e..e58577577974 100644
+--- a/pkgs/development/python-modules/azure-servicebus/default.nix
++++ b/pkgs/development/python-modules/azure-servicebus/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-signalr";
--  version = "0.3.0";
-+  version = "0.4.0";
+   pname = "azure-servicebus";
+-  version = "0.50.2";
++  version = "0.50.3";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "08b2i6wz9n13h77ahay1hvmg8abk2vvs7kn4y7xip9gi6ij8fv0a";
-+    sha256 = "6503ddda9d6f4b634dfeb8eb4bcd14ede5e0900585f6c83bf9010cf82215c126";
+-    sha256 = "836649d510aa2b7467bc87d8dab18f2db917b63aa2fe8f3e5d0bb44011e465f5";
++    sha256 = "2b1e60c81fcf5b6a5bb3ceddb27f24543f479912e39a4706a390a16d8c0a71f4";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
