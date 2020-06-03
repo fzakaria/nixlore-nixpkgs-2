@@ -1,75 +1,36 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] pkg-config-wrapper: Move comments outside of strings
-Date: Wed, 03 Jun 2020 07:26:43 +0000
-Message-ID: <89388.patch.7e9d807f2cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] glib: 2.64.1 -> 2.64.3
+Date: Wed, 03 Jun 2020 07:26:44 +0000
+Message-ID: <89388.patch.c174be1005ac@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/7e9d807f2cfbf4645ac9dab97e895435c3f6fe7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/c174be1005acb065579930ec7db8629159690e21
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is much better because then we can freely keep the comments up to
-date without causing mass rebuilds.
-
-Someday, somebody should make the same change with `cc-wrapper` and
-`bintools-wrapper`.
 ---
- .../pkg-config-wrapper/default.nix            | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
-index f1bc5da5481d..e01df107dd17 100644
---- a/pkgs/build-support/pkg-config-wrapper/default.nix
-+++ b/pkgs/build-support/pkg-config-wrapper/default.nix
-@@ -86,22 +86,20 @@ stdenv.mkDerivation {
-   ];
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index d74bd0c4067a..47e372cf9a36 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -48,11 +48,11 @@ in
  
-   postFixup =
--    ''
--
--      ##
--      ## User env support
--      ##
-+    ##
-+    ## User env support
-+    ##
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.64.1";
++  version = "2.64.3";
  
--      # Propagate the underling unwrapped pkg-config so that if you
--      # install the wrapper, you get anything else it might provide.
-+    # Propagate the underling unwrapped pkg-config so that if you
-+    # install the wrapper, you get anything else it might provide.
-+    ''
-       printWords ${pkg-config} > $out/nix-support/propagated-user-env-packages
-     ''
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1ixvjmsrj45xq9bq3chhj98jhgcsqa08v627mjx6sjxlph1pd5hp";
++    sha256 = "08pbgiv5m3rica4ydvwvpq5mrxbyswx7l1jzjc2ch52xjabvr77y";
+   };
  
-+    ##
-+    ## Man page and doc support
-+    ##
-     + optionalString propagateDoc (''
--      ##
--      ## Man page and doc support
--      ##
--
-       ln -s ${pkg-config.man} $man
-     '' + optionalString (pkg-config ? doc) ''
-       ln -s ${pkg-config.doc} $doc
-@@ -110,12 +108,11 @@ stdenv.mkDerivation {
-     + ''
-       substituteAll ${./add-flags.sh} $out/nix-support/add-flags.sh
-       substituteAll ${../wrapper-common/utils.bash} $out/nix-support/utils.bash
--
--      ##
--      ## Extra custom steps
--      ##
-     ''
- 
-+    ##
-+    ## Extra custom steps
-+    ##
-     + extraBuildCommands;
- 
-   meta =
+   patches = optionals stdenv.isDarwin [
