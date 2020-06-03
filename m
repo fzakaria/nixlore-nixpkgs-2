@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] freetype: 2.10.1 -> 2.10.2
-Date: Wed, 03 Jun 2020 07:26:36 +0000
-Message-ID: <89388.patch.0fd395b38001@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pkg-config: Document new location of bug
+Date: Wed, 03 Jun 2020 07:26:37 +0000
+Message-ID: <89388.patch.26f635d39aa6@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/0fd395b3800165dd657513a04cee41d063d62428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/26f635d39aa69b740c938349f8034b281a6663ca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/freetype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/pkg-config/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 408578d9c939..24757af09e3d 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -14,7 +14,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "freetype";
--  version = "2.10.1";
-+  version = "2.10.2";
- 
-   meta = with stdenv.lib; {
-     description = "A font rendering engine";
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0vx2dg1jh5kq34dd6ifpjywkpapp8a7p1bvyq9yq5zi1i94gmnqn";
-+    sha256 = "12rd181yzz6952cyjqaa4253f5szam93cmhw18p33rnj4l8dchqm";
+diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
+index d5e766283ce6..ceca1cf590c0 100644
+--- a/pkgs/development/tools/misc/pkg-config/default.nix
++++ b/pkgs/development/tools/misc/pkg-config/default.nix
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
    };
  
-   propagatedBuildInputs = [ zlib bzip2 libpng ]; # needed when linking against freetype
+   # Process Requires.private properly, see
+-  # http://bugs.freedesktop.org/show_bug.cgi?id=4738.
++  # http://bugs.freedesktop.org/show_bug.cgi?id=4738, migrated to
++  # https://gitlab.freedesktop.org/pkg-config/pkg-config/issues/28
+   patches = optional (!vanilla) ./requires-private.patch
+     ++ optional stdenv.isCygwin ./2.36.3-not-win32.patch;
+ 
