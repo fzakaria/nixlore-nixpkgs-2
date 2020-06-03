@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 03 Jun 2020 11:18:46 +0000
-Message-ID: <89388.c638130648@nixpkgs.nixlore.dev>
-In-Reply-To: <89388@nixpkgs.nixlore.dev>
-References: <89388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2.pkgs.flask-autoindex: fix build
+Date: Wed, 03 Jun 2020 11:21:14 +0000
+Message-ID: <89397.c638132055@nixpkgs.nixlore.dev>
+In-Reply-To: <89397@nixpkgs.nixlore.dev>
+References: <89397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-638130648
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89397#issuecomment-638132055
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's kind of a last resort solution (aside from reverting the update). Surely upstream must have seen the same issue?
+@GrahamcOfBorg build python2.pkgs.flask-autoindex python3.pkgs.flask-autoindex
