@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] isocodes: 4.4 -> 4.5.0
-Date: Wed, 03 Jun 2020 07:26:45 +0000
-Message-ID: <89388.patch.53ae02943503@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #88518 from Ericson2314/fix-pkg-config
+Date: Wed, 03 Jun 2020 07:26:46 +0000
+Message-ID: <89388.patch.eae4f2217678@nixpkgs.nixlore.dev>
 In-Reply-To: <89388@nixpkgs.nixlore.dev>
 References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/53ae029435036cc9b9d6596319d1e21e80da0a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388/commits/eae4f22176789ce3b6a66bad773a45b12e895cdf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/iso-codes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
-index 9ab25b410b4a..8ba9ea31b801 100644
---- a/pkgs/development/libraries/iso-codes/default.nix
-+++ b/pkgs/development/libraries/iso-codes/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iso-codes";
--  version = "4.4";
-+  version = "4.5.0";
- 
-   src = fetchurl {
-     url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/${pname}-${version}/${pname}-${pname}-${version}.tar.bz2";
--    sha256 = "02x0wcz783ammkdrmrh31wsmww481xbkbz70vf766ivbnn5sfxn6";
-+    sha256 = "17nnyx07q8vbyqsxbvp4m5s2nrc4fxl3dvgbgmkqww2wl4x1fv9y";
-   };
- 
-   patchPhase = ''
+[nixlore: commit eae4f22176789ce3b6a66bad773a45b12e895cdf is a merge and has no patch of its own.]
