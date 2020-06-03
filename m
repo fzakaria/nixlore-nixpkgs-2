@@ -1,45 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: 5.6.0 -> 5.7.0
-Date: Wed, 03 Jun 2020 12:54:06 +0000
-Message-ID: <89405.patch.00576b735683@nixpkgs.nixlore.dev>
-In-Reply-To: <89405@nixpkgs.nixlore.dev>
-References: <89405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-office: 976 -> 1014
+Date: Wed, 03 Jun 2020 12:57:27 +0000
+Message-ID: <89406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89405/commits/00576b73568328e2ede51a14233ab168c5963275
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89406
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"As usual lots of small fixes, across many utilities. Several qdisc now
-have more parameters available. Devlink get most of the fixes." [0]
+###### Motivation for this change
 
-File changes (additions/removals):
-+share/bash-completion/completions/devlink
-+share/man/man8/devlink-dpipe.8.gz
-+share/man/man8/tc-ct.8.gz
+The edition also changed from 2018 to 2021, since this is a major new
+release. Changes:
 
-[0]: https://marc.info/?l=linux-netdev&m=159115579900638
+https://www.softmaker.com/en/softmaker-office-whatsnew
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 46312a637dab..3ac79464ac4b 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "14j6n1bc09xhq8lxs40vfsx8bb8lx12a07ga4rsxl8vfrqjhwnqv";
-+    sha256 = "088gs56iqhdlpw1iqjwrss4zxd4zbl2wl8s2implrrdajjxcfpbj";
-   };
- 
-   preConfigure = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/89406
+base-commit: 86a8c3f48591257f2fe4f25dddcc5958f287ebd4
