@@ -1,10 +1,12 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [haskell-updates] haskellPackages.ghcide: 0.1.0 -> 0.2.0 (fix build)
-Date: Wed, 03 Jun 2020 22:27:30 +0000
-Message-ID: <89447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ghcide: 0.1.0 -> 0.2.0 (fix build)
+Date: Wed, 03 Jun 2020 22:27:31 +0000
+Message-ID: <89447.patch.e8465079dc01@nixpkgs.nixlore.dev>
+In-Reply-To: <89447@nixpkgs.nixlore.dev>
+References: <89447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89447/commits/e8465079dc01faa7434f73b34082f55fbdc87c85
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,70 @@ Content-Transfer-Encoding: 8bit
 I decided to leave haskell-lsp and haskell-lsp-types as extra packages,
 because they will get bumped before the next ghcide release, and then
 the version pinned by ghcide would be missing again.
-
-Also I have run hackage2nix to automatically generate the changes.
-
-If desired I can split the second part into its own commit, would that be better?
-
-###### Motivation for this change
-
-Fix new ghcide version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89447
-base-commit: 755abb741b8481dd8a0fb154a471bc30a3429429
+ .../haskell-modules/configuration-common.nix           | 10 ++++++----
+ .../haskell-modules/configuration-hackage2nix.yaml     |  5 +++--
+ pkgs/development/haskell-modules/configuration-nix.nix |  1 +
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 69f0cfacf888..9555c49ebf40 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1479,15 +1479,17 @@ self: super: {
+   };
+ 
+   # Needed for ghcide
+-  haskell-lsp_0_19_0_0 = super.haskell-lsp_0_19_0_0.override {
+-    haskell-lsp-types = self.haskell-lsp-types_0_19_0_0;
++  haskell-lsp_0_22_0_0 = super.haskell-lsp_0_22_0_0.override {
++    haskell-lsp-types = self.haskell-lsp-types_0_22_0_0;
+   };
+ 
+   # this will probably need to get updated with every ghcide update,
+   # we need an override because ghcide is tracking haskell-lsp closely.
+   ghcide = dontCheck (super.ghcide.override rec {
+-    haskell-lsp-types = self.haskell-lsp-types_0_19_0_0;
+-    haskell-lsp = self.haskell-lsp_0_19_0_0;
++    haskell-lsp-types = self.haskell-lsp-types_0_22_0_0;
++    haskell-lsp = self.haskell-lsp_0_22_0_0;
++    hie-bios = self.hie-bios_0_5_0;
++    ghc-check = self.ghc-check_0_3_0_1;
+   });
+ 
+   # stackage right now is not new enough for hlint-3.0
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e775618cf904..1be2195ab14e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2396,6 +2396,7 @@ extra-packages:
+   - dhall == 1.29.0                     # required for spago 0.14.0.
+   - doctemplates == 0.8                 # required by pandoc-2.9.x
+   - generic-deriving == 1.10.5.*        # new versions don't compile with GHC 7.10.x
++  - ghc-check == 0.3.0.1                # only version compatible with ghcide 0.2.0
+   - ghc-tcplugins-extra ==0.3.2         # required for polysemy-plugin 0.2.5.0
+   - gloss < 1.9.3                       # new versions don't compile with GHC 7.8.x
+   - haddock == 2.22.*                   # required on GHC 8.0.x
+@@ -2405,8 +2406,8 @@ extra-packages:
+   - happy <1.19.6                       # newer versions break Agda
+   - happy == 1.19.9                     # for purescript
+   - haskell-gi-overloading == 0.0       # gi-* packages use this dependency to disable overloading support
+-  - haskell-lsp == 0.19.*               # required for ghcide 0.1.0
+-  - haskell-lsp-types == 0.19.*         # required for ghcide 0.1.0
++  - haskell-lsp == 0.22.*               # required for ghcide 0.2.0
++  - haskell-lsp-types == 0.22.*         # required for ghcide 0.2.0
+   - haskell-src-exts == 1.19.*          # required by hindent and structured-haskell-mode
+   - hinotify == 0.3.9                   # for xmonad-0.26: https://github.com/kolmodin/hinotify/issues/29
+   - hoogle == 5.0.14                    # required by hie-hoogle
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index db627581d8cd..472b1fc75691 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -734,6 +734,7 @@ self: super: builtins.intersectAttrs super {
+ 
+   # Tests access homeless-shelter.
+   hie-bios = dontCheck super.hie-bios;
++  hie-bios_0_5_0 = dontCheck super.hie-bios_0_5_0;
+ 
+   # Compiling the readme throws errors and has no purpose in nixpkgs
+   aeson-gadt-th =
