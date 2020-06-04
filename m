@@ -1,73 +1,93 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] vend: init at unstable-2020-06-04
-Date: Thu, 04 Jun 2020 02:58:23 +0000
-Message-ID: <89453.patch.148138e9de76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] go-modules: Add useVend flag to go-modules
+Date: Thu, 04 Jun 2020 02:58:24 +0000
+Message-ID: <89453.patch.95be7b25be15@nixpkgs.nixlore.dev>
 In-Reply-To: <89453@nixpkgs.nixlore.dev>
 References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453/commits/148138e9de76eccbc7fb30c61914574e8188267b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453/commits/95be7b25be151b6186eb1f8641458f175cc45e84
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is used to provide alternate vendoring for go.
 ---
- pkgs/development/tools/vend/default.nix       | 26 +++++++++++++++++++
- pkgs/development/tools/vend/remove_tidy.patch | 13 ++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/tools/vend/default.nix
- create mode 100644 pkgs/development/tools/vend/remove_tidy.patch
+ doc/languages-frameworks/go.xml                 |  5 +++++
+ pkgs/development/go-modules/generic/default.nix | 15 +++++++++++++--
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 3 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-new file mode 100644
-index 000000000000..13aa8aeb6ad5
---- /dev/null
-+++ b/pkgs/development/tools/vend/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+index ff39276f640e..28fe9d0b5a54 100644
+--- a/doc/languages-frameworks/go.xml
++++ b/doc/languages-frameworks/go.xml
+@@ -64,6 +64,11 @@ pet = buildGoModule rec {
+       <varname>subPackages</varname> limits the builder from building child packages that have not been listed. If <varname>subPackages</varname> is not specified, all child packages will be built.
+      </para>
+     </callout>
++    <callout arearefs='ex-buildGoModule-3'>
++     <para>
++         <varname>runVend</varname> runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
++     </para>
++    </callout>
+    </calloutlist>
+   </para>
+ 
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index a478871bd9ad..68a4fe8dd6ad 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -1,4 +1,4 @@
+-{ go, cacert, git, lib, removeReferencesTo, stdenv }:
++{ go, cacert, git, lib, removeReferencesTo, stdenv, vend }:
+ 
+ { name ? "${args'.pname}-${args'.version}"
+ , src
+@@ -20,6 +20,9 @@
+ , vendorSha256
+ # Whether to delete the vendor folder supplied with the source.
+ , deleteVendor ? false
++# Whether to run the vend tool to regenerate the vendor directory.
++# This is useful if any dependency contain C files.
++, runVend ? false
+ 
+ , modSha256 ? null
+ 
+@@ -48,6 +51,8 @@ let
+ 
+   deleteFlag = if deleteVendor then "true" else "false";
+ 
++  vendCommand = if runVend then "${vend}/bin/vend" else "false";
 +
-+buildGoModule {
-+  pname = "vend";
-+  version = "unstable-2020-06-04";
+   go-modules = if vendorSha256 != null then go.stdenv.mkDerivation (let modArgs = {
+ 
+     name = "${name}-go-modules";
+@@ -87,7 +92,13 @@ let
+         echo "vendor folder exists, please set 'vendorSha256=null;' or 'deleteVendor=true;' in your expression"
+         exit 10
+       fi
+-      go mod vendor
 +
-+  patches = [./remove_tidy.patch];
++      if [ ${vendCommand} != "false" ]; then
++        echo running vend to rewrite vendor folder
++        ${vendCommand}
++      else
++        go mod vendor
++      fi
+       mkdir -p vendor
+ 
+       runHook postBuild
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f4871dc63da0..bfca83c59de9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7419,6 +7419,8 @@ in
+ 
+   vcstool = callPackage ../development/tools/vcstool { };
+ 
++  vend = callPackage ../development/tools/vend { };
 +
-+  # A permanent fork from master is maintained to avoid non deterministic go tidy
-+  src = fetchFromGitHub {
-+    owner = "c00w";
-+    repo = "vend";
-+    rev = "24fdebfdb2c3cc0516321a9cf33a3fd81c209c04";
-+    sha256 = "112p9dz9by2h2m3jha2bv1bvzn2a86bpg1wphgmf9gksjpwy835l";
-+  };
-+
-+  vendorSha256 = null;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/c00w/vend";
-+    description = "A utility which vendors go code including c dependencies";
-+    maintainers = with maintainers; [ c00w ];
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/tools/vend/remove_tidy.patch b/pkgs/development/tools/vend/remove_tidy.patch
-new file mode 100644
-index 000000000000..d5db74a1bd70
---- /dev/null
-+++ b/pkgs/development/tools/vend/remove_tidy.patch
-@@ -0,0 +1,13 @@
-+diff --git a/cli/cmd.go b/cli/cmd.go
-+index c766559..3a133fd 100644
-+--- a/cli/cmd.go
-++++ b/cli/cmd.go
-+@@ -12,7 +12,7 @@ import (
-+ // UpdateModule makes sure the module is updated ready to vendor the
-+ // dependencies.
-+ func UpdateModule() {
-+-	var commands = []string{"tidy", "download", "vendor"}
-++	var commands = []string{"download", "vendor"}
-+ 
-+ 	for _, command := range commands {
-+ 		cmd := exec.Command("go", "mod", command)
+   verilator = callPackage ../applications/science/electronics/verilator {};
+ 
+   verilog = callPackage ../applications/science/electronics/verilog {};
