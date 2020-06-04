@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.wtforms: 2.1 -> 2.3.1
-Date: Thu, 04 Jun 2020 21:27:24 +0000
-Message-ID: <89507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.wtforms: 2.1 -> 2.3.1
+Date: Thu, 04 Jun 2020 21:27:25 +0000
+Message-ID: <89507.patch.08e96b5f7309@nixpkgs.nixlore.dev>
+In-Reply-To: <89507@nixpkgs.nixlore.dev>
+References: <89507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89507/commits/08e96b5f730991e5dc8a448118468f7cb89d86d1
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 2.1 is from 2015!
 https://github.com/wtforms/wtforms/blob/master/CHANGES.rst
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89507
-base-commit: 9ef0636f1598a16d247cec6a4ec6893821631654
+ .../python-modules/wtforms/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wtforms/default.nix b/pkgs/development/python-modules/wtforms/default.nix
+index 98c3b1be93b5..410abbbb622b 100644
+--- a/pkgs/development/python-modules/wtforms/default.nix
++++ b/pkgs/development/python-modules/wtforms/default.nix
+@@ -1,29 +1,29 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, Babel
++, markupsafe
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "2.1";
+-  pname = "wtforms";
++  version = "2.3.1";
++  pname = "WTForms";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    sha256 = "0vyl26y9cg409cfyj8rhqxazsdnd0jipgjw06civhrd53yyi1pzz";
++    sha256 = "0whrd9cqhlibm31yqhvhp9illddxf0cpgcn3v806f7ajmsri66l6";
+   };
+ 
++  propagatedBuildInputs = [ markupsafe ];
++
+   # Django tests are broken "django.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet."
+-  # This is fixed in master I believe but not yet in 2.1;
+   doCheck = false;
+ 
+-  propagatedBuildInputs = [ Babel ];
+-
+   meta = with stdenv.lib; {
+-    homepage = "https://github.com/wtforms/wtforms";
+     description = "A flexible forms validation and rendering library for Python";
++    homepage = "https://github.com/wtforms/wtforms";
++    changelog = "https://github.com/wtforms/wtforms/blob/${version}/CHANGES.rst";
+     license = licenses.bsd3;
++    maintainers = [ maintainers.bhipple ];
+   };
+ 
+ }
