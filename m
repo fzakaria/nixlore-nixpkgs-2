@@ -1,33 +1,38 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Clean-up for some packages in `haskell-modules/configuration-common.nix`.
-Date: Thu, 04 Jun 2020 22:51:26 +0000
-Message-ID: <89513@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] hnix: rm no longer relevant comments
+Date: Thu, 04 Jun 2020 22:51:27 +0000
+Message-ID: <89513.patch.6c71418b21be@nixpkgs.nixlore.dev>
+In-Reply-To: <89513@nixpkgs.nixlore.dev>
+References: <89513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/6c71418b21beee72b42b1b4da9f07aa38d57138d
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Cleaning up old comments that do not hold.
 
-Clean-ups and more informative docs to: `{haddock-library, haddock-library_1_9_0, pandoc (1.2.7), hnix, generic-lens, dhall, dhall-json, dhall-nix}`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+M  pkgs/development/haskell-modules/configuration-common.nix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89513
-base-commit: d585901c81a2988f499b15ae882126c930eb1c69
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4d8ebb73d431..8dbcdc6adc48 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -219,12 +219,6 @@ self: super: {
+   # Needs older version of QuickCheck.
+   these_0_7_6 = doJailbreak super.these_0_7_6;
+ 
+-  # dontCheck: Can be removed once https://github.com/haskell-nix/hnix/commit/471712f is in (5.2 probably)
+-  #   This is due to GenList having been removed from generic-random in 1.2.0.0
+-  # doJailbreak: Can be removed once https://github.com/haskell-nix/hnix/pull/329 is in (5.2 probably)
+-  #   This is due to hnix currently having an upper bound of <0.5 on deriving-compat, works just fine with our current version 0.5.1 though
+-  # Does not support recent versions of "these".
+-  # https://github.com/haskell-nix/hnix/issues/514
+   hnix =
+     generateOptparseApplicativeCompletion "hnix" (
+       dontCheck (doJailbreak (super.hnix.override { these = self.these_0_7_6; }))
