@@ -1,15 +1,28 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict: 2020-01-09 -> 2020-05-27
-Date: Thu, 04 Jun 2020 10:19:12 +0000
-Message-ID: <89468.merged.1591265952@nixpkgs.nixlore.dev>
-In-Reply-To: <89468@nixpkgs.nixlore.dev>
-References: <89468@nixpkgs.nixlore.dev>
+Subject: Re: Can't build nrfutil on x86_64-darwin
+Date: Thu, 04 Jun 2020 10:20:59 +0000
+Message-ID: <89466.c638760555@nixpkgs.nixlore.dev>
+In-Reply-To: <89466@nixpkgs.nixlore.dev>
+References: <89466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89468
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89466#issuecomment-638760555
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac1d3c4a7321cf068d2677c948f3987086e10e0.
+> I fail to understand where that dependency comes from.
+
+If you walk along the eval stack trace, it tells you that `nrfutil` depends on `pc-ble-driver-py`, which has these build dependencies:
+```nix
+buildInputs = [ boost udev ];
+```
+
+`udev` in `all-packages.nix` is defined as an alias for `systemd`, hence it fails to evaluate on Darwin.
+```nix
+  systemd = callPackage ../os-specific/linux/systemd {
+    utillinux = utillinuxMinimal; # break the cyclic dependency
+  };
+  udev = systemd; # TODO: move to aliases.nix
+```
