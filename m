@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] dhall: document proposed idea upstream to solve `dontCheck`
-Date: Thu, 04 Jun 2020 22:51:33 +0000
-Message-ID: <89513.patch.6d0f6e7feb58@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] dhall-json: enable check
+Date: Thu, 04 Jun 2020 22:51:34 +0000
+Message-ID: <89513.patch.b8bfa761a38d@nixpkgs.nixlore.dev>
 In-Reply-To: <89513@nixpkgs.nixlore.dev>
 References: <89513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/6d0f6e7feb5804bf8eeda11049ae80e7284f3777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/b8bfa761a38d7a447bfef12825921f44b360c24f
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 M  pkgs/development/haskell-modules/configuration-common.nix
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e2e2750c43ce..ddb414ccf920 100644
+index ddb414ccf920..c85b4bfe8f93 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1027,7 +1027,8 @@ self: super: {
-   # Test has either build errors or fails anyway, depending on the compiler.
-   vector-algorithms = dontCheck super.vector-algorithms;
- 
--  # The test suite attempts to use the network.
-+  # 2020-06-04: HACK: dontCheck - The test suite attempts to use the network.
-+  # Should be solved when: https://github.com/dhall-lang/dhall-haskell/issues/1837
-   dhall = generateOptparseApplicativeCompletion "dhall" (dontCheck super.dhall);
- 
+@@ -1034,9 +1034,8 @@ self: super: {
    # Missing test files in source distribution, fixed once 1.4.0 is bumped
+   # https://github.com/dhall-lang/dhall-haskell/pull/997
+   dhall-json =
+-    generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (
+-      dontCheck super.dhall-json
+-  );
++    generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"]
++      super.dhall-json;
+ 
+   dhall-nix =
+     generateOptparseApplicativeCompletion "dhall-to-nix" (
