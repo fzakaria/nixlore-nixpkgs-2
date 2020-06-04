@@ -1,36 +1,21 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problematic behavior of `buildGoModule` in conjunction with `vendorSha256`
-Date: Thu, 04 Jun 2020 03:21:53 +0000
-Message-ID: <89310.c638578772@nixpkgs.nixlore.dev>
-In-Reply-To: <89310@nixpkgs.nixlore.dev>
-References: <89310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Thu, 04 Jun 2020 03:29:44 +0000
+Message-ID: <89453.rc434972026@nixpkgs.nixlore.dev>
+In-Reply-To: <89453.patch.148138e9de76@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev> <89453.patch.148138e9de76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89310#issuecomment-638578772
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r434972026
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A lot of packages[1] now have to override dependencies using overrideModAttrs. In my opinion this is a serious regression since we now push the task of solving dependency problems to our package maintainers, previously the build-script was able to do this automatically.
+> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule {
 
-With #89453 we now have 4  instances of overrideModAttrs out of 465 packages, which is pretty good
-
-```
-grep overrideModAttrs . -r                                              ~/nixpkgs
-./pkgs/applications/networking/mailreaders/aerc/default.nix:  overrideModAttrs = (_: {
-./pkgs/development/go-modules/generic/old.nix:, overrideModAttrs ? (_oldAttrs : {})
-./pkgs/development/go-modules/generic/old.nix:  args = removeAttrs args' [ "overrideModAttrs" "modSha256" "disabled" ];
-./pkgs/development/go-modules/generic/old.nix:  ) // overrideModAttrs modArgs);
-./pkgs/development/go-modules/generic/default.nix:, overrideModAttrs ? (_oldAttrs : {})
-./pkgs/development/go-modules/generic/default.nix:  args = removeAttrs args' [ "overrideModAttrs" "vendorSha256" "disabled" ];
-./pkgs/development/go-modules/generic/default.nix:  ) // overrideModAttrs modArgs) else "";
-./pkgs/development/compilers/tinygo/default.nix:  overrideModAttrs = (_: {
-./pkgs/servers/mautrix-whatsapp/default.nix:  overrideModAttrs = _: {
-./pkgs/servers/tailscale/default.nix:  overrideModAttrs = (_: {
-```
-
-```
-grep buildGoModule pkgs -r | wc -l                                      ~/nixpkgs
-465
-```
+I'm kind of surprised that this builds without `vendorSha256 = null;` being set?
