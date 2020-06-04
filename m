@@ -1,29 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Thu, 04 Jun 2020 06:53:47 +0000
-Message-ID: <89408.rc435030119@nixpkgs.nixlore.dev>
-In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio3: 3.1.2 -> 3.1.3
+Date: Thu, 04 Jun 2020 06:56:08 +0000
+Message-ID: <89101.merged.1591253768@nixpkgs.nixlore.dev>
+In-Reply-To: <89101@nixpkgs.nixlore.dev>
+References: <89101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r435030119
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89101
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1h52ldxankyhbbm1qbqz1f2q0j03c1b4mig7343bs3mc6fpm18gf";
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  preConfigure = "./autogen.sh";
-
-```suggestion
-
-```
+Merged into master as 01af00f7802e4a5a5fbe2392953de08dcad28cb6.
