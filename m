@@ -1,57 +1,48 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "silviogutierrez" <silviogutierrez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python38Packages.toggl-cli: disable for python3.8
-Date: Thu, 04 Jun 2020 18:41:13 +0000
-Message-ID: <89497.patch.0a6f6444326a@nixpkgs.nixlore.dev>
-In-Reply-To: <89497@nixpkgs.nixlore.dev>
-References: <89497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Thu, 04 Jun 2020 18:42:15 +0000
+Message-ID: <89493.c639043251@nixpkgs.nixlore.dev>
+In-Reply-To: <89493@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89497/commits/0a6f6444326a2ea9baf667a10fdee7e7e86d2c17
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#issuecomment-639043251
+X-GitHub-Login: silviogutierrez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-ERROR: Package 'togglCli' requires a different Python: 3.8.2 not in '>=3.5.0, <3.8.0'
-```
----
- .../python-modules/toggl-cli/default.nix      | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+Hi there,
 
-diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
-index 62d3f2dde24d..29715dd2f53f 100644
---- a/pkgs/development/python-modules/toggl-cli/default.nix
-+++ b/pkgs/development/python-modules/toggl-cli/default.nix
-@@ -1,13 +1,26 @@
--{ stdenv, buildPythonPackage, fetchPypi, twine, pbr, click, click-completion, validate-email,
--pendulum, ptable, requests, inquirer, pythonOlder, pytest, pytestcov, pytest-mock, faker, factory_boy,
--setuptools }:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonAtLeast, pythonOlder
-+, click
-+, click-completion
-+, factory_boy
-+, faker
-+, inquirer
-+, pbr
-+, pendulum
-+, ptable
-+, pytest
-+, pytestcov
-+, pytest-mock
-+, requests
-+, setuptools
-+, twine
-+, validate-email
-+}:
- 
- 
- buildPythonPackage rec {
-   pname = "toggl-cli";
-   version = "2.1.0";
--
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.5" || pythonAtLeast "3.8";
- 
-   src = fetchPypi {
-     pname = "togglCli";
+That's a great question. I think my reasoning here is that it's a *very* popular bash script for a *very* popular need: waiting for arbitrary services to start. This is *especially* useful when running Nix inside docker: it unlocks the ability to run more than one process in a single image.
+
+It's such a popular task that it's even in the docker documentation, with a fragile, non-standard hack to do so: https://docs.docker.com/config/containers/multi-service_container/
+
+My use case is the above, and just as you suggest, I'm basically using a checked-in derivation locally and doing `(import ./wait-for-it)` in my inputs. The file looks like this:
+```nix
+with import <nixpkgs> { };
+
+stdenv.mkDerivation rec {
+  name = "wait-for-it-${version}";
+  version = "1.0";
+
+  src = fetchFromGitHub {
+    owner = "vishnubob";
+    repo = "wait-for-it";
+    rev = "c096cface5fbd9f2d6b037391dfecae6fde1362e";
+    sha256 = "1k1il4bk8l2jmfrrcklznc8nbm69qrjgxm20l02k01vhv2m2jc85";
+  };
+    installPhase =
+        ''
+            mkdir -p $out/bin
+            cp ./wait-for-it.sh $out/bin
+        '';
+
+  buildInputs = [];
+}
+```
+So to your point: if you think of this as a "binary" that waits for services, I argue it's very useful. The language it's written in being orthogonal. In a way, no different than python packages that we have in nix that require no compilation. Why don't we use pip or clone those as well?
+
+On the other hand, if you still oppose - which I completely understand - I'd love some guidance *and* ways to contribute towards making it even more lightweight to "source" shell scripts from GitHub repos without needing files like the one I pasted above. I *love* the nix infrastructure and plumbing, so a single one liner like importScript or something to add to repos would go a long way.
+
+Thanks for all the work on nix. No joke, it's changed my life.
