@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-lib.nix: remove innacurate platform groups
-Date: Thu, 04 Jun 2020 21:07:44 +0000
-Message-ID: <89505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-lib.nix: remove innacurate platform groups
+Date: Thu, 04 Jun 2020 21:07:45 +0000
+Message-ID: <89505.patch.16447810464b@nixpkgs.nixlore.dev>
+In-Reply-To: <89505@nixpkgs.nixlore.dev>
+References: <89505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89505/commits/16447810464b958929fc414e59d3f45f073ea7cf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,44 @@ Removes three platform groups which imply that only linux support:
 - ghcSupported
 
 replace with just linux
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89505
-base-commit: 9ef0636f1598a16d247cec6a4ec6893821631654
+ pkgs/top-level/release-lib.nix   | 5 -----
+ pkgs/top-level/release-small.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 7e7cac95b9c5..9dff0503d23a 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -157,9 +157,4 @@ rec {
+   /* Common platform groups on which to test packages. */
+   inherit (platforms) unix linux darwin cygwin all mesaPlatforms;
+ 
+-  /* Platform groups for specific kinds of applications. */
+-  x11Supported = linux;
+-  gtkSupported = linux;
+-  ghcSupported = linux;
+-
+ }
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 1c7f758ccff3..031acba4d23a 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -38,7 +38,7 @@ with import ./release-lib.nix { inherit supportedSystems; };
+   dhcp = linux;
+   diffutils = all;
+   e2fsprogs = linux;
+-  emacs25 = gtkSupported;
++  emacs25 = linux;
+   enscript = all;
+   file = all;
+   findutils = all;
+@@ -119,7 +119,7 @@ with import ./release-lib.nix { inherit supportedSystems; };
+   ntp = linux;
+   openssh = linux;
+   openssl = all;
+-  pan = gtkSupported;
++  pan = linux;
+   par2cmdline = all;
+   pciutils = linux;
+   pdf2xml = all;
