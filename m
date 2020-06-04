@@ -1,38 +1,38 @@
-From: "pstch" <pstch@users.noreply.github.com>
+From: "justin-gerhardt" <justin-gerhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dbus : Restarting the dbus service blocks for +5 seconds, waiting for a timeout on nscd
-Date: Thu, 04 Jun 2020 07:05:57 +0000
-Message-ID: <89123.c638647983@nixpkgs.nixlore.dev>
-In-Reply-To: <89123@nixpkgs.nixlore.dev>
-References: <89123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: Add Bluetooth
+Date: Thu, 04 Jun 2020 07:07:11 +0000
+Message-ID: <89461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89123#issuecomment-638647983
-X-GitHub-Login: pstch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89461
+X-GitHub-Login: justin-gerhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the output of "journalctl -f" while restarting dbus twice : [dbus-restart-logs.txt](https://github.com/NixOS/nixpkgs/files/4728105/dbus-restart-logs.txt). This was done on another machine, without a display manager.
- 
-These are the commands that were executed to restart dbus:
+###### Motivation for this change
+Add support for captuing live data from bluetooth interfaces.
+Note: This only works on linux and has been appropriately gated.
 
-```
-[root@tinix:~]# date; time systemctl restart dbus
-Thu 04 Jun 2020 08:56:09 AM CEST
+It is debatable whether or not libpcap should include bluez support by default on linux.
+If it's default enabled then no changes are needed for wireshark (or any other application that want to use it) but iptables must disable it (to avoid a libpcap -> bluez -> dbus -> systemd -> iptables -> libpcap cycle).
+If it's default disabled then wireshark needs to enable it but iptables needs no changes.
 
-real	0m0.013s
-user	0m0.001s
-sys	0m0.004s
+I've implemented the latter but the change is trivial if prefered.
+###### Things done
 
-[root@tinix:~]# date; time systemctl restart dbus
-Thu 04 Jun 2020 08:56:10 AM CEST
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-real	0m5.020s
-user	0m0.002s
-sys	0m0.004s
-
-```
-
-The problem is intermittent, and didn't show in the log I shared to show that the display manager fails, but it does happen on this machine as well. Most of the time, the first time I restart it there is no delay, and there is a ~5 seconds (sometimes more, sometimes less) delay on the following restart. However, in some cases, this delay happens at the first attempt to restart D-Bus.
-
-I'm not sure if the `strace` logs I shared are relevant, since sometimes the delay is less than 5 seconds, and since as the logs show the delay is when stopping D-Bus rather than starting it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89461
+base-commit: 2d2f04b6a457922627e43e97e3e6e2cde86bc69b
