@@ -1,43 +1,46 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3.pkgs.zope_interface: 4.7.2 -> 5.1.0
-Date: Thu, 04 Jun 2020 05:45:04 +0000
-Message-ID: <89459.patch.bed752172a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3.pkgs.mailmanclient: 3.3.0 -> 3.3.1
+Date: Thu, 04 Jun 2020 05:45:05 +0000
+Message-ID: <89459.patch.02f9c3cd6eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <89459@nixpkgs.nixlore.dev>
 References: <89459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/bed752172a8371a3c1677075f2b098fab4c87858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/02f9c3cd6eb9d60b442dae8e5e7042d923727baf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also enable tests, which seem to work now.
 ---
- .../development/python-modules/zope_interface/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mailmanclient/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_interface/default.nix b/pkgs/development/python-modules/zope_interface/default.nix
-index 9214c0badf0a..5e7086191cce 100644
---- a/pkgs/development/python-modules/zope_interface/default.nix
-+++ b/pkgs/development/python-modules/zope_interface/default.nix
-@@ -6,15 +6,17 @@
+diff --git a/pkgs/development/python-modules/mailmanclient/default.nix b/pkgs/development/python-modules/mailmanclient/default.nix
+index 247a7ed1b004..45dfc55ae9a8 100644
+--- a/pkgs/development/python-modules/mailmanclient/default.nix
++++ b/pkgs/development/python-modules/mailmanclient/default.nix
+@@ -2,20 +2,16 @@
  
  buildPythonPackage rec {
-   pname = "zope.interface";
--  version = "4.7.2";
--  
-+  version = "5.1.0";
-+
+   pname = "mailmanclient";
+-  version = "3.3.0";
++  version = "3.3.1";
+   disabled = !isPy3k;
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fd1101bd3fcb4f4cf3485bb20d6cb0b56909b94d3bd2a53a6cb9d381c3da3365";
-+    sha256 = "03nrl6b8cb600dnnh46y149awvrm0gxyqgwq5hdw3lvys8mw9r20";
+-    sha256 = "c8736cbe152ae1bd58b46ccfbcafb6a1e301513530772e7fda89f91d1e5c1ae9";
++    sha256 = "0pjgzpvhdb6ql8asb20xr8d01m646zpghmcp9fmscks0n1k4di4g";
    };
  
-   propagatedBuildInputs = [ zope_event ];
+   propagatedBuildInputs = [ six httplib2 requests ];
  
-+  doCheck = false; # Circular deps.
-+
+-  # no tests with Pypi tar ball, checkPhase removes setup.py which invalidates import check
+-  doCheck = false;
+-  pythonImportsCheck = [ "mailmanclient" ];
+-
    meta = with stdenv.lib; {
-     description = "Zope.Interface";
-     homepage = "http://zope.org/Products/ZopeInterface";
+     homepage = "https://www.gnu.org/software/mailman/";
+     description = "REST client for driving Mailman 3";
