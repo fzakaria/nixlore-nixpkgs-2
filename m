@@ -1,23 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: updates
-Date: Thu, 04 Jun 2020 11:29:23 +0000
-Message-ID: <89438.rc435183667@nixpkgs.nixlore.dev>
-In-Reply-To: <89438.rc435073713@nixpkgs.nixlore.dev>
-References: <89438@nixpkgs.nixlore.dev> <89438.rc435073713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.shellingham: 1.3.1 -> 1.3.2"
+Date: Thu, 04 Jun 2020 11:37:27 +0000
+Message-ID: <89475.c638794096@nixpkgs.nixlore.dev>
+In-Reply-To: <89475@nixpkgs.nixlore.dev>
+References: <89475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438#discussion_r435183667
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89475#issuecomment-638794096
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-> @@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
->  
->    src = fetchurl {
->      url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
-> -    sha256 = "0q8m9jf6zgkbhx71myjb7y0gcl5ib3gj6qkl9yvdqpd6vl6fn2ha";
-> +    sha256 = "sha256-vMgawzrrTsrRgtwh400sl7zBSP17nnb4W+u4kkBakng=";
+I would much more prefer an actual fix for 1.3.2 than taking the easy way out and revert.
 
-Fixed.
+A quick look at the contents of the tarball shows this package is PEP 517 compatible, so passing `format = "pyproject";` should fix the issue.
+
+Note this is the new standard in Python packaging and that in the future it will also be the new default in `buildPython*`.
