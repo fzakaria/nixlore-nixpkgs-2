@@ -1,33 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Thu, 04 Jun 2020 22:43:55 +0000
-Message-ID: <89388.c639155770@nixpkgs.nixlore.dev>
-In-Reply-To: <89388@nixpkgs.nixlore.dev>
-References: <89388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] godot-server, godot-headless: init at 3.2.2
+Date: Thu, 04 Jun 2020 22:44:41 +0000
+Message-ID: <89511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-639155770
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89511
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`autogen` won't cross-compile in staging-next. I am currently looking into trying to bisect the issue.
+###### Motivation for this change
+Add godot-server for running dedicated game servers and godot-headless to export projects in an automated manner.
+<https://docs.godotengine.org/en/stable/development/compiling/compiling_for_x11.html#compiling-a-headless-server-build>
 
-`nix-build -A pkgsCross.aarch64-multiplatform.autogen`
+###### Things done
 
-```
-checking for GUILE... yes
-./configure: line 16698: pkg-config: command not found
-awk: fatal: cannot open file `/libguile/version.h' for reading: No such file or directory
-configure: error: in `/build/autogen-5.18.12':
-configure: error: cannot determine Guile version
-See `config.log' for more details
-builder for '/nix/store/hm1l7227ps3rzk8bp6i1mygcs3fshwj8-autogen-5.18.12-aarch64-unknown-linux-gnu.drv' failed with exit code 1
-error: build of '/nix/store/hm1l7227ps3rzk8bp6i1mygcs3fshwj8-autogen-5.18.12-aarch64-unknown-linux-gnu.drv' on 'ssh://samuel@duffman' failed: builder for '/nix/store/hm1l7227ps3rzk8bp6i1mygcs3fshwj8-autogen-5.18.12-aarch64-unknown-linux-gnu.drv' failed with exit code 1
-builder for '/nix/store/hm1l7227ps3rzk8bp6i1mygcs3fshwj8-autogen-5.18.12-aarch64-unknown-linux-gnu.drv' failed with exit code 1
-error: build of '/nix/store/hm1l7227ps3rzk8bp6i1mygcs3fshwj8-autogen-5.18.12-aarch64-unknown-linux-gnu.drv' failed
-Command exited with non-zero status 1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-→ https://gist.github.com/6e407c41f925eb6ecb691f26e49bbcd9
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89511
+base-commit: f2e290e9e951dec0906e36e61ebbb06b3f231b3b
