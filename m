@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustracer: fails on nixos-unstable
-Date: Thu, 04 Jun 2020 22:18:49 +0000
-Message-ID: <89481.c639147967@nixpkgs.nixlore.dev>
-In-Reply-To: <89481@nixpkgs.nixlore.dev>
-References: <89481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.7.0 -> 2.8.0
+Date: Thu, 04 Jun 2020 22:21:17 +0000
+Message-ID: <89504.rc435584507@nixpkgs.nixlore.dev>
+In-Reply-To: <89504.rc435557812@nixpkgs.nixlore.dev>
+References: <89504@nixpkgs.nixlore.dev> <89504.rc435557812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89481#issuecomment-639147967
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89504#discussion_r435584507
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that some dependencies seem to require certain nightly versions we don't have in our package set. I'll hopefully have time to investigate soon.
+> diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+> @@ -80,7 +80,8 @@ let
+>      '';
+>  
+>      # TimeoutErrors on slow machines -> aarch64
+> -    doCheck = !stdenv.isAarch64;
+> +    # 2.8.0 has broken tests: https://github.com/buildbot/buildbot/pull/5322
+> +    doCheck = !stdenv.isAarch64 && version != "2.8.0";
+
+I updated the derivation to use `fetchFromGitHub`, and linked to the PR above the call to it.
