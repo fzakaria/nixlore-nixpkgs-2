@@ -1,33 +1,39 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "Yusuf Bera Ertan" <y.bera003.06@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] godot-server, godot-headless: init at 3.2.2
-Date: Thu, 04 Jun 2020 22:44:41 +0000
-Message-ID: <89511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add yusdacra
+Date: Thu, 04 Jun 2020 22:44:42 +0000
+Message-ID: <89511.patch.1566bd75204d@nixpkgs.nixlore.dev>
+In-Reply-To: <89511@nixpkgs.nixlore.dev>
+References: <89511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89511/commits/1566bd75204d700af2330b987c6b29e0cef3cab6
 X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add godot-server for running dedicated game servers and godot-headless to export projects in an automated manner.
-<https://docs.godotengine.org/en/stable/development/compiling/compiling_for_x11.html#compiling-a-headless-server-build>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89511
-base-commit: f2e290e9e951dec0906e36e61ebbb06b3f231b3b
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7c9551519cad..7a24db3bc203 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9138,6 +9138,16 @@
+       fingerprint = "85F8 E850 F8F2 F823 F934  535B EC50 6589 9AEA AF4C";
+     }];
+   };
++  yusdacra = {
++    email = "y.bera003.06@protonmail.com";
++    github = "yusdacra";
++    githubId = 19897088;
++    name = "Yusuf Bera Ertan";
++    keys = [{
++      longkeyid = "rsa2048/0x61807181F60EFCB2";
++      fingerprint = "9270 66BD 8125 A45B 4AC4 0326 6180 7181 F60E FCB2";
++    }];
++  };
+   yvesf = {
+     email = "yvesf+nix@xapek.org";
+     github = "yvesf";
