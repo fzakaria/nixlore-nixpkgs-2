@@ -1,17 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable jit support for rubyMinimal - to reduce closure size significantly
-Date: Thu, 04 Jun 2020 10:08:35 +0000
-Message-ID: <89445.c638754723@nixpkgs.nixlore.dev>
-In-Reply-To: <89445@nixpkgs.nixlore.dev>
-References: <89445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Thu, 04 Jun 2020 10:09:11 +0000
+Message-ID: <89408.c638755011@nixpkgs.nixlore.dev>
+In-Reply-To: <89408@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89445#issuecomment-638754723
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#issuecomment-638755011
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The suggestion is for `rubyMinimal`, not `ruby`. Isn't `ruby` the derivation that's used to build the gems? According to:
+The library seems to have afew configure options that are set to `off` be default, maybe you want to look into enabling and adding derivation options for them?
 
-https://github.com/NixOS/nixpkgs/blob/171b556f1c25d8ea55b323a2c709b528114a08d8/pkgs/development/ruby-modules/bundler/default.nix#L1-L3
+There are
+- optional utilities based on the library
+- optional functionalities like regex / signature checks and url support as well as
+- a version of the library that can be used with Lua.
+
+See [configure.ac](https://github.com/vstakhov/libucl/blob/e6c5d8079b95796099693b0889f07a036f78ad77/configure.ac#L53-L72).
