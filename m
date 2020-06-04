@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Thu, 04 Jun 2020 09:53:25 +0000
-Message-ID: <89408.r424148646@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: Re: Disable jit support for rubyMinimal - to reduce closure size significantly
+Date: Thu, 04 Jun 2020 10:08:35 +0000
+Message-ID: <89445.c638754723@nixpkgs.nixlore.dev>
+In-Reply-To: <89445@nixpkgs.nixlore.dev>
+References: <89445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#pullrequestreview-424148646
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89445#issuecomment-638754723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The suggestion is for `rubyMinimal`, not `ruby`. Isn't `ruby` the derivation that's used to build the gems? According to:
+
+https://github.com/NixOS/nixpkgs/blob/171b556f1c25d8ea55b323a2c709b528114a08d8/pkgs/development/ruby-modules/bundler/default.nix#L1-L3
