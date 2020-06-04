@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add {pkgsMusl,pkgsStatic}.stdenv to build on hydra
-Date: Thu, 04 Jun 2020 21:56:03 +0000
-Message-ID: <89425.c639139910@nixpkgs.nixlore.dev>
-In-Reply-To: <89425@nixpkgs.nixlore.dev>
-References: <89425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-lib.nix: remove innacurate platform groups
+Date: Thu, 04 Jun 2020 22:10:29 +0000
+Message-ID: <89505.r424870368@nixpkgs.nixlore.dev>
+In-Reply-To: <89505@nixpkgs.nixlore.dev>
+References: <89505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89425#issuecomment-639139910
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89505#pullrequestreview-424870368
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @matthewbauer any ideas about https://gist.github.com/GrahamcOfBorg/9d6aad624d09b2798a5674b24c8a60db
+Approved.
 
-we don't have musl bootstrap-tools for i686-linux, so that's what this error is about.
+I confirm there are no other occurences of `{x11,gtk,ghc}Supported` in the nixpkgs tree than the two replaced.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
