@@ -1,17 +1,15 @@
-From: "martinbaillie" <martinbaillie@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 0.97-219 -> 0.99.1-0
-Date: Thu, 04 Jun 2020 06:26:33 +0000
-Message-ID: <89455.r424134999@nixpkgs.nixlore.dev>
-In-Reply-To: <89455@nixpkgs.nixlore.dev>
-References: <89455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.14.3 -> 1.14.4
+Date: Thu, 04 Jun 2020 06:47:15 +0000
+Message-ID: <89334.c638639340@nixpkgs.nixlore.dev>
+In-Reply-To: <89334@nixpkgs.nixlore.dev>
+References: <89334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89455#pullrequestreview-424134999
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89334#issuecomment-638639340
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: martinbaillie <martinbaillie@users.noreply.github.com>
+Looks like it doesn't occur very often, I'll let the package maintainers decide if we want to disable that particular test or not.
