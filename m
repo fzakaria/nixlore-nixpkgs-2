@@ -1,34 +1,15 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] pandoc: update the note why `dontCheck`
-Date: Thu, 04 Jun 2020 22:51:40 +0000
-Message-ID: <89513.patch.e12399c72bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <89513@nixpkgs.nixlore.dev>
-References: <89513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace base64 encoded hashes
+Date: Thu, 04 Jun 2020 22:57:12 +0000
+Message-ID: <89423.c639159796@nixpkgs.nixlore.dev>
+In-Reply-To: <89423@nixpkgs.nixlore.dev>
+References: <89423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/e12399c72bc336bc1e21d72e2aa61a8d88e6ab0c
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89423#issuecomment-639159796
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-M  pkgs/development/haskell-modules/configuration-common.nix
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1adad97e7f0d..ccfc664087b3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1148,7 +1148,9 @@ self: super: {
-     '';
-   });
- 
--  # test suite failure: https://github.com/jgm/pandoc/issues/5582
-+  # 2020-06-05: HACK: In Nixpkgs currently this is
-+  # old pandoc version 2.7.4 to current 2.9.2.1,
-+  # test suite failures: https://github.com/jgm/pandoc/issues/5582
-   pandoc = dontCheck super.pandoc;
- 
-   # Fix build with attr-2.4.48 (see #53716)
+If I'm not mistaken, base64 hashes were introduced in 2.0 (https://github.com/NixOS/nix/commit/c0015e87af70f539f24d2aa2bc224a9d8b84276b) and SRI in 2.2 (https://github.com/NixOS/nix/commit/6024dc1d97212130c19d3ff5ce6b1d102837eee6). The problem with this PR is that it's not consistent with what node2nix generates automatically (e.g. in pkgs/development/node-packages/node-packages.nix).
