@@ -1,15 +1,17 @@
-From: "ldenefle" <ldenefle@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build nrfutil on x86_64-darwin
-Date: Thu, 04 Jun 2020 08:52:51 +0000
-Message-ID: <89466.c638712640@nixpkgs.nixlore.dev>
-In-Reply-To: <89466@nixpkgs.nixlore.dev>
-References: <89466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add {pkgsMusl,pkgsStatic}.stdenv to build on hydra
+Date: Thu, 04 Jun 2020 09:11:54 +0000
+Message-ID: <89425.c638724293@nixpkgs.nixlore.dev>
+In-Reply-To: <89425@nixpkgs.nixlore.dev>
+References: <89425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89466#issuecomment-638712640
-X-GitHub-Login: ldenefle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89425#issuecomment-638724293
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner I'll be more than happy to help you solve that issue for this system if you give me indication on how to tackle it, nix noob here
+I've also added `pkgsStatic` and removed both as a blocker for the channel (I really just want Hydra to build these things).
+
+About maintenance I think it's not clear for the most part of channel blockers, but I'd prefer not going into that right here :)
