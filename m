@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud19: init at 19.0.0
-Date: Thu, 04 Jun 2020 21:06:44 +0000
-Message-ID: <89427.c639116486@nixpkgs.nixlore.dev>
-In-Reply-To: <89427@nixpkgs.nixlore.dev>
-References: <89427@nixpkgs.nixlore.dev>
+Subject: Re: gcc10 resolving to gcc 9.3.0
+Date: Thu, 04 Jun 2020 21:07:00 +0000
+Message-ID: <89500.c639116609@nixpkgs.nixlore.dev>
+In-Reply-To: <89500@nixpkgs.nixlore.dev>
+References: <89500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89427#issuecomment-639116486
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89500#issuecomment-639116609
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable. I'd like to investigate the why before that though :)
+The pure shell contains stdenv and gcc10. But stdenv itself contains gcc9. You must use `gcc10Stdenv` instead of `stdenv`. This cannot be done on the command line only, you must use a file:
+```nix
+with import <nixpkgs> {};
+gcc10Stdenv.mkDerivation {
+name="foo";
+buildInputs = [];
+}
+```
+and then `nix-shell thefile.nix`.
