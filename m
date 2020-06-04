@@ -1,32 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.shellingham: use pyproject format
-Date: Thu, 04 Jun 2020 18:41:11 +0000
-Message-ID: <89497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.shellingham: use pyproject format
+Date: Thu, 04 Jun 2020 18:41:12 +0000
+Message-ID: <89497.patch.10e4bb7dfc16@nixpkgs.nixlore.dev>
+In-Reply-To: <89497@nixpkgs.nixlore.dev>
+References: <89497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89497/commits/10e4bb7dfc16bc2f1c588001945e4c8652a0e27f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #89475 #89448
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89497
-base-commit: dd8f077ff90efa200970855acab12cf4e49b3ea9
+ pkgs/development/python-modules/shellingham/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/shellingham/default.nix b/pkgs/development/python-modules/shellingham/default.nix
+index c14c5ec42659..238d394ee11e 100644
+--- a/pkgs/development/python-modules/shellingham/default.nix
++++ b/pkgs/development/python-modules/shellingham/default.nix
+@@ -4,6 +4,7 @@
+ buildPythonPackage rec {
+   pname = "shellingham";
+   version = "1.3.2";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
