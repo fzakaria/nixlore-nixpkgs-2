@@ -1,19 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.8.1 -> 68.9.0 [High security fixes]
-Date: Thu, 04 Jun 2020 17:37:19 +0000
-Message-ID: <89474.r424678943@nixpkgs.nixlore.dev>
-In-Reply-To: <89474@nixpkgs.nixlore.dev>
-References: <89474@nixpkgs.nixlore.dev>
+Subject: Re: Package request: timeshift (System restore tool for Linux)
+Date: Thu, 04 Jun 2020 17:57:37 +0000
+Message-ID: <89348.c639011954@nixpkgs.nixlore.dev>
+In-Reply-To: <89348@nixpkgs.nixlore.dev>
+References: <89348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89474#pullrequestreview-424678943
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348#issuecomment-639011954
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> BTW, what is the Nixy way to deal with the trouble if something similar (something fills up the disk space suddenly) happen to a NixOS installation?
 
-WFM
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Delete older generations, run garbage collection and optimise the store. Preferably in that order.
