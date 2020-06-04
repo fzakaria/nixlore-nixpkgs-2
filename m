@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 12.10.8 -> 13.0.3
-Date: Thu, 04 Jun 2020 07:32:52 +0000
-Message-ID: <89239.c638662424@nixpkgs.nixlore.dev>
-In-Reply-To: <89239@nixpkgs.nixlore.dev>
-References: <89239@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dbus : Restarting the dbus service blocks for +5 seconds, waiting for a timeout on nscd
+Date: Thu, 04 Jun 2020 07:47:53 +0000
+Message-ID: <89123.c638671469@nixpkgs.nixlore.dev>
+In-Reply-To: <89123@nixpkgs.nixlore.dev>
+References: <89123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89239#issuecomment-638662424
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89123#issuecomment-638671469
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very short on time right now,  feel free to take over, also ping @WilliButz, @lheckemann
+Right. This is unfortunate as it means that the whole system must be restarted in order to apply security updates. Also, this link seems to be about applications not handling dbus restarts correctly, not about dbus blocking for a few seconds when restarting, but I guess it doesn't change much.
+
+Closing the issue as it looks like we can't do much about this.
