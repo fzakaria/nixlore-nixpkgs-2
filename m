@@ -1,36 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3.pkgs.postorius: 1.3.2 -> 1.3.3
-Date: Thu, 04 Jun 2020 05:45:08 +0000
-Message-ID: <89459.patch.3792aeba653b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3.pkgs.hyperkitty: 1.3.2 -> 1.3.3
+Date: Thu, 04 Jun 2020 05:45:09 +0000
+Message-ID: <89459.patch.b1c260028c00@nixpkgs.nixlore.dev>
 In-Reply-To: <89459@nixpkgs.nixlore.dev>
 References: <89459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/3792aeba653b66783cf7e7354754a7002df83c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/b1c260028c005d29f8b3263878489ddbc53cce1c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/mailman/postorius.nix | 4 ++--
+ pkgs/servers/mail/mailman/hyperkitty.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/mailman/postorius.nix b/pkgs/servers/mail/mailman/postorius.nix
-index 5f542b9036ea..ae797fa6cbc7 100644
---- a/pkgs/servers/mail/mailman/postorius.nix
-+++ b/pkgs/servers/mail/mailman/postorius.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index 57c1b355bf26..5ed5b74d309a 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "postorius";
+   pname = "HyperKitty";
 -  version = "1.3.2";
 +  version = "1.3.3";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0wrm0hda7ym9qaygxirqaaii66ndmgyy7gx8wqdg07pfx14zcyja";
-+    sha256 = "08jn23gblbkfl09qlykbpsmp39mmach3sl69h1j5cd5kkx839rwa";
+-    sha256 = "092fkv0xyf5vgj33xwq0mh9h5c5d56ifwimaqbfpx5cwc6yivb88";
++    sha256 = "0p85r9q6mn5as5b39xp9hkkipnk0156acx540n2ygk3qb3jd4a5n";
    };
  
-   propagatedBuildInputs = [ django-mailman3 readme_renderer ];
+   nativeBuildInputs = [ isort ];
