@@ -1,74 +1,71 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "Renzo Carbonara" <gnuk0001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pg_ed25519: init at 0.2
-Date: Thu, 04 Jun 2020 12:04:01 +0000
-Message-ID: <89478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_ed25519: init at 0.2
+Date: Thu, 04 Jun 2020 12:04:02 +0000
+Message-ID: <89478.patch.cad725837c18@nixpkgs.nixlore.dev>
+In-Reply-To: <89478@nixpkgs.nixlore.dev>
+References: <89478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89478/commits/cad725837c188d4fc512681b3b1155954aac94ad
 X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add PostgreSQL extension for signing and verifying ed25519 signatures.
-
-###### Things done
-
-The extension is packaged in the same way other PostgreSQL extensions are packaged.
-
-I tested that everything works as expected with the following vectors (all queries result in `true`):
-```sql
-CREATE EXTENSION "pg_ed25519";
-
--- GOOD SIGNATURE
-SELECT ed25519.verify
-  ( '\x4284abc51bb67235' :: bytea
-  , '\xd6addec5afb0528ac17bb178d3e7f2887f9adbb1ad16e110545ef3bc57f9de2314a5c8388f723b8907be0f3ac90c6259bbe885ecc17645df3db7d488f805fa08' :: bytea
-  , '\xf81fb54a825fced95eb033afcd64314075abfb0abd20a970892503436f34b863' :: bytea
-  ) = true;
-
--- BAD SIGNATURE: BAD MESSAGE
-SELECT ed25519.verify
-  ( '\x0000000000000000' :: bytea
-  , '\xd6addec5afb0528ac17bb178d3e7f2887f9adbb1ad16e110545ef3bc57f9de2314a5c8388f723b8907be0f3ac90c6259bbe885ecc17645df3db7d488f805fa08' :: bytea
-  , '\xf81fb54a825fced95eb033afcd64314075abfb0abd20a970892503436f34b863' :: bytea
-  ) = false;
-
--- BAD SIGNATURE
-SELECT ed25519.verify
-  ( '\x4284abc51bb67235' :: bytea
-  , '\x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000' :: bytea
-  , '\xf81fb54a825fced95eb033afcd64314075abfb0abd20a970892503436f34b863' :: bytea
-  ) = false;
-
--- BAD SIGNATURE: BAD PUBLIC KEY
-SELECT ed25519.verify
-  ( '\x4284abc51bb67235' :: bytea
-  , '\xd6addec5afb0528ac17bb178d3e7f2887f9adbb1ad16e110545ef3bc57f9de2314a5c8388f723b8907be0f3ac90c6259bbe885ecc17645df3db7d488f805fa08' :: bytea
-  , '\x0000000000000000000000000000000000000000000000000000000000000000' :: bytea
-  ) = false;
-
--- EXPECTED SIGNATURE
-SELECT ed25519.sign
-  ( '\x4284abc51bb67235' :: bytea
-  , '\xf81fb54a825fced95eb033afcd64314075abfb0abd20a970892503436f34b863' :: bytea
-  , '\x3b26516fb3dc88eb181b9ed73f0bcd52bcd6b4c788e4bcaf46057fd078bee073' :: bytea
-  ) = '\xd6addec5afb0528ac17bb178d3e7f2887f9adbb1ad16e110545ef3bc57f9de2314a5c8388f723b8907be0f3ac90c6259bbe885ecc17645df3db7d488f805fa08' :: bytea;
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+PostgreSQL extension for signing and verifying ed25519 signatures.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89478
-base-commit: 3327b9a385f5ec2e219bf93b48896772b3f66afc
+ .../servers/sql/postgresql/ext/pg_ed25519.nix | 31 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix b/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
+new file mode 100644
+index 000000000000..95d45b2663d9
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "pg_ed25519";
++  version = "0.2";
++
++  src = fetchurl {
++    url = "https://gitlab.com/dwagin/${pname}/-/archive/${version}/${pname}-${version}.tar.bz2";
++    sha256 = "0q46pvk1vq5w3al6i3inzlw6w7za3n7p1gd4wfbbxzvzh7qnynda";
++  };
++
++  buildInputs = [ postgresql ];
++
++  installPhase = ''
++    mkdir -p $out/bin    # For buildEnv to setup proper symlinks. See #22653
++    mkdir -p $out/{lib,share/postgresql/extension}
++
++    cp *.so      $out/lib
++    cp *.sql     $out/share/postgresql/extension
++    cp *.control $out/share/postgresql/extension
++  '';
++
++  meta = with stdenv.lib; {
++    description = "PostgreSQL extension for signing and verifying ed25519 signatures";
++    homepage = "https://gitlab.com/dwagin/pg_ed25519";
++    maintainers = [ maintainers.renzo ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.mit;
++  };
++}
++
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 15735a82c52e..d4dafe7ddb14 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -13,6 +13,8 @@ self: super: {
+ 
+     pg_bigm = super.callPackage ./ext/pg_bigm.nix { };
+ 
++    pg_ed25519 = super.callPackage ./ext/pg_ed25519.nix { };
++
+     pg_repack = super.callPackage ./ext/pg_repack.nix { };
+ 
+     pg_similarity = super.callPackage ./ext/pg_similarity.nix { };
