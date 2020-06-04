@@ -1,46 +1,53 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] hugo: use vend to simplify package
-Date: Thu, 04 Jun 2020 02:58:26 +0000
-Message-ID: <89453.patch.68248a9d1377@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] blockbook: use vend to simplify package
+Date: Thu, 04 Jun 2020 02:58:27 +0000
+Message-ID: <89453.patch.298c6a7df847@nixpkgs.nixlore.dev>
 In-Reply-To: <89453@nixpkgs.nixlore.dev>
 References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453/commits/68248a9d1377951815b75e8695d07d81193eff18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453/commits/298c6a7df84703271386e6738de471993d2c7406
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hugo/default.nix | 17 ++---------------
+ pkgs/servers/blockbook/default.nix | 17 ++---------------
  1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 3f0f8946c29a..b08d2fe79140 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -11,21 +11,8 @@ buildGoModule rec {
-     sha256 = "0rikr4yrjvmrv8smvr8jdbcjqwf61y369wn875iywrj63pyr74r9";
+diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
+index 96feac600264..224b14901212 100644
+--- a/pkgs/servers/blockbook/default.nix
++++ b/pkgs/servers/blockbook/default.nix
+@@ -23,7 +23,8 @@ buildGoModule rec {
+     sha256 = "0da1kav5x2xcmwvdgfk1q70l1k0sqqj3njgx2xx885d40m6qbnrs";
    };
  
--  golibsass = fetchFromGitHub {
--    owner = "bep";
--    repo = "golibsass";
--    rev = "8a04397f0baba474190a9f58019ff499ec43057a";
--    sha256 = "0xk3m2ynbydzx87dz573ihwc4ryq0r545vz937szz175ivgfrhh3";
+-  vendorSha256 = "1qjlvhizl8cy06cgf4phia70bgbm4lj57z5z2gyr8aglx98bnpdn";
++  runVend = true;
++  vendorSha256 = "0p7vyw61nwvmaz7gz2bdh9fi6wp62i2vnzw6iz2r8cims4sbz53b";
+ 
+   nativeBuildInputs = [ packr pkg-config ];
+ 
+@@ -36,20 +37,6 @@ buildGoModule rec {
+        -X github.com/trezor/blockbook/common.buildDate=unknown
+   '';
+ 
+-  goethereum = fetchFromGitHub {
+-    owner = "ethereum";
+-    repo = "go-ethereum";
+-    rev = "v1.8.20";
+-    sha256 = "0m2q1nz6f39pyr2rk6vflkwi4ykganzwr7wndpwr9rliw0x8jgi0";
 -  };
 -
 -  overrideModAttrs = (_: {
--      postBuild = ''
--      rm -rf vendor/github.com/bep/golibsass/
--      cp -r --reflink=auto ${golibsass} vendor/github.com/bep/golibsass
--      '';
--    });
+-    postBuild = ''
+-      rm -r vendor/github.com/ethereum/go-ethereum
+-      cp -r --reflink=auto ${goethereum} vendor/github.com/ethereum/go-ethereum
+-    '';
+-  });
 -
--  vendorSha256 = "031k8bvca1pb1naw922vg5h95gnwp76dii1cjcs0b1qj93isdibk";
-+  vendorSha256 = "17xn6bdy942g6nx5xky41ixmd5kaz68chj3rb02ibpyraamx04nm";
-+  runVend = true;
- 
-   buildFlags = [ "-tags" "extended" ];
- 
+   preBuild = stdenv.lib.optionalString stdenv.isDarwin ''
+     ulimit -n 8192
+   '' + ''
