@@ -1,76 +1,19 @@
-From: "YI" <uuuuuu@protonmail.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821cu: init at 2020-05-16
-Date: Thu, 04 Jun 2020 14:51:27 +0000
-Message-ID: <89484.patch.8d8129aec122@nixpkgs.nixlore.dev>
-In-Reply-To: <89484@nixpkgs.nixlore.dev>
-References: <89484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Thu, 04 Jun 2020 14:52:58 +0000
+Message-ID: <89453.r424533257@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89484/commits/8d8129aec1220ba2a6b21b030a2792c5a0807aee
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#pullrequestreview-424533257
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821cu/default.nix | 37 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/os-specific/linux/rtl8821cu/default.nix
+Approved.
 
-diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
-new file mode 100644
-index 000000000000..62ea8aaaab5e
---- /dev/null
-+++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, kernel, bc }:
-+stdenv.mkDerivation rec {
-+  name = "rtl8821cu-${kernel.version}-${version}";
-+  version = "unstable-2020-05-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "brektrou";
-+    repo = "rtl8821cu";
-+    rev = "5c510c9f14352fed4906a10921040b9e46b58346";
-+    sha256 = "1n74h1m3l2dj35caswaghzcjwcv5qlv3gj6j1rqdddbyg5khl4ag";
-+  };
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = [ bc ];
-+  buildInputs = kernel.moduleBuildDependencies;
-+
-+  prePatch = ''
-+    substituteInPlace ./Makefile \
-+      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
-+      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
-+      --replace /sbin/depmod \# \
-+      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  preInstall = ''
-+    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Realtek rtl8821cu driver";
-+    homepage = "https://github.com/brektrou/rtl8821CU";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.contrun ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a2698856060..adcbaf812fda 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17607,6 +17607,8 @@ in
- 
-     rtl88x2bu = callPackage ../os-specific/linux/rtl88x2bu { };
- 
-+    rtl8821cu = callPackage ../os-specific/linux/rtl8821cu { };
-+
-     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
- 
-     openafs = callPackage ../servers/openafs/1.6/module.nix { };
+Would be great if we can run this by default, assuming it does not affect the current hashes as @Mic92 mentioned. Thanks for working on this!
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
