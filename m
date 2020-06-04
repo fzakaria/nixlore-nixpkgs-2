@@ -1,27 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1: retry mounting ZFS root a few times
-Date: Thu, 04 Jun 2020 12:56:26 +0000
-Message-ID: <89353.rc435231074@nixpkgs.nixlore.dev>
-In-Reply-To: <89353.rc434588012@nixpkgs.nixlore.dev>
-References: <89353@nixpkgs.nixlore.dev> <89353.rc434588012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeFrameworks.qqc2-desktop-style: init at 5.68 (backport to stable)
+Date: Thu, 04 Jun 2020 12:57:30 +0000
+Message-ID: <89458.merged.1591275450@nixpkgs.nixlore.dev>
+In-Reply-To: <89458@nixpkgs.nixlore.dev>
+References: <89458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89353#discussion_r435231074
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89458
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -370,12 +370,13 @@ mountFS() {
-> [...]
->  
-> -    # For CIFS mounts, retry a few times before giving up.
-> +    # For ZFS and CIFS mounts, retry a few times before giving up.
->      local n=0
->      while true; do
->          mount "/mnt-root$mountPoint" && break
-> -        if [ "$fsType" != cifs -o "$n" -ge 10 ]; then fail; break; fi
-> +        if [ \( "$fsType" != cifs -a "$fsType" != zfs \) -o "$n" -ge 10 ]; then fail; break; fi
-
-Done, thanks!
+Merged into release-20.03 as 7ec663fca9bedee27418444cbe2acff87b1a4d1e.
