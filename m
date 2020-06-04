@@ -1,32 +1,76 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "YI" <uuuuuu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl8821cu: init at 2020-05-16
-Date: Thu, 04 Jun 2020 14:51:26 +0000
-Message-ID: <89484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl8821cu: init at 2020-05-16
+Date: Thu, 04 Jun 2020 14:51:27 +0000
+Message-ID: <89484.patch.8d8129aec122@nixpkgs.nixlore.dev>
+In-Reply-To: <89484@nixpkgs.nixlore.dev>
+References: <89484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89484/commits/8d8129aec1220ba2a6b21b030a2792c5a0807aee
 X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add driver for realtek 8821cu/8811cu devices
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89484
-base-commit: 72359e6184bd64b3bb97095d985c12337a4eec86
+ pkgs/os-specific/linux/rtl8821cu/default.nix | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rtl8821cu/default.nix
+
+diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
+new file mode 100644
+index 000000000000..62ea8aaaab5e
+--- /dev/null
++++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, kernel, bc }:
++stdenv.mkDerivation rec {
++  name = "rtl8821cu-${kernel.version}-${version}";
++  version = "unstable-2020-05-16";
++
++  src = fetchFromGitHub {
++    owner = "brektrou";
++    repo = "rtl8821cu";
++    rev = "5c510c9f14352fed4906a10921040b9e46b58346";
++    sha256 = "1n74h1m3l2dj35caswaghzcjwcv5qlv3gj6j1rqdddbyg5khl4ag";
++  };
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = [ bc ];
++  buildInputs = kernel.moduleBuildDependencies;
++
++  prePatch = ''
++    substituteInPlace ./Makefile \
++      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
++      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
++      --replace /sbin/depmod \# \
++      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Realtek rtl8821cu driver";
++    homepage = "https://github.com/brektrou/rtl8821CU";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.contrun ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a2698856060..adcbaf812fda 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17607,6 +17607,8 @@ in
+ 
+     rtl88x2bu = callPackage ../os-specific/linux/rtl88x2bu { };
+ 
++    rtl8821cu = callPackage ../os-specific/linux/rtl8821cu { };
++
+     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
+ 
+     openafs = callPackage ../servers/openafs/1.6/module.nix { };
