@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Minimal: disable optimizations
-Date: Thu, 04 Jun 2020 18:43:57 +0000
-Message-ID: <89489.c639044894@nixpkgs.nixlore.dev>
-In-Reply-To: <89489@nixpkgs.nixlore.dev>
-References: <89489@nixpkgs.nixlore.dev>
+Subject: Re: Function get localtime in binary built by nix work incorrectly
+Date: Thu, 04 Jun 2020 18:48:27 +0000
+Message-ID: <89487.c639049146@nixpkgs.nixlore.dev>
+In-Reply-To: <89487@nixpkgs.nixlore.dev>
+References: <89487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89489#issuecomment-639044894
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89487#issuecomment-639049146
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+This looks like the same issue as https://github.com/NixOS/nixpkgs/issues/65415.
