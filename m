@@ -1,37 +1,46 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Mailman updates
-Date: Thu, 04 Jun 2020 05:45:01 +0000
-Message-ID: <89459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3.pkgs.importlib-metadata: 1.5.0 -> 1.6.0
+Date: Thu, 04 Jun 2020 05:45:02 +0000
+Message-ID: <89459.patch.cb66b540fa46@nixpkgs.nixlore.dev>
+In-Reply-To: <89459@nixpkgs.nixlore.dev>
+References: <89459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/cb66b540fa46433dabc135a6233479cec6c68622
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting staging because some dependencies needed updating and cause a mass rebuild.
-
-importlib-resources no longer build on Python 2.
-
-Upgraded mailman running fine for me.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89459
-base-commit: a2be64bf13bf23c69f5e67401bab96408cfd75cb
+ .../python-modules/importlib-metadata/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 76545edcbeba..5a3137922475 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "importlib-metadata";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchPypi {
+     pname = "importlib_metadata";
+     inherit version;
+-    sha256 = "00ikdj4gjhankdljnz7g5ggak4k9lql2926x0x117ir9j2lv7x86";
++    sha256 = "07icyggasn38yv2swdrd8z6i0plazmc9adavsdkbqqj91j53ll9l";
+   };
+ 
+   nativeBuildInputs = [ setuptools_scm ];
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ zipp ]
+     ++ lib.optionals (!isPy3k) [ pathlib2 contextlib2 configparser ];
+ 
+-  checkInputs = [ importlib-resources packaging ];
++  doCheck = false; # Cyclic dependencies.
+ 
+   # removing test_main.py - it requires 'pyflakefs'
+   # and adding `pyflakefs` to `checkInputs` causes infinite recursion.
