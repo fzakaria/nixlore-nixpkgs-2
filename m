@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] dhall-json: rm upstream issue link, no loner relevant
-Date: Thu, 04 Jun 2020 22:51:35 +0000
-Message-ID: <89513.patch.6fa6a0c8a7a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] haddock-library: enable deps and checks, they are fine
+Date: Thu, 04 Jun 2020 22:51:36 +0000
+Message-ID: <89513.patch.6f6e316ab153@nixpkgs.nixlore.dev>
 In-Reply-To: <89513@nixpkgs.nixlore.dev>
 References: <89513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/6fa6a0c8a7a9aaf265cdb4feff2d370095757a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513/commits/6f6e316ab153087a274426a7c7a3d9e99e60a393
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 M  pkgs/development/haskell-modules/configuration-common.nix
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c85b4bfe8f93..e558e387457e 100644
+index e558e387457e..90626a0e9c30 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1031,8 +1031,6 @@ self: super: {
-   # Should be solved when: https://github.com/dhall-lang/dhall-haskell/issues/1837
-   dhall = generateOptparseApplicativeCompletion "dhall" (dontCheck super.dhall);
+@@ -1047,7 +1047,6 @@ self: super: {
+   hgettext = doJailbreak super.hgettext;
  
--  # Missing test files in source distribution, fixed once 1.4.0 is bumped
--  # https://github.com/dhall-lang/dhall-haskell/pull/997
-   dhall-json =
-     generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"]
-       super.dhall-json;
+   # The test suite is broken. Break out of "base-compat >=0.9.3 && <0.10, hspec >=2.4.4 && <2.5".
+-  haddock-library = doJailbreak (dontCheck super.haddock-library);
+   haddock-library_1_9_0 = doJailbreak (dontCheck super.haddock-library_1_9_0);
+ 
+   # Generate shell completion.
