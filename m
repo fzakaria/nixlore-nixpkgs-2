@@ -1,24 +1,23 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust `wasm32-unknown-unknown` backend
-Date: Thu, 04 Jun 2020 03:31:29 +0000
-Message-ID: <89426.c638581311@nixpkgs.nixlore.dev>
-In-Reply-To: <89426@nixpkgs.nixlore.dev>
-References: <89426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Thu, 04 Jun 2020 03:33:55 +0000
+Message-ID: <89453.rc434972999@nixpkgs.nixlore.dev>
+In-Reply-To: <89453.rc434972026@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev> <89453.rc434972026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89426#issuecomment-638581311
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r434972999
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar  It's not sufficient:
+> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule {
 
-```
-$ nix-shell -p wasm-pack rustc cargo --command 'wasm-pack build --target web --out-name wasm'
-[INFO]: Checking for the Wasm target...
-Error: wasm32-unknown-unknown target not found in sysroot: "/nix/store/alpdmy515slaacnfnk42696ixrnfjr1s-rustc-1.41.0"
+Why are we setting `null` in packages then?
 
-Used rustc from the following path: "/nix/store/alpdmy515slaacnfnk42696ixrnfjr1s-rustc-1.41.0/bin/rustc"
-It looks like Rustup is not being used. For non-Rustup setups, the wasm32-unknown-unknown target needs to be installed manually. See https://rustwasm.github.io/wasm-pack/book/prerequisites/non-rustup-setups.html on how to do this.
-```
+Also seems somewhat contradictory to the docs and error messages that it works without `vendorSha256` being explicitly set.
