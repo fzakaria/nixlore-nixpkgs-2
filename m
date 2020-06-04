@@ -1,54 +1,65 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] vimPlugins.vim-spirv: init at 2019-11-20
-Date: Thu, 04 Jun 2020 17:10:40 +0000
-Message-ID: <89491.patch.7fe2fc77978b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] vimPlugins.vim-hybrid: init at 2016-01-05
+Date: Thu, 04 Jun 2020 17:10:41 +0000
+Message-ID: <89491.patch.1aaf9c65c589@nixpkgs.nixlore.dev>
 In-Reply-To: <89491@nixpkgs.nixlore.dev>
 References: <89491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89491/commits/7fe2fc77978ba923a0b9e3a7f9e6f4acd8e7cb00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89491/commits/1aaf9c65c5895494ef6cc47a1a1d64174e81630c
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 16 ++++++++++++++--
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 09d45125d920..ba4380516328 100644
+index ba4380516328..549131b0719b 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6098,6 +6098,18 @@ let
-     meta.homepage = "https://github.com/tpope/vim-speeddating/";
+@@ -609,8 +609,8 @@ let
+     src = fetchFromGitHub {
+       owner = "fannheyward";
+       repo = "coc-rust-analyzer";
+-      rev = "612e7eb6fdc55bc97972907b3926bf11188295ad";
+-      sha256 = "13fn4jqcqhsvhjqcfifrkzp8sbwvm1859vgj9ic6c64xi9adp9nr";
++      rev = "acd5e7fca38dbc8ad8bfe9f187f1f4e6ee64ea88";
++      sha256 = "14qyszmyzykibdkdv38cypc8gmhaz0301prirjbpf2gijryk922b";
+     };
+     meta.homepage = "https://github.com/fannheyward/coc-rust-analyzer/";
+   };
+@@ -4837,6 +4837,18 @@ let
+     meta.homepage = "https://github.com/vim-utils/vim-husk/";
    };
  
-+  vim-spirv = buildVimPluginFrom2Nix {
-+    pname = "vim-spirv";
-+    version = "2019-11-20";
++  vim-hybrid = buildVimPluginFrom2Nix {
++    pname = "vim-hybrid";
++    version = "2016-01-05";
 +    src = fetchFromGitHub {
-+      owner = "kbenzie";
-+      repo = "vim-spirv";
-+      rev = "e71404f92990aa4718925ade568427c0d8631469";
-+      sha256 = "0aimpcz6vvrkcfgsj0xp12xdy1l83n387rsy74dzk23a220d59na";
++      owner = "w0ng";
++      repo = "vim-hybrid";
++      rev = "cc58baabeabc7b83768e25b852bf89c34756bf90";
++      sha256 = "1c3q39121hiw85r9ymiyhz5zsf6bl9pwk4pgj6nh6ckwns4cgcmw";
 +    };
-+    meta.homepage = "https://github.com/kbenzie/vim-spirv/";
++    meta.homepage = "https://github.com/w0ng/vim-hybrid/";
 +  };
 +
-   vim-startify = buildVimPluginFrom2Nix {
-     pname = "vim-startify";
-     version = "2020-04-18";
+   vim-hybrid-material = buildVimPluginFrom2Nix {
+     pname = "vim-hybrid-material";
+     version = "2018-11-12";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 04bd2ba17ee1..afd77fa66895 100644
+index afd77fa66895..fb7d1a9da7a7 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -206,6 +206,7 @@ kana/vim-tabpagecd
- kana/vim-textobj-function
- kana/vim-textobj-user
- kassio/neoterm
-+kbenzie/vim-spirv
- kchmck/vim-coffee-script
- KeitaNakamura/neodark.vim
- keith/swift.vim
+@@ -562,6 +562,7 @@ vito-c/jq.vim
+ vmchale/ats-vim
+ vmchale/dhall-vim
+ VundleVim/Vundle.vim
++w0ng/vim-hybrid
+ wakatime/vim-wakatime
+ wannesm/wmgraphviz.vim
+ wellle/targets.vim
