@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owslib: add pyyaml as a runtime dep
-Date: Thu, 04 Jun 2020 04:41:27 +0000
-Message-ID: <89451.merged.1591245687@nixpkgs.nixlore.dev>
-In-Reply-To: <89451@nixpkgs.nixlore.dev>
-References: <89451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassowary: 0.7.0 -> 0.10.0
+Date: Thu, 04 Jun 2020 04:42:35 +0000
+Message-ID: <89452.r424097762@nixpkgs.nixlore.dev>
+In-Reply-To: <89452@nixpkgs.nixlore.dev>
+References: <89452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89451
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89452#pullrequestreview-424097762
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a64d6bf45126d3012957c232e91a59f296e31f5.
+Approved.
+
+Unable to build & test right now, however the changes look correct. LGTM
+
+Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
