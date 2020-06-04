@@ -1,33 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 1.12.0 -> 1.13.0
-Date: Thu, 04 Jun 2020 08:34:59 +0000
-Message-ID: <89463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: 1.12.0 -> 1.13.0
+Date: Thu, 04 Jun 2020 08:35:00 +0000
+Message-ID: <89463.patch.2d38b58262e6@nixpkgs.nixlore.dev>
+In-Reply-To: <89463@nixpkgs.nixlore.dev>
+References: <89463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89463/commits/2d38b58262e6cdc5317e8e2d10fc10acce36b12e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/watchexec/watchexec/releases/tag/1.13.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89463
-base-commit: a1cae93d1839e75f3489bde131f2595ffc0f3931
+ pkgs/tools/misc/watchexec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index 1c626785483c..a737728784be 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "watchexec";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "03s9nsss4895x4lp90y65jajavk8c2nj1jjnmx0vbbwl210ghlv1";
++    sha256 = "0b6ichf528v9mca67301ncm808mzbdi212j0b8zz72aw8dff6ph2";
+   };
+ 
+-  cargoSha256 = "0p20d7paiafvl4k9iiazbgq75wk7k42sz2h1y5lalq16f5rp6dbp";
++  cargoSha256 = "13812swawp65f4j0c0q9x5bs9s3qancw0q2awasry0pcyh7nrxrj";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
