@@ -1,37 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3.pkgs.hyperkitty: 1.3.2 -> 1.3.3
-Date: Thu, 04 Jun 2020 05:45:09 +0000
-Message-ID: <89459.patch.b1c260028c00@nixpkgs.nixlore.dev>
-In-Reply-To: <89459@nixpkgs.nixlore.dev>
-References: <89459@nixpkgs.nixlore.dev>
+Subject: Re: Disable jit support for rubyMinimal - to reduce closure size significantly
+Date: Thu, 04 Jun 2020 06:01:12 +0000
+Message-ID: <89445.c638620957@nixpkgs.nixlore.dev>
+In-Reply-To: <89445@nixpkgs.nixlore.dev>
+References: <89445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/b1c260028c005d29f8b3263878489ddbc53cce1c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89445#issuecomment-638620957
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/hyperkitty.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
-index 57c1b355bf26..5ed5b74d309a 100644
---- a/pkgs/servers/mail/mailman/hyperkitty.nix
-+++ b/pkgs/servers/mail/mailman/hyperkitty.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "HyperKitty";
--  version = "1.3.2";
-+  version = "1.3.3";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "092fkv0xyf5vgj33xwq0mh9h5c5d56ifwimaqbfpx5cwc6yivb88";
-+    sha256 = "0p85r9q6mn5as5b39xp9hkkipnk0156acx540n2ygk3qb3jd4a5n";
-   };
- 
-   nativeBuildInputs = [ isort ];
+But that would mean gems that require a compiler would no longer work.
