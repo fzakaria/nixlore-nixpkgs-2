@@ -1,16 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: mount encrypted home earlier
-Date: Thu, 04 Jun 2020 05:19:53 +0000
-Message-ID: <89457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: mount encrypted home earlier
+Date: Thu, 04 Jun 2020 05:19:54 +0000
+Message-ID: <89457.patch.66e040eaac1a@nixpkgs.nixlore.dev>
+In-Reply-To: <89457@nixpkgs.nixlore.dev>
+References: <89457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89457/commits/66e040eaac1ac4b5e41d951af5abe48dbf6a636d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This patch was done by curro:
 
@@ -22,21 +22,29 @@ security.pam.services.foo.pamMount respectively).
 This doesn't work in the most common scenario where the user's home
 directory is stored in a pam-mounted encrypted volume (because systemd
 will fail to access the user's systemd configuration).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89457
-base-commit: 9a64d6bf45126d3012957c232e91a59f296e31f5
+ nixos/modules/security/pam.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index e1a94b0121ac..688344852aeb 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -436,6 +436,8 @@ let
+               "session required ${pkgs.pam}/lib/security/pam_lastlog.so silent"}
+           ${optionalString config.security.pam.enableEcryptfs
+               "session optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
++          ${optionalString cfg.pamMount
++              "session optional ${pkgs.pam_mount}/lib/security/pam_mount.so"}
+           ${optionalString use_ldap
+               "session optional ${pam_ldap}/lib/security/pam_ldap.so"}
+           ${optionalString config.services.sssd.enable
+@@ -452,8 +454,6 @@ let
+               "session required ${pkgs.pam}/lib/security/pam_limits.so conf=${makeLimitsConf cfg.limits}"}
+           ${optionalString (cfg.showMotd && config.users.motd != null)
+               "session optional ${pkgs.pam}/lib/security/pam_motd.so motd=${motd}"}
+-          ${optionalString cfg.pamMount
+-              "session optional ${pkgs.pam_mount}/lib/security/pam_mount.so"}
+           ${optionalString (cfg.enableAppArmor && config.security.apparmor.enable)
+               "session optional ${pkgs.apparmor-pam}/lib/security/pam_apparmor.so order=user,group,default debug"}
+           ${optionalString (cfg.enableKwallet)
