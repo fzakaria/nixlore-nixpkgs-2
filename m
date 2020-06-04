@@ -1,12 +1,12 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] vimPlugins.vim-hocon: init at 2017-09-08
-Date: Thu, 04 Jun 2020 17:10:39 +0000
-Message-ID: <89491.patch.4542992e4e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] vimPlugins.vim-spirv: init at 2019-11-20
+Date: Thu, 04 Jun 2020 17:10:40 +0000
+Message-ID: <89491.patch.7fe2fc77978b@nixpkgs.nixlore.dev>
 In-Reply-To: <89491@nixpkgs.nixlore.dev>
 References: <89491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89491/commits/4542992e4e2e7ca826f8724a6b0cb937f68bf254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89491/commits/7fe2fc77978ba923a0b9e3a7f9e6f4acd8e7cb00
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 71bd2c513d03..09d45125d920 100644
+index 09d45125d920..ba4380516328 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4789,6 +4789,18 @@ let
-     meta.homepage = "https://github.com/alx741/vim-hindent/";
+@@ -6098,6 +6098,18 @@ let
+     meta.homepage = "https://github.com/tpope/vim-speeddating/";
    };
  
-+  vim-hocon = buildVimPluginFrom2Nix {
-+    pname = "vim-hocon";
-+    version = "2017-09-08";
++  vim-spirv = buildVimPluginFrom2Nix {
++    pname = "vim-spirv";
++    version = "2019-11-20";
 +    src = fetchFromGitHub {
-+      owner = "GEverding";
-+      repo = "vim-hocon";
-+      rev = "bb8fb14e00f8fc1eec27dd39dcc605aac43328a3";
-+      sha256 = "0w6ckm931zpm1k3w02gl58hgfxzfy53sgcc9m8jz3vgi3zz0vki2";
++      owner = "kbenzie";
++      repo = "vim-spirv";
++      rev = "e71404f92990aa4718925ade568427c0d8631469";
++      sha256 = "0aimpcz6vvrkcfgsj0xp12xdy1l83n387rsy74dzk23a220d59na";
 +    };
-+    meta.homepage = "https://github.com/GEverding/vim-hocon/";
++    meta.homepage = "https://github.com/kbenzie/vim-spirv/";
 +  };
 +
-   vim-hoogle = buildVimPluginFrom2Nix {
-     pname = "vim-hoogle";
-     version = "2018-03-04";
+   vim-startify = buildVimPluginFrom2Nix {
+     pname = "vim-startify";
+     version = "2020-04-18";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 54c78b9df961..04bd2ba17ee1 100644
+index 04bd2ba17ee1..afd77fa66895 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -111,6 +111,7 @@ fsharp/vim-fsharp
- fszymanski/deoplete-emoji
- garbas/vim-snipmate
- gentoo/gentoo-syntax
-+GEverding/vim-hocon
- gibiansky/vim-textobj-haskell
- glts/vim-textobj-comment
- godlygeek/csapprox
+@@ -206,6 +206,7 @@ kana/vim-tabpagecd
+ kana/vim-textobj-function
+ kana/vim-textobj-user
+ kassio/neoterm
++kbenzie/vim-spirv
+ kchmck/vim-coffee-script
+ KeitaNakamura/neodark.vim
+ keith/swift.vim
