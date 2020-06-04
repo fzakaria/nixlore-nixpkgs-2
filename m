@@ -1,15 +1,17 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove sri hashes
-Date: Thu, 04 Jun 2020 11:41:30 +0000
-Message-ID: <89308.c638795785@nixpkgs.nixlore.dev>
-In-Reply-To: <89308@nixpkgs.nixlore.dev>
-References: <89308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump minver.nix to 2.2
+Date: Thu, 04 Jun 2020 11:44:55 +0000
+Message-ID: <89476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89308#issuecomment-638795785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89476
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I disagree. I think in the past our rule was it should be possible to evaluate Nixpkgs using the Nix version from the previous NixOS release. So using SRI hashes is fine.
+This bumps the minimal Nix version required for Nixpkgs to 2.2 (which is what NixOS 19.03 used).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89476
+base-commit: c8c93b62447c68acf88c46923980b89cd13c74c9
