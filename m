@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace base64 encoded hashes
-Date: Thu, 04 Jun 2020 22:57:12 +0000
-Message-ID: <89423.c639159796@nixpkgs.nixlore.dev>
-In-Reply-To: <89423@nixpkgs.nixlore.dev>
-References: <89423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/buildbot-master: fix typo in services.buildbot-master.bpPort
+Date: Thu, 04 Jun 2020 22:59:08 +0000
+Message-ID: <89510.rc435597587@nixpkgs.nixlore.dev>
+In-Reply-To: <89510.patch.1fd972bd5059@nixpkgs.nixlore.dev>
+References: <89510@nixpkgs.nixlore.dev> <89510.patch.1fd972bd5059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89423#issuecomment-639159796
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89510#discussion_r435597587
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I'm not mistaken, base64 hashes were introduced in 2.0 (https://github.com/NixOS/nix/commit/c0015e87af70f539f24d2aa2bc224a9d8b84276b) and SRI in 2.2 (https://github.com/NixOS/nix/commit/6024dc1d97212130c19d3ff5ce6b1d102837eee6). The problem with this PR is that it's not consistent with what node2nix generates automatically (e.g. in pkgs/development/node-packages/node-packages.nix).
+> diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
+> @@ -16,7 +16,7 @@ let
+>      factory = util.BuildFactory()
+>      c = BuildmasterConfig = dict(
+>       workers       = [${concatStringsSep "," cfg.workers}],
+> -     protocols     = { 'pb': {'port': ${toString cfg.bpPort} } },
+> +     protocols     = { 'pb': {'port': ${cfg.pbPort} } },
+
+`toString` is still needed here when `pbPort` in an int.
