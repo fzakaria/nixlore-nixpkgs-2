@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_13: 1.13.11 -> 1.13.12
-Date: Thu, 04 Jun 2020 06:47:54 +0000
-Message-ID: <89333.c638639639@nixpkgs.nixlore.dev>
-In-Reply-To: <89333@nixpkgs.nixlore.dev>
-References: <89333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 2.2.1 -> 3.2.0
+Date: Thu, 04 Jun 2020 06:51:12 +0000
+Message-ID: <89357.r424147900@nixpkgs.nixlore.dev>
+In-Reply-To: <89357@nixpkgs.nixlore.dev>
+References: <89357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89333#issuecomment-638639639
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89357#pullrequestreview-424147900
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/pull/89334#issuecomment-638639340
->
-> Looks like it doesn't occur very often, I'll let the package maintainers decide if we want to disable that particular test or not.
+Approved.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
