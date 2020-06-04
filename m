@@ -1,23 +1,78 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add vend support to go-modules
-Date: Thu, 04 Jun 2020 03:33:55 +0000
-Message-ID: <89453.rc434972999@nixpkgs.nixlore.dev>
-In-Reply-To: <89453.rc434972026@nixpkgs.nixlore.dev>
-References: <89453@nixpkgs.nixlore.dev> <89453.rc434972026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubberband: 1.8.1 -> 1.8.2
+Date: Thu, 04 Jun 2020 04:08:24 +0000
+Message-ID: <89168.c638590211@nixpkgs.nixlore.dev>
+In-Reply-To: <89168@nixpkgs.nixlore.dev>
+References: <89168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r434972999
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89168#issuecomment-638590211
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule {
+Result of `nixpkgs-review pr 89168` [1](https://github.com/Mic92/nixpkgs-review)
 
-Why are we setting `null` in packages then?
+  31 packages built:
+- ardour
 
-Also seems somewhat contradictory to the docs and error messages that it works without `vendorSha256` being explicitly set.
+- ardour_5
+
+- celluloid
+
+- curseradio
+
+- deepin.dde-file-manager
+
+- deepin.deepin-movie-reborn
+
+- deepin.startdde
+
+- denemo
+
+- haskellPackages.rubberband
+
+- jellyfin-mpv-shim
+
+- jftui
+
+- minitube
+
+- mixxx
+
+- mpc-qt
+
+- mpv
+
+- mpv-unwrapped
+
+- mpvScripts.mpris
+
+- muse
+
+- plex-media-player
+
+- plex-mpv-shim
+
+- pulseeffects
+
+- python37Packages.mpv
+
+- python38Packages.mpv
+
+- qimgv
+
+- qtractor
+
+- rubberband
+
+- sonic-lineup
+
+- sonic-visualiser
+
+- sooperlooper
+
+- tony
+
+- zam-plugins
