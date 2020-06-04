@@ -1,32 +1,32 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poetry2nix: translate hashes to sha256
-Date: Thu, 04 Jun 2020 16:56:54 +0000
-Message-ID: <89490.patch.64223c86ac5c@nixpkgs.nixlore.dev>
-In-Reply-To: <89490@nixpkgs.nixlore.dev>
-References: <89490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] vimPlugins: add various plugins
+Date: Thu, 04 Jun 2020 17:10:36 +0000
+Message-ID: <89491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89490/commits/64223c86ac5c9bc6d8c940fdb2be576fcc64b64e
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89491
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d705d9f116a20d73a992380303c6e230c5cb857)
----
- pkgs/development/tools/poetry2nix/poetry2nix/lib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+This commit adds a handful of new Vim plugins - `vim-hocon`, `vim-spirv`, `vim-hybrid`, `vim-tmux-clipboard`, `vim-numbertoggle`, `is-vim`, and `vim-mundo`. In addition, it also updates existing Vim plugins, as that's what `update.py` always does.
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-index f4497afb8bc9..e5c4aa8d1c1d 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-@@ -82,7 +82,7 @@ let
-     { pname, file, hash, kind }:
-       pkgs.fetchurl {
-         url = "https://files.pythonhosted.org/packages/${kind}/${lib.toLower (builtins.substring 0 1 file)}/${pname}/${file}";
--        inherit hash;
-+        sha256 = builtins.elemAt (builtins.match "sha256:(.*)" hash) 0; # nix 2.0 backwards compatibility.
-       }
-   );
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89491
+base-commit: cda41cf743f0942aa3f1833d5e0385ad585fa411
