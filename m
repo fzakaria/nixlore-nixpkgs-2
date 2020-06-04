@@ -1,32 +1,31 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] cachix: enable tests
-Date: Thu, 04 Jun 2020 05:17:04 +0000
-Message-ID: <89456.patch.2685baf973d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] haskell-src-exts-simple: update overrides for the new version
+Date: Thu, 04 Jun 2020 05:17:05 +0000
+Message-ID: <89456.patch.cba12133a610@nixpkgs.nixlore.dev>
 In-Reply-To: <89456@nixpkgs.nixlore.dev>
 References: <89456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89456/commits/2685baf973d3587b57497702d4529559cc532681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89456/commits/cba12133a610c041ffb22117985212770ec6cc6c
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4d8ebb73d431..5b0a3dfe032b 100644
+index 5b0a3dfe032b..7c951ee8c657 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -137,9 +137,6 @@ self: super: {
-     then super.conduit-extra.overrideAttrs (drv: { __darwinAllowLocalNetworking = true; })
-     else super.conduit-extra;
+@@ -1257,7 +1257,7 @@ self: super: {
+   });
  
--  # https://github.com/cachix/cachix/issues/308
--  cachix = dontCheck super.cachix;
--
-   # Fix Darwin build.
-   halive = if pkgs.stdenv.isDarwin
-     then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
+   # Needs the corresponding version of haskell-src-exts.
+-  haskell-src-exts-simple = super.haskell-src-exts-simple.override { haskell-src-exts = self.haskell-src-exts_1_23_0; };
++  haskell-src-exts-simple = super.haskell-src-exts-simple.override { haskell-src-exts = self.haskell-src-exts_1_23_1; };
+ 
+   # https://github.com/Daniel-Diaz/HaTeX/issues/144
+   HaTeX = dontCheck super.HaTeX;
