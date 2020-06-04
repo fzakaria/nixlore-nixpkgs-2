@@ -1,28 +1,34 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Thu, 04 Jun 2020 16:29:22 +0000
-Message-ID: <89408.c638966149@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Minimal: disable optimizations
+Date: Thu, 04 Jun 2020 16:38:35 +0000
+Message-ID: <89489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#issuecomment-638966149
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89489
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The library seems to have afew configure options that are set to `off` be default, maybe you want to look into enabling and adding derivation options for them?
-> 
-> There are
-> 
->     * optional utilities based on the library
-> 
->     * optional functionalities like regex / signature checks and url support as well as
-> 
->     * a version of the library that can be used with Lua.
-> 
-> 
-> See [configure.ac](https://github.com/vstakhov/libucl/blob/e6c5d8079b95796099693b0889f07a036f78ad77/configure.ac#L53-L72).
+No point for the bootstrapping, and not possible because patches are
+fetched.
 
-That's a nice pointer, I'll look into this a bit later.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89489
+base-commit: a2be64bf13bf23c69f5e67401bab96408cfd75cb
