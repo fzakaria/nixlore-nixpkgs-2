@@ -1,50 +1,33 @@
-From: "wfranzini" <wfranzini@users.noreply.github.com>
+From: "Walter Franzini" <walter.franzini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] WIP: Cross compilation to musl32 support
-Date: Thu, 04 Jun 2020 10:35:46 +0000
-Message-ID: <89471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] disable stackprotector on target platform musl32
+Date: Thu, 04 Jun 2020 10:35:47 +0000
+Message-ID: <89471.patch.4c79cd9fbe6b@nixpkgs.nixlore.dev>
+In-Reply-To: <89471@nixpkgs.nixlore.dev>
+References: <89471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89471/commits/4c79cd9fbe6b00c4b8e5401668ca82e22aa9b1a8
 X-GitHub-Login: wfranzini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the continuation of PR #62817
-The original PR was based on master instead of the staging branch.  I find easier to start a new PR.
-
-I still need to review some commits.
-
-###### Motivation for this change
-
-Crosscompiling packages to musl32 lead to compilation errors due to the missing __stack_chk_fail_local symbol. Even building nix fails. This PR disable stackprotector for musl32.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Successful compilation of the following packages:
-   - nix
-   - openssl
-   - python2
-   - python3
-   - perl
-
-- The following packages, among many others, does not build:
-   - nixFlakes
-   - audit
-   - openssh
-   - gnupg
-
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89471
-base-commit: c5669b0e475e7876eb96a3b3b4c95be049d4542c
+ pkgs/build-support/cc-wrapper/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index da16a23f9dff..959acbd69e86 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -370,7 +370,9 @@ stdenv.mkDerivation {
+       hardening_unsupported_flags+=" stackprotector pic"
+     '' + optionalString (targetPlatform.libc == "newlib") ''
+       hardening_unsupported_flags+=" stackprotector fortify pie pic"
+-    '' + optionalString targetPlatform.isNetBSD ''
++      '' + optionalString (targetPlatform.libc == "musl" && targetPlatform.isi686) ''
++      hardening_unsupported_flags+=" stackprotector"
++      '' + optionalString targetPlatform.isNetBSD ''
+       hardening_unsupported_flags+=" stackprotector fortify"
+     '' + optionalString cc.langAda or false ''
+       hardening_unsupported_flags+=" stackprotector strictoverflow"
