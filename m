@@ -1,30 +1,39 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pytest-rerunfailures: add das-g as maintainer
-Date: Thu, 04 Jun 2020 23:05:40 +0000
-Message-ID: <89514.patch.46821ede459f@nixpkgs.nixlore.dev>
-In-Reply-To: <89514@nixpkgs.nixlore.dev>
-References: <89514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgroundcontrol: 3.5.5 -> 4.0.8
+Date: Thu, 04 Jun 2020 23:21:27 +0000
+Message-ID: <89515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89514/commits/46821ede459fef99161805aa4000bc7ded25675c
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89515
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pytest-rerunfailures/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index 86083265dbda..c15320867cbe 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-@@ -23,6 +23,6 @@ buildPythonPackage rec {
-     description = "pytest plugin to re-run tests to eliminate flaky failures";
-     homepage = "https://github.com/pytest-dev/pytest-rerunfailures";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ das-g ];
-   };
- }
+Updates QGroundControl to the latest version. I added myself as maintainer.
+
+I improved GStreamer video support, but I was only able to test a local webcam source. Other sources should work unless they need an ugly plugin.
+
+`-Waddress-of-packed-member` is still reported a few times, but not nearly as many times as before and therefore shouldn't cause the Hydra log limit to be exceeded.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @knedlsepp @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89515
+base-commit: 87dc127ce347020a81b08cdfe66912da14e0dc22
