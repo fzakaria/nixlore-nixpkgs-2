@@ -1,17 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.gast_0_2_2: init for tensorflow
-Date: Thu, 04 Jun 2020 18:38:06 +0000
-Message-ID: <89496.c639039249@nixpkgs.nixlore.dev>
-In-Reply-To: <89496@nixpkgs.nixlore.dev>
-References: <89496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Thu, 04 Jun 2020 18:39:05 +0000
+Message-ID: <89408.rc435471542@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89496#issuecomment-639039249
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r435471542
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The link you provided just shows an install error. Is there a runtime error with using gast>=0.3?
+> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook }:
 
-Generally we try to avoid different versions in `python-modules` as this will create incoherent package sets if a user creates an envrionment with 2 different versions of the same package.
+Personal preference:
+
+```suggestion
+{ stdenv
+, ...
+, ...
+}:
+```
