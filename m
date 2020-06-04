@@ -1,56 +1,43 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3.pkgs.importlib-resources: 1.0.2 -> 1.5.0
-Date: Thu, 04 Jun 2020 05:45:03 +0000
-Message-ID: <89459.patch.461d4ebafae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3.pkgs.zope_interface: 4.7.2 -> 5.1.0
+Date: Thu, 04 Jun 2020 05:45:04 +0000
+Message-ID: <89459.patch.bed752172a83@nixpkgs.nixlore.dev>
 In-Reply-To: <89459@nixpkgs.nixlore.dev>
 References: <89459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/461d4ebafae355b4252b030e13a1ef6f3047cb64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89459/commits/bed752172a8371a3c1677075f2b098fab4c87858
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/importlib-resources/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../development/python-modules/zope_interface/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
-index 6fba0a703e16..7faefd4c0e1e 100644
---- a/pkgs/development/python-modules/importlib-resources/default.nix
-+++ b/pkgs/development/python-modules/importlib-resources/default.nix
-@@ -1,24 +1,28 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pathlib2
-+, setuptools_scm
-+, toml
-+, importlib-metadata
- , typing
--, isPy3k
-+, singledispatch
- , pythonOlder
- , python
- }:
+diff --git a/pkgs/development/python-modules/zope_interface/default.nix b/pkgs/development/python-modules/zope_interface/default.nix
+index 9214c0badf0a..5e7086191cce 100644
+--- a/pkgs/development/python-modules/zope_interface/default.nix
++++ b/pkgs/development/python-modules/zope_interface/default.nix
+@@ -6,15 +6,17 @@
  
  buildPythonPackage rec {
-   pname = "importlib_resources";
--  version = "1.0.2";
-+  version = "1.5.0";
- 
+   pname = "zope.interface";
+-  version = "4.7.2";
+-  
++  version = "5.1.0";
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d3279fd0f6f847cced9f7acc19bd3e5df54d34f93a2e7bb5f238f81545787078";
-+    sha256 = "1jilyxyb2z7hzcjhx1ddni52mq00i728wqh8f5k4469yhdkdz1vg";
+-    sha256 = "fd1101bd3fcb4f4cf3485bb20d6cb0b56909b94d3bd2a53a6cb9d381c3da3365";
++    sha256 = "03nrl6b8cb600dnnh46y149awvrm0gxyqgwq5hdw3lvys8mw9r20";
    };
  
-+  nativeBuildInputs = [ setuptools_scm toml ];
-   propagatedBuildInputs = [
--  ] ++ lib.optional (!isPy3k) pathlib2
-+    importlib-metadata
-+  ] ++ lib.optional (pythonOlder "3.4") singledispatch
-     ++ lib.optional (pythonOlder "3.5") typing
-   ;
+   propagatedBuildInputs = [ zope_event ];
  
++  doCheck = false; # Circular deps.
++
+   meta = with stdenv.lib; {
+     description = "Zope.Interface";
+     homepage = "http://zope.org/Products/ZopeInterface";
