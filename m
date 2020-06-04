@@ -1,15 +1,23 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: channel nixos-20.03 not advancing
-Date: Thu, 04 Jun 2020 11:27:59 +0000
-Message-ID: <89460.c638790160@nixpkgs.nixlore.dev>
-In-Reply-To: <89460@nixpkgs.nixlore.dev>
-References: <89460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: updates
+Date: Thu, 04 Jun 2020 11:29:23 +0000
+Message-ID: <89438.rc435183667@nixpkgs.nixlore.dev>
+In-Reply-To: <89438.rc435073713@nixpkgs.nixlore.dev>
+References: <89438@nixpkgs.nixlore.dev> <89438.rc435073713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89460#issuecomment-638790160
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438#discussion_r435183667
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. Classic race condition. :grinning:
+> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+> @@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+> -    sha256 = "0q8m9jf6zgkbhx71myjb7y0gcl5ib3gj6qkl9yvdqpd6vl6fn2ha";
+> +    sha256 = "sha256-vMgawzrrTsrRgtwh400sl7zBSP17nnb4W+u4kkBakng=";
+
+Fixed.
