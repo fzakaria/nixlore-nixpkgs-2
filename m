@@ -1,35 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "josephtheengineer" <joseph@theengineer.life>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: use wrapQtAppsHook
-Date: Fri, 05 Jun 2020 04:20:41 +0000
-Message-ID: <89522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: use wrapQtAppsHook
+Date: Fri, 05 Jun 2020 04:20:42 +0000
+Message-ID: <89522.patch.4eaa5a086344@nixpkgs.nixlore.dev>
+In-Reply-To: <89522@nixpkgs.nixlore.dev>
+References: <89522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89522/commits/4eaa5a086344a435edbd6e2ee698c55605b039e6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking Issue: #65399
-
-###### Motivation for this change
-FreeCAD complains about missing qt package and will not start (Wayland/SwayWM)
-
-###### Things done
-Added wrapQtAppsHook at the top of file and in nativeBuildInputs
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89522
-base-commit: 810f240c2a2bc9962764b507d8c1bb67a183fbb8
+ .../applications/graphics/freecad/default.nix | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index eb087c42ce0e..657caeca8b3d 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, fetchpatch, cmake, ninja, coin3d, xercesc, ode
+-, eigen, qtbase, qttools, qtwebkit, opencascade-occt, gts, hdf5, vtk, medfile
+-, zlib, python3Packages, swig, gfortran, libXmu, soqt, libf2c, libGLU
+-, makeWrapper, pkgconfig, mpi ? null }:
++{ stdenv, mkDerivation, fetchFromGitHub, fetchpatch, cmake, ninja, coin3d,
++xercesc, ode, eigen, qtbase, qttools, qtwebkit, wrapQtAppsHook,
++opencascade-occt, gts, hdf5, vtk, medfile, zlib, python3Packages, swig,
++gfortran, libXmu, soqt, libf2c, libGLU, makeWrapper, pkgconfig, mpi ? null }:
+ 
+ assert mpi != null;
+ 
+@@ -18,8 +18,16 @@ in mkDerivation rec {
+     sha256 = "1phs9a0px5fnzpyx930cz39p5dis0f0yajxzii3c3sazgkzrd55s";
+   };
+ 
+-  nativeBuildInputs = [ cmake ninja pkgconfig pythonPackages.pyside2-tools ];
+-  buildInputs = [ cmake coin3d xercesc ode eigen opencascade-occt gts
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkgconfig
++    pythonPackages.pyside2-tools
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    cmake coin3d xercesc ode eigen opencascade-occt gts
+     zlib swig gfortran soqt libf2c makeWrapper mpi vtk hdf5 medfile
+     libGLU libXmu qtbase qttools qtwebkit
+   ] ++ (with pythonPackages; [
