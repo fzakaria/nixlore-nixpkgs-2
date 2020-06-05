@@ -1,26 +1,38 @@
-From: "jsravn" <jsravn@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
-Date: Fri, 05 Jun 2020 09:19:02 +0000
-Message-ID: <89528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreoffice: explicitly disable unsupported GTK2
+Date: Fri, 05 Jun 2020 09:22:31 +0000
+Message-ID: <89529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528
-X-GitHub-Login: jsravn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89529
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-This flag is available in most other major distros. It is necessary to enable screen sharing on wayland inside of chromium, combined with xlr-desktop-portal-wlr and pipewire.
+###### Motivation for this change
 
-It requires the `rtc_use_pipewire=true` build flag and a dependency on libpipewire02. See https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/chromium as an example.
+libreoffice-still will still try to build support for GTK2 (even if not
+present) and fail now that we no longer provide gtk2 as an input.
 
-**Metadata**
+Fixes #89524
 
-* homepage URL: https://github.com/emersion/xdg-desktop-portal-wlr/wiki/Screencast-Compatibility
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+Still building here, so I haven't had the chance to actually execute it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89528
+GitHub: https://github.com/NixOS/nixpkgs/pull/89529
+base-commit: c9057b3751a604ba009a85acc45dde06c919886e
