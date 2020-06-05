@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.26.2 -> 2.27.0
-Date: Fri, 05 Jun 2020 21:20:52 +0000
-Message-ID: <89355.c639826115@nixpkgs.nixlore.dev>
-In-Reply-To: <89355@nixpkgs.nixlore.dev>
-References: <89355@nixpkgs.nixlore.dev>
+Subject: Re: Typora package (link) broken.
+Date: Fri, 05 Jun 2020 21:23:50 +0000
+Message-ID: <89482.c639827693@nixpkgs.nixlore.dev>
+In-Reply-To: <89482@nixpkgs.nixlore.dev>
+References: <89482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89355#issuecomment-639826115
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89482#issuecomment-639827693
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no consensus at the moment but I think including it in the OP is useful. `meta.changelog` is hidden in the _files changed_ tab and would need to be interpolated manually.
-
-I also like to include it in the commit message for future ease of reference but that is even more of a quirk.
+The version referenced is simply outdated and not available any more from upstream. Switching to the `tar.gz` is no solution, as the contents may change without being visible through the file name, leading to a hash mismatch and breaking the build.
