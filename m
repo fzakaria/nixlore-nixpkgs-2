@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 12.10.8 -> 13.0.4
-Date: Fri, 05 Jun 2020 08:00:44 +0000
-Message-ID: <89480.merged.1591344044@nixpkgs.nixlore.dev>
-In-Reply-To: <89480@nixpkgs.nixlore.dev>
-References: <89480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: use wrapQtAppsHook
+Date: Fri, 05 Jun 2020 08:07:01 +0000
+Message-ID: <89522.merged.1591344421@nixpkgs.nixlore.dev>
+In-Reply-To: <89522@nixpkgs.nixlore.dev>
+References: <89522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89480
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89522
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc7eaae01c1f9137331ef78b359931b6d0ed599c.
+Merged into master as ae2bdf2c1bd49f00595380122afb49a7fd8b3a9e.
