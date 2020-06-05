@@ -1,35 +1,35 @@
-From: "Robert Bartlensky" <robertb@hadean.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustPackages: Fix postPatch phase.
-Date: Fri, 05 Jun 2020 10:00:17 +0000
-Message-ID: <89531.patch.3175169a63c4@nixpkgs.nixlore.dev>
-In-Reply-To: <89531@nixpkgs.nixlore.dev>
-References: <89531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests: transmission is now tested with apparmor
+Date: Fri, 05 Jun 2020 10:02:42 +0000
+Message-ID: <89532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89531/commits/3175169a63c40594fea8b8d49f477cbf4bab5952
-X-GitHub-Login: rbartlensky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89532
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the user's postPatch is simply concatenated to
-`buildRustPackage`'s postPatch, it can lead to an invalid command
-being run unless the user's postPatch contains a `;`.
----
- pkgs/build-support/rust/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index a6b47930c274..792ea8b1594a 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -119,7 +119,8 @@ stdenv.mkDerivation (args // {
-   # After unpacking and applying patches, check that the Cargo.lock matches our
-   # src package. Note that we do this after the patchPhase, because the
-   # patchPhase may create the Cargo.lock if upstream has not shipped one.
--  postPatch = (args.postPatch or "") + stdenv.lib.optionalString validateCargoDeps ''
-+  postPatch = stdenv.lib.optionalString validateCargoDeps ''
-+    ${args.postPatch or ""}
-     cargoDepsLockfile=$NIX_BUILD_TOP/$cargoDepsCopy/Cargo.lock
-     srcLockfile=$NIX_BUILD_TOP/$sourceRoot/Cargo.lock
- 
+Transmission updates have, in the past, broken the service if apparmor is enabled. The attached commit has the Transmission execution test run with apparmor, so it fails if the profile isn't updated.
+
+###### Things done
+
+Added `security.apparmor.enable` to the transmission test.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89532
+base-commit: a4ed97daf0a7d594b01fe5f19a95dc13d427c75d
