@@ -1,22 +1,19 @@
-From: "silviogutierrez" <silviogutierrez@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
-Date: Fri, 05 Jun 2020 15:45:56 +0000
-Message-ID: <89493.c639580795@nixpkgs.nixlore.dev>
-In-Reply-To: <89493@nixpkgs.nixlore.dev>
-References: <89493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawPlugins: init
+Date: Fri, 05 Jun 2020 15:56:20 +0000
+Message-ID: <89547.c639593008@nixpkgs.nixlore.dev>
+In-Reply-To: <89547@nixpkgs.nixlore.dev>
+References: <89547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#issuecomment-639580795
-X-GitHub-Login: silviogutierrez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89547#issuecomment-639593008
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit should be named following our guidelines.
-> 
-> Note a Debian package exists for it.
+@FRidh This has come up a couple of times now, so thanks for doing it!
 
-1. Should I squash all commits (since I have to revise this PR) into a new one with the right formatting? Or should I just rename the PR title?
-2. Since this package doesn't have versioning, is using @jtojnar 's unstable-2020-02-05 the correct version?
-
-Thanks for your help! Still learning.
+Two suggestions:
+- Rename the file to DAW-plugins, to be consistent with the package name.
+ - Include all dssi, ladspa, lxvst and vst plugins, because the DAW's usually support all, or most of these, and a lot of plugins include multiple formats in the same repo.
