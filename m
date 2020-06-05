@@ -1,27 +1,32 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Clean-up for some packages in `haskell-modules/configuration-common.nix`.
-Date: Fri, 05 Jun 2020 13:45:30 +0000
-Message-ID: <89513.rc435931071@nixpkgs.nixlore.dev>
-In-Reply-To: <89513.rc435642022@nixpkgs.nixlore.dev>
-References: <89513@nixpkgs.nixlore.dev> <89513.rc435642022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmag: init at 19.12.3
+Date: Fri, 05 Jun 2020 13:46:17 +0000
+Message-ID: <89543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513#discussion_r435931071
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89543
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -219,16 +219,7 @@ self: super: {
-> [...]
-> -  #   This is due to hnix currently having an upper bound of <0.5 on deriving-compat, works just fine with our current version 0.5.1 though
-> -  # Does not support recent versions of "these".
-> -  # https://github.com/haskell-nix/hnix/issues/514
-> -  hnix =
-> -    generateOptparseApplicativeCompletion "hnix" (
-> -      dontCheck (doJailbreak (super.hnix.override { these = self.these_0_7_6; }))
-> -    );
-> +  hnix = dontCheck (super.hnix);
+ ###### Motivation for this change
+Towards https://github.com/NixOS/nixpkgs/issues/62168
 
-There was an error during the generation of completion.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89543
+base-commit: 47d4cd2c3133b26ca1b1ffe863d80f1576bfa5f5
