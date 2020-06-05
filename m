@@ -1,73 +1,40 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] faust: unstable-2020-03-20 -> unstable-2020-06-08
-Date: Fri, 05 Jun 2020 14:08:54 +0000
-Message-ID: <89545.patch.0e90984ff0c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] artyFX: 1.3 -> unstable-2020-04-28
+Date: Fri, 05 Jun 2020 14:08:55 +0000
+Message-ID: <89545.patch.9cf175fa5eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <89545@nixpkgs.nixlore.dev>
 References: <89545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545/commits/0e90984ff0c0d0e76de3a0917e2fc85cb4d85b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545/commits/9cf175fa5eebfd672170d99641366bc83ad6d32b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faust/faust2.nix     | 8 ++++----
- pkgs/applications/audio/faust/faust2jack.nix | 1 -
- pkgs/top-level/all-packages.nix              | 2 +-
- 3 files changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/artyFX/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index 33df1ce5d4ee..e65414b2bcab 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -20,19 +20,19 @@ with stdenv.lib.strings;
+diff --git a/pkgs/applications/audio/artyFX/default.nix b/pkgs/applications/audio/artyFX/default.nix
+index 0265e0f75ecb..8cf9bec2e3df 100644
+--- a/pkgs/applications/audio/artyFX/default.nix
++++ b/pkgs/applications/audio/artyFX/default.nix
+@@ -2,13 +2,14 @@
  
- let
- 
--  version = "unstable-2020-03-20";
-+  version = "unstable-2020-06-08";
+ stdenv.mkDerivation rec {
+   pname = "artyFX";
+-  version = "1.3";
++  # Fix build with lv2 1.18: https://github.com/openAVproductions/openAV-ArtyFX/pull/41/commits/492587461b50d140455aa3c98d915eb8673bebf0
++  version = "unstable-2020-04-28";
  
    src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faust";
--    rev = "2782088d4485f1c572755f41e7a072b41cb7148a";
--    sha256 = "1l7bi2mq10s5wm8g4cdipg8gndd478x897qv0h7nqi1s2q9nq99p";
-+    rev = "f0037e289987818b65d3f6fb1ad943aaad2a2b28";
-+    sha256 = "0h08902rgx7rhzpng4h1qw8i2nzv50f79vrlbzdk5d35wa4zibh4";
-     fetchSubmodules = true;
+     owner = "openAVproductions";
+     repo = "openAV-ArtyFX";
+-    rev = "release-${version}";
+-    sha256 = "012hcy1mxl7gs2lipfcqp5x0xv1azb9hjrwf0h59yyxnzx96h7c9";
++    rev = "492587461b50d140455aa3c98d915eb8673bebf0";
++    sha256 = "0wwg8ivnpyy0235bapjy4g0ij85zq355jwi6c1nkrac79p4z9ail";
    };
  
-   meta = with stdenv.lib; {
-     homepage = "http://faust.grame.fr/";
--    downloadPage = "https://sourceforge.net/projects/faudiostream/files/";
-+    downloadPage = "https://github.com/grame-cncm/faust/";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ magnetophon pmahoney ];
-diff --git a/pkgs/applications/audio/faust/faust2jack.nix b/pkgs/applications/audio/faust/faust2jack.nix
-index 26478b2bb2e5..370c25ecd749 100644
---- a/pkgs/applications/audio/faust/faust2jack.nix
-+++ b/pkgs/applications/audio/faust/faust2jack.nix
-@@ -12,7 +12,6 @@ faust.wrapWithBuildEnv {
- 
-   scripts = [
-     "faust2jack"
--    "faust2jackinternal"
-     "faust2jackconsole"
-   ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89817e1c9015..d40b54a12829 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25525,7 +25525,7 @@ in
-   faust1 = callPackage ../applications/audio/faust/faust1.nix { };
- 
-   faust2 = callPackage ../applications/audio/faust/faust2.nix {
--    llvm = llvm_9;
-+    llvm = llvm_10;
-   };
- 
-   faust2alqt = callPackage ../applications/audio/faust/faust2alqt.nix { };
+   nativeBuildInputs = [ pkgconfig ];
