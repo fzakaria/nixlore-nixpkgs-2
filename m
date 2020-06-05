@@ -1,17 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
-Date: Fri, 05 Jun 2020 15:16:51 +0000
-Message-ID: <89528.c639558833@nixpkgs.nixlore.dev>
-In-Reply-To: <89528@nixpkgs.nixlore.dev>
-References: <89528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Fri, 05 Jun 2020 15:19:53 +0000
+Message-ID: <89408.rc435991897@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-639558833
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r435991897
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jsravn that would definitely be nice to have :) I actually also noticed this but unfortunately cannot test this easily as I'm not using screen sharing. If you could contribute a PR that would be awesome (but be aware that Chromium does unfortunately take quite some time to compile). Alternatively (but less preferably) we could make the required changes with the next update and test the core functionality (as always) and you could test screen sharing after the new version is available in the binary caches.
+> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +, fetchFromGitHub
+> +, pkgconfig
+> +, autoreconfHook
+> +, curl
+> +, lua
+> +, enableUrls ? false
+> +, disableRegex ? false
+> +#, enableSignatures ? true
 
-Additionally we would need to package `xlr-desktop-portal-wlr` in Nixpkgs to make this work on wlroots based compositors. On Gnome/KDE this might work out-of-the-box, but I don't know what they currently implement/provide.
+
+```suggestion
+# Signature support is broken with openssl 1.1.1: https://github.com/vstakhov/libucl/issues/203
+, enableSignatures ? false
+```
