@@ -1,34 +1,59 @@
-From: "Michael Reilly" <OmnipotentEntity@gmail.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgloader: Use OpenSSL 1.0.2 (incompatible with OpenSSL 1.1)
-Date: Fri, 05 Jun 2020 10:58:00 +0000
-Message-ID: <89533.patch.8cf4cabe2dac@nixpkgs.nixlore.dev>
-In-Reply-To: <89533@nixpkgs.nixlore.dev>
-References: <89533@nixpkgs.nixlore.dev>
+Subject: leo-editor missing run time dependency
+Date: Fri, 05 Jun 2020 11:05:12 +0000
+Message-ID: <89534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89533/commits/8cf4cabe2dac8869a845f351cacc704c716414df
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89534
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/dimitri/pgloader/issues/1081 and https://github.com/dimitri/pgloader/issues/794
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+if you run leo it will give you a warning about missing the meta package. I don't use leo and only tested it in home-manager but a preamble like this should work:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba0bf29fa7b5..edb041154209 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4044,7 +4044,9 @@ in
- 
-   pgformatter = callPackage ../development/tools/pgformatter { };
- 
--  pgloader = callPackage ../development/tools/pgloader { };
-+  pgloader = callPackage ../development/tools/pgloader {
-+    openssl = openssl_1_0_2;
-+  };
- 
-   pigz = callPackage ../tools/compression/pigz { };
- 
+```
+
+let
+
+Meta = buildPythonPackage rec {
+  pname = "Meta";
+  version = "1.0.2";
+
+  src = fetchPypi {
+    pname = "meta";
+    inherit version;
+    sha256 = "0xh69dkvy5x5f9h2qig5i57f45hf78zaqk7g6r4f029c457x5frm";
+  };
+
+  # TODO tests
+  # buildInputs = with python3.pkgs; [ networkx ];
+  checkPhase = "true";
+
+  meta = {
+    description = "Pure Python module containing a framework to manipulate and analyze python abstract syntax trees and bytecode";
+    homepage = http://srossross.github.io/Meta/;
+    license = lib.licenses.bsd;
+  };
+};
+
+in
+```
+
+...and then propagate it into propagatedBuildInputs.
+
+@r-ryantm @leonardoce
+
+p.s.
+
+screenshot: https://gist.github.com/RamKromberg/262f6ab4ac54e504d697c4235f9b65e9
+
+it's on the bottom left textbox stating:
+
+```
+livecode.py: can not import meta
+you can install meta with 'pip install meta'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89534
