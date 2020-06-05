@@ -1,19 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawPlugins: init
-Date: Fri, 05 Jun 2020 15:56:20 +0000
-Message-ID: <89547.c639593008@nixpkgs.nixlore.dev>
-In-Reply-To: <89547@nixpkgs.nixlore.dev>
-References: <89547@nixpkgs.nixlore.dev>
+Subject: Re: cargo-watch broken on master
+Date: Fri, 05 Jun 2020 16:10:07 +0000
+Message-ID: <89541.c639601084@nixpkgs.nixlore.dev>
+In-Reply-To: <89541@nixpkgs.nixlore.dev>
+References: <89541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89547#issuecomment-639593008
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89541#issuecomment-639601084
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh This has come up a couple of times now, so thanks for doing it!
+I can neither reproduce this on `master` (91099c1426d, `/nix/store/3c8fkx0jhy9x017j6icwdjs0bcdwmcbw-cargo-watch-7.3.0`) nor on `release-20.03` (fdfd5ab0544, `/nix/store/f4yw680fjsskfq4y73k1f2cv4zbjm7m9-cargo-watch-7.3.0`).
 
-Two suggestions:
-- Rename the file to DAW-plugins, to be consistent with the package name.
- - Include all dssi, ladspa, lxvst and vst plugins, because the DAW's usually support all, or most of these, and a lot of plugins include multiple formats in the same repo.
+Is the build failing or the application itself in a certain case?
+
+It would help us a lot if you could add more details to the original issue description btw :)
