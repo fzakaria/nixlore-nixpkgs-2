@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Clean-up for some packages in `haskell-modules/configuration-common.nix`.
-Date: Fri, 05 Jun 2020 14:22:42 +0000
-Message-ID: <89513.rc435956080@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2020 14:28:39 +0000
+Message-ID: <89513.rc435959867@nixpkgs.nixlore.dev>
 In-Reply-To: <89513.rc435642022@nixpkgs.nixlore.dev>
 References: <89513@nixpkgs.nixlore.dev> <89513.rc435642022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513#discussion_r435956080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513#discussion_r435959867
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    );
 > +  hnix = dontCheck (super.hnix);
 
-Dropped commit that was rm complettions. Rebased.
+I would be glad when (soon) completions are tested in the upstream CI.
