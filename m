@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rq: fix build on darwin
-Date: Fri, 05 Jun 2020 12:10:49 +0000
-Message-ID: <89527.c639443503@nixpkgs.nixlore.dev>
-In-Reply-To: <89527@nixpkgs.nixlore.dev>
-References: <89527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airwindows: init at unstable-2020-08-24
+Date: Fri, 05 Jun 2020 12:13:20 +0000
+Message-ID: <89084.c639444443@nixpkgs.nixlore.dev>
+In-Reply-To: <89084@nixpkgs.nixlore.dev>
+References: <89084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89527#issuecomment-639443503
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89084#issuecomment-639444443
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rq
+That sounds really good, thank you!
+I'm finishing up some other stuff and then I'll base this package on your branch.
