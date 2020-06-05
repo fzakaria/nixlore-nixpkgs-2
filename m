@@ -1,33 +1,44 @@
-From: "reardencode" <reardencode@users.noreply.github.com>
+From: "Brandon Black" <freedom@reardencode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: Add autoexpunge option to dovecot
-Date: Fri, 05 Jun 2020 19:03:51 +0000
-Message-ID: <89561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: Add autoexpunge option for mailboxes
+Date: Fri, 05 Jun 2020 19:03:52 +0000
+Message-ID: <89561.patch.042a01a8a6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <89561@nixpkgs.nixlore.dev>
+References: <89561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89561/commits/042a01a8a6e2af9f7d71023956c2d9a1f6b3adb6
 X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Autoexpunge can be a handy option for dovecot special mailboxes like Junk and Trash, and it isn't supported by the current service.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89561
-base-commit: 5e60482a1ac0900edb75c85bafa87d0324c7f701
+ nixos/modules/services/mail/dovecot.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index 9fbf0c19752c..cf0c92575e3d 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -127,6 +127,8 @@ let
+       auto = ${toString mailbox.auto}
+   '' + optionalString (mailbox.specialUse != null) ''
+     special_use = \${toString mailbox.specialUse}
++  '' + optionalString (mailbox.autoexpunge != null) ''
++    autoexpunge = ${toString mailbox.autoexpunge}
+   '' + "}";
+ 
+   mailboxes = { ... }: {
+@@ -142,6 +144,12 @@ let
+         example = "subscribe";
+         description = "Whether to automatically create or create and subscribe to the mailbox or not.";
+       };
++      autoexpunge = mkOption {
++        type = types.nullOr (types.strMatching ''[0-9]+([wdhms]|weeks|days|hours|mins|secs)'');
++        default = null;
++        example = "30d";
++        description = "When to automatically expunge messages from this mailbox. Processed on disconnect.";
++      };
+       specialUse = mkOption {
+         type = types.nullOr (types.enum [ "All" "Archive" "Drafts" "Flagged" "Junk" "Sent" "Trash" ]);
+         default = null;
