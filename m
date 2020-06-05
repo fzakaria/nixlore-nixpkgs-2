@@ -1,15 +1,15 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "alexbiehl" <alexbiehl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: add libstdc++ and libgcc_s permissions to apparmor profile
-Date: Fri, 05 Jun 2020 10:03:11 +0000
-Message-ID: <89530.c639382538@nixpkgs.nixlore.dev>
-In-Reply-To: <89530@nixpkgs.nixlore.dev>
-References: <89530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.skein: init at 0.8.0
+Date: Fri, 05 Jun 2020 10:20:20 +0000
+Message-ID: <89099.c639390716@nixpkgs.nixlore.dev>
+In-Reply-To: <89099@nixpkgs.nixlore.dev>
+References: <89099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89530#issuecomment-639382538
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89099#issuecomment-639390716
+X-GitHub-Login: alexbiehl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, simply adding `security.apparmor.enabled` makes the test fail. I just opened a different PR for that in https://github.com/NixOS/nixpkgs/pull/89532
+Thank you for your suggestions @jonringer! All of them applied!
