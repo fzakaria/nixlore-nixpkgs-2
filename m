@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing desktop file for ranger
-Date: Fri, 05 Jun 2020 09:11:22 +0000
-Message-ID: <89432.c639358499@nixpkgs.nixlore.dev>
-In-Reply-To: <89432@nixpkgs.nixlore.dev>
-References: <89432@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice build failure on master
+Date: Fri, 05 Jun 2020 09:13:27 +0000
+Message-ID: <89524.c639359447@nixpkgs.nixlore.dev>
+In-Reply-To: <89524@nixpkgs.nixlore.dev>
+References: <89524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89432#issuecomment-639358499
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89524#issuecomment-639359447
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dmarcoux, did you install ranger using home-manager? I'm not sure that links anything under `/run/current-system`. Check your `~/.nix-profile` for the desktop files maybe?
+My bad. I'll fix that now.
