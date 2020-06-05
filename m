@@ -1,64 +1,109 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Thenmozhi Ali" <thenmozhi@alsejk.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mat2: init at 0.11.0
-Date: Fri, 05 Jun 2020 03:08:25 +0000
-Message-ID: <89521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mat2: init at 0.11.0
+Date: Fri, 05 Jun 2020 03:08:26 +0000
+Message-ID: <89521.patch.b0b1d81a67f4@nixpkgs.nixlore.dev>
+In-Reply-To: <89521@nixpkgs.nixlore.dev>
+References: <89521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89521/commits/b0b1d81a67f4a8abe5f6f0aa210f4de6370e44dd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds `mat2`, a program designed to remove metadata information from a variety of file types. This can be useful for not accidentally revealing personal information when sending files. Below are supported file formats:
-- epub
-- pdf
-- ncx (epub table of contents format)
-- tar
-- zip
-- mpeg
-- wav
-- gif
-- jpeg
-- png
-- svg
-- tiff
-- bitmap
-- portable pixmap
-- css
-- html
-- plaintext
-- mp4
-- avi
-
-Upstream is at: https://0xacab.org/jvoisin/mat2/
-
-Added myself as maintainer as well. This is my first package, so if there are any issues with this PR please let me know and I will do my best to correct them. Package was tested on all file types except for:
-- ncx
-- tiff
-- bitmap
-- portable pixmap
-
-as I do not have natural versions of these with metadata. Some epub files failed while testing, but I beleive this is due to issues upstream, since the software is officially still in beta.
-
-`doCheck = false` was set, as there was an issue with internal library detection during the check phase. If there is a known solution to this, please let me know.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89521
-base-commit: 810f240c2a2bc9962764b507d8c1bb67a183fbb8
+ maintainers/maintainer-list.nix      | 10 ++++++
+ pkgs/tools/graphics/mat2/default.nix | 48 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 3 files changed, 60 insertions(+)
+ create mode 100644 pkgs/tools/graphics/mat2/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 97123feaafc9..82e43df6d031 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1694,6 +1694,16 @@
+     githubId = 4331004;
+     name = "Naoya Hatta";
+   };
++  Dallos = {
++    name = "Thenmozhi";
++    email = "thenmozhi@alsejk.ch";
++    github = "Dallos";
++    githubId = 11308100;
++    keys = [{
++      longkeyid = "rsa4096/0x3D03C78B39D5CC8A";
++      fingerprint = "A1F0 EA2E 3256 DBC5 9B2B  6A13 3D03 C78B 39D5 CC8A";
++    }];
++  };
+   DamienCassou = {
+     email = "damien@cassou.me";
+     github = "DamienCassou";
+diff --git a/pkgs/tools/graphics/mat2/default.nix b/pkgs/tools/graphics/mat2/default.nix
+new file mode 100644
+index 000000000000..1251e9df5d6b
+--- /dev/null
++++ b/pkgs/tools/graphics/mat2/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv
++, poppler_gi
++, gdk_pixbuf
++, librsvg
++, ffmpeg
++, exiftool
++, python3
++, gobject-introspection
++, wrapGAppsHook
++}:
++
++let
++  inherit (python3.pkgs) mutagen pygobject3 pycairo buildPythonApplication fetchPypi;
++in buildPythonApplication rec {
++  pname = "mat2";
++  version = "0.11.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "beb99965eb41ebe022b6abed941aa0d23882e26b4b4b48f94295911a637f90ff";
++  };
++
++  # avoids AttributeError: module 'libmat2.archive' has no attribute 'ZipParser'
++  doCheck = false;
++
++  nativeBuildInputs = [ wrapGAppsHook ];
++  propagatedBuildInputs = [
++    mutagen
++    pycairo
++    pygobject3
++    librsvg
++    ffmpeg
++    exiftool
++    gobject-introspection
++    poppler_gi
++    gdk_pixbuf
++  ];
++
++  meta = {
++    description = "metadata removal tool supporting a wide range of commonly used file formats";
++    homepage = "https://0xacab.org/jvoisin/mat2";
++    license = stdenv.lib.licenses.gpl3;
++    platforms = python3.meta.platforms;
++    maintainers = with stdenv.lib.maintainers; [ Dallos ];
++  };
++}
++
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7f5bd5485b3..8aa0f13dacc3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2034,6 +2034,8 @@ in
+ 
+   massren = callPackage ../tools/misc/massren { };
+ 
++  mat2 = callPackage ../tools/graphics/mat2 { };
++
+   medusa = callPackage ../tools/security/medusa { };
+ 
+   megasync = libsForQt5.callPackage ../applications/misc/megasync { };
