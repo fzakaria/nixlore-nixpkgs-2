@@ -1,30 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `buildRustPackage` needs improving or replacing - abuse of fixed-output derivations, etc.
-Date: Fri, 05 Jun 2020 19:19:45 +0000
-Message-ID: <89563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: Add support for mod_opusfile
+Date: Fri, 05 Jun 2020 19:26:19 +0000
+Message-ID: <89556.rc436120678@nixpkgs.nixlore.dev>
+In-Reply-To: <89556.rc436102627@nixpkgs.nixlore.dev>
+References: <89556@nixpkgs.nixlore.dev> <89556.rc436102627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89563
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89556#discussion_r436120678
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current issues with `rustPlatform.buildRustPackage`:
+> diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+> @@ -114,7 +112,8 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  NIX_CFLAGS_COMPILE = "-Wno-error";
+> +  NIX_CFLAGS_COMPILE = "-Wno-error"
+> +    + lib.optionalString (lib.elem libopus buildInputs) " -I${lib.getDev libopus}/include/opus";
 
-* Abuses fixed-output derivations: https://github.com/NixOS/nix/issues/2270
-* Should `cargo test` always run against debug, or the value of `buildType`
-
-Candidates:
-
-* `buildRustCrate` with https://github.com/kolloch/crate2nix
-* https://github.com/nmattia/naersk
-* https://github.com/edolstra/import-cargo
-  * POC & needs flakes atm
-
----
-
-Comment below changes/additions that can be made to this issue, or edit this issue directly
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/89563
+Weird, you are right. I force-pushed that change away
