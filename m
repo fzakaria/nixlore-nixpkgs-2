@@ -1,38 +1,46 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Michael Lingelbach" <m.j.lbach@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyxdg: fix call to missing class field Type
-Date: Fri, 05 Jun 2020 22:52:34 +0000
-Message-ID: <89570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyxdg: fix missing class field Type
+Date: Fri, 05 Jun 2020 22:52:35 +0000
+Message-ID: <89570.patch.1968f115b5b5@nixpkgs.nixlore.dev>
+In-Reply-To: <89570@nixpkgs.nixlore.dev>
+References: <89570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89570/commits/1968f115b5b52e95fc1e45ac007894bae6ec6ff0
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #88593
-
-I've submitted this upstream at pyxdg here: https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5
-
-To test:
-```
-nix-shell -p -I nixpkgs=$NIXPKGS "python3.withPackages (ps: with ps; [ pyxdg ])" --command "python -c 'from xdg.Menu import parse;parse()'"
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #88593 by replacing call to missing Type field with getType()
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89570
-base-commit: 8c09d1bb9338160a51cc044d53078898c4651b22
+ pkgs/development/python-modules/pyxdg/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+index a5cb694b4c15..65cb4389583c 100644
+--- a/pkgs/development/python-modules/pyxdg/default.nix
++++ b/pkgs/development/python-modules/pyxdg/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,6 +16,14 @@ buildPythonPackage rec {
+   # error: invalid command 'test'
+   doCheck = false;
+ 
++  patches = [ 
++    # see: https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5 
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/xdg/pyxdg/-/commit/78405aaa34463db2c6f33ca28ae2293dd3bb1e91.patch";
++      sha256 = "17cjax546rkqv5kvwczjqjdd6vmlvcxjanz0296dlfq23j2wbx63";
++    })
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = "http://freedesktop.org/wiki/Software/pyxdg";
+     description = "Contains implementations of freedesktop.org standards";
