@@ -1,38 +1,43 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libreoffice: explicitly disable unsupported GTK2
-Date: Fri, 05 Jun 2020 09:22:31 +0000
-Message-ID: <89529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libreoffice: explicitly disable GTK2 which we no longer support
+Date: Fri, 05 Jun 2020 09:22:32 +0000
+Message-ID: <89529.patch.e744c14c19e1@nixpkgs.nixlore.dev>
+In-Reply-To: <89529@nixpkgs.nixlore.dev>
+References: <89529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89529/commits/e744c14c19e122e54d6da4380455d75c54c52288
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libreoffice-still will still try to build support for GTK2 (even if not
-present) and fail now that we no longer provide gtk2 as an input.
-
-Fixes #89524
-
-Still building here, so I haven't had the chance to actually execute it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89529
-base-commit: c9057b3751a604ba009a85acc45dde06c919886e
+ pkgs/applications/office/libreoffice/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 1fefb46692d7..2282da3fb1d8 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -96,9 +96,9 @@ in (mkDrv rec {
+   # are in multiple directories due to each having their own derivation.
+   postPatch = let
+     inc = e: path:
+-      "${e.dev}/include/KF5/${path}";
++      "${lib.getDev e}/include/KF5/${path}";
+     libs = list:
+-      lib.concatMapStringsSep " " (e: "-L${e.out}/lib") list;
++      lib.concatMapStringsSep " " (e: "-L${lib.getLib e}/lib") list;
+   in ''
+     substituteInPlace shell/source/unix/exec/shellexec.cxx \
+       --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
+@@ -377,7 +377,7 @@ in (mkDrv rec {
+     "--enable-kf5"
+     "--enable-qt5"
+     "--enable-gtk3-kde5"
+-  ];
++  ] ++ lib.optional (variant == "still") "--disable-gtk"; # disables GTK2, GTK3 is still there
+ 
+   checkPhase = ''
+     make unitcheck
