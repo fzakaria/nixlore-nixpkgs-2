@@ -1,105 +1,50 @@
 From: "Patryk Wychowaniec" <wychowaniec.patryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lxd: Add proper support for `nftables`
-Date: Fri, 05 Jun 2020 13:23:11 +0000
-Message-ID: <89540.patch.72e80cdc54f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lxcfs: Wrap `lxc.mount.hook`, so that it detects the `mount` command
+Date: Fri, 05 Jun 2020 13:23:12 +0000
+Message-ID: <89540.patch.4dee97c43e72@nixpkgs.nixlore.dev>
 In-Reply-To: <89540@nixpkgs.nixlore.dev>
 References: <89540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89540/commits/72e80cdc54f33889d4bf7b38fa58bd2d459d14e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89540/commits/4dee97c43e72daee80e1c6b61e402c7cad6ac689
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/lxd.nix |  5 ++---
- pkgs/tools/admin/lxd/default.nix     | 26 ++++++++++++++++++--------
- 2 files changed, 20 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/lxcfs/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index 53b89a9f55b1..f526324e0a02 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -15,7 +15,6 @@ in
-   ###### interface
+diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
+index 68d05f0be65d..4011b3885625 100644
+--- a/pkgs/os-specific/linux/lxcfs/default.nix
++++ b/pkgs/os-specific/linux/lxcfs/default.nix
+@@ -1,4 +1,5 @@
+ { config, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, help2man, fuse
++, utillinux, makeWrapper
+ , enableDebugBuild ? config.lxcfs.enableDebugBuild or false }:
  
-   options = {
--
-     virtualisation.lxd = {
-       enable = mkOption {
-         type = types.bool;
-@@ -30,7 +29,7 @@ in
+ with stdenv.lib;
+@@ -13,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
  
-       package = mkOption {
-         type = types.package;
--        default = pkgs.lxd;
-+        default = pkgs.lxd.override { nftablesSupport = config.networking.nftables.enable; };
-         defaultText = "pkgs.lxd";
-         description = ''
-           The LXD package to use.
-@@ -65,6 +64,7 @@ in
-           with nixos.
-         '';
-       };
+   nativeBuildInputs = [ pkgconfig help2man autoreconfHook ];
+-  buildInputs = [ fuse ];
++  buildInputs = [ fuse makeWrapper ];
+ 
+   preConfigure = stdenv.lib.optionalString enableDebugBuild ''
+     sed -i 's,#AM_CFLAGS += -DDEBUG,AM_CFLAGS += -DDEBUG,' Makefile.am
+@@ -27,6 +28,12 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "SYSTEMD_UNIT_DIR=\${out}/lib/systemd" ];
+ 
++  postInstall = ''
++    # `mount` hook requires access to the `mount` command from `utillinux`:
++    wrapProgram "$out/share/lxcfs/lxc.mount.hook" \
++      --prefix PATH : "${utillinux}/bin"
++  '';
 +
-       recommendedSysctlSettings = mkOption {
-         type = types.bool;
-         default = false;
-@@ -83,7 +83,6 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable {
--
-     environment.systemPackages = [ cfg.package ];
- 
-     security.apparmor = {
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index f270576e684a..9da7e76657db 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -1,13 +1,21 @@
- { stdenv, hwdata, pkgconfig, lxc, buildGoPackage, fetchurl
- , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq
--, squashfsTools, iproute, iptables, ebtables, libcap, libco-canonical, dqlite
--, raft-canonical, sqlite-replication, udev
-+, squashfsTools, iproute, iptables, ebtables, iptables-nftables-compat, libcap
-+, libco-canonical, dqlite, raft-canonical, sqlite-replication, udev
- , writeShellScriptBin, apparmor-profiles, apparmor-parser
- , criu
- , bash
- , installShellFiles
-+, nftablesSupport ? false
- }:
- 
-+let
-+  networkPkgs = if nftablesSupport then
-+    [ iptables-nftables-compat ]
-+  else
-+    [ iptables ebtables ];
-+
-+in
- buildGoPackage rec {
-   pname = "lxd";
-   version = "4.1";
-@@ -38,12 +46,14 @@ buildGoPackage rec {
-     # test binaries, code generation
-     rm $out/bin/{deps,macaroon-identity,generate}
- 
--    wrapProgram $out/bin/lxd --prefix PATH : ${stdenv.lib.makeBinPath [
--      acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute iptables ebtables bash criu
--      (writeShellScriptBin "apparmor_parser" ''
--        exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
--      '')
--    ]}
-+    wrapProgram $out/bin/lxd --prefix PATH : ${stdenv.lib.makeBinPath (
-+      networkPkgs
-+      ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute bash criu ]
-+      ++ [ (writeShellScriptBin "apparmor_parser" ''
-+             exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
-+           '') ]
-+      )
-+    }
- 
-     installShellCompletion --bash go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-   '';
+   postFixup = ''
+     # liblxcfs.so is reloaded with dlopen()
+     patchelf --set-rpath "$(patchelf --print-rpath "$out/bin/lxcfs"):$out/lib" "$out/bin/lxcfs"
