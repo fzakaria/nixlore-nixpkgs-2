@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fritzing: Use wrapQtAppsHook
-Date: Fri, 05 Jun 2020 06:34:06 +0000
-Message-ID: <89117.c639287588@nixpkgs.nixlore.dev>
-In-Reply-To: <89117@nixpkgs.nixlore.dev>
-References: <89117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Fri, 05 Jun 2020 06:49:13 +0000
+Message-ID: <89493.rc435721824@nixpkgs.nixlore.dev>
+In-Reply-To: <89493.patch.0bdbba1beedb@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev> <89493.patch.0bdbba1beedb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89117#issuecomment-639287588
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#discussion_r435721824
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the build working with commit 8a766883fe0061ef60e5f0b70a95844957ec777 on pkgs/development/libraries/git2/default.nix (libgit2 0.28.4)! 
+> diff --git a/pkgs/tools/networking/wait-for-it/default.nix b/pkgs/tools/networking/wait-for-it/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "vishnubob";
+> +    repo = "wait-for-it";
+> +    rev = "c096cface5fbd9f2d6b037391dfecae6fde1362e";
+> +    sha256 = "1k1il4bk8l2jmfrrcklznc8nbm69qrjgxm20l02k01vhv2m2jc85";
+> +  };
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./wait-for-it.sh $out/bin
 
-Should we package version 0.28.4 of git2?
+please remove the extension, executables in `/bin` should not have an extension
