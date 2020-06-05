@@ -1,49 +1,30 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.apache-airflow: disable for python 3.8
-Date: Fri, 05 Jun 2020 01:20:03 +0000
-Message-ID: <89519.patch.ce4b1a310335@nixpkgs.nixlore.dev>
-In-Reply-To: <89519@nixpkgs.nixlore.dev>
-References: <89519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Clean-up for some packages in `haskell-modules/configuration-common.nix`.
+Date: Fri, 05 Jun 2020 01:28:24 +0000
+Message-ID: <89513.rc435642022@nixpkgs.nixlore.dev>
+In-Reply-To: <89513.patch.e12399c72bc3@nixpkgs.nixlore.dev>
+References: <89513@nixpkgs.nixlore.dev> <89513.patch.e12399c72bc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89519/commits/ce4b1a31033599764a21fdbbaefe1aaffa7325c3
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513#discussion_r435642022
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apache-airflow/default.nix            | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -219,16 +219,7 @@ self: super: {
+> [...]
+> -  #   This is due to hnix currently having an upper bound of <0.5 on deriving-compat, works just fine with our current version 0.5.1 though
+> -  # Does not support recent versions of "these".
+> -  # https://github.com/haskell-nix/hnix/issues/514
+> -  hnix =
+> -    generateOptparseApplicativeCompletion "hnix" (
+> -      dontCheck (doJailbreak (super.hnix.override { these = self.these_0_7_6; }))
+> -    );
+> +  hnix = dontCheck (super.hnix);
 
-diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-index 706648f56a31..f8ef6b9492a3 100644
---- a/pkgs/development/python-modules/apache-airflow/default.nix
-+++ b/pkgs/development/python-modules/apache-airflow/default.nix
-@@ -52,13 +52,16 @@
- , typing
- , nose
- , python
--, isPy3k
-+, pythonOlder
-+, pythonAtLeast
- }:
- 
- buildPythonPackage rec {
-   pname = "apache-airflow";
-   version = "1.10.5";
--  disabled = (!isPy3k);
-+  # Upstream does not yet support python 3.8
-+  # https://github.com/apache/airflow/issues/8674
-+  disabled = pythonOlder "3.5" || pythonAtLeast "3.8";
- 
-   src = fetchFromGitHub rec {
-     owner = "apache";
-@@ -189,6 +192,6 @@ buildPythonPackage rec {
-     description = "Programmatically author, schedule and monitor data pipelines";
-     homepage = "http://airflow.apache.org/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ costrouc ingenieroariel ];
-+    maintainers = with maintainers; [ bhipple costrouc ingenieroariel ];
-   };
- }
+Could you do two things here:
+
+- Remove `hnix` from the broken packages section in the `pkgs/development/haskell-modules/configuration-hackage2nix.yaml`, since it is building now.
+- Add a comment here why `dontCheck` is needed (if it makes sense).
