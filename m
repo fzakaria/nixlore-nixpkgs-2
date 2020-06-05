@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
-Date: Fri, 05 Jun 2020 15:26:50 +0000
-Message-ID: <89171.c639564502@nixpkgs.nixlore.dev>
-In-Reply-To: <89171@nixpkgs.nixlore.dev>
-References: <89171@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Fri, 05 Jun 2020 15:32:15 +0000
+Message-ID: <89528.c639567475@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#issuecomment-639564502
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-639567475
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build uhhyou.lv2
+@primeos https://github.com/NixOS/nixpkgs/pull/83485#event-3411162020 was just merged w/ `xlr-desktop-portal-wlr`. I'll try building chromium w/ the flag - as you say it takes a while, so I can leave it overnight and give it a shot.
