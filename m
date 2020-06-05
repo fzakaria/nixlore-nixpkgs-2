@@ -1,27 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Clean-up for some packages in `haskell-modules/configuration-common.nix`.
-Date: Fri, 05 Jun 2020 14:28:39 +0000
-Message-ID: <89513.rc435959867@nixpkgs.nixlore.dev>
-In-Reply-To: <89513.rc435642022@nixpkgs.nixlore.dev>
-References: <89513@nixpkgs.nixlore.dev> <89513.rc435642022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Minimal: disable optimizations
+Date: Fri, 05 Jun 2020 14:32:22 +0000
+Message-ID: <89489.merged.1591367542@nixpkgs.nixlore.dev>
+In-Reply-To: <89489@nixpkgs.nixlore.dev>
+References: <89489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89513#discussion_r435959867
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89489
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -219,16 +219,7 @@ self: super: {
-> [...]
-> -  #   This is due to hnix currently having an upper bound of <0.5 on deriving-compat, works just fine with our current version 0.5.1 though
-> -  # Does not support recent versions of "these".
-> -  # https://github.com/haskell-nix/hnix/issues/514
-> -  hnix =
-> -    generateOptparseApplicativeCompletion "hnix" (
-> -      dontCheck (doJailbreak (super.hnix.override { these = self.these_0_7_6; }))
-> -    );
-> +  hnix = dontCheck (super.hnix);
-
-I would be glad when (soon) completions are tested in the upstream CI.
+Merged into staging as 4f52dfed5ea2eb6f1a06d6e40c6ff36173670a8e.
