@@ -1,19 +1,17 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/security/acme: Issuing multiple certificates fails due to wrong file permissions
-Date: Fri, 05 Jun 2020 15:01:54 +0000
-Message-ID: <89502.c639550484@nixpkgs.nixlore.dev>
-In-Reply-To: <89502@nixpkgs.nixlore.dev>
-References: <89502@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Fri, 05 Jun 2020 15:16:51 +0000
+Message-ID: <89528.c639558833@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89502#issuecomment-639550484
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-639558833
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a great point! This is definitely something that we should address.
+@jsravn that would definitely be nice to have :) I actually also noticed this but unfortunately cannot test this easily as I'm not using screen sharing. If you could contribute a PR that would be awesome (but be aware that Chromium does unfortunately take quite some time to compile). Alternatively (but less preferably) we could make the required changes with the next update and test the core functionality (as always) and you could test screen sharing after the new version is available in the binary caches.
 
-I guess an easy way to solve this is to only force an acme user, and allow any group to be used. It will require some testing but I believe Systemd user/group arguments are not dependent on each other such that the user doesn't need to be a member of the configured group.
-
-This way no matter which cert service creates the account folder both will have access to it, and the certs can only be read by their respective group members, solving the problem you just explained.
+Additionally we would need to package `xlr-desktop-portal-wlr` in Nixpkgs to make this work on wlroots based compositors. On Gnome/KDE this might work out-of-the-box, but I don't know what they currently implement/provide.
