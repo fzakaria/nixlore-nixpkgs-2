@@ -1,39 +1,105 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <wychowaniec.patryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix `lxd`, so that it works with `lxcfs`
-Date: Fri, 05 Jun 2020 13:23:10 +0000
-Message-ID: <89540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lxd: Add proper support for `nftables`
+Date: Fri, 05 Jun 2020 13:23:11 +0000
+Message-ID: <89540.patch.72e80cdc54f3@nixpkgs.nixlore.dev>
+In-Reply-To: <89540@nixpkgs.nixlore.dev>
+References: <89540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89540/commits/72e80cdc54f33889d4bf7b38fa58bd2d459d14e6
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, because of two separate bugs, `lxd` doesn't detect `lxcfs` _at all_.
-
-It means that when you set a limit (e.g. `lxc config set test limits.cpu 1`), it does get enforced, but the container still sees all the resources from the host machine (e.g. if you run `lxc exec test htop`, you'll see all the cores).
-
-It's a minor thing, but a bit annoying one - especially since many applications adjust their behavior to stuff from `/proc`, expecting it to reflect the actual state of affairs.
-
-Seizing the day, I've also changed `lxd` to properly support `nftables` - thanks to this, it doesn't unnecessarily depend on `iptables` when `config.networking.nftables.enable` is enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89540
-base-commit: 2f79f25963e77677c6d29614a7022dc1d4fb39db
+ nixos/modules/virtualisation/lxd.nix |  5 ++---
+ pkgs/tools/admin/lxd/default.nix     | 26 ++++++++++++++++++--------
+ 2 files changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 53b89a9f55b1..f526324e0a02 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -15,7 +15,6 @@ in
+   ###### interface
+ 
+   options = {
+-
+     virtualisation.lxd = {
+       enable = mkOption {
+         type = types.bool;
+@@ -30,7 +29,7 @@ in
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.lxd;
++        default = pkgs.lxd.override { nftablesSupport = config.networking.nftables.enable; };
+         defaultText = "pkgs.lxd";
+         description = ''
+           The LXD package to use.
+@@ -65,6 +64,7 @@ in
+           with nixos.
+         '';
+       };
++
+       recommendedSysctlSettings = mkOption {
+         type = types.bool;
+         default = false;
+@@ -83,7 +83,6 @@ in
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-
+     environment.systemPackages = [ cfg.package ];
+ 
+     security.apparmor = {
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index f270576e684a..9da7e76657db 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -1,13 +1,21 @@
+ { stdenv, hwdata, pkgconfig, lxc, buildGoPackage, fetchurl
+ , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq
+-, squashfsTools, iproute, iptables, ebtables, libcap, libco-canonical, dqlite
+-, raft-canonical, sqlite-replication, udev
++, squashfsTools, iproute, iptables, ebtables, iptables-nftables-compat, libcap
++, libco-canonical, dqlite, raft-canonical, sqlite-replication, udev
+ , writeShellScriptBin, apparmor-profiles, apparmor-parser
+ , criu
+ , bash
+ , installShellFiles
++, nftablesSupport ? false
+ }:
+ 
++let
++  networkPkgs = if nftablesSupport then
++    [ iptables-nftables-compat ]
++  else
++    [ iptables ebtables ];
++
++in
+ buildGoPackage rec {
+   pname = "lxd";
+   version = "4.1";
+@@ -38,12 +46,14 @@ buildGoPackage rec {
+     # test binaries, code generation
+     rm $out/bin/{deps,macaroon-identity,generate}
+ 
+-    wrapProgram $out/bin/lxd --prefix PATH : ${stdenv.lib.makeBinPath [
+-      acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute iptables ebtables bash criu
+-      (writeShellScriptBin "apparmor_parser" ''
+-        exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
+-      '')
+-    ]}
++    wrapProgram $out/bin/lxd --prefix PATH : ${stdenv.lib.makeBinPath (
++      networkPkgs
++      ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute bash criu ]
++      ++ [ (writeShellScriptBin "apparmor_parser" ''
++             exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
++           '') ]
++      )
++    }
+ 
+     installShellCompletion --bash go/src/github.com/lxc/lxd/scripts/bash/lxd-client
+   '';
