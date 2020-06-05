@@ -1,15 +1,36 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "rbartlensky" <rbartlensky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: add libstdc++ and libgcc_s permissions to apparmor profile
-Date: Fri, 05 Jun 2020 09:52:47 +0000
-Message-ID: <89530.c639377888@nixpkgs.nixlore.dev>
-In-Reply-To: <89530@nixpkgs.nixlore.dev>
-References: <89530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackages: Fix postPatch phase.
+Date: Fri, 05 Jun 2020 10:00:16 +0000
+Message-ID: <89531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89530#issuecomment-639377888
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89531
+X-GitHub-Login: rbartlensky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, I wonder if it would be interesting to change at least the transmission test to have apparmor enabled, since IIRC this is the second time an update breaks because of missing apparmor profile updates for me.
+Since the user's postPatch is simply concatenated to
+`buildRustPackage`'s postPatch, it can lead to an invalid command
+being run unless the user's postPatch contains a `;`. Hopefully this
+patch fixes the issue.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89531
+base-commit: 3d3f22e7bee920b8b3f0e67b3619e932b37fe986
