@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] input-utils: Fix cross-compilation
-Date: Fri, 05 Jun 2020 22:55:37 +0000
-Message-ID: <89571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] input-utils: Fix cross-compilation
+Date: Fri, 05 Jun 2020 22:55:38 +0000
+Message-ID: <89571.patch.68096cab7f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <89571@nixpkgs.nixlore.dev>
+References: <89571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89571/commits/68096cab7f9af8c7b644a98c2ea39110c129188c
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,20 @@ We actually don't need to `strip` using `install`. Stripping is already
 part of the fixup. This ends up being a fix we can apply universally,
 but works around an issue where `install` doesn't know about the
 prefixed `strip` binary.
-
-###### Motivation for this change
-
-I completely forgot that this trivial fix is needed for https://github.com/NixOS/mobile-nixos/pull/155 to compile successfully.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] Mobile NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89571
-base-commit: 98ddb40d177187a787618a9c159bb3f1a9dda36e
+ pkgs/os-specific/linux/input-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/input-utils/default.nix b/pkgs/os-specific/linux/input-utils/default.nix
+index 97c7b8b23f2b..0fc2130d102a 100644
+--- a/pkgs/os-specific/linux/input-utils/default.nix
++++ b/pkgs/os-specific/linux/input-utils/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "prefix=$(out)"
+-    "STRIP=-s"
++    "STRIP="
+   ];
+ 
+   meta = with stdenv.lib; {
