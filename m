@@ -1,33 +1,17 @@
-From: "Thenmozhi Ali" <thenmozhi@alsejk.ch>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: updating contact information
-Date: Fri, 05 Jun 2020 03:08:28 +0000
-Message-ID: <89521.patch.6b394089a8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <89521@nixpkgs.nixlore.dev>
-References: <89521@nixpkgs.nixlore.dev>
+Subject: Re: Chromium seems blurry since 81 -> 83 update
+Date: Fri, 05 Jun 2020 03:29:32 +0000
+Message-ID: <89512.c639236817@nixpkgs.nixlore.dev>
+In-Reply-To: <89512@nixpkgs.nixlore.dev>
+References: <89512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89521/commits/6b394089a8f1cead19502bd6d2a768afa49a1401
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-639236817
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Interestingly enough, Chromium 83 adds **Vision Deficiency Emulation**: https://developers.google.com/web/updates/2020/03/devtools
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 82e43df6d031..1e8973247bf0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1695,8 +1695,8 @@
-     name = "Naoya Hatta";
-   };
-   Dallos = {
--    name = "Thenmozhi";
--    email = "thenmozhi@alsejk.ch";
-+    name = "1010";
-+    email = "1010@alsejk.ch";
-     github = "Dallos";
-     githubId = 11308100;
-     keys = [{
+I thought it'd be funny if that were left on in this case, but the blurred-vision effect is significantly more pronounced than what you're experiencing.
