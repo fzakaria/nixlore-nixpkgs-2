@@ -1,43 +1,32 @@
-From: "_" <a@b.co>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manual: Update commit message format
-Date: Fri, 05 Jun 2020 12:22:37 +0000
-Message-ID: <89536.patch.ec3c0eecdc50@nixpkgs.nixlore.dev>
-In-Reply-To: <89536@nixpkgs.nixlore.dev>
-References: <89536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlassian-confluence: 7.5.0 -> 7.5.1
+Date: Fri, 05 Jun 2020 12:39:15 +0000
+Message-ID: <89537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89536/commits/ec3c0eecdc50746555d51961dac3ce5a44318762
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89537
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/contributing/submitting-changes.xml | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://confluence.atlassian.com/doc/issues-resolved-in-7-5-1-1005800342.html
 
-diff --git a/doc/contributing/submitting-changes.xml b/doc/contributing/submitting-changes.xml
-index a88965f5cc60..1a2a6c61b8ca 100644
---- a/doc/contributing/submitting-changes.xml
-+++ b/doc/contributing/submitting-changes.xml
-@@ -59,7 +59,7 @@
-      Format the commit in a following way:
-     </para>
- <programlisting>
--(pkg-name | nixos/&lt;module>): (from -> to | init at version | refactor | etc)
-+	(pkg-name | nixos/&lt;module>): (from -> to | from ->! breaking_update_to | init at version | refactor | etc)
- Additional information.
- </programlisting>
-     <itemizedlist>
-@@ -77,6 +77,11 @@ Additional information.
-           <command>firefox: 54.0.1 -> 55.0</command>
-          </para>
-         </listitem>
-+        <listitem>
-+         <para>
-+          <command>onedrive: 2.3.13 ->! 2.4.2 (Notice the exclamation mark to be used when an update requires user intervention</command>
-+         </para>
-+        </listitem>
-         <listitem>
-          <para>
-           <command>nixos/hydra: add bazBaz option</command>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89537
+base-commit: b00463d40641ea48a8e1dcd954bb3c9511e2e82e
