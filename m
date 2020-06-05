@@ -1,31 +1,37 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tome4: fix error in .desktop file
-Date: Fri, 05 Jun 2020 00:33:30 +0000
-Message-ID: <89517.patch.4cb3c06d44c1@nixpkgs.nixlore.dev>
-In-Reply-To: <89517@nixpkgs.nixlore.dev>
-References: <89517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sed-opal-unlocker: init at 1.0.0
+Date: Fri, 05 Jun 2020 00:48:14 +0000
+Message-ID: <89518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89517/commits/4cb3c06d44c11aacfb12290493c8d5d4e4ac6eb0
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89518
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tome4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
-index 99391f2e3018..59dced9ac67d 100644
---- a/pkgs/games/tome4/default.nix
-+++ b/pkgs/games/tome4/default.nix
-@@ -9,7 +9,7 @@ let
-     name = pname;
-     exec = "@out@/bin/${pname}";
-     icon = pname;
--    terminal = "False";
-+    terminal = "false";
-     comment = "An open-source, single-player, role-playing roguelike game set in the world of Eyal.";
-     type = "Application";
-     categories = "Game;RolePlaying;";
+Add [sed-opal-unlocker](https://github.com/dex6/sed-opal-unlocker), a tiny utility program to unlock self-encrypting drives using the TGC OPAL standard.
+
+I have been using this for around a year now to unlock my laptop drive when resuming from hibernation, using `powerManagement.powerUpCommands`, and it's solid.
+
+I split out the `sedutil-passhasher` script to a passthru derivation as it's only needed once to generate the password hash, and python doesn't need to be in the closure just to unlock a drive.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89518
+base-commit: 42f7db63ff04042ee5c603f998cf6d2acdb2eb4c
