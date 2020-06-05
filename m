@@ -1,17 +1,15 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.3.13 ->! 2.4.2
-Date: Fri, 05 Jun 2020 05:33:40 +0000
-Message-ID: <89198.c639269157@nixpkgs.nixlore.dev>
-In-Reply-To: <89198@nixpkgs.nixlore.dev>
-References: <89198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.14.3 -> 1.14.4
+Date: Fri, 05 Jun 2020 05:34:29 +0000
+Message-ID: <89334.c639269425@nixpkgs.nixlore.dev>
+In-Reply-To: <89334@nixpkgs.nixlore.dev>
+References: <89334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89198#issuecomment-639269157
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89334#issuecomment-639269425
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 2.4.2, also started a new convention, as suggested by @danbst here- https://github.com/NixOS/nixpkgs/pull/83280#issuecomment-603337347 where if user intervention is required then the -> is followed by a bang. 
-
-Please review and approve.
+If it's flaky, can we file a report with the go team and disable it? I think we have lots of other disabled go tests + they passed on upstream so I'm not super concerned about a single test failing.
