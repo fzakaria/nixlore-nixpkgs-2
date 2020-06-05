@@ -1,15 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
-Date: Fri, 05 Jun 2020 21:33:29 +0000
-Message-ID: <89528.c639832867@nixpkgs.nixlore.dev>
-In-Reply-To: <89528@nixpkgs.nixlore.dev>
-References: <89528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manual: Update commit message format
+Date: Fri, 05 Jun 2020 21:48:35 +0000
+Message-ID: <89536.rc436179040@nixpkgs.nixlore.dev>
+In-Reply-To: <89536.patch.ec3c0eecdc50@nixpkgs.nixlore.dev>
+References: <89536@nixpkgs.nixlore.dev> <89536.patch.ec3c0eecdc50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-639832867
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89536#discussion_r436179040
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jsravn how does the situation look like with `google-chrome-*`? Is the flag available there, as in, screensharing with wayland already works there?
+> diff --git a/doc/contributing/submitting-changes.xml b/doc/contributing/submitting-changes.xml
+> @@ -77,6 +77,11 @@ Additional information.
+>            <command>firefox: 54.0.1 -> 55.0</command>
+>           </para>
+>          </listitem>
+> +        <listitem>
+> +         <para>
+> +          <command>onedrive: 2.3.13 ->! 2.4.2 (Notice the exclamation mark to be used when an update requires user intervention</command>
+
+I personally think that this syntax rather weird to read. How about sth like this: `package: 1.0.0 -> 2.0.0 (breaking)` (including further explanation in the release-notes and/or the commit-message)?
+
+Apart from that, I'd suggest to gain more community feedback on this by e.g opening a Discourse thread.
