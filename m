@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
-Date: Fri, 05 Jun 2020 06:51:05 +0000
-Message-ID: <89493.r425036240@nixpkgs.nixlore.dev>
-In-Reply-To: <89493@nixpkgs.nixlore.dev>
-References: <89493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fritzing: Use wrapQtAppsHook
+Date: Fri, 05 Jun 2020 06:55:54 +0000
+Message-ID: <89117.c639295491@nixpkgs.nixlore.dev>
+In-Reply-To: <89117@nixpkgs.nixlore.dev>
+References: <89117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#pullrequestreview-425036240
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89117#issuecomment-639295491
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Commit should be named following our guidelines.
-
-Note a Debian package exists for it.
+@josephtheengineer does this patch fix the build issue with libgit? https://github.com/fritzing/fritzing-app/commit/472951243d70eeb40a53b1f7e16e6eab0588d079.patch
