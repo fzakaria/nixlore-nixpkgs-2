@@ -1,27 +1,40 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Promote allowUnfreePredicate in remediation message
-Date: Fri, 05 Jun 2020 21:17:22 +0000
-Message-ID: <89564.rc436168346@nixpkgs.nixlore.dev>
-In-Reply-To: <89564.patch.f6650152bdf3@nixpkgs.nixlore.dev>
-References: <89564@nixpkgs.nixlore.dev> <89564.patch.f6650152bdf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.py4j: fix extension zip to default of tar.gz
+Date: Fri, 05 Jun 2020 21:28:04 +0000
+Message-ID: <89568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89564#discussion_r436168346
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89568
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -80,14 +80,41 @@ let
-> [...]
-> +            "package-name-to-whitelist"
-> +          ];
-> +        }
-> +
-> +      in configuration.nix to override this.
-> +
-> +      b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-> +        { allowUnfree = true; }
+###### Motivation for this change
+the py4j version of 0.10.9 has been changed extension name to `tar.gz`
+fixes error output
+```
+ curl: (22) The requested URL returned error:             
+ 404                                                      
+ error: cannot download py4j-0.10.9.zip from any mirror   
+```
+- [tar.gz] https://pypi.org/project/py4j/0.10.9/#files
+- [zip] https://pypi.org/project/py4j/0.10.8.1/#files
 
-or by setting the environment-variable `NIXPKGS_ALLOW_UNFREE=1`, which especially useful when unfree packages are required only occasionally with `nix search`, `nix run` or `nix-shell`.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89568
+base-commit: fa29c1002d1cd82eee612e7db8da0acd2f3b8937
