@@ -1,44 +1,32 @@
-From: "Brandon Black" <freedom@reardencode.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: Add autoexpunge option for mailboxes
-Date: Fri, 05 Jun 2020 19:03:52 +0000
-Message-ID: <89561.patch.042a01a8a6e2@nixpkgs.nixlore.dev>
-In-Reply-To: <89561@nixpkgs.nixlore.dev>
-References: <89561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.05.29 -> 2020.06.06
+Date: Fri, 05 Jun 2020 19:07:06 +0000
+Message-ID: <89562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89561/commits/042a01a8a6e2af9f7d71023956c2d9a1f6b3adb6
-X-GitHub-Login: reardencode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89562
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/dovecot.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.06.06
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index 9fbf0c19752c..cf0c92575e3d 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -127,6 +127,8 @@ let
-       auto = ${toString mailbox.auto}
-   '' + optionalString (mailbox.specialUse != null) ''
-     special_use = \${toString mailbox.specialUse}
-+  '' + optionalString (mailbox.autoexpunge != null) ''
-+    autoexpunge = ${toString mailbox.autoexpunge}
-   '' + "}";
- 
-   mailboxes = { ... }: {
-@@ -142,6 +144,12 @@ let
-         example = "subscribe";
-         description = "Whether to automatically create or create and subscribe to the mailbox or not.";
-       };
-+      autoexpunge = mkOption {
-+        type = types.nullOr (types.strMatching ''[0-9]+([wdhms]|weeks|days|hours|mins|secs)'');
-+        default = null;
-+        example = "30d";
-+        description = "When to automatically expunge messages from this mailbox. Processed on disconnect.";
-+      };
-       specialUse = mkOption {
-         type = types.nullOr (types.enum [ "All" "Archive" "Drafts" "Flagged" "Junk" "Sent" "Trash" ]);
-         default = null;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89562
+base-commit: 5e60482a1ac0900edb75c85bafa87d0324c7f701
