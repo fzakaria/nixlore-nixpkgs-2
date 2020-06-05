@@ -1,23 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawPlugins: init
-Date: Fri, 05 Jun 2020 16:13:27 +0000
-Message-ID: <89547.c639603011@nixpkgs.nixlore.dev>
-In-Reply-To: <89547@nixpkgs.nixlore.dev>
-References: <89547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.jsonrpc{client,server}: init at {3.3.6,4.1.3}
+Date: Fri, 05 Jun 2020 16:15:02 +0000
+Message-ID: <89549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89547#issuecomment-639603011
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89549
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rename the file to DAW-plugins, to be consistent with the package name.
+###### Motivation for this change
 
-Done!
+Add new Python packages which are dependencies of the upcoming Electrum 4.0
 
-> Include all dssi, ladspa, lxvst and vst plugins, because the DAW's usually support all, or most of these, and a lot of plugins include multiple formats in the same repo.
+###### Things done
 
-Right. I am going to need help there identifying packages. But, before I make any further changes, I am going to wait a bit for more feedback.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-One could be critical and ask *What makes these libraries (they're just `.so`'s) different that they should be in a separate set?*. Maybe a naming scheme would be sufficient, considering a subset is a bit more of a hassle to override.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89549
+base-commit: fe753a241f233f0e29368a068665b4a6604f12e6
