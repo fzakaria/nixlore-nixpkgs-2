@@ -1,30 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.8 -> 0.2.9
-Date: Sat, 06 Jun 2020 18:46:45 +0000
-Message-ID: <89228.rc436291172@nixpkgs.nixlore.dev>
-In-Reply-To: <89228.rc432877179@nixpkgs.nixlore.dev>
-References: <89228@nixpkgs.nixlore.dev> <89228.rc432877179@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Sat, 06 Jun 2020 18:48:47 +0000
+Message-ID: <89528.c640102665@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89228#discussion_r436291172
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-640102665
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-> @@ -2,23 +2,24 @@
-> [...]
-> +  vendorSha256 = "0qf26g0a2j1mbzlc7xjackww22w9bl1x0iw3q1x6kq7fp8xiwhdn";
->  
->    buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
->  
->    meta = with lib; {
->      description = "Run your GitHub Actions locally";
->      homepage = "https://github.com/nektos/act";
-> +    changelog = "https://github.com/nektos/act/releases/tag/v${version}";
+This might be yet another version incompatibility problem. I propose merging https://github.com/NixOS/nixpkgs/pull/89565 (as it's built with 0.2 everywhere else too), and then see if we can get it to work if the system pipewire also is 0.2.
 
-As some extra context, the `r-ryantm` bot will now link to `meta.changelog` if it exists, like so:
-https://github.com/NixOS/nixpkgs/pull/89682
-
-So please do add these, as it saves reviewer time and is a nice quality-of-life improvement!
+I asked upstream about these problems in https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/240#note_524378 - maybe 0.3 needs to support 0.2 clients for some time until we should switch.
