@@ -1,33 +1,114 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fontforge: 20190801 -> 20200314
-Date: Sat, 06 Jun 2020 02:49:47 +0000
-Message-ID: <89583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fontforge: 20190801 -> 20200314
+Date: Sat, 06 Jun 2020 02:49:48 +0000
+Message-ID: <89583.patch.e9848d11ad03@nixpkgs.nixlore.dev>
+In-Reply-To: <89583@nixpkgs.nixlore.dev>
+References: <89583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89583/commits/e9848d11ad038d4077948f14986496ccb14e11bc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes the failing build.
 
-Fontforge is currently broken on staging. This upgrade seems to fix it. It’s needed by lots of GUI programs because it’s needed to build DejaVu.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Build system changed to cmake.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89583
-base-commit: 9e59980eb55a178ced688ddf3e0e716d303a7a34
+ pkgs/tools/misc/fontforge/default.nix | 31 ++++++++++-----------------
+ pkgs/top-level/all-packages.nix       |  2 +-
+ 2 files changed, 12 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+index 67ab7b2d6917..ed5c242e6241 100644
+--- a/pkgs/tools/misc/fontforge/default.nix
++++ b/pkgs/tools/misc/fontforge/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchurl, lib
+-, autoconf, automake, gnum4, libtool, perl, uthash, pkgconfig, gettext
++, cmake, perl, uthash, pkgconfig, gettext
+ , python, freetype, zlib, glib, libungif, libpng, libjpeg, libtiff, libxml2, cairo, pango
+ , readline, woff2, zeromq, libuninameslist
+ , withSpiro ? false, libspiro
+-, withGTK ? false, gtk2
++, withGTK ? false, gtk3
+ , withPython ? true
+ , withExtras ? true
+ , Carbon ? null, Cocoa ? null
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fontforge";
+-  version = "20190801";
++  version = "20200314";
+ 
+   src = fetchurl {
+-    url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0lh8yx01asbzxm6car5cfi64njh5p4lxc7iv8dldr5rwg357a86r";
++    url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
++    sha256 = "0qf88wd6riycq56d24brybyc93ns74s0nyyavm43zp2kfcihn6fd";
+   };
+ 
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
+@@ -30,41 +30,32 @@ stdenv.mkDerivation rec {
+   # do not use x87's 80-bit arithmetic, rouding errors result in very different font binaries
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isi686 "-msse2 -mfpmath=sse";
+ 
+-  nativeBuildInputs = [ pkgconfig autoconf automake gnum4 libtool perl gettext ];
++  nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [
+     readline uthash woff2 zeromq libuninameslist
+     python freetype zlib glib libungif libpng libjpeg libtiff libxml2
+   ]
+     ++ lib.optionals withSpiro [libspiro]
+-    ++ lib.optionals withGTK [ gtk2 cairo pango ]
++    ++ lib.optionals withGTK [ gtk3 cairo pango ]
+     ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa ];
+ 
+-    configureFlags = [ "--enable-woff2" ]
+-    ++ lib.optionals (!withPython) [ "--disable-python-scripting" "--disable-python-extension" ]
+-    ++ lib.optional withGTK "--enable-gtk2-use"
+-    ++ lib.optional (!withGTK) "--without-x"
+-    ++ lib.optional withExtras "--enable-fontforge-extras";
++  cmakeFlags = [ "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" ]
++    ++ lib.optional (!withSpiro) "-DENABLE_LIBSPIRO=OFF"
++    ++ lib.optional (!withGTK) "-DENABLE_GUI=OFF"
++    ++ lib.optional withExtras "-DENABLE_FONTFORGE_EXTRAS=ON";
+ 
+   # work-around: git isn't really used, but configuration fails without it
+   preConfigure = ''
+     # The way $version propagates to $version of .pe-scripts (https://github.com/dejavu-fonts/dejavu-fonts/blob/358190f/scripts/generate.pe#L19)
+     export SOURCE_DATE_EPOCH=$(date -d ${version} +%s)
+-
+-    export GIT="$(type -P true)"
+-    ./bootstrap --skip-git --force
+   '';
+ 
+-  doCheck = false; # tries to wget some fonts
+-  doInstallCheck = doCheck;
+-
+   postInstall =
+     # get rid of the runtime dependency on python
+     lib.optionalString (!withPython) ''
+       rm -r "$out/share/fontforge/python"
+     '';
+ 
+-  enableParallelBuilding = true;
+-
+   meta = {
+     description = "A font editor";
+     homepage = "http://fontforge.github.io";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37749de497b5..b343c5fabd0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3527,7 +3527,7 @@ in
+   fontforge-gtk = fontforge.override {
+     withSpiro = true;
+     withGTK = true;
+-    gtk2 = gtk2-x11;
++    gtk3 = gtk3-x11;
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   };
+ 
