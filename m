@@ -1,38 +1,35 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add gopls to vim-go binaries
-Date: Sat, 06 Jun 2020 20:19:32 +0000
-Message-ID: <89693.patch.bd78ce97e2b2@nixpkgs.nixlore.dev>
-In-Reply-To: <89693@nixpkgs.nixlore.dev>
-References: <89693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pantalaimon: fix build
+Date: Sat, 06 Jun 2020 20:23:23 +0000
+Message-ID: <89694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89693/commits/bd78ce97e2b2e775b08466d663145dd0d94c4732
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89694
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 73c5690b1927..d9a68b90041e 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -24,6 +24,7 @@
- , gomodifytags, gotags, gotools, go-motion
- , gnused, reftools, gogetdoc, golangci-lint
- , impl, iferr, gocode, gocode-gomod, go-tools
-+, gopls
- 
- # direnv-vim dependencies
- , direnv
-@@ -593,6 +594,7 @@ self: super: {
-       golint
-       golangci-lint
-       gomodifytags
-+      gopls
-       gotags
-       gotools
-       iferr
+pantalaimon does not build on nixos-unstable
+
+Some updates were needed. peewee tests now require psycopg.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89694
+base-commit: e0ece5aebe886d11c9e14f054e0af3cec3a60636
