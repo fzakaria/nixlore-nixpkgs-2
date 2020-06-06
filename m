@@ -1,114 +1,63 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fontforge: 20190801 -> 20200314
-Date: Sat, 06 Jun 2020 02:49:48 +0000
-Message-ID: <89583.patch.e9848d11ad03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fontforge: introduce withGUI option
+Date: Sat, 06 Jun 2020 02:49:49 +0000
+Message-ID: <89583.patch.8a74399de3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <89583@nixpkgs.nixlore.dev>
 References: <89583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89583/commits/e9848d11ad038d4077948f14986496ccb14e11bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89583/commits/8a74399de3c1f78061ba08ddab1606b0a91fc689
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the failing build.
+It was unintuitive that the withGTK option controlled whether a
+fontforge GUI was enabled at all, since fontforge supports multiple
+GUIs (a GTK one and an X11 one -- confusingly the X11 one still
+requires GTK).
 
-Build system changed to cmake.
+With the new withGUI option, it is possible to build the X11 GUI by
+setting withGTK to false and withGUI to true.  I haven't added an
+attribute for this configuration because I expect it to be pretty
+obsure -- my rationale for adding this option was code clarity rather
+than utility.
 ---
- pkgs/tools/misc/fontforge/default.nix | 31 ++++++++++-----------------
- pkgs/top-level/all-packages.nix       |  2 +-
- 2 files changed, 12 insertions(+), 21 deletions(-)
+ pkgs/tools/misc/fontforge/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index 67ab7b2d6917..ed5c242e6241 100644
+index ed5c242e6241..82fd5c8210dd 100644
 --- a/pkgs/tools/misc/fontforge/default.nix
 +++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, fetchurl, lib
--, autoconf, automake, gnum4, libtool, perl, uthash, pkgconfig, gettext
-+, cmake, perl, uthash, pkgconfig, gettext
- , python, freetype, zlib, glib, libungif, libpng, libjpeg, libtiff, libxml2, cairo, pango
+@@ -4,11 +4,14 @@
  , readline, woff2, zeromq, libuninameslist
  , withSpiro ? false, libspiro
--, withGTK ? false, gtk2
-+, withGTK ? false, gtk3
+ , withGTK ? false, gtk3
++, withGUI ? withGTK
  , withPython ? true
  , withExtras ? true
  , Carbon ? null, Cocoa ? null
-@@ -11,11 +11,11 @@
+ }:
  
++assert withGTK -> withGUI;
++
  stdenv.mkDerivation rec {
    pname = "fontforge";
--  version = "20190801";
-+  version = "20200314";
- 
-   src = fetchurl {
--    url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0lh8yx01asbzxm6car5cfi64njh5p4lxc7iv8dldr5rwg357a86r";
-+    url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "0qf88wd6riycq56d24brybyc93ns74s0nyyavm43zp2kfcihn6fd";
-   };
- 
-   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
-@@ -30,41 +30,32 @@ stdenv.mkDerivation rec {
-   # do not use x87's 80-bit arithmetic, rouding errors result in very different font binaries
-   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isi686 "-msse2 -mfpmath=sse";
- 
--  nativeBuildInputs = [ pkgconfig autoconf automake gnum4 libtool perl gettext ];
-+  nativeBuildInputs = [ pkgconfig cmake ];
-   buildInputs = [
-     readline uthash woff2 zeromq libuninameslist
+   version = "20200314";
+@@ -36,12 +39,13 @@ stdenv.mkDerivation rec {
      python freetype zlib glib libungif libpng libjpeg libtiff libxml2
    ]
      ++ lib.optionals withSpiro [libspiro]
--    ++ lib.optionals withGTK [ gtk2 cairo pango ]
-+    ++ lib.optionals withGTK [ gtk3 cairo pango ]
+-    ++ lib.optionals withGTK [ gtk3 cairo pango ]
++    ++ lib.optionals withGUI [ gtk3 cairo pango ]
      ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa ];
  
--    configureFlags = [ "--enable-woff2" ]
--    ++ lib.optionals (!withPython) [ "--disable-python-scripting" "--disable-python-extension" ]
--    ++ lib.optional withGTK "--enable-gtk2-use"
--    ++ lib.optional (!withGTK) "--without-x"
--    ++ lib.optional withExtras "--enable-fontforge-extras";
-+  cmakeFlags = [ "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" ]
-+    ++ lib.optional (!withSpiro) "-DENABLE_LIBSPIRO=OFF"
-+    ++ lib.optional (!withGTK) "-DENABLE_GUI=OFF"
-+    ++ lib.optional withExtras "-DENABLE_FONTFORGE_EXTRAS=ON";
+   cmakeFlags = [ "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON" ]
+     ++ lib.optional (!withSpiro) "-DENABLE_LIBSPIRO=OFF"
+-    ++ lib.optional (!withGTK) "-DENABLE_GUI=OFF"
++    ++ lib.optional (!withGUI) "-DENABLE_GUI=OFF"
++    ++ lib.optional (!withGTK) "-DENABLE_X11=ON"
+     ++ lib.optional withExtras "-DENABLE_FONTFORGE_EXTRAS=ON";
  
    # work-around: git isn't really used, but configuration fails without it
-   preConfigure = ''
-     # The way $version propagates to $version of .pe-scripts (https://github.com/dejavu-fonts/dejavu-fonts/blob/358190f/scripts/generate.pe#L19)
-     export SOURCE_DATE_EPOCH=$(date -d ${version} +%s)
--
--    export GIT="$(type -P true)"
--    ./bootstrap --skip-git --force
-   '';
- 
--  doCheck = false; # tries to wget some fonts
--  doInstallCheck = doCheck;
--
-   postInstall =
-     # get rid of the runtime dependency on python
-     lib.optionalString (!withPython) ''
-       rm -r "$out/share/fontforge/python"
-     '';
- 
--  enableParallelBuilding = true;
--
-   meta = {
-     description = "A font editor";
-     homepage = "http://fontforge.github.io";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37749de497b5..b343c5fabd0f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3527,7 +3527,7 @@ in
-   fontforge-gtk = fontforge.override {
-     withSpiro = true;
-     withGTK = true;
--    gtk2 = gtk2-x11;
-+    gtk3 = gtk3-x11;
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
-   };
- 
