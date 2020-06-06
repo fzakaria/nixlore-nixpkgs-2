@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.pipBuildHook: do not build in an isolated environment
-Date: Sat, 06 Jun 2020 07:58:17 +0000
-Message-ID: <89607.c640008196@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2020 08:00:15 +0000
+Message-ID: <89607.c640008583@nixpkgs.nixlore.dev>
 In-Reply-To: <89607@nixpkgs.nixlore.dev>
 References: <89607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89607#issuecomment-640008196
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89607#issuecomment-640008583
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/install-python-withpackages-along-with-python-setup-py-develop-package-for-org-babel-accessibility/7160/7
+Looks good. Just needs to target staging because this is a mass-rebuild.
