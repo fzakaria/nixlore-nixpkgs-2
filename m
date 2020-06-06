@@ -1,31 +1,38 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] helm: Use vendor instead of redownloading modules
-Date: Sat, 06 Jun 2020 20:27:00 +0000
-Message-ID: <89695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] helm: Use vendor instead of redownloading modules
+Date: Sat, 06 Jun 2020 20:27:01 +0000
+Message-ID: <89695.patch.d14dbcb7927a@nixpkgs.nixlore.dev>
+In-Reply-To: <89695@nixpkgs.nixlore.dev>
+References: <89695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89695/commits/d14dbcb7927afc53b6087c1e0017dd212360c0df
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89695
-base-commit: 8c09d1bb9338160a51cc044d53078898c4651b22
+ pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 2e4f68d6bfa7..927f597ab989 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     rev = "v${version}";
+     sha256 = "1453qkd9s4z4r0xzmv8ym7qfg33szf6gizfkb5zxj590fcbsgnd7";
+   };
+-  vendorSha256 = "0j25m56cwzjd9b75v7xlb26q81bsmln77k23h9n8v2f2gqwwpkrl";
++  vendorSha256 = null;
+ 
+   subPackages = [ "cmd/helm" ];
+   buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
+@@ -28,4 +28,4 @@ buildGoModule rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman ];
+   };
+-}
++}
+\ No newline at end of file
