@@ -1,59 +1,47 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corerad: 0.2.5 -> 0.2.6
-Date: Sat, 06 Jun 2020 21:07:02 +0000
-Message-ID: <89699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corerad: 0.2.5 -> 0.2.6
+Date: Sat, 06 Jun 2020 21:07:03 +0000
+Message-ID: <89699.patch.c201ea17d009@nixpkgs.nixlore.dev>
+In-Reply-To: <89699@nixpkgs.nixlore.dev>
+References: <89699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89699/commits/c201ea17d00905d5de947f0ffd6d553824f112fa
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New beta release of CoreRAD.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Built and tested on NixOS:
-```
-[matt@servnerr-3:~/src/nixpkgs]$ nix-build -A corerad                                          
-these derivations will be built:                                                               
-  /nix/store/718isyyijgs2awmk8m53jznw1x87w55s-corerad-0.2.6.drv                                
-building '/nix/store/718isyyijgs2awmk8m53jznw1x87w55s-corerad-0.2.6.drv'...                    
-unpacking sources                                                                              
-unpacking source archive /nix/store/mw79f4c0cn1b196g359qblq4z26vy7qi-source
-...
-stripping (with command strip and flags -S) in /nix/store/d2rv2galqiiwj0phrsfvjp372js4m64l-core
-rad-0.2.6/bin                                                                                  
-patching script interpreter paths in /nix/store/d2rv2galqiiwj0phrsfvjp372js4m64l-corerad-0.2.6 
-checking for references to /build/ in /nix/store/d2rv2galqiiwj0phrsfvjp372js4m64l-corerad-0.2.6
-...                                                                                            
-/nix/store/d2rv2galqiiwj0phrsfvjp372js4m64l-corerad-0.2.6                                      
-
-[matt@servnerr-3:~/src/nixpkgs]$ ./result/bin/corerad -h
-CoreRAD v0.2.6 BETA (2020-06-06)
-flags:
-  -c string
-        path to configuration file (default "corerad.toml")
-  -init
-        write out a default configuration file to "corerad.toml" and exit
-```
-/cc @jonringer @marsam
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89699
-base-commit: d2ed1f4fad89b79085ebd5699f11ae6567040b9b
+ pkgs/tools/networking/corerad/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index a4eb50d0c773..bbdb98ae4950 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "corerad";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "mdlayher";
+     repo = "corerad";
+     rev = "v${version}";
+-    sha256 = "0fi9wgv5aj3ds3r5qjyi4pxnd56psrpdy2sz84jd0sz2w48x4k4p";
++    sha256 = "16rwydvqkzi0jlgwpl3d4f8zd35y4lv4h5xa30ybqmwwp1k5ymf0";
+   };
+ 
+-  vendorSha256 = "11r3vpimhik7y09gwb3p6pl0yf53hpaw24ry4a833fw8060rqp3q";
++  vendorSha256 = "1431fvi9b0id3zhgkxhiampc5avvp998lncyd5l2gn5py3qz6sdl";
+ 
+   buildFlagsArray = ''
+     -ldflags=
+-    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1590182656
++    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1591474872
+     -X github.com/mdlayher/corerad/internal/build.linkVersion=v${version}
+   '';
+ 
