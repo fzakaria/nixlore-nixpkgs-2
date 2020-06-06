@@ -1,29 +1,21 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "gnprice" <gnprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskellPackages.c2hsc: apply patchto find gcc
-Date: Sat, 06 Jun 2020 02:30:56 +0000
-Message-ID: <89488.rc436229661@nixpkgs.nixlore.dev>
-In-Reply-To: <89488.rc435636655@nixpkgs.nixlore.dev>
-References: <89488@nixpkgs.nixlore.dev> <89488.rc435636655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Minimal: disable optimizations
+Date: Sat, 06 Jun 2020 03:02:32 +0000
+Message-ID: <89489.c639965898@nixpkgs.nixlore.dev>
+In-Reply-To: <89489@nixpkgs.nixlore.dev>
+References: <89489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89488#discussion_r436229661
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89489#issuecomment-639965898
+X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -26,6 +26,12 @@ self: super: {
->    # successfully with recent versions of the compiler).
->    bin-package-db = null;
->  
-> +  # release is taking long
-> +  c2hsc = appendPatch super.c2hsc (pkgs.fetchpatch {
-> +    url = "https://github.com/jwiegley/c2hsc/commit/490ecab202e0de7fc995eedf744ad3cb408b53cc.patch";
-> +    sha256 = "sha256-B0OcZkVrLTBCCBJL+b4vfxSTBDfTT5lKYOie3Pe187A=";
+Sorry these changes caused things to fail!
 
-I want to merge this in, but I don't understand if this hash type is allowed.
+I think I don't yet follow what the errors were. Is there a place I can see what ofborg said about this version, or a way I can reproduce it locally?
 
-This comment appears to say that `sha256 = <srihash>` should not be allowed:
+It looks like with this PR, the PGO (worth a ~16% speedup in my measurements) is disabled for python3Minimal but still active for the other builds, and the linker optimization (worth ~6%) is reverted for all builds.
 
-https://github.com/NixOS/nixpkgs/issues/89275#issuecomment-636874367
+If `fetchpatch` and `fetchurl` aren't an option, I'd be happy to revive a version of the linker optimization that uses patches in the tree, like we do for a number of other patches. But it seems like at least `fetchurl` ought to be available, so I'm also interested in trying to resolve what goes wrong with it.
