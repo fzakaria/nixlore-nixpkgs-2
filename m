@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
-Date: Sat, 06 Jun 2020 18:58:01 +0000
-Message-ID: <89178.c640103839@nixpkgs.nixlore.dev>
-In-Reply-To: <89178@nixpkgs.nixlore.dev>
-References: <89178@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/security/acme: Issuing multiple certificates fails due to wrong file permissions
+Date: Sat, 06 Jun 2020 18:59:09 +0000
+Message-ID: <89502.c640103957@nixpkgs.nixlore.dev>
+In-Reply-To: <89502@nixpkgs.nixlore.dev>
+References: <89502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#issuecomment-640103839
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89502#issuecomment-640103957
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/178
+@flokli I don't think it's worth going that far with the base module. Given how things are set up at the moment, I don't think many people would go much farther than adding user to `acme` group security wise. That said, you could easily add some `setfacl` commands to the `postRun` script if you wanted.
