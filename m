@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 06 Jun 2020 16:04:25 +0000
-Message-ID: <89388.c640082555@nixpkgs.nixlore.dev>
-In-Reply-To: <89388@nixpkgs.nixlore.dev>
-References: <89388@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Sat, 06 Jun 2020 16:13:07 +0000
+Message-ID: <89528.c640083591@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-640082555
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-640083591
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking out the failure.
+Hmm take that back - it worked the first time but not anymore :/. Not sure what lib is missing where.
