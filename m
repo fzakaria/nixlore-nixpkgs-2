@@ -1,19 +1,27 @@
-From: "jsravn" <jsravn@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
-Date: Sat, 06 Jun 2020 07:34:21 +0000
-Message-ID: <89528.c640004440@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2020 07:46:21 +0000
+Message-ID: <89528.c640006265@nixpkgs.nixlore.dev>
 In-Reply-To: <89528@nixpkgs.nixlore.dev>
 References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-640004440
-X-GitHub-Login: jsravn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-640006265
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli yes, it's available in google-chrome.
+And just to make sure, you also did set
 
-![image](https://user-images.githubusercontent.com/522123/83938894-6c494a00-a7d0-11ea-9316-ec4d2ee758ad.png)
+```
+xdg.portal = {
+  enable = true;
+  extraPortals = with pkgs; [ xdg-desktop-portal-wlr ];
+  gtkUsePortal = true;
+};
 
-I'm still trying to get it to work with xlr-desktop-portal-wlr - I've done this in the past, but it's not working out of the box yet with https://github.com/NixOS/nixpkgs/pull/83485.
+services.pipewire.enable = true;
+```
+
+as described there?
