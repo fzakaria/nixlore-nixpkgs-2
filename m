@@ -1,24 +1,33 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: add rtc_use_pipewire
-Date: Sat, 06 Jun 2020 09:07:29 +0000
-Message-ID: <89565.rc436252809@nixpkgs.nixlore.dev>
-In-Reply-To: <89565.patch.fae468b3ce1a@nixpkgs.nixlore.dev>
-References: <89565@nixpkgs.nixlore.dev> <89565.patch.fae468b3ce1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire_0_2: move from 2.nix to 0.2.nix
+Date: Sat, 06 Jun 2020 09:08:08 +0000
+Message-ID: <89613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89565#discussion_r436252809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89613
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -17,6 +17,7 @@
->  , protobuf, speechd, libXdamage, cups
->  , ffmpeg, libxslt, libxml2, at-spi2-core
->  , jre
-> +, pipewire_0_2
+This wrongly suggests there's a 2.x version.
 
-Haven't yet built this, but are you sure this is `pipewire_0_2` for all three channels?
+###### Motivation for this change
 
-I ran into some version incompatibility warnings when running pipewire 0.3 and google-chrome-stable (so I'd expect chrome to be built with `pipewire_0_2`, but `beta` and `dev` might use `pipewire`…
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89613
+base-commit: fe753a241f233f0e29368a068665b4a6604f12e6
