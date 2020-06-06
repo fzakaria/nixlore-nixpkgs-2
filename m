@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.1.11 -> 1.1.13
-Date: Sat, 06 Jun 2020 19:14:36 +0000
-Message-ID: <89680.rc436293297@nixpkgs.nixlore.dev>
-In-Reply-To: <89680.rc436290595@nixpkgs.nixlore.dev>
-References: <89680@nixpkgs.nixlore.dev> <89680.rc436290595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: 1.0.8 -> 1.0.9
+Date: Sat, 06 Jun 2020 19:16:31 +0000
+Message-ID: <89658.merged.1591470991@nixpkgs.nixlore.dev>
+In-Reply-To: <89658@nixpkgs.nixlore.dev>
+References: <89658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89680#discussion_r436293297
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89658
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-> @@ -67,5 +67,8 @@ python3.pkgs.buildPythonApplication rec {
->      license = licenses.bsd3;
->      platforms = platforms.unix; # Darwin and FreeBSD mentioned on homepage
->      maintainers = with maintainers; [ flokli dotlambda globin ];
-> +
-> +    # 1.1.12 is broken on Python 3.8 (https://github.com/borgbackup/borg/issues/5214)
-
-We currently use Python 3.7 on unstable, so that shouldn't be a blocker.
+Merged into master as 8c09d1bb9338160a51cc044d53078898c4651b22.
