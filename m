@@ -1,19 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.simple-mpv-webui: init at 1.0.0
-Date: Sat, 06 Jun 2020 18:18:51 +0000
-Message-ID: <89262.r425758920@nixpkgs.nixlore.dev>
-In-Reply-To: <89262@nixpkgs.nixlore.dev>
-References: <89262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Sat, 06 Jun 2020 18:30:03 +0000
+Message-ID: <89408.rc436290089@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.rc436273940@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.rc436273940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262#pullrequestreview-425758920
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436290089
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, pkgconfig
+> +, autoreconfHook
+> +, curl
+> +, lua
+> +, openssl
+> +, enableUrls ? false
 
-It works and it's pretty cool. Thanks!
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Maybe yeah. I'm really unsure on what approach to take here. On the other end of the spectrum, enabling everything, seems a bit overkill too.
