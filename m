@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.debugpy: package request
-Date: Sat, 06 Jun 2020 13:35:54 +0000
-Message-ID: <89592.c640062295@nixpkgs.nixlore.dev>
-In-Reply-To: <89592@nixpkgs.nixlore.dev>
-References: <89592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 0.36.0 -> 0.37.0
+Date: Sat, 06 Jun 2020 13:36:00 +0000
+Message-ID: <89625.merged.1591450560@nixpkgs.nixlore.dev>
+In-Reply-To: <89625@nixpkgs.nixlore.dev>
+References: <89625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89592#issuecomment-640062295
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89625
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already have a derivation for [ptvsd](https://github.com/Microsoft/ptvsd) in [NUR](https://github.com/MetaDark/nur-packages/blob/7a7f48456dcc76daaab2f90f10296f58038044de/pkgs/development/python-modules/ptvsd/default.nix) (the original project). I will see if I can adapt it for debugpy.
+Merged into master as fae48c2b59050740ec06dbf95c09293a63329e0b.
