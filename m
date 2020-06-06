@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] axel: 2.17.8 -> 2.17.9
-Date: Sat, 06 Jun 2020 02:32:05 +0000
-Message-ID: <89581.patch.b467a11d76a9@nixpkgs.nixlore.dev>
-In-Reply-To: <89581@nixpkgs.nixlore.dev>
-References: <89581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rust: fix rust cross-compile
+Date: Sat, 06 Jun 2020 02:35:52 +0000
+Message-ID: <89582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89581/commits/b467a11d76a9931d3dc0432dd64f6f69cea3a3bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89582
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/axel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+reasoning:
+sjlj (short jump long jump) exception handling makes no sense on x86_64, it's forcably slowing programs down as it produces a constant overhead. On x86_64 we have SEH (Structured Exception Handling) and we should use that. On i686, we do not have SEH, and have to use sjlj with dwarf2. Hence it's now conditional on x86_32
 
-diff --git a/pkgs/tools/networking/axel/default.nix b/pkgs/tools/networking/axel/default.nix
-index 3f5a7612d16b..5cd8e41f70c8 100644
---- a/pkgs/tools/networking/axel/default.nix
-+++ b/pkgs/tools/networking/axel/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "axel";
--  version = "2.17.8";
-+  version = "2.17.9";
- 
-   src = fetchFromGitHub {
-     owner = "axel-download-accelerator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "05hispf152ywlf7i29cc7alxal8lc7lfzx82r42zncdb9v78pdc8";
-+    sha256 = "1bhzgvvqcwa5bd487400hg1nycvw8qqxzbzvq5ywyz5d9j12hdrd";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig autoconf-archive txt2man ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89582
+base-commit: fe753a241f233f0e29368a068665b4a6604f12e6
