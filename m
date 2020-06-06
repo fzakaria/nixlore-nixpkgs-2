@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tome4: fix error in .desktop file
-Date: Sat, 06 Jun 2020 00:10:22 +0000
-Message-ID: <89517.merged.1591402222@nixpkgs.nixlore.dev>
-In-Reply-To: <89517@nixpkgs.nixlore.dev>
-References: <89517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreoffice: explicitly disable unsupported GTK2
+Date: Sat, 06 Jun 2020 00:40:40 +0000
+Message-ID: <89529.c639920173@nixpkgs.nixlore.dev>
+In-Reply-To: <89529@nixpkgs.nixlore.dev>
+References: <89529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89517
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89529#issuecomment-639920173
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3f483a0583e4eff4d1123926519d7d2ac63af5.
+@GrahamcOfBorg build libreoffice-still libreoffice-fresh libreoffice-qt
