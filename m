@@ -1,26 +1,30 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
-Date: Sat, 06 Jun 2020 14:31:03 +0000
-Message-ID: <89171.c640070203@nixpkgs.nixlore.dev>
-In-Reply-To: <89171@nixpkgs.nixlore.dev>
-References: <89171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Sat, 06 Jun 2020 14:35:07 +0000
+Message-ID: <89408.c640070807@nixpkgs.nixlore.dev>
+In-Reply-To: <89408@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#issuecomment-640070203
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#issuecomment-640070807
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Thanks. I was just researching what to tell them to use, instead of the hardcoded /etc/ path.
-Do you know where /etc/ should go so it just works on NixOS?
+> Do you mean
 
-They currently write it to ``$DESTDIR/etc``, but that ends up trying to  ``mkdir /etc``, so iow a failed build.
+No. Maybe start like this:
 
-When I do:
 ```nix
-  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+{ stdenv
+, ...
+, ...
+, features ? {
+    urls = true;
+    regex = true;
+  }
+}:
 ```
-it works on NixOS. Is that OK?
 
-I don't seem to need ``installTargets``. Why are you suggesting I use it?
+And then when setting `configureFlags`, you could use https://nixos.org/nixpkgs/manual/#function-library-lib.attrsets.mapAttrs .
