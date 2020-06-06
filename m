@@ -1,15 +1,26 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: apply patch providing absolute path to pipewire-media-session
-Date: Sat, 06 Jun 2020 09:08:23 +0000
-Message-ID: <89611.c640016649@nixpkgs.nixlore.dev>
-In-Reply-To: <89611@nixpkgs.nixlore.dev>
-References: <89611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyxdg: fix call to missing class field Type
+Date: Sat, 06 Jun 2020 09:16:39 +0000
+Message-ID: <89570.rc436253319@nixpkgs.nixlore.dev>
+In-Reply-To: <89570.patch.1968f115b5b5@nixpkgs.nixlore.dev>
+References: <89570@nixpkgs.nixlore.dev> <89570.patch.1968f115b5b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#issuecomment-640016649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89570#discussion_r436253319
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jsravn
+> diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+> @@ -15,6 +16,13 @@ buildPythonPackage rec {
+>    # error: invalid command 'test'
+>    doCheck = false;
+>  
+> +  patches = [ 
+> +    (fetchpatch {
+> +      url = "https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5.patch";
+
+please use `https://gitlab.freedesktop.org/xdg/pyxdg/-/commit/78405aaa34463db2c6f33ca28ae2293dd3bb1e91.patch` instead, and add a comment above to `https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5`.
+
+The hash shouldn't break if upstream asks you to do some changes.
