@@ -1,26 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 2.8.0 -> 2.8.1
-Date: Sat, 06 Jun 2020 20:48:16 +0000
-Message-ID: <89696.rc436299512@nixpkgs.nixlore.dev>
-In-Reply-To: <89696.patch.4244898935c7@nixpkgs.nixlore.dev>
-References: <89696@nixpkgs.nixlore.dev> <89696.patch.4244898935c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio-modules-bt: 1.3 -> 1.4
+Date: Sat, 06 Jun 2020 20:49:26 +0000
+Message-ID: <89697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89696#discussion_r436299512
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89697
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
-> @@ -25,15 +25,15 @@ let
->  
->    package = buildPythonPackage rec {
->      pname = "buildbot";
-> -    version = "2.8.0";
-> +    version = "2.8.1";
->  
-> -    # tests fail with the 2.8.0 sdist, so fetchFromGitHub instead
-> +    # tests fail with the 2.8.1 sdist, so fetchFromGitHub instead
+###### Motivation for this change
 
-This is sneaky. cc @ryantm
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89697
+base-commit: d2ed1f4fad89b79085ebd5699f11ae6567040b9b
