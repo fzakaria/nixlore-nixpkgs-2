@@ -1,31 +1,21 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/misc/tmux-plugins/default.nix
-Date: Sat, 06 Jun 2020 10:41:52 +0000
-Message-ID: <89623.patch.51649fc89597@nixpkgs.nixlore.dev>
-In-Reply-To: <89623@nixpkgs.nixlore.dev>
-References: <89623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.12.0 -> 0.13.0
+Date: Sat, 06 Jun 2020 10:45:51 +0000
+Message-ID: <89579.r425731410@nixpkgs.nixlore.dev>
+In-Reply-To: <89579@nixpkgs.nixlore.dev>
+References: <89579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89623/commits/51649fc89597cb66470260544953b963941c8d89
-X-GitHub-Login: nixypanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89579#pullrequestreview-425731410
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index df2542b055c1..452c52be4876 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -202,7 +202,7 @@ in rec {
-       sha256 = "10s0xdhmg0dhpj13ybcq72pw3xgb2dq5v5h2mwidzqyh9g17wndh";
-     };
-   };
--  
-+
-   onedark-theme = mkDerivation {
-     pluginName = "onedark-theme";
-     version = "unstable-2020-06-07";
+Built locally, ran binary, looks OK
+
+Checked the release notes for hints of anything to change in the package, all clear it seems.
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>
