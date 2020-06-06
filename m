@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden_rs: 1.14.2 -> 1.15.0
-Date: Sat, 06 Jun 2020 03:18:51 +0000
-Message-ID: <89587.patch.675215431b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <89587@nixpkgs.nixlore.dev>
-References: <89587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.pillow: freeze at 6.2.2
+Date: Sat, 06 Jun 2020 03:32:15 +0000
+Message-ID: <89588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89587/commits/675215431b7bf762525dd5a25f577e075aba10d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89588
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+fixes calibre
 
-diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
-index 6d3c4bccef9f..158485dc982f 100644
---- a/pkgs/tools/security/bitwarden_rs/default.nix
-+++ b/pkgs/tools/security/bitwarden_rs/default.nix
-@@ -8,13 +8,13 @@ let
- 
- in rustPlatform.buildRustPackage rec {
-   pname = "bitwarden_rs";
--  version = "1.14.2";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
-     rev = version;
--    sha256 = "0413yjbnj4k917x48h1gnj64kygbr6c1n55f23qkvj0hgbxpgssz";
-+    sha256 = "12mr7d0mjlh7za4nc3s7cizzbd6v0zfmd7q9s0f7pqz56vw5m21s";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -25,7 +25,7 @@ in rustPlatform.buildRustPackage rec {
- 
-   RUSTC_BOOTSTRAP = 1;
- 
--  cargoSha256 = "09747f9g7yyq9c8wbfdb3hwxii5xq23ynhba0vc01nhjpjyn0ksd";
-+  cargoSha256 = "0nacc8xvbkdzbyx4c17hdh03v9ykpis74pbpxkn6v95njw14wq53";
-   cargoBuildFlags = [ featuresFlag ];
- 
-   checkPhase = ''
+addresses https://github.com/NixOS/nixpkgs/commit/0e5e6b08aad464744ed5ad8e2fe79d28a4438748#commitcomment-39708178
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89588
+base-commit: fe753a241f233f0e29368a068665b4a6604f12e6
