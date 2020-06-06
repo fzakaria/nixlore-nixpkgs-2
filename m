@@ -1,27 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
-Date: Sat, 06 Jun 2020 22:39:54 +0000
-Message-ID: <89662.rc436306205@nixpkgs.nixlore.dev>
-In-Reply-To: <89662.rc436304629@nixpkgs.nixlore.dev>
-References: <89662@nixpkgs.nixlore.dev> <89662.rc436304629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 2.8.0 -> 2.8.1
+Date: Sat, 06 Jun 2020 22:41:08 +0000
+Message-ID: <89704.rc436306282@nixpkgs.nixlore.dev>
+In-Reply-To: <89704.patch.7a48f6871b4e@nixpkgs.nixlore.dev>
+References: <89704@nixpkgs.nixlore.dev> <89704.patch.7a48f6871b4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662#discussion_r436306205
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89704#discussion_r436306282
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
-> @@ -142,25 +142,28 @@ in
-> [...]
-> +      let
-> +        toStr = value:
-> +          if value == true then "YES"
-> +          else if value == false then "NO"
-> +          else builtins.toString value
-> +        ;
-> +      in
-> +        pkgs.writeText "ssmtp.conf" (concatStringsSep "\n" (mapAttrsToList (key: value: "${key}=${toStr value}") cfg.settings));
+> diff --git a/pkgs/development/python-modules/buildbot/pkg.nix b/pkgs/development/python-modules/buildbot/pkg.nix
+> @@ -2,11 +2,11 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "buildbot-pkg";
+> -  version = "2.8.0";
+> +  version = "2.8.1";
 
-Could, but it doesn't treat bools right and after you finagle that in you might as well just write what I did IMO.
+Wouldn't it make sense to pin this to `buildbot.version`?
