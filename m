@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sat, 06 Jun 2020 17:36:11 +0000
-Message-ID: <89408.r425755572@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.simple-mpv-webui: init at 1.0.0
+Date: Sat, 06 Jun 2020 17:39:24 +0000
+Message-ID: <89262.rc436286674@nixpkgs.nixlore.dev>
+In-Reply-To: <89262.rc436002502@nixpkgs.nixlore.dev>
+References: <89262@nixpkgs.nixlore.dev> <89262.rc436002502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#pullrequestreview-425755572
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262#discussion_r436286674
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpotier I'm making these suggestion because I think they are cool but you don't have to go with them. I just sometimes wish to encourage contributors not to afraid of writing nontrivial Nix expressions into packages. I suggest this under the hope that a committer won't object to add such a "complicated" Nix code for a simple library - due to a maintenance reasoning. See e.g: https://github.com/NixOS/nixpkgs/pull/87940#issuecomment-629645759 .
+> diff --git a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchFromGitHub }:
+
+I used nixfmt to format this expressions, but sure I can change it!
