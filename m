@@ -1,10 +1,12 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: Update qemu to qemu 5.0.0
-Date: Sat, 06 Jun 2020 17:22:53 +0000
-Message-ID: <89678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: Update qemu to qemu 5.0.0
+Date: Sat, 06 Jun 2020 17:22:54 +0000
+Message-ID: <89678.patch.36a3fd4c7cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <89678@nixpkgs.nixlore.dev>
+References: <89678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89678/commits/36a3fd4c7cfc3fdc9b8934906d0b7b2f9d274e4c
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 This is primarily being done since I want raspi3 support,
 however it appears that our qemu is at least a month old
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89678
-base-commit: 6bac5006c50c6f37a2a39ea54c47973eed73711a
+ pkgs/applications/virtualization/qemu/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index d6611e20a9c1..3849e137edd1 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -35,7 +35,7 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.2.0";
++  version = "5.0.0";
+   pname = "qemu"
+     + stdenv.lib.optionalString xenSupport "-xen"
+     + stdenv.lib.optionalString hostCpuOnly "-host-cpu-only"
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://wiki.qemu.org/download/qemu-${version}.tar.bz2";
+-    sha256 = "1gczv8hn3wqci86css3mhzrppp3z8vppxw25l08j589k6bvz7x1w";
++    sha256 = "1ysyax70ljih46b87fd6rvrm1y0vvkmnmylr2qpgd2kf18fzhs63";
+   };
+ 
+   nativeBuildInputs = [ python python.pkgs.sphinx pkgconfig flex bison ];
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./no-etc-install.patch
++];
++foo = [
+     ./fix-qemu-ga.patch
+     ./9p-ignore-noatime.patch
+     (fetchpatch {
