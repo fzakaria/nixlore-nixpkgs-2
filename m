@@ -1,17 +1,24 @@
-From: "cript0nauta" <cript0nauta@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.simple-mpv-webui: init at 1.0.0
-Date: Sat, 06 Jun 2020 17:50:04 +0000
-Message-ID: <89262.c640095693@nixpkgs.nixlore.dev>
-In-Reply-To: <89262@nixpkgs.nixlore.dev>
-References: <89262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou.lv2: init at unstable-2020-07-31
+Date: Sat, 06 Jun 2020 18:05:43 +0000
+Message-ID: <89171.rc436288497@nixpkgs.nixlore.dev>
+In-Reply-To: <89171.rc432972196@nixpkgs.nixlore.dev>
+References: <89171@nixpkgs.nixlore.dev> <89171.rc432972196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262#issuecomment-640095693
-X-GitHub-Login: cript0nauta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89171#discussion_r436288497
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, I guess you are right but GitHub doesn't pick this to the "Linked issues" section at the right bar of the PR...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11065,6 +11065,8 @@ in
+>  
+>    uhd = callPackage ../applications/radio/uhd { };
+>  
+> +  uhhyou.lv2 = callPackage ../applications/audio/uhhyou.lv2 { };
 
-Oh ok, I updated the description now as you suggested.
+> Have you seen #89547?
+
+No! (:clap: to @FRidh for taking over this!) @magnetophon it'll be helpful if you'd wait for upstream to respond to the issues we presented to them regarding this plugin and help @FRidh test their changes at #89547 . Afterwards, I'd suggest posting a diff adding this plugin to to #89547 and ask @FRidh to apply it as well.
