@@ -1,54 +1,61 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: Set datadir so that the path to the DriConf defaults is correct
-Date: Sat, 06 Jun 2020 14:37:54 +0000
-Message-ID: <89657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: Move the DriConf defaults from $drivers to $out
+Date: Sat, 06 Jun 2020 14:37:55 +0000
+Message-ID: <89657.patch.cd4167381321@nixpkgs.nixlore.dev>
+In-Reply-To: <89657@nixpkgs.nixlore.dev>
+References: <89657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89657/commits/cd4167381321b305182b8d66a33640ca5461d047
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The effective change is that "drirc.d/00-mesa-defaults.conf" will now be
+installed to $out instead of $drivers and not appear under
+"/run/opengl-driver/share/" anymore.
 
-This should fix #89421. Unfortunately it results in a cyclic dependency:
-`cycle detected in the references of '/nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2' from '/nix/store/br6c6zm6n8h48qyrb9a4qvf3nyqkcvr6-mesa-20.0.2-drivers'`
-
-The cycle probably comes from `src/util/xmlconfig.c` in which case we cannot just drop the dependency. The problem is:
-```
-$ grep -R /nix/store/br6c6zm6n8h48qyrb9a4qvf3nyqkcvr6-mesa-20.0.2-drivers /nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2
-Binary file /nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2/lib/libgbm.so.1 matches
-Binary file /nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2/lib/libgbm.so.1.0.0 matches
-Binary file /nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2/lib/libgbm.so matches
-$ tree -a /nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2
-/nix/store/4mnbqgm2a4b055mpmdak2b17ccp1ah82-mesa-20.0.2
-└── lib
-    ├── libgbm.so -> libgbm.so.1
-    ├── libgbm.so.1 -> libgbm.so.1.0.0
-    ├── libgbm.so.1.0.0
-    ├── libglapi.so -> libglapi.so.0
-    ├── libglapi.so.0 -> libglapi.so.0.0.0
-    └── libglapi.so.0.0.0
-```
-On NixOS we could use `/run/opengl-driver/share/` but then this wouldn't work on non-NixOS systems.
-
-@vcunat any ideas what to do here?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is done to fix #89421, i.e. so that Mesa will find and load the
+included DriConf defaults. The other files in "$drivers/share" will not
+be moved to $out as some Nixpkgs logic might depend on them being
+available under "/run/opengl-driver/share/" (e.g. addOpenGLRunpath).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89657
-base-commit: 7e189c56a16382e1987a847b24bc34d8b957fd98
+ pkgs/development/libraries/mesa/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index e46f3fb14882..ac107981dcfd 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -79,6 +79,12 @@ stdenv.mkDerivation {
+     substituteInPlace meson.build --replace \
+       "find_program('pkg-config')" \
+       "find_program('${buildPackages.pkg-config.targetPrefix}pkg-config')"
++
++    # The drirc.d directory cannot be installed to $drivers as that would cause a cyclic dependency:
++    substituteInPlace src/util/xmlconfig.c --replace \
++      'DATADIR "/drirc.d"' '"${placeholder "out"}/drirc.d"'
++    substituteInPlace src/util/meson.build --replace \
++      "get_option('datadir')" "'${placeholder "out"}'"
+   '';
+ 
+   outputs = [ "out" "dev" "drivers" ] ++ lib.optional enableOSMesa "osmesa";
+@@ -86,6 +92,7 @@ stdenv.mkDerivation {
+   # TODO: Figure out how to enable opencl without having a runtime dependency on clang
+   mesonFlags = [
+     "--sysconfdir=/etc"
++    "--datadir=${placeholder "drivers"}/share" # Vendor files
+ 
+     # Don't build in debug mode
+     # https://gitlab.freedesktop.org/mesa/mesa/blob/master/docs/meson.html#L327
+@@ -156,9 +163,6 @@ stdenv.mkDerivation {
+       mv $out/lib/lib*_mesa* $drivers/lib
+     fi
+ 
+-    # move vendor files
+-    mv $out/share/ $drivers/
+-
+     # Update search path used by glvnd
+     for js in $drivers/share/glvnd/egl_vendor.d/*.json; do
+       substituteInPlace "$js" --replace '"libEGL_' '"'"$drivers/lib/libEGL_"
