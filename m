@@ -1,86 +1,79 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/ssmtp: add settings option
-Date: Sat, 06 Jun 2020 15:05:26 +0000
-Message-ID: <89662.patch.6394b12a0790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ssmtp: drop authPass option in favor of authPassFile, or services.ssmtp.settings.AuthPass if absolutely required
+Date: Sat, 06 Jun 2020 15:05:27 +0000
+Message-ID: <89662.patch.ad2330f642bb@nixpkgs.nixlore.dev>
 In-Reply-To: <89662@nixpkgs.nixlore.dev>
 References: <89662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662/commits/6394b12a07900d8acc01dc96a9669bed6549d1f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662/commits/ad2330f642bbd52749b51be917aa35b26eb1730a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/ssmtp.nix | 50 +++++++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 13 deletions(-)
+ nixos/modules/programs/ssmtp.nix | 27 +++------------------------
+ 1 file changed, 3 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
-index c7a947393496..eee36b6ae577 100644
+index eee36b6ae577..15d2750c193f 100644
 --- a/nixos/modules/programs/ssmtp.nix
 +++ b/nixos/modules/programs/ssmtp.nix
-@@ -45,6 +45,21 @@ in
+@@ -21,9 +21,11 @@ in
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "useTLS" ] [ "services" "ssmtp" "useTLS" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "useSTARTTLS" ] [ "services" "ssmtp" "useSTARTTLS" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "authUser" ] [ "services" "ssmtp" "authUser" ])
+-    (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPass" ] [ "services" "ssmtp" "authPass" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPassFile" ] [ "services" "ssmtp" "authPassFile" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "setSendmail" ] [ "services" "ssmtp" "setSendmail" ])
++
++    (mkRemovedOptionModule [ "networking" "defaultMailServer" "authPass" ] "authPass has been removed since it leaks the clear-text password into the world-readable store. Use authPassFile instead and make sure it's not a store path")
++    (mkRemovedOptionModule [ "services" "ssmtp" "authPass" ] "authPass has been removed since it leaks the clear-text password into the world-readable store. Use authPassFile instead and make sure it's not a store path")
+   ];
+ 
+   options = {
+@@ -116,18 +118,6 @@ in
          '';
        };
  
-+      settings = mkOption {
-+        type = with types; attrsOf (oneOf [ bool str ]);
-+        default = {};
-+        description = ''
-+          <citerefentry><refentrytitle>ssmtp</refentrytitle><manvolnum>5</manvolnum></citerefentry> configuration. Refer
-+          to <link xlink:href="https://linux.die.net/man/5/ssmtp.conf"/> for details on supported values.
-+        '';
-+        example = literalExample ''
-+          {
-+            Debug = true;
-+            FromLineOverride = false;
-+          }
-+        '';
-+      };
-+
-       hostName = mkOption {
-         type = types.str;
-         example = "mail.example.org";
-@@ -148,19 +163,28 @@ in
-         text = cfg.authPass;
-       })));
+-      authPass = mkOption {
+-        type = types.str;
+-        default = "";
+-        example = "correctHorseBatteryStaple";
+-        description = ''
+-          Password used for SMTP auth. (STORED PLAIN TEXT, WORLD-READABLE IN NIX STORE)
+-
+-          It's recommended to use <option>authPassFile</option>
+-          which takes precedence over <option>authPass</option>.
+-        '';
+-      };
+-
+       authPassFile = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -136,11 +126,6 @@ in
+           Path to a file that contains the password used for SMTP auth. The file
+           should not contain a trailing newline, if the password does not contain one.
+           This file should be readable by the users that need to execute ssmtp.
+-
+-          <option>authPassFile</option> takes precedence over <option>authPass</option>.
+-
+-          Warning: when <option>authPass</option> is non-empty <option>authPassFile</option>
+-          defaults to a file in the WORLD-READABLE Nix store containing that password.
+         '';
+       };
  
--    environment.etc."ssmtp/ssmtp.conf".text =
--      let yesNo = yes : if yes then "YES" else "NO"; in
--      ''
--        MailHub=${cfg.hostName}
--        FromLineOverride=YES
--        ${optionalString (cfg.root   != "") "root=${cfg.root}"}
--        ${optionalString (cfg.domain != "") "rewriteDomain=${cfg.domain}"}
--        UseTLS=${yesNo cfg.useTLS}
--        UseSTARTTLS=${yesNo cfg.useSTARTTLS}
--        #Debug=YES
--        ${optionalString (cfg.authUser != "")       "AuthUser=${cfg.authUser}"}
--        ${optionalString (cfg.authPassFile != null) "AuthPassFile=${cfg.authPassFile}"}
--      '';
-+    services.ssmtp.settings = mkMerge [
-+      ({
-+        MailHub = cfg.hostName;
-+        FromLineOverride = mkDefault true;
-+        UseTLS = cfg.useTLS;
-+        UseSTARTTLS = cfg.useSTARTTLS;
-+      })
-+      (mkIf (cfg.root != "") { root = cfg.root; })
-+      (mkIf (cfg.domain != "") { rewriteDomain = cfg.domain; })
-+      (mkIf (cfg.authUser != "") { AuthUser = cfg.authUser; })
-+      (mkIf (cfg.authPassFile != null) { AuthPassFile = cfg.authPassFile; })
-+    ];
-+
-+    environment.etc."ssmtp/ssmtp.conf".source =
-+      let
-+        toStr = value:
-+          if value == true then "YES"
-+          else if value == false then "NO"
-+          else builtins.toString value
-+        ;
-+      in
-+        pkgs.writeText "ssmtp.conf" (concatStringsSep "\n" (mapAttrsToList (key: value: "${key}=${toStr value}") cfg.settings));
+@@ -157,12 +142,6 @@ in
  
-     environment.systemPackages = [pkgs.ssmtp];
+   config = mkIf cfg.enable {
  
+-    services.ssmtp.authPassFile = mkIf (cfg.authPass != "")
+-      (mkDefault (toString (pkgs.writeTextFile {
+-        name = "ssmtp-authpass";
+-        text = cfg.authPass;
+-      })));
+-
+     services.ssmtp.settings = mkMerge [
+       ({
+         MailHub = cfg.hostName;
