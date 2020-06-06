@@ -1,25 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sat, 06 Jun 2020 07:25:36 +0000
-Message-ID: <89408.c640002843@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Sat, 06 Jun 2020 07:34:21 +0000
+Message-ID: <89528.c640004440@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#issuecomment-640002843
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-640004440
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you could use an attribute set in the inputs instead of those multiple enableThis disableThat flags
+@flokli yes, it's available in google-chrome.
 
-Do you mean:
+![image](https://user-images.githubusercontent.com/522123/83938894-6c494a00-a7d0-11ea-9316-ec4d2ee758ad.png)
 
-```nix
-{ urls = true;
-, regex = false;
-, ...}
-```
-
-?
+I'm still trying to get it to work with xlr-desktop-portal-wlr - I've done this in the past, but it's not working out of the box yet with https://github.com/NixOS/nixpkgs/pull/83485.
