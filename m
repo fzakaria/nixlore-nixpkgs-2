@@ -1,31 +1,67 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfst: enable more features
-Date: Sat, 06 Jun 2020 12:01:01 +0000
-Message-ID: <89639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfst: enable more features
+Date: Sat, 06 Jun 2020 12:01:02 +0000
+Message-ID: <89639.patch.d52f4ea0ef99@nixpkgs.nixlore.dev>
+In-Reply-To: <89639@nixpkgs.nixlore.dev>
+References: <89639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89639/commits/d52f4ea0ef99a790c00b18d270c332dbbe0968e0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89639
-base-commit: d3ce91c3c466564334246f8d60895daff5b4d739
+ .../development/libraries/openfst/default.nix | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
+index a8e65aebc450..0c972b29cc75 100644
+--- a/pkgs/development/libraries/openfst/default.nix
++++ b/pkgs/development/libraries/openfst/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openfst";
+@@ -8,7 +8,24 @@ stdenv.mkDerivation rec {
+     url = "http://www.openfst.org/twiki/pub/FST/FstDownload/${pname}-${version}.tar.gz";
+     sha256 = "03hs0196qbjfbviqn6nnb7igvv3cnpxyizlwlzmx88a6fhiq97bm";
+   };
+-  meta = {
++
++  configureFlags = [
++    "--enable-compact-fsts"
++    "--enable-compress"
++    "--enable-const-fsts"
++    "--enable-far"
++    "--enable-linear-fsts"
++    "--enable-lookahead-fsts"
++    "--enable-mpdt"
++    "--enable-ngram-fsts"
++    "--enable-pdt"
++  ];
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  meta = with stdenv.lib; {
+     description = "Library for working with finite-state transducers";
+     longDescription = ''
+       Library for constructing, combining, optimizing, and searching weighted finite-state transducers (FSTs).
+@@ -16,9 +33,8 @@ stdenv.mkDerivation rec {
+       pattern matching, string processing, machine learning, information extraction and retrieval among others
+     '';
+     homepage = "http://www.openfst.org/twiki/bin/view/FST/WebHome";
+-    license = stdenv.lib.licenses.asl20;
+-    maintainers = [ stdenv.lib.maintainers.dfordivam ];
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.asl20;
++    maintainers = [ maintainers.dfordivam ];
++    platforms = platforms.unix;
+   };
+ }
+-
