@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nixypanda" <nixypanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klayout: 0.26.5 -> 0.26.6
-Date: Sat, 06 Jun 2020 10:39:51 +0000
-Message-ID: <89622.patch.ffaf3b817a01@nixpkgs.nixlore.dev>
-In-Reply-To: <89622@nixpkgs.nixlore.dev>
-References: <89622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tmux-onedark-theme: init
+Date: Sat, 06 Jun 2020 10:41:49 +0000
+Message-ID: <89623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89622/commits/ffaf3b817a01c8aeaca010db303bcde0093a693a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89623
+X-GitHub-Login: nixypanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/klayout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding another theme for tmux.
+https://github.com/odedlaz/tmux-onedark-theme
 
-diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-index 784656b8b96f..5f6c679f3ba1 100644
---- a/pkgs/applications/misc/klayout/default.nix
-+++ b/pkgs/applications/misc/klayout/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "klayout";
--  version = "0.26.5";
-+  version = "0.26.6";
- 
-   src = fetchFromGitHub {
-     owner = "KLayout";
-     repo = "klayout";
-     rev = "v${version}";
--    sha256 = "1zv8yazhdyxm33vdn0m5cciw7zzg45nwdg4rdcsydnrwg7d667r6";
-+    sha256 = "0z17pdjdc2r2m5yi5bfz504dzzs978z8p6bhlf08v2npvigp8vz1";
-   };
- 
-   postPatch = ''
+I am unsure about how to test this out. Is there a document that describes how to test out your tmuxPlugins. I am fairly new to all this and am really unsure on what all the points described in the PR checklist even mean.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89623
+base-commit: 8de15acd439886acd82a43e4049c6fc1753af6db
