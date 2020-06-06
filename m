@@ -1,33 +1,52 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssmtp: adding debug option
-Date: Sat, 06 Jun 2020 04:32:40 +0000
-Message-ID: <89594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssmtp: adding debug option
+Date: Sat, 06 Jun 2020 04:32:41 +0000
+Message-ID: <89594.patch.6703edbbc701@nixpkgs.nixlore.dev>
+In-Reply-To: <89594@nixpkgs.nixlore.dev>
+References: <89594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89594/commits/6703edbbc701c163e8d16918336f4a6f2f7351de
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Adding the debug option to the ssmtp module.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89594
-base-commit: fe753a241f233f0e29368a068665b4a6604f12e6
+ nixos/modules/programs/ssmtp.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+index c7a947393496..868eb843871a 100644
+--- a/nixos/modules/programs/ssmtp.nix
++++ b/nixos/modules/programs/ssmtp.nix
+@@ -24,6 +24,7 @@ in
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPass" ] [ "services" "ssmtp" "authPass" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPassFile" ] [ "services" "ssmtp" "authPassFile" ])
+     (mkRenamedOptionModule [ "networking" "defaultMailServer" "setSendmail" ] [ "services" "ssmtp" "setSendmail" ])
++    (mkRenamedOptionModule [ "networking" "defaultMailServer" "debug£" ] [ "services" "ssmtp" "debug" ])
+   ];
+ 
+   options = {
+@@ -135,6 +136,12 @@ in
+         description = "Whether to set the system sendmail to ssmtp's.";
+       };
+ 
++      debug = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Log the entire contents of emails sent via sSMTP, including headers, to syslog.";
++      };
++
+     };
+ 
+   };
+@@ -157,7 +164,7 @@ in
+         ${optionalString (cfg.domain != "") "rewriteDomain=${cfg.domain}"}
+         UseTLS=${yesNo cfg.useTLS}
+         UseSTARTTLS=${yesNo cfg.useSTARTTLS}
+-        #Debug=YES
++        Debug=${yesNo cfg.debug}
+         ${optionalString (cfg.authUser != "")       "AuthUser=${cfg.authUser}"}
+         ${optionalString (cfg.authPassFile != null) "AuthPassFile=${cfg.authPassFile}"}
+       '';
