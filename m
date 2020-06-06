@@ -1,17 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: toPythonModule(toPythonApplication) could add(remove) python version prefixes in the store path
-Date: Sat, 06 Jun 2020 05:57:08 +0000
-Message-ID: <89593.c639989671@nixpkgs.nixlore.dev>
-In-Reply-To: <89593@nixpkgs.nixlore.dev>
-References: <89593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stig: update to 0.11.0a
+Date: Sat, 06 Jun 2020 06:07:58 +0000
+Message-ID: <89557.c639990628@nixpkgs.nixlore.dev>
+In-Reply-To: <89557@nixpkgs.nixlore.dev>
+References: <89557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89593#issuecomment-639989671
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89557#issuecomment-639990628
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, adding it to `passthru.name` was on purpose to avoid the rebuild. 
+```diff
+diff --git i/pkgs/applications/networking/p2p/stig/default.nix w/pkgs/applications/networking/p2p/stig/default.nix
+index 764d88c4d1a..98fd41e8bcd 100644
+--- i/pkgs/applications/networking/p2p/stig/default.nix
++++ w/pkgs/applications/networking/p2p/stig/default.nix
+@@ -34,7 +34,6 @@ python3Packages.buildPythonApplication rec {
+     pyxdg
+     blinker
+     natsort
+-    maxminddb
+     setproctitle
+   ];
+ 
+```
 
-Was this a question, or do you think something should be changed?
+Geoip support was removed.
