@@ -1,35 +1,39 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "Robert Gerus" <ar@bash.org.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypifw: 1.20190925 -> 1.20200601
-Date: Sat, 06 Jun 2020 14:52:04 +0000
-Message-ID: <89659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypifw: 1.20190925 -> 1.20200601
+Date: Sat, 06 Jun 2020 14:52:05 +0000
+Message-ID: <89659.patch.9b1a6f3ff7fb@nixpkgs.nixlore.dev>
+In-Reply-To: <89659@nixpkgs.nixlore.dev>
+References: <89659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89659/commits/9b1a6f3ff7fb2d1930840afdd265995970f404e1
 X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for the new raspberry pi 4 8GB.
-
-###### Motivation for this change
-
-Run NixOS on the Raspberry Pi 4B 8GB. This new model requires updated start4*.elf files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The new Raspberry Pi 4B 8GB model requires newer firmware.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89659
-base-commit: ac58340b1268848857e8489880da732803f3cbd0
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index bd9c58d33c9c..77a284446366 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "raspberrypi-firmware";
+-  version = "1.20190925";
++  version = "1.20200601";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "firmware";
+     rev = version;
+-    sha256 = "0xyj3f04dcfnl9hp8hakgwcb1msqh7934n0pclcmzy47xjkz7ris";
++    sha256 = "1vm038f9digwg8gdxl2bypzlip3ycjb6bl56274gh5i9abl6wjvf";
+   };
+ 
+   installPhase = ''
