@@ -1,31 +1,90 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustc: 1.43.0 -> 1.44.1
-Date: Sat, 06 Jun 2020 01:09:14 +0000
-Message-ID: <89576.patch.21db55695134@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rust_1_42: drop
+Date: Sat, 06 Jun 2020 01:09:15 +0000
+Message-ID: <89576.patch.05182c7bd2c8@nixpkgs.nixlore.dev>
 In-Reply-To: <89576@nixpkgs.nixlore.dev>
 References: <89576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89576/commits/21db55695134a2e550fe363e716cf0db84c54128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89576/commits/05182c7bd2c8df03bd0456fda42697d2a56e277f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Nothing seems to need this to build any more.
 ---
- pkgs/development/compilers/rust/1_43.nix | 42 ------------------------
- pkgs/development/compilers/rust/1_44.nix | 42 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  8 ++---
- 3 files changed, 46 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/development/compilers/rust/1_43.nix
- create mode 100644 pkgs/development/compilers/rust/1_44.nix
+ ...-getting-no_std-from-the-config-file.patch | 52 -------------------
+ pkgs/development/compilers/rust/1_42.nix      | 44 ----------------
+ pkgs/top-level/all-packages.nix               |  5 --
+ 3 files changed, 101 deletions(-)
+ delete mode 100644 pkgs/development/compilers/rust/0001-Allow-getting-no_std-from-the-config-file.patch
+ delete mode 100644 pkgs/development/compilers/rust/1_42.nix
 
-diff --git a/pkgs/development/compilers/rust/1_43.nix b/pkgs/development/compilers/rust/1_43.nix
+diff --git a/pkgs/development/compilers/rust/0001-Allow-getting-no_std-from-the-config-file.patch b/pkgs/development/compilers/rust/0001-Allow-getting-no_std-from-the-config-file.patch
 deleted file mode 100644
-index a1a9d17fcd55..000000000000
---- a/pkgs/development/compilers/rust/1_43.nix
+index 0b9359221a78..000000000000
+--- a/pkgs/development/compilers/rust/0001-Allow-getting-no_std-from-the-config-file.patch
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,52 +0,0 @@
+-From 036c87c82793f1da9f98445e8e27462cc19bbe0a Mon Sep 17 00:00:00 2001
+-From: John Ericson <John.Ericson@Obsidian.Systems>
+-Date: Sat, 22 Feb 2020 14:38:38 -0500
+-Subject: [PATCH] Allow getting `no_std` from the config file
+-
+-Currently, it is only set correctly in the sanity checking implicit
+-default fallback code. Having a config file at all will for force
+-`no_std = false`.
+----
+- src/bootstrap/config.rs | 3 +++
+- src/bootstrap/sanity.rs | 4 +---
+- 2 files changed, 4 insertions(+), 3 deletions(-)
+-
+-diff --git a/src/bootstrap/config.rs b/src/bootstrap/config.rs
+-index 110c8b844d5..83a6934d477 100644
+---- a/src/bootstrap/config.rs
+-+++ b/src/bootstrap/config.rs
+-@@ -350,6 +350,7 @@ struct TomlTarget {
+-     musl_root: Option<String>,
+-     wasi_root: Option<String>,
+-     qemu_rootfs: Option<String>,
+-+    no_std: Option<bool>,
+- }
+- 
+- impl Config {
+-@@ -610,6 +611,8 @@ impl Config {
+-                 target.musl_root = cfg.musl_root.clone().map(PathBuf::from);
+-                 target.wasi_root = cfg.wasi_root.clone().map(PathBuf::from);
+-                 target.qemu_rootfs = cfg.qemu_rootfs.clone().map(PathBuf::from);
+-+                target.no_std
+-+                    = cfg.no_std.unwrap_or(triple.contains("-none-") || triple.contains("nvptx"));
+- 
+-                 config.target_config.insert(INTERNER.intern_string(triple.clone()), target);
+-             }
+-diff --git a/src/bootstrap/sanity.rs b/src/bootstrap/sanity.rs
+-index 8ff7056e628..76e721ed8e3 100644
+---- a/src/bootstrap/sanity.rs
+-+++ b/src/bootstrap/sanity.rs
+-@@ -194,9 +194,7 @@ pub fn check(build: &mut Build) {
+- 
+-         if target.contains("-none-") || target.contains("nvptx") {
+-             if build.no_std(*target).is_none() {
+--                let target = build.config.target_config.entry(target.clone()).or_default();
+--
+--                target.no_std = true;
+-+                build.config.target_config.entry(target.clone()).or_default();
+-             }
+- 
+-             if build.no_std(*target) == Some(false) {
+--- 
+-2.24.1
+-
+diff --git a/pkgs/development/compilers/rust/1_42.nix b/pkgs/development/compilers/rust/1_42.nix
+deleted file mode 100644
+index 8717aaf76a23..000000000000
+--- a/pkgs/development/compilers/rust/1_42.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
 -# New rust versions should first go to staging.
 -# Things to check after updating:
 -# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
@@ -44,98 +103,57 @@ index a1a9d17fcd55..000000000000
 -} @ args:
 -
 -import ./default.nix {
--  rustcVersion = "1.43.0";
--  rustcSha256 = "18akhk0wz1my6y9vhardriy2ysc482z0fnjdcgs9gy59kmnarxkm";
+-  rustcVersion = "1.42.0";
+-  rustcSha256 = "0x9lxs82may6c0iln0b908cxyn1cv7h03n5cmbx3j1bas4qzks6j";
 -
 -  # Note: the version MUST be one version prior to the version we're
 -  # building
--  bootstrapVersion = "1.42.0";
+-  bootstrapVersion = "1.41.0";
 -
--  # fetch hashes by running `print-hashes.sh 1.43.0`
+-  # fetch hashes by running `print-hashes.sh 1.42.0`
 -  bootstrapHashes = {
--    i686-unknown-linux-gnu = "1c89c12c8fc1a45dcbcb9ee2e21cc634b8453f1d4cdd658269263de686aab4e4";
--    x86_64-unknown-linux-gnu = "7d1e07ad9c8a33d8d039def7c0a131c5917aa3ea0af3d0cc399c6faf7b789052";
--    arm-unknown-linux-gnueabihf = "6cf776b910d08fb0d1f88be94464e7b20a50f9d8b2ec6372c3c385aec0b70e7a";
--    armv7-unknown-linux-gnueabihf = "a36e7f2bd148e325a7b8e7131b4226266cf522b1a2b12d585dad9c38ef68f4d9";
--    aarch64-unknown-linux-gnu = "fdd39f856a062af265012861949ff6654e2b7103be034d046bec84ebe46e8d2d";
--    x86_64-apple-darwin = "db1055c46e0d54b99da05e88c71fea21b3897e74a4f5ff9390e934f3f050c0a8";
+-    i686-unknown-linux-gnu = "a93a34f9cf3d35de2496352cb615b42b792eb09db3149b3a278efd2c58fa7897";
+-    x86_64-unknown-linux-gnu = "343ba8ef7397eab7b3bb2382e5e4cb08835a87bff5c8074382c0b6930a41948b";
+-    arm-unknown-linux-gnueabihf = "d0b33fcc97eeb96d716b30573c7e66affdf9077ecdecb30df2498b49f8284047";
+-    armv7-unknown-linux-gnueabihf = "3c8e787fb4f4f304a065e78c38010f0b5722d809f9dafb0e904084bf0f54f7be";
+-    aarch64-unknown-linux-gnu = "79ddfb5e2563d0ee09a567fbbe121a2aed3c3bc61255b2787f2dd42183a10f27";
+-    i686-apple-darwin = "628134b3fbaf5c0e7a25bd9a2b8d25f6e68bb256c8b04a3332ec979f5a1cd339";
+-    x86_64-apple-darwin = "b6504003ab70b11f278e0243a43ba9d6bf75e8ad6819b4058a2b6e3991cc8d7a";
 -  };
 -
--  selectRustPackage = pkgs: pkgs.rust_1_43;
+-  selectRustPackage = pkgs: pkgs.rust_1_42;
 -
 -  rustcPatches = [
+-    ./0001-Allow-getting-no_std-from-the-config-file.patch
 -  ];
 -}
 -
 -(builtins.removeAttrs args [ "fetchpatch" ])
-diff --git a/pkgs/development/compilers/rust/1_44.nix b/pkgs/development/compilers/rust/1_44.nix
-new file mode 100644
-index 000000000000..9fc268d152b1
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1_44.nix
-@@ -0,0 +1,42 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+# 3. Firefox and Thunderbird should still build on x86_64-linux.
-+
-+{ stdenv, lib
-+, buildPackages
-+, newScope, callPackage
-+, CoreFoundation, Security
-+, llvmPackages_5
-+, pkgsBuildTarget, pkgsBuildBuild
-+} @ args:
-+
-+import ./default.nix {
-+  rustcVersion = "1.44.1";
-+  rustcSha256 = "0ww4z2v3gxgn3zddqzwqya1gln04p91ykbrflnpdbmcd575n8bky";
-+
-+  # Note: the version MUST be one version prior to the version we're
-+  # building
-+  bootstrapVersion = "1.43.1";
-+
-+  # fetch hashes by running `print-hashes.sh 1.44.1`
-+  bootstrapHashes = {
-+    i686-unknown-linux-gnu = "0626fa8a6a2387021413d740543f7496656d81115e2284e4ef73217128398990";
-+    x86_64-unknown-linux-gnu = "25cd71b95bba0daef56bad8c943a87368c4185b90983f4412f46e3e2418c0505";
-+    arm-unknown-linux-gnueabihf = "16b9c4861565a195323d144fd0f54c0ae794ee3d2a867682f8aedbdacaad5a6c";
-+    armv7-unknown-linux-gnueabihf = "0c32a5958a358a031e6ca52074cfd45256688dc334db315199f5dbbf7562e5b1";
-+    aarch64-unknown-linux-gnu = "fbb612387a64c9da2869725afffc1f66a72d6e7ba6667ba717cd52c33080b7fb";
-+    x86_64-apple-darwin = "e1c3e1426a9e615079159d6b619319235e3ca7b395e7603330375bfffcbb7003";
-+  };
-+
-+  selectRustPackage = pkgs: pkgs.rust_1_44;
-+
-+  rustcPatches = [
-+  ];
-+}
-+
-+(builtins.removeAttrs args [ "fetchpatch" ])
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5b03826a8de..cfdf1acb85c3 100644
+index cfdf1acb85c3..91698a9142fc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9175,14 +9175,14 @@ in
-   rust_1_42 = callPackage ../development/compilers/rust/1_42.nix {
+@@ -9172,15 +9172,11 @@ in
+     inherit (darwin) apple_sdk;
+   };
+ 
+-  rust_1_42 = callPackage ../development/compilers/rust/1_42.nix {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-  };
+   rust_1_44 = callPackage ../development/compilers/rust/1_44.nix {
      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
    };
--  rust_1_43 = callPackage ../development/compilers/rust/1_43.nix {
-+  rust_1_44 = callPackage ../development/compilers/rust/1_44.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   rust = rust_1_44;
+ 
+-  rustPackages_1_42 = rust_1_42.packages.stable;
+   rustPackages_1_44 = rust_1_44.packages.stable;
+   rustPackages = rustPackages_1_44;
+ 
+@@ -22499,7 +22495,6 @@ in
+   thonny = callPackage ../applications/editors/thonny { };
+ 
+   thunderbird = callPackage ../applications/networking/mailreaders/thunderbird {
+-    inherit (rustPackages_1_42) rustc;
+     libpng = libpng_apng;
+     gtk3Support = true;
    };
--  rust = rust_1_43;
-+  rust = rust_1_44;
- 
-   rustPackages_1_42 = rust_1_42.packages.stable;
--  rustPackages_1_43 = rust_1_43.packages.stable;
--  rustPackages = rustPackages_1_43;
-+  rustPackages_1_44 = rust_1_44.packages.stable;
-+  rustPackages = rustPackages_1_44;
- 
-   inherit (rustPackages) cargo clippy rustc rustPlatform;
-   inherit (rust) makeRustPlatform;
