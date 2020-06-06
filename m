@@ -1,35 +1,50 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pantalaimon: fix build
-Date: Sat, 06 Jun 2020 20:23:23 +0000
-Message-ID: <89694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.peewee: 3.11.2 -> 3.13.3
+Date: Sat, 06 Jun 2020 20:23:24 +0000
+Message-ID: <89694.patch.45fc6388bc61@nixpkgs.nixlore.dev>
+In-Reply-To: <89694@nixpkgs.nixlore.dev>
+References: <89694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89694/commits/45fc6388bc611e4a52cafa61b080344474d1d9f4
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pantalaimon does not build on nixos-unstable
-
-Some updates were needed. peewee tests now require psycopg.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+tests don't pass without psycopg2 support:
+Exception: Your version of psycopg2 does not support JSON.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89694
-base-commit: e0ece5aebe886d11c9e14f054e0af3cec3a60636
+ pkgs/development/python-modules/peewee/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
+index 3cc5c3eec496..ee3d08a173c3 100644
+--- a/pkgs/development/python-modules/peewee/default.nix
++++ b/pkgs/development/python-modules/peewee/default.nix
+@@ -10,14 +10,14 @@
+ buildPythonPackage rec {
+ 
+   pname = "peewee";
+-  version = "3.11.2";
++  version = "3.13.3";
+ 
+   # pypi release does not provide tests
+   src = fetchFromGitHub {
+     owner = "coleifer";
+     repo = pname;
+     rev = version;
+-    sha256 = "097cafqgk46bf0innwm7xnmsfs6z37hv3alyvrfz6d0iy4scshm5";
++    sha256 = "1r67hxb9m6v0xbnbqfnsw6dahmdr94pf81b4x51jfw6x9sa4izi4";
+   };
+ 
+ 
+@@ -38,6 +38,8 @@ buildPythonPackage rec {
+   ] ++ (lib.optional withPostgres psycopg2)
+     ++ (lib.optional withMysql mysql-connector);
+ 
++  doCheck = withPostgres;
++
+   meta = with stdenv.lib;{
+     description = "a small, expressive orm";
+     homepage    = "http://peewee-orm.com";
