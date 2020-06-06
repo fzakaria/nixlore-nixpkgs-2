@@ -1,37 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sat, 06 Jun 2020 17:24:16 +0000
-Message-ID: <89408.rc436285655@nixpkgs.nixlore.dev>
-In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2020 17:36:11 +0000
+Message-ID: <89408.r425755572@nixpkgs.nixlore.dev>
+In-Reply-To: <89408@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436285655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#pullrequestreview-425755572
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    regex = true;
-> +    # Signature support is broken with openssl 1.1.1: https://github.com/vstakhov/libucl/issues/203
-> +    signatures = false;
-> +    lua = false;
-> +    utils = false;
-> +  }
-> +}:
-> +
-
-If you'd like to take a step further:
-
-```suggestion
-let
-  featuresDeps = {
-    urls = [ curl ];
-    signatures = [ openssl ];
-    lua = [ lua ];
-  };
-in
-```
+@jpotier I'm making these suggestion because I think they are cool but you don't have to go with them. I just sometimes wish to encourage contributors not to afraid of writing nontrivial Nix expressions into packages. I suggest this under the hope that a committer won't object to add such a "complicated" Nix code for a simple library - due to a maintenance reasoning. See e.g: https://github.com/NixOS/nixpkgs/pull/87940#issuecomment-629645759 .
