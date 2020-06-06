@@ -1,59 +1,31 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meld: Crash when closing inner tab
-Date: Sat, 06 Jun 2020 23:31:28 +0000
-Message-ID: <89707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gxplugins-lv2: 0.7 -> 0.8
+Date: Sat, 06 Jun 2020 23:38:04 +0000
+Message-ID: <89708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89707
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89708
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Meld crashes when closing an inner window.
-```
-Gtk:ERROR:../gtk/gtkwidget.c:5579:gtk_widget_unrealize: assertion failed: (!widget->priv->mapped)
-Bail out! Gtk:ERROR:../gtk/gtkwidget.c:5579:gtk_widget_unrealize: assertion failed: (!widget->priv->mapped)
-Aborted (core dumped)
-```
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. mkdir /tmp/folder1 && echo "1" > /tmp/folder1/file.txt
-2. mkdir /tmp/folder2 && echo "2" > /tmp/folder2/file.txt
-3. meld /tmp/folder1 /tmp/folder2
-4. open file.txt in meld
-5. close file.txt comparission in meld
+###### Things done
 
-**Expected behavior**
-no crash
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@jtojnar @mimame
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.43, NixOS, 20.03.2059.05a32d8e771 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.5`
- - channels(asbachb): `""`
- - channels(root): `"nixos-20.03.2059.05a32d8e771, nixos-19.09-19.09.2510.2f9bafaca90, nixos-unstable-20.09pre228204.467ce5a9f45"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89707
+GitHub: https://github.com/NixOS/nixpkgs/pull/89708
+base-commit: 5464509296907e028f3c9e594eb0f450a6db910b
