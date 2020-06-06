@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard-tools: 2.22.8 -> 2.22.9
-Date: Sat, 06 Jun 2020 15:44:53 +0000
-Message-ID: <89667.patch.170ea57065c3@nixpkgs.nixlore.dev>
-In-Reply-To: <89667@nixpkgs.nixlore.dev>
-References: <89667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyxdg: fix call to missing class field Type
+Date: Sat, 06 Jun 2020 15:46:34 +0000
+Message-ID: <89570.rc436278593@nixpkgs.nixlore.dev>
+In-Reply-To: <89570.rc436253319@nixpkgs.nixlore.dev>
+References: <89570@nixpkgs.nixlore.dev> <89570.rc436253319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89667/commits/170ea57065c3a54aa1621a9c90d72e474f9780b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89570#discussion_r436278593
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+> @@ -15,6 +16,13 @@ buildPythonPackage rec {
+>    # error: invalid command 'test'
+>    doCheck = false;
+>  
+> +  patches = [ 
+> +    (fetchpatch {
+> +      url = "https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5.patch";
 
-diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
-index 4b455eaca6fd..a1616774d5d7 100644
---- a/pkgs/applications/science/biology/picard-tools/default.nix
-+++ b/pkgs/applications/science/biology/picard-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "picard-tools";
--  version = "2.22.8";
-+  version = "2.22.9";
- 
-   src = fetchurl {
-     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
--    sha256 = "0g387jlf7r1p2kx8gya3vxksbjy3y2ywxa7yjqmxg3y8725fyixl";
-+    sha256 = "0qm32a58b2asiw8rnw1r6vz3bi61vfdan6wyr9f78fj4d07q7n53";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Fixed
