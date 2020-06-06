@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiio: 0.19 -> 0.20
-Date: Sat, 06 Jun 2020 11:33:38 +0000
-Message-ID: <89634.patch.ede18b859eed@nixpkgs.nixlore.dev>
-In-Reply-To: <89634@nixpkgs.nixlore.dev>
-References: <89634@nixpkgs.nixlore.dev>
+Subject: chromium: use a less frightening updater script
+Date: Sat, 06 Jun 2020 11:36:03 +0000
+Message-ID: <89635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89634/commits/ede18b859eed370a4a3deb86d4a1ace608147861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89635
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libiio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The chromium updater script uses a Nix fixed-output derivation doing network access, and makes use of a hash collision to emit contents that have the same sha1 hash.
 
-diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
-index 03a907162b12..03324c15d8f7 100644
---- a/pkgs/development/libraries/libiio/default.nix
-+++ b/pkgs/development/libraries/libiio/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libiio";
--  version = "0.19";
-+  version = "0.20";
- 
-   src = fetchFromGitHub {
-     owner  = "analogdevicesinc";
-     repo   = "libiio";
-     rev    = "refs/tags/v${version}";
--    sha256 = "1r67h5mayx9krh3mmzs5vz20mvwb2lw04hpbyyisygl01ndc77kq";
-+    sha256 = "1929gvizkqmm9cwh3vihxxszfxvgcp5saq9q6chdk3fpdhzajc00";
-   };
- 
-   outputs = [ "out" "lib" "dev" "python" ];
+Before ed8f3b5fa3cebfc3662ad5fff098567616220cf8, this was MD5, and also used collisions.
+
+While this is funny and cool, it's probably not a good idea to be this tooling essential to do things like security updates in a browser.
+
+Before 28b289efa642261d7a5078cfa3a05ef1d6fa2826, it was a 101 line bash script. Now we're with a 271 line nix script that is (at least for me) very hard to read.
+
+@aszlig can you elaborate on if we really need a nix-based updater script, or can this be moved back to the 101 line bash script?
+
+cc @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89635
