@@ -1,23 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] idris2: fix build on MacOS
-Date: Sat, 06 Jun 2020 20:49:57 +0000
-Message-ID: <89548.rc436299600@nixpkgs.nixlore.dev>
-In-Reply-To: <89548.rc436295382@nixpkgs.nixlore.dev>
-References: <89548@nixpkgs.nixlore.dev> <89548.rc436295382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Sat, 06 Jun 2020 22:32:18 +0000
+Message-ID: <89453.rc436305791@nixpkgs.nixlore.dev>
+In-Reply-To: <89453.patch.95be7b25be15@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev> <89453.patch.95be7b25be15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89548#discussion_r436299600
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r436305791
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
->      patchShebangs --build tests
->    '';
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out) OS=" ];
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -20,6 +20,8 @@
+>  , vendorSha256 ? null
+>  # Whether to delete the vendor folder supplied with the source.
+>  , deleteVendor ? false
+> +# Whether to run the vend tool to regenerate the vendor directory.  # This is useful if any dependency contain C files.
 
-In any case, it should have been at least `"PREFIX=$(out)" "OS="`
+```suggestion
+# Whether to run the vend tool to regenerate the vendor directory.  
+# This is useful if any dependency contain C files.
+```
