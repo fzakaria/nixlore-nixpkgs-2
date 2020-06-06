@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: fix Darwin build
-Date: Sat, 06 Jun 2020 22:22:33 +0000
-Message-ID: <89584.merged.1591482153@nixpkgs.nixlore.dev>
-In-Reply-To: <89584@nixpkgs.nixlore.dev>
-References: <89584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.6.7 -> 0.6.8
+Date: Sat, 06 Jun 2020 22:25:11 +0000
+Message-ID: <89698.r425772819@nixpkgs.nixlore.dev>
+In-Reply-To: <89698@nixpkgs.nixlore.dev>
+References: <89698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89584
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89698#pullrequestreview-425772819
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5acf2738ead2360611d81bba0a49442ceea3c9b.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
