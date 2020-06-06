@@ -1,38 +1,38 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.4.7 -> 1.4.9
-Date: Sat, 06 Jun 2020 16:30:00 +0000
-Message-ID: <89670.patch.94c5c9d0ee7e@nixpkgs.nixlore.dev>
-In-Reply-To: <89670@nixpkgs.nixlore.dev>
-References: <89670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sympa: 6.2.54 -> 6.2.56
+Date: Sat, 06 Jun 2020 16:34:44 +0000
+Message-ID: <89671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89670/commits/94c5c9d0ee7eda0826cd72ee983ff96dcc372d08
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89671
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ChangeLog: https://github.com/sympa-community/sympa/blob/6.2.56/NEWS.md
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index 430607a0c3ba..f26a38bc5632 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.4.7";
-+  version = "1.4.9";
- 
-   src = fetchFromGitHub {
-     owner  = "djcb";
-     repo   = "mu";
-     rev    = version;
--    sha256 = "0inn720prhgxxc1napzd3xyzqgsvv70gqddsyzaa84h6946iz6v5";
-+    sha256 = "1l8c72f3yd2vypc11frsmjnkr87h1q4gb6k3armpypwv6a6zl8z4";
-   };
- 
-   postPatch = stdenv.lib.optionalString (batchSize != null) ''
+Even though the advisory says that *Attacker can execute arbitrary code with root privileges*, the package nor NixOS module have any setuid wrapper so I believe we're not affected.
+
+###### Motivation for this change
+
+* https://nvd.nist.gov/vuln/detail/CVE-2020-10936
+* https://sympa-community.github.io/security/2020-002.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89671
+base-commit: 7facd2f438ac1e9c6b53cd0d13a498a3bca3ce33
