@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: pyspread: 1.1.3 -> 1.99.2
-Date: Sun, 07 Jun 2020 07:38:37 +0000
-Message-ID: <89723.patch.bd0e8162ee0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: PyStemmer: 1.3.0 -> 2.0.0.1
+Date: Sun, 07 Jun 2020 07:38:38 +0000
+Message-ID: <89723.patch.77675d951478@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/bd0e8162ee0a897f81fa0eeee27f0e74939bf04d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/77675d951478ae09177756f6bebae810b35df250
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspread/default.nix | 4 ++--
+ pkgs/development/python-modules/pystemmer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspread/default.nix b/pkgs/development/python-modules/pyspread/default.nix
-index 14abe9ff02d3..16f1e2c215e1 100644
---- a/pkgs/development/python-modules/pyspread/default.nix
-+++ b/pkgs/development/python-modules/pyspread/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
+index 1d3df7dfc349..d48dc5e8cd62 100644
+--- a/pkgs/development/python-modules/pystemmer/default.nix
++++ b/pkgs/development/python-modules/pystemmer/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pyspread";
--  version = "1.1.3";
-+  version = "1.99.2";
+   pname = "PyStemmer";
+-  version = "1.3.0";
++  version = "2.0.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6e5d0eb49750eed7734852e15727e190270880c75dcc5f6c8fb1bfdaa59c48fc";
-+    sha256 = "117268cbeb225e0aca4c59381b7bdf5333bf95ca85c1db410a326a887a74f3da";
+-    sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
++    sha256 = "57d1e353b11c5f90566efec7037deaa0e411b1df1e4e5522ce97d7be34b49478";
    };
  
-   propagatedBuildInputs = [ numpy wxPython matplotlib pycairo python-gnupg xlrd xlwt jedi pyenchant basemap pygtk ];
+   nativeBuildInputs = [ cython ];
