@@ -1,27 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] micropro: init at 0.4
-Date: Sun, 07 Jun 2020 12:05:06 +0000
-Message-ID: <89689.rc436356126@nixpkgs.nixlore.dev>
-In-Reply-To: <89689.patch.e46c68fd0e31@nixpkgs.nixlore.dev>
-References: <89689@nixpkgs.nixlore.dev> <89689.patch.e46c68fd0e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Pyuavcan
+Date: Sun, 07 Jun 2020 12:05:27 +0000
+Message-ID: <89735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89689#discussion_r436356126
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89735
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/minipro/default.nix b/pkgs/development/tools/minipro/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  name = "minipro-0.4";
-> +
-> +  src = fetchGit {
-> +    url = "https://gitlab.com/DavidGriffith/minipro.git";
-> +    rev = "896fe7d9d6f1e77931626d273e880856884ee6d8";
-> +  };
-> +
-> +  PKG_CONFIG = "${pkg-config}/bin/pkg-config";
+###### Motivation for this change
 
-I don't see you using this anywhere, is this really required?
+Tinkering arround with UAVCAN.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89735
+base-commit: df1f883bbf2d94da81db63d82642d8570bd1768f
