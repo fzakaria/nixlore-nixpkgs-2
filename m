@@ -1,52 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] vapoursynth: R48 -> R49
-Date: Sun, 07 Jun 2020 22:42:44 +0000
-Message-ID: <89776.patch.e3e62d66cada@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] firefox: 76.0 -> 76.0.1
+Date: Sun, 07 Jun 2020 22:42:45 +0000
+Message-ID: <89776.patch.0ec56df9d1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/e3e62d66cadafe515cbe3d66af241f80900fa72d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/0ec56df9d1f42fe9becea8d936bcbc2d97c58337
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c339130b803f4cf22f08ff411dbd9875a95fd28a)
-This update should fix several bugs introduced in R48.
+(cherry picked from commit b70435e43c540527e7650b652a5ec2690b2fc89b)
 ---
- pkgs/development/libraries/vapoursynth/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index 0cdbe396a109..14e7c14099df 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
- , zimg, libass, python3, libiconv
--, ApplicationServices, nasm
-+, ApplicationServices
- , ocrSupport ?  false, tesseract ? null
- , imwriSupport? true,  imagemagick7 ? null
- }:
-@@ -12,16 +12,16 @@ with stdenv.lib;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index f315ab1d7fc8..1ec046015b97 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "76.0";
++    ffversion = "76.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "3dq9h84w1qqidabbrl34jgyjr8bbmbf5wddjazpr7znfm49fn2xyg8fmm5lx9dakghk3wp8yhfi36gmk08fzlrm47v6h17dm9hkh0hz";
++      sha512 = "0gnhfcgrz6022xf3vqia3s3639xa5pjp13h343d3c09mn8r919cmm6s38vzj1v3734fm25zb68acyarsp72xqq8z1420rh02b2pv38q";
+     };
  
- stdenv.mkDerivation rec {
-   pname = "vapoursynth";
--  version = "R48";
-+  version = "R49";
- 
-   src = fetchFromGitHub {
-     owner  = "vapoursynth";
-     repo   = "vapoursynth";
-     rev    = version;
--    sha256 = "1i6163bidlp0p9zcnxpsphr44ayfzd51fig4ri7vbrbl9lw9jaih";
-+    sha256 = "1d298mlb24nlc2x7pixfbkd0qbpv4c706c32idsgpi96z1spkhvl";
-   };
- 
--  nativeBuildInputs = [ pkgconfig autoreconfHook nasm makeWrapper ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook makeWrapper ];
-   buildInputs = [
-     zimg libass
-     (python3.withPackages (ps: with ps; [ sphinx cython ]))
+     patches = [
