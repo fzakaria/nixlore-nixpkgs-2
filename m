@@ -1,40 +1,48 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gitAndTools.gh: 0.7.0 -> 0.8.0
-Date: Sun, 07 Jun 2020 22:42:23 +0000
-Message-ID: <89776.patch.b24db14ff6c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] lib.version: change pre-git to post-git on the release branch
+Date: Sun, 07 Jun 2020 22:42:24 +0000
+Message-ID: <89776.patch.d2a2ec2ebe49@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/b24db14ff6c4300e1c24296a848a9953a953b9c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/d2a2ec2ebe49c42127cbf316d215a64c60d68fde
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.8.0
-(cherry picked from commit 6618edf59452ad3cad72d5adfabeedb39d060999)
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When there is no .version-suffix file in nixpkgs (like when fetching
+nixpkgs with builtins.fetchGit), lib.version suffixes the version string
+with "pre-git". The "pre" bit is special cased in
+builtins.compareVersions which means "20.03pre-git" is interpreted as
+"less than 20.03". This is clearly wrong for the release-20.03 branch
+*after* the release has been made.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index 597e0672073b..adec2a361b54 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
+Change the suffix to "post-git" to make code like this behave the same
+whether nixpkgs is fetched from git or the channel (which has
+.version-suffix file):
+
+  lib.versionOlder lib.version "20.03"
+  lib.versionAtLeast lib.version "20.03"
+
+(Currently the result depend on how nixpkgs was obtained!)
+
+This change should be made part of the release process.
+---
+ lib/trivial.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index a281cd70fb0e..b09b2f31bf93 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -178,7 +178,7 @@ rec {
+     let suffixFile = ../.version-suffix;
+     in if pathExists suffixFile
+     then lib.strings.fileContents suffixFile
+-    else "pre-git";
++    else "post-git";
  
- buildGoModule rec {
-   pname = "gh";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "054mag8jgxkvx2f95ha10n45v4xv5lms69w76g95z18m62qhjcyl";
-+    sha256 = "08fy3677yq52x40rab49ijhw4r25ls2807dbv9wpna6w07n7r8v7";
-   };
- 
-   modSha256 = "0v33x9bnwjfg4425vralnsb4i22c0g1rcmaga9911v0i7d51k0fn";
+   /* Attempts to return the the current revision of nixpkgs and
+      returns the supplied default value otherwise.
