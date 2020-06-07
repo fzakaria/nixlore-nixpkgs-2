@@ -1,45 +1,37 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/82] areca: use jdk8
-Date: Sun, 07 Jun 2020 10:48:41 +0000
-Message-ID: <89731.patch.09a496939d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/82] drip: use jdk8
+Date: Sun, 07 Jun 2020 10:48:42 +0000
+Message-ID: <89731.patch.936537e21460@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/09a496939d564ad5452ff0015cf9d91b70d75317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/936537e21460acdf38635a40c646972c08395861
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/tools/drip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82742e7f538d..6d19e4e5f012 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16126,6 +16126,9 @@ in
-   smack = callPackage ../development/libraries/java/smack { };
+diff --git a/pkgs/development/tools/drip/default.nix b/pkgs/development/tools/drip/default.nix
+index 2a7d2c6626be..b4edf8ec081b 100644
+--- a/pkgs/development/tools/drip/default.nix
++++ b/pkgs/development/tools/drip/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, jdk, which, makeWrapper }:
++{ stdenv, fetchFromGitHub, jdk8, which, makeWrapper }:
  
-   swt = callPackage ../development/libraries/java/swt { };
-+  swt_jdk8 = callPackage ../development/libraries/java/swt {
-+    jdk = jdk8;
-+  };
+ stdenv.mkDerivation rec {
+   pname = "drip";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
+   nativeBuildInputs = [ makeWrapper ];
  
-   ### DEVELOPMENT / LIBRARIES / JAVASCRIPT
-@@ -26730,7 +26733,11 @@ in
+-  buildInputs = [ jdk ];
++  buildInputs = [ jdk8 ];
  
-   auctex = callPackage ../tools/typesetting/tex/auctex { };
- 
--  areca = callPackage ../applications/backup/areca { };
-+  areca = callPackage ../applications/backup/areca {
-+    jdk = jdk8;
-+    jre = jre8;
-+    swt = swt_jdk8;
-+  };
- 
-   attract-mode = callPackage ../misc/emulators/attract-mode { };
- 
+   postPatch = ''
+     patchShebangs .
