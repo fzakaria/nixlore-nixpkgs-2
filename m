@@ -1,35 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python package set major updates
-Date: Sun, 07 Jun 2020 07:38:21 +0000
-Message-ID: <89723@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: pylast: 3.1.0 -> 3.2.1
+Date: Sun, 07 Jun 2020 07:38:22 +0000
+Message-ID: <89723.patch.58643bd5ec6f@nixpkgs.nixlore.dev>
+In-Reply-To: <89723@nixpkgs.nixlore.dev>
+References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/58643bd5ec6f347246eea13f1efefdb3e321da9e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package set has not been updated in a while, and now contains significantly outdated packages.
-
-https://hydra.nixos.org/jobset/nixpkgs/python-unstable
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89723
-base-commit: aace7084163168c2d387404bded5f9e42e1da6f2
+ pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
+index 6a6853e55994..a85c0be6b680 100644
+--- a/pkgs/development/python-modules/pylast/default.nix
++++ b/pkgs/development/python-modules/pylast/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylast";
+-  version = "3.1.0";
++  version = "3.2.1";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0sk08l8dq0r4xgmqkxq6jzlbam34k95adaw468n0bh6cps18ddby";
++    sha256 = "3c984be04c9a22a884c3106a7f75749466d27c68870d6fb7e1f56b71becea7c0";
+   };
+ 
+   propagatedBuildInputs = [ certifi six ];
