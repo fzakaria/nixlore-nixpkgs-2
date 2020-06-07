@@ -1,30 +1,34 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/82] zap: use jdk8
-Date: Sun, 07 Jun 2020 10:48:49 +0000
-Message-ID: <89731.patch.94b17d9694ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/82] azureus: use jdk8
+Date: Sun, 07 Jun 2020 10:48:50 +0000
+Message-ID: <89731.patch.70bc8cdd3fee@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/94b17d9694add331c87d684de22c65183960d345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/70bc8cdd3fee800473f1a638d3299ddc9147f5ec
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/zap/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
-index 2d8902f69097..f12578b27338 100644
---- a/pkgs/tools/networking/zap/default.nix
-+++ b/pkgs/tools/networking/zap/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchFromGitHub, jdk, ant, runtimeShell }:
-+{ stdenv, fetchFromGitHub, jdk8, ant, runtimeShell }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d19e4e5f012..159d31a2dfc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1272,7 +1272,10 @@ in
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
  
-+let jdk = jdk8; in
- stdenv.mkDerivation rec {
-   pname = "zap";
-   version = "2.7.0";
+-  azureus = callPackage ../tools/networking/p2p/azureus { };
++  azureus = callPackage ../tools/networking/p2p/azureus {
++    jdk = jdk8;
++    swt = swt_jdk8;
++  };
+ 
+   b3sum = callPackage ../tools/security/b3sum {};
+ 
