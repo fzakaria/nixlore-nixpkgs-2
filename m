@@ -1,41 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] pantheon.elementary-files: 4.4.2 -> 4.4.3
-Date: Sun, 07 Jun 2020 18:41:35 +0000
-Message-ID: <89760.patch.5b5081f52d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] pantheon.sideload: 1.1.0 -> 1.1.1
+Date: Sun, 07 Jun 2020 18:41:36 +0000
+Message-ID: <89760.patch.05d5406fd80b@nixpkgs.nixlore.dev>
 In-Reply-To: <89760@nixpkgs.nixlore.dev>
 References: <89760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/5b5081f52d20f2d3c760dad4b7de74e1f285db2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/05d5406fd80b07cc6bc65cb2f872798259eec504
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/files/releases/tag/4.4.3
+https://github.com/elementary/sideload/releases/tag/1.1.1
 ---
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/sideload/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index ed557da5449f..346971d4fb41 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
+index 01048d881d52..379eede979f6 100644
+--- a/pkgs/desktops/pantheon/apps/sideload/default.nix
++++ b/pkgs/desktops/pantheon/apps/sideload/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "4.4.2";
-+  version = "4.4.3";
+   pname = "sideload";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   repoName = "files";
- 
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "1n18b3m3vgvmmgpfbgnfnz0z98bkgbfrfkx25jqbwsdnwrlb4li6";
-+    sha256 = "14i5icgpsy78mr7w6cav38p7shfk784b6nlxz9y72rbcxky036yc";
+-    sha256 = "1nnaq4vc0aag6pckxhrma5qv8al7i00rrlg95ac4iqqmivja7i92";
++    sha256 = "0mlc3nm2navzxm8k1rwpbw4w6mv30lmhqybm8jqxd4v8x7my73vq";
    };
  
    passthru = {
