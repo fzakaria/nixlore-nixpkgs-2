@@ -1,12 +1,12 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/82] pdftk: use jre8
-Date: Sun, 07 Jun 2020 10:48:14 +0000
-Message-ID: <89731.patch.a609d7ed1f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/82] gephi: use jdk8
+Date: Sun, 07 Jun 2020 10:48:15 +0000
+Message-ID: <89731.patch.e5ae2a019fff@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/a609d7ed1f82bbf1bf6e29a2d6023a9c15b2da09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/e5ae2a019fffed513efd108f946e2d02b2db2466
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5ee127db836..349a36db4fb5 100644
+index 349a36db4fb5..727a348c2b38 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22568,7 +22568,9 @@ in
-   };
+@@ -12452,7 +12452,9 @@ in
+   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
+   gecode = gecode_6;
  
-   pdfcpu = callPackage ../applications/graphics/pdfcpu { };
--  pdftk = callPackage ../tools/typesetting/pdftk { };
-+  pdftk = callPackage ../tools/typesetting/pdftk {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  gephi = callPackage ../applications/science/misc/gephi { };
++  gephi = callPackage ../applications/science/misc/gephi {
++    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
 +  };
-   pdftk-legacy = lowPrio (callPackage ../tools/typesetting/pdftk/legacy.nix { });
-   pdfgrep  = callPackage ../tools/typesetting/pdfgrep { };
  
+   gegl = callPackage ../development/libraries/gegl {
+     inherit (darwin.apple_sdk.frameworks) OpenGL;
