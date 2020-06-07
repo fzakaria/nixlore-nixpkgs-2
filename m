@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium seems blurry since 81 -> 83 update
-Date: Sun, 07 Jun 2020 09:58:09 +0000
-Message-ID: <89512.c640188875@nixpkgs.nixlore.dev>
-In-Reply-To: <89512@nixpkgs.nixlore.dev>
-References: <89512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
+Date: Sun, 07 Jun 2020 09:59:16 +0000
+Message-ID: <89408.rc436345957@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-640188875
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436345957
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@8573 Interesting, with Chromium `83.0.4103.97` I have a `window.devicePixelRatio` of `1`. So this seems to depend on some other configuration as well. I use Wayland (Sway) with XWayland for Chromium. I do explicitly set the DPI to 96 which should be the default. Can you check that value on your setup (e.g. as described in the [Arch wiki](https://wiki.archlinux.org/index.php/Xorg#Display_size_and_DPI))? Maybe this is used to compute the value of `window.devicePixelRatio`.
+> diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  buildInputs = with stdenv.lib;
+> +    concatLists (
+> +      mapAttrsToList ( feat: enabled:
+> +        optionals enabled (featureDeps."${feat}" or [])
+> +      ) features
+> +    );
+> +
+> +  src = fetchFromGitHub {
+
+We prefer having `src` at the top, see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
