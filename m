@@ -1,33 +1,30 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/82] alloy*: use jre8
-Date: Sun, 07 Jun 2020 10:48:28 +0000
-Message-ID: <89731.patch.d48b03d237a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/82] avian: use jdk8
+Date: Sun, 07 Jun 2020 10:48:29 +0000
+Message-ID: <89731.patch.6efb7252f5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/d48b03d237a735b49925fff81158b90df3559005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/6efb7252f5b63b2b1bd181b2a4dd9831334366eb
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c887f550cbc6..2618b2053ca7 100644
+index 2618b2053ca7..5a673d639320 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10481,7 +10481,9 @@ in
+@@ -8490,6 +8490,7 @@ in
  
-   adtool = callPackage ../tools/admin/adtool { };
+   avian = callPackage ../development/compilers/avian {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Foundation;
++    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
  
--  inherit (callPackage ../development/tools/alloy { })
-+  inherit (callPackage ../development/tools/alloy {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  })
-     alloy4
-     alloy5
-     alloy;
+   bigloo = callPackage ../development/compilers/bigloo { };
