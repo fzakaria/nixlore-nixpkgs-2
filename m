@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Sun, 07 Jun 2020 21:13:34 +0000
-Message-ID: <89572.rc436402452@nixpkgs.nixlore.dev>
-In-Reply-To: <89572.rc436401192@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev> <89572.rc436401192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cq-editor: 0.1RC2 -> 0.1.1
+Date: Sun, 07 Jun 2020 21:20:28 +0000
+Message-ID: <89597.r425854308@nixpkgs.nixlore.dev>
+In-Reply-To: <89597@nixpkgs.nixlore.dev>
+References: <89597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r436402452
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89597#pullrequestreview-425854308
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -6,41 +6,113 @@ let
-> [...]
-> +    (map (clauseConf "stub-zone") cfg.settings.stub-zone)
-> +    (map (clauseConf "forward-zone") cfg.settings.forward-zone)
-> +    (clauseConf "python" cfg.settings.python)
-> +  ]));
-> +
-> +  rootTrustAnchorFile = "${cfg.stateDir}/root.key";
-> +
-> +  unboundWrapped = pkgs.stdenv.mkDerivation {
+Approved.
 
-**If** there is the ability to specify all secrets as included files instead of directly embedding in the configuration file we should definitely avoid putting this file in the mutable state directory.
+Built and tested, works fine.
+
+Reviewed-by: marcus7070 <marcus7070@users.noreply.github.com>
