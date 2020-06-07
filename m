@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: default to ffmpeg_4
-Date: Sun, 07 Jun 2020 12:41:18 +0000
-Message-ID: <89264.c640213131@nixpkgs.nixlore.dev>
-In-Reply-To: <89264@nixpkgs.nixlore.dev>
-References: <89264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cryptpad: allow config with attrset
+Date: Sun, 07 Jun 2020 12:44:23 +0000
+Message-ID: <89384.rc436359577@nixpkgs.nixlore.dev>
+In-Reply-To: <89384.patch.c9704c6eaf49@nixpkgs.nixlore.dev>
+References: <89384@nixpkgs.nixlore.dev> <89384.patch.c9704c6eaf49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89264#issuecomment-640213131
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89384#discussion_r436359577
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+> @@ -50,5 +76,23 @@ in
+>          WorkingDirectory = "%S/cryptpad";
+>        };
+>      };
+> +
+> +    services.cryptpad.settings = {
+
+this should be the default value of the option, or at least be declared with `lib.mkDefault`
