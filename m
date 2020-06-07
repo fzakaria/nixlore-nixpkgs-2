@@ -1,30 +1,23 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electron: mark electron versions < 6 insecure
-Date: Sun, 07 Jun 2020 18:24:37 +0000
-Message-ID: <89758.patch.149987489c31@nixpkgs.nixlore.dev>
-In-Reply-To: <89758@nixpkgs.nixlore.dev>
-References: <89758@nixpkgs.nixlore.dev>
+Subject: Add documentation for `writePython3` and friends
+Date: Sun, 07 Jun 2020 18:37:51 +0000
+Message-ID: <89759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89758/commits/149987489c3168ec5efc7a68965cde72d365a99e
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89759
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+Currently we have the ability to write shell script within Nixpkgs with `writeScript`, but as soon as we want to write small scripts based on python libraries we have no simple solution. We can fallback on using `nix-shell` but this is not a nice approach when generating code such as within NixOS, as `nix-shell` would be interpreted during the execution and might change behaviour of the channel get update, or might simply not work if the user has no access to the nix daemon.
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 04b610dde1c5..92dd72533aef 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -10,6 +10,7 @@ let
-     license = licenses.mit;
-     maintainers = with maintainers; [ travisbhartwell manveru prusnak ];
-     platforms = [ "x86_64-darwin" "x86_64-linux" "i686-linux" "armv7l-linux" "aarch64-linux" ];
-+    knownVulnerabilities = optional (version < "6") "Electron version ${version} is EOL";
-   };
- 
-   fetcher = vers: tag: hash: fetchurl {
+This is suggestion to add `writePythonScript` as short-cut for generating simple python scripts, which might be used as systemd tasks/services in NixOS.
+
+Here is a small draft of what this might look like:
+https://gist.github.com/nbp/ae53756de2c84a94582b92b89aa1e9ce#file-writepythonscript-nix
+
+(cc @domenkozar )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/89759
