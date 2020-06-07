@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python: pytools: 2019.1.1 -> 2020.2
-Date: Sun, 07 Jun 2020 07:39:02 +0000
-Message-ID: <89723.patch.3a1fbb65e906@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python: pytz: 2019.3 -> 2020.1
+Date: Sun, 07 Jun 2020 07:39:03 +0000
+Message-ID: <89723.patch.f0e5141b4a11@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/3a1fbb65e90684e94d7fea48f6a45d65dd57cd3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/f0e5141b4a11008e78ee918d9bf3062ff42414b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytools/default.nix | 4 ++--
+ pkgs/development/python-modules/pytz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
-index 7321fbef0d6e..965f7f350883 100644
---- a/pkgs/development/python-modules/pytools/default.nix
-+++ b/pkgs/development/python-modules/pytools/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
+index e7ce3b62b5b8..8680a4f8e1d4 100644
+--- a/pkgs/development/python-modules/pytz/default.nix
++++ b/pkgs/development/python-modules/pytz/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytools";
--  version = "2019.1.1";
-+  version = "2020.2";
+   pname = "pytz";
+-  version = "2019.3";
++  version = "2020.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ce2d702ae4ef10a70197b00b93141461140d00578f2a862fa946ca1446a300db";
-+    sha256 = "3cacefed54148aafb07502c7c907cae8d9327ea35df16e3366c883a706ed5601";
+-    sha256 = "b02c06db6cf09c12dd25137e563b31700d3b80fcc4ad23abb7a315f2789819be";
++    sha256 = "c35965d010ce31b23eeb663ed3cc8c906275d6be1a34393a1d73a41febf4a048";
    };
  
-   checkInputs = [ pytest ];
+   checkPhase = ''
