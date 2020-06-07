@@ -1,48 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] zimg: 2.9.2 -> 2.9.3
-Date: Sun, 07 Jun 2020 22:42:43 +0000
-Message-ID: <89776.patch.8830bd8ffe99@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] vapoursynth: R48 -> R49
+Date: Sun, 07 Jun 2020 22:42:44 +0000
+Message-ID: <89776.patch.e3e62d66cada@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/8830bd8ffe99c7ae21f9072a4fc24795c6a60da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/e3e62d66cadafe515cbe3d66af241f80900fa72d
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c9cc36b390963905e29f76d9fedcb3a77bd1907)
+(cherry picked from commit c339130b803f4cf22f08ff411dbd9875a95fd28a)
+This update should fix several bugs introduced in R48.
 ---
- pkgs/development/libraries/zimg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/vapoursynth/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
-index 75f10f94fb38..f5913137e1c2 100644
---- a/pkgs/development/libraries/zimg/default.nix
-+++ b/pkgs/development/libraries/zimg/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 0cdbe396a109..14e7c14099df 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, makeWrapper
+ , zimg, libass, python3, libiconv
+-, ApplicationServices, nasm
++, ApplicationServices
+ , ocrSupport ?  false, tesseract ? null
+ , imwriSupport? true,  imagemagick7 ? null
+ }:
+@@ -12,16 +12,16 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "zimg";
--  version = "2.9.2";
-+  version = "2.9.3";
+   pname = "vapoursynth";
+-  version = "R48";
++  version = "R49";
  
    src = fetchFromGitHub {
-     owner  = "sekrit-twc";
-     repo   = "zimg";
-     rev    = "release-${version}";
--    sha256 = "0jlgrlfs9maixd8mx7gk2kfawz8ixnihkxi7vhyzfy1gq49vmxm2";
-+    sha256 = "1dqyrq3p8bkgvj4ci50ac342hjnhyz6xxvhiwp7wpi3v3nbj7s02";
+     owner  = "vapoursynth";
+     repo   = "vapoursynth";
+     rev    = version;
+-    sha256 = "1i6163bidlp0p9zcnxpsphr44ayfzd51fig4ri7vbrbl9lw9jaih";
++    sha256 = "1d298mlb24nlc2x7pixfbkd0qbpv4c706c32idsgpi96z1spkhvl";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Scaling, colorspace conversion and dithering library";
--    homepage    = https://github.com/sekrit-twc/zimg;
-+    homepage    = "https://github.com/sekrit-twc/zimg";
-     license     = licenses.wtfpl;
-     platforms   = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ rnhmjoj ];
+-  nativeBuildInputs = [ pkgconfig autoreconfHook nasm makeWrapper ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook makeWrapper ];
+   buildInputs = [
+     zimg libass
+     (python3.withPackages (ps: with ps; [ sphinx cython ]))
