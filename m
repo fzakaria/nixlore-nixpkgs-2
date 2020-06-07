@@ -1,47 +1,35 @@
-From: "Ambroz Bizjak" <abizjak.pro@gmail.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] kdegraphics-thumbnailers: Add patch for thumbnail.so hang.
-Date: Sun, 07 Jun 2020 22:42:16 +0000
-Message-ID: <89776.patch.e8cf1234d77a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] libfm: fix duplicate inclusion of libfm-extra
+Date: Sun, 07 Jun 2020 22:42:17 +0000
+Message-ID: <89776.patch.02d2ab3cc13e@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/e8cf1234d77ac2e9121306f46c64aca5c6910396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/02d2ab3cc13e99dbea2fff183beae5fd1b45c068
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugs.kde.org/show_bug.cgi?id=404652
-https://phabricator.kde.org/D26635
-(cherry picked from commit 57e6799d907995242575d94bd37178c59cb3cc9a)
+(cherry picked from commit f5c0535213267164bf26145cfefb94f5ed58c38e)
 ---
- pkgs/applications/kde/kdegraphics-thumbnailers.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libfm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/kde/kdegraphics-thumbnailers.nix b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
-index 6ae45057f19e..d98f2013339d 100644
---- a/pkgs/applications/kde/kdegraphics-thumbnailers.nix
-+++ b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib,
-+  mkDerivation, lib, fetchpatch,
-   extra-cmake-modules, karchive, kio, libkexiv2, libkdcraw
- }:
+diff --git a/pkgs/development/libraries/libfm/default.nix b/pkgs/development/libraries/libfm/default.nix
+index a0323481be9a..2107fdd1420f 100644
+--- a/pkgs/development/libraries/libfm/default.nix
++++ b/pkgs/development/libraries/libfm/default.nix
+@@ -28,6 +28,11 @@ stdenv.mkDerivation rec {
+     "sysconfdir=${placeholder "out"}/etc"
+   ];
  
-@@ -9,6 +9,14 @@ mkDerivation {
-     license = [ lib.licenses.lgpl21 ];
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
-+  patches = [
-+    # Fix a bug with thumbnail.so processes hanging:
-+    # https://bugs.kde.org/show_bug.cgi?id=404652
-+    (fetchpatch {
-+      url = "https://phabricator.kde.org/file/data/tnk4b6roouixzifi6vre/PHID-FILE-qkkedevt7svx7lv56ea5/D26635.diff";
-+      sha256 = "0fq85zhymmrq8vl0y6vgh87qf4c6fhcq704p4kpkaq7y0isxj4h1";
-+    })
-+  ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ karchive kio libkexiv2 libkdcraw ];
- }
++  # libfm-extra is pulled in by menu-cache and thus leads to a collision for libfm
++  postInstall = optional (!extraOnly) ''
++     rm $out/lib/libfm-extra.so $out/lib/libfm-extra.so.* $out/lib/libfm-extra.la $out/lib/pkgconfig/libfm-extra.pc
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
