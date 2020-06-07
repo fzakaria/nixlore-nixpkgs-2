@@ -1,23 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
-Date: Sun, 07 Jun 2020 16:07:54 +0000
-Message-ID: <89545.rc436378013@nixpkgs.nixlore.dev>
-In-Reply-To: <89545.patch.63657a163d72@nixpkgs.nixlore.dev>
-References: <89545@nixpkgs.nixlore.dev> <89545.patch.63657a163d72@nixpkgs.nixlore.dev>
+Subject: Re: Can't build Pytorch
+Date: Sun, 07 Jun 2020 16:20:59 +0000
+Message-ID: <89403.c640243167@nixpkgs.nixlore.dev>
+In-Reply-To: <89403@nixpkgs.nixlore.dev>
+References: <89403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r436378013
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89403#issuecomment-640243167
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-> @@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
->      sha256 = "0bpbkzcr3znbwfdk79c14n5k5hh80iqlk2nc03q95vhimbadk8k7";
->    };
->  
-> +  # from: http://cgit.drumgizmo.org/plugingizmo.git/commit/?id=be64ddf9da525cd5c6757464efc966052731ba71
-> +  patches = [ ./lv2.patch ];
+Same error on `20.09pre228204.467ce5a9f45`
 
-Is it not sufficient to add `http://cgit.drumgizmo.org/plugingizmo.git/patch/?id=be64ddf9da525cd5c6757464efc966052731ba71` to `patches` using `fetchpatch`?
+To my knowledge hydra builds pytorch without CUDA, @tbenst was working on a Hydra for CUDA related libs I believe. Seeing as `cuda` and `nccl` are part of the name of the symbol `_ZN5torch4cuda4nccl6detail16throw_nccl_errorE12ncclResult_t`, I think this is an issue related to CUDA.
