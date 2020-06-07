@@ -1,22 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build Pytorch
-Date: Sun, 07 Jun 2020 16:38:26 +0000
-Message-ID: <89403.c640245559@nixpkgs.nixlore.dev>
-In-Reply-To: <89403@nixpkgs.nixlore.dev>
-References: <89403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] epkowa: fix parsing of interpreters (#82909)
+Date: Sun, 07 Jun 2020 16:40:38 +0000
+Message-ID: <89506.merged.1591548038@nixpkgs.nixlore.dev>
+In-Reply-To: <89506@nixpkgs.nixlore.dev>
+References: <89506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89403#issuecomment-640245559
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89506
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I have seen this: https://github.com/pytorch/pytorch/issues/32638
-
-Corrected by https://github.com/pytorch/pytorch/commit/58cffbff91844217b9f4546e50ea0ab95544cb6a
-
-Which is part of milestone 1.4.1 : https://github.com/pytorch/pytorch/milestone/14
-but 1.5.0 seems on the way and the issue still not closed.
-
-Anyway, I will investigate upstream and PR update accordingly
+Merged into release-20.03 as 0c2ddc1d4aaf659f0aa0d1e8ebf27b15e034e027.
