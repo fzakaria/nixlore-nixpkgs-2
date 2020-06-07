@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python: serpent: 1.28 -> 1.30.2
-Date: Sun, 07 Jun 2020 07:39:25 +0000
-Message-ID: <89723.patch.c0a9aea47e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python: setuptools_scm: 3.4.3 -> 4.1.2
+Date: Sun, 07 Jun 2020 07:39:26 +0000
+Message-ID: <89723.patch.cff2da07e412@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/c0a9aea47e737132c30506202c191157f7afc953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/cff2da07e41217e6b87610e0aa38181dbd6b0877
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/serpent/default.nix | 4 ++--
+ pkgs/development/python-modules/setuptools_scm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/serpent/default.nix b/pkgs/development/python-modules/serpent/default.nix
-index 701de5200461..cfb734e54759 100644
---- a/pkgs/development/python-modules/serpent/default.nix
-+++ b/pkgs/development/python-modules/serpent/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/setuptools_scm/default.nix b/pkgs/development/python-modules/setuptools_scm/default.nix
+index 54622c36e6b7..fb527a1336d9 100644
+--- a/pkgs/development/python-modules/setuptools_scm/default.nix
++++ b/pkgs/development/python-modules/setuptools_scm/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "serpent";
--  version = "1.28";
-+  version = "1.30.2";
+   pname = "setuptools_scm";
+-  version = "3.4.3";
++  version = "4.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1arnckykpkvv2qrp49l1k7q5mr5pisswl0rvdx98x8wsl1n361pk";
-+    sha256 = "72753820246a7d8486e8b385353e3bbf769abfceec2e850fa527a288b084ff7a";
+-    sha256 = "26b8a108783cd88f4b15ff1f0f347d6b476db25d0c226159b835d713f9487320";
++    sha256 = "a8994582e716ec690f33fec70cca0f85bd23ec974e3f783233e4879090a7faa8";
    };
  
-   propagatedBuildInputs = lib.optionals isPy27 [ enum34 ];
+   # Requires pytest, circular dependency
