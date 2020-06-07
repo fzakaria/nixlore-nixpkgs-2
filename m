@@ -1,48 +1,42 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/82] antlr: use jre8
-Date: Sun, 07 Jun 2020 10:47:39 +0000
-Message-ID: <89731.patch.cb973a0368d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/82] dwarf-fortress: use jdk8
+Date: Sun, 07 Jun 2020 10:47:40 +0000
+Message-ID: <89731.patch.cdcdeb63b2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/cb973a0368d6e7a8fb1d2f1250a0074b393d3812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/cdcdeb63b2a11c24f5da637351373ffa27a9cb2d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/games/dwarf-fortress/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0099221797d4..70094f95b7df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10466,13 +10466,21 @@ in
+diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+index 0664af117e1e..2a4df9bf7cf7 100644
+--- a/pkgs/games/dwarf-fortress/default.nix
++++ b/pkgs/games/dwarf-fortress/default.nix
+@@ -86,6 +86,8 @@ let
+         twbt = twbt;
+         dfhack = dfhack;
+         dwarf-therapist = dwarf-therapist;
++
++        jdk = pkgs.jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+       };
+   }) (lib.attrNames self.df-hashes));
  
-   ansible-lint = with python3.pkgs; toPythonApplication ansible-lint;
+@@ -104,7 +106,9 @@ let
  
--  antlr = callPackage ../development/tools/parsing/antlr/2.7.7.nix { };
-+  antlr = callPackage ../development/tools/parsing/antlr/2.7.7.nix {
-+    jdk = jdk8; # todo: remove override https://github.com/nixos/nixpkgs/pull/89731
-+  };
+     soundSense = callPackage ./soundsense.nix { };
  
--  antlr3_4 = callPackage ../development/tools/parsing/antlr/3.4.nix { };
--  antlr3_5 = callPackage ../development/tools/parsing/antlr/3.5.nix { };
-+  antlr3_4 = callPackage ../development/tools/parsing/antlr/3.4.nix {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
-+  antlr3_5 = callPackage ../development/tools/parsing/antlr/3.5.nix {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
-   antlr3 = antlr3_5;
+-    legends-browser = callPackage ./legends-browser {};
++    legends-browser = callPackage ./legends-browser {
++      jre = pkgs.jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++    };
  
--  antlr4_7 = callPackage ../development/tools/parsing/antlr/4.7.nix { };
-+  antlr4_7 = callPackage ../development/tools/parsing/antlr/4.7.nix {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
-   antlr4 = antlr4_7;
- 
-   apacheAnt = callPackage ../development/tools/build-managers/apache-ant { };
+     themes = recurseIntoAttrs (callPackage ./themes {
+       stdenv = stdenvNoCC;
