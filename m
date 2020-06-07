@@ -1,44 +1,43 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydsdl: init at 1.4.2
-Date: Sun, 07 Jun 2020 12:05:28 +0000
-Message-ID: <89735.patch.3f50371a61ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.nunavut: init at 0.3.0
+Date: Sun, 07 Jun 2020 12:05:29 +0000
+Message-ID: <89735.patch.1553a46f280e@nixpkgs.nixlore.dev>
 In-Reply-To: <89735@nixpkgs.nixlore.dev>
 References: <89735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89735/commits/3f50371a61eaffcccb3bb965b4fd5697921efbc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89735/commits/1553a46f280e18e8960e8d64d251dc68b7f5e55a
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydsdl/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/nunavut/default.nix        | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydsdl/default.nix
+ create mode 100644 pkgs/development/python-modules/nunavut/default.nix
 
-diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
+diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
 new file mode 100644
-index 000000000000..655adecd5c89
+index 000000000000..96247c93000b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydsdl/default.nix
++++ b/pkgs/development/python-modules/nunavut/default.nix
 @@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder }:
++{ lib, buildPythonPackage, pythonOlder, fetchPypi, pydsdl }:
 +
 + buildPythonPackage rec {
-+  pname = "pydsdl";
-+  version = "1.4.2";
++  pname = "nunavut";
++  version = "0.3.0";
 +  disabled = pythonOlder "3.5"; # only python>=3.5 is supported
 +
-+  src = fetchFromGitHub {
-+    owner = "UAVCAN";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "03kbpzdrjzj5vpgz5rhc110pm1axdn3ynv88b42zq6iyab4k8k1x";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ycnxrw2qgm7kdapsnhz80jsqkghgvb5giqwapn0m30rplwc3s36";
 +  };
 +
 +  propagatedBuildInputs = [
++    pydsdl
 +  ];
 +
 +  # allow for writable directory for darwin
@@ -48,29 +47,30 @@ index 000000000000..655adecd5c89
 +
 +  # repo doesn't contain tests, ensure imports aren't broken
 +  pythonImportsCheck = [
-+    "pydsdl"
++    "nunavut"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A UAVCAN DSDL compiler frontend implemented in Python";
++    description = "A UAVCAN DSDL template engine";
 +    longDescription = ''
-+      It supports all DSDL features defined in the UAVCAN specification.
++      It exposes a pydsdl abstract syntax tree to Jinja2 templates allowing
++      authors to generate code, schemas, metadata, documentation, etc.
 +    '';
-+    homepage = "https://uavcan.org";
++    homepage = "https://nunavut.readthedocs.io/";
 +    maintainers = with maintainers; [ wucke13 ];
-+    license = licenses.mit;
++    license = with licenses; [ bsd3 mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00960b457252..451bcff62a1e 100644
+index 451bcff62a1e..cd9d8de823eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1287,6 +1287,8 @@ in {
+@@ -1002,6 +1002,8 @@ in {
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
  
-   pyscreenshot = callPackage ../development/python-modules/pyscreenshot { };
+   numericalunits = callPackage ../development/python-modules/numericalunits { };
++  
++  nunavut = callPackage ../development/python-modules/nunavut { };
  
-+  pydsdl = callPackage ../development/python-modules/pydsdl { };
-+
-   pyside = callPackage ../development/python-modules/pyside {
-     inherit (pkgs) mesa;
-   };
+   oath = callPackage ../development/python-modules/oath { };
+ 
