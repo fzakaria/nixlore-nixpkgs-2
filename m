@@ -1,20 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rubyMinimal: don't reference stdenv.cc
-Date: Sun, 07 Jun 2020 14:24:58 +0000
-Message-ID: <89726.c640226713@nixpkgs.nixlore.dev>
-In-Reply-To: <89726@nixpkgs.nixlore.dev>
-References: <89726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
+Date: Sun, 07 Jun 2020 14:35:21 +0000
+Message-ID: <89662.rc436369697@nixpkgs.nixlore.dev>
+In-Reply-To: <89662.rc436359421@nixpkgs.nixlore.dev>
+References: <89662@nixpkgs.nixlore.dev> <89662.rc436359421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89726#issuecomment-640226713
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662#discussion_r436369697
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I notice that `removeReferenceToCC` is `true` by default and that's why so many path changes were detected. I think the intention of this flag was a bit different then what I originally presumed - it intended only to remove the cflags given to the compiler, found in `$out/lib/libruby*.so`, for the default `ruby` build.
+> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+> @@ -45,6 +47,21 @@ in
+>          '';
+>        };
+>  
+> +      settings = mkOption {
+> +        type = with types; attrsOf (oneOf [ bool str ]);
+> +        default = {};
+> +        description = ''
+> +          ssmtp configuration. Refer to
 
-I'm not sure what to do now. `removeReferenceToCC` doesn't remove all references as one might expected and removing the reference at `rbconfig.rb` would probably break some gems that depend on this feature? If the answer is yes, here's a proposal:
-
-- Remove the `removeReferenceToCC` flag completely, because we can't truly remove remove all cc references if there are gems that require this feature.
-- Remove references to `cc` only if `JitSupport` is `false` - both in `libruby.so` and in `rbconfig.rb`.
+@Ma27 I feel like this isn't rendering correctly... Any thoughts?
+```
+      settings = mkOption {
+        type = with types; attrsOf (oneOf [ bool str ]);
+        default = {};
+        description = ''
+          <citerefentry><refentrytitle>ssmtp</refentrytitle><manvolnum>5</manvolnum></citerefentry> configuration. Refer
+          to <link xlink:href="https://linux.die.net/man/5/ssmtp.conf"/> for details on supported values.
+        '';
+        example = literalExample ''
+          {
+            Debug = true;
+            FromLineOverride = false;
+          }
+        '';
+      };
+```
+![Screenshot_20200607_103333](https://user-images.githubusercontent.com/7755101/83971655-6cb61380-a8aa-11ea-9a4c-a10d50de4d43.png)
