@@ -1,13 +1,13 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sun, 07 Jun 2020 04:54:34 +0000
-Message-ID: <89408.rc436324722@nixpkgs.nixlore.dev>
-In-Reply-To: <89408.rc436293651@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev> <89408.rc436293651@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2020 05:14:26 +0000
+Message-ID: <89408.rc436325741@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436324722
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436325741
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
 > @@ -0,0 +1,57 @@
 > [...]
+> +in
+> +stdenv.mkDerivation rec {
 > +  pname = "libucl";
 > +  version = "0.8.1";
 > +
-> +  nativeBuildInputs = [ pkgconfig autoreconfHook ] ++
-> +  stdenv.lib.concatLists (
-> +    stdenv.lib.mapAttrsToList (
-> +      name: value:
-> +      stdenv.lib.optionals value (featureDeps."${name}" or [])
+> +  nativeBuildInputs = with stdenv.lib;
+> +    [ pkgconfig autoreconfHook ] ++
+> +    concatLists (
 
-I've renamed the arguments though.
+Ok that looks better. But, I think all of these deps should go to regular `buildInputs`, not native.
