@@ -1,33 +1,36 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/82] libmatthew_java: use jdk8
-Date: Sun, 07 Jun 2020 10:48:34 +0000
-Message-ID: <89731.patch.259316e51405@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/82] hdf_java, hdfview: use jdk8
+Date: Sun, 07 Jun 2020 10:48:35 +0000
+Message-ID: <89731.patch.42ecb331554a@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/259316e514051a271b37682314b7b75b854c565f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/42ecb331554a7fc8826875a3867f74c9a114a33f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 883fa6c7cc89..69ada5a18244 100644
+index 69ada5a18244..49d5a90aa55b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13891,7 +13891,9 @@ in
-     guile = guile_2_0;
+@@ -4394,11 +4394,11 @@ in
+   }));
+ 
+   hdfview = callPackage ../tools/misc/hdfview {
+-    javac = jdk;
++    javac = jdk8; # TODO: https://github.com/NixOS/nixpkgs/pull/89731
    };
  
--  libmatthew_java = callPackage ../development/libraries/java/libmatthew-java { };
-+  libmatthew_java = callPackage ../development/libraries/java/libmatthew-java {
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
+   hdf_java = callPackage ../tools/misc/hdfjava {
+-    javac = jdk;
++    javac = jdk8; # TODO: https://github.com/NixOS/nixpkgs/pull/89731
+   };
  
-   libmatroska = callPackage ../development/libraries/libmatroska { };
- 
+   hecate = callPackage ../applications/editors/hecate { };
