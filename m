@@ -1,23 +1,31 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add documentation for `writePython3` and friends
-Date: Sun, 07 Jun 2020 18:37:51 +0000
-Message-ID: <89759@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] Pantheon updates
+Date: Sun, 07 Jun 2020 18:41:25 +0000
+Message-ID: <89760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89759
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently we have the ability to write shell script within Nixpkgs with `writeScript`, but as soon as we want to write small scripts based on python libraries we have no simple solution. We can fallback on using `nix-shell` but this is not a nice approach when generating code such as within NixOS, as `nix-shell` would be interpreted during the execution and might change behaviour of the channel get update, or might simply not work if the user has no access to the nix daemon.
+###### Motivation for this change
 
-This is suggestion to add `writePythonScript` as short-cut for generating simple python scripts, which might be used as systemd tasks/services in NixOS.
+###### Things done
 
-Here is a small draft of what this might look like:
-https://gist.github.com/nbp/ae53756de2c84a94582b92b89aa1e9ce#file-writepythonscript-nix
-
-(cc @domenkozar )
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89759
+GitHub: https://github.com/NixOS/nixpkgs/pull/89760
+base-commit: 1059cdab38907496fd3370a9ec4420b1ff200ed2
