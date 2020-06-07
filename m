@@ -1,41 +1,40 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/82] octave: use jdk8
-Date: Sun, 07 Jun 2020 10:47:48 +0000
-Message-ID: <89731.patch.7552827fb42a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/82] sage: use jdk8
+Date: Sun, 07 Jun 2020 10:47:49 +0000
+Message-ID: <89731.patch.1c576d0b37b1@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/7552827fb42a79ce52126a3203c8fa43e7248434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/1c576d0b37b14a2887afe9f9ac6751d6dc00444f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/science/math/sage/sage-env.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d9608f051faf..df20b379e12b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10080,15 +10080,18 @@ in
+diff --git a/pkgs/applications/science/math/sage/sage-env.nix b/pkgs/applications/science/math/sage/sage-env.nix
+index 626e1bf1ea92..ba7f6ccd18b5 100644
+--- a/pkgs/applications/science/math/sage/sage-env.nix
++++ b/pkgs/applications/science/math/sage/sage-env.nix
+@@ -50,7 +50,7 @@
+ , zlib
+ , gsl
+ , ntl
+-, jdk
++, jdk8
+ , less
+ }:
  
-   octave = callPackage ../development/interpreters/octave {
-     python = python3;
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
-   octave-jit = callPackage ../development/interpreters/octave {
-     python = python3;
-     enableJIT = true;
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
-   octaveFull = (lowPrio (libsForQt512.callPackage ../development/interpreters/octave {
-     python = python3;
-     enableQt = true;
-     overridePlatforms = ["x86_64-linux" "x86_64-darwin"];
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   }));
+@@ -61,6 +61,8 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ # dependencies.
  
-   ocropus = callPackage ../applications/misc/ocropus { };
+ let
++  jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++
+   runtimepath = (lib.makeBinPath ([
+     "@sage-local@"
+     "@sage-local@/build"
