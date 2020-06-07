@@ -1,19 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 07 Jun 2020 22:39:28 +0000
-Message-ID: <89775.c640290484@nixpkgs.nixlore.dev>
-In-Reply-To: <89775@nixpkgs.nixlore.dev>
-References: <89775@nixpkgs.nixlore.dev>
+Subject: Re: ncurses-5's symlink approach to providing libtinfo.so is broken
+Date: Sun, 07 Jun 2020 22:40:43 +0000
+Message-ID: <89769.c640290643@nixpkgs.nixlore.dev>
+In-Reply-To: <89769@nixpkgs.nixlore.dev>
+References: <89769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-640290484
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89769#issuecomment-640290643
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't shake the feeling that we may need a better solution than this. Possibly an intermediate derivation to parse a given Android package XML and output JSON?
+Does musl not like when soname != fname? I think it's a pretty common strategy when one library is replaced by another, to just symlink it, so we may see this same kind of issue elsewhere.
 
-Effectively, I'd like to be able to point androidenv at a custom repo definition and have it just work. Just using the XML is more direct than having to create a .nix.
+The copy & patchelf approach is probably the best, even if it does give some duplication (~500K).
 
-I'll give it some thought but am welcome to suggestions. Android development requires lots of different tool versions as Google releases them and I don't like either solution of needing to wait on androidenv to update or maintaining my own fork of it for Android projects.
+Ncurses does have a `--with-termlib` flag that will split libncurses and libtinfo, but I don't think we want this because some things might expect libtinfo symbols in ncursesw.
