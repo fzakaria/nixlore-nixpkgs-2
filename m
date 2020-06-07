@@ -1,35 +1,61 @@
-From: "nphilou" <nphilou@users.noreply.github.com>
+From: "Philippe Nguyen" <nphilou@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.prometheus_flask_exporter: init at 0.15.4
-Date: Sun, 07 Jun 2020 07:25:40 +0000
-Message-ID: <89720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.prometheus_flask_exporter: init at 0.15.4
+Date: Sun, 07 Jun 2020 07:25:41 +0000
+Message-ID: <89720.patch.450cb365460a@nixpkgs.nixlore.dev>
+In-Reply-To: <89720@nixpkgs.nixlore.dev>
+References: <89720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89720/commits/450cb365460a7f1937c95c9b8471dd4baf1599bd
 X-GitHub-Login: nphilou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add prometheus-flask-exporter python package
-
-###### Motivation for this change
-
-This package is required to update mlflow to last version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89720
-base-commit: f26d6639f278bb03bf8dcde3b8fccc855f313154
+ .../prometheus_flask_exporter/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/prometheus_flask_exporter/default.nix
+
+diff --git a/pkgs/development/python-modules/prometheus_flask_exporter/default.nix b/pkgs/development/python-modules/prometheus_flask_exporter/default.nix
+new file mode 100644
+index 000000000000..1f66f4bd4c15
+--- /dev/null
++++ b/pkgs/development/python-modules/prometheus_flask_exporter/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchPypi, flask, prometheus_client }:
++
++buildPythonPackage rec {
++  pname = "prometheus_flask_exporter";
++  version = "0.15.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "c590656b45fa6dd23d81dec3d3dc1e31b17fcba48310f69d0ff31b5c865fc799";
++  };
++
++  propagatedBuildInputs = [
++    flask prometheus_client
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/rycus86/prometheus_flask_exporter";
++    description = "Prometheus exporter for Flask applications";
++    maintainers = with maintainers; [ nphilou ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1ae539fb6f8..a49827ab6222 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4646,6 +4646,8 @@ in {
+ 
+   prometheus_client = callPackage ../development/python-modules/prometheus_client { };
+ 
++  prometheus_flask_exporter = callPackage ../development/python-modules/prometheus_flask_exporter { };
++
+   promise = callPackage ../development/python-modules/promise { };
+ 
+   prompt_toolkit = let
