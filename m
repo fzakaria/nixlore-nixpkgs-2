@@ -1,10 +1,12 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocrmypdf: 9.8.0 -> 9.8.2
-Date: Sun, 07 Jun 2020 00:24:07 +0000
-Message-ID: <89710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocrmypdf: 9.8.0 -> 9.8.2
+Date: Sun, 07 Jun 2020 00:24:08 +0000
+Message-ID: <89710.patch.96bfdf284336@nixpkgs.nixlore.dev>
+In-Reply-To: <89710@nixpkgs.nixlore.dev>
+References: <89710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89710/commits/96bfdf2843362757007ebb498510c14d9f709a5e
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,19 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 version bump also fixes build after pikepdf update:
 https://github.com/NixOS/nixpkgs/pull/88680
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89710
-base-commit: 0998dc491215c9224b45c1262c5ecdba93db622c
+ pkgs/tools/text/ocrmypdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
+index 19690e270af0..874dc59c7fd7 100644
+--- a/pkgs/tools/text/ocrmypdf/default.nix
++++ b/pkgs/tools/text/ocrmypdf/default.nix
+@@ -12,7 +12,6 @@
+ , unpaper
+ , substituteAll
+ }:
+-
+ let
+   inherit (python3Packages) buildPythonApplication;
+ 
+@@ -27,16 +26,17 @@ let
+     pillow
+   ];
+ 
+-in buildPythonApplication rec {
++in
++buildPythonApplication rec {
+   pname = "ocrmypdf";
+-  version = "9.8.0";
++  version = "9.8.2";
+   disabled = ! python3Packages.isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "jbarlow83";
+     repo = "OCRmyPDF";
+     rev = "v${version}";
+-    sha256 = "1l4bwnbd3g0wmdx8yv8hi5wm2z2q67y9mwrvrc4xxmkdrb5y8jcd";
++    sha256 = "0zff9gsbfaf72p8zbjamn6513czpr7papyh1jy0fz1z2a9h7ya0g";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
