@@ -1,58 +1,34 @@
-From: "IQubic" <avi.caspe@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Sun, 07 Jun 2020 03:46:11 +0000
-Message-ID: <89714.patch.16cb4fe39ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <89714@nixpkgs.nixlore.dev>
-References: <89714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki: format to fix indentation
+Date: Sun, 07 Jun 2020 04:01:20 +0000
+Message-ID: <89715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714/commits/16cb4fe39ad2bd22f32ede817874fee1d21fc86b
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89715
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/caster-soundboard/default.nix          | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Indentation was off the coding standards, so ran it through nixpkgs-fmt to
+sanitize; no manual changes.
 
-diff --git a/pkgs/applications/audio/caster-soundboard/default.nix b/pkgs/applications/audio/caster-soundboard/default.nix
-index 4fd769227221..d20d7528eb93 100644
---- a/pkgs/applications/audio/caster-soundboard/default.nix
-+++ b/pkgs/applications/audio/caster-soundboard/default.nix
-@@ -2,14 +2,16 @@
- , qmake, qtmultimedia, gst_all_1 }:
- 
- mkDerivation {
--  name = "caster-soundboard";
-+  pname = "caster-soundboard";
-   version = "unstable-2019-9-28";
--  src = fetchFromGitHub {
-+
-+   src = fetchFromGitHub {
-     owner = "JupiterBroadcasting";
-     repo = "CasterSoundboard";
-     rev = "1a84315b3a3d4bdca1a4b784bd19460637f44438";
-     sha256 = "1npjcxw304hv8ihwv13cslbn2rcd6iqnknyqz94rdi496d1kfwv1";
-   };
-+
-   sourceRoot = "source/CasterSoundboard";
- 
-   buildInputs = [
-@@ -27,11 +29,11 @@ mkDerivation {
-     ''--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"''
-   ];
- 
--  meta = {
--    description = "A soundboard for hot-keying and playing back sounds.";
-+  meta = with stdenv.lib; {
-+    description = "A soundboard for hot-keying and playing back sounds";
-     homepage = "https://github.com/JupiterBroadcasting/CasterSoundboard";
--    maintainers = [ stdenv.lib.maintainers.iqubic ];
--    license = stdenv.lib.licenses.lgpl3;
--    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ maintainers.iqubic ];
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89715
+base-commit: 7a8614cf9173d8680adf8893dcffe92dfa38ad97
