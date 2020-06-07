@@ -1,42 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/82] dwarf-fortress: use jdk8
-Date: Sun, 07 Jun 2020 10:47:40 +0000
-Message-ID: <89731.patch.cdcdeb63b2a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/82] freenet: use jdk8
+Date: Sun, 07 Jun 2020 10:47:41 +0000
+Message-ID: <89731.patch.c37d47d5729f@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/cdcdeb63b2a11c24f5da637351373ffa27a9cb2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/c37d47d5729f44db56c72cceb027bb1db0cc18c4
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index 0664af117e1e..2a4df9bf7cf7 100644
---- a/pkgs/games/dwarf-fortress/default.nix
-+++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -86,6 +86,8 @@ let
-         twbt = twbt;
-         dfhack = dfhack;
-         dwarf-therapist = dwarf-therapist;
-+
-+        jdk = pkgs.jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-       };
-   }) (lib.attrNames self.df-hashes));
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70094f95b7df..64a9d395d1d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20697,7 +20697,9 @@ in
  
-@@ -104,7 +106,9 @@ let
+   freemind = callPackage ../applications/misc/freemind { };
  
-     soundSense = callPackage ./soundsense.nix { };
+-  freenet = callPackage ../applications/networking/p2p/freenet { };
++  freenet = callPackage ../applications/networking/p2p/freenet {
++    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++  };
  
--    legends-browser = callPackage ./legends-browser {};
-+    legends-browser = callPackage ./legends-browser {
-+      jre = pkgs.jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+    };
+   freeoffice = callPackage ../applications/office/softmaker/freeoffice.nix {};
  
-     themes = recurseIntoAttrs (callPackage ./themes {
-       stdenv = stdenvNoCC;
