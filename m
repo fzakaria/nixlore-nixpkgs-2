@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 07 Jun 2020 00:42:33 +0000
-Message-ID: <89388.c640138679@nixpkgs.nixlore.dev>
-In-Reply-To: <89388@nixpkgs.nixlore.dev>
-References: <89388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: 1.14.3 -> 1.14.4
+Date: Sun, 07 Jun 2020 01:45:56 +0000
+Message-ID: <89334.c640143414@nixpkgs.nixlore.dev>
+In-Reply-To: <89334@nixpkgs.nixlore.dev>
+References: <89334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-640138679
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89334#issuecomment-640143414
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:scream: in *2016*!
-
-Does that point to a possible solution?
+Possibly related? https://github.com/golang/go/issues/35113
