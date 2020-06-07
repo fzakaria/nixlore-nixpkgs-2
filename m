@@ -1,31 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/82] gradle: use jdk8
-Date: Sun, 07 Jun 2020 10:48:13 +0000
-Message-ID: <89731.patch.f5ac140ce729@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/82] pdftk: use jre8
+Date: Sun, 07 Jun 2020 10:48:14 +0000
+Message-ID: <89731.patch.a609d7ed1f82@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/f5ac140ce7291b15199a1868bf75b2db75ec827d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/a609d7ed1f82bbf1bf6e29a2d6023a9c15b2da09
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4dfd7b141414..b5ee127db836 100644
+index b5ee127db836..349a36db4fb5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11085,7 +11085,7 @@ in
-   gputils = callPackage ../development/tools/misc/gputils { };
- 
-   gradleGen = callPackage ../development/tools/build-managers/gradle {
--    java = jdk;
-+    java = jdk8; # TODO: upgrade https://github.com/NixOS/nixpkgs/pull/89731
+@@ -22568,7 +22568,9 @@ in
    };
-   gradle = res.gradleGen.gradle_latest;
-   gradle_4_10 = res.gradleGen.gradle_4_10;
+ 
+   pdfcpu = callPackage ../applications/graphics/pdfcpu { };
+-  pdftk = callPackage ../tools/typesetting/pdftk { };
++  pdftk = callPackage ../tools/typesetting/pdftk {
++    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++  };
+   pdftk-legacy = lowPrio (callPackage ../tools/typesetting/pdftk/legacy.nix { });
+   pdfgrep  = callPackage ../tools/typesetting/pdfgrep { };
+ 
