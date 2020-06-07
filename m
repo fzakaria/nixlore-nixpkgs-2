@@ -1,30 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/82] rstudio: use jdk8
-Date: Sun, 07 Jun 2020 10:48:11 +0000
-Message-ID: <89731.patch.96720c904a4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/82] zookeeper: use jre8
+Date: Sun, 07 Jun 2020 10:48:12 +0000
+Message-ID: <89731.patch.a47b51118747@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/96720c904a4db785e8586a77712e266ad1e75c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/a47b5111874735ffe6a430796f4e86b4034549a1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55a251399cc0..2a1facde46c3 100644
+index 2a1facde46c3..4dfd7b141414 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23003,6 +23003,7 @@ in
-   rstudio = libsForQt514.callPackage ../applications/editors/rstudio {
-     boost = boost166;
-     llvmPackages = llvmPackages_7;
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
+@@ -17191,7 +17191,9 @@ in
  
-   rsync = callPackage ../applications/networking/sync/rsync (config.rsync or {});
+   xinetd = callPackage ../servers/xinetd { };
+ 
+-  zookeeper = callPackage ../servers/zookeeper { };
++  zookeeper = callPackage ../servers/zookeeper {
++    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++  };
+ 
+   zookeeper_mt = callPackage ../development/libraries/zookeeper_mt { };
+ 
