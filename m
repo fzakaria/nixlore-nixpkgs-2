@@ -1,15 +1,74 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] Merge pull request #87988 from phunehehe/sof-20.03
-Date: Sun, 07 Jun 2020 22:43:28 +0000
-Message-ID: <89776.patch.4d20bbc36082@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] zabbix: update source url
+Date: Sun, 07 Jun 2020 22:43:29 +0000
+Message-ID: <89776.patch.38e88e7f6967@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/4d20bbc360827b87681f7d584d7a0ff75911a0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/38e88e7f696728af050b1cd50c85f97bc61ad631
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4d20bbc360827b87681f7d584d7a0ff75911a0e2 is a merge and has no patch of its own.]
+(cherry picked from commit c85f02ca4ea64f5147692b91f1dc2711715ecf95)
+---
+ pkgs/servers/monitoring/zabbix/agent.nix  | 2 +-
+ pkgs/servers/monitoring/zabbix/proxy.nix  | 2 +-
+ pkgs/servers/monitoring/zabbix/server.nix | 2 +-
+ pkgs/servers/monitoring/zabbix/web.nix    | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/agent.nix b/pkgs/servers/monitoring/zabbix/agent.nix
+index 09f43c755f16..184d7e6aea7a 100644
+--- a/pkgs/servers/monitoring/zabbix/agent.nix
++++ b/pkgs/servers/monitoring/zabbix/agent.nix
+@@ -6,7 +6,7 @@ import ./versions.nix ({ version, sha256 }:
+     inherit version;
+ 
+     src = fetchurl {
+-      url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++      url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+       inherit sha256;
+     };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
+index 697492d96277..4179cf52c7a9 100644
+--- a/pkgs/servers/monitoring/zabbix/proxy.nix
++++ b/pkgs/servers/monitoring/zabbix/proxy.nix
+@@ -21,7 +21,7 @@ in
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++        url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+         inherit sha256;
+       };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
+index 4046cc7d8bb5..fdf3fd476df1 100644
+--- a/pkgs/servers/monitoring/zabbix/server.nix
++++ b/pkgs/servers/monitoring/zabbix/server.nix
+@@ -21,7 +21,7 @@ in
+       inherit version;
+ 
+       src = fetchurl {
+-        url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++        url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+         inherit sha256;
+       };
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/web.nix b/pkgs/servers/monitoring/zabbix/web.nix
+index c4cf5d044dae..a75deff3db27 100644
+--- a/pkgs/servers/monitoring/zabbix/web.nix
++++ b/pkgs/servers/monitoring/zabbix/web.nix
+@@ -6,7 +6,7 @@ import ./versions.nix ({ version, sha256 }:
+     inherit version;
+ 
+     src = fetchurl {
+-      url = "mirror://sourceforge/zabbix/ZABBIX%20Latest%20Stable/${version}/zabbix-${version}.tar.gz";
++      url = "https://cdn.zabbix.com/zabbix/sources/stable/${stdenv.lib.versions.majorMinor version}/zabbix-${version}.tar.gz";
+       inherit sha256;
+     };
+ 
