@@ -1,82 +1,45 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virtualisation.virtualbox.host.enableExtensionPack build: No space left on device
-Date: Sun, 07 Jun 2020 22:33:22 +0000
-Message-ID: <89774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rework androidenv package list generation
+Date: Sun, 07 Jun 2020 22:33:23 +0000
+Message-ID: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89774
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The nixos option for VirtualBox's build is failing. The error message is "No space left on device."
+##### Motivation for this change
 
-In the past, the build has succeeded in the past on a machine with 50 GB of free disk space and 8 GB total RAM.
+Google's Android repos duplicate package names. See #86043, #95512, #95805, and possibly others. Additionally, androidenv is unusable for building apps if you just export the tools in the environment to a shell.nix due to an `android-sdk-license` file not existing. See #23910.
 
-My machine has 112 GB of free space. It has 16 GB of RAM, and `htop` says I have 5 GB of RAM free.
+Rewrite the generator script in Ruby/Nokogiri (as opposed to xsltproc) as it is easier to munge Google's repo XML the way we need. Commit a "repo.json" to the repository that is overridable as a parameter of composeAndroidPackages. Split generate.sh into fetchrepo.sh and mkrepo.sh for fetching the repo and writing out repo.json from the fetched repo XMLs respectively.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add the following to configuration.nix (exclude braces needed for syntax highlighting)
-```nix
-{ virtualisation.virtualbox.host = {
-    enable = true;
-    enableExtensionPack = true;
-}; }
-```
-2. Run `sudo nixos-rebuild switch --upgrade`
-3. Observe that the build failed, stating "No space left on device"
-```
-{standard input}: Assembler messages:
-{standard input}: Fatal error: can't write 3 bytes to section .text of /build/VirtualBox-6.1.6/out/linux.amd64/release/obj/RuntimeR3/common/zip/xarvfs.o: 'No space left on device'
-{standard input}: Fatal error: can't close /build/VirtualBox-6.1.6/out/linux.amd64/release/obj/RuntimeR3/common/zip/xarvfs.o: No space left on device
-kmk: *** [/build/VirtualBox-6.1.6/kBuild/footer-pass2-compiling-targets.kmk:277: /build/VirtualBox-6.1.6/out/linux.amd64/release/obj/RuntimeR3/common/zip/xarvfs.o] Error 1
-../kernel/sys.c:2656:1: fatal error: error writing to /build/ccJZzggZ.s: No space left on device
- 2656 | }
-      | ^
-compilation terminated.
-make[2]: *** [../scripts/Makefile.build:280: kernel/sys.o] Error 1
-make[1]: *** [/build/linux-5.3.16/Makefile:1085: kernel] Error 2
-make: *** [/build/linux-5.3.16/Makefile:179: sub-make] Error 2
-builder for '/nix/store/r3i4dnsxp2h1q2rj3zkzm3dnmbhvd1il-linux-5.3.16.drv' failed with exit code 2
-note: build failure may have been caused by lack of free disk space
-cannot build derivation '/nix/store/b82346j73bx43cw9sj8r5xj4l4jx4786-nixos-system-xps-ajanse-20.09pre228622.029a5de0839.drv': 1 dependencies couldn't be built
-```
-**Expected behavior**
-I expect the rebuild to succeed, as it has in the past with these options enabled.
+Add extraLicenses as a parameter of composeAndroidPackages.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+Add repoJson and repoXmls as parameters of composeAndroidPackages. If repoJson is provided, androidenv will read the repo definitions from the specified JSON file.
 
-**Additional context**
-Add any other context about the problem here.
+If repoXmls are provided, androidenv will use the new generator script to build repoJson as a derivation.
 
-**Notify maintainers**
+Example shell.nix is now provided in examples/.
 
-@cdepillabout
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.7, NixOS, 20.09pre223023.fce7562cf46 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(ajanse): `"nixos-20.09pre218613.ae6bdcc5358"`
- - channels(root): `"nixos-20.09pre228622.029a5de0839"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - virtualisation.virtualbox.host
-```
+Possibly closes: #78623 #96205 #95512 #86043 #72220 #23910
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89774
+GitHub: https://github.com/NixOS/nixpkgs/pull/89775
+base-commit: 80677f372f0089b0a1352134af56e38a7f653358
