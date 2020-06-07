@@ -1,76 +1,98 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.nunavut: init at 0.3.0
-Date: Sun, 07 Jun 2020 12:05:29 +0000
-Message-ID: <89735.patch.1553a46f280e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyuavcan: init at 1.1.0.dev1
+Date: Sun, 07 Jun 2020 12:05:30 +0000
+Message-ID: <89735.patch.8f1aac8c00df@nixpkgs.nixlore.dev>
 In-Reply-To: <89735@nixpkgs.nixlore.dev>
 References: <89735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89735/commits/1553a46f280e18e8960e8d64d251dc68b7f5e55a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89735/commits/8f1aac8c00dfaac0d725f947fd679860ed50f4ac
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nunavut/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/nunavut/default.nix
+ .../python-modules/pyuavcan/default.nix       | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 11 ++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyuavcan/default.nix
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
+diff --git a/pkgs/development/python-modules/pyuavcan/default.nix b/pkgs/development/python-modules/pyuavcan/default.nix
 new file mode 100644
-index 000000000000..96247c93000b
+index 000000000000..0c78b3059593
 --- /dev/null
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, pythonOlder, fetchPypi, pydsdl }:
++++ b/pkgs/development/python-modules/pyuavcan/default.nix
+@@ -0,0 +1,50 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, numpy, nunavut
++, pyserial , pytest, ruamel_yaml}:
 +
 + buildPythonPackage rec {
-+  pname = "nunavut";
-+  version = "0.3.0";
-+  disabled = pythonOlder "3.5"; # only python>=3.5 is supported
++  pname = "pyuavcan";
++  version = "1.1.0.dev1";
++  disabled = pythonOlder "3.7"; # only python>=3.7 is supported
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ycnxrw2qgm7kdapsnhz80jsqkghgvb5giqwapn0m30rplwc3s36";
++  src = fetchFromGitHub {
++    owner = "UAVCAN";
++    repo = pname;
++    rev = version;
++    sha256 = "0fmbmdnnh679zkllv5m6pkrasg7m9vjwabqnmz5m7flrgdh6h4qa";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pydsdl
++    numpy
++    nunavut
++    pyserial
++    pytest
++    ruamel_yaml
 +  ];
 +
 +  # allow for writable directory for darwin
 +  preBuild = ''
 +    export HOME=$TMPDIR
-+  '';
++    export PYTHONASYNCIODEBUG=1
++  ''; 
 +
-+  # repo doesn't contain tests, ensure imports aren't broken
++  # tests fail ATM.
++  doCheck = false;
++
++  # check at least that import works, as tests fail
 +  pythonImportsCheck = [
-+    "nunavut"
++    "pyuavcan"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A UAVCAN DSDL template engine";
++    description = "A full-featured implementation of the UAVCAN protocol stack";
 +    longDescription = ''
-+      It exposes a pydsdl abstract syntax tree to Jinja2 templates allowing
-+      authors to generate code, schemas, metadata, documentation, etc.
++      It is intended for non-embedded, user-facing applications such as GUI
++      software, diagnostic tools, automation scripts, prototypes, and various
++      R&D cases.  PyUAVCAN consists of a Python library (package) and a simple
++      CLI tool for basic diagnostics and shell script automation.
 +    '';
-+    homepage = "https://nunavut.readthedocs.io/";
++    homepage = "https://pyuavcan.readthedocs.io";
 +    maintainers = with maintainers; [ wucke13 ];
-+    license = with licenses; [ bsd3 mit ];
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 451bcff62a1e..cd9d8de823eb 100644
+index cd9d8de823eb..333b589af3a2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1002,6 +1002,8 @@ in {
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+@@ -1617,6 +1617,17 @@ in {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
+   };
  
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
-+  
-+  nunavut = callPackage ../development/python-modules/nunavut { };
++  pyuavcan = callPackage ../development/python-modules/pyuavcan { 
++    # this version pinpoint to anold version is necessary due to a regression
++    nunavut = self.nunavut.overridePythonAttrs ( old: rec {
++      version = "0.2.3";
++      src = old.src.override {
++        inherit version;
++        sha256 = "0x8a9h4mc2r2yz49s9arsbs4bn3h25mvmg4zbgksm9hcyi9536x5";
++      };
++    });
++  };
++
+   pyunifi = callPackage ../development/python-modules/pyunifi { };
  
-   oath = callPackage ../development/python-modules/oath { };
- 
+   vdf = callPackage ../development/python-modules/vdf { };
