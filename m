@@ -1,36 +1,39 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] linux: 4.9.222 -> 4.9.223
-Date: Sun, 07 Jun 2020 22:42:13 +0000
-Message-ID: <89776.patch.5cff0729a92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] linux: 5.4.39 -> 5.4.40
+Date: Sun, 07 Jun 2020 22:42:14 +0000
+Message-ID: <89776.patch.f3a0d339d362@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/5cff0729a92be9dc5ab7389cdaa96e5bacef3c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/f3a0d339d362d0e9f53afda669093d14c292cf75
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index a9757aa2f10d..9f2c7659abbc 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+index 5ca72d8a6a5d..ffe594809153 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
  buildLinux (args // rec {
--  version = "4.9.222";
-+  version = "4.9.223";
-   extraMeta.branch = "4.9";
+-  version = "5.4.39";
++  version = "5.4.40";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0aajgflf96bj7chbd83rdmgcdwd025c6mz6li4cwbfx7xcb91kjc";
-+    sha256 = "1r9ag1fhy0g429q44qlqh0qkf42qkhzxa04gxlmnrinqypk00lyg";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1j35yf1nilb9z7lw8w2drpww7q2zy8zfr0ip8hwcbcd7c5d9chai";
++    sha256 = "1ar001rljlr15rcl77la5y1cj3plaqhdblnh87xsmv47fq13yml3";
    };
  } // (args.argsOverride or {}))
