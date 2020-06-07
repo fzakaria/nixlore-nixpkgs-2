@@ -1,39 +1,33 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnome3.mutter: 3.36.2 -> 3.36.3
-Date: Sun, 07 Jun 2020 10:45:06 +0000
-Message-ID: <89730.patch.f3cf84d8043c@nixpkgs.nixlore.dev>
-In-Reply-To: <89730@nixpkgs.nixlore.dev>
-References: <89730@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/82] jdk: point attributes without version suffix to latest
+Date: Sun, 07 Jun 2020 10:47:29 +0000
+Message-ID: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89730/commits/f3cf84d8043c74e0ce411a64d4dd04b31df07389
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/mutter/3.36/mutter-3.36.3.news
----
- pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For too long `jdk` was pointing to the legacy, unmaintained `openjdk8` and too many apps are using it just because it works. This PR aims at making all apps that have jdk in their inputs to use jdk8 explicitly. The end goal is to get from ofborg the "0:rebuild-linux" label, that's why it's still a draft.
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 3274044bde9b..42697911bd48 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -44,13 +44,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "3.36.2";
-+  version = "3.36.3";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1x6svmd1k6w6a2m6ssq4hi997nxyq6z64fjjaid97z2rn177dcvm";
-+    sha256 = "1lpf7anlm073npmfqc5n005kyj12j0ym8y9dqg9q7448ilp79kka";
-   };
- 
-   mesonFlags = [
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89731
+base-commit: 54a0a400f2d1ab30764cf752dd107a86fef11ffa
