@@ -1,48 +1,40 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] lib.version: change pre-git to post-git on the release branch
-Date: Sun, 07 Jun 2020 22:42:24 +0000
-Message-ID: <89776.patch.d2a2ec2ebe49@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] clipman: 1.5.1 -> 1.5.2
+Date: Sun, 07 Jun 2020 22:42:25 +0000
+Message-ID: <89776.patch.fb5517f5c9e3@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/d2a2ec2ebe49c42127cbf316d215a64c60d68fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/fb5517f5c9e3fa12f038e6f1c2b677b0b040dd47
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When there is no .version-suffix file in nixpkgs (like when fetching
-nixpkgs with builtins.fetchGit), lib.version suffixes the version string
-with "pre-git". The "pre" bit is special cased in
-builtins.compareVersions which means "20.03pre-git" is interpreted as
-"less than 20.03". This is clearly wrong for the release-20.03 branch
-*after* the release has been made.
-
-Change the suffix to "post-git" to make code like this behave the same
-whether nixpkgs is fetched from git or the channel (which has
-.version-suffix file):
-
-  lib.versionOlder lib.version "20.03"
-  lib.versionAtLeast lib.version "20.03"
-
-(Currently the result depend on how nixpkgs was obtained!)
-
-This change should be made part of the release process.
+https://github.com/yory8/clipman/releases/tag/v1.5.2
+(cherry picked from commit ebeea7497e5d09f47ff7f81d9a11d4ad4f72d985)
 ---
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/clipman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index a281cd70fb0e..b09b2f31bf93 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -178,7 +178,7 @@ rec {
-     let suffixFile = ../.version-suffix;
-     in if pathExists suffixFile
-     then lib.strings.fileContents suffixFile
--    else "pre-git";
-+    else "post-git";
+diff --git a/pkgs/tools/misc/clipman/default.nix b/pkgs/tools/misc/clipman/default.nix
+index 2d83b5933118..827fcdd8e9ba 100644
+--- a/pkgs/tools/misc/clipman/default.nix
++++ b/pkgs/tools/misc/clipman/default.nix
+@@ -2,13 +2,13 @@
  
-   /* Attempts to return the the current revision of nixpkgs and
-      returns the supplied default value otherwise.
+ buildGoModule rec {
+   pname = "clipman";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "yory8";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "09qvd7p63y7kh2i22pc89kr5wdnsbkraj5az9ds3bp3yj4q2mfyn";
++    sha256 = "1lf5fbzplyc1mpdqgfwbrn8m5568vhjf48580fvvfgbhz6zcil8n";
+   };
+ 
+   modSha256 = "1sim3x794kj3wdw0g432zbgh1cimdmmg1hjgynh9jgm3y8w9q7ij";
