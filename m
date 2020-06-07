@@ -1,46 +1,37 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add autoPatchelfIgnoreMissingDeps to auto-patchelf.sh
-Date: Sun, 07 Jun 2020 07:24:49 +0000
-Message-ID: <89718.patch.9be312bce923@nixpkgs.nixlore.dev>
-In-Reply-To: <89718@nixpkgs.nixlore.dev>
-References: <89718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dgraph: 1.0.17 -> 20.03.03
+Date: Sun, 07 Jun 2020 07:25:16 +0000
+Message-ID: <89719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89718/commits/9be312bce923b205576aea55f9dd1aa9bb08f6fd
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89719
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.xml                           | 3 +++
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index ee93f39318b8..818e6c5da00c 100644
---- a/doc/stdenv/stdenv.xml
-+++ b/doc/stdenv/stdenv.xml
-@@ -2018,6 +2018,9 @@ addEnvHooks "$hostOffset" myBashFunction
-       <para>
-        In certain situations you may want to run the main command (<command>autoPatchelf</command>) of the setup hook on a file or a set of directories instead of unconditionally patching all outputs. This can be done by setting the <varname>dontAutoPatchelf</varname> environment variable to a non-empty value.
-       </para>
-+      <para>
-+       By default <command>autoPatchelf</command> will fail as soon as any ELF file requires a dependency which cannot be resolved via the given build inputs. In some situations you might prefer to just leave missing dependencies unpatched and continue to patch the rest. This can be achieved by setting the <envar>autoPatchelfIgnoreMissingDeps</envar> environment variable to a non-empty value.
-+      </para>
-       <para>
-        The <command>autoPatchelf</command> command also recognizes a <parameter class="command">--no-recurse</parameter> command line flag, which prevents it from recursing into subdirectories.
-       </para>
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 72970623ed79..4f7c0c14304c 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -141,7 +141,7 @@ autoPatchelfFile() {
-     # This makes sure the builder fails if we didn't find a dependency, because
-     # the stdenv setup script is run with set -e. The actual error is emitted
-     # earlier in the previous loop.
--    [ $depNotFound -eq 0 ]
-+    [ $depNotFound -eq 0 -o -n "$autoPatchelfIgnoreMissingDeps" ]
- 
-     if [ -n "$rpath" ]; then
-         echo "setting RPATH to: $rpath" >&2
+Upgrade to the latest dgraph release
+
+Note that although the version numbers jumped by 19 versions, dgraph changed their version scheme to follow `<year>.<month>.<rev>`, similar to NixOS.
+
+Also transitions dgraph to `buildGoModule`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89719
+base-commit: 1c3e3e081c22ba4dbf8f1b8cb31a55830596b838
