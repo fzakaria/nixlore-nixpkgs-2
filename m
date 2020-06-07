@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python: PyStemmer: 1.3.0 -> 2.0.0.1
-Date: Sun, 07 Jun 2020 07:38:38 +0000
-Message-ID: <89723.patch.77675d951478@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python: pytest-astropy: 0.5.0 -> 0.8.0
+Date: Sun, 07 Jun 2020 07:38:39 +0000
+Message-ID: <89723.patch.621d184e902e@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/77675d951478ae09177756f6bebae810b35df250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/621d184e902e0fbd81d004c3077788b00ceb4833
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pystemmer/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-astropy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
-index 1d3df7dfc349..d48dc5e8cd62 100644
---- a/pkgs/development/python-modules/pystemmer/default.nix
-+++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
+index 1365c43b03a7..3e03460ec2d5 100644
+--- a/pkgs/development/python-modules/pytest-astropy/default.nix
++++ b/pkgs/development/python-modules/pytest-astropy/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "PyStemmer";
--  version = "1.3.0";
-+  version = "2.0.0.1";
+   pname = "pytest-astropy";
+-  version = "0.5.0";
++  version = "0.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
-+    sha256 = "57d1e353b11c5f90566efec7037deaa0e411b1df1e4e5522ce97d7be34b49478";
+-    sha256 = "6f28fb81dcdfa745f423b8f6d0303d97357d775b4128bcc2b3668f1602fd5a0b";
++    sha256 = "619800eb2cbf64548fbea25268efe7c6f6ae206cb4825f34abd36f27bcf946a2";
    };
  
-   nativeBuildInputs = [ cython ];
+   propagatedBuildInputs = [
