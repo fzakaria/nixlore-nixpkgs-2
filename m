@@ -1,19 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replace SRI hashes (20.03)
-Date: Sun, 07 Jun 2020 08:16:24 +0000
-Message-ID: <89490.r425797729@nixpkgs.nixlore.dev>
-In-Reply-To: <89490@nixpkgs.nixlore.dev>
-References: <89490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
+Date: Sun, 07 Jun 2020 08:43:58 +0000
+Message-ID: <89178.rc436340036@nixpkgs.nixlore.dev>
+In-Reply-To: <89178.rc436334902@nixpkgs.nixlore.dev>
+References: <89178@nixpkgs.nixlore.dev> <89178.rc436334902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89490#pullrequestreview-425797729
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#discussion_r436340036
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+> @@ -1,5 +1,5 @@
+>  { stdenv, lib, fetchurl, makeWrapper, gnused, db, openssl, cyrus_sasl, libnsl
+> -, coreutils, findutils, gnugrep, gawk, icu, pcre, m4
+> +, coreutils, findutils, gnugrep, gawk, icu, pcre, m4, cacert
 
-For 20.03 (and older) I really prefer this instead of the requirement bump.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Fixed.
