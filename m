@@ -1,12 +1,12 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/82] jmol: use jre8
-Date: Sun, 07 Jun 2020 10:47:51 +0000
-Message-ID: <89731.patch.acc968f1e734@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/82] closurecompiler: use jre8
+Date: Sun, 07 Jun 2020 10:47:52 +0000
+Message-ID: <89731.patch.5a59522f2b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/acc968f1e734e07f4c2440aa6d2e07fb00793267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/5a59522f2b6e22eb6ca3c9d2b1a9ea0057b2b906
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6e2462c0188..0ae5f8a3a58a 100644
+index 0ae5f8a3a58a..a5286cf23d32 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25689,7 +25689,9 @@ in
+@@ -8549,7 +8549,9 @@ in
  
-   gwyddion = callPackage ../applications/science/chemistry/gwyddion {};
+   clean = callPackage ../development/compilers/clean { };
  
--  jmol = callPackage ../applications/science/chemistry/jmol { };
-+  jmol = callPackage ../applications/science/chemistry/jmol {
+-  closurecompiler = callPackage ../development/compilers/closure { };
++  closurecompiler = callPackage ../development/compilers/closure {
 +    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
 +  };
  
-   marvin = callPackage ../applications/science/chemistry/marvin { };
+   cmdstan = callPackage ../development/compilers/cmdstan { };
  
