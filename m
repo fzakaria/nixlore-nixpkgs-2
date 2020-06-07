@@ -1,27 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.geant4: init at 10.6.2
-Date: Sun, 07 Jun 2020 15:13:17 +0000
-Message-ID: <89688.rc436373342@nixpkgs.nixlore.dev>
-In-Reply-To: <89688.rc436337470@nixpkgs.nixlore.dev>
-References: <89688@nixpkgs.nixlore.dev> <89688.rc436337470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: unify TOML generation
+Date: Sun, 07 Jun 2020 15:26:36 +0000
+Message-ID: <89744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89688#discussion_r436373342
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89744
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-> @@ -52,11 +71,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-DGEANT4_USE_PYTHON=${if enablePython then "ON" else "OFF"}"
->      "-DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}"
->      "-DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}"
->      "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
->      "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
->      "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}"
-> +  ] ++ stdenv.lib.optionals (enableMultiThreading && enablePython) [
-> +    "-DGEANT4_BUILD_TLS_MODEL=global-dynamic"
+As a side effect, the dynamic config file is now indented
 
-This fixes building with both MT and Python. This is taken from the 10.6.2 release notes (link in the commit message, see first bullet). If you don't do this, the build won't configure.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89744
+base-commit: 0558bb9f640bc3de006decbe0ef93be850bc2e58
