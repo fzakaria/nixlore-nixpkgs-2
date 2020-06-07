@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: pytest-flask: 0.15.1 -> 1.0.0
-Date: Sun, 07 Jun 2020 07:38:43 +0000
-Message-ID: <89723.patch.17124ea6adfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: pytest-isort: 0.3.1 -> 1.0.0
+Date: Sun, 07 Jun 2020 07:38:44 +0000
+Message-ID: <89723.patch.fe280f4070dc@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/17124ea6adfc21bc59b38f392895a131c8cd679a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/fe280f4070dcbf945c5b6eb3cee0dbea8cfc2080
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-flask/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-isort/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
-index 0ad858444403..047b06d97929 100644
---- a/pkgs/development/python-modules/pytest-flask/default.nix
-+++ b/pkgs/development/python-modules/pytest-flask/default.nix
+diff --git a/pkgs/development/python-modules/pytest-isort/default.nix b/pkgs/development/python-modules/pytest-isort/default.nix
+index 9aa4410ec030..4c380b312e5e 100644
+--- a/pkgs/development/python-modules/pytest-isort/default.nix
++++ b/pkgs/development/python-modules/pytest-isort/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-flask";
--  version = "0.15.1";
+   pname = "pytest-isort";
+-  version = "0.3.1";
 +  version = "1.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1ri3p3hibb1r2wcblpvs64s4jz40ci4jki4s2nf3xf7iz2wwbn6b";
-+    sha256 = "4d5678a045c07317618d80223ea124e21e8acc89dae109542dd1fdf6783d96c2";
+-    sha256 = "4bfee60dad1870b51700d55a85f5ceda766bd9d3d2878c1bbabee80e61b1be1a";
++    sha256 = "758156cb4dc1db72adc1b7e253011f5eea117fab32af03cedb4cbfc6058b5f8f";
    };
  
-   doCheck = false;
+   propagatedBuildInputs = [ isort ];
