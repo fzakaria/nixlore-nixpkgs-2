@@ -1,52 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumina.lumina: make bsdtar available for lumina-archiver
-Date: Sun, 07 Jun 2020 12:36:34 +0000
-Message-ID: <89736.patch.177ac37bd94f@nixpkgs.nixlore.dev>
-In-Reply-To: <89736@nixpkgs.nixlore.dev>
-References: <89736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
+Date: Sun, 07 Jun 2020 12:37:04 +0000
+Message-ID: <89662.rc436358955@nixpkgs.nixlore.dev>
+In-Reply-To: <89662.patch.ad2330f642bb@nixpkgs.nixlore.dev>
+References: <89662@nixpkgs.nixlore.dev> <89662.patch.ad2330f642bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89736/commits/177ac37bd94f9fe0873fb3d2c4fbc20d68c8cde7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662#discussion_r436358955
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lumina/lumina/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+> @@ -21,9 +21,11 @@ in
+> [...]
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "useSTARTTLS" ] [ "services" "ssmtp" "useSTARTTLS" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "authUser" ] [ "services" "ssmtp" "authUser" ])
+> -    (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPass" ] [ "services" "ssmtp" "authPass" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPassFile" ] [ "services" "ssmtp" "authPassFile" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "setSendmail" ] [ "services" "ssmtp" "setSendmail" ])
+> +
+> +    (mkRemovedOptionModule [ "networking" "defaultMailServer" "authPass" ] "Use services.ssmtp.authPassFile instead")
+> +    (mkRemovedOptionModule [ "services" "ssmtp" "authPass" ] "Use services.ssmtp.authPassFile instead")
 
-diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
-index 1b30b8cdb107..ff1810db6e6e 100644
---- a/pkgs/desktops/lumina/lumina/default.nix
-+++ b/pkgs/desktops/lumina/lumina/default.nix
-@@ -2,6 +2,7 @@
- , mkDerivation
- , fetchFromGitHub
- , fluxbox
-+, libarchive
- , numlockx
- , qmake
- , qtbase
-@@ -33,6 +34,7 @@ mkDerivation rec {
- 
-   buildInputs = [
-     fluxbox # window manager for Lumina DE
-+    libarchive # make `bsdtar` available for lumina-archiver
-     numlockx # required for changing state of numlock at login
-     qtbase
-     qtmultimedia
-@@ -66,9 +68,12 @@ mkDerivation rec {
-     substituteInPlace src-qt5/core-utils/lumina-config/pages/page_fluxbox_settings.cpp \
-       --replace 'LOS::AppPrefix()+"share/fluxbox' "\"${fluxbox}/share/fluxbox"
- 
-+    # Add full path of bsdtar to lumina-archiver
-+    substituteInPlace src-qt5/desktop-utils/lumina-archiver/TarBackend.cpp \
-+      --replace '"bsdtar"' '"${stdenv.lib.getBin libarchive}/bin/bsdtar"'
-+
-     # Fix desktop files
-     for i in $(grep -lir 'OnlyShowIn=Lumina' src-qt5); do
--      echo ===== $i
-       substituteInPlace $i --replace 'OnlyShowIn=Lumina' 'OnlyShowIn=X-Lumina'
-     done
-   '';
+A reasoning why (I know, because of credentials leaked to the store) may be helpful. I'm not sure if everyone who stumbles upon this, is aware of this :)
