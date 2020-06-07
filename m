@@ -1,176 +1,639 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "Jake Stanger" <mail@jstanger.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add Pterodactyl Panel and Daemon
-Date: Sun, 07 Jun 2020 17:22:41 +0000
-Message-ID: <89753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/pterodactyl-panel: init at 0.7.17
+Date: Sun, 07 Jun 2020 17:22:42 +0000
+Message-ID: <89753.patch.829823529f51@nixpkgs.nixlore.dev>
+In-Reply-To: <89753@nixpkgs.nixlore.dev>
+References: <89753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89753/commits/829823529f51453a8397e38b66dc4b6cb597a5fe
 X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Adds the Pterodactyl game server management panel and back-end daemon as packages, and adds service modules to use them inside NixOS.
-
-The panel written using PHP's Laravel framework, and the daemon in NodeJS. My package derivations were created using `composer2nix` and `node2nix` respectively.
-
-- [Pterodactyl website](https://pterodactyl.io/)
-- [Panel repository](https://github.com/pterodactyl/panel)
-- [Panel setup guide](https://pterodactyl.io/panel/0.7/getting_started.html)
-- [Daemon repository](https://github.com/pterodactyl/daemon)
-- [Daemon setup guide](https://pterodactyl.io/daemon/0.6/installing.html)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/games/pterodactyl-panel.nix      | 601 ++++++++++++++++++
+ 2 files changed, 602 insertions(+)
+ create mode 100644 nixos/modules/services/games/pterodactyl-panel.nix
 
-The below config should be enough to set up both the panel and daemon with dependencies:
-
-nixos config
-```nix
-{ config, pkgs, ... }:
-
-{
-  networking.firewall.allowedTCPPorts = [ 80 ];
-  networking.hosts."127.0.0.1" = [ "pterodactyl.lan" ];
-
-  services = {
-    mysql = {
-      enable = true;
-      package = pkgs.mariadb;
-      ensureDatabases = [ "panel" ];
-      ensureUsers = [{
-        name = "pterodactyl";
-        ensurePermissions = { "panel.*" = "ALL PRIVILEGES"; };
-      }];
-    };
-
-    redis = {
-      enable = true;
-      requirePass = "1234";
-    };
-
-    pterodactyl-panel = {
-      enable = true;
-      app = { serviceAuthor = "mail@example.com"; };
-
-      database = {
-        username = "pterodactyl";
-        password = "pterodactyl";
-      };
-
-      redis.password = "1234";
-
-      ensureUsers = [{
-        firstName = "Joe";
-        lastName = "Bloggs";
-        username = "admin;
-        email = "mail@example.com";
-        password = "1234";
-      }];
-    };
-
-    pterodactyl-daemon = {
-      enable = true;
-      configFile = ./daemon-config.json;
-    };
-  };
-}
-```
-daemon-config.json
-```json
-{
-    "web": {
-        "host": "0.0.0.0",
-        "listen": 8080,
-        "ssl": {
-            "enabled": false,
-            "certificate": "/etc/letsencrypt/live/pterodactyl.lan/fullchain.pem",
-            "key": "/etc/letsencrypt/live/pterodactyl.lan/privkey.pem"
-        }
-    },
-    "docker": {
-        "container": {
-            "user": null
-        },
-        "network": {
-            "name": "pterodactyl_nw"
-        },
-        "socket": "/var/run/docker.sock",
-        "autoupdate_images": true
-    },
-    "filesystem": {
-        "server_logs": "/tmp/pterodactyl"
-    },
-    "internals": {
-        "disk_use_seconds": 30,
-        "set_permissions_on_boot": true,
-        "throttle": {
-            "enabled": true,
-            "kill_at_count": 5,
-            "decay": 10,
-            "lines": 1000,
-            "check_interval_ms": 100
-        }
-    },
-    "sftp": {
-        "path": "/var/lib/pterodactyl/daemon-data",
-        "ip": "0.0.0.0",
-        "port": 2022,
-        "keypair": {
-            "bits": 2048,
-            "e": 65537
-        }
-    },
-    "logger": {
-        "path": "logs/",
-        "src": false,
-        "level": "info",
-        "period": "1d",
-        "count": 3
-    },
-    "remote": {
-        "base": "http://192.168.0.42"
-    },
-    "uploads": {
-        "size_limit": 100
-    },
-    "keys": [
-        "FILL_ME_IN"
-    ]
-}
-```
-Although the database and user is created, it is necessary to manually assign a password to the database user:
-```bash
-$ mysql
-> ALTER USER 'pterodactyl'@'localhost' IDENTIFIED BY '1234' 
-```
-Currently there is a problem with the `panel-setup` service script causing it to fail when generating the app key. This needs to be fixed as a priority, but can be worked around by running `DATA_DIR=/var/lib/pterodactyl/panel php artisan key:generate --force` from `/var/lib/pterodactyl/panel` and then `sudo systemctl restart pterodactyl-panel-setup`.
-
-There are also a few `TODO`s dotted throughout where things can definitely be improved or need fixing. I would appreciate help with this if anybody could lend a hand; my Bash skills are almost as woeful as my Nix skills.
-
-Some manual configuration is still required to fully test the service. Once the panel is up and running, you can access it in your browser on `pterodactyl.lan`. Log in with `admin` and `1234`, go to the admin panel and create a new location, then a node assigned to the location. Creating a node will give you a config file which should be placed in `daemon-config.json` (it will give you a secret key that my example does not include).
-
-Once up and running, I have not yet encountered any bugs. I have successfully managed to create a Minecraft server through the panel and connect to it.
-
-A lot of the daemon tries to write to the read-only store so I have included a patch to use an environment variable to specify the location instead. There are possibly areas of code where this still needs patching.
-
-I have not tested the mail drivers; there is no obvious reason why these should fail, but should be tested before merging.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/89753
-base-commit: 148bf83ceeaabf862cb83cf1e988bc8761a054a4
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 978d33e75852..671cda3c9985 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -335,6 +335,7 @@
+   ./services/games/minetest-server.nix
+   ./services/games/openarena.nix
+   ./services/games/terraria.nix
++  ./services/games/pterodactyl-panel.nix
+   ./services/hardware/acpid.nix
+   ./services/hardware/actkbd.nix
+   ./services/hardware/bluetooth.nix
+diff --git a/nixos/modules/services/games/pterodactyl-panel.nix b/nixos/modules/services/games/pterodactyl-panel.nix
+new file mode 100644
+index 000000000000..5110083a6156
+--- /dev/null
++++ b/nixos/modules/services/games/pterodactyl-panel.nix
+@@ -0,0 +1,601 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  name = "pterodactyl-panel";
++  cfg = config.services.${name};
++
++  user = "pterodactyl";
++  nginxUser = config.services.nginx.user;
++
++  panelDir = cfg.dataDir + "/panel";
++
++  artisan = "${pkgs.php}/bin/php ${panelDir}/artisan";
++
++  environment = {
++    DATA_DIR = panelDir;
++
++    LOG_CHANNEL = cfg.logChannel;
++    CACHE_DRIVER = cfg.cacheDriver;
++    SESSION_DRIVER = cfg.sessionDriver;
++    QUEUE_CONNECTION = cfg.queueDriver;
++
++    REDIS_HOST = cfg.redis.host;
++    REDIS_PORT = toString cfg.redis.port;
++    REDIS_PASSWORD = cfg.redis.password;
++
++    APP_ENV = "production";
++    APP_ENVIRONMENT_ONLY = "false";
++    APP_DEBUG = if cfg.app.debug then "true" else "false";
++    APP_THEME = cfg.app.theme;
++    APP_TIMEZONE = cfg.app.timezone;
++    APP_CLEAR_TASKLOG = toString cfg.app.clearTaskLog;
++    APP_DELETE_MINUTES = toString cfg.app.deleteMinutes;
++    APP_LOCALE = cfg.app.locale;
++    APP_SERVICE_AUTHOR = cfg.app.serviceAuthor;
++    APP_URL = cfg.app.url;
++
++    DB_HOST = cfg.database.host;
++    DB_PORT = toString cfg.database.port;
++    DB_DATABASE = cfg.database.name;
++    DB_USERNAME = cfg.database.username;
++    DB_PASSWORD = cfg.database.password;
++
++    MAIL_DRIVER = cfg.mail.driver;
++    MAIL_HOST = cfg.mail.host;
++    MAIL_PORT = toString cfg.mail.port;
++    MAIL_USERNAME = cfg.mail.username;
++    MAIL_PASSWORD = cfg.mail.password;
++    MAIL_ENCRYPTION = cfg.mail.encryption;
++    MAIL_FROM = cfg.mail.fromAddress;
++    MAIL_FROM_NAME = cfg.mail.fromName;
++
++    MAILGUN_DOMAIN = cfg.mail.mailgunDomain;
++    MAILGUN_SECRET = cfg.mail.mailgunSecret;
++    MANDRILL_SECRET = cfg.mail.mandrillSecret;
++
++    QUEUE_HIGH = cfg.queue.high;
++    QUEUE_STANDARD = cfg.queue.standard;
++    QUEUE_LOW = cfg.queue.low;
++
++  };
++in {
++  options = {
++    services.${name} = {
++      enable = mkEnableOption ''
++        Open-source game server management panel built with PHP7, Nodejs, and Go
++      '';
++
++      dataDir = mkOption {
++        type = types.path;
++        default = "/var/lib/pterodactyl";
++        description = ''
++          The directory in which the panel data is stored.
++          This does not have to be the same as the daemon directory.
++        '';
++      };
++
++      cacheDriver = mkOption {
++        type = types.enum [ "redis" "memcached" "file" ];
++        default = "redis";
++        description =
++          "The driver to use for storing cache files. Redis is recommended.";
++      };
++
++      sessionDriver = mkOption {
++        type = types.enum [ "redis" "memcached" "database" "file" "cookie" ];
++        default = "redis";
++        description =
++          "The driver to use for user sessions. Redis is recommended.";
++      };
++
++      queueDriver = mkOption {
++        type = types.enum [ "redis" "database" "sync" ];
++        default = "redis";
++        description = "The driver to use for job queues. Redis is recommended.";
++      };
++
++      logChannel = mkOption {
++        type = types.enum [
++          "stack"
++          "single"
++          "daily"
++          "slack"
++          "papertrail"
++          "syslog"
++          "errorlog"
++          "monolog"
++        ];
++        default = "daily";
++        description = "The log rotation interval";
++      };
++
++      app = mkOption {
++        description = "General app settings";
++        type = types.submodule {
++          options = {
++            debug = mkOption {
++              type = types.bool;
++              default = false;
++              description = "Enables debug output";
++            };
++
++            theme = mkOption {
++              type = types.str;
++              default = "pterodactyl";
++              description = "The UI theme";
++            };
++
++            timezone = mkOption {
++              type = types.str;
++              description = "The IANA timezone database name";
++              default = config.time.timeZone;
++              example = "Europe/London";
++            };
++
++            clearTaskLog = mkOption {
++              type = types.ints.positive;
++              default = 720;
++            };
++
++            deleteMinutes = mkOption {
++              type = types.ints.positive;
++              default = 10;
++            };
++
++            serviceAuthor = mkOption {
++              type = types.str;
++              description = "The webadmin email address";
++              example = "mail@example.com";
++            };
++
++            url = mkOption {
++              type = types.str;
++              description = "The web interface address";
++              default = "http://localhost";
++              example = "https://example.com";
++            };
++
++            locale = mkOption {
++              type = types.str;
++              default = "en";
++              description = "The short code for the interface language";
++            };
++          };
++        };
++      };
++
++      database = mkOption {
++        description = "MySQL database connection settings";
++        type = types.submodule {
++          options = {
++            host = mkOption {
++              type = types.str;
++              description = "MySQL server address";
++              default = "localhost";
++            };
++
++            port = mkOption {
++              type = types.port;
++              description = "MySQL server port";
++              default = 3306;
++            };
++
++            name = mkOption {
++              type = types.str;
++              description = "MySQL database name";
++              default = "panel";
++            };
++
++            username = mkOption {
++              type = types.str;
++              description = "MySQL server username";
++              example = "pterodactyl";
++            };
++
++            password = mkOption {
++              type = types.str;
++              description = "MySQL server password";
++            };
++          };
++        };
++      };
++
++      redis = mkOption {
++        description = "Redis database connection settings";
++
++        default = {
++          host = "localhost";
++          port = 6379;
++          password = "";
++        };
++
++        type = types.submodule {
++          options = {
++            host = mkOption {
++              type = types.str;
++              description = "Redis server address";
++              default = "localhost";
++            };
++
++            port = mkOption {
++              type = types.port;
++              description = "Redis server port";
++              default = 6379;
++            };
++
++            password = mkOption {
++              type = types.str;
++              description = "Redis server password";
++            };
++          };
++        };
++      };
++
++      mail = mkOption {
++        description = ''
++          Outgoing mail server settings. This support a variety of drivers, and the required settings will vary on the one selected.
++
++          To use PHP's internal mail sending (not recommended), select "mail". To use a custom SMTP server, select "smtp".
++        '';
++
++        default = {
++          driver = "mail";
++          host = "";
++          port = 587;
++          username = "";
++          password = "";
++          encryption = "tls";
++          fromAddress = "";
++          fromName = "Pterodactyl Panel";
++
++          mailgunDomain = "";
++          mailgunSecret = "";
++          mandrillSecret = "";
++        };
++
++        type = types.submodule {
++          options = {
++            driver = mkOption {
++              type = types.enum [ "smtp" "mail" "mailgun" "mandrill" ];
++              default = "mail";
++              description =
++                "The PHP mail driver to use. For Postmark, use 'smtp'.";
++            };
++
++            host = mkOption {
++              type = types.str;
++              default = "";
++              description =
++                "The mail server address. This is required for SMTP; for Postmark, use 'smtp.postmarkapp.com'.";
++            };
++
++            port = mkOption {
++              type = types.port;
++              default = 587;
++              description = "The mail server port. This is required for SMTP.";
++            };
++
++            username = mkOption {
++              type = types.str;
++              default = "";
++              description =
++                "The mail server username. This is required for SMTP.";
++            };
++
++            password = mkOption {
++              type = types.str;
++              default = "";
++              description =
++                "The mail server password. This is required for SMTP.";
++            };
++
++            encryption = mkOption {
++              type = types.enum [ "tls" "ssl" null ];
++              default = "tls";
++              description = "The encryption method to use when sending mail.";
++            };
++
++            fromAddress = mkOption {
++              type = types.str;
++              description =
++                "The email address to show mail is sent from. This is required by all drivers.";
++              example = "mail@example.com";
++            };
++
++            fromName = mkOption {
++              type = types.str;
++              description = "The name to show mail is sent from.";
++              default = "Pterodactyl Panel";
++              example = "Joe Bloggs";
++            };
++
++            # driver specifics
++            mailgunDomain = mkOption {
++              type = types.str;
++              description =
++                "The Mailgun server domain. This is required for Mailgun.";
++              default = "";
++            };
++
++            mailgunSecret = mkOption {
++              type = types.str;
++              description =
++                "The Mailgun server secret. This is required for Mailgun.";
++              default = "";
++            };
++
++            mandrillSecret = mkOption {
++              type = types.str;
++              description =
++                "The Mandrill server secret. This is required for Mandrill.";
++              default = "";
++            };
++          };
++        };
++      };
++
++      queue = mkOption {
++        description =
++          "Job queue priority settings. In most cases, these can be left alone.";
++
++        default = {
++          high = "high";
++          standard = "standard";
++          low = "low";
++        };
++
++        type = types.submodule {
++          options = {
++            high = mkOption {
++              type = types.enum [ "high" "standard" "low" ];
++              default = "high";
++              description = "The queue priority to use for high-priority jobs";
++            };
++
++            standard = mkOption {
++              type = types.enum [ "high" "standard" "low" ];
++              default = "standard";
++              description =
++                "The queue priority to use for standard-priority jobs";
++            };
++
++            low = mkOption {
++              type = types.enum [ "high" "standard" "low" ];
++              default = "low";
++              description = "The queue priority to use for low-priority jobs";
++            };
++          };
++        };
++      };
++
++      ensureUsers = mkOption {
++        description = ''
++          Specifies a list of users to be created if they do not exist.
++          These are admin by default, and Nix will not update them once created.
++        '';
++
++        default = [ ];
++        type = types.listOf (types.submodule {
++          options = {
++            firstName = mkOption {
++              type = types.str;
++              description = "The user's first name";
++              example = "Joe";
++            };
++
++            lastName = mkOption {
++              type = types.str;
++              description = "The user's last name";
++              example = "Bloggs";
++            };
++
++            username = mkOption {
++              type = types.str;
++              description = "The login username";
++            };
++
++            email = mkOption {
++              type = types.str;
++              description = "The user's email address";
++              example = "mail@example.com";
++            };
++
++            password = mkOption {
++              type = types.str;
++              description = "The user's login password";
++            };
++
++            isAdmin = mkOption {
++              type = types.bool;
++              default = true;
++              description = "Whether the user should be given admin privileges";
++            };
++          };
++        });
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    users.groups.${user} = { };
++    users.users.${user} = {
++      description = "Pterodactyl service user";
++      home = cfg.dataDir;
++      createHome = true;
++      extraGroups = [ nginxUser ];
++    };
++
++    systemd.services."${name}-setup" = {
++
++      wantedBy = [ "multi-user.target" ];
++      before = [ "${name}.service" ];
++      serviceConfig.Type = "oneshot";
++
++      environment = environment // { APP_ENV = "development"; };
++
++      script = ''
++        mkdir -p ${cfg.dataDir}
++        chmod +x ${cfg.dataDir} 
++
++        # create required directories
++        mkdir -p ${panelDir + "/storage/app/packs"}
++        mkdir -p ${panelDir + "/storage/debugbar"}
++        mkdir -p ${panelDir + "/storage/framework/{cache/data,sessions,views}"}
++        mkdir -p ${panelDir + "/storage/logs"}
++        mkdir -p ${panelDir + "/bootstrap/cache"}
++
++        # TODO: Check if this is necessary
++        cp -r ${pkgs.pterodactylPanel}/public ${panelDir}
++
++        ln -sfn ${pkgs.pterodactylPanel}/vendor ${panelDir}/vendor
++        ln -sf ${pkgs.pterodactylPanel}/bootstrap/app.php ${panelDir}/bootstrap/app.php
++        cp ${pkgs.pterodactylPanel}/artisan ${panelDir}/artisan
++
++        # Copy the example .env filw
++        # This will contain the environment variables that are not configured, such as the app key.
++        if [ ! -f ${panelDir}/.env ]; then
++          echo "Creating .env file"
++          cp ${pkgs.pterodactylPanel}/.env.example ${panelDir}/.env
++        fi
++
++        # From the docs:
++        # Only run the command below if you are installing this Panel for
++        # the first time and do not have any Pterodactyl Panel data in the database.
++        if ! egrep -q -Eo 'APP_KEY=.{1,}' ${panelDir}/.env; then 
++          # TODO: Investigate why this fails sometimes
++          echo "Generating app key"
++          ${artisan} key:generate --force
++        fi
++
++        echo "Performing database migration"
++        ${artisan} migrate
++
++        echo "Seeding the database"
++        ${artisan} db:seed
++
++        echo "Creating user accounts"
++        ${concatMapStrings (user: ''
++          if [ ! -z $(echo "SELECT username FROM ${cfg.database.name}.users WHERE username='${user.username}';" | mysql -h ${cfg.database.host} -u ${cfg.database.username} -p${cfg.database.password} -N) ]; then
++            ${artisan} p:user:make --name-first ${user.firstName} --name-last ${user.lastName} --username ${user.username} --email ${user.email} --password ${user.password} --admin ${
++              if user.isAdmin then toString 1 else toString 0
++            }
++          fi
++        '') cfg.ensureUsers}
++
++        # Set permissions so pterodactl and nginx can read/write
++        chown -R ${nginxUser}:${nginxUser} ${panelDir}
++        chown -R ${user}:${user} ${panelDir}/bootstrap
++
++        chmod +x ${panelDir}/public/index.php
++
++        # Fix log permissions
++        chown -R ${nginxUser}:${nginxUser} ${panelDir}/storage/logs
++        chmod -R 775 ${panelDir}/storage/logs
++      '';
++    };
++
++    systemd.services.${name} = {
++      inherit environment;
++
++      description =
++        "Open-source game server management panel built with PHP7, Nodejs, and Go";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        User = "${user}";
++        Restart = "on-failure";
++        ExecStart =
++          "${artisan} queue:work --queue=high,standard,low --sleep=3 --tries=3";
++        WorkingDirectory = panelDir;
++      };
++    };
++
++    systemd.timers."${name}-schedule" = {
++      wantedBy = [ "timers.target" ];
++      partOf = [ "${name}-schedule.service" ];
++      timerConfig.OnCalendar = "minutely";
++    };
++
++    systemd.services."${name}-schedule" = {
++      inherit environment;
++
++      serviceConfig.Type = "oneshot";
++      script = "${artisan} schedule:run >> /dev/null 2>&1";
++    };
++
++    services.nginx = {
++      enable = true;
++      virtualHosts."pterodactyl.lan" = {
++        default = true;
++        root = panelDir + "/public";
++        extraConfig = ''
++          index index.html index.htm index.php;
++          charset utf-8;
++
++          location / {
++              try_files $uri $uri/ /index.php?$query_string;
++          }
++
++          location = /favicon.ico { access_log off; log_not_found off; }
++          location = /robots.txt  { access_log off; log_not_found off; }
++
++          # access_log off;
++          # error_log  /var/log/nginx/pterodactyl.app-error.log error;
++
++          # allow larger file uploads and longer script runtimes
++          client_max_body_size 100m;
++          client_body_timeout 120s;
++
++          sendfile off;
++
++          location ~ \.php$ {
++              fastcgi_split_path_info ^(.+\.php)(/.+)$;
++              fastcgi_pass unix:${config.services.phpfpm.pools.${name}.socket};
++              include ${pkgs.nginx}/conf/fastcgi_params;
++              include ${pkgs.nginx}/conf/fastcgi.conf;
++              fastcgi_index index.php;
++              fastcgi_param PHP_VALUE "upload_max_filesize = 100M \n post_max_size=100M";
++              fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
++              fastcgi_param HTTP_PROXY "";
++              fastcgi_intercept_errors off;
++              fastcgi_buffer_size 16k;
++              fastcgi_buffers 4 16k;
++              fastcgi_connect_timeout 300;
++              fastcgi_send_timeout 300;
++              fastcgi_read_timeout 300;
++          }
++
++          location ~ /\.ht {
++              deny all;
++          }
++        '';
++      };
++    };
++
++    services.phpfpm.pools.${name} = {
++      user = nginxUser;
++      group = nginxUser;
++      settings = {
++        "listen.owner" = nginxUser;
++        "pm" = "dynamic";
++        "pm.max_children" = 32;
++        "pm.max_requests" = 500;
++        "pm.start_servers" = 2;
++        "pm.min_spare_servers" = 2;
++        "pm.max_spare_servers" = 5;
++        "php_admin_value[error_log]" = "stderr";
++        "php_admin_flag[log_errors]" = true;
++        "catch_workers_output" = true;
++      };
++
++      # PHP FPM complains about empty keys or keys set to false.
++      # Luckily we can safely filter these out.
++      phpEnv = (filterAttrs (k: v: v != "false" && v != "") environment) // {
++        PATH = lib.makeBinPath [ pkgs.php ];
++      };
++    };
++  };
++}
