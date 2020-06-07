@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: Pyro4: 4.77 -> 4.80
-Date: Sun, 07 Jun 2020 07:38:32 +0000
-Message-ID: <89723.patch.c316b4dfa21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: Pyro5: 5.7 -> 5.10
+Date: Sun, 07 Jun 2020 07:38:33 +0000
+Message-ID: <89723.patch.f4bc827cdf09@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/c316b4dfa21c7ebcde48c6466c5bb55779aeb443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/f4bc827cdf09c8f680fa36d8f33726736ee552f6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyro4/default.nix | 4 ++--
+ pkgs/development/python-modules/pyro5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
-index 64f1aa56546d..3cf9d3f31437 100644
---- a/pkgs/development/python-modules/pyro4/default.nix
-+++ b/pkgs/development/python-modules/pyro4/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/pyro5/default.nix b/pkgs/development/python-modules/pyro5/default.nix
+index 36559a032390..38730e7baaee 100644
+--- a/pkgs/development/python-modules/pyro5/default.nix
++++ b/pkgs/development/python-modules/pyro5/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "Pyro4";
--  version = "4.77";
-+  version = "4.80";
+   pname = "Pyro5";
+-  version = "5.7";
++  version = "5.10";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2bfe12a22f396474b0e57c898c7e2c561a8f850bf2055d8cf0f7119f0c7a523f";
-+    sha256 = "46847ca703de3f483fbd0b2d22622f36eff03e6ef7ec7704d4ecaa3964cb2220";
+-    sha256 = "08n9jqm81pjw9hvzk6kgxwqvh29q3glgccf77kxih5nn77pwdnni";
++    sha256 = "e518e2a3375bc04c073f7c8c82509d314b00fa2f65cead9f134ebe42a922b360";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ serpent ];
