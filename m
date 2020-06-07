@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: Set datadir so that the path to the DriConf defaults is correct
-Date: Sun, 07 Jun 2020 19:05:37 +0000
-Message-ID: <89657.c640264530@nixpkgs.nixlore.dev>
-In-Reply-To: <89657@nixpkgs.nixlore.dev>
-References: <89657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: add rtc_use_pipewire
+Date: Sun, 07 Jun 2020 19:10:01 +0000
+Message-ID: <89565.c640265142@nixpkgs.nixlore.dev>
+In-Reply-To: <89565@nixpkgs.nixlore.dev>
+References: <89565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89657#issuecomment-640264530
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89565#issuecomment-640265142
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than making sure stuff gets found, I don't immediately know if it makes sense to configure any of these impurely (without rebuild).  Theoretically it's a difference whether you use your OS settings (`/run/opengl-driver`) or the settings that the particular closure built with.
+Yeah, brainfart here, sorry. If chromium is trying to dlopen libpipewire02, it should be exactly as you wrote.
