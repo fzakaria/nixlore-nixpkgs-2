@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: pyobjc: 6.1 -> 6.2
-Date: Sun, 07 Jun 2020 07:38:27 +0000
-Message-ID: <89723.patch.64be58286cbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: pyowm: 2.10.0 -> 3.0.0
+Date: Sun, 07 Jun 2020 07:38:28 +0000
+Message-ID: <89723.patch.b9fc15ea1f51@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/64be58286cbfaeab6643c4fe7213372978150ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/b9fc15ea1f511e47faeb108af218a646594c7203
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyobjc/default.nix | 4 ++--
+ pkgs/development/python-modules/pyowm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
-index 8b35ef4b3da2..af0c784bbf59 100644
---- a/pkgs/development/python-modules/pyobjc/default.nix
-+++ b/pkgs/development/python-modules/pyobjc/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/pyowm/default.nix b/pkgs/development/python-modules/pyowm/default.nix
+index 731bba046e85..04e683ee6e05 100644
+--- a/pkgs/development/python-modules/pyowm/default.nix
++++ b/pkgs/development/python-modules/pyowm/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "pyobjc";
--  version = "6.1";
-+  version = "6.2";
+   pname = "pyowm";
+-  version = "2.10.0";
++  version = "3.0.0";
  
-   # Gives "No matching distribution found for
-   # pyobjc-framework-Collaboration==4.0b1 (from pyobjc==4.0b1)"
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "53ae86caaedc48350c6e93d6e778a0c5044e802340b6d6a679e55014758be540";
-+    sha256 = "6b514136f538fb5c9c80e310641907d0196c8381602395ac2ee407f32f07ba13";
+-    sha256 = "8fd41a18536f4d6c432bc6d9ea69994efb1ea9b43688cf19523659b6f4d86cf7";
++    sha256 = "f06ac5f2356f0964f088b1f840a6d382499054bd18539ffb1e7c84f29c2c39b6";
    };
  
-   meta = {
+   propagatedBuildInputs = [ requests geojson ];
