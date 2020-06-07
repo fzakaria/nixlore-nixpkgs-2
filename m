@@ -1,33 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/82] tlaplus: use jre8
-Date: Sun, 07 Jun 2020 10:48:21 +0000
-Message-ID: <89731.patch.3aab81d3d182@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/82] rhino: use jdk8
+Date: Sun, 07 Jun 2020 10:48:22 +0000
+Message-ID: <89731.patch.d3609a65ce02@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/3aab81d3d182b7c355c993ec8d7a09558283a2b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/d3609a65ce0200b78511361122eb0f5ed7af948f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 733756789cc4..e3fe772cf8b3 100644
+index e3fe772cf8b3..67abda41acf2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26369,7 +26369,9 @@ in
-   z3 = callPackage ../applications/science/logic/z3 { python = python2; };
-   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
+@@ -15208,8 +15208,8 @@ in
+   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
  
--  tlaplus = callPackage ../applications/science/logic/tlaplus {};
-+  tlaplus = callPackage ../applications/science/logic/tlaplus {
-+    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
-   tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {
-     inherit (ocaml-ng.ocamlPackages_4_05) ocaml;
+   rhino = callPackage ../development/libraries/java/rhino {
+-    javac = jdk;
+-    jvm = jre;
++    javac = jdk8;
++    jvm = jre8;
    };
+ 
+   rlog = callPackage ../development/libraries/rlog { };
