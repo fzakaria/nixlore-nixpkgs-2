@@ -1,42 +1,38 @@
 From: "Ada Avery" <2561504+SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rpiboot-unstable: 2018-03-27 -> 2020-5-11
-Date: Sun, 07 Jun 2020 06:30:38 +0000
-Message-ID: <89717.patch.271a9a012b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] raspberrypifw: 1.20190925 -> 1.20200601
+Date: Sun, 07 Jun 2020 06:30:39 +0000
+Message-ID: <89717.patch.df9950ed7bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <89717@nixpkgs.nixlore.dev>
 References: <89717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717/commits/271a9a012b7497984b236f1d136e58386677cf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717/commits/df9950ed7bdda48170bef68a839b3bfae0acb10f
 X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/rpiboot/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/misc/rpiboot/unstable.nix b/pkgs/development/misc/rpiboot/unstable.nix
-index 1591a1efd17a..a8f7e4795e77 100644
---- a/pkgs/development/misc/rpiboot/unstable.nix
-+++ b/pkgs/development/misc/rpiboot/unstable.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, libusb1 }:
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index bd9c58d33c9c..77a284446366 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  version = "2018-03-27";
-+  version = "2020-05-11";
-   name = "rpiboot-unstable-${version}";
- in stdenv.mkDerivation {
-   inherit name;
-@@ -9,8 +9,8 @@ in stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   pname = "raspberrypi-firmware";
+-  version = "1.20190925";
++  version = "1.20200601";
+ 
    src = fetchFromGitHub {
      owner = "raspberrypi";
-     repo = "usbboot";
--    rev = "fb86716935f2e820333b037a2ff93a338ad9b695";
--    sha256 = "163g7iw7kf6ra71adx6lf1xzf3kv20bppva15ljwn54jlah5mv98";
-+    rev = "c650cd747c1d0597487dcf319bf95b5ba775d78b";
-+    sha256 = "17kapny79dh05vfmrniqdvz6xhpwnqnw0511ycfx4qcjh4krxh8n";
+     repo = "firmware";
+     rev = version;
+-    sha256 = "0xyj3f04dcfnl9hp8hakgwcb1msqh7934n0pclcmzy47xjkz7ris";
++    sha256 = "1vm038f9digwg8gdxl2bypzlip3ycjb6bl56274gh5i9abl6wjvf";
    };
  
-   nativeBuildInputs = [ libusb1 ];
+   installPhase = ''
