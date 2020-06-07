@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python: pytest-astropy: 0.5.0 -> 0.8.0
-Date: Sun, 07 Jun 2020 07:38:39 +0000
-Message-ID: <89723.patch.621d184e902e@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python: pytest-cov: 2.8.1 -> 2.9.0
+Date: Sun, 07 Jun 2020 07:38:40 +0000
+Message-ID: <89723.patch.8c8c07b9a570@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/621d184e902e0fbd81d004c3077788b00ceb4833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/8c8c07b9a570818343c05d2916e3ce58508bc70b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-astropy/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
-index 1365c43b03a7..3e03460ec2d5 100644
---- a/pkgs/development/python-modules/pytest-astropy/default.nix
-+++ b/pkgs/development/python-modules/pytest-astropy/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
+index 420afd3c5555..5affa8ae35ba 100644
+--- a/pkgs/development/python-modules/pytest-cov/default.nix
++++ b/pkgs/development/python-modules/pytest-cov/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-astropy";
--  version = "0.5.0";
-+  version = "0.8.0";
+   pname = "pytest-cov";
+-  version = "2.8.1";
++  version = "2.9.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6f28fb81dcdfa745f423b8f6d0303d97357d775b4128bcc2b3668f1602fd5a0b";
-+    sha256 = "619800eb2cbf64548fbea25268efe7c6f6ae206cb4825f34abd36f27bcf946a2";
+-    sha256 = "cc6742d8bac45070217169f5f72ceee1e0e55b0221f54bcf24845972d3a47f2b";
++    sha256 = "b6a814b8ed6247bd81ff47f038511b57fe1ce7f4cc25b9106f1a4b106f1d9322";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ pytest ];
