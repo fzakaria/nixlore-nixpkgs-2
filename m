@@ -1,39 +1,37 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] oraclejdk8: 8u241 -> 8u251
-Date: Sun, 07 Jun 2020 22:43:42 +0000
-Message-ID: <89776.patch.9659dbd518cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] nextcloud17: 17.0.4 -> 17.0.6
+Date: Sun, 07 Jun 2020 22:43:43 +0000
+Message-ID: <89776.patch.4166e368e985@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/9659dbd518cc3f3e4d8877f478ca4ccb82fd0869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/4166e368e9859b60a3d7a1922fb90aecce3fc5c9
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3b743a6920f9caf9f7a0d165e216b9096097fd6)
----
- pkgs/development/compilers/oraclejdk/jdk8-linux.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changes: https://nextcloud.com/changelog/#latest17
 
-diff --git a/pkgs/development/compilers/oraclejdk/jdk8-linux.nix b/pkgs/development/compilers/oraclejdk/jdk8-linux.nix
-index ed313a9d00e7..3c4a2b7850f1 100644
---- a/pkgs/development/compilers/oraclejdk/jdk8-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk8-linux.nix
-@@ -1,10 +1,10 @@
- import ./jdk-linux-base.nix {
-   productVersion = "8";
--  patchVersion = "241";
--  sha256.i686-linux = "1niiwifby8zqvsh0ccdf3n21vlqfvvms223dc3kw2c2rksch3yg4";
--  sha256.x86_64-linux = "1jz8d6663jspxgw8yxxx5ca6jaa3g67dbbi5d83pdxjmg1kk57a1";
--  sha256.armv7l-linux = "1pjzyi1qd4nzfwvh0z5fpwga7j8mksiv5h8wzirv2ccdyy4wqw24";
--  sha256.aarch64-linux = "1zliv4a0ygrsdpq36b89yl7jf7kidmxqbnp1sk2661y471x02p9l";
-+  patchVersion = "251";
-+  sha256.i686-linux = "0c6d25c09459e435570204f1a22a1cb765ce5d62c5bced92c9a9546b7be337f2";
-+  sha256.x86_64-linux = "777a8d689e863275a647ae52cb30fd90022a3af268f34fc5b9867ce32f1b374e";
-+  sha256.armv7l-linux = "f1b0c979e1b61ec52ebd5e1d0b754d7681d8623b09ac90c69718a553ef9b0cd1";
-+  sha256.aarch64-linux = "58baeaab7da97dd5a6b02ad2dcd77c14b3b6ba014029ee67dbc2bd5f0fa98d1b";
-   jceName = "jce_policy-8.zip";
-   sha256JCE = "0n8b6b8qmwb14lllk2lk1q1ahd3za9fnjigz5xn65mpg48whl0pk";
- }
+Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-8154
+(cherry picked from commit cd2a208bdbc8ccbb76b9d377910f44b6c8bd1bae)
+---
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 29c5cb591111..42462403f679 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -26,8 +26,8 @@ let
+   };
+ in {
+   nextcloud17 = generic {
+-    version = "17.0.4";
+-    sha256 = "0cj5mng0nmj3hz30pyz3g19kj3mkm5ca8si3sw3arv61dmw6c5g6";
++    version = "17.0.6";
++    sha256 = "0qq7lkgzsn1zakfym5bjqzpcisxmgfcdd927ddqlhddy3zvgxrxx";
+   };
+ 
+   nextcloud18 = generic {
