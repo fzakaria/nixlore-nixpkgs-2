@@ -1,50 +1,35 @@
-From: "manu-cyber" <manu-cyber@users.noreply.github.com>
+From: "IQubic" <IQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-xdis out of date for uncompyle6
-Date: Sun, 07 Jun 2020 02:59:12 +0000
-Message-ID: <89713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] caster-soundboard: init at unstable-2019-9-28
+Date: Sun, 07 Jun 2020 03:46:08 +0000
+Message-ID: <89714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89713
-X-GitHub-Login: manu-cyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714
+X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest packaged version of xdis is 4.2.4, while uncompyle6 already requires `xdis<4.6.0,>=4.5.1`.
+###### Motivation for this change
+caster-soundboard is a great application, and I noticed it wasn't in nixpkgs, so I packaged it up.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-`nix-env -i python3.7-uncompyle6`
+###### Things done
+Added a derivation for caster-soundboard in pkg/audio
+Added caster-soundboard to all-packages.nix
+Added iqubic to the maintainers
 
-**Expected behavior**
-Required dependencies are packaged.
-
-**Additional context**
-uncompyle6 is required for unrpa, which is the package I originally tried to install.
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.15, NixOS, 20.09pre228204.467ce5a9f45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre228204.467ce5a9f45"`
- - channels(manu): `"home-manager, nixos-20.09pre228204.467ce5a9f45, nixpkgs-20.09pre228384.c27e54de99d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: unrpa
-# a list of nixos modules affected by the problem
-module: python3.7-uncompyle6
-```
-I tried bumping xdis to 4.5.1, but the load file test fails. Unfourtunately I have no idea how to fix it (yet):
-```
-ImportError: File name: '/build/source/xdis/__pycache__/load.cpython-37.pyc' doesn't exist
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89713
+GitHub: https://github.com/NixOS/nixpkgs/pull/89714
+base-commit: db5bbef31fa05b9634fa6ea9a5afbea463da88ea
