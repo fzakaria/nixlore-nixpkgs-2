@@ -1,51 +1,76 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "Ely" <57923898+Elyhaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] linux config: enable Sound Open Firmware support
-Date: Sun, 07 Jun 2020 22:43:25 +0000
-Message-ID: <89776.patch.2e1c5ded91e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] sway: Fix the GTK wrapper (#86960)
+Date: Sun, 07 Jun 2020 22:43:26 +0000
+Message-ID: <89776.patch.83cffb9505fb@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/2e1c5ded91e582e2e9e6aedbe8e4bdc7bf5e00ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/83cffb9505fb566ea9d96e6b47c89fb6a9a6d2c7
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fc9fd53dba25f61a6493e7c0d8fef5eca9c51bf)
----
- .../linux/kernel/common-config.nix            | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Fixes #67704.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index f9579a9fde53..524bd3d9682f 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -245,6 +245,27 @@ let
-       SND_USB_CAIAQ_INPUT = yes;
-       # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
-       PSS_MIXER           = whenOlder "4.12" yes;
-+    # Enable Sound Open Firmware support
-+    } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" &&
-+                        versionAtLeast version "5.5") {
-+      SND_SOC_SOF_TOPLEVEL              = yes;
-+      SND_SOC_SOF_ACPI                  = module;
-+      SND_SOC_SOF_PCI                   = module;
-+      SND_SOC_SOF_APOLLOLAKE_SUPPORT    = yes;
-+      SND_SOC_SOF_CANNONLAKE_SUPPORT    = yes;
-+      SND_SOC_SOF_COFFEELAKE_SUPPORT    = yes;
-+      SND_SOC_SOF_COMETLAKE_H_SUPPORT   = yes;
-+      SND_SOC_SOF_COMETLAKE_LP_SUPPORT  = yes;
-+      SND_SOC_SOF_ELKHARTLAKE_SUPPORT   = yes;
-+      SND_SOC_SOF_GEMINILAKE_SUPPORT    = yes;
-+      SND_SOC_SOF_HDA_AUDIO_CODEC       = yes;
-+      SND_SOC_SOF_HDA_COMMON_HDMI_CODEC = yes;
-+      SND_SOC_SOF_HDA_LINK              = yes;
-+      SND_SOC_SOF_ICELAKE_SUPPORT       = yes;
-+      SND_SOC_SOF_INTEL_TOPLEVEL        = yes;
-+      SND_SOC_SOF_JASPERLAKE_SUPPORT    = yes;
-+      SND_SOC_SOF_MERRIFIELD_SUPPORT    = yes;
-+      SND_SOC_SOF_TIGERLAKE_SUPPORT     = yes;
-     };
+(cherry picked from commit cdfad5ad841472941ee4a8f25fe05ad312b3f929)
+---
+ pkgs/applications/window-managers/sway/default.nix |  4 ++--
+ pkgs/applications/window-managers/sway/wrapper.nix | 12 +++++++-----
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index a020c10a3485..6b36b0cb9b22 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -2,7 +2,7 @@
+ , meson, ninja
+ , pkgconfig, scdoc
+ , wayland, libxkbcommon, pcre, json_c, dbus, libevdev
+-, pango, cairo, libinput, libcap, pam, gdk-pixbuf
++, pango, cairo, libinput, libcap, pam, gdk-pixbuf, librsvg
+ , wlroots, wayland-protocols
+ }:
  
-     usb-serial = {
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     wayland libxkbcommon pcre json_c dbus libevdev
+-    pango cairo libinput libcap pam gdk-pixbuf
++    pango cairo libinput libcap pam gdk-pixbuf librsvg
+     wlroots wayland-protocols
+   ];
+ 
+diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+index 7c59b8b7cde4..b2d72fd28c2d 100644
+--- a/pkgs/applications/window-managers/sway/wrapper.nix
++++ b/pkgs/applications/window-managers/sway/wrapper.nix
+@@ -2,7 +2,7 @@
+ , sway-unwrapped, swaybg
+ , makeWrapper, symlinkJoin, writeShellScriptBin
+ , withBaseWrapper ? true, extraSessionCommands ? "", dbus
+-, withGtkWrapper ? false, wrapGAppsHook, gdk-pixbuf
++, withGtkWrapper ? false, wrapGAppsHook, gdk-pixbuf, glib, gtk3
+ , extraOptions ? [] # E.g.: [ "--verbose" ]
+ }:
+ 
+@@ -33,12 +33,14 @@ in symlinkJoin {
+   nativeBuildInputs = [ makeWrapper ]
+     ++ (optional withGtkWrapper wrapGAppsHook);
+ 
+-  buildInputs = optional withGtkWrapper gdk-pixbuf;
++  buildInputs = optionals withGtkWrapper [ gdk-pixbuf glib gtk3 ];
++
++  # We want to run wrapProgram manually
++  dontWrapGApps = true;
+ 
+   postBuild = ''
+-    # We want to run wrapProgram manually to only wrap sway and add swaybg:
+-    export dontWrapGApps=true
+-    ${optionalString withGtkWrapper "wrapGAppsHook"}
++    ${optionalString withGtkWrapper "gappsWrapperArgsHook"}
++
+     wrapProgram $out/bin/sway \
+       --prefix PATH : "${swaybg}/bin" \
+       ${optionalString withGtkWrapper ''"''${gappsWrapperArgs[@]}"''} \
