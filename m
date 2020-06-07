@@ -1,37 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/82] sweethome3d: use jdk8
-Date: Sun, 07 Jun 2020 10:48:20 +0000
-Message-ID: <89731.patch.7533579fedf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/82] tlaplus: use jre8
+Date: Sun, 07 Jun 2020 10:48:21 +0000
+Message-ID: <89731.patch.3aab81d3d182@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/7533579fedf42b9a78b6f9b786d69a693d5b08d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/3aab81d3d182b7c355c993ec8d7a09558283a2b0
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4d8e870120e..733756789cc4 100644
+index 733756789cc4..e3fe772cf8b3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23179,8 +23179,13 @@ in
+@@ -26369,7 +26369,9 @@ in
+   z3 = callPackage ../applications/science/logic/z3 { python = python2; };
+   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
  
-   linuxstopmotion = callPackage ../applications/video/linuxstopmotion { };
- 
--  sweethome3d = recurseIntoAttrs (  (callPackage ../applications/misc/sweethome3d { })
-+  sweethome3d = recurseIntoAttrs (  (callPackage ../applications/misc/sweethome3d {
+-  tlaplus = callPackage ../applications/science/logic/tlaplus {};
++  tlaplus = callPackage ../applications/science/logic/tlaplus {
 +    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  })
-                                  // (callPackage ../applications/misc/sweethome3d/editors.nix {
-+                                      jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+                                      jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-                                       sweethome3dApp = sweethome3d.application;
-                                     })
-                                  );
++  };
+   tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {
+     inherit (ocaml-ng.ocamlPackages_4_05) ocaml;
+   };
