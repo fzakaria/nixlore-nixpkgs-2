@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python: sphinxcontrib-websupport: 1.1.2 -> 1.2.2
-Date: Sun, 07 Jun 2020 07:39:38 +0000
-Message-ID: <89723.patch.20eb5e40a7a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python: spotipy: 2.10.0 -> 2.12.0
+Date: Sun, 07 Jun 2020 07:39:39 +0000
+Message-ID: <89723.patch.8529531aa44f@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/20eb5e40a7a57d22523bb74d23b59088f0ae2a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/8529531aa44f0387fc1fd76974f56759e2c78e8f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-websupport/default.nix       | 4 ++--
+ pkgs/development/python-modules/spotipy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix b/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
-index b1bdf6a0dff6..2f4c3764a35d 100644
---- a/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
+index 74ab81c2f08a..fb1c84746959 100644
+--- a/pkgs/development/python-modules/spotipy/default.nix
++++ b/pkgs/development/python-modules/spotipy/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-websupport";
--  version = "1.1.2";
-+  version = "1.2.2";
+   pname = "spotipy";
+-  version = "2.10.0";
++  version = "2.12.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1501befb0fdf1d1c29a800fdbf4ef5dc5369377300ddbdd16d2cd40e54c6eefc";
-+    sha256 = "33c0db6c0635b9dc3e72629b7278ca3b9fa24c156eeeaf1674be8f268831d951";
+-    sha256 = "0s2f9yxhfkfipbb06965gfjq4lg0khp5vcykijrx6dzxyh20vggm";
++    sha256 = "f3a08edd516ffaf0731d40fdb7943445fe7b1b412700d042cbd168a726685222";
    };
  
-   propagatedBuildInputs = [ six ];
+   propagatedBuildInputs = [ requests ];
