@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sun, 07 Jun 2020 05:14:26 +0000
-Message-ID: <89408.rc436325741@nixpkgs.nixlore.dev>
-In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2020 05:15:00 +0000
+Message-ID: <89408.rc436325759@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.rc436325741@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.rc436325741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436325741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436325759
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    [ pkgconfig autoreconfHook ] ++
 > +    concatLists (
 
-Ok that looks better. But, I think all of these deps should go to regular `buildInputs`, not native.
+Sorry for not noticing this before.
