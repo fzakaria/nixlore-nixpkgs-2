@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: Set datadir so that the path to the DriConf defaults is correct
-Date: Sun, 07 Jun 2020 17:44:11 +0000
-Message-ID: <89657.c640254175@nixpkgs.nixlore.dev>
-In-Reply-To: <89657@nixpkgs.nixlore.dev>
-References: <89657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luxcorerender: dependency: python35 -> python36
+Date: Sun, 07 Jun 2020 17:47:18 +0000
+Message-ID: <89755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89657#issuecomment-640254175
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89755
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not the other way around?  `drirc.d` seems tiny, so change nothing except for moving it into the directory where it's searched?  (within `$out`)
+###### Motivation for this change
+
+This should remove the last dependency on Python 3.5 in nixpkgs. Using newer Python versions would require a more invasive modification.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89755
+base-commit: 1059cdab38907496fd3370a9ec4420b1ff200ed2
