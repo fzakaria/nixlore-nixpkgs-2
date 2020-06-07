@@ -1,12 +1,12 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/82] jdepend: use jdk8
-Date: Sun, 07 Jun 2020 10:47:43 +0000
-Message-ID: <89731.patch.230606257356@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/82] pmd: use openjdk8
+Date: Sun, 07 Jun 2020 10:47:44 +0000
+Message-ID: <89731.patch.d2468814126a@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/2306062573560f73e1174e734e3b654efd571cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/d2468814126a832761c7acf2443f2f0143130b46
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 788616a184e2..b93730480f8a 100644
+index b93730480f8a..b6bd61f3b8f8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10998,7 +10998,9 @@ in
+@@ -10994,7 +10994,9 @@ in
  
-   pmdk = callPackage ../development/libraries/pmdk { };
+   gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
  
--  jdepend = callPackage ../development/tools/analysis/jdepend { };
-+  jdepend = callPackage ../development/tools/analysis/jdepend {
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  pmd = callPackage ../development/tools/analysis/pmd { };
++  pmd = callPackage ../development/tools/analysis/pmd {
++    openjdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
 +  };
  
-   fedpkg = pythonPackages.callPackage ../development/tools/fedpkg { };
+   pmdk = callPackage ../development/libraries/pmdk { };
  
