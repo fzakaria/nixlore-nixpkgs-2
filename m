@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python: tbm-utils: 2.5.1 -> 2.6.0
-Date: Sun, 07 Jun 2020 07:39:48 +0000
-Message-ID: <89723.patch.039f1daa9fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python: tempora: 1.14.1 -> 3.0.0
+Date: Sun, 07 Jun 2020 07:39:49 +0000
+Message-ID: <89723.patch.9a9cd60f2a88@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/039f1daa9fd39a6d6d817ad80389477f3f506f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/9a9cd60f2a88baf029bce599c6c036e242a018e3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tbm-utils/default.nix | 4 ++--
+ pkgs/development/python-modules/tempora/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tbm-utils/default.nix b/pkgs/development/python-modules/tbm-utils/default.nix
-index f3199f7e5d11..bb3cd9462068 100644
---- a/pkgs/development/python-modules/tbm-utils/default.nix
-+++ b/pkgs/development/python-modules/tbm-utils/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index ebc79212c25d..d1f40f349f4f 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "tbm-utils";
--  version = "2.5.1";
-+  version = "2.6.0";
-   disabled = pythonOlder "3.6";
+   pname = "tempora";
+-  version = "1.14.1";
++  version = "3.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5909852f8ce350631cdaaecaf0aee45569148d22bd429360a1c92a203ba5706b";
-+    sha256 = "235748cceeb22c042e32d2fdfd4d710021bac9b938c4f2c35e1fce1cfd58f7ec";
+-    sha256 = "cb60b1d2b1664104e307f8e5269d7f4acdb077c82e35cd57246ae14a3427d2d6";
++    sha256 = "e370d822cf48f5356aab0734ea45807250f5120e291c76712a1d766b49ae34f8";
    };
  
-   propagatedBuildInputs = [ attrs pendulum pprintpp wrapt ];
+   buildInputs = [ setuptools_scm ];
