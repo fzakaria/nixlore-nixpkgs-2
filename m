@@ -1,48 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] gitAndTools.gh: 0.6.4 -> 0.7.0
-Date: Sun, 07 Jun 2020 22:42:19 +0000
-Message-ID: <89776.patch.c9ae4b6d621e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] clipboard-indicator: removed broken flag. (#83088)
+Date: Sun, 07 Jun 2020 22:42:20 +0000
+Message-ID: <89776.patch.e2af3a6185af@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/c9ae4b6d621eb70a1c90f6474e3d778239bd0590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/e2af3a6185afd934a3b1ba4ad0917854805fbfb1
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.7.0
-(cherry picked from commit f7b9c6c28bcf3b7d294f56e75c20b5932e346fdd)
+(cherry picked from commit 4755186bb44b56747646177918feec18cdb5389e)
 ---
- .../version-management/git-and-tools/gh/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../gnome-3/extensions/clipboard-indicator/default.nix         | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index acd09f0d0c0d..597e0672073b 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,19 +2,19 @@
+diff --git a/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix b/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
+index 5277cb08cbb5..0faadbcd2b68 100644
+--- a/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, gnome3 }:
++{ stdenv, fetchFromGitHub }:
  
- buildGoModule rec {
-   pname = "gh";
--  version = "0.6.4";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "0na8zfvcmdy968i47x6qd1jwfaphy5h18ff7ym5sxyia9a27yhf8";
-+    sha256 = "054mag8jgxkvx2f95ha10n45v4xv5lms69w76g95z18m62qhjcyl";
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-clipboard-indicator";
+@@ -24,6 +24,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ jonafato ];
+     platforms = platforms.linux;
+     homepage = https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator;
+-    broken = versionAtLeast gnome3.gnome-shell.version "3.26";
    };
- 
--  modSha256 = "102v30wr9wmd6n20qdvgs5mp2s639pwbqqd71r8q52f42p694bi1";
-+  modSha256 = "0v33x9bnwjfg4425vralnsb4i22c0g1rcmaga9911v0i7d51k0fn";
- 
-   buildFlagsArray = [
--    "-ldflags=-X github.com/cli/cli/command.Version=${version}"
-+    "-ldflags=-s -w -X github.com/cli/cli/command.Version=${version}"
-   ];
- 
-   subPackages = [ "cmd/gh" ];
+ }
