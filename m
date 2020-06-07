@@ -1,43 +1,40 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nixos/zfs: add missing dependendy nettools
-Date: Sun, 07 Jun 2020 22:43:32 +0000
-Message-ID: <89776.patch.ad96acbc09e8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_ansible:_v2.9.2_=E2=86=92_v2.9.7?=
+Date: Sun, 07 Jun 2020 22:43:33 +0000
+Message-ID: <89776.patch.46ee7806cac0@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/ad96acbc09e8256e11bac415148cb6d3fd3366b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/46ee7806cac073cfa6b52c2e79ec835524e5f6bf
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #87823
-
-(cherry picked from commit aa9a88d7bd649c56e35a6577d64eec687aa9f87c)
+Fixes: CVE-2020-10684, CVE-2020-1733, CVE-2020-1735, CVE-2020-1739, CVE-2020-1740
+(cherry picked from commit dde157780c80af9a10820c7c07794abb65b1fdbf)
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 0d65f8bc2eb4..dbf55cc13520 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -433,7 +433,16 @@ in
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index df9c5e82cd13..39810c1d7d21 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -18,13 +18,13 @@
  
-       services.zfs.zed.settings = {
-         ZED_EMAIL_PROG = mkDefault "${pkgs.mailutils}/bin/mail";
--        PATH = lib.makeBinPath [ packages.zfsUser pkgs.utillinux pkgs.gawk pkgs.gnused pkgs.gnugrep pkgs.coreutils pkgs.curl ];
-+        PATH = lib.makeBinPath [
-+          packages.zfsUser
-+          pkgs.coreutils
-+          pkgs.curl
-+          pkgs.gawk
-+          pkgs.gnugrep
-+          pkgs.gnused
-+          pkgs.nettools
-+          pkgs.utillinux
-+        ];
-       };
+ buildPythonPackage rec {
+   pname = "ansible";
+-  version = "2.9.2";
++  version = "2.9.7";
  
-       environment.etc = genAttrs
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "ansible";
+     rev = "v${version}";
+-    sha256 = "06vxvn5q13rxzndwzq3g6yxiqm361ma9zcvwbrfn630xkmsg4pd8";
++    sha256 = "0miid7h720i630qljcjdmgdblflhrl2pwqjgiq5wm8jr61c3ld6s";
+   };
+ 
+   prePatch = ''
