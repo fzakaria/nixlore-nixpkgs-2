@@ -1,33 +1,38 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/82] gephi: use jdk8
-Date: Sun, 07 Jun 2020 10:48:15 +0000
-Message-ID: <89731.patch.e5ae2a019fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/82] javaPackages.jogl_2_3_2: use jdk8
+Date: Sun, 07 Jun 2020 10:48:16 +0000
+Message-ID: <89731.patch.d74d629fffcc@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/e5ae2a019fffed513efd108f946e2d02b2db2466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/d74d629fffcc6e730ed16ef0039abea1c1b68d91
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/java-modules/jogl/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 349a36db4fb5..727a348c2b38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12452,7 +12452,9 @@ in
-   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
-   gecode = gecode_6;
+diff --git a/pkgs/development/java-modules/jogl/default.nix b/pkgs/development/java-modules/jogl/default.nix
+index 574629d8efd3..d4e5f1b62bf7 100644
+--- a/pkgs/development/java-modules/jogl/default.nix
++++ b/pkgs/development/java-modules/jogl/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, ant, jdk, git, xorg, udev, libGL, libGLU }:
++{ stdenv, fetchgit, ant, jdk8, git, xorg, udev, libGL, libGLU }:
  
--  gephi = callPackage ../applications/science/misc/gephi { };
-+  gephi = callPackage ../applications/science/misc/gephi {
-+    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
+ {
+   jogl_2_3_2 =
+@@ -28,7 +28,8 @@
+           -exec sed -i 's@"libGLU.so"@"${libGLU}/lib/libGLU.so"@' {} \;
+       '';
  
-   gegl = callPackage ../development/libraries/gegl {
-     inherit (darwin.apple_sdk.frameworks) OpenGL;
+-      nativeBuildInputs = [ jdk ant git ];
++      # TODO: upgrade to jdk https://github.com/NixOS/nixpkgs/pull/89731
++      nativeBuildInputs = [ jdk8 ant git ];
+       buildInputs = [ udev xorg.libX11 xorg.libXrandr xorg.libXcursor xorg.libXt xorg.libXxf86vm xorg.libXrender ];
+ 
+       buildPhase = ''
