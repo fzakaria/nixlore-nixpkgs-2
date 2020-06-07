@@ -1,36 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python: python-hosts: 0.4.7 -> 1.0.0
-Date: Sun, 07 Jun 2020 07:38:54 +0000
-Message-ID: <89723.patch.769e0438dcca@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python: python-igraph: 0.7.1.post6 -> 0.8.2
+Date: Sun, 07 Jun 2020 07:38:55 +0000
+Message-ID: <89723.patch.c6496c80d1ed@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/769e0438dcca2b0fc05337bc1578ffd567112bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/c6496c80d1edcada208ad01447489975a82bef8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-hosts/default.nix | 4 ++--
+ pkgs/development/python-modules/python-igraph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-hosts/default.nix b/pkgs/development/python-modules/python-hosts/default.nix
-index e7dbaa1d64e3..cf1314e0d4c2 100644
---- a/pkgs/development/python-modules/python-hosts/default.nix
-+++ b/pkgs/development/python-modules/python-hosts/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
+index 0f20a01e0b22..a2bf20188ff1 100644
+--- a/pkgs/development/python-modules/python-igraph/default.nix
++++ b/pkgs/development/python-modules/python-igraph/default.nix
+@@ -3,14 +3,14 @@
  
  buildPythonPackage rec {
-   pname = "python-hosts";
--  version = "0.4.7";
-+  version = "1.0.0";
+   pname = "python-igraph";
+-  version = "0.7.1.post6";
++  version = "0.8.2";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ igraph ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0jdpihj8ajn6pqqa9viw0043l5wvbzgk81rnyk2134iyzhg06z80";
-+    sha256 = "850998704ba9025ce4c8ffd45dc4fbea2b5e30247bf3b574872ac5df90426b4d";
+-    sha256 = "0xp61zz710qlzhmzbfr65d5flvsi8zf2xy78s6rsszh719wl5sm5";
++    sha256 = "4601638d7d22eae7608cdf793efac75e6c039770ec4bd2cecf76378c84ce7d72";
    };
  
-   # win_inet_pton is required for windows support
+   doCheck = !isPy3k;
