@@ -1,33 +1,76 @@
 From: "Avi Caspe" <avi.caspe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add iqubic
-Date: Sun, 07 Jun 2020 03:46:09 +0000
-Message-ID: <89714.patch.04cd84b15827@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] caster-soundboard: init at unstable-2019-9-28
+Date: Sun, 07 Jun 2020 03:46:10 +0000
+Message-ID: <89714.patch.6ea6adfdd658@nixpkgs.nixlore.dev>
 In-Reply-To: <89714@nixpkgs.nixlore.dev>
 References: <89714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714/commits/04cd84b158271181b7d1485afd3f4b471d367c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714/commits/6ea6adfdd6585ab8b2bd5e31f186a58c9ad8af5e
 X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../audio/caster-soundboard/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/audio/caster-soundboard/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 97123feaafc9..34ebfc6de97e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8869,4 +8869,10 @@
-     github = "cpcloud";
-     githubId = 417981;
-   };
-+  iqubic = {
-+    name = "Avi Caspe";
-+    email = "avi.caspe@gmail.com";
-+    github = "iqubic";
-+    githubId = 22628816;
+diff --git a/pkgs/applications/audio/caster-soundboard/default.nix b/pkgs/applications/audio/caster-soundboard/default.nix
+new file mode 100644
+index 000000000000..4fd769227221
+--- /dev/null
++++ b/pkgs/applications/audio/caster-soundboard/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, mkDerivation
++, qmake, qtmultimedia, gst_all_1 }:
++
++mkDerivation {
++  name = "caster-soundboard";
++  version = "unstable-2019-9-28";
++  src = fetchFromGitHub {
++    owner = "JupiterBroadcasting";
++    repo = "CasterSoundboard";
++    rev = "1a84315b3a3d4bdca1a4b784bd19460637f44438";
++    sha256 = "1npjcxw304hv8ihwv13cslbn2rcd6iqnknyqz94rdi496d1kfwv1";
 +  };
- }
++  sourceRoot = "source/CasterSoundboard";
++
++  buildInputs = [
++    qtmultimedia
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
++  ];
++  nativeBuildInputs = [ qmake ];
++
++  enableParallelBuilding = true;
++
++  qtWrapperArgs = [
++    ''--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"''
++  ];
++
++  meta = {
++    description = "A soundboard for hot-keying and playing back sounds.";
++    homepage = "https://github.com/JupiterBroadcasting/CasterSoundboard";
++    maintainers = [ stdenv.lib.maintainers.iqubic ];
++    license = stdenv.lib.licenses.lgpl3;
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2b95da052c2..cdbc61263742 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18908,6 +18908,8 @@ in
+ 
+   carla = qt5.callPackage ../applications/audio/carla { };
+ 
++  caster-soundboard = libsForQt5.callPackage ../applications/audio/caster-soundboard { };
++
+   catimg = callPackage ../tools/misc/catimg { };
+ 
+   catt = python3Packages.callPackage ../applications/video/catt { };
