@@ -1,21 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luxcorerender: dependency: python35 -> python36
-Date: Sun, 07 Jun 2020 17:51:15 +0000
-Message-ID: <89755.c640255118@nixpkgs.nixlore.dev>
-In-Reply-To: <89755@nixpkgs.nixlore.dev>
-References: <89755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode-gomod: 2019-03-27 -> 1.0.0
+Date: Sun, 07 Jun 2020 17:52:07 +0000
+Message-ID: <89724.r425840229@nixpkgs.nixlore.dev>
+In-Reply-To: <89724@nixpkgs.nixlore.dev>
+References: <89724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89755#issuecomment-640255118
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89724#pullrequestreview-425840229
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hodapp87 please test and consider updating to 2.3 with a follow-up PR.
+Approved.
 
-```
-# v2.3 has unpackaged dependencies, e.g. Intel Open Image Denoiser
-# hash for v2.3
-sha256 = "1wlyjf5jsl6qzlgnqwjccacq64c8cg852flqqabhbqv9hasqacr5";
-```
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
