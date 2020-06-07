@@ -1,38 +1,34 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] fixup! pantheon.switchboard-plug-notifications: 2.1.6 -> 2.1.7
-Date: Sun, 07 Jun 2020 18:41:55 +0000
-Message-ID: <89760.patch.150a36299e55@nixpkgs.nixlore.dev>
-In-Reply-To: <89760@nixpkgs.nixlore.dev>
-References: <89760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python35: add EOL announcement
+Date: Sun, 07 Jun 2020 18:45:31 +0000
+Message-ID: <89761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/150a36299e55ea3eeed6c22db506a5debf541ab2
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89761
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../apps/switchboard-plugs/notifications/default.nix     | 9 ---------
- 1 file changed, 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
-index 6aca76528350..30df180eeb76 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
-@@ -24,15 +24,6 @@ stdenv.mkDerivation rec {
-     sha256 = "02amm2j6blpfc16p5rm64p8shnppzsg49hz4v196mli5xr1r441h";
-   };
- 
--  patches = [
--    # Fix do not disturb on NixOS
--    # https://github.com/elementary/switchboard-plug-notifications/pull/66
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-notifications/commit/c306366b39c3199f0b64eda73419005fcb5e29b8.patch";
--      sha256 = "0m018rfw5iv582sw6qgwc8lzn0j32ix1w47fvlfmx0kw04irl2x3";
--    })
--  ];
--
-   passthru = {
-     updateScript = pantheon.updateScript {
-       attrPath = "pantheon.${pname}";
+Python 3.5 will be EOL three months from now. The warning hopefully prevents any dependencies on Python 3.5 sneaking into release 20.09.
+External dependencies (e.g. in NUR) get a visible notification and have enough time to migrate.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 89761"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89761
+base-commit: d5085910396b8e80d19e01ab3b7e85c3d3a7f158
