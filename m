@@ -1,10 +1,12 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polybar: Don't reference gcc
-Date: Sun, 07 Jun 2020 06:22:44 +0000
-Message-ID: <89716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polybar: Don't reference gcc
+Date: Sun, 07 Jun 2020 06:22:45 +0000
+Message-ID: <89716.patch.b64ecc3b5f3b@nixpkgs.nixlore.dev>
+In-Reply-To: <89716@nixpkgs.nixlore.dev>
+References: <89716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89716/commits/b64ecc3b5f3b0dab2622bbccc596b80b5aa470a5
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,31 @@ Polybar wants to be capable of printing the compiler that was used to
 build it with `polybar -vv` but that makes it reference gcc. See:
 
 https://github.com/polybar/polybar/blob/15e79b09d33c7cac888f93d218ae8be5ae617a2b/src/settings.cpp.cmake#L55
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89716
-base-commit: 1c3e3e081c22ba4dbf8f1b8cb31a55830596b838
+ pkgs/applications/misc/polybar/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
+index a793ee887243..c324a3f8be40 100644
+--- a/pkgs/applications/misc/polybar/default.nix
++++ b/pkgs/applications/misc/polybar/default.nix
+@@ -1,6 +1,7 @@
+ { cairo, cmake, fetchFromGitHub, libXdmcp, libpthreadstubs, libxcb, pcre, pkgconfig
+ , python3, stdenv, xcbproto, xcbutil, xcbutilcursor, xcbutilimage
+ , xcbutilrenderutil, xcbutilwm, xcbutilxrm, makeWrapper
++, removeReferencesTo
+ 
+ # optional packages-- override the variables ending in 'Support' to enable or
+ # disable modules
+@@ -74,6 +75,10 @@ stdenv.mkDerivation rec {
+     '' else "";
+ 
+     nativeBuildInputs = [
+-      cmake pkgconfig
++      cmake pkgconfig removeReferencesTo
+     ];
++
++    postFixup = ''
++        remove-references-to -t ${stdenv.cc} $out/bin/polybar
++    '';
+ }
