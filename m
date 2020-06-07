@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sun, 07 Jun 2020 06:14:57 +0000
-Message-ID: <89408.rc436329322@nixpkgs.nixlore.dev>
-In-Reply-To: <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev> <89408.patch.a739d310c1dc@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2020 06:24:41 +0000
+Message-ID: <89408.rc436329987@nixpkgs.nixlore.dev>
+In-Reply-To: <89408.rc436329322@nixpkgs.nixlore.dev>
+References: <89408@nixpkgs.nixlore.dev> <89408.rc436329322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436329322
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#discussion_r436329987
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,6 @@ Content-Transfer-Encoding: 8bit
 > +, fetchFromGitHub
 > +, pkgconfig
 
-In new expressions, `pkg-config` should be used instead of the `pkgconfig` alias.
+Noted, fixing.
+
+Side question, where can I find these sort of informations in order to keep myself up to date?
