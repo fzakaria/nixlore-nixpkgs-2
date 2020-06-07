@@ -1,36 +1,75 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] firefox: 76.0 -> 76.0.1
-Date: Sun, 07 Jun 2020 22:42:45 +0000
-Message-ID: <89776.patch.0ec56df9d1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] mkl: fix expectation of MKLROOT being set in pkg-config files
+Date: Sun, 07 Jun 2020 22:42:46 +0000
+Message-ID: <89776.patch.2dd4f2a0042a@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/0ec56df9d1f42fe9becea8d936bcbc2d97c58337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/2dd4f2a0042a686652910359fe13ea6855bc626f
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b70435e43c540527e7650b652a5ec2690b2fc89b)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The Intel MKL pkg-config files did not work, because they expect that
+the MKLROOT environment variable is set. This change replaces
+occurences by the actual path of MKL in the Nix store.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index f315ab1d7fc8..1ec046015b97 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "76.0";
-+    ffversion = "76.0.1";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3dq9h84w1qqidabbrl34jgyjr8bbmbf5wddjazpr7znfm49fn2xyg8fmm5lx9dakghk3wp8yhfi36gmk08fzlrm47v6h17dm9hkh0hz";
-+      sha512 = "0gnhfcgrz6022xf3vqia3s3639xa5pjp13h343d3c09mn8r919cmm6s38vzj1v3734fm25zb68acyarsp72xqq8z1420rh02b2pv38q";
-     };
+Since the pkg-config files seem to break quite frequently after
+upgrades, add a post-install check to validate the pkg-config files.
+
+(cherry picked from commit e88673aa27dea719295bcb6ec1ae6a67eca3d683)
+---
+ .../libraries/science/math/mkl/default.nix    | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index 3def5e5b403c..909869021009 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -1,4 +1,12 @@
+-{ stdenvNoCC, fetchurl, rpmextract, undmg, darwin, enableStatic ? false }:
++{ stdenvNoCC
++, fetchurl
++, pkgconfig
++, rpmextract
++, undmg
++, darwin
++, enableStatic ? false
++}:
++
+ /*
+   For details on using mkl as a blas provider for python packages such as numpy,
+   numexpr, scipy, etc., see the Python section of the NixPkgs manual.
+@@ -42,6 +50,10 @@ in stdenvNoCC.mkDerivation {
+     else
+       [ rpmextract ];
  
-     patches = [
++  installCheckInputs = [ pkgconfig ];
++
++  doInstallCheck = true;
++
+   buildPhase = if stdenvNoCC.isDarwin then ''
+     for f in Contents/Resources/pkg/*.tgz; do
+       tar xzvf $f
+@@ -75,6 +87,7 @@ in stdenvNoCC.mkDerivation {
+       bn=$(basename $f)
+       substituteInPlace $f \
+         --replace "prefix=<INSTALLDIR>/mkl" "prefix=$out" \
++        --replace $\{MKLROOT} "$out" \
+         --replace "lib/intel64_lin" "lib"
+     done
+ 
+@@ -125,6 +138,11 @@ in stdenvNoCC.mkDerivation {
+     install_name_tool -change @rpath/libtbbmalloc.dylib $out/lib/libtbbmalloc.dylib $out/lib/libtbbmalloc_proxy.dylib
+   '';
+ 
++  # Validate pkgconfig files, since they break often on updates.
++  installCheckPhase = ''
++    pkg-config --validate $out/lib/pkgconfig/*.pc
++  '';
++
+   # Per license agreement, do not modify the binary
+   dontStrip = true;
+   dontPatchELF = true;
