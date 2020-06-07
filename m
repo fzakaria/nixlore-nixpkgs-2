@@ -1,32 +1,33 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/82] perlPackages.InlineJava: use jdk8
-Date: Sun, 07 Jun 2020 10:48:01 +0000
-Message-ID: <89731.patch.d6f90eddb29b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/82] cvc4: use jdk8
+Date: Sun, 07 Jun 2020 10:48:02 +0000
+Message-ID: <89731.patch.5ad9f732520c@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/d6f90eddb29be437991e608c821209b75221917a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/5ad9f732520ca262fe15d3338000f9a065146d5a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dcdb0e699d6f..f1c9da714bad 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10230,7 +10230,8 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf1f4187622d..b0157e37fcff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26197,7 +26197,9 @@ in
+   cvc3 = callPackage ../applications/science/logic/cvc3 {
+     gmp = lib.overrideDerivation gmp (a: { dontDisableStatic = true; });
+   };
+-  cvc4 = callPackage ../applications/science/logic/cvc4 {};
++  cvc4 = callPackage ../applications/science/logic/cvc4 {
++    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++  };
  
-     propagatedBuildInputs = [ Inline ];
+   drat-trim = callPackage ../applications/science/logic/drat-trim {};
  
--    makeMakerFlags = "J2SDK=${pkgs.jdk}";
-+    # TODO: upgrade https://github.com/NixOS/nixpkgs/pull/89731
-+    makeMakerFlags = "J2SDK=${pkgs.jdk8}";
- 
-     # FIXME: Apparently tests want to access the network.
-     doCheck = false;
