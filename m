@@ -1,15 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: 1.0.17 -> 20.03.3
-Date: Sun, 07 Jun 2020 08:33:46 +0000
-Message-ID: <89642.c640177633@nixpkgs.nixlore.dev>
-In-Reply-To: <89642@nixpkgs.nixlore.dev>
-References: <89642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "lua*Packages.cqueues: fixup darwin build"
+Date: Sun, 07 Jun 2020 08:38:24 +0000
+Message-ID: <89728.merged.1591519104@nixpkgs.nixlore.dev>
+In-Reply-To: <89728@nixpkgs.nixlore.dev>
+References: <89728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89642#issuecomment-640177633
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89728
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think building with make might cause issues with the git revision flags
+Merged into master as 1cb40bdf086bb80bfd53199559d3e734458c3807.
