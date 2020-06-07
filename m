@@ -1,35 +1,46 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoPatchelfHook: add autoPatchelfIgnoreMissing
-Date: Sun, 07 Jun 2020 07:24:48 +0000
-Message-ID: <89718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add autoPatchelfIgnoreMissingDeps to auto-patchelf.sh
+Date: Sun, 07 Jun 2020 07:24:49 +0000
+Message-ID: <89718.patch.9be312bce923@nixpkgs.nixlore.dev>
+In-Reply-To: <89718@nixpkgs.nixlore.dev>
+References: <89718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89718/commits/9be312bce923b205576aea55f9dd1aa9bb08f6fd
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently autoPatchelfHook fails as soon as any dependency cannot be satisfied. But in some cases it is favorable to continue patching and ignore the missing dependencies. Some binary distributions contain optional features with their own dependencies. The current autoPatchelfHook forces you to patch all dependencies even if you know you will never use those features.
-A specific example would be the python wheel distribution of Pytorch which contains files which depend on cuda, but in practice this dependency doesn't need to be satisfied if you don't plan to use cuda. (https://github.com/pytorch/pytorch/issues/38624)
-
-To solve this problem, I added the possibility to ignore missing dependencies by setting the environment variable `autoPatchelfIgnoreMissing`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89718
-base-commit: 9c3a585731e20413b2b81b211ec162fea876d085
+ doc/stdenv/stdenv.xml                           | 3 +++
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
+index ee93f39318b8..818e6c5da00c 100644
+--- a/doc/stdenv/stdenv.xml
++++ b/doc/stdenv/stdenv.xml
+@@ -2018,6 +2018,9 @@ addEnvHooks "$hostOffset" myBashFunction
+       <para>
+        In certain situations you may want to run the main command (<command>autoPatchelf</command>) of the setup hook on a file or a set of directories instead of unconditionally patching all outputs. This can be done by setting the <varname>dontAutoPatchelf</varname> environment variable to a non-empty value.
+       </para>
++      <para>
++       By default <command>autoPatchelf</command> will fail as soon as any ELF file requires a dependency which cannot be resolved via the given build inputs. In some situations you might prefer to just leave missing dependencies unpatched and continue to patch the rest. This can be achieved by setting the <envar>autoPatchelfIgnoreMissingDeps</envar> environment variable to a non-empty value.
++      </para>
+       <para>
+        The <command>autoPatchelf</command> command also recognizes a <parameter class="command">--no-recurse</parameter> command line flag, which prevents it from recursing into subdirectories.
+       </para>
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 72970623ed79..4f7c0c14304c 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -141,7 +141,7 @@ autoPatchelfFile() {
+     # This makes sure the builder fails if we didn't find a dependency, because
+     # the stdenv setup script is run with set -e. The actual error is emitted
+     # earlier in the previous loop.
+-    [ $depNotFound -eq 0 ]
++    [ $depNotFound -eq 0 -o -n "$autoPatchelfIgnoreMissingDeps" ]
+ 
+     if [ -n "$rpath" ]; then
+         echo "setting RPATH to: $rpath" >&2
