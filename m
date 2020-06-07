@@ -1,54 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] pantheon.wingpanel-applications-menu: 2.6.0 -> 2.7.0
-Date: Sun, 07 Jun 2020 18:41:30 +0000
-Message-ID: <89760.patch.7707830b40c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] pantheon.gala: 3.3.1 -> 3.3.2
+Date: Sun, 07 Jun 2020 18:41:31 +0000
+Message-ID: <89760.patch.d02f75afbb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <89760@nixpkgs.nixlore.dev>
 References: <89760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/7707830b40c5c26bbfe1e4edda0745e2888ee7b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/d02f75afbb0aa8dc50bfe69885d665b5f1b961be
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/releases/tag/2.7.0
+https://github.com/elementary/gala/releases/tag/3.3.2
 ---
- .../wingpanel-indicators/applications-menu/default.nix      | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index 7adcdb21d788..99e258d42c42 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -22,11 +22,12 @@
- , wingpanel
- , zeitgeist
- , bc
-+, libhandy
- }:
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 9b370847fc84..624a1bde61d8 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.6.0";
-+  version = "2.7.0";
+   pname = "gala";
+-  version = "3.3.1";
++  version = "3.3.2";
  
-   repoName = "applications-menu";
- 
-@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "16ki1x6697jmfqajynx2zvwqrpjpshnd08y7vf6g7xc7zwwh38c5";
-+    sha256 = "0p6zldrd8wl907kzgjaxlxb7zm825c8j8sjxdw7grrsq1y3ibl5l";
+-    sha256 = "03cq9ihgjasnv1n4v3dn1m3ypzj26k2ybd5b1a7yrbprb35zbrs4";
++    sha256 = "1qd8ynn04rzkki68w4x3ryq6fhlbi6mk359rx86a8ni084fsprh4";
    };
  
    passthru = {
-@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     json-glib
-     libgee
-+    libhandy
-     libsoup
-     libunity
-     plank
