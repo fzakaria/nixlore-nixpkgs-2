@@ -1,32 +1,39 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] styx: 0.7.1 -> 0.7.2
-Date: Sun, 07 Jun 2020 15:46:47 +0000
-Message-ID: <89747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] styx: 0.7.1 -> 0.7.2
+Date: Sun, 07 Jun 2020 15:46:48 +0000
+Message-ID: <89747.patch.069ca7e897cc@nixpkgs.nixlore.dev>
+In-Reply-To: <89747@nixpkgs.nixlore.dev>
+References: <89747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89747/commits/069ca7e897cc9428dc78c0ee941499ab8c00b70b
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Couldn't find a pr for this update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89747
-base-commit: ca39097da8feaa62f89a8eb04be92d141ee07ec9
+ pkgs/applications/misc/styx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/styx/default.nix b/pkgs/applications/misc/styx/default.nix
+index 67f48d67f807..06bf1bd5f2fa 100644
+--- a/pkgs/applications/misc/styx/default.nix
++++ b/pkgs/applications/misc/styx/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "styx";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "styx-static";
+     repo   = "styx";
+-    rev    = "v${version}";
+-    sha256 = "01lklz7l9klqmmsncikwjnk3glzyz15c30118s82yd1chwpwhpfl";
++    rev    = "0f0a878156eac416620a177cc030fa9f2f69b1b8";
++    sha256 = "0ig456j1s17w4zhhcmkrskpy6n7061v5f2isa3qhipmn0gwb91af";
+   };
+ 
+   server = "${caddy}/bin/caddy";
