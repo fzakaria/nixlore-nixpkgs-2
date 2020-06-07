@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: transitions: 0.7.2 -> 0.8.1
-Date: Sun, 07 Jun 2020 07:39:59 +0000
-Message-ID: <89723.patch.37cd52eaf580@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: trezor_agent: 0.10.0 -> 0.11.0
+Date: Sun, 07 Jun 2020 07:40:00 +0000
+Message-ID: <89723.patch.bf08f19873cd@nixpkgs.nixlore.dev>
 In-Reply-To: <89723@nixpkgs.nixlore.dev>
 References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/37cd52eaf580511f1a45c59ad6a20a776f62ac0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/bf08f19873cd4173ac24fdc233fa09cbe29e0710
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/transitions/default.nix | 4 ++--
+ pkgs/development/python-modules/trezor_agent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transitions/default.nix b/pkgs/development/python-modules/transitions/default.nix
-index e292c77c8c86..13eeaf9f805c 100644
---- a/pkgs/development/python-modules/transitions/default.nix
-+++ b/pkgs/development/python-modules/transitions/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
+index 2c254aa25bbf..82cb14b31cb1 100644
+--- a/pkgs/development/python-modules/trezor_agent/default.nix
++++ b/pkgs/development/python-modules/trezor_agent/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "transitions";
--  version = "0.7.2";
-+  version = "0.8.1";
+   pname = "trezor_agent";
+-  version = "0.10.0";
++  version = "0.11.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5566c9d32e438ee9eb1f046e3ac1a0b2689f32807b47859210162084d4c84ab7";
-+    sha256 = "2b8cf2078ed189ffbb0f29421798d7a63ff0d7823682a0d69c01bd8240363cac";
+-    sha256 = "e82bf000c1178b1a7612f2a90487eb34c6234d2edb15dc8e310ad875d8298690";
++    sha256 = "139d917d6495bf290bcc21da457f84ccd2e74c78b4d59a649e0cdde4288cd20c";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ setuptools trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
