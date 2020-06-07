@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] idris2: fix build on MacOS
-Date: Sun, 07 Jun 2020 22:06:35 +0000
-Message-ID: <89548.merged.1591567595@nixpkgs.nixlore.dev>
-In-Reply-To: <89548@nixpkgs.nixlore.dev>
-References: <89548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: default to ffmpeg_4
+Date: Sun, 07 Jun 2020 22:51:14 +0000
+Message-ID: <89264.r425859950@nixpkgs.nixlore.dev>
+In-Reply-To: <89264@nixpkgs.nixlore.dev>
+References: <89264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89548
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89264#pullrequestreview-425859950
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a554e128330d36c076328858a333d9ae4f5dee0b.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
