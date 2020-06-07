@@ -1,376 +1,141 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: format to fix indentation
-Date: Sun, 07 Jun 2020 04:01:21 +0000
-Message-ID: <89715.patch.f63acde697a7@nixpkgs.nixlore.dev>
-In-Reply-To: <89715@nixpkgs.nixlore.dev>
-References: <89715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocrmypdf: 9.8.0 -> 9.8.2
+Date: Sun, 07 Jun 2020 06:10:07 +0000
+Message-ID: <89710.c640163233@nixpkgs.nixlore.dev>
+In-Reply-To: <89710@nixpkgs.nixlore.dev>
+References: <89710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89715/commits/f63acde697a7e1844fdfd64f1c186196dba98939
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89710#issuecomment-640163233
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indentation was off the coding standards, so ran it through nixpkgs-fmt to
-sanitize; no manual changes.
----
- pkgs/games/anki/default.nix | 336 ++++++++++++++++++------------------
- 1 file changed, 172 insertions(+), 164 deletions(-)
-
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index 1548a9de63af..489e72768ea4 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -22,179 +22,187 @@
- , setuptools
- , send2trash
- , CoreAudio
--# This little flag adds a huge number of dependencies, but we assume that
--# everyone wants Anki to draw plots with statistics by default.
-+  # This little flag adds a huge number of dependencies, but we assume that
-+  # everyone wants Anki to draw plots with statistics by default.
- , plotsSupport ? true
--# manual
-+  # manual
- , asciidoc
- }:
- 
- let
--    # when updating, also update rev-manual to a recent version of
--    # https://github.com/dae/ankidocs
--    # The manual is distributed independently of the software.
--    version = "2.1.15";
--    sha256-pkg = "12dvyf3j9df4nrhhnqbzd9b21rpzkh4i6yhhangn2zf7ch0pclss";
--    rev-manual = "8f6387867ac37ef3fe9d0b986e70f898d1a49139";
--    sha256-manual = "0pm5slxn78r44ggvbksz7rv9hmlnsvn9z811r6f63dsc8vm6mfml";
--
--    manual = stdenv.mkDerivation {
--      pname = "anki-manual";
--      inherit version;
--      src = fetchFromGitHub {
--        owner = "dae";
--        repo = "ankidocs";
--        rev = rev-manual;
--        sha256 = sha256-manual;
--      };
--      phases = [ "unpackPhase" "patchPhase" "buildPhase" ];
--      nativeBuildInputs = [ asciidoc ];
--      patchPhase = ''
--        # rsync isnt needed
--        # WEB is the PREFIX
--        # We remove any special ankiweb output generation
--        # and rename every .mako to .html
--        sed -e 's/rsync -a/cp -a/g' \
--            -e "s|\$(WEB)/docs|$out/share/doc/anki/html|" \
--            -e '/echo asciidoc/,/mv $@.tmp $@/c \\tasciidoc -b html5 -o $@ $<' \
--            -e 's/\.mako/.html/g' \
--            -i Makefile
--        # patch absolute links to the other language manuals
--        sed -e 's|https://apps.ankiweb.net/docs/|link:./|g' \
--            -i {manual.txt,manual.*.txt}
--        # there’s an artifact in most input files
--        sed -e '/<%def.*title.*/d' \
--            -i *.txt
--        mkdir -p $out/share/doc/anki/html
--      '';
-+  # when updating, also update rev-manual to a recent version of
-+  # https://github.com/dae/ankidocs
-+  # The manual is distributed independently of the software.
-+  version = "2.1.15";
-+  sha256-pkg = "12dvyf3j9df4nrhhnqbzd9b21rpzkh4i6yhhangn2zf7ch0pclss";
-+  rev-manual = "8f6387867ac37ef3fe9d0b986e70f898d1a49139";
-+  sha256-manual = "0pm5slxn78r44ggvbksz7rv9hmlnsvn9z811r6f63dsc8vm6mfml";
-+
-+  manual = stdenv.mkDerivation {
-+    pname = "anki-manual";
-+    inherit version;
-+    src = fetchFromGitHub {
-+      owner = "dae";
-+      repo = "ankidocs";
-+      rev = rev-manual;
-+      sha256 = sha256-manual;
-     };
-+    phases = [ "unpackPhase" "patchPhase" "buildPhase" ];
-+    nativeBuildInputs = [ asciidoc ];
-+    patchPhase = ''
-+      # rsync isnt needed
-+      # WEB is the PREFIX
-+      # We remove any special ankiweb output generation
-+      # and rename every .mako to .html
-+      sed -e 's/rsync -a/cp -a/g' \
-+          -e "s|\$(WEB)/docs|$out/share/doc/anki/html|" \
-+          -e '/echo asciidoc/,/mv $@.tmp $@/c \\tasciidoc -b html5 -o $@ $<' \
-+          -e 's/\.mako/.html/g' \
-+          -i Makefile
-+      # patch absolute links to the other language manuals
-+      sed -e 's|https://apps.ankiweb.net/docs/|link:./|g' \
-+          -i {manual.txt,manual.*.txt}
-+      # there’s an artifact in most input files
-+      sed -e '/<%def.*title.*/d' \
-+          -i *.txt
-+      mkdir -p $out/share/doc/anki/html
-+    '';
-+  };
- 
- in
- buildPythonApplication rec {
--    pname = "anki";
--    inherit version;
--
--    src = fetchurl {
--      urls = [
--        "https://apps.ankiweb.net/downloads/current/${pname}-${version}-source.tgz"
--        # "https://apps.ankiweb.net/downloads/current/${name}-source.tgz"
--        # "http://ankisrs.net/download/mirror/${name}.tgz"
--        # "http://ankisrs.net/download/mirror/archive/${name}.tgz"
--      ];
--      sha256 = sha256-pkg;
--    };
--
--    outputs = [ "out" "doc" "man" ];
--
--    propagatedBuildInputs = [
--      pyqtwebengine sqlalchemy beautifulsoup4 send2trash pyaudio requests decorator
--      markdown jsonschema setuptools
--    ]
--      ++ lib.optional plotsSupport matplotlib
--      ++ lib.optional stdenv.isDarwin [ CoreAudio ]
--      ;
--
--    checkInputs = [ pytest glibcLocales nose ];
--
--    nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
--    buildInputs = [ lame mplayer libpulseaudio  ];
--
--    patches = [
--      # Disable updated version check.
--      ./no-version-check.patch
-+  pname = "anki";
-+  inherit version;
-+
-+  src = fetchurl {
-+    urls = [
-+      "https://apps.ankiweb.net/downloads/current/${pname}-${version}-source.tgz"
-+      # "https://apps.ankiweb.net/downloads/current/${name}-source.tgz"
-+      # "http://ankisrs.net/download/mirror/${name}.tgz"
-+      # "http://ankisrs.net/download/mirror/archive/${name}.tgz"
-     ];
--
--    buildPhase = ''
--      # Dummy build phase
--      # Anki does not use setup.py
--    '';
--
--    postPatch = ''
--      # Remove unused starter. We'll create our own, minimalistic,
--      # starter.
--      # rm anki/anki
--
--      # Remove QT translation files. We'll use the standard QT ones.
--      rm "locale/"*.qm
--
--      # hitting F1 should open the local manual
--      substituteInPlace anki/consts.py \
--        --replace 'HELP_SITE="http://ankisrs.net/docs/manual.html"' \
--                  'HELP_SITE="${manual}/share/doc/anki/html/manual.html"'
--    '';
--
--    # UTF-8 locale needed for testing
--    LC_ALL = "en_US.UTF-8";
--
--    checkPhase = ''
--      # - Anki writes some files to $HOME during tests
--      # - Skip tests using network
--      env HOME=$TMP pytest --ignore tests/test_sync.py
--    '';
--
--    installPhase = ''
--      pp=$out/lib/${python.libPrefix}/site-packages
--
--      mkdir -p $out/bin
--      mkdir -p $out/share/applications
--      mkdir -p $doc/share/doc/anki
--      mkdir -p $man/share/man/man1
--      mkdir -p $out/share/mime/packages
--      mkdir -p $out/share/pixmaps
--      mkdir -p $pp
--
--      cat > $out/bin/anki <<EOF
--      #!${python}/bin/python
--      import aqt
--      aqt.run()
--      EOF
--      chmod 755 $out/bin/anki
--
--      cp -v anki.desktop $out/share/applications/
--      cp -v README* LICENSE* $doc/share/doc/anki/
--      cp -v anki.1 $man/share/man/man1/
--      cp -v anki.xml $out/share/mime/packages/
--      cp -v anki.{png,xpm} $out/share/pixmaps/
--      cp -rv locale $out/share/
--      cp -rv anki aqt web $pp/
--
--      # copy the manual into $doc
--      cp -r ${manual}/share/doc/anki/html $doc/share/doc/anki
--    '';
--
--    dontWrapQtApps = true;
--
--    preFixup = ''
--      makeWrapperArgs+=(
--        "''${qtWrapperArgs[@]}"
--        --prefix PATH ':' "${lame}/bin:${mplayer}/bin"
--      )
-+    sha256 = sha256-pkg;
-+  };
-+
-+  outputs = [ "out" "doc" "man" ];
-+
-+  propagatedBuildInputs = [
-+    pyqtwebengine
-+    sqlalchemy
-+    beautifulsoup4
-+    send2trash
-+    pyaudio
-+    requests
-+    decorator
-+    markdown
-+    jsonschema
-+    setuptools
-+  ]
-+  ++ lib.optional plotsSupport matplotlib
-+  ++ lib.optional stdenv.isDarwin [ CoreAudio ]
-+  ;
-+
-+  checkInputs = [ pytest glibcLocales nose ];
-+
-+  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
-+  buildInputs = [ lame mplayer libpulseaudio ];
-+
-+  patches = [
-+    # Disable updated version check.
-+    ./no-version-check.patch
-+  ];
-+
-+  buildPhase = ''
-+    # Dummy build phase
-+    # Anki does not use setup.py
-+  '';
-+
-+  postPatch = ''
-+    # Remove unused starter. We'll create our own, minimalistic,
-+    # starter.
-+    # rm anki/anki
-+
-+    # Remove QT translation files. We'll use the standard QT ones.
-+    rm "locale/"*.qm
-+
-+    # hitting F1 should open the local manual
-+    substituteInPlace anki/consts.py \
-+      --replace 'HELP_SITE="http://ankisrs.net/docs/manual.html"' \
-+                'HELP_SITE="${manual}/share/doc/anki/html/manual.html"'
-+  '';
-+
-+  # UTF-8 locale needed for testing
-+  LC_ALL = "en_US.UTF-8";
-+
-+  checkPhase = ''
-+    # - Anki writes some files to $HOME during tests
-+    # - Skip tests using network
-+    env HOME=$TMP pytest --ignore tests/test_sync.py
-+  '';
-+
-+  installPhase = ''
-+    pp=$out/lib/${python.libPrefix}/site-packages
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/applications
-+    mkdir -p $doc/share/doc/anki
-+    mkdir -p $man/share/man/man1
-+    mkdir -p $out/share/mime/packages
-+    mkdir -p $out/share/pixmaps
-+    mkdir -p $pp
-+
-+    cat > $out/bin/anki <<EOF
-+    #!${python}/bin/python
-+    import aqt
-+    aqt.run()
-+    EOF
-+    chmod 755 $out/bin/anki
-+
-+    cp -v anki.desktop $out/share/applications/
-+    cp -v README* LICENSE* $doc/share/doc/anki/
-+    cp -v anki.1 $man/share/man/man1/
-+    cp -v anki.xml $out/share/mime/packages/
-+    cp -v anki.{png,xpm} $out/share/pixmaps/
-+    cp -rv locale $out/share/
-+    cp -rv anki aqt web $pp/
-+
-+    # copy the manual into $doc
-+    cp -r ${manual}/share/doc/anki/html $doc/share/doc/anki
-+  '';
-+
-+  dontWrapQtApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${qtWrapperArgs[@]}"
-+      --prefix PATH ':' "${lame}/bin:${mplayer}/bin"
-+    )
-+  '';
-+
-+  # now wrapPythonPrograms from postFixup will add both python and qt env variables
-+
-+  passthru = {
-+    inherit manual;
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://apps.ankiweb.net/";
-+    description = "Spaced repetition flashcard program";
-+    longDescription = ''
-+      Anki is a program which makes remembering things easy. Because it is a lot
-+      more efficient than traditional study methods, you can either greatly
-+      decrease your time spent studying, or greatly increase the amount you learn.
-+
-+      Anyone who needs to remember things in their daily life can benefit from
-+      Anki. Since it is content-agnostic and supports images, audio, videos and
-+      scientific markup (via LaTeX), the possibilities are endless. For example:
-+      learning a language, studying for medical and law exams, memorizing
-+      people's names and faces, brushing up on geography, mastering long poems,
-+      or even practicing guitar chords!
-     '';
--
--    # now wrapPythonPrograms from postFixup will add both python and qt env variables
--
--    passthru = {
--      inherit manual;
--    };
--
--    meta = with lib; {
--      homepage = "https://apps.ankiweb.net/";
--      description = "Spaced repetition flashcard program";
--      longDescription = ''
--        Anki is a program which makes remembering things easy. Because it is a lot
--        more efficient than traditional study methods, you can either greatly
--        decrease your time spent studying, or greatly increase the amount you learn.
--
--        Anyone who needs to remember things in their daily life can benefit from
--        Anki. Since it is content-agnostic and supports images, audio, videos and
--        scientific markup (via LaTeX), the possibilities are endless. For example:
--        learning a language, studying for medical and law exams, memorizing
--        people's names and faces, brushing up on geography, mastering long poems,
--        or even practicing guitar chords!
--      '';
--      license = licenses.agpl3Plus;
--      broken = stdenv.hostPlatform.isAarch64;
--      platforms = platforms.mesaPlatforms;
--      maintainers = with maintainers; [ oxij Profpatsch enzime ];
--    };
-+    license = licenses.agpl3Plus;
-+    broken = stdenv.hostPlatform.isAarch64;
-+    platforms = platforms.mesaPlatforms;
-+    maintainers = with maintainers; [ oxij Profpatsch enzime ];
-+  };
- }
+builds and works for me
+nixpkgs-review
+```
+1 package built:
+ocrmypdf
+```
+though many tests fail in not a lot of time (with doCheck = true; set)
+```
+= 105 failed, 134 passed, 29 skipped, 8 deselected, 1 xfailed in 240.64s (0:04:00) =
+builder for '/nix/store/a2nd36bfdnfhx5glk8hymrrv2pyvmbmw-ocrmypdf-9.8.2.drv' failed with exit code 1
+error: build of '/nix/store/a2nd36bfdnfhx5glk8hymrrv2pyvmbmw-ocrmypdf-9.8.2.drv' failed
+nix-build -A ocrmypdf  0.43s user 0.11s system 0% cpu 4:04.21 total
+```
+short test summary
+```
+----------------------------- Captured stderr call -----------------------------
+Scan: 100%|██████████| 1/1 [00:00<00:00, 360.89page/s]
+OCR:   0%|          | 0.0/1.0 [00:00<?, ?page/s]
+------------------------------ Captured log call -------------------------------
+INFO     ocrmypdf:_sync.py:253 Using Tesseract OpenMP thread limit 3
+=========================== short test summary info ============================
+FAILED tests/test_acroform.py::test_acroform_message - FileNotFoundError: [Er...
+FAILED tests/test_ghostscript.py::test_ghostscript_feature_elision - FileNotF...
+FAILED tests/test_image_input.py::test_image_to_pdf - FileNotFoundError: [Err...
+FAILED tests/test_image_input.py::test_jpeg_in_jpeg_out - FileNotFoundError: ...
+FAILED tests/test_main.py::test_quick - FileNotFoundError: [Errno 2] No such ...
+FAILED tests/test_main.py::test_oversample[hocr] - FileNotFoundError: [Errno ...
+FAILED tests/test_main.py::test_oversample[sandwich] - FileNotFoundError: [Er...
+FAILED tests/test_main.py::test_force_ocr - FileNotFoundError: [Errno 2] No s...
+FAILED tests/test_main.py::test_argsfile - FileNotFoundError: [Errno 2] No su...
+FAILED tests/test_main.py::test_maximum_options[pdf-hocr] - FileNotFoundError...
+FAILED tests/test_main.py::test_maximum_options[pdf-sandwich] - FileNotFoundE...
+FAILED tests/test_main.py::test_maximum_options[pdfa-hocr] - FileNotFoundErro...
+FAILED tests/test_main.py::test_maximum_options[pdfa-sandwich] - FileNotFound...
+FAILED tests/test_main.py::test_german - FileNotFoundError: [Errno 2] No such...
+FAILED tests/test_main.py::test_missing_docinfo - assert <ExitCode.other_erro...
+FAILED tests/test_main.py::test_uppercase_extension - FileNotFoundError: [Err...
+FAILED tests/test_main.py::test_pagesegmode[hocr] - FileNotFoundError: [Errno...
+FAILED tests/test_main.py::test_pagesegmode[sandwich] - FileNotFoundError: [E...
+FAILED tests/test_main.py::test_algo4 - AssertionError: assert 1 == <ExitCode...
+FAILED tests/test_main.py::test_jbig2_passthrough - FileNotFoundError: [Errno...
+FAILED tests/test_main.py::test_masks - FileNotFoundError: [Errno 2] No such ...
+FAILED tests/test_main.py::test_linearized_pdf_and_indirect_object - FileNotF...
+FAILED tests/test_main.py::test_very_high_dpi - FileNotFoundError: [Errno 2] ...
+FAILED tests/test_main.py::test_destination_not_writable - AssertionError: Ex...
+FAILED tests/test_main.py::test_form_xobject - FileNotFoundError: [Errno 2] N...
+FAILED tests/test_main.py::test_skip_big_with_no_images - FileNotFoundError: ...
+FAILED tests/test_main.py::test_no_contents - FileNotFoundError: [Errno 2] No...
+FAILED tests/test_main.py::test_compression_preserved[baiona.png] - Assertion...
+FAILED tests/test_main.py::test_compression_preserved[baiona_gray.png] - Asse...
+FAILED tests/test_main.py::test_compression_preserved[baiona_alpha.png] - ass...
+FAILED tests/test_main.py::test_compression_preserved[congress.jpg] - Asserti...
+FAILED tests/test_main.py::test_compression_changed[baiona.png-jpeg] - Assert...
+FAILED tests/test_main.py::test_compression_changed[baiona_gray.png-lossless]
+FAILED tests/test_main.py::test_compression_changed[congress.jpg-lossless] - ...
+FAILED tests/test_main.py::test_sidecar_pagecount - FileNotFoundError: [Errno...
+FAILED tests/test_main.py::test_sidecar_nonempty - FileNotFoundError: [Errno ...
+FAILED tests/test_main.py::test_pdfa_n[1] - FileNotFoundError: [Errno 2] No s...
+FAILED tests/test_main.py::test_pdfa_n[2] - FileNotFoundError: [Errno 2] No s...
+FAILED tests/test_main.py::test_pdfa_n[3] - FileNotFoundError: [Errno 2] No s...
+FAILED tests/test_main.py::test_text_curves - FileNotFoundError: [Errno 2] No...
+FAILED tests/test_main.py::test_output_is_dir - AssertionError: assert 1 == <...
+FAILED tests/test_main.py::test_output_is_symlink - AssertionError: Traceback...
+FAILED tests/test_main.py::test_fast_web_view[1.0-0-pdfa-False] - FileNotFoun...
+FAILED tests/test_main.py::test_fast_web_view[1.0-0-pdf-False] - FileNotFound...
+FAILED tests/test_main.py::test_fast_web_view[0.0-0-pdfa-True] - FileNotFound...
+FAILED tests/test_main.py::test_fast_web_view[0.0-0-pdf-True] - FileNotFoundE...
+FAILED tests/test_main.py::test_fast_web_view[1.0-1-pdfa-False] - FileNotFoun...
+FAILED tests/test_main.py::test_fast_web_view[1.0-1-pdf-False] - FileNotFound...
+FAILED tests/test_main.py::test_fast_web_view[0.0-1-pdfa-True] - FileNotFound...
+FAILED tests/test_main.py::test_fast_web_view[0.0-1-pdf-True] - FileNotFoundE...
+FAILED tests/test_main.py::test_image_dpi_not_image - FileNotFoundError: [Err...
+FAILED tests/test_metadata.py::test_preserve_metadata[pdfa] - FileNotFoundErr...
+FAILED tests/test_metadata.py::test_preserve_metadata[pdf] - FileNotFoundErro...
+FAILED tests/test_metadata.py::test_override_metadata[pdfa] - AssertionError:...
+FAILED tests/test_metadata.py::test_override_metadata[pdf] - AssertionError: ...
+FAILED tests/test_metadata.py::test_creation_date_preserved[pdf-trivial.pdf]
+FAILED tests/test_metadata.py::test_creation_date_preserved[pdf-jbig2.pdf] - ...
+FAILED tests/test_metadata.py::test_creation_date_preserved[pdfa-trivial.pdf]
+FAILED tests/test_metadata.py::test_creation_date_preserved[pdfa-jbig2.pdf]
+FAILED tests/test_metadata.py::test_xml_metadata_preserved[pdf] - FileNotFoun...
+FAILED tests/test_metadata.py::test_xml_metadata_preserved[pdfa] - FileNotFou...
+FAILED tests/test_metadata.py::test_kodak_toc - FileNotFoundError: [Errno 2] ...
+FAILED tests/test_optimize.py::test_jpg_png_params - FileNotFoundError: [Errn...
+FAILED tests/test_optimize.py::test_jbig2_lossy[False] - FileNotFoundError: [...
+FAILED tests/test_optimize.py::test_jbig2_lossy[True] - FileNotFoundError: [E...
+FAILED tests/test_optimize.py::test_flate_to_jbig2 - FileNotFoundError: [Errn...
+FAILED tests/test_optimize.py::test_multiple_pngs - FileNotFoundError: [Errno...
+FAILED tests/test_page_numbers.py::test_limited_pages - FileNotFoundError: [E...
+FAILED tests/test_preprocessing.py::test_deskew - FileNotFoundError: [Errno 2...
+FAILED tests/test_preprocessing.py::test_remove_background - FileNotFoundErro...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-sandwich-palette.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-sandwich-cmyk.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-sandwich-ccitt.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-sandwich-jbig2.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-sandwich-lichtenstein.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-hocr-palette.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-hocr-cmyk.pdf] - Fi...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-hocr-ccitt.pdf] - F...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-hocr-jbig2.pdf] - F...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdf-hocr-lichtenstein.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-sandwich-palette.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-sandwich-cmyk.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-sandwich-ccitt.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-sandwich-jbig2.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-sandwich-lichtenstein.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-hocr-palette.pdf]
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-hocr-cmyk.pdf] - F...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-hocr-ccitt.pdf] - ...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-hocr-jbig2.pdf] - ...
+FAILED tests/test_preprocessing.py::test_exotic_image[pdfa-hocr-lichtenstein.pdf]
+FAILED tests/test_preprocessing.py::test_non_square_resolution[hocr] - FileNo...
+FAILED tests/test_preprocessing.py::test_non_square_resolution[sandwich] - Fi...
+FAILED tests/test_preprocessing.py::test_convert_to_square_resolution[hocr]
+FAILED tests/test_preprocessing.py::test_convert_to_square_resolution[sandwich]
+FAILED tests/test_rotation.py::test_autorotate_threshold[1-correlation > 0.80]
+FAILED tests/test_rotation.py::test_autorotate_threshold[99-correlation < 0.10]
+FAILED tests/test_stdio.py::test_stdin - AssertionError: assert 1 == <ExitCod...
+FAILED tests/test_stdio.py::test_stdout - AssertionError: assert 1 == <ExitCo...
+FAILED tests/test_stdio.py::test_dev_null - AssertionError: could not send ou...
+FAILED tests/test_unpaper.py::test_clean - FileNotFoundError: [Errno 2] No su...
+FAILED tests/test_unpaper.py::test_unpaper_args_valid - FileNotFoundError: [E...
+FAILED tests/test_unpaper.py::test_unpaper_args_invalid_filename - assert 'No...
+FAILED tests/test_unpaper.py::test_unpaper_args_invalid - AssertionError: ass...
+FAILED tests/test_userunit.py::test_userunit_qpdf_passes - FileNotFoundError:...
+FAILED tests/test_userunit.py::test_rotate_interaction - FileNotFoundError: [...
+```
