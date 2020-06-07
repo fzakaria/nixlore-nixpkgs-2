@@ -1,40 +1,40 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/30] pantheon.wingpanel-applications-menu: 2.7.0 -> 2.7.1
-Date: Sun, 07 Jun 2020 18:41:41 +0000
-Message-ID: <89760.patch.32826395680e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/30] pantheon.elementary-shortcut-overlay: 1.1.1 -> 1.1.2
+Date: Sun, 07 Jun 2020 18:41:42 +0000
+Message-ID: <89760.patch.babac73225be@nixpkgs.nixlore.dev>
 In-Reply-To: <89760@nixpkgs.nixlore.dev>
 References: <89760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/32826395680e2711d517c13fcbc1ce52d19140ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/babac73225be591626d7b574650299eb703227f3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
+ .../pantheon/desktop/elementary-shortcut-overlay/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index 99e258d42c42..deb6a958a22b 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+index 2cdb2c235078..9578c4e025fb 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+@@ -17,7 +17,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.7.0";
-+  version = "2.7.1";
+   pname = "elementary-shortcut-overlay";
+-  version = "1.1.1";
++  version = "1.1.2";
  
-   repoName = "applications-menu";
+   repoName = "shortcut-overlay";
  
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "0p6zldrd8wl907kzgjaxlxb7zm825c8j8sjxdw7grrsq1y3ibl5l";
-+    sha256 = "0wsfvyp0z6c612nl348dr6sar0qghhfcgkzcx3108x8v743v7rim";
+-    sha256 = "03wnc3vfnrkm5i7h370n7h2mbcmaxnhynmjs37q63vq6vq7agldb";
++    sha256 = "0v8fx58fn309glxi2zxxlnddw8lkmjr025f22ml3p483zkvbcm2c";
    };
  
    passthru = {
