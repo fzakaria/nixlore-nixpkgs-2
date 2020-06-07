@@ -1,45 +1,101 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "numinit" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 07 Jun 2020 22:33:23 +0000
-Message-ID: <89775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Rework androidenv package generation
+Date: Sun, 07 Jun 2020 22:33:24 +0000
+Message-ID: <89775.patch.5b91d4ab6574@nixpkgs.nixlore.dev>
+In-Reply-To: <89775@nixpkgs.nixlore.dev>
+References: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775/commits/5b91d4ab65748285ffad3e309bba2e7475c7d3db
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+androidenv did not previously write license files, which caused certain
+gradle-based Android tools to fail. Restructure androidenv's list of
+Android packages into a single repo.json file to prevent duplication
+and enable us to extract the EULA texts, which we then hash with
+builtins.hashString to produce the license files that Android gradle
+tools look for.
 
-Google's Android repos duplicate package names. See #86043, #95512, #95805, and possibly others. Additionally, androidenv is unusable for building apps if you just export the tools in the environment to a shell.nix due to an `android-sdk-license` file not existing. See #23910.
+Remove includeDocs and lldbVersions, as these have been removed
+from the Android package repositories.
 
-Rewrite the generator script in Ruby/Nokogiri (as opposed to xsltproc) as it is easier to munge Google's repo XML the way we need. Commit a "repo.json" to the repository that is overridable as a parameter of composeAndroidPackages. Split generate.sh into fetchrepo.sh and mkrepo.sh for fetching the repo and writing out repo.json from the fetched repo XMLs respectively.
-
-Add extraLicenses as a parameter of composeAndroidPackages.
-
-Add repoJson and repoXmls as parameters of composeAndroidPackages. If repoJson is provided, androidenv will read the repo definitions from the specified JSON file.
-
-If repoXmls are provided, androidenv will use the new generator script to build repoJson as a derivation.
-
-Example shell.nix is now provided in examples/.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Possibly closes: #78623 #96205 #95512 #86043 #72220 #23910
-
+Improve documentation and examples.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89775
-base-commit: 80677f372f0089b0a1352134af56e38a7f653358
+ doc/languages-frameworks/android.section.md   |  159 +-
+ nixos/doc/manual/release-notes/rl-2103.xml    |   16 +
+ pkgs/development/mobile/androidenv/.gitignore |    2 +
+ pkgs/development/mobile/androidenv/cmake.nix  |    4 +-
+ .../androidenv/compose-android-packages.nix   |  197 +-
+ .../mobile/androidenv/convertaddons.xsl       |  128 -
+ .../mobile/androidenv/convertpackages.xsl     |  116 -
+ .../mobile/androidenv/convertsystemimages.xsl |   76 -
+ .../mobile/androidenv/examples/shell.nix      |  145 +
+ .../mobile/androidenv/fetchrepo.sh            |   26 +
+ .../development/mobile/androidenv/generate.sh |   37 +-
+ .../mobile/androidenv/generated/addons.nix    |  964 ---
+ .../mobile/androidenv/generated/packages.nix  | 2563 --------
+ .../generated/system-images-android-tv.nix    |  114 -
+ .../system-images-android-wear-cn.nix         |   44 -
+ .../generated/system-images-android-wear.nix  |   64 -
+ .../generated/system-images-android.nix       |  364 --
+ .../generated/system-images-google_apis.nix   |  384 --
+ .../system-images-google_apis_playstore.nix   |   64 -
+ pkgs/development/mobile/androidenv/lldb.nix   |   12 -
+ pkgs/development/mobile/androidenv/mkrepo.rb  |  321 +
+ pkgs/development/mobile/androidenv/mkrepo.sh  |   19 +
+ .../mobile/androidenv/ndk-bundle/default.nix  |   32 +-
+ .../mobile/androidenv/querypackages.sh        |   36 +-
+ pkgs/development/mobile/androidenv/repo.json  | 5343 +++++++++++++++++
+ 25 files changed, 6161 insertions(+), 5069 deletions(-)
+ create mode 100644 pkgs/development/mobile/androidenv/.gitignore
+ delete mode 100644 pkgs/development/mobile/androidenv/convertaddons.xsl
+ delete mode 100644 pkgs/development/mobile/androidenv/convertpackages.xsl
+ delete mode 100644 pkgs/development/mobile/androidenv/convertsystemimages.xsl
+ create mode 100644 pkgs/development/mobile/androidenv/examples/shell.nix
+ create mode 100755 pkgs/development/mobile/androidenv/fetchrepo.sh
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/addons.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/packages.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix
+ delete mode 100644 pkgs/development/mobile/androidenv/lldb.nix
+ create mode 100644 pkgs/development/mobile/androidenv/mkrepo.rb
+ create mode 100755 pkgs/development/mobile/androidenv/mkrepo.sh
+ mode change 100644 => 100755 pkgs/development/mobile/androidenv/querypackages.sh
+ create mode 100644 pkgs/development/mobile/androidenv/repo.json
+
+[nixlore: this patch is 526352 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+diff --git a/pkgs/development/mobile/androidenv/.gitignore b/pkgs/development/mobile/androidenv/.gitignore
+diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+diff --git a/pkgs/development/mobile/androidenv/convertaddons.xsl b/pkgs/development/mobile/androidenv/convertaddons.xsl
+diff --git a/pkgs/development/mobile/androidenv/convertpackages.xsl b/pkgs/development/mobile/androidenv/convertpackages.xsl
+diff --git a/pkgs/development/mobile/androidenv/convertsystemimages.xsl b/pkgs/development/mobile/androidenv/convertsystemimages.xsl
+diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+diff --git a/pkgs/development/mobile/androidenv/fetchrepo.sh b/pkgs/development/mobile/androidenv/fetchrepo.sh
+diff --git a/pkgs/development/mobile/androidenv/generate.sh b/pkgs/development/mobile/androidenv/generate.sh
+diff --git a/pkgs/development/mobile/androidenv/generated/addons.nix b/pkgs/development/mobile/androidenv/generated/addons.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/packages.nix b/pkgs/development/mobile/androidenv/generated/packages.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android.nix b/pkgs/development/mobile/androidenv/generated/system-images-android.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix b/pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix
+diff --git a/pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix b/pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix
+diff --git a/pkgs/development/mobile/androidenv/lldb.nix b/pkgs/development/mobile/androidenv/lldb.nix
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.rb b/pkgs/development/mobile/androidenv/mkrepo.rb
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.sh b/pkgs/development/mobile/androidenv/mkrepo.sh
+diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+diff --git a/pkgs/development/mobile/androidenv/querypackages.sh b/pkgs/development/mobile/androidenv/querypackages.sh
+diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/5b91d4ab65748285ffad3e309bba2e7475c7d3db.patch
