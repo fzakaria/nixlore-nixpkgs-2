@@ -1,18 +1,33 @@
-From: "heinic" <heinic@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krb5.realms.<realm>.kdc should allow multiple hosts
-Date: Sun, 07 Jun 2020 12:27:55 +0000
-Message-ID: <89626.c640211099@nixpkgs.nixlore.dev>
-In-Reply-To: <89626@nixpkgs.nixlore.dev>
-References: <89626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lumina.lumina: make bsdtar available for lumina-archiver
+Date: Sun, 07 Jun 2020 12:36:33 +0000
+Message-ID: <89736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89626#issuecomment-640211099
-X-GitHub-Login: heinic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89736
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this recently as well. #30014 claims that it's possible. But as far as I can tell, that's only when you pass the configuration as a list of strings.
+###### Motivation for this change
 
-The module actually contains some code to accept lists. It looks like it should produce values seperated by whitespace, but it there are only a couple options in `krb.conf` that would accept this format (not including `kdc`). However, because it is passing attrs as the last parameter to `concatMapStringsSep` instead of a list, it will always fail to evaluate.
-https://github.com/NixOS/nixpkgs/blob/adc908a87371e9567950afb0ea55b929b870823c/nixos/modules/config/krb5/default.nix#L52-L53
+`lumina-archiver` needs `bsdtar` to work properly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89736
+base-commit: 656468f4285735df63745f9cf9e9adff3a583320
