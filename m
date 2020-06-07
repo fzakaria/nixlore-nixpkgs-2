@@ -1,12 +1,12 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] phpPackages.composer: 1.9.1 -> 1.10.6
-Date: Sun, 07 Jun 2020 22:43:15 +0000
-Message-ID: <89776.patch.22c1ab0b8ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] phpPackages.phpstan: 0.12.4 -> 0.12.25
+Date: Sun, 07 Jun 2020 22:43:16 +0000
+Message-ID: <89776.patch.b48b5133d28a@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/22c1ab0b8ce0d94379d6927a59e8e6db4fae2114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/b48b5133d28ac505fc77b6be721c3e6bebc4e687
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 4f67ec42d458..8713422b4d4e 100644
+index 4f67ec42d458..9a78d5a3528c 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -74,12 +74,12 @@ let
+@@ -441,12 +441,12 @@ let
    };
  
-   composer = mkDerivation rec {
--    version = "1.9.1";
-+    version = "1.10.6";
-     pname = "composer";
+   phpstan = mkDerivation rec {
+-    version = "0.12.4";
++    version = "0.12.25";
+     pname = "phpstan";
  
      src = pkgs.fetchurl {
-       url = "https://getcomposer.org/download/${version}/composer.phar";
--      sha256 = "04a1fqxhxrckgxw9xbx7mplkzw808k2dz4jqsxq2dy7w6y80n88z";
-+      sha256 = "0yzfzgg9qlc388g91bdg7y7rp1q8vqb5hkwykwmr1n1lv8dsrg99";
+       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-      sha256 = "1h386zsbfw9f1r00pjbvj749q1fg5q22sgrnx7rqjrnwmbl5mh36";
++      sha256 = "1a864v7fxpv5kp24nkvczrir3ldl6wxvaq85rd391ppa8ahdhvdd";
      };
  
-     dontUnpack = true;
+     phases = [ "installPhase" ];
