@@ -1,46 +1,29 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reuse: 0.7.0 -> 0.11.0
-Date: Sun, 07 Jun 2020 16:53:04 +0000
-Message-ID: <89752.patch.0f17ff86aa62@nixpkgs.nixlore.dev>
-In-Reply-To: <89752@nixpkgs.nixlore.dev>
-References: <89752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slstatus: unstable-2018-04-16 -> unstable-2019-02-16
+Date: Sun, 07 Jun 2020 17:10:55 +0000
+Message-ID: <89732.rc436382960@nixpkgs.nixlore.dev>
+In-Reply-To: <89732.patch.488c13d936ad@nixpkgs.nixlore.dev>
+References: <89732@nixpkgs.nixlore.dev> <89732.patch.488c13d936ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89752/commits/0f17ff86aa6221e0fbab9e18193b06166ad479a7
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89732#discussion_r436382960
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/reuse/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/slstatus/default.nix b/pkgs/applications/misc/slstatus/default.nix
+> @@ -1,20 +1,22 @@
+> [...]
+> +{ stdenv, fetchgit, pkgconfig, writeText, libX11, conf ? null, patches ? [] }:
+>  
+>  with stdenv.lib;
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "slstatus";
+> -  version = "unstable-2018-04-16";
+> +  version = "unstable-2019-02-17";
 
-diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
-index 13a3a85f082d..b51f0d061a9f 100644
---- a/pkgs/tools/package-management/reuse/default.nix
-+++ b/pkgs/tools/package-management/reuse/default.nix
-@@ -4,13 +4,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "reuse";
--  version = "0.7.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "fsfe";
-     repo = "reuse-tool";
-     rev = "v${version}";
--    sha256 = "04i8zd66cs152h28k9085nqg937wp31pz2yqywaldx1gywijyd8h";
-+    sha256 = "08dzvrv28ylbq1bm16lakwzyqq530fcbrl71k33zyb84mvgszy97";
-   };
- 
-   propagatedBuildInputs = [
-@@ -21,6 +21,7 @@ buildPythonApplication rec {
-     license-expression
-     requests
-     setuptools
-+    setuptools_scm
-   ];
- 
-   checkInputs = [ pytest ];
+If I'm not mistaking, [`b14e039639ed28005fbb8bddeb5b5fa0c93475ac`][commit] was authored on 16 Feb 2019.
+
+[commit]:https://git.suckless.org/slstatus/commit/b14e039639ed28005fbb8bddeb5b5fa0c93475ac.html
