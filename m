@@ -1,32 +1,41 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] vscodium: Fix .desktop file
-Date: Sun, 07 Jun 2020 22:43:10 +0000
-Message-ID: <89776.patch.9624df4bc67c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] signal-desktop: 1.34.0 -> 1.34.1
+Date: Sun, 07 Jun 2020 22:43:11 +0000
+Message-ID: <89776.patch.9f0c972d210f@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/9624df4bc67c0889b546f3f2b0783e057c009b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/9f0c972d210f4f6eb0c706b6f175b8ffbbcfd319
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91f58ec9ccdc07165e35902748cb60b40492e3ff)
+(cherry picked from commit 347882f36ae2ba0c1da747e530deeab21c9799ed)
 ---
- pkgs/applications/editors/vscode/vscodium.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 019ceedecab9..7c119f99fa80 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -32,7 +32,7 @@ in
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index be9cdbecc0bf..309da8f296c5 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -23,7 +23,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.34.0"; # Please backport all updates to the stable channel.
++  version = "1.34.1"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
  
-     executableName = "codium";
-     longName = "VSCodium";
--    shortName = "Codium";
-+    shortName = "vscodium";
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "175iir85qlign5ns8wk4x4mf7xw8sriq8jyj61n76is79jjk7b3d";
++    sha256 = "0v9mqn43vn1w6wppzydkgpbx2752bp7mmpf50wqgvrmhchnywnkj";
+   };
  
-     src = fetchurl {
-       url = "https://github.com/VSCodium/vscodium/releases/download/${version}/VSCodium-${plat}-${version}.${archive_fmt}";
+   nativeBuildInputs = [
