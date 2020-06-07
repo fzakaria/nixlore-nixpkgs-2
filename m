@@ -1,71 +1,42 @@
 From: "Ada Avery" <2561504+SquircleSpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] raspberrypi-tools: 2018-10-03 -> 2020-5-28
-Date: Sun, 07 Jun 2020 06:30:36 +0000
-Message-ID: <89717.patch.cd0cfb2ed135@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] linux_rpi: 1.20190925 -> 1.20200601
+Date: Sun, 07 Jun 2020 06:30:37 +0000
+Message-ID: <89717.patch.893b1a33fa86@nixpkgs.nixlore.dev>
 In-Reply-To: <89717@nixpkgs.nixlore.dev>
 References: <89717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717/commits/cd0cfb2ed1355bcb14a2a733a55bc12b22de516c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717/commits/893b1a33fa86ad5e4cce6ea50ca650c27b7058c6
 X-GitHub-Login: SquircleSpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...tools-dont-install-sysv-init-scripts.patch | 20 -------------------
- .../linux/firmware/raspberrypi/tools.nix      |  8 +++-----
- 2 files changed, 3 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/firmware/raspberrypi/tools-dont-install-sysv-init-scripts.patch
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/tools-dont-install-sysv-init-scripts.patch b/pkgs/os-specific/linux/firmware/raspberrypi/tools-dont-install-sysv-init-scripts.patch
-deleted file mode 100644
-index e12aeeb0cdb8..000000000000
---- a/pkgs/os-specific/linux/firmware/raspberrypi/tools-dont-install-sysv-init-scripts.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/interface/vmcs_host/linux/vcfiled/CMakeLists.txt b/interface/vmcs_host/linux/vcfiled/CMakeLists.txt
--index aed0e83..b325676 100644
----- a/interface/vmcs_host/linux/vcfiled/CMakeLists.txt
--+++ b/interface/vmcs_host/linux/vcfiled/CMakeLists.txt
--@@ -17,15 +17,6 @@ target_link_libraries(vcfiled
-- install(TARGETS vcfiled 
--         RUNTIME DESTINATION sbin)
-- 
---configure_file (etc/init.d/vcfiled ${PROJECT_BINARY_DIR}/etc/init.d/vcfiled)
---
---# script to start up vcfiled at start of day
---install(PROGRAMS ${PROJECT_BINARY_DIR}/etc/init.d/vcfiled
---        DESTINATION /etc/init.d)
---# install locally to the installation directory too
---install(PROGRAMS ${PROJECT_BINARY_DIR}/etc/init.d/vcfiled
---        DESTINATION ${VMCS_INSTALL_PREFIX}/share/install)
---
-- # test program for vcfiled_check library
-- add_executable(vcfiled_lock_test vcfiled_lock_test.c)
-- target_link_libraries(vcfiled_lock_test vcfiled_check)
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix b/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
-index e3fa90ac388d..6c4d49e4e240 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/tools.nix
-@@ -2,17 +2,15 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 31a2cc2aa157..a3d2bfd4836c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, buildPackages, fetchFromGitHub, perl, buildLinux, rpiVersion, ... } @ args:
  
- stdenv.mkDerivation {
-   pname = "raspberrypi-tools";
--  version = "2018-10-03";
-+  version = "2020-05-28";
- 
-   src = fetchFromGitHub {
+ let
+-  modDirVersion = "4.19.75";
+-  tag = "1.20190925";
++  modDirVersion = "4.19.118";
++  tag = "1.20200601";
+ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+@@ -12,7 +12,7 @@ lib.overrideDerivation (buildLinux (args // {
      owner = "raspberrypi";
-     repo = "userland";
--    rev = "de4a7f2e3c391e2d3bc76af31864270e7802d9ac";
--    sha256 = "0w96xa98ngdk9m6wv185w8waa7wm2hkn2bhxz52zd477hchzrxlg";
-+    rev = "f97b1af1b3e653f9da2c1a3643479bfd469e3b74";
-+    sha256 = "1r7n05rv96hqjq0rn0qzchmfqs0j7vh3p8jalgh66s6l0vms5mwy";
+     repo = "linux";
+     rev = "raspberrypi-kernel_${tag}-1";
+-    sha256 = "0l91kb4jjxg4fcp7d2aqm1fj34ns137rys93k907mdgnarcliafs";
++    sha256 = "11jzsmnd1qry2ir9vmsv0nfdzjpgkn5yab5ylxcz406plc073anp";
    };
  
--  patches = [ ./tools-dont-install-sysv-init-scripts.patch ];
--
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   preConfigure = ''
+   defconfig = {
