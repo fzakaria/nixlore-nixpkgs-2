@@ -1,41 +1,126 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] signal-desktop: 1.33.4 -> 1.34.0
-Date: Sun, 07 Jun 2020 22:42:52 +0000
-Message-ID: <89776.patch.2215dff09342@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] megasync: format with nixfmt
+Date: Sun, 07 Jun 2020 22:42:53 +0000
+Message-ID: <89776.patch.fd6368a88a20@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/2215dff093424c4aba347819681e4b7f52fcd9c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/fd6368a88a20e3e200fb003d5d165f46a6dfe1f0
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0df5a6816b644c2e0b6ebcde6ad0784b07205e0)
+(cherry picked from commit 5e55ebb2b40910a970a8562c1ab434e47f8dc838)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/megasync/default.nix | 78 +++++++--------------
+ 1 file changed, 25 insertions(+), 53 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 2c781d7dd49e..a2e1c47f1611 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -23,7 +23,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.33.4"; # Please backport all updates to the stable channel.
-+  version = "1.34.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+index 6e51e3cda762..5de4cb002dcd 100644
+--- a/pkgs/applications/misc/megasync/default.nix
++++ b/pkgs/applications/misc/megasync/default.nix
+@@ -1,28 +1,6 @@
+-{ stdenv
+-, autoconf
+-, automake
+-, c-ares
+-, cryptopp
+-, curl
+-, doxygen
+-, fetchFromGitHub
+-, ffmpeg
+-, libmediainfo
+-, libraw
+-, libsodium
+-, libtool
+-, libuv
+-, libzen
+-, lsb-release
+-, mkDerivation
+-, pkgconfig
+-, qtbase
+-, qttools
+-, sqlite
+-, swig
+-, unzip
+-, wget
+-}:
++{ stdenv, autoconf, automake, c-ares, cryptopp, curl, doxygen, fetchFromGitHub
++, ffmpeg, libmediainfo, libraw, libsodium, libtool, libuv, libzen, lsb-release
++, mkDerivation, pkgconfig, qtbase, qttools, sqlite, swig, unzip, wget }:
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0mcxia2zaflaazfdl1ngpab0dyhwwzbhad7brc6kwhjxydbnmwcd";
-+    sha256 = "175iir85qlign5ns8wk4x4mf7xw8sriq8jyj61n76is79jjk7b3d";
+ mkDerivation rec {
+   pname = "megasync";
+@@ -36,15 +14,8 @@ mkDerivation rec {
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    doxygen
+-    lsb-release
+-    pkgconfig
+-    qttools
+-    swig
+-  ];
++  nativeBuildInputs =
++    [ autoconf automake doxygen lsb-release pkgconfig qttools swig ];
+   buildInputs = [
+     c-ares
+     cryptopp
+@@ -85,21 +56,21 @@ mkDerivation rec {
+   '';
+ 
+   configureFlags = [
+-          "--disable-examples"
+-          "--disable-java"
+-          "--disable-php"
+-          "--enable-chat"
+-          "--with-cares"
+-          "--with-cryptopp"
+-          "--with-curl"
+-          "--with-ffmpeg"
+-          "--without-freeimage"  # unreferenced even when found
+-          "--without-readline"
+-          "--without-termcap"
+-          "--with-sodium"
+-          "--with-sqlite"
+-          "--with-zlib"
+-    ];
++    "--disable-examples"
++    "--disable-java"
++    "--disable-php"
++    "--enable-chat"
++    "--with-cares"
++    "--with-cryptopp"
++    "--with-curl"
++    "--with-ffmpeg"
++    "--without-freeimage" # unreferenced even when found
++    "--without-readline"
++    "--without-termcap"
++    "--with-sodium"
++    "--with-sqlite"
++    "--with-zlib"
++  ];
+ 
+   postConfigure = ''
+     cd ../..
+@@ -114,10 +85,11 @@ mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Easy automated syncing between your computers and your MEGA Cloud Drive";
+-    homepage    = https://mega.nz/;
+-    license     = licenses.unfree;
+-    platforms   = [ "i686-linux" "x86_64-linux" ];
++    description =
++      "Easy automated syncing between your computers and your MEGA Cloud Drive";
++    homepage = "https://mega.nz/";
++    license = licenses.unfree;
++    platforms = [ "i686-linux" "x86_64-linux" ];
+     maintainers = [ maintainers.michojel ];
+   };
+ }
