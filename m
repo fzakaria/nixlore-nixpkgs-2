@@ -1,37 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python: pyxl3: 1.3 -> 1.4
+Subject: [PATCH 0/1] gocode-gomod: 2019-03-27 -> 1.0.0
 Date: Sun, 07 Jun 2020 07:39:08 +0000
-Message-ID: <89723.patch.0cacb2510861@nixpkgs.nixlore.dev>
-In-Reply-To: <89723@nixpkgs.nixlore.dev>
-References: <89723@nixpkgs.nixlore.dev>
+Message-ID: <89724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723/commits/0cacb2510861c84ab609da4dff8b5e58cce79047
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89724
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyxl3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyxl3/default.nix b/pkgs/development/python-modules/pyxl3/default.nix
-index 2fa5ef766699..8cdfe6436e35 100644
---- a/pkgs/development/python-modules/pyxl3/default.nix
-+++ b/pkgs/development/python-modules/pyxl3/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyxl3";
--  version = "1.3";
-+  version = "1.4";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "23831c6d60b2ce3fbb39966f6fb21a5e053d6ce0bd08b00bb50fa388631b69ee";
-+    sha256 = "ad4cc56bf4b35def33783e6d4783882702111fe8f9a781c63228e2114067c065";
-   };
- 
-   checkInputs = [ unittest2 ];
+Updates `gocode-gomod` from unstable version to `1.0.0`, this also fixes jump to definition in vscode.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89724
+base-commit: 1c3e3e081c22ba4dbf8f1b8cb31a55830596b838
