@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Sun, 07 Jun 2020 08:56:18 +0000
-Message-ID: <89408.r425800309@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sun, 07 Jun 2020 09:01:32 +0000
+Message-ID: <89388.c640180658@nixpkgs.nixlore.dev>
+In-Reply-To: <89388@nixpkgs.nixlore.dev>
+References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408#pullrequestreview-425800309
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-640180658
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+For me _personally_, a few channel updates with broken cross certainly won't cause issues, but I don't know how it's generally in the community.
