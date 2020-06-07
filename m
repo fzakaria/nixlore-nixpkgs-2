@@ -1,70 +1,81 @@
-From: "TQ Hirsch" <thequux@thequux.com>
+From: "Kalani Thielen" <kthielen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] boost: Fix library and include paths in generated cmake files
-Date: Sun, 07 Jun 2020 22:43:49 +0000
-Message-ID: <89776.patch.afb1e7216e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] [20.03] hobbes: 2020-03-10 -> 2020-05-19
+Date: Sun, 07 Jun 2020 22:43:50 +0000
+Message-ID: <89776.patch.81d9be3e8ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/afb1e7216e108915770db19033e9c430f608ce45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/81d9be3e8ea4d7237228d2343a87344720fe4e01
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boost generates its installed cmake configuration using custom logic
-in its own build system; while this logic *knows* where it should be
-installed, the generated config overrides the correct information with
-new paths based on the location of the cmake configuration file in an
-attempt to let the package be relocated after installation.
-
-This patch simply undoes that.
-
-(cherry picked from commit 777df0b4a548720e862b498d53bd1827b5743469)
 ---
- .../libraries/boost/cmake-paths.patch         | 21 +++++++++++++++++++
- pkgs/development/libraries/boost/generic.nix  |  3 ++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/boost/cmake-paths.patch
+ maintainers/maintainer-list.nix           | 6 ++++++
+ pkgs/development/tools/hobbes/default.nix | 9 ++++-----
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 3 files changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/cmake-paths.patch b/pkgs/development/libraries/boost/cmake-paths.patch
-new file mode 100644
-index 000000000000..b7f90148f9dc
---- /dev/null
-+++ b/pkgs/development/libraries/boost/cmake-paths.patch
-@@ -0,0 +1,21 @@
-+diff --git a/tools/boost_install/boost-install.jam b/tools/boost_install/boost-install.jam
-+index ad19f7b55..ec6bf57ff 100644
-+--- a/tools/boost_install/boost-install.jam
-++++ b/tools/boost_install/boost-install.jam
-+@@ -587,6 +587,7 @@ rule generate-cmake-config- ( target : sources * : properties * )
-+         "# Compute the include and library directories relative to this file."
-+         ""
-+         "get_filename_component(_BOOST_CMAKEDIR \"${CMAKE_CURRENT_LIST_DIR}/../\" ABSOLUTE)"
-++        "get_filename_component(_BOOST_REAL_CMAKEDIR \"${CMAKE_CURRENT_LIST_DIR}/../\" ABSOLUTE)"
-+         : true ;
-+ 
-+     if [ path.is-rooted $(cmakedir) ]
-+@@ -607,6 +608,8 @@ rule generate-cmake-config- ( target : sources * : properties * )
-+             "  unset(_BOOST_CMAKEDIR_ORIGINAL)"
-+             "endif()"
-+             ""
-++	    "# Assume that the installer actually did know where the libs were to be installed"
-++            "get_filename_component(_BOOST_CMAKEDIR \"$(cmakedir-native)\" REALPATH)"
-+             : true ;
-+     }
-+ 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 82bcd49592d4..8bee10212ec9 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -109,7 +109,8 @@ stdenv.mkDerivation {
-   ++ optional stdenv.isDarwin (
-     if version == "1.55.0"
-     then ./darwin-1.55-no-system-python.patch
--    else ./darwin-no-system-python.patch);
-+    else ./darwin-no-system-python.patch)
-+  ++ optional (versionAtLeast version "1.70") ./cmake-paths.patch;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9622e8340c77..02eb6190c610 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3918,6 +3918,12 @@
+     githubId = 10544;
+     name = "Giuluo Eulisse";
+   };
++  kthielen = {
++    email = "kthielen@gmail.com";
++    github = "kthielen";
++    githubId = 1409287;
++    name = "Kalani Thielen";
++  };
+   ktor = {
+     email = "kruszewsky@gmail.com";
+     github = "ktor";
+diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+index b56afc0a4351..5fd9d314c5e0 100644
+--- a/pkgs/development/tools/hobbes/default.nix
++++ b/pkgs/development/tools/hobbes/default.nix
+@@ -2,13 +2,13 @@
  
-   meta = {
-     homepage = http://boost.org/;
+ stdenv.mkDerivation {
+   name = "hobbes";
+-  version = "unstable-2020-03-10";
++  version = "unstable-2020-05-19";
+ 
+   src = fetchFromGitHub {
+     owner = "morgan-stanley";
+     repo = "hobbes";
+-    rev = "ae956df9da3f3b24630bc1757dfaa2a8952db07a";
+-    sha256 = "1a0lb87vb0qcp5wy6swk4jcc88l7vhy6iflsk7zplw547mbjhjsy";
++    rev = "3d80a46b44a362a97a6b963a2bf788fd1f67ade1";
++    sha256 = "03m915g3283z2nfdr03dj5k76wn917knfqxb0xj3qinbl4cka2p1";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,8 +33,7 @@ stdenv.mkDerivation {
+     '';
+     homepage = "https://github.com/Morgan-Stanley/hobbes";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.thmzlt ];
++    maintainers = with maintainers; [ kthielen thmzlt ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+-    broken = stdenv.isDarwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af7b866747e1..7bc116871016 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -171,7 +171,7 @@ in
+ 
+   deadcode = callPackage ../development/tools/deadcode { };
+ 
+-  hobbes = callPackage ../development/tools/hobbes { stdenv = gcc6Stdenv; }; # GCC 6 is latest currently supported. See https://git.io/JvK6M.
++  hobbes = callPackage ../development/tools/hobbes { };
+ 
+   proto-contrib = callPackage ../development/tools/proto-contrib {};
+ 
