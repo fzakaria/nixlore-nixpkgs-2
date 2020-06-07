@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snippetpixie: 1.3.2 -> 1.3.3
-Date: Sun, 07 Jun 2020 14:04:46 +0000
-Message-ID: <89633.merged.1591538686@nixpkgs.nixlore.dev>
-In-Reply-To: <89633@nixpkgs.nixlore.dev>
-References: <89633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
+Date: Sun, 07 Jun 2020 14:05:18 +0000
+Message-ID: <89662.rc436366742@nixpkgs.nixlore.dev>
+In-Reply-To: <89662.rc436358955@nixpkgs.nixlore.dev>
+References: <89662@nixpkgs.nixlore.dev> <89662.rc436358955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89633
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662#discussion_r436366742
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf979789097c50c801d862a4a72a7fda592fd051.
+> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+> @@ -21,9 +21,11 @@ in
+> [...]
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "useSTARTTLS" ] [ "services" "ssmtp" "useSTARTTLS" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "authUser" ] [ "services" "ssmtp" "authUser" ])
+> -    (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPass" ] [ "services" "ssmtp" "authPass" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "authPassFile" ] [ "services" "ssmtp" "authPassFile" ])
+>      (mkRenamedOptionModule [ "networking" "defaultMailServer" "setSendmail" ] [ "services" "ssmtp" "setSendmail" ])
+> +
+> +    (mkRemovedOptionModule [ "networking" "defaultMailServer" "authPass" ] "Use services.ssmtp.authPassFile instead")
+> +    (mkRemovedOptionModule [ "services" "ssmtp" "authPass" ] "Use services.ssmtp.authPassFile instead")
+
+Oh... :smile: Any suggestions? Something along the lines of "Use services.ssmtp.authPassFile instead to avoid leaking this password into the world-readable nix store"?
