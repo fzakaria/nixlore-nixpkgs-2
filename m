@@ -1,41 +1,52 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] signal-desktop: 1.34.0 -> 1.34.1
-Date: Sun, 07 Jun 2020 22:43:11 +0000
-Message-ID: <89776.patch.9f0c972d210f@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ffmpeg-full: setup addOpenGLRunpath
+Date: Sun, 07 Jun 2020 22:43:12 +0000
+Message-ID: <89776.patch.885a6658073f@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/9f0c972d210f4f6eb0c706b6f175b8ffbbcfd319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/885a6658073f6c5e9a4b37f131ce870a41a4ce7d
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 347882f36ae2ba0c1da747e530deeab21c9799ed)
+(cherry picked from commit 96638775aa8fbca76ad6a88ffd52f1b076ae24d1)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg-full/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index be9cdbecc0bf..309da8f296c5 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -23,7 +23,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.34.0"; # Please backport all updates to the stable channel.
-+  version = "1.34.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 214da206f562..97dad14a374f 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, pkgconfig, perl, texinfo, yasm
++{ stdenv, addOpenGLRunpath, fetchurl, fetchpatch, pkgconfig, perl, texinfo, yasm
+ /*
+  *  Licensing options (yes some are listed twice, filters and such are not listed)
+  */
+@@ -416,7 +416,7 @@ stdenv.mkDerivation rec {
+     "--enable-cross-compile"
+   ];
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "175iir85qlign5ns8wk4x4mf7xw8sriq8jyj61n76is79jjk7b3d";
-+    sha256 = "0v9mqn43vn1w6wppzydkgpbx2752bp7mmpf50wqgvrmhchnywnkj";
-   };
+-  nativeBuildInputs = [ perl pkgconfig texinfo yasm ];
++  nativeBuildInputs = [ addOpenGLRunpath perl pkgconfig texinfo yasm ];
  
-   nativeBuildInputs = [
+   buildInputs = [
+     bzip2 celt dav1d fontconfig freetype frei0r fribidi game-music-emu gnutls gsm
+@@ -444,6 +444,13 @@ stdenv.mkDerivation rec {
+     cp -a tools/qt-faststart $out/bin/
+   '';
+ 
++  postFixup = optionalString stdenv.isLinux ''
++    # Set RUNPATH so that libnvcuvid and libcuda in /run/opengl-driver(-32)/lib can be found.
++    # See the explanation in addOpenGLRunpath.
++    addOpenGLRunpath $out/lib/libavcodec.so
++    addOpenGLRunpath $out/lib/libavutil.so
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
