@@ -1,33 +1,44 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/82] polymake: use openjdk8
-Date: Sun, 07 Jun 2020 10:47:56 +0000
-Message-ID: <89731.patch.9a2d749b4172@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/82] elasticsearch: use jre8_headless
+Date: Sun, 07 Jun 2020 10:47:57 +0000
+Message-ID: <89731.patch.a1d10379b57c@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/9a2d749b41726d10418b1a5ba54967d7fcbba00c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/a1d10379b57c8fa9ca6c47dbd369d74f862eb413
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5cb3723f484..1ffe87d46dcf 100644
+index 1ffe87d46dcf..22a4f335958b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22670,7 +22670,9 @@ in
+@@ -3443,17 +3443,21 @@ in
  
-   pommed_light = callPackage ../os-specific/linux/pommed-light {};
- 
--  polymake = callPackage ../applications/science/math/polymake { };
-+  polymake = callPackage ../applications/science/math/polymake {
-+    openjdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+  };
- 
-   pond = callPackage ../applications/networking/instant-messengers/pond { };
- 
+   elasticsearch6 = callPackage ../servers/search/elasticsearch/6.x.nix {
+     utillinux = utillinuxMinimal;
++    jre_headless = jre8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+   elasticsearch6-oss = callPackage ../servers/search/elasticsearch/6.x.nix {
+     enableUnfree = false;
+     utillinux = utillinuxMinimal;
++    jre_headless = jre8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+   elasticsearch7 = callPackage ../servers/search/elasticsearch/7.x.nix {
+     utillinux = utillinuxMinimal;
++    jre_headless = jre8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+   elasticsearch7-oss = callPackage ../servers/search/elasticsearch/7.x.nix {
+     enableUnfree = false;
+     utillinux = utillinuxMinimal;
++    jre_headless = jre8_headless; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+   elasticsearch = elasticsearch6;
+   elasticsearch-oss = elasticsearch6-oss;
