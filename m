@@ -1,44 +1,32 @@
-From: "Francesco Zanini" <francesco@zanini.me>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] sane-airscan: 0.9.17 -> 0.99.0
-Date: Sun, 07 Jun 2020 22:42:28 +0000
-Message-ID: <89776.patch.9c2fa3cf6f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] kdeApplications.kdegraphics-thumbnailers: Fix 404ing patch url
+Date: Sun, 07 Jun 2020 22:42:29 +0000
+Message-ID: <89776.patch.a4f8cec54dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <89776@nixpkgs.nixlore.dev>
 References: <89776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/9c2fa3cf6f77cd1c967ccaa4b68601e1a147b505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89776/commits/a4f8cec54dcf77b322947117e9b9a0c444bcb17d
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 5e206092be91939061eee36b7ab42889708bc523)
 ---
- .../graphics/sane/backends/airscan/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/kde/kdegraphics-thumbnailers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/sane/backends/airscan/default.nix b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-index 11529eee2107..75f4a466b27d 100644
---- a/pkgs/applications/graphics/sane/backends/airscan/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/airscan/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, avahi, libsoup, libjpeg
-+{ lib, stdenv, fetchFromGitHub, pkg-config, avahi, libsoup, libjpeg, libpng
- , sane-backends, meson, ninja }:
- stdenv.mkDerivation rec {
-   pname = "sane-airscan";
--  version = "0.9.17";
-+  version = "0.99.0";
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
--  buildInputs = [ avahi libsoup libjpeg sane-backends ];
-+  buildInputs = [ avahi libsoup libjpeg libpng sane-backends ];
- 
-   src = fetchFromGitHub {
-     owner = "alexpevzner";
-     repo = pname;
-     rev = version;
--    sha256 = "03y0c1z5s3wbvxa9nvji62w42cmvcgm2sw72j7wm831995q3abmx";
-+    sha256 = "0bbw3s95v5fmkpmmd26v9cf1c40dm85bgxlhs06ski5my803ck0a";
-   };
- 
-   meta = with lib; {
+diff --git a/pkgs/applications/kde/kdegraphics-thumbnailers.nix b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
+index d98f2013339d..dc0b63594c45 100644
+--- a/pkgs/applications/kde/kdegraphics-thumbnailers.nix
++++ b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
+@@ -13,7 +13,7 @@ mkDerivation {
+     # Fix a bug with thumbnail.so processes hanging:
+     # https://bugs.kde.org/show_bug.cgi?id=404652
+     (fetchpatch {
+-      url = "https://phabricator.kde.org/file/data/tnk4b6roouixzifi6vre/PHID-FILE-qkkedevt7svx7lv56ea5/D26635.diff";
++      url = "https://github.com/KDE/kdegraphics-thumbnailers/commit/3e2ea6e924d0e2a2cdd9bb435b06965117d6d34c.patch";
+       sha256 = "0fq85zhymmrq8vl0y6vgh87qf4c6fhcq704p4kpkaq7y0isxj4h1";
+     })
+   ];
