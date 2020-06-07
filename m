@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meld: Crash when closing inner tab
-Date: Sun, 07 Jun 2020 13:48:15 +0000
-Message-ID: <89707.c640221883@nixpkgs.nixlore.dev>
-In-Reply-To: <89707@nixpkgs.nixlore.dev>
-References: <89707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafaray-core: relax python dependency
+Date: Sun, 07 Jun 2020 13:56:16 +0000
+Message-ID: <89738.merged.1591538176@nixpkgs.nixlore.dev>
+In-Reply-To: <89738@nixpkgs.nixlore.dev>
+References: <89738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89707#issuecomment-640221883
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89738
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe related: https://gitlab.gnome.org/GNOME/meld/-/issues/227
+Merged into master as c964291f3014b1d49c1cfd00ae3410ed2aa2524b.
