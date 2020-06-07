@@ -1,40 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/30] pantheon.elementary-greeter: 5.0.3 -> 5.0.4
-Date: Sun, 07 Jun 2020 18:41:38 +0000
-Message-ID: <89760.patch.10dcf337ec41@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/30] pantheon.pantheon-agent-polkit: 1.0.1 -> 1.0.2
+Date: Sun, 07 Jun 2020 18:41:39 +0000
+Message-ID: <89760.patch.2ce928c741bb@nixpkgs.nixlore.dev>
 In-Reply-To: <89760@nixpkgs.nixlore.dev>
 References: <89760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/10dcf337ec416b8ae7d4a05dfbc9eedd89895f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89760/commits/2ce928c741bb032ea4c3865b093c53da6d5481fc
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 4 ++--
+ .../pantheon/services/pantheon-agent-polkit/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-index 64c4509280a0..be477dc87a83 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+index 3663ff2640dd..ca80a2f1df29 100644
+--- a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
++++ b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-greeter";
--  version = "5.0.3";
-+  version = "5.0.4";
+   pname = "pantheon-agent-polkit";
+-  version = "1.0.1";
++  version = "1.0.2";
  
-   repoName = "greeter";
- 
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "1zbfcdgjn57r8pz01xrz6kk8rmviq133snz9f1vqhjdsznk82w5i";
-+    sha256 = "1zrsvbd386f7r3jbvjf8j08v1n5cpzkbjjaj2lxvjn8b81xgwy8j";
+-    sha256 = "137809mplrsff1isxwbwa2v2y9ixhwzm4khiijm4mmjchi75wpvx";
++    sha256 = "1gkispg1wr3fmwhbaaw722hc7cfqvj18gwb1nvv7rz3ghk9ih4jy";
    };
  
    passthru = {
