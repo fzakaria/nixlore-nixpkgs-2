@@ -1,40 +1,30 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/82] sage: use jdk8
-Date: Sun, 07 Jun 2020 10:47:49 +0000
-Message-ID: <89731.patch.1c576d0b37b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/82] R: use jdk8
+Date: Sun, 07 Jun 2020 10:47:50 +0000
+Message-ID: <89731.patch.e191f1ac7428@nixpkgs.nixlore.dev>
 In-Reply-To: <89731@nixpkgs.nixlore.dev>
 References: <89731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/1c576d0b37b14a2887afe9f9ac6751d6dc00444f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89731/commits/e191f1ac74289aca42afd8d56eb6770ee09ed5b7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/sage/sage-env.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/science/math/sage/sage-env.nix b/pkgs/applications/science/math/sage/sage-env.nix
-index 626e1bf1ea92..ba7f6ccd18b5 100644
---- a/pkgs/applications/science/math/sage/sage-env.nix
-+++ b/pkgs/applications/science/math/sage/sage-env.nix
-@@ -50,7 +50,7 @@
- , zlib
- , gsl
- , ntl
--, jdk
-+, jdk8
- , less
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df20b379e12b..a6e2462c0188 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16184,6 +16184,7 @@ in
+     withRecommendedPackages = false;
+     inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
+     inherit (darwin) libobjc;
++    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
  
-@@ -61,6 +61,8 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- # dependencies.
- 
- let
-+  jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-+
-   runtimepath = (lib.makeBinPath ([
-     "@sage-local@"
-     "@sage-local@/build"
+   rWrapper = callPackage ../development/r-modules/wrapper.nix {
