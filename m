@@ -1,38 +1,15 @@
-From: "Ada Avery" <2561504+SquircleSpace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] raspberrypifw: 1.20190925 -> 1.20200601
-Date: Sun, 07 Jun 2020 06:30:39 +0000
-Message-ID: <89717.patch.df9950ed7bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <89717@nixpkgs.nixlore.dev>
-References: <89717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_2: 2.5.1 -> 2.6.0
+Date: Sun, 07 Jun 2020 06:48:02 +0000
+Message-ID: <89651.c640166876@nixpkgs.nixlore.dev>
+In-Reply-To: <89651@nixpkgs.nixlore.dev>
+References: <89651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717/commits/df9950ed7bdda48170bef68a839b3bfae0acb10f
-X-GitHub-Login: SquircleSpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89651#issuecomment-640166876
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index bd9c58d33c9c..77a284446366 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "raspberrypi-firmware";
--  version = "1.20190925";
-+  version = "1.20200601";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "firmware";
-     rev = version;
--    sha256 = "0xyj3f04dcfnl9hp8hakgwcb1msqh7934n0pclcmzy47xjkz7ris";
-+    sha256 = "1vm038f9digwg8gdxl2bypzlip3ycjb6bl56274gh5i9abl6wjvf";
-   };
- 
-   installPhase = ''
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_07.dune-configurator
