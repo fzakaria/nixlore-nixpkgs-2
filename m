@@ -1,27 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Promote allowUnfreePredicate in remediation message
-Date: Sun, 07 Jun 2020 22:43:16 +0000
-Message-ID: <89564.rc436408893@nixpkgs.nixlore.dev>
-In-Reply-To: <89564.patch.f6650152bdf3@nixpkgs.nixlore.dev>
-References: <89564@nixpkgs.nixlore.dev> <89564.patch.f6650152bdf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: fix rust cross-compile
+Date: Sun, 07 Jun 2020 23:19:39 +0000
+Message-ID: <89582.c640294822@nixpkgs.nixlore.dev>
+In-Reply-To: <89582@nixpkgs.nixlore.dev>
+References: <89582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89564#discussion_r436408893
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89582#issuecomment-640294822
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -80,14 +80,44 @@ let
-> [...]
-> +  remediate_unfree = attrs:
-> +    ''
-> +      a) For `nixos-rebuild` you can allow unfree packages globally:
-> +        { nixpkgs.config.allowUnfree = true; }
-> +
-> +      Or configure a predicate to whitelist specific packages:
-> +        { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-> +            "package-name-to-whitelist"
+> I believe `--disable-sjlj-exceptions` is necessary to cross compile rust on i686 - at least is with the binary releases. It might make sense to be able to customize the exception type in the platform config?
 
-we could actually include the package name here, i think. `attrs.name`
+i686 is 32bit and that’s where this patch leaves sjlj enabled. It only does not force enable sjlj on x86_64.
