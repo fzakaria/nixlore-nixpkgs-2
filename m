@@ -1,13 +1,13 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Mon, 08 Jun 2020 13:36:32 +0000
-Message-ID: <89572.rc436706186@nixpkgs.nixlore.dev>
-In-Reply-To: <89572.rc436401192@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev> <89572.rc436401192@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 13:36:42 +0000
+Message-ID: <89572.rc436706301@nixpkgs.nixlore.dev>
+In-Reply-To: <89572.rc436400343@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev> <89572.rc436400343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r436706186
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r436706301
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
 > @@ -6,41 +6,113 @@ let
 > [...]
-> +    (map (clauseConf "stub-zone") cfg.settings.stub-zone)
-> +    (map (clauseConf "forward-zone") cfg.settings.forward-zone)
-> +    (clauseConf "python" cfg.settings.python)
-> +  ]));
-> +
-> +  rootTrustAnchorFile = "${cfg.stateDir}/root.key";
-> +
-> +  unboundWrapped = pkgs.stdenv.mkDerivation {
+> +              forward-addr = [
+> +                "1.1.1.1@853#cloudflare-dns.com"
+> +                "1.0.0.1@853#cloudflare-dns.com"
+> +              ];
+> +            }
+> +          ];
+> +        '';
+> +        description = "forward-zone: clauses configuration";
 
-Removed the config file from the `stateDir`
+Yes :+1:
