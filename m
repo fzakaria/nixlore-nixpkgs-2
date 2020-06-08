@@ -1,38 +1,32 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_mixer: add optional dependency mpg123
-Date: Mon, 08 Jun 2020 19:03:03 +0000
-Message-ID: <89829.patch.91bbe443b669@nixpkgs.nixlore.dev>
-In-Reply-To: <89829@nixpkgs.nixlore.dev>
-References: <89829@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] [20.03] Pantheon updates
+Date: Mon, 08 Jun 2020 19:08:29 +0000
+Message-ID: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89829/commits/91bbe443b669fb48aef92b1f60b0ba37239aa529
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2_mixer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Backports https://github.com/NixOS/nixpkgs/pull/89760, but  excluding https://github.com/NixOS/nixpkgs/pull/89760/commits/6bc80d599a18a71b3424beb797664affbe85a5dc as it would bring regressions.
 
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index 4fa9df617a6a..c90c0fd08a83 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, autoreconfHook, pkgconfig, which
--, SDL2, libogg, libvorbis, smpeg2, flac, libmodplug, opusfile
-+, SDL2, libogg, libvorbis, smpeg2, flac, libmodplug, opusfile, mpg123
- , CoreServices, AudioUnit, AudioToolbox
- , enableNativeMidi ? false, fluidsynth ? null }:
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
- 
--  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg2 flac libmodplug opusfile ];
-+  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg2 flac libmodplug opusfile mpg123 ];
- 
-   configureFlags = [ "--disable-music-ogg-shared" ]
-     ++ lib.optional enableNativeMidi "--enable-music-native-midi-gpl"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89830
+base-commit: 70717a337f7ae4e486ba71a500367cad697e5f09
