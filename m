@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen-start:_2.16.1_=E2=86=92_2?= =?utf-8?q?.18.0?=
-Date: Mon, 08 Jun 2020 06:28:49 +0000
-Message-ID: <89788.c640396609@nixpkgs.nixlore.dev>
-In-Reply-To: <89788@nixpkgs.nixlore.dev>
-References: <89788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: add python dependency
+Date: Mon, 08 Jun 2020 07:00:17 +0000
+Message-ID: <89778.r425958260@nixpkgs.nixlore.dev>
+In-Reply-To: <89778@nixpkgs.nixlore.dev>
+References: <89778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89788#issuecomment-640396609
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89778#pullrequestreview-425958260
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  ocamlPackages.ocsigen-start
+Approved.
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
