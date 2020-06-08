@@ -1,15 +1,19 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.13.5 -> 3.13.6
-Date: Mon, 08 Jun 2020 19:52:03 +0000
-Message-ID: <89836.c640851429@nixpkgs.nixlore.dev>
-In-Reply-To: <89836@nixpkgs.nixlore.dev>
-References: <89836@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell and lorri interact badly with vulkan-validation-layers
+Date: Mon, 08 Jun 2020 19:55:52 +0000
+Message-ID: <89816.c640853182@nixpkgs.nixlore.dev>
+In-Reply-To: <89816@nixpkgs.nixlore.dev>
+References: <89816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89836#issuecomment-640851429
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89816#issuecomment-640853182
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test matomo matomo-beta
+I think you just need to allow XDG_DATA_DIRS to be unset like:
+
+```
+    export XDG_DATA_DIRS=@out@/share:${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}
+```
