@@ -1,89 +1,27 @@
-From: "Matt Layher" <mdlayher@gmail.com>
+From: "cebaa" <cebaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/prometheus-keylight-exporter: new module
-Date: Mon, 08 Jun 2020 14:27:11 +0000
-Message-ID: <89810.patch.e77426822ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <89810@nixpkgs.nixlore.dev>
-References: <89810@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace issues
+Date: Mon, 08 Jun 2020 14:27:34 +0000
+Message-ID: <89806.c640658180@nixpkgs.nixlore.dev>
+In-Reply-To: <89806@nixpkgs.nixlore.dev>
+References: <89806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89810/commits/e77426822ff234a50bf959384e86d78c0cf9a240
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-640658180
+X-GitHub-Login: cebaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matt Layher <mdlayher@gmail.com>
----
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/keylight.nix         | 19 +++++++++++++++++++
- nixos/tests/prometheus-exporters.nix          | 19 +++++++++++++++++++
- 3 files changed, 39 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/keylight.nix
+Thanks for a quick reply @Ma27!
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index f9ad1457fc85..b62a68860da8 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -28,6 +28,7 @@ let
-     "dovecot"
-     "fritzbox"
-     "json"
-+    "keylight"
-     "mail"
-     "mikrotik"
-     "minio"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/keylight.nix b/nixos/modules/services/monitoring/prometheus/exporters/keylight.nix
-new file mode 100644
-index 000000000000..dfa56343b871
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/keylight.nix
-@@ -0,0 +1,19 @@
-+{ config, lib, pkgs, options }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.prometheus.exporters.keylight;
-+in
-+{
-+  port = 9288;
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-keylight-exporter}/bin/keylight_exporter \
-+          -metrics.addr ${cfg.listenAddress}:${toString cfg.port} \
-+          ${concatStringsSep " \\\n  " cfg.extraFlags}
-+      '';
-+    };
-+  };
-+}
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 4fc3668cfafb..e2221352dcfe 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -202,6 +202,25 @@ let
-       '';
-     };
- 
-+    keylight = {
-+      # A hardware device is required to properly test this exporter, so just
-+      # perform a couple of basic sanity checks that the exporter is running
-+      # and requires a target, but cannot reach a specified target.
-+      exporterConfig = {
-+        enable = true;
-+      };
-+      exporterTest = ''
-+        wait_for_unit("prometheus-keylight-exporter.service")
-+        wait_for_open_port(9288)
-+        succeed(
-+            "curl -sS --write-out '%{http_code}' -o /dev/null http://localhost:9288/metrics | grep -q '400'"
-+        )
-+        succeed(
-+            "curl -sS --write-out '%{http_code}' -o /dev/null http://localhost:9288/metrics?target=nosuchdevice | grep -q '500'"
-+        )
-+      '';
-+    };
-+
-     mail = {
-       exporterConfig = {
-         enable = true;
+> Yes, this is an expected error, before this executable is usable on NixOS, we have to modify the ELF header accordingly: https://nixos.wiki/wiki/Packaging/Binaries
+
+Yep, figured as much.
+
+The only thing is I saw the [install phase](https://github.com/NixOS/nixpkgs/blob/7031335fe3fdec32d95b6fbd91ae91455f9c19a8/pkgs/applications/networking/remote/citrix-workspace/default.nix#L169) seems to be finding all executables, so I was not sure why only `wfica` was touched instead of all executables in the suite. Unless the issue is that `libPath` doesn't have the necessary dependencies, so patchelf doesn't replace all.
+
+New and not very familiar with NixOs and patchelf, so obviously I'm missing something :)
+
+> I'll probably need your help with testing :)
+
+I'll try my best to help with this. Let me know what the best way to proceed is when you get a chance.
