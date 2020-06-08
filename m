@@ -1,31 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.13.5 -> 3.13.6
-Date: Mon, 08 Jun 2020 21:39:39 +0000
-Message-ID: <89836.c640902004@nixpkgs.nixlore.dev>
-In-Reply-To: <89836@nixpkgs.nixlore.dev>
-References: <89836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Mon, 08 Jun 2020 21:42:11 +0000
+Message-ID: <89794.c640903016@nixpkgs.nixlore.dev>
+In-Reply-To: <89794@nixpkgs.nixlore.dev>
+References: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89836#issuecomment-640902004
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-640903016
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> plugins do not work on NixOS anyway
+> EDIT: also, this opens of the door to having to support any new archive format which may or may not support a given date range.
 
-I'm just gonna leave this here:
-```
-  matomoPackages = (callPackage (builtins.fetchGit {
-    url = "https://git.helsinki.tools/helsinki-systems/matomo2nix";
-    ref = "master";
-  }) {}) // {
-    withPlugins = matomoPkg: pluginPkgs: runCommand "matomo-with-plugins" {} ''
-      cp -a ${matomoPkg}/. $out
-      find $out -type d -exec chmod 755 {} +
-      for i in ${lib.concatStringsSep " " pluginPkgs}; do
-        cp -a $i/. $out
-      done
-    '';
-  };
-```
+I don't see any reason not to change it again if we have good reason to. It does not comes with any cost if time it with another stdenv rebuild.
