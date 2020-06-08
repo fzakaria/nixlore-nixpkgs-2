@@ -1,15 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second login session immidiatly terminated
-Date: Mon, 08 Jun 2020 09:23:56 +0000
-Message-ID: <89757.c640484148@nixpkgs.nixlore.dev>
-In-Reply-To: <89757@nixpkgs.nixlore.dev>
-References: <89757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocrmypdf: 9.8.0 -> 9.8.2
+Date: Mon, 08 Jun 2020 10:06:49 +0000
+Message-ID: <89710.c640507004@nixpkgs.nixlore.dev>
+In-Reply-To: <89710@nixpkgs.nixlore.dev>
+References: <89710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89757#issuecomment-640484148
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89710#issuecomment-640507004
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please provide more information here, like a minimal system configuration, and how and what wayland session you start. @prusnak added `gnome3` here, not sure if that's just a guess.
+Result of `nixpkgs-review pr 89710` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- ocrmypdf
