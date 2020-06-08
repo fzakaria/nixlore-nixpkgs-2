@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libreoffice-qt: init at 6.4.3.2
-Date: Mon, 08 Jun 2020 06:48:39 +0000
-Message-ID: <89395.rc436487033@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 07:10:09 +0000
+Message-ID: <89395.rc436495536@nixpkgs.nixlore.dev>
 In-Reply-To: <89395.rc436220955@nixpkgs.nixlore.dev>
 References: <89395@nixpkgs.nixlore.dev> <89395.rc436220955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89395#discussion_r436487033
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89395#discussion_r436495536
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    + stdenv.lib.optionalString stdenv.isx86_64 " -mno-fma";
 > +  NIX_CFLAGS_COMPILE = [
 
-Reasoning here: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-609435309
+Thanks for the pointers, I'll open a separate issue to address this.
