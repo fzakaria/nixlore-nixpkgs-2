@@ -1,19 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell and lorri interact badly with vulkan-validation-layers
-Date: Mon, 08 Jun 2020 19:55:52 +0000
-Message-ID: <89816.c640853182@nixpkgs.nixlore.dev>
-In-Reply-To: <89816@nixpkgs.nixlore.dev>
-References: <89816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] [backport] graylog: 3.2.5 -> 3.3.0 (with plugins)
+Date: Mon, 08 Jun 2020 19:56:20 +0000
+Message-ID: <89838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89816#issuecomment-640853182
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89838
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you just need to allow XDG_DATA_DIRS to be unset like:
+###### Motivation for this change
+Backport of #89617
+ping @Ma27 :)
 
-```
-    export XDG_DATA_DIRS=@out@/share:${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89838
+base-commit: 06e882b0ec183bff6359ef2e11695553f29fa63f
