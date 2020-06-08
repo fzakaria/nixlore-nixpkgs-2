@@ -1,13 +1,13 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-apcupsd-exporter: unstable-2019-03-14 -> 0.2.0
-Date: Mon, 08 Jun 2020 14:16:32 +0000
-Message-ID: <89809.rc436743900@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 14:18:38 +0000
+Message-ID: <89809.rc436745308@nixpkgs.nixlore.dev>
 In-Reply-To: <89809.rc436741214@nixpkgs.nixlore.dev>
 References: <89809@nixpkgs.nixlore.dev> <89809.rc436741214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89809#discussion_r436743900
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89809#discussion_r436745308
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ maintainers."1000101" ];
 > +    maintainers = with maintainers; [ "1000101" mdlayher ];
 
-Ack, sorry!
+```
+nix-repl> builtins.toJSON (with stdenv.lib; with maintainers;  [ maintainers."1000101" mdlayher ])
+"[{\"email\":\"b1000101@pm.me\",\"github\":\"1000101\",\"githubId\":791309,\"name\":\"Jan Hrnko\"},{\"email\":\"mdlayher@gmail.com\",\"github\":\"mdlayher\",\"githubId\":1926905,\"name\":\"Matt Layher\"}]"
+
+nix-repl> builtins.toJSON (with stdenv.lib; with maintainers;  [ "1000101" mdlayher ])
+"[\"1000101\",{\"email\":\"mdlayher@gmail.com\",\"github\":\"mdlayher\",\"githubId\":1926905,\"name\":\"Matt Layher\"}]"
+```
