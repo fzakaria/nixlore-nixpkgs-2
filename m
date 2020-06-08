@@ -1,31 +1,37 @@
-From: "Lucas Ransan" <lucas@ransan.tk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] mp4v2: fix build on gcc10
-Date: Mon, 08 Jun 2020 10:24:30 +0000
-Message-ID: <89793.patch.4008fd384175@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Mon, 08 Jun 2020 10:56:57 +0000
+Message-ID: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/4008fd3841754b0e764038102456c12193f25f86
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mp4v2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+in nix-shell this value breaks the build because python's
+packaging refuses to build timestamps that date before 1980.
 
-diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
-index 9601ae1eea30..3a036fcf6fbf 100644
---- a/pkgs/development/libraries/mp4v2/default.nix
-+++ b/pkgs/development/libraries/mp4v2/default.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=narrowing" ];
-+
-   # `faac' expects `mp4.h'.
-   postInstall = "ln -s mp4v2/mp4v2.h $out/include/mp4.h";
- 
+###### Motivation for this change
+
+I am surprised this has been not done before... Tell me if I miss anything here.
+cc @FRidh @jonringer
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89794
+base-commit: 8576d24b2ac27a216b6e32b167c258ae4f8bfe69
