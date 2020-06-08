@@ -1,18 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-apcupsd-exporter: unstable-2019-03-14 -> 0.2.0
-Date: Mon, 08 Jun 2020 14:15:52 +0000
-Message-ID: <89809.c640643812@nixpkgs.nixlore.dev>
-In-Reply-To: <89809@nixpkgs.nixlore.dev>
-References: <89809@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 14:16:32 +0000
+Message-ID: <89809.rc436743900@nixpkgs.nixlore.dev>
+In-Reply-To: <89809.rc436741214@nixpkgs.nixlore.dev>
+References: <89809@nixpkgs.nixlore.dev> <89809.rc436741214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89809#issuecomment-640643812
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89809#discussion_r436743900
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 89809` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix b/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix
+> @@ -1,27 +1,23 @@
+> [...]
+> +  vendorSha256 = "09x8y8pmgfn897hvnk122ry460y12b8a7y5fafri5wn9vxab9r82";
+>  
+>    meta = with stdenv.lib; {
+>      description = "Provides a Prometheus exporter for the apcupsd Network Information Server (NIS)";
+>      homepage = "https://github.com/mdlayher/apcupsd_exporter";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ maintainers."1000101" ];
+> +    maintainers = with maintainers; [ "1000101" mdlayher ];
 
-  1 package built:
-- prometheus-apcupsd-exporter
+Ack, sorry!
