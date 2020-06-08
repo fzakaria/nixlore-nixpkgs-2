@@ -1,39 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/28] pantheon.wingpanel-indicator-network: 2.2.3 -> 2.2.4
-Date: Mon, 08 Jun 2020 19:08:43 +0000
-Message-ID: <89830.patch.0d8445d0ce1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/28] pantheon.wingpanel-applications-menu: 2.7.0 -> 2.7.1
+Date: Mon, 08 Jun 2020 19:08:44 +0000
+Message-ID: <89830.patch.4a25ae59ab7b@nixpkgs.nixlore.dev>
 In-Reply-To: <89830@nixpkgs.nixlore.dev>
 References: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/0d8445d0ce1c8bc49d85c83edae49103a095de38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/4a25ae59ab7b8ae230462bbaa0d6115c850801ae
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f88c646d6f1ed4c8dd2a3495cbc10dd2fa5f23c)
+(cherry picked from commit 32826395680e2711d517c13fcbc1ce52d19140ba)
 ---
- .../pantheon/desktop/wingpanel-indicators/network/default.nix | 4 ++--
+ .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-index 65543b23be3b..a68c0627f118 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index 0ca7f2143008..b0b40e417f18 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -27,7 +27,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-network";
--  version = "2.2.3";
-+  version = "2.2.4";
+   pname = "wingpanel-applications-menu";
+-  version = "2.7.0";
++  version = "2.7.1";
  
-   src = fetchFromGitHub {
+   repoName = "applications-menu";
+ 
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "17s5fixhwgalgjhrhnb3wh0hdzi17waqcdfw1fx8q4zs78hapjzg";
-+    sha256 = "1ja789m4d3akm3i9fl3kazfcny376xl4apv445mrwkwlvcfyylf1";
+-    sha256 = "0p6zldrd8wl907kzgjaxlxb7zm825c8j8sjxdw7grrsq1y3ibl5l";
++    sha256 = "0wsfvyp0z6c612nl348dr6sar0qghhfcgkzcx3108x8v743v7rim";
    };
  
    passthru = {
