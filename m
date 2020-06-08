@@ -1,34 +1,30 @@
 From: "luc65r" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] syslinux: build with gcc9
-Date: Mon, 08 Jun 2020 10:24:16 +0000
-Message-ID: <89793.patch.0fe9680fca2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] vsftpd: fix build with gcc10
+Date: Mon, 08 Jun 2020 10:24:17 +0000
+Message-ID: <89793.patch.162190f4d539@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/0fe9680fca2d4cfa518870373de98d1b17df535e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/162190f4d539c51067dece2cba0638fcefb97312
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fails with "undefined reference to `strlen'" on gcc10
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/ftp/vsftpd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba7b7ce97880..a26472671c80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19292,7 +19292,9 @@ in
+diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
+index 1ef624f2a41e..d5766b8d19e9 100644
+--- a/pkgs/servers/ftp/vsftpd/default.nix
++++ b/pkgs/servers/ftp/vsftpd/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   sysklogd = callPackage ../os-specific/linux/sysklogd { };
+   NIX_LDFLAGS = "-lcrypt -lssl -lcrypto -lpam -lcap";
++  NIX_CFLAGS_COMPILE = "-Wno-error=enum-conversion";
  
--  syslinux = callPackage ../os-specific/linux/syslinux { };
-+  syslinux = callPackage ../os-specific/linux/syslinux {
-+    stdenv = gcc9Stdenv; # Fails with "undefined reference to `strlen'" on gcc10
-+  };
- 
-   sysstat = callPackage ../os-specific/linux/sysstat { };
+   enableParallelBuilding = true;
  
