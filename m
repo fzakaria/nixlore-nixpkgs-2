@@ -1,51 +1,32 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "jali-clarke" <jali-clarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to import pandas when using `nix run`
-Date: Mon, 08 Jun 2020 15:23:08 +0000
-Message-ID: <89811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ffmpeg-full: add librsvg dependency
+Date: Mon, 08 Jun 2020 15:24:08 +0000
+Message-ID: <89812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89811
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89812
+X-GitHub-Login: jali-clarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using `nix run nixos.python3 nixos.python3Packages.pandas -c python3` and importing pandas with `import pandas as pd` I get an error, namely `ModuleNotFoundError: no module named 'pandas'`
+###### Motivation for this change
+Need this package in order to provide SVG decoder.  Without it, `haskellPackages.reanimate` does not work when using ffmpeg to render.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. See above
+###### Things done
 
-**Expected behavior**
-
-Pandas should be imported and available for use.  Note, the equivalent `nix-shell` call works with no problem.
-
-
-**Notify maintainers**
-
-@raskin @fridh @knedlsepp
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.5, NixOS, 20.09pre228622.029a5de0839 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre228622.029a5de0839, nix1709-17.09.3269.14f9ee66e63, nix1803-18.03.133402.cb0e20d6db9, nix1809-18.09.2574.a7e559a5504, nix1903-19.03.173553.6420e2649fa, unstable"`
- - channels(swflint): `"nix2003-20.03.1950.48723f48ab9, nixos-20.09pre226148.0f5ce2fac0c, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3Packages.pandas
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89811
+GitHub: https://github.com/NixOS/nixpkgs/pull/89812
+base-commit: 6058a769fc1631ec72734cbec0a4eb68454556eb
