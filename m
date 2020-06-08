@@ -1,52 +1,62 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prometheus-keylight-exporter: init at 0.1.1
-Date: Mon, 08 Jun 2020 14:27:08 +0000
-Message-ID: <89810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prometheus-keylight-exporter: init at 0.1.1
+Date: Mon, 08 Jun 2020 14:27:09 +0000
+Message-ID: <89810.patch.77ca582d9112@nixpkgs.nixlore.dev>
+In-Reply-To: <89810@nixpkgs.nixlore.dev>
+References: <89810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89810/commits/77ca582d91127a5e606652a2e9825dcd63b35df0
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- New Prometheus exporter for Elgato Key Light devices
-- Pushing my package upstream so I don't have to maintain an overlay locally.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[matt@servnerr-3:~/src/nixpkgs]$ nix-build -A prometheus-keylight-exporter
-these derivations will be built:                                                                 
-  /nix/store/p7yr2jywg2jv3dyxqsb4wd5dyppi226s-keylight-exporter-0.1.1.drv                                                                                                                          
-building '/nix/store/p7yr2jywg2jv3dyxqsb4wd5dyppi226s-keylight-exporter-0.1.1.drv'...
-...
-/nix/store/7i3ydp9rysjbscwp2czzp8qkgypxifqd-keylight-exporter-0.1.1
-                                                                                                 
-[matt@servnerr-3:~/src/nixpkgs]$ ./result/bin/keylight_exporter -h
-Usage of ./result/bin/keylight_exporter:
-  -metrics.addr string
-        address for Elgato Key Light exporter (default ":9288")
-  -metrics.path string
-        URL path for surfacing collected metrics (default "/metrics")
-
-[matt@servnerr-3:~/src/nixpkgs]$ ./result/bin/keylight_exporter
-2020/06/08 10:19:51 starting Elgato Key Light exporter on ":9288"
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89810
-base-commit: 0bee0cb8224dfc3c2388413a2d774727ddb0a0c3
+ .../prometheus/keylight-exporter.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+new file mode 100644
+index 000000000000..b4d716bcdcb8
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "keylight-exporter";
++  version = "0.1.1";
++
++  goPackagePath = "github.com/mdlayher/keylight_exporter";
++
++  src = fetchFromGitHub {
++    owner = "mdlayher";
++    repo = "keylight_exporter";
++    rev = "v${version}";
++    sha256 = "141npawcnxj3sz2xqsnyf06r4x1azk3g55941i8gjr7pwcla34r7";
++  };
++
++  vendorSha256 = "0w065ls8dp687jmps4xdffcarss1wyls14dngr43g58xjw6519gb";
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/mdlayher/keylight_exporter";
++    description = "Prometheus exporter for Elgato Key Light devices.";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mdlayher ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d3741cae398..4caa999e44c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16134,6 +16134,7 @@ in
+   prometheus-gitlab-ci-pipelines-exporter = callPackage ../servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix { };
+   prometheus-haproxy-exporter = callPackage ../servers/monitoring/prometheus/haproxy-exporter.nix { };
+   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
++  prometheus-keylight-exporter = callPackage ../servers/monitoring/prometheus/keylight-exporter.nix { };
+   prometheus-mail-exporter = callPackage ../servers/monitoring/prometheus/mail-exporter.nix { };
+   prometheus-mesos-exporter = callPackage ../servers/monitoring/prometheus/mesos-exporter.nix { };
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
