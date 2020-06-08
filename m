@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angband: 4.2.0 -> 4.2.1
-Date: Mon, 08 Jun 2020 18:43:10 +0000
-Message-ID: <89578.r426514610@nixpkgs.nixlore.dev>
-In-Reply-To: <89578@nixpkgs.nixlore.dev>
-References: <89578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyaml: init at 6.2.5-1, update almost all luarocks generated packages
+Date: Mon, 08 Jun 2020 20:13:28 +0000
+Message-ID: <89632.c640861069@nixpkgs.nixlore.dev>
+In-Reply-To: <89632@nixpkgs.nixlore.dev>
+References: <89632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89578#pullrequestreview-426514610
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89632#issuecomment-640861069
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 89578 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- angband
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+what I meant is that in so the extra args in the makefile could be passed to luarocks via an override so you dont need a manual one a priori.
