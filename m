@@ -1,31 +1,39 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumble: 1.3.0 -> 1.3.1
-Date: Mon, 08 Jun 2020 11:25:25 +0000
-Message-ID: <89797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble: 1.3.0 -> 1.3.1
+Date: Mon, 08 Jun 2020 11:25:26 +0000
+Message-ID: <89797.patch.b47e4cc0c008@nixpkgs.nixlore.dev>
+In-Reply-To: <89797@nixpkgs.nixlore.dev>
+References: <89797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89797/commits/b47e4cc0c00871a942de086306058a4474b3d5df
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89797
-base-commit: 97fc8af29b59acc55e7544a2e86b8941f9257b1e
+ pkgs/applications/networking/mumble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index 633d6e63dce9..b83e98a558c2 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -128,14 +128,14 @@ let
+   } source;
+ 
+   source = rec {
+-    version = "1.3.0";
++    version = "1.3.1";
+ 
+     # Needs submodules
+     src = fetchFromGitHub {
+       owner = "mumble-voip";
+       repo = "mumble";
+       rev = version;
+-      sha256 = "0g5ri84gg0x3crhpxlzawf9s9l4hdna6aqw6qbdpx1hjlf5k6g8k";
++      sha256 = "1xsla9g7xbq6xniwcsjik5hbjh0xahv44qh4z9hjn7p70b8vgnwc";
+       fetchSubmodules = true;
+     };
+   };
