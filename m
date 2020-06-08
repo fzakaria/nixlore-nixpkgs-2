@@ -1,27 +1,23 @@
-From: "gazally" <gazally@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Yggdrasil manual section
-Date: Mon, 08 Jun 2020 14:14:03 +0000
-Message-ID: <89209.rc436742138@nixpkgs.nixlore.dev>
-In-Reply-To: <89209.patch.72333242dbcb@nixpkgs.nixlore.dev>
-References: <89209@nixpkgs.nixlore.dev> <89209.patch.72333242dbcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
+Date: Mon, 08 Jun 2020 14:16:12 +0000
+Message-ID: <89545.rc436743657@nixpkgs.nixlore.dev>
+In-Reply-To: <89545.rc436378013@nixpkgs.nixlore.dev>
+References: <89545@nixpkgs.nixlore.dev> <89545.rc436378013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89209#discussion_r436742138
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r436743657
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/yggdrasil.xml b/nixos/modules/services/networking/yggdrasil.xml
-> @@ -0,0 +1,167 @@
-> [...]
-> +      <title>Persistent node with prefix</title>
-> +      <para>
-> +A node with a fixed address that announces a prefix:
-> +<programlisting>
-> +let
-> +  address = "210:5217:69c0:9afc:1b95:b9f:8718:c3d2";
-> +  prefix = "310:5217:69c0:9afc";
-> +  # taken from the output of "yggdrasilctl getself".
+> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
+> @@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "0bpbkzcr3znbwfdk79c14n5k5hh80iqlk2nc03q95vhimbadk8k7";
+>    };
+>  
+> +  # from: http://cgit.drumgizmo.org/plugingizmo.git/commit/?id=be64ddf9da525cd5c6757464efc966052731ba71
+> +  patches = [ ./lv2.patch ];
 
-These are great configuration examples. I think it would be helpful to explain that in order for `yggdrasilctl getself` to work, the `yggdrasil` service needs to be running with `persistentKeys = true`.  I suggest breaking this into two sections, the first to tell the user how to make a node with a persistent address and how to find out what that address is, and the second to demonstrate how to make the node advertise the address.
+Then also `stripLen = 1;` to remove the original `a/` prefix.
