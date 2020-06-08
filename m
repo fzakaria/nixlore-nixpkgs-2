@@ -1,17 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
-Date: Mon, 08 Jun 2020 21:42:11 +0000
-Message-ID: <89794.c640903016@nixpkgs.nixlore.dev>
-In-Reply-To: <89794@nixpkgs.nixlore.dev>
-References: <89794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabai: 3.1.0 -> 3.1.1
+Date: Mon, 08 Jun 2020 21:43:38 +0000
+Message-ID: <89847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-640903016
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89847
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: also, this opens of the door to having to support any new archive format which may or may not support a given date range.
+###### Motivation for this change
+New release :)
 
-I don't see any reason not to change it again if we have good reason to. It does not comes with any cost if time it with another stdenv rebuild.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89847
+base-commit: 3b1f33f300eafdad3b3539e09790cc160713ddf7
