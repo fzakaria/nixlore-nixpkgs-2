@@ -1,32 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] [20.03] Pantheon updates
-Date: Mon, 08 Jun 2020 19:08:29 +0000
-Message-ID: <89830@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] pantheon.appcenter: 3.2.4 -> 3.3.0
+Date: Mon, 08 Jun 2020 19:08:30 +0000
+Message-ID: <89830.patch.2678e4fcb15f@nixpkgs.nixlore.dev>
+In-Reply-To: <89830@nixpkgs.nixlore.dev>
+References: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/2678e4fcb15f4198664e5be43d0737df67d681e0
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backports https://github.com/NixOS/nixpkgs/pull/89760, but  excluding https://github.com/NixOS/nixpkgs/pull/89760/commits/6bc80d599a18a71b3424beb797664affbe85a5dc as it would bring regressions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/elementary/appcenter/releases/tag/3.3.0
+(cherry picked from commit e22f36ecc0294906fb23f090dc37a9ecfea7dec0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89830
-base-commit: 70717a337f7ae4e486ba71a500367cad697e5f09
+ pkgs/desktops/pantheon/apps/appcenter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index 9b1178403ea2..63ff3cdb1d2f 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "appcenter";
+-  version = "3.2.4";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "0nhgf5lgy74liml3kzijldan3qgrxh2721yvjdk4jf83b0g1b7yb";
++    sha256 = "070yiky106w5b5zykyznhz7185m9lajdw9k5b02si6sawfpfxjb0";
+   };
+ 
+   passthru = {
