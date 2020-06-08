@@ -1,43 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
-Date: Mon, 08 Jun 2020 10:56:58 +0000
-Message-ID: <89794.patch.bc4927a5263a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Mon, 08 Jun 2020 10:58:04 +0000
+Message-ID: <89794.c640531608@nixpkgs.nixlore.dev>
 In-Reply-To: <89794@nixpkgs.nixlore.dev>
 References: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794/commits/bc4927a5263aef5f418e81dc97c23bbf57f23d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-640531608
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in nix-shell this value breaks the build because python's
-packaging refuses to build timestamps that date before 1980.
----
- pkgs/stdenv/generic/setup.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 839757945a2b..d19ed342aab0 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -219,12 +219,13 @@ printWords() {
- # Initialisation.
- 
- 
--# Set a fallback default value for SOURCE_DATE_EPOCH, used by some
--# build tools to provide a deterministic substitute for the "current"
--# time. Note that 1 = 1970-01-01 00:00:01. We don't use 0 because it
--# confuses some applications.
-+# Set a fallback default value for SOURCE_DATE_EPOCH, used by some build tools
-+# to provide a deterministic substitute for the "current" time. Note that
-+# 315532800 = 1980-01-01 12:00:00. We use this date because python's wheel
-+# implementation uses zip archive and zip does not support dates going back to
-+# 1970.
- export SOURCE_DATE_EPOCH
--: ${SOURCE_DATE_EPOCH:=1}
-+: ${SOURCE_DATE_EPOCH:=315532800}
- 
- 
- # Wildcard expansions that don't match should expand to an empty list.
+If there are no objections I would also fix the python docs before merging this.
