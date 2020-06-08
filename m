@@ -1,12 +1,12 @@
 From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Mon, 08 Jun 2020 13:03:47 +0000
-Message-ID: <89572.rc436678094@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 13:04:46 +0000
+Message-ID: <89572.rc436678996@nixpkgs.nixlore.dev>
 In-Reply-To: <89572.rc436225008@nixpkgs.nixlore.dev>
 References: <89572@nixpkgs.nixlore.dev> <89572.rc436225008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r436678094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r436678996
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  settingsSubmodule = let
 > +    validConfigTypes = with types; either int (either str (either bool float));
 
-I'm not either, I just copied what I saw in some other module with a similar `settings` option. I'll try it out though!
+But wouldn't that create a recursion error?
