@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nix-shell and lorri interact badly with vulkan-validation-layers
-Date: Mon, 08 Jun 2020 20:18:28 +0000
-Message-ID: <89816.c640863423@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2020 20:21:01 +0000
+Message-ID: <89816.c640864665@nixpkgs.nixlore.dev>
 In-Reply-To: <89816@nixpkgs.nixlore.dev>
 References: <89816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89816#issuecomment-640863423
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89816#issuecomment-640864665
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Still in the `shellHook`?
+yes
