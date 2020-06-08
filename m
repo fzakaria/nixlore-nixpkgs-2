@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pygments: 2.5.2 -> 2.6.1
-Date: Mon, 08 Jun 2020 21:37:02 +0000
-Message-ID: <89845.c640900936@nixpkgs.nixlore.dev>
-In-Reply-To: <89845@nixpkgs.nixlore.dev>
-References: <89845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Mon, 08 Jun 2020 21:37:33 +0000
+Message-ID: <89794.c640901176@nixpkgs.nixlore.dev>
+In-Reply-To: <89794@nixpkgs.nixlore.dev>
+References: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89845#issuecomment-640900936
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-640901176
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Running Pygments on Python 2.x is no longer supported.
+> This is handled for python packages using the `ensureNewerSourcesForZipFilesHook`, should be used by default if `buildPython{Packages,Application}` is used as the mkDerivation helper.
 
-I just noticed this is a major breaking change. Wondering how to tackle this.
-
-I'm going for a walk now and will rethink if this was a good idea.
+Well. it is sort of annoying so and it is not added when you add python to buildInputs.
