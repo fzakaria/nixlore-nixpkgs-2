@@ -1,55 +1,40 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/28] pantheon.wingpanel-applications-menu: 2.6.0 -> 2.7.0
-Date: Mon, 08 Jun 2020 19:08:34 +0000
-Message-ID: <89830.patch.c064cd054ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/28] pantheon.gala: 3.3.1 -> 3.3.2
+Date: Mon, 08 Jun 2020 19:08:35 +0000
+Message-ID: <89830.patch.c0c768b6d97c@nixpkgs.nixlore.dev>
 In-Reply-To: <89830@nixpkgs.nixlore.dev>
 References: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/c064cd054ff3981f7133732732ada6e4528ce134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/c0c768b6d97cb770d171ea7321a7a45738c4c934
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/releases/tag/2.7.0
-(cherry picked from commit 7707830b40c5c26bbfe1e4edda0745e2888ee7b4)
+https://github.com/elementary/gala/releases/tag/3.3.2
+(cherry picked from commit d02f75afbb0aa8dc50bfe69885d665b5f1b961be)
 ---
- .../wingpanel-indicators/applications-menu/default.nix      | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index bd2c1c66f723..0ca7f2143008 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -22,11 +22,12 @@
- , wingpanel
- , zeitgeist
- , bc
-+, libhandy
- }:
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index e1f055dc253c..2a73f44c9812 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.6.0";
-+  version = "2.7.0";
+   pname = "gala";
+-  version = "3.3.1";
++  version = "3.3.2";
  
-   repoName = "applications-menu";
- 
-@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "16ki1x6697jmfqajynx2zvwqrpjpshnd08y7vf6g7xc7zwwh38c5";
-+    sha256 = "0p6zldrd8wl907kzgjaxlxb7zm825c8j8sjxdw7grrsq1y3ibl5l";
+-    sha256 = "03cq9ihgjasnv1n4v3dn1m3ypzj26k2ybd5b1a7yrbprb35zbrs4";
++    sha256 = "1qd8ynn04rzkki68w4x3ryq6fhlbi6mk359rx86a8ni084fsprh4";
    };
  
    passthru = {
-@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     json-glib
-     libgee
-+    libhandy
-     libsoup
-     libunity
-     plank
