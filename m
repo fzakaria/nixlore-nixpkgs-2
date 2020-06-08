@@ -1,35 +1,47 @@
-From: "jktr" <jktr@users.noreply.github.com>
+From: "J. Konrad Tegtmeier-Rottach" <jktr@0x16.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/acme: extra lego flags
-Date: Mon, 08 Jun 2020 01:22:05 +0000
-Message-ID: <89779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/acme: add extraLegoFlags option
+Date: Mon, 08 Jun 2020 01:22:06 +0000
+Message-ID: <89779.patch.a0189a4c495d@nixpkgs.nixlore.dev>
+In-Reply-To: <89779@nixpkgs.nixlore.dev>
+References: <89779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89779/commits/a0189a4c495da3c7945c42b56c5dae501206c268
 X-GitHub-Login: jktr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When using the DNS resolvers of my VPS provider with the `cloudflare` DNS provider, the `DNS-01` challenge always fails because lego does not see the TXT record propagate in time. `--dns.disable-cp` (`security.acme.certs.<name>.dnsPropagationCheck`)  doesn't seem to help here. Explicitly adding the authorative DNS server via `--dns.resolvers "jade.ns.cloudflare.com"` to the lego command line would fix this problem, but the acme module does not provide an option to add global options.
-
-#80900 already added `extraLegoRenewFlags` to allow specifying extra options for the `renew` subcommand. This PR extends this with a `extraLegoRunFlags` option for the `run` subcommand and an `extraLegoFlags` option for global lego options. These serve to both solve the above problem and expose several lego cli options that are currently inaccessible but may be of interest to advanced users.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89779
-base-commit: 92c3267ad4adcf5db15baf2cbb25c15f65b6b86f
+ nixos/modules/security/acme.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 776ef07d716c..7b492a67b28e 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -150,6 +150,14 @@ let
+         '';
+       };
+ 
++      extraLegoFlags = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = ''
++          Additional global flags to pass to all lego commands.
++        '';
++      };
++
+       extraLegoRenewFlags = mkOption {
+         type = types.listOf types.str;
+         default = [];
+@@ -308,7 +316,8 @@ in
+                           ++ optionals (data.dnsProvider != null && !data.dnsPropagationCheck) [ "--dns.disable-cp" ]
+                           ++ concatLists (mapAttrsToList (name: root: [ "-d" name ]) data.extraDomains)
+                           ++ (if data.dnsProvider != null then [ "--dns" data.dnsProvider ] else [ "--http" "--http.webroot" data.webroot ])
+-                          ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)];
++                          ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)]
++                          ++ data.extraLegoFlags;
+                 certOpts = optionals data.ocspMustStaple [ "--must-staple" ];
+                 runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts);
+                 renewOpts = escapeShellArgs (globalOpts ++
