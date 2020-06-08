@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildRustPackage` needs improving or replacing - abuse of fixed-output derivations, etc.
-Date: Mon, 08 Jun 2020 08:15:10 +0000
-Message-ID: <89563.c640444488@nixpkgs.nixlore.dev>
-In-Reply-To: <89563@nixpkgs.nixlore.dev>
-References: <89563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: unify TOML generation
+Date: Mon, 08 Jun 2020 08:43:55 +0000
+Message-ID: <89744.c640460268@nixpkgs.nixlore.dev>
+In-Reply-To: <89744@nixpkgs.nixlore.dev>
+References: <89744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89563#issuecomment-640444488
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89744#issuecomment-640460268
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point `import-cargo` is not usuable in nixpkgs. It uses `builtins.fetchGit` which has an impure dependency on git during evaluation. We don't allow builtin fetcher during evaluation. Also currently the code is delivered as a nix flakes, which is considered experimental.
+> LGTM!
+> 
+> ```
+> [matt@servnerr-3:~/src/nixpkgs]$ cat /nix/store/ifi9fh33m7ysxzdx0qfzhldi7ix3sdjb-config.toml
+> [entryPoints]
+>   [entryPoints.web]
+>     address = ":80"
+> 
+> [global]
+>   checkNewVersion = false
+>   sendAnonymousUsage = false
+> 
+> [providers]
+>   [providers.docker]
+>     exposedByDefault = false
+>   [providers.file]
+>     filename = "/nix/store/c9v743dlz0x900y1rxf7g6ws3qbggdy2-config.toml"
+> ```
+
+This file should be the same, I haven't touched its generation. You are probably interested in the file provider - `/nix/store/c9v743dlz0x900y1rxf7g6ws3qbggdy2-config.toml` in your case
