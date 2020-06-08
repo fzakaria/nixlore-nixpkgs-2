@@ -1,36 +1,17 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corerad: add settings option to supersede configFile
-Date: Mon, 08 Jun 2020 03:06:40 +0000
-Message-ID: <89781.c640336656@nixpkgs.nixlore.dev>
-In-Reply-To: <89781@nixpkgs.nixlore.dev>
-References: <89781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] various packages: add myself as maintainer
+Date: Mon, 08 Jun 2020 03:40:56 +0000
+Message-ID: <89784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89781#issuecomment-640336656
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89784
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Config looks sane to me with go-toml's output:
-```
-[matt@servnerr-3:~/src/nixpkgs]$ cat /nix/store/zybrs1y0pmwys3djwkbcaskpaclzqv7b-corerad.toml
+Apologies if `ofborg` pings everyone for reviews.
 
-[debug]
-  address = "localhost:9430"
-  prometheus = true
-
-[[interfaces]]
-  monitor = true
-  name = "eth0"
-
-[[interfaces]]
-  advertise = true
-  name = "eth1"
-
-  [[interfaces.prefix]]
-    prefix = "::/64"
-
-```
-
-I did just notice that https://github.com/NixOS/nixpkgs/pull/89744 uses the tool `yj` for this. Is there a defacto config conversion tool in the tree? I'm happy to change if necessary.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89784
+base-commit: 92c3267ad4adcf5db15baf2cbb25c15f65b6b86f
