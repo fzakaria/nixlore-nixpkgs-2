@@ -1,30 +1,33 @@
 From: "luc65r" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] perlPackages.ExtUtilsPkgConfig: disable checks
-Date: Mon, 08 Jun 2020 10:24:14 +0000
-Message-ID: <89793.patch.431f213f9431@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] pythonPackages.coveralls: delete restrictions for coverage version
+Date: Mon, 08 Jun 2020 10:24:15 +0000
+Message-ID: <89793.patch.63aa8285b72e@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/431f213f9431feb6f384632bb5e53a73df15202a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/63aa8285b72e76d8ab67d34c6fa799adac749f58
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/coveralls/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 330abc91db24..1a308328fafc 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7489,6 +7489,7 @@ let
-     };
-     nativeBuildInputs = [ buildPackages.pkgconfig ];
-     propagatedBuildInputs = [ pkgs.pkgconfig ];
-+    doCheck = false; # expects test_glib-2.0.pc in PKG_CONFIG_PATH
-     meta = {
-       homepage = "http://gtk2-perl.sourceforge.net";
-       description = "Simplistic interface to pkg-config";
+diff --git a/pkgs/development/python-modules/coveralls/default.nix b/pkgs/development/python-modules/coveralls/default.nix
+index 68cf993a5a81..55032864c3f5 100644
+--- a/pkgs/development/python-modules/coveralls/default.nix
++++ b/pkgs/development/python-modules/coveralls/default.nix
+@@ -36,6 +36,10 @@ buildPythonPackage rec {
+     pytestrunner
+   ];
+ 
++  postPatch = ''
++    sed -i "s/'coverage>=\([^,]\+\),.*',$/'coverage>=\1',/" setup.py
++  '';
++
+   # FIXME: tests requires .git directory to be present
+   doCheck = false;
+ 
