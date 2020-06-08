@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
-Date: Mon, 08 Jun 2020 00:19:48 +0000
-Message-ID: <89545.rc436415852@nixpkgs.nixlore.dev>
-In-Reply-To: <89545.rc436378013@nixpkgs.nixlore.dev>
-References: <89545@nixpkgs.nixlore.dev> <89545.rc436378013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-cli: init at 1.1.0
+Date: Mon, 08 Jun 2020 00:36:28 +0000
+Message-ID: <89399.c640304940@nixpkgs.nixlore.dev>
+In-Reply-To: <89399@nixpkgs.nixlore.dev>
+References: <89399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r436415852
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89399#issuecomment-640304940
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-> @@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
->      sha256 = "0bpbkzcr3znbwfdk79c14n5k5hh80iqlk2nc03q95vhimbadk8k7";
->    };
->  
-> +  # from: http://cgit.drumgizmo.org/plugingizmo.git/commit/?id=be64ddf9da525cd5c6757464efc966052731ba71
-> +  patches = [ ./lv2.patch ];
-
-Might need to pass `extraPrefix = "plugin/plugingizmo/"` to `fetchpatch`.
+Ping @kalbasit
