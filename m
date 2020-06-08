@@ -1,31 +1,42 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP]linux_testing_bcachefs : 5.3.2020.04.04 -> 5.6.2020.06.04
-Date: Mon, 08 Jun 2020 22:54:41 +0000
-Message-ID: <89855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing_bcachefs : 5.3.2020.04.04 -> 5.6.2020.06.04
+Date: Mon, 08 Jun 2020 22:54:42 +0000
+Message-ID: <89855.patch.651742d4c371@nixpkgs.nixlore.dev>
+In-Reply-To: <89855@nixpkgs.nixlore.dev>
+References: <89855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89855/commits/651742d4c371d38cd42aeaad05f9db3781ead126
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89855
-base-commit: 63d98cab9badccc2c76dc16b15a3c68e0b7eca4e
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 456913c5e6d1..6065e69ef34b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,14 +1,15 @@
+ { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // {
+-  version = "5.3.2020.04.04";
+-  modDirVersion = "5.3.0";
++  version = "5.6.2020.06.04";
++  modDirVersion = "5.6.0";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "a27d7265e75f6d65c2b972ce4ac27abfc153c230";
+-    sha256 = "0wnjl4xs7073d5ipcsplv5qpcxb7zpfqd5gqvh3mhqc5j3qn816x";
++    rev = "c9b4a210f946889f56654dda24dd8ced3b1aac24";
++    sha256 = "062mh12kfw0wnz5jkm9w1vvk2bf3rkgs4r8rkikmdlscamyikgli";
+   };
++  
+ 
+   extraConfig = "BCACHEFS_FS m";
+ 
