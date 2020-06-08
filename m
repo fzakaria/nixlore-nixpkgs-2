@@ -1,40 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] pantheon.switchboard-plug-network: 2.3.0 -> 2.3.1
-Date: Mon, 08 Jun 2020 19:08:52 +0000
-Message-ID: <89830.patch.68d7569d285c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] pantheon.switchboard-plug-notifications: 2.1.6 -> 2.1.7
+Date: Mon, 08 Jun 2020 19:08:53 +0000
+Message-ID: <89830.patch.e40d5b5f6378@nixpkgs.nixlore.dev>
 In-Reply-To: <89830@nixpkgs.nixlore.dev>
 References: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/68d7569d285c0a385c26aee9718f1f24c1aaebd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/e40d5b5f63785252b7ec80d6be3f28f5f9e4a0a4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-network/releases/tag/2.3.1
-(cherry picked from commit f8d35d8b7e28f67457c836db15c0ba9a3844fef4)
+(cherry picked from commit 9de4f5447e8be73912e10a490e2c089feeb971ef)
 ---
- .../pantheon/apps/switchboard-plugs/network/default.nix       | 4 ++--
+ .../pantheon/apps/switchboard-plugs/notifications/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-index 33048b35e5b0..ed1a3c67946f 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+index 781aaf2fad2c..b5c3e09a26df 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-network";
--  version = "2.3.0";
-+  version = "2.3.1";
+   pname = "switchboard-plug-notifications";
+-  version = "2.1.6";
++  version = "2.1.7";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0pqkr7swjgla8klcjdcwgk2fipiwvylk8m71l1fymazvzwxrbxw6";
-+    sha256 = "1k7925qrgjvh1x8ijhkh3p0z4ypgmx3lg21ygr8qhlp7xr3zm8d5";
+-    sha256 = "1ikq058svdan0whg4ks35m50apvbmzcz7h2wznxdbsimczzvj5sz";
++    sha256 = "02amm2j6blpfc16p5rm64p8shnppzsg49hz4v196mli5xr1r441h";
    };
  
    passthru = {
