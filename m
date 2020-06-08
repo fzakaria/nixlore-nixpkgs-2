@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen-toolkit:_2.5.0_=E2=86=92_?= =?utf-8?q?2.7.0?=
-Date: Mon, 08 Jun 2020 11:43:52 +0000
-Message-ID: <89606.c640552359@nixpkgs.nixlore.dev>
-In-Reply-To: <89606@nixpkgs.nixlore.dev>
-References: <89606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.flocq:_3.2.0_=E2=86=92_3.3.1?=
+Date: Mon, 08 Jun 2020 11:45:29 +0000
+Message-ID: <89741.c640553068@nixpkgs.nixlore.dev>
+In-Reply-To: <89741@nixpkgs.nixlore.dev>
+References: <89741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89606#issuecomment-640552359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89741#issuecomment-640553068
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ocsigen-start
+@GrahamcOfBorg build framac coqPackages.gappalib coqPackages.interval
