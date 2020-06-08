@@ -1,32 +1,58 @@
 From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] libopus: disable tests on i686
-Date: Mon, 08 Jun 2020 10:24:25 +0000
-Message-ID: <89793.patch.d5b6f3cedfc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] nixUnstable: fix build on gcc10
+Date: Mon, 08 Jun 2020 10:24:26 +0000
+Message-ID: <89793.patch.221439c23d6a@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/d5b6f3cedfc82ef8a7898c822872c8c82d706351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/221439c23d6a3609bfdca7d7d2687b28bc56caeb
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_unit_LPC_inv_pred_gain fails
 ---
- pkgs/development/libraries/libopus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-index 9f4d6275ad66..e8d3682b8b31 100644
---- a/pkgs/development/libraries/libopus/default.nix
-+++ b/pkgs/development/libraries/libopus/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-   configureFlags = stdenv.lib.optional fixedPoint "--enable-fixed-point"
-                 ++ stdenv.lib.optional withCustomModes "--enable-custom-modes";
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index bfc67ccac632..e30b712c5fac 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, fetchFromGitHub, callPackage
++{ lib, fetchurl, fetchpatch, fetchFromGitHub, callPackage
+ , storeDir ? "/nix/store"
+ , stateDir ? "/nix/var"
+ , confDir ? "/etc"
+@@ -23,13 +23,13 @@ common =
+   , withLibseccomp ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) libseccomp.meta.platforms, libseccomp
+   , withAWS ? !enableStatic && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
+   , enableStatic ? false
+-  , name, suffix ? "", src
++  , name, suffix ? "", src, patches ? []
  
--  doCheck = true;
-+  doCheck = !stdenv.isi686; # test_unit_LPC_inv_pred_gain fails
+   }:
+   let
+      sh = busybox-sandbox-shell;
+      nix = stdenv.mkDerivation rec {
+-      inherit name src;
++      inherit name src patches;
+       version = lib.getVersion name;
  
-   meta = with stdenv.lib; {
-     description = "Open, royalty-free, highly versatile audio codec";
+       is24 = lib.versionAtLeast version "2.4pre";
+@@ -208,6 +208,13 @@ in rec {
+       sha256 = "0qhd3nxvqzszzsfvh89xhd239ycqb0kq2n0bzh9br78pcb60vj3g";
+     };
+ 
++    patches = [
++      (fetchpatch { # Fix build on gcc10
++        url = "https://github.com/NixOS/nix/commit/d4870462f8f539adeaa6dca476aff6f1f31e1981.patch";
++        sha256 = "mTvLvuxb2QVybRDgntKMq+b6da/s3YgM/ll2rWBeY/Y=";
++      })
++    ];
++
+     inherit storeDir stateDir confDir boehmgc;
+   });
+ 
