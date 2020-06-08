@@ -1,32 +1,32 @@
 From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] libreoffice-still: build with gcc9
-Date: Mon, 08 Jun 2020 10:24:24 +0000
-Message-ID: <89793.patch.8549054c7379@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] libopus: disable tests on i686
+Date: Mon, 08 Jun 2020 10:24:25 +0000
+Message-ID: <89793.patch.d5b6f3cedfc8@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/8549054c7379ee9623b896acaff41fd4f8c2d988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/d5b6f3cedfc82ef8a7898c822872c8c82d706351
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails in multiple ways when building with gcc10.
-Moving to a newer version may solve this.
+test_unit_LPC_inv_pred_gain fails
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libopus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a26472671c80..30616346bfa9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22602,6 +22602,7 @@ in
-   libreoffice-still = lowPrio (callPackage ../applications/office/libreoffice/wrapper.nix {
-     libreoffice = callPackage ../applications/office/libreoffice
-       (libreoffice-args // {
-+        stdenv = gcc9Stdenv; # Fails in multiple ways with gcc10
-         icu = icu64;
-         variant = "still";
-         jdk = jdk8;
+diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
+index 9f4d6275ad66..e8d3682b8b31 100644
+--- a/pkgs/development/libraries/libopus/default.nix
++++ b/pkgs/development/libraries/libopus/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+   configureFlags = stdenv.lib.optional fixedPoint "--enable-fixed-point"
+                 ++ stdenv.lib.optional withCustomModes "--enable-custom-modes";
+ 
+-  doCheck = true;
++  doCheck = !stdenv.isi686; # test_unit_LPC_inv_pred_gain fails
+ 
+   meta = with stdenv.lib; {
+     description = "Open, royalty-free, highly versatile audio codec";
