@@ -1,15 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] editorconfig-checker: 2.0.4 -> 2.1.0
-Date: Mon, 08 Jun 2020 00:25:53 +0000
-Message-ID: <89739.merged.1591575953@nixpkgs.nixlore.dev>
-In-Reply-To: <89739@nixpkgs.nixlore.dev>
-References: <89739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-toml: init at 1.8.0
+Date: Mon, 08 Jun 2020 00:30:02 +0000
+Message-ID: <89706.c640303887@nixpkgs.nixlore.dev>
+In-Reply-To: <89706@nixpkgs.nixlore.dev>
+References: <89706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89706#issuecomment-640303887
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0870fc119122efb9c4449d8f0a45f5698a80ef5.
+>why not use buildGoModule?
+
+no special reason, I'm just inclined to use buildGoPackage when upstream vendorizes its dependencies
