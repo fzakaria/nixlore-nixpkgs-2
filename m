@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable jit support for rubyMinimal - to reduce closure size significantly
-Date: Mon, 08 Jun 2020 07:15:41 +0000
-Message-ID: <89445.c640414717@nixpkgs.nixlore.dev>
-In-Reply-To: <89445@nixpkgs.nixlore.dev>
-References: <89445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-crowd: 3.4.5 -> 4.0.2
+Date: Mon, 08 Jun 2020 07:38:32 +0000
+Message-ID: <89538.merged.1591601912@nixpkgs.nixlore.dev>
+In-Reply-To: <89538@nixpkgs.nixlore.dev>
+References: <89538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89445#issuecomment-640414717
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89538
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still has support for gems, so some will fail with gcc. What exactly is the use case for `rubyMinimal`?
+Merged into master as 8ef0ed1dd31350c3b55aa1b3808d9e2723eb07a3.
