@@ -1,42 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-jsonnet: 0.15.0 -> 0.16.0
-Date: Mon, 08 Jun 2020 19:15:44 +0000
-Message-ID: <89832.patch.131fda1225c3@nixpkgs.nixlore.dev>
-In-Reply-To: <89832@nixpkgs.nixlore.dev>
-References: <89832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update
+Date: Mon, 08 Jun 2020 19:18:38 +0000
+Message-ID: <89833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89832/commits/131fda1225c395ae35e42b548ccfee1a55fd4cfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89833
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go-jsonnet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This bumps the terraform provider to their latest version.
 
-diff --git a/pkgs/development/compilers/go-jsonnet/default.nix b/pkgs/development/compilers/go-jsonnet/default.nix
-index 6c00d5ee6ce5..d85cf1adfe78 100644
---- a/pkgs/development/compilers/go-jsonnet/default.nix
-+++ b/pkgs/development/compilers/go-jsonnet/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-jsonnet";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "go-jsonnet";
-     rev = "v${version}";
--    sha256 = "0l6cwky2xl7m8nnc9abp76bhkdcf2ldbbv3r8p30xv2yr5wd1j8i";
-+    sha256 = "17606gc75wnkm64am4hmlv7m3fy2hi8rnzadp6nrgpcd6rl26m83";
-   };
- 
--  vendorSha256 = "1vdv0nq31mjprxzxf8x0diaigissy07vnm338h8jrk5i74x5by39";
-+  vendorSha256 = "0nsm4gsbbn8myz4yfi6m7qc3iizhdambsr18iks0clkdn3mi2jn1";
- 
-   subPackages = [ "cmd/jsonnet" ];
- 
+Hashicorp moved yet another provider to their organization
+(`terraform-provider-helm`), so we need patch URLs in there as well.
+
+The following proviers were not bumped:
+
+ - `google[-beta]`: It seems something changed again here with how
+   dependencies are provided.
+ - `nomad`: fails to build
+ - `lacework`: This one appeared fresh at `terraform-providers`, and
+   doesn't build (yet?)
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89833
+base-commit: 2f79f25963e77677c6d29614a7022dc1d4fb39db
