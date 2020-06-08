@@ -1,21 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: inherit src/version from ffmpeg
-Date: Mon, 08 Jun 2020 13:26:47 +0000
-Message-ID: <89786.c640601986@nixpkgs.nixlore.dev>
-In-Reply-To: <89786@nixpkgs.nixlore.dev>
-References: <89786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Generated factorio mods
+Date: Mon, 08 Jun 2020 13:28:15 +0000
+Message-ID: <89799.c640602838@nixpkgs.nixlore.dev>
+In-Reply-To: <89799@nixpkgs.nixlore.dev>
+References: <89799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89786#issuecomment-640601986
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89799#issuecomment-640602838
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do we have two ffmpeg implementations in the first place?
+I don't have the resources to review this atm and honestly I'd rather step down from maintainership for factorio, as I haven't played it for a long time now.
 
-I have no idea.
-
-I'm only interested in `ffmpeg_4` but I've been bumping `ffmpeg_2_8` and `ffmpeg-full` so they aren't left behind.
-
-With this all I'm doing is removing the need to bump it in two  places.
+Unrelated: @priegger would you be interested in adding yourself as maintainer? I saw you submitting some updates for the factorio package and you seem to have an interest in the game.
