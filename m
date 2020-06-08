@@ -1,47 +1,46 @@
 From: "J. Konrad Tegtmeier-Rottach" <jktr@0x16.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/acme: add extraLegoFlags option
-Date: Mon, 08 Jun 2020 01:22:06 +0000
-Message-ID: <89779.patch.a0189a4c495d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/acme: add extraLegoRunFlags option
+Date: Mon, 08 Jun 2020 01:22:07 +0000
+Message-ID: <89779.patch.171935361966@nixpkgs.nixlore.dev>
 In-Reply-To: <89779@nixpkgs.nixlore.dev>
 References: <89779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89779/commits/a0189a4c495da3c7945c42b56c5dae501206c268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89779/commits/1719353619662f5fed705cc10f54834edb01bb38
 X-GitHub-Login: jktr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/acme.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/modules/security/acme.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 776ef07d716c..7b492a67b28e 100644
+index 7b492a67b28e..6c26e39524c6 100644
 --- a/nixos/modules/security/acme.nix
 +++ b/nixos/modules/security/acme.nix
-@@ -150,6 +150,14 @@ let
+@@ -165,6 +165,14 @@ let
+           Additional flags to pass to lego renew.
          '';
        };
- 
-+      extraLegoFlags = mkOption {
++
++      extraLegoRunFlags = mkOption {
 +        type = types.listOf types.str;
 +        default = [];
 +        description = ''
-+          Additional global flags to pass to all lego commands.
++          Additional flags to pass to lego run.
 +        '';
 +      };
-+
-       extraLegoRenewFlags = mkOption {
-         type = types.listOf types.str;
-         default = [];
-@@ -308,7 +316,8 @@ in
-                           ++ optionals (data.dnsProvider != null && !data.dnsPropagationCheck) [ "--dns.disable-cp" ]
-                           ++ concatLists (mapAttrsToList (name: root: [ "-d" name ]) data.extraDomains)
-                           ++ (if data.dnsProvider != null then [ "--dns" data.dnsProvider ] else [ "--http" "--http.webroot" data.webroot ])
--                          ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)];
-+                          ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)]
-+                          ++ data.extraLegoFlags;
+     };
+   };
+ 
+@@ -319,7 +327,7 @@ in
+                           ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)]
+                           ++ data.extraLegoFlags;
                  certOpts = optionals data.ocspMustStaple [ "--must-staple" ];
-                 runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts);
+-                runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts);
++                runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts ++ data.extraLegoRunFlags);
                  renewOpts = escapeShellArgs (globalOpts ++
+                   [ "renew" "--days" (toString cfg.validMinDays) ] ++
+                   certOpts ++ data.extraLegoRenewFlags);
