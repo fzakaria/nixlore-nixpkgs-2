@@ -1,33 +1,39 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] [backport] graylog: 3.2.5 -> 3.3.0 (with plugins)
-Date: Mon, 08 Jun 2020 19:56:20 +0000
-Message-ID: <89838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graylog: 3.2.5 -> 3.3.0
+Date: Mon, 08 Jun 2020 19:56:21 +0000
+Message-ID: <89838.patch.b845898cb97c@nixpkgs.nixlore.dev>
+In-Reply-To: <89838@nixpkgs.nixlore.dev>
+References: <89838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89838/commits/b845898cb97c3d80083cf84e5d5722e701a374bc
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #89617
-ping @Ma27 :)
+(cherry picked from commit b48ad9b33df8da20aed3f8bde9b73ac7263d2ae7)
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Backport of #89617 for security and bugfixes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89838
-base-commit: 06e882b0ec183bff6359ef2e11695553f29fa63f
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index df645789c582..17ea28724782 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "3.2.5";
++  version = "3.3.0";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "1sbws735w0qww3nj8ai105a743nyrf1iprmcl89w5h8yirq2z1r9";
++    sha256 = "1ydplg2lifql5s4bh64a4lwqp1q5vrvbljhn1pnxv9vz0ab73q1k";
+   };
+ 
+   dontBuild = true;
