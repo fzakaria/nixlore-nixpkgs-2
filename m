@@ -1,33 +1,34 @@
 From: "luc65r" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] pythonPackages.coveralls: delete restrictions for coverage version
-Date: Mon, 08 Jun 2020 10:24:15 +0000
-Message-ID: <89793.patch.63aa8285b72e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] syslinux: build with gcc9
+Date: Mon, 08 Jun 2020 10:24:16 +0000
+Message-ID: <89793.patch.0fe9680fca2d@nixpkgs.nixlore.dev>
 In-Reply-To: <89793@nixpkgs.nixlore.dev>
 References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/63aa8285b72e76d8ab67d34c6fa799adac749f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793/commits/0fe9680fca2d4cfa518870373de98d1b17df535e
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+build fails with "undefined reference to `strlen'" on gcc10
 ---
- pkgs/development/python-modules/coveralls/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/coveralls/default.nix b/pkgs/development/python-modules/coveralls/default.nix
-index 68cf993a5a81..55032864c3f5 100644
---- a/pkgs/development/python-modules/coveralls/default.nix
-+++ b/pkgs/development/python-modules/coveralls/default.nix
-@@ -36,6 +36,10 @@ buildPythonPackage rec {
-     pytestrunner
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba7b7ce97880..a26472671c80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19292,7 +19292,9 @@ in
  
-+  postPatch = ''
-+    sed -i "s/'coverage>=\([^,]\+\),.*',$/'coverage>=\1',/" setup.py
-+  '';
-+
-   # FIXME: tests requires .git directory to be present
-   doCheck = false;
+   sysklogd = callPackage ../os-specific/linux/sysklogd { };
+ 
+-  syslinux = callPackage ../os-specific/linux/syslinux { };
++  syslinux = callPackage ../os-specific/linux/syslinux {
++    stdenv = gcc9Stdenv; # Fails with "undefined reference to `strlen'" on gcc10
++  };
+ 
+   sysstat = callPackage ../os-specific/linux/sysstat { };
  
