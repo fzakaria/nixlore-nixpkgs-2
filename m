@@ -1,46 +1,32 @@
-From: "J. Konrad Tegtmeier-Rottach" <jktr@0x16.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/acme: add extraLegoRunFlags option
-Date: Mon, 08 Jun 2020 01:22:07 +0000
-Message-ID: <89779.patch.171935361966@nixpkgs.nixlore.dev>
-In-Reply-To: <89779@nixpkgs.nixlore.dev>
-References: <89779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake-language-server: 0.1.1 -> 0.1.2
+Date: Mon, 08 Jun 2020 01:31:13 +0000
+Message-ID: <89780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89779/commits/1719353619662f5fed705cc10f54834edb01bb38
-X-GitHub-Login: jktr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89780
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Upgrade to latest version: https://github.com/regen100/cmake-language-server/releases/tag/v0.1.2
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 7b492a67b28e..6c26e39524c6 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -165,6 +165,14 @@ let
-           Additional flags to pass to lego renew.
-         '';
-       };
-+
-+      extraLegoRunFlags = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          Additional flags to pass to lego run.
-+        '';
-+      };
-     };
-   };
- 
-@@ -319,7 +327,7 @@ in
-                           ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)]
-                           ++ data.extraLegoFlags;
-                 certOpts = optionals data.ocspMustStaple [ "--must-staple" ];
--                runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts);
-+                runOpts = escapeShellArgs (globalOpts ++ [ "run" ] ++ certOpts ++ data.extraLegoRunFlags);
-                 renewOpts = escapeShellArgs (globalOpts ++
-                   [ "renew" "--days" (toString cfg.validMinDays) ] ++
-                   certOpts ++ data.extraLegoRenewFlags);
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89780
+base-commit: 92c3267ad4adcf5db15baf2cbb25c15f65b6b86f
