@@ -1,16 +1,21 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Mon, 08 Jun 2020 13:19:46 +0000
-Message-ID: <89793.c640598144@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: inherit src/version from ffmpeg
+Date: Mon, 08 Jun 2020 13:26:47 +0000
+Message-ID: <89786.c640601986@nixpkgs.nixlore.dev>
+In-Reply-To: <89786@nixpkgs.nixlore.dev>
+References: <89786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-640598144
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89786#issuecomment-640601986
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh We need to make sure that most of the things work before merging.
-Is it fine to do multiple things in one PR? I don't want to compile my system 2 times, it takes already long enough.
+> Why do we have two ffmpeg implementations in the first place?
+
+I have no idea.
+
+I'm only interested in `ffmpeg_4` but I've been bumping `ffmpeg_2_8` and `ffmpeg-full` so they aren't left behind.
+
+With this all I'm doing is removing the need to bump it in two  places.
