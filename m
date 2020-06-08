@@ -1,17 +1,16 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nco: 4.9.2 -> 4.9.3
-Date: Mon, 08 Jun 2020 06:58:27 +0000
-Message-ID: <89648.r425957268@nixpkgs.nixlore.dev>
-In-Reply-To: <89648@nixpkgs.nixlore.dev>
-References: <89648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlcpp: 1.1 -> 1.4
+Date: Mon, 08 Jun 2020 07:08:23 +0000
+Message-ID: <89598.c640411774@nixpkgs.nixlore.dev>
+In-Reply-To: <89598@nixpkgs.nixlore.dev>
+References: <89598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89648#pullrequestreview-425957268
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89598#issuecomment-640411774
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+My test project doesn't build with this version.
+I don't use curlcpp anymore so I think I should be removed from the maintainers of this package.
