@@ -1,32 +1,39 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "MetaDark" <kira.bruneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake-language-server: 0.1.1 -> 0.1.2
-Date: Mon, 08 Jun 2020 01:31:13 +0000
-Message-ID: <89780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake-language-server: 0.1.1 -> 0.1.2
+Date: Mon, 08 Jun 2020 01:31:14 +0000
+Message-ID: <89780.patch.808f2b1a986b@nixpkgs.nixlore.dev>
+In-Reply-To: <89780@nixpkgs.nixlore.dev>
+References: <89780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89780/commits/808f2b1a986bd0e6712f3ddda79ae73bdc0587fc
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to latest version: https://github.com/regen100/cmake-language-server/releases/tag/v0.1.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89780
-base-commit: 92c3267ad4adcf5db15baf2cbb25c15f65b6b86f
+ pkgs/development/tools/cmake-language-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/cmake-language-server/default.nix b/pkgs/development/tools/cmake-language-server/default.nix
+index 943655b881c2..135fdccd7c53 100644
+--- a/pkgs/development/tools/cmake-language-server/default.nix
++++ b/pkgs/development/tools/cmake-language-server/default.nix
+@@ -5,14 +5,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "cmake-language-server";
+-  version = "0.1.1";
++  version = "0.1.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "regen100";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "09rijjksx07inbwxjinrsqihkxb011l2glysasmwpkhy0rmmhbcm";
++    sha256 = "0vz7bjxkk0phjhz3h9kj6yr7wnk3g7lqmkqraa0kw12mzcfck837";
+   };
+ 
+   nativeBuildInputs = [ poetry ];
