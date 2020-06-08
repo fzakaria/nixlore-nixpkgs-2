@@ -1,42 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] pantheon.elementary-onboarding: 1.2.0 -> 1.2.1
-Date: Mon, 08 Jun 2020 19:08:46 +0000
-Message-ID: <89830.patch.ac21fd75f5ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] pantheon.switchboard-plug-about: 2.6.2 -> 2.6.3
+Date: Mon, 08 Jun 2020 19:08:47 +0000
+Message-ID: <89830.patch.df72656b885d@nixpkgs.nixlore.dev>
 In-Reply-To: <89830@nixpkgs.nixlore.dev>
 References: <89830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/ac21fd75f5ad037bdc2bd53918225268118524e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89830/commits/df72656b885d338de17a52b1e6c4debb6397d45d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/onboarding/releases/tag/1.2.1
-(cherry picked from commit 65c47f614b2787ac13894d0c023e0744cdb4dda1)
+(cherry picked from commit 96a44e01de257a5bc7ca1c9cbc57f0ed0a3434b6)
 ---
- .../pantheon/desktop/elementary-onboarding/default.nix        | 4 ++--
+ .../pantheon/apps/switchboard-plugs/about/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-index 2056c73a97e0..14e1ef48f6ab 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+index bec5c45386cb..522149e90aff 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-onboarding";
--  version = "1.2.0";
-+  version = "1.2.1";
+   pname = "switchboard-plug-about";
+-  version = "2.6.2";
++  version = "2.6.3";
  
-   repoName = "onboarding";
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "0yxafz7jlzj8gsbp6m72q4zbcvm1ch2y4fibj9cymjvz2i0izhba";
-+    sha256 = "1cq9smvrnzc12gp6rzcdxc3x0sbgcch246r5m2c7m2561mfg1d5l";
+-    sha256 = "1cjhip0abc0y5w6cqnjcgi48bfrackp45gz7955l66hxhnm5wyw6";
++    sha256 = "1zs2qmglh85ami07dnlq3lfwl5ikc4abvz94a35k6fhfs703lay2";
    };
  
    passthru = {
