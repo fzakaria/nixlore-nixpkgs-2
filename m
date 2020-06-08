@@ -1,35 +1,69 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clementine: 1.3.1 -> 1.4.0rc1, switch to Qt 5, fix build
-Date: Mon, 08 Jun 2020 17:21:10 +0000
-Message-ID: <89821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liblastfm: switch to Qt 5
+Date: Mon, 08 Jun 2020 17:21:11 +0000
+Message-ID: <89821.patch.9146684bbbdc@nixpkgs.nixlore.dev>
+In-Reply-To: <89821@nixpkgs.nixlore.dev>
+References: <89821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89821/commits/9146684bbbdc29f5ee89ca2344fff947c0985e02
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #89792
-Step towards deprecating Qt 4 #33248
-clementine 1.4.0rc1 is currently packaged in Arch Linux: https://www.archlinux.org/packages/community/x86_64/clementine/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89821
-base-commit: d903f1166b967c6a10de5fcc8cec1798be5b55ff
+ pkgs/development/libraries/liblastfm/default.nix | 15 +++++++++++----
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/liblastfm/default.nix b/pkgs/development/libraries/liblastfm/default.nix
+index 62409bb7f649..762e707528a6 100644
+--- a/pkgs/development/libraries/liblastfm/default.nix
++++ b/pkgs/development/libraries/liblastfm/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, qt4, pkgconfig, libsamplerate, fftwSinglePrec, which, cmake
++{ stdenv, fetchurl, pkgconfig, which, cmake
++, fftwSinglePrec, libsamplerate, qtbase
+ , darwin }:
+ 
+ let version = "1.1.0"; in
+@@ -14,16 +15,22 @@ stdenv.mkDerivation rec {
+     sha256 = "1j34xc30vg7sfszm2jx9mlz9hy7p1l929fka9wnfcpbib8gfi43x";
+   };
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace 'find_package(Qt5Core QUIET)' \
++                'find_package(Qt5 REQUIRED COMPONENTS Core Network Sql Test Xml)'
++  '';
++
+   prefixKey = "--prefix ";
+-  propagatedBuildInputs = [ qt4 libsamplerate fftwSinglePrec ];
+   nativeBuildInputs = [ pkgconfig which cmake ];
+-  buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.SystemConfiguration;
++  buildInputs = [ fftwSinglePrec libsamplerate qtbase ]
++    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.SystemConfiguration;
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/lastfm/liblastfm";
+     repositories.git = "git://github.com/lastfm/liblastfm.git";
+     description = "Official LastFM library";
+-    inherit (qt4.meta) platforms;
++    platforms = platforms.unix;
+     maintainers =  [ maintainers.phreedom ];
+     license = licenses.gpl3;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d3741cae398..dad48c6a6ee3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13036,7 +13036,7 @@ in
+ 
+   liblastfmSF = callPackage ../development/libraries/liblastfmSF { };
+ 
+-  liblastfm = callPackage ../development/libraries/liblastfm { };
++  liblastfm = libsForQt5.callPackage ../development/libraries/liblastfm { };
+ 
+   liblcf = callPackage ../development/libraries/liblcf { };
+ 
