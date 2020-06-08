@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix `lxd`, so that it works with `lxcfs`
-Date: Mon, 08 Jun 2020 19:34:10 +0000
-Message-ID: <89540.c640839215@nixpkgs.nixlore.dev>
-In-Reply-To: <89540@nixpkgs.nixlore.dev>
-References: <89540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Mon, 08 Jun 2020 20:08:28 +0000
+Message-ID: <89388.c640858897@nixpkgs.nixlore.dev>
+In-Reply-To: <89388@nixpkgs.nixlore.dev>
+References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89540#issuecomment-640839215
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388#issuecomment-640858897
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okie, ready!
+We could make page like https://github.com/jtojnar/cmake-snips#please-fix-your-cmake-builds for cross-compilation.
