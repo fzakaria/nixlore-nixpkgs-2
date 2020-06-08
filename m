@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jx: 2.1.31 -> 2.1.59
-Date: Mon, 08 Jun 2020 20:36:52 +0000
-Message-ID: <89839.patch.281ff64db5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <89839@nixpkgs.nixlore.dev>
-References: <89839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: s/environent/environment/g in configuration.xml
+Date: Mon, 08 Jun 2020 20:38:36 +0000
+Message-ID: <89840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89839/commits/281ff64db5bfd2c74626ccb0cbd0be2d673fb8d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89840
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/jx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
-index df39e5d86768..9121131d2fd1 100644
---- a/pkgs/applications/networking/cluster/jx/default.nix
-+++ b/pkgs/applications/networking/cluster/jx/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "jx";
--  version = "2.1.31";
-+  version = "2.1.59";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "1rbdmqi6m042jxd3hhqw821l567s9zzzgp0cvx8467yfi449qipn";
-+    sha256 = "0zq76lzn6fi7l4z3n36692p4snnjkkaxjzkh7w37l45wykmnscdg";
-   };
- 
--  vendorSha256 = "1jn636sv6ak6hngw4fpgxqm6gfay2ip6g3gafjb3m4adcc5n9f8s";
-+  vendorSha256 = "1g3gw1ilaja97ssa0pcnbq6s9prdr31l8ar1k3lnlx7pbpnq0w9w";
- 
-   subPackages = [ "cmd/jx" ];
- 
+Fixes a spelling error.
+
+`environent` -> `environment`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89840
+base-commit: 2f79f25963e77677c6d29614a7022dc1d4fb39db
