@@ -1,38 +1,77 @@
-From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
+From: "cap" <cap@libre.community>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP pythonPackages.pypdftk: init at 0.4
-Date: Tue, 09 Jun 2020 16:06:00 +0000
-Message-ID: <89941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pypdftk: init at 0.4
+Date: Tue, 09 Jun 2020 16:06:01 +0000
+Message-ID: <89941.patch.995722621a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <89941@nixpkgs.nixlore.dev>
+References: <89941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89941/commits/995722621a3a227a4db10df5521d001beb251280
 X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add a python wrapper for pdftk to fill out pdf forms easily.
-
-###### Thinks I need help with
-As this is my first python package I based this one on a copy of pypdf.
-It is important to me that someone oversees this package and helps me to make it ready to merge.
-
-* I'm not sure if doCheck = !(isPy3k); is necessary
-* pdftk was inherited because pypdftk depends on it. Did I include it the right way?
-* the build time is quite long which confuses me
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89941
-base-commit: 511f062729e7f214cbc29b5bf88e7b199ffd0cda
+ .../python-modules/pypdftk/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypdftk/default.nix
+
+diff --git a/pkgs/development/python-modules/pypdftk/default.nix b/pkgs/development/python-modules/pypdftk/default.nix
+new file mode 100644
+index 000000000000..b23eef57d301
+--- /dev/null
++++ b/pkgs/development/python-modules/pypdftk/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++#, glibcLocales
++, python
++, pdftk
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "pypdftk";
++  version = "0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0kl1kyqi5d8lwzlbv8430qvzz4q2jg8nv5sakd1i1qmnkn61g5n5";
++  };
++
++  #LC_ALL = "en_US.UTF-8";
++  #buildInputs = [ glibcLocales ];
++
++  checkPhase = ''
++    ${python.interpreter} test.py
++  '';
++
++  # Tests broken on Python 3.x
++  doCheck = !(isPy3k);
++
++  meta = with stdenv.lib; {
++    description = "Python wrapper for PDFTK";
++    homepage = "https://github.com/revolunet/pypdftk";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ cap ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8a376a5abcbb..325abe046332 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5446,6 +5446,10 @@ in {
+ 
+   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+ 
++  pypdftk = callPackage ../development/python-modules/pypdftk {
++    inherit (pkgs) pdftk;
++  };
++
+   pyopengl = callPackage ../development/python-modules/pyopengl { };
+ 
+   pyopenssl = callPackage ../development/python-modules/pyopenssl { };
