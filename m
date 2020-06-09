@@ -1,33 +1,28 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/make-iso9660-image: add zstd argument
-Date: Tue, 09 Jun 2020 06:21:14 +0000
-Message-ID: <89883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/make-iso9660-image: add zstd argument
+Date: Tue, 09 Jun 2020 06:21:15 +0000
+Message-ID: <89883.patch.9d74cd30fc06@nixpkgs.nixlore.dev>
+In-Reply-To: <89883@nixpkgs.nixlore.dev>
+References: <89883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89883/commits/9d74cd30fc063315e3fc1daa02157b37d3f34e6a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes issue introduced by https://github.com/NixOS/nixpkgs/pull/85947#issuecomment-640929670
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89883
-base-commit: 944a86ed1a5412fcab302d2a35a79831d16ce9e2
+ nixos/lib/make-iso9660-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-iso9660-image.nix b/nixos/lib/make-iso9660-image.nix
+index be8ad9912db0..5fc52a5e760a 100644
+--- a/nixos/lib/make-iso9660-image.nix
++++ b/nixos/lib/make-iso9660-image.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, closureInfo, xorriso, syslinux
++{ stdenv, closureInfo, xorriso, syslinux, zstd
+ 
+ , # The file name of the resulting ISO image.
+   isoName ? "cd.iso"
