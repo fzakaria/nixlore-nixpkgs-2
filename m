@@ -1,35 +1,66 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.duecredit: init at 0.8.0
-Date: Tue, 09 Jun 2020 20:24:57 +0000
-Message-ID: <89971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rnc2rng: init at 2.6.4
+Date: Tue, 09 Jun 2020 20:24:58 +0000
+Message-ID: <89971.patch.86e8b4f928a6@nixpkgs.nixlore.dev>
+In-Reply-To: <89971@nixpkgs.nixlore.dev>
+References: <89971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89971/commits/86e8b4f928a6845e97a7a1483536eade2558d7fb
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.citeproc-py: init at 0.5.1
-python3Packages.rnc2rng: init at 2.6.4
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
- `bin/duecredit` with no arguments gives an error due to https://bugs.python.org/issue16308
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89971
-base-commit: 3d746848477b0ee2173ac3039a59a8499ef73904
+ .../python-modules/rnc2rng/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rnc2rng/default.nix
+
+diff --git a/pkgs/development/python-modules/rnc2rng/default.nix b/pkgs/development/python-modules/rnc2rng/default.nix
+new file mode 100644
+index 000000000000..8e42baf8ff74
+--- /dev/null
++++ b/pkgs/development/python-modules/rnc2rng/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++, rply
++}:
++
++buildPythonPackage rec {
++  pname = "rnc2rng";
++  version = "2.6.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1kmp3iwxxyzjsd47j2sprd47ihhkwhb3yydih3af5bbfq0ibh1w8";
++  };
++
++  propagatedBuildInputs = [ rply ];
++
++  checkPhase = "${python.interpreter} test.py";
++
++  meta = with lib; {
++    homepage = "https://github.com/djc/rnc2rng";
++    description = "Compact to regular syntax conversion library for RELAX NG schemata";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 885622b9be95..b6ce92ab5c55 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5676,6 +5676,8 @@ in {
+ 
+   Pyro5 = callPackage ../development/python-modules/pyro5 { };
+ 
++  rnc2rng = callPackage ../development/python-modules/rnc2rng { };
++
+   rope = callPackage ../development/python-modules/rope { };
+ 
+   ropper = callPackage ../development/python-modules/ropper { };
