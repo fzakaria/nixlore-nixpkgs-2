@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinnwand: 1.1.1 -> 1.1.2
-Date: Tue, 09 Jun 2020 00:04:57 +0000
-Message-ID: <89835.r426702204@nixpkgs.nixlore.dev>
-In-Reply-To: <89835@nixpkgs.nixlore.dev>
-References: <89835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgen-cli: 1.0.5 -> 1.0.6
+Date: Tue, 09 Jun 2020 00:21:08 +0000
+Message-ID: <89844.merged.1591662068@nixpkgs.nixlore.dev>
+In-Reply-To: <89844@nixpkgs.nixlore.dev>
+References: <89844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89835#pullrequestreview-426702204
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89844
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 89835 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- pinnwand
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 7f5bf01c67a21b95aeb58b61f8ed4d678bf531aa.
