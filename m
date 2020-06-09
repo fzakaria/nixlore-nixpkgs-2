@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samhza" <samhza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchexec: 1.13.0 -> 1.13.1
-Date: Tue, 09 Jun 2020 04:23:35 +0000
-Message-ID: <89877.patch.c9d5007dbca9@nixpkgs.nixlore.dev>
-In-Reply-To: <89877@nixpkgs.nixlore.dev>
-References: <89877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraria-server: 1.4.0.4 -> 1.4.0.5
+Date: Tue, 09 Jun 2020 04:33:08 +0000
+Message-ID: <89878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89877/commits/c9d5007dbca98fa680b07317683abe788d79d3fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89878
+X-GitHub-Login: samhza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/watchexec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to the latest version.
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index a737728784be..01993ebed6d2 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "watchexec";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "0b6ichf528v9mca67301ncm808mzbdi212j0b8zz72aw8dff6ph2";
-+    sha256 = "1idyr3h9dhb67xlhd5bsa7866i75w4jzjbbchq6fd9lqd488bsj7";
-   };
- 
--  cargoSha256 = "13812swawp65f4j0c0q9x5bs9s3qancw0q2awasry0pcyh7nrxrj";
-+  cargoSha256 = "14lkvfr1yz8g15ffc8j1vvy7q1nwqbkhz2y0fnskwqfzpd17f9gl";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89878
+base-commit: 9a47504fe7cff237d8ecb1c87b21b601ef03f335
