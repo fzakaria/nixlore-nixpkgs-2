@@ -1,34 +1,87 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/shell: added environment.shellFiles option
-Date: Tue, 09 Jun 2020 16:17:25 +0000
-Message-ID: <89943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/shell: added environment.shellFiles option
+Date: Tue, 09 Jun 2020 16:17:26 +0000
+Message-ID: <89943.patch.2567f48a09c8@nixpkgs.nixlore.dev>
+In-Reply-To: <89943@nixpkgs.nixlore.dev>
+References: <89943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943/commits/2567f48a09c8c429de921e3495246e72d3a5a17c
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This will allow to use standard packages to add to the init shell scripts whitout having to go lookinto said package to fing the specific file to include.However I still need https://github.com/NixOS/nixpkgs/pull/82743 to not make the module system choke on the all the attributes normal packages have.
-
-The edit on thefuck,while still improving the shell load times,is more to check that the system is working.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89943
-base-commit: 511f062729e7f214cbc29b5bf88e7b199ffd0cda
+ nixos/modules/config/shell-files.nix | 49 ++++++++++++++++++++++++++++
+ nixos/modules/module-list.nix        |  1 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 nixos/modules/config/shell-files.nix
+
+diff --git a/nixos/modules/config/shell-files.nix b/nixos/modules/config/shell-files.nix
+new file mode 100644
+index 000000000000..7821bf8f292e
+--- /dev/null
++++ b/nixos/modules/config/shell-files.nix
+@@ -0,0 +1,49 @@
++{config, lib, ...}:
++let
++  shells = [ "bash" "zsh" "fish" ];
++  phaseDesc = {
++    interactiveShellInit = "during interactive shell initialisation";
++    loginShellInit = "during login shell initialisation";
++    promptInit = "to initialise the prompt";
++    shellInit = "during shell initialisation";
++  };
++  phases = lib.attrsets.mapAttrsToList (n: v: n) phaseDesc;
++
++  inherit (lib) types mkOption mkIf mkMerge;
++  inherit (lib.lists) concatMap;
++  shPkgsFn = sh: phase: {config,...}: {
++    options."${sh}_${phase}" = mkOption {
++      description = ''
++        File to be sourced by ${sh} ${phaseDesc.${phase}}.
++      '';
++      type = with types; nullOr path;
++      default = null;
++    };
++  };
++  shPkgs = {config,...}:{
++    imports = concatMap
++      (f: map f phases)
++      (map shPkgsFn shells);
++  };
++
++  cfg = config.environment.shellFiles;
++  mkPhase =
++    sh: phase: map (mod: { "${phase}" =
++      mkIf (null != mod."${sh}_${phase}") "source ${mod."${sh}_${phase}"}";
++    }) cfg;
++  mkSh = sh: mkMerge (concatMap (mkPhase sh) phases);
++in {
++  options.environment.shellFiles = mkOption {
++    description = ''
++      Files to be sourced by various initialization shell scripts.
++    '';
++    type = with types;listOf (submodule shPkgs);
++    default = [];
++  };
++  config.programs = {
++    bash = mkSh "bash";
++    fish = mkSh "fish";
++    # TODO: integration with zplugin
++    zsh = mkSh "zsh";
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 978d33e75852..004eeab549de 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -29,6 +29,7 @@
+   ./config/qt5.nix
+   ./config/resolvconf.nix
+   ./config/shells-environment.nix
++  ./config/shell-files.nix
+   ./config/swap.nix
+   ./config/sysctl.nix
+   ./config/system-environment.nix
