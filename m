@@ -1,19 +1,17 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: 1.3.0 -> 1.3.1
-Date: Tue, 09 Jun 2020 10:02:59 +0000
-Message-ID: <89797.r426986392@nixpkgs.nixlore.dev>
-In-Reply-To: <89797@nixpkgs.nixlore.dev>
-References: <89797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-plex: 4.0.2 -> 5.0.0
+Date: Tue, 09 Jun 2020 10:03:00 +0000
+Message-ID: <89827.c641182572@nixpkgs.nixlore.dev>
+In-Reply-To: <89827@nixpkgs.nixlore.dev>
+References: <89827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89797#pullrequestreview-426986392
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89827#issuecomment-641182572
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can you reword your commit to be ibm-plex, or switch to the other PR?
 
-Client and Server works.
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Done. Sorry for the mistyping.
