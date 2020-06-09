@@ -1,36 +1,31 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flask-httpauth: 4.0.0 -> 4.1.0
-Date: Tue, 09 Jun 2020 08:50:22 +0000
-Message-ID: <89898.patch.d5e2e7cb1fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <89898@nixpkgs.nixlore.dev>
-References: <89898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.NetIPLite: init at 0.03
+Date: Tue, 09 Jun 2020 08:50:46 +0000
+Message-ID: <89899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89898/commits/d5e2e7cb1fa1fbbdad6601ad7acefc7ed7379f44
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89899
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-httpauth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds the `Net::IP::Lite` Perl module
 
-diff --git a/pkgs/development/python-modules/flask-httpauth/default.nix b/pkgs/development/python-modules/flask-httpauth/default.nix
-index d2e6cf3e47bf..49f1acd6f7de 100644
---- a/pkgs/development/python-modules/flask-httpauth/default.nix
-+++ b/pkgs/development/python-modules/flask-httpauth/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "Flask-HTTPAuth";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1z3ad8sm24xl2lazdia92br1a2nigqwaf1lfsa77j5pz6gf2xmj7";
-+    sha256 = "006hsjmiv8r9ygpzch308x00a7vnwh5w9v5r3q1lk6h3fm1qw0ly";
-   };
- 
-   propagatedBuildInputs = [ flask ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89899
+base-commit: 6fc4c561d17e2e44f6916b87d98de2a6d428eae0
