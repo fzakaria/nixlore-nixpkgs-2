@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] execline: 2.6.0.0 -> 2.6.1.0
-Date: Tue, 09 Jun 2020 22:05:43 +0000
-Message-ID: <89985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] execline: 2.6.0.0 -> 2.6.1.0
+Date: Tue, 09 Jun 2020 22:05:44 +0000
+Message-ID: <89985.patch.e38c5d3a8ed5@nixpkgs.nixlore.dev>
+In-Reply-To: <89985@nixpkgs.nixlore.dev>
+References: <89985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89985/commits/e38c5d3a8ed503523bd52a86e7b4404839230fd8
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,23 +32,22 @@ a nonexistent file, instead of failing.
 
  Enjoy,
  Bug-reports welcome.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89985
-base-commit: fb6f9a150a0908b3d92a718614ad621a6c8d0964
+ pkgs/tools/misc/execline/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
+index d3a6990a1f83..ecedd2b0b417 100644
+--- a/pkgs/tools/misc/execline/default.nix
++++ b/pkgs/tools/misc/execline/default.nix
+@@ -7,8 +7,8 @@ with skawarePackages;
+ 
+ buildPackage {
+   pname = "execline";
+-  version = "2.6.0.0";
+-  sha256 = "1m6pvawxqaqjr49456vyjyl8dnqwvr19v77sjj7dnglfijwza5al";
++  version = "2.6.1.0";
++  sha256 = "0mj565xml3hvw27finydms0s9abbbpgbr29vnr8gwi7zjzq7ck52";
+ 
+   description = "A small scripting language, to be used in place of a shell in non-interactive scripts";
+ 
