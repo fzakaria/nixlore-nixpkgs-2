@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 0.21.33 -> 0.21.36
-Date: Tue, 09 Jun 2020 01:51:24 +0000
-Message-ID: <89864.patch.dc9db8607d07@nixpkgs.nixlore.dev>
-In-Reply-To: <89864@nixpkgs.nixlore.dev>
-References: <89864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-plex: 4.0.2 -> 5.0.0
+Date: Tue, 09 Jun 2020 01:51:39 +0000
+Message-ID: <89860.c640980115@nixpkgs.nixlore.dev>
+In-Reply-To: <89860@nixpkgs.nixlore.dev>
+References: <89860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89864/commits/dc9db8607d0770ce2f7fbb773fdd9d041c4c7cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89860#issuecomment-640980115
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index e67b7244a322..b04675d64f47 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python2.withPackages(ps: with ps; [ cheetah ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "0.21.33";
-+  version = "0.21.36";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    sha256 = "0ilgjm21psfb0ix32qm560976wn84qg0y5cg7506ybwsynlmway2";
-+    sha256 = "0kssz44agvb5zxjq2i566f4xk9924372hjpj0czjckrrjvzjqvci";
-   };
- 
-   dontBuild = true;
+Duplicate of https://github.com/NixOS/nixpkgs/pull/89827.
