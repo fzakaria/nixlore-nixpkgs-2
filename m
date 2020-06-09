@@ -1,17 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sushi can't show videos
-Date: Tue, 09 Jun 2020 14:44:34 +0000
-Message-ID: <89922.c641344261@nixpkgs.nixlore.dev>
-In-Reply-To: <89922@nixpkgs.nixlore.dev>
-References: <89922@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: shared clipboard does not work
+Date: Tue, 09 Jun 2020 14:44:56 +0000
+Message-ID: <89923.c641344494@nixpkgs.nixlore.dev>
+In-Reply-To: <89923@nixpkgs.nixlore.dev>
+References: <89923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-641344261
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89923#issuecomment-641344494
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar that makes sense - it seems like I would like the bad and the ugly too.
+> @vanschelven: can you try to update the host system's VirtualBox?
 
-How about a nixpkgs configuration setting that decides which plugin sets to load, and having plugins-base include them? That should make it backwards-compatible.
+I did without success, but did not update the issue's description yet. It's updated now. (to reflect that this is still a problem for 6.0.22 r137980)
