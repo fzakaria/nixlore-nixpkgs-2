@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gitui: 0.3.0 -> 0.5.0
-Date: Tue, 09 Jun 2020 15:50:52 +0000
-Message-ID: <89938.patch.01b660d8f128@nixpkgs.nixlore.dev>
-In-Reply-To: <89938@nixpkgs.nixlore.dev>
-References: <89938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: remove asymmetric from maintainers
+Date: Tue, 09 Jun 2020 15:52:51 +0000
+Message-ID: <89939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89938/commits/01b660d8f1289d8d57f63cc2fae0d4c7d76a5bb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89939
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitui/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-index f1e466302240..d3581eef5596 100644
---- a/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.3.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rdaschf6030zprz81g7xnx57idjsq3bjhjp5d9387ha5njq0bp1";
-+    sha256 = "0z3k83nfnl765ably4naybjf614qfizzpqb40ppwljijj9nqlng1";
-   };
- 
--  cargoSha256 = "1k24xabhgwwdvslq81w6b8jnnjxbafj4s0zpcq2c4hals2xxwfy4";
-+  cargoSha256 = "11y4q56vl5dp2vdc7dc5q44l2m0mn590hfg6i134m11r8988am6y";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+Remove myself from maintainers, as I don't use the package anymore.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89939
+base-commit: 511f062729e7f214cbc29b5bf88e7b199ffd0cda
