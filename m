@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 1.6.5 -> 1.6.6
-Date: Tue, 09 Jun 2020 22:19:37 +0000
-Message-ID: <89987.patch.4abc9581ab31@nixpkgs.nixlore.dev>
-In-Reply-To: <89987@nixpkgs.nixlore.dev>
-References: <89987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] mumble: 1.3.0 -> 1.3.1
+Date: Tue, 09 Jun 2020 22:37:45 +0000
+Message-ID: <89988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89987/commits/4abc9581ab31b09ff37e81ea302b88ee243ac2dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89988
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This is a backport of #89797
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index b6b07d8d7278..b5657379c062 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -9,13 +9,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "icewm";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchFromGitHub {
-     owner  = "bbidulock";
-     repo   = "icewm";
-     rev    = version;
--    sha256 = "1glzpkpl0vl5sjn1d9jlvwd9ch16dvxvsf2n310kb0ycpfkl84vs";
-+    sha256 = "05jg2gs5cdxn2kfm2y6yrqxpza5s1zsgb52168psmzhb4nakpv42";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig perl asciidoc ];
+As mentioned by @ajs124 in https://github.com/NixOS/nixpkgs/pull/89797#issuecomment-641254121 this minor version has a couple security fixes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+mumble and murmur confirmed to work. I've never gotten mumble-overlay working, so haven't tested that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89988
+base-commit: d6c8902ca44405abf9a36ded4070fafe6de1d867
