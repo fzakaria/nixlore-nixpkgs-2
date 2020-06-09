@@ -1,31 +1,45 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.NetIPLite: init at 0.03
-Date: Tue, 09 Jun 2020 08:50:46 +0000
-Message-ID: <89899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.NetIPLite: init at 0.03
+Date: Tue, 09 Jun 2020 08:50:47 +0000
+Message-ID: <89899.patch.4e9fb76420d7@nixpkgs.nixlore.dev>
+In-Reply-To: <89899@nixpkgs.nixlore.dev>
+References: <89899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89899/commits/4e9fb76420d764ffc661afa142bc291e14128789
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `Net::IP::Lite` Perl module
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89899
-base-commit: 6fc4c561d17e2e44f6916b87d98de2a6d428eae0
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2f89e1cfd8de..8544265c32c0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13853,6 +13853,22 @@ let
+     };
+   };
+ 
++  NetIPLite = buildPerlPackage {
++    pname = "Net-IP-Lite";
++    version = "0.03";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AL/ALEXKOM/Net-IP-Lite-0.03.tar.gz";
++      sha256 = "c9916e6cfaa53be275379ce4b2a550ae176ddfab50dad43b43ed43e8267802a9";
++    };
++    buildInputs = [ TestException ];
++    meta = {
++      homepage = "https://metacpan.org/pod/Net::IP::Lite";
++      description = "Perl extension for manipulating IPv4/IPv6 addresses";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   NetIPv4Addr = buildPerlPackage {
+     pname = "Net-IPv4Addr";
+     version = "0.10";
