@@ -1,43 +1,108 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sloccount: fix locale warnings when running with non-default locale
-Date: Tue, 09 Jun 2020 07:47:00 +0000
-Message-ID: <89891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sloccount: fix locale warnings when running with non-default locale
+Date: Tue, 09 Jun 2020 07:47:01 +0000
+Message-ID: <89891.patch.6b9ca515ce06@nixpkgs.nixlore.dev>
+In-Reply-To: <89891@nixpkgs.nixlore.dev>
+References: <89891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89891/commits/6b9ca515ce06cf70b3ec24a334a2756897e88837
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When running with a irregular locale, sloccount will spew a ton of
-locale warnings.
-
-We now wrap the main sloccount script to look into `glibcLocales`.
-
-A few other minor things:
-
-1. use perlPackages.buildPerlPackage instead of having to manually patch
-   things up
-
-2. move all helper scripts into libexec so as to not pollute the global bin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89891
-base-commit: 22c98819ccdf042b30103d827d35644ed0f17831
+ .../tools/misc/sloccount/default.nix          | 58 ++++++-------------
+ 1 file changed, 19 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/sloccount/default.nix b/pkgs/development/tools/misc/sloccount/default.nix
+index b2b83aa79b16..fe61f755fb85 100644
+--- a/pkgs/development/tools/misc/sloccount/default.nix
++++ b/pkgs/development/tools/misc/sloccount/default.nix
+@@ -1,54 +1,37 @@
+-{ fetchurl, stdenv, perl, makeWrapper }:
++{ stdenv, fetchurl, perlPackages, coreutils, flex, glibcLocales, makeWrapper }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "sloccount-2.26";
++perlPackages.buildPerlPackage rec {
++  pname = "sloccount";
++  version = "2.26";
+ 
+   src = fetchurl {
+-    url = "https://www.dwheeler.com/sloccount/${name}.tar.gz";
++    url = "https://www.dwheeler.com/sloccount/${pname}-${version}.tar.gz";
+     sha256 = "0ayiwfjdh1946asah861ah9269s5xkc8p5fv1wnxs9znyaxs4zzs";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ perl ];
++  # needed for the standard buildPerlPackage builder
++  postPatch = "touch Makefile.PL";
+ 
+-  # Make sure the Flex-generated files are newer than the `.l' files, so that
+-  # Flex isn't needed to recompile them.
+-  patchPhase = ''
+-    for file in *
+-    do
+-      if grep -q /usr/bin/perl "$file"
+-      then
+-          echo "patching \`$file'..."
+-          substituteInPlace "$file" --replace \
+-            "/usr/bin/perl" "${perl}/bin/perl"
+-      fi
+-    done
++  nativeBuildInputs = [ flex makeWrapper ];
+ 
+-    for file in *.l
+-    do
+-      touch "$(echo $file | sed -es'/\.l$/.c/g')"
+-    done
+-  '';
++  outputs = [ "out" ];
+ 
+   makeFlags = [ "PREFIX=$(out)" "CC=cc" ];
+ 
+-  doCheck = true;
+   checkPhase = ''HOME="$TMPDIR" PATH="$PWD:$PATH" make test'';
+ 
+-  preInstall = ''
+-    mkdir -p "$out/bin"
+-    mkdir -p "$out/share/man/man1"
+-    mkdir -p "$out/share/doc"
+-  '';
++  preInstall = "mkdir -p $out/bin";
+ 
++  # coreutils is needed for wc and md5sum
+   postInstall = ''
+-    for w in "$out/bin"/*; do
+-      isScript "$w" || continue
+-      wrapProgram "$w" --prefix PATH : "$out/bin"
+-    done
+-    '';
++    mv $out/bin $out/libexec
+ 
+-  meta = {
++    makeWrapper $out/libexec/sloccount $out/bin/sloccount \
++      --prefix PATH : $out/libexec:${stdenv.lib.makeBinPath [ coreutils ]} \
++      --set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive
++  '';
++
++  meta = with stdenv.lib; {
+     description = "Set of tools for counting physical Source Lines of Code (SLOC)";
+ 
+     longDescription = ''
+@@ -62,11 +45,8 @@ stdenv.mkDerivation rec {
+       the Perl CPAN library using this tool suite.
+     '';
+ 
+-    license = stdenv.lib.licenses.gpl2Plus;
+-
+     homepage = "https://www.dwheeler.com/sloccount/";
+-
++    license = licenses.gpl2Plus;
+     maintainers = [ ];
+-    platforms = stdenv.lib.platforms.all;
+   };
+ }
