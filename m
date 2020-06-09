@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: 2020-04-16 -> 2020-06-01
-Date: Tue, 09 Jun 2020 09:19:48 +0000
-Message-ID: <89297.merged.1591694388@nixpkgs.nixlore.dev>
-In-Reply-To: <89297@nixpkgs.nixlore.dev>
-References: <89297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] firmwareLinuxNonfree: 2020-01-22 -> 2020-05-19
+Date: Tue, 09 Jun 2020 09:46:36 +0000
+Message-ID: <89311.c641173200@nixpkgs.nixlore.dev>
+In-Reply-To: <89311@nixpkgs.nixlore.dev>
+References: <89311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89297
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89311#issuecomment-641173200
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51e8a82f1e8a6790d940fee17d810007b85b206f.
+@jsravn I don't have permissions to do so, unfortunately
