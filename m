@@ -1,40 +1,35 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] virtualgl*: Fix missing library
-Date: Tue, 09 Jun 2020 14:47:25 +0000
-Message-ID: <89929.patch.6425fa659bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fltrator: Use fltk-minimal
+Date: Tue, 09 Jun 2020 14:47:26 +0000
+Message-ID: <89929.patch.b4c52472a47d@nixpkgs.nixlore.dev>
 In-Reply-To: <89929@nixpkgs.nixlore.dev>
 References: <89929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89929/commits/6425fa659bc153825df60b6065041f5ee8784268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89929/commits/b4c52472a47d25104ed170aa3a37a097fdcfc70a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FLTK doesn't dictate linking against libXi, so virtualgl should declare that
-its own buildInputs.
+Alternative would be to patch in the flags required for cairo, but this is
+easier and more in-tune with the project.
 ---
- pkgs/tools/X11/virtualgl/lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/virtualgl/lib.nix b/pkgs/tools/X11/virtualgl/lib.nix
-index 362a86fff37c..5974b2bd3d56 100644
---- a/pkgs/tools/X11/virtualgl/lib.nix
-+++ b/pkgs/tools/X11/virtualgl/lib.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, cmake
--, libGL, libGLU, libX11, libXv, libXtst, libjpeg_turbo, fltk
-+, libGL, libGLU, libXv, libXtst, libXi, libjpeg_turbo, fltk
- , xorg
- , opencl-headers, opencl-clhpp, ocl-icd
- }:
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdb5861ae1a7..558c075f66a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28739,7 +28739,9 @@ in
  
-   buildInputs = [ libjpeg_turbo libGL libGLU fltk
--    libX11 libXv libXtst xorg.xcbutilkeysyms
-+    libXv libXtst libXi xorg.xcbutilkeysyms
-     opencl-headers opencl-clhpp ocl-icd
-   ];
+   exult = callPackage ../games/exult { };
+ 
+-  fltrator = callPackage ../games/fltrator { };
++  fltrator = callPackage ../games/fltrator {
++    fltk = fltk-minimal;
++  };
+ 
+   factorio = callPackage ../games/factorio { releaseType = "alpha"; };
  
