@@ -1,63 +1,58 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python2Packages.nixpart0/multipath_tools: patch for glibc >= 2.28
-Date: Tue, 09 Jun 2020 16:59:32 +0000
-Message-ID: <89948.patch.eb696ef67271@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python2Packages.nixpart0/parted: patch for glibc >= 2.28
+Date: Tue, 09 Jun 2020 16:59:33 +0000
+Message-ID: <89948.patch.64f4073f8d06@nixpkgs.nixlore.dev>
 In-Reply-To: <89948@nixpkgs.nixlore.dev>
 References: <89948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89948/commits/eb696ef672716567c8e1c22675ac4b53352e8dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89948/commits/64f4073f8d068fe0f226287c2c1045e08e3e7333
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/nixpart/0.4/default.nix     |  2 +-
- .../filesystems/nixpart/0.4/multipath-tools.nix    | 14 +++++++++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/nixpart/0.4/default.nix |  2 +-
+ pkgs/tools/filesystems/nixpart/0.4/parted.nix  | 11 ++++++++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/nixpart/0.4/default.nix b/pkgs/tools/filesystems/nixpart/0.4/default.nix
-index ce1b4455117d..6512c21a8610 100644
+index 6512c21a8610..1f672701d382 100644
 --- a/pkgs/tools/filesystems/nixpart/0.4/default.nix
 +++ b/pkgs/tools/filesystems/nixpart/0.4/default.nix
-@@ -32,7 +32,7 @@ let
- 
-   multipath_tools = import ./multipath-tools.nix {
-     inherit stdenv fetchurl lvm2;
--    inherit (pkgs) readline systemd libaio gzip;
-+    inherit (pkgs) fetchpatch readline systemd libaio gzip;
-   };
+@@ -37,7 +37,7 @@ let
  
    parted = import ./parted.nix {
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
-index b3b18579334f..14f179386cfa 100644
---- a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
-+++ b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
-@@ -1,6 +1,6 @@
- # FIXME: unify with pkgs/os-specific/linux/multipath-tools/default.nix.
+     inherit stdenv fetchurl;
+-    inherit (pkgs) utillinux readline libuuid gettext check lvm2;
++    inherit (pkgs) fetchpatch utillinux readline libuuid gettext check lvm2;
+   };
  
--{ stdenv, fetchurl, lvm2, libaio, gzip, readline, systemd }:
-+{ stdenv, fetchurl, fetchpatch, lvm2, libaio, gzip, readline, systemd }:
+   pyblock = import ./pyblock.nix {
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/parted.nix b/pkgs/tools/filesystems/nixpart/0.4/parted.nix
+index 2a0ffe326dcb..16f3a57ea147 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/parted.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/parted.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lvm2, libuuid, gettext, readline
++{ stdenv, fetchurl, fetchpatch, lvm2, libuuid, gettext, readline
+ , utillinux, check, enableStatic ? false }:
  
  stdenv.mkDerivation rec {
-   name = "multipath-tools-0.4.9";
-@@ -10,6 +10,18 @@ stdenv.mkDerivation rec {
-     sha256 = "04n7kazp1zrlqfza32phmqla0xkcq4zwn176qff5ida4a60whi4d";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "05fa4m1bky9d13hqv91jlnngzlyn7y4rnnyq6d86w0dg3vww372y";
    };
  
 +  patches = [
 +    # Fix build with glibc >= 2.28
 +    # https://github.com/NixOS/nixpkgs/issues/86403
 +    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-fs/multipath-tools/files/multipath-tools-0.6.4-sysmacros.patch?id=eb22b954c177b5c1e2b6ed5c7cdd02f40f40d757";
-+      sha256 = "1an0cgmz7g03c4qjimhpm9fcf2iswws18lwqxi688k87qm3xb5qd";
-+      excludes = [
-+        "libmultipath/util.c"
-+      ];
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-block/parted/files/parted-3.2-sysmacros.patch?id=8e2414f551c14166f259f9a25a594aec7a5b9ea0";
++      sha256 = "0fdgifjbri7n28hv74zksac05gw72p2czzvyar0jp62b9dnql3mp";
 +    })
 +  ];
 +
-   sourceRoot = ".";
- 
-   buildInputs = [ lvm2 libaio readline gzip ];
+   buildInputs = [ libuuid ]
+     ++ stdenv.lib.optional (readline != null) readline
+     ++ stdenv.lib.optional (gettext != null) gettext
