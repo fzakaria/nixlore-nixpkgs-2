@@ -1,53 +1,30 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] execline: 2.6.0.0 -> 2.6.1.0
-Date: Tue, 09 Jun 2020 22:05:44 +0000
-Message-ID: <89985.patch.e38c5d3a8ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <89985@nixpkgs.nixlore.dev>
-References: <89985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Generated factorio mods
+Date: Tue, 09 Jun 2020 22:11:42 +0000
+Message-ID: <89799.c641608839@nixpkgs.nixlore.dev>
+In-Reply-To: <89799@nixpkgs.nixlore.dev>
+References: <89799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89985/commits/e38c5d3a8ed503523bd52a86e7b4404839230fd8
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89799#issuecomment-641608839
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Hello,
+I think I committed 80% of the important stuff to that mods.nix and functions.nix that are in the master branch of nixpkgs. Anything beyond that was a tangled mess, which is part of the reason I abandoned the effort.
 
- execline-2.6.1.0 is out.
+I maybe asked for sha256, but didn't follow up on it. If you post in the right forum it should get the lead dev's attention, they are pretty good at watching for requests.
 
- This version features a more expressive format for the envfile binary.
-Most of the files that are suitable for a systemd EnvironmentFile=
-directive are now parsable with envfile: double quotes are supported,
-backslashed newlines are supported, a few C escape sequences are
-supported (including octal and hexadecimal). So it is now possible to
-read most existing /etc/default configuration files without spawning a
-shell.
+I think the best solution is to provide users with the means to turn the JSON they can fetch with their credentials into a mods.nix that they can pull form, e.g. run `nix-shell -p factorio --run 'factorio-build-modlist > /home/user/mods.nix`, then in their configuration.nix: `services.factorio.mods = with (import /home/user/mods.nix); [ modName-1.2 othermod-2.0 modWhoseVersionIWantTheNewestOf ];`
 
- Additionally, envfile now comes with a -I option that makes it ignore
-a nonexistent file, instead of failing.
 
- git://git.skarnet.org/execline
- https://skarnet.org/software/execline/
+### ( What follows is historical stuff I typed out that doesn't really matter anymore )
 
- Enjoy,
- Bug-reports welcome.
----
- pkgs/tools/misc/execline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sha256 was a bit of a stopper to me, because the way I saw it was that I would have to mirror & sha256-hash has the entire set of mods, then furnish a binary nix cache to the end users. Maybe I was naive, or maybe hashes were completely absent from the json, but I suppose you could use whichever hashing algorithm they have now, if you can adapt the verification function.
 
-diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
-index d3a6990a1f83..ecedd2b0b417 100644
---- a/pkgs/tools/misc/execline/default.nix
-+++ b/pkgs/tools/misc/execline/default.nix
-@@ -7,8 +7,8 @@ with skawarePackages;
- 
- buildPackage {
-   pname = "execline";
--  version = "2.6.0.0";
--  sha256 = "1m6pvawxqaqjr49456vyjyl8dnqwvr19v77sjj7dnglfijwza5al";
-+  version = "2.6.1.0";
-+  sha256 = "0mj565xml3hvw27finydms0s9abbbpgbr29vnr8gwi7zjzq7ck52";
- 
-   description = "A small scripting language, to be used in place of a shell in non-interactive scripts";
- 
+The other aspect is that rather than ship the mod.zip files I was creating derivations that may have involved unpacking them; I don't quite recall my reasoning on that. Maybe something to do with running the binary nix cache and having the sha256 hashes known.
+
+As far as legal mirroring goes, my plan was to make a nixos module so that anyone could enable a service and have their own mirror, using their credentials. Whether they choose to disseminate that URL to friends or the public is out of our hands, but ought to be discouraged. Again though, running a mirror is far less than ideal.
+
+I also had plans to parse the dependency format that the factorio mods uses to pull the proper versions as dependencies too. Simply using the HEAD of each is probably fine, in most cases.
