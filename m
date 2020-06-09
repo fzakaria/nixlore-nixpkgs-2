@@ -1,40 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibm-plex: 4.0.2 -> 5.0.0
-Date: Tue, 09 Jun 2020 00:42:12 +0000
-Message-ID: <89860.patch.102715dd2ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <89860@nixpkgs.nixlore.dev>
-References: <89860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-dependency: 0.4.0 -> 0.5.1
+Date: Tue, 09 Jun 2020 00:49:40 +0000
+Message-ID: <89790.merged.1591663780@nixpkgs.nixlore.dev>
+In-Reply-To: <89790@nixpkgs.nixlore.dev>
+References: <89790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89860/commits/102715dd2ce11ff354eb44f7a1419ce3b4b61172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89790
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/ibm-plex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/ibm-plex/default.nix b/pkgs/data/fonts/ibm-plex/default.nix
-index 3e507047166c..df32fe423c3b 100644
---- a/pkgs/data/fonts/ibm-plex/default.nix
-+++ b/pkgs/data/fonts/ibm-plex/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "4.0.2";
-+  version = "5.0.0";
- in fetchzip {
-   name = "ibm-plex-${version}";
-   url = "https://github.com/IBM/plex/releases/download/v${version}/OpenType.zip";
-@@ -9,7 +9,7 @@ in fetchzip {
-     mkdir -p $out/share/fonts
-     unzip -j $downloadedFile "OpenType/*/*.otf" -d $out/share/fonts/opentype
-   '';
--  sha256 = "1v00y1l9sjcv9w8d3115w1vv1b7bgwbrv4d3zv68galk8wz8px1x";
-+  sha256 = "1m8a9p0bryrj05v7sg9kqvyp0ddhgdwd0zjbn0i4l296cj5s2k97";
- 
-   meta = with lib; {
-     description = "IBM Plex Typeface";
+Merged into master as 482a82b06248119fa3c19f36c55cae8ffbca099f.
