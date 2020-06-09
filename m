@@ -1,55 +1,34 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python2Packages.nixpart0/pyblock: patch for glibc >= 2.28
-Date: Tue, 09 Jun 2020 16:59:34 +0000
-Message-ID: <89948.patch.912e1e87c050@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python2Packages.nixpart0/multipath_tools: fixup path to internal libraries
+Date: Tue, 09 Jun 2020 16:59:35 +0000
+Message-ID: <89948.patch.05f1bcce4949@nixpkgs.nixlore.dev>
 In-Reply-To: <89948@nixpkgs.nixlore.dev>
 References: <89948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89948/commits/912e1e87c0509d6f75acb33a9c21423eb6bffba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89948/commits/05f1bcce4949fe2a6fc9472051f39a002cbab133
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nixpart/0.4/pyblock-sysmacros.h.patch            | 12 ++++++++++++
- pkgs/tools/filesystems/nixpart/0.4/pyblock.nix       |  6 ++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/tools/filesystems/nixpart/0.4/pyblock-sysmacros.h.patch
+ pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/pyblock-sysmacros.h.patch b/pkgs/tools/filesystems/nixpart/0.4/pyblock-sysmacros.h.patch
-new file mode 100644
-index 000000000000..b8ab7bd53b2b
---- /dev/null
-+++ b/pkgs/tools/filesystems/nixpart/0.4/pyblock-sysmacros.h.patch
-@@ -0,0 +1,12 @@
-+diff --git a/dm.c b/dm.c
-+index 5daa0e5..d5b84c8 100644
-+--- a/dm.c
-++++ b/dm.c
-+@@ -19,6 +19,7 @@
-+ #define _GNU_SOURCE
-+ #include <sys/stat.h>
-+ #include <sys/types.h>
-++#include <sys/sysmacros.h>
-+ #include <unistd.h>
-+ #include <fcntl.h>
-+ #include <stdarg.h>
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/pyblock.nix b/pkgs/tools/filesystems/nixpart/0.4/pyblock.nix
-index 2abab9057376..f087edd853d7 100644
---- a/pkgs/tools/filesystems/nixpart/0.4/pyblock.nix
-+++ b/pkgs/tools/filesystems/nixpart/0.4/pyblock.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
-     sha256 = "f6cef88969300a6564498557eeea1d8da58acceae238077852ff261a2cb1d815";
-   };
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
+index 14f179386cfa..ffed57e6345e 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
+@@ -38,6 +38,11 @@ stdenv.mkDerivation rec {
  
-+  patches = [
-+    # Fix build with glibc >= 2.28
-+    # https://github.com/NixOS/nixpkgs/issues/86403
-+    ./pyblock-sysmacros.h.patch
-+  ];
+       substituteInPlace libmultipath/defaults.h --replace /lib/udev/scsi_id ${systemd.lib}/lib/udev/scsi_id
+       substituteInPlace libmultipath/hwtable.c --replace /lib/udev/scsi_id ${systemd.lib}/lib/udev/scsi_id
 +
-   postPatch = ''
-     sed -i -e 's|/usr/include/python|${python}/include/python|' \
-            -e 's/-Werror *//' -e 's|/usr/|'"$out"'/|' Makefile
++      sed -i -re '
++         s,^( *#define +DEFAULT_MULTIPATHDIR\>).*,\1 "'"$out/lib/multipath"'",
++      ' libmultipath/defaults.h
++
+     '';
+ 
+   meta = {
