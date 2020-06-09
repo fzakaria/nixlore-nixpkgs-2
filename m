@@ -1,17 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_5_7: init at 5.7.1
-Date: Tue, 09 Jun 2020 12:17:44 +0000
-Message-ID: <89820.r427080065@nixpkgs.nixlore.dev>
-In-Reply-To: <89820@nixpkgs.nixlore.dev>
-References: <89820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: 1.3.0 -> 1.3.1
+Date: Tue, 09 Jun 2020 12:23:58 +0000
+Message-ID: <89797.c641254121@nixpkgs.nixlore.dev>
+In-Reply-To: <89797@nixpkgs.nixlore.dev>
+References: <89797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89820#pullrequestreview-427080065
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89797#issuecomment-641254121
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+This should probably be backported, seeing as it contains at least two security fixes: https://github.com/mumble-voip/mumble/pull/4032 and https://github.com/mumble-voip/mumble/pull/4227
