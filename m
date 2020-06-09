@@ -1,30 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytalk: init at 3.3.0
-Date: Tue, 09 Jun 2020 17:56:54 +0000
-Message-ID: <89857.rc437615727@nixpkgs.nixlore.dev>
-In-Reply-To: <89857.patch.1d474cb58061@nixpkgs.nixlore.dev>
-References: <89857@nixpkgs.nixlore.dev> <89857.patch.1d474cb58061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.6.13 -> 3.6.14
+Date: Tue, 09 Jun 2020 17:57:33 +0000
+Message-ID: <89884.c641477630@nixpkgs.nixlore.dev>
+In-Reply-To: <89884@nixpkgs.nixlore.dev>
+References: <89884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89857#discussion_r437615727
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89884#issuecomment-641477630
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ytalk/default.nix b/pkgs/applications/networking/instant-messengers/ytalk/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    url = "ftp://ftp.ourproject.org/pub/ytalk/${name}.tar.gz";
-> +    sha256 = "1d3jhnj8rgzxyxjwfa22vh45qwzjvxw1qh8fz6b7nfkj3zvk9jvf";
-> +  };
-> +
-> +  buildInputs = [ ncurses ];
-> +
-> +  meta = {
-> +    homepage    = http://ytalk.ourproject.org;
-
-```suggestion
-    homepage = "http://ytalk.ourproject.org";
-```
-URLs should be quoted as per https://github.com/NixOS/rfcs/pull/45
+@vcunat Thanks for handling the backport (I had opened this just before going to bed... lol).
