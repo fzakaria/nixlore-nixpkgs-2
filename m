@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
-Date: Tue, 09 Jun 2020 00:38:00 +0000
-Message-ID: <89545.rc437074113@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2020 03:51:04 +0000
+Message-ID: <89545.rc437122539@nixpkgs.nixlore.dev>
 In-Reply-To: <89545.rc437046606@nixpkgs.nixlore.dev>
 References: <89545@nixpkgs.nixlore.dev> <89545.rc437046606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r437074113
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r437122539
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ boost lv2 qt4 which ];
 > +  propagatedBuildInputs = [ boost lv2_1_16 qt4 which ];
 
-What about https://github.com/grame-cncm/faust/commit/7bad68bb6a61cd120f35ab4dfe65fba486733ea1?
+I missed that, thanks!
+
+Since we where on unstable already for different reasons, I just updated to the latest commit. For good measure, I updated te llvm version that is used.
