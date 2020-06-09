@@ -1,33 +1,46 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnscrypt-proxy2: 2.0.42 -> 2.0.43
-Date: Tue, 09 Jun 2020 10:32:17 +0000
-Message-ID: <89908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnscrypt-proxy2: 2.0.42 -> 2.0.43
+Date: Tue, 09 Jun 2020 10:32:18 +0000
+Message-ID: <89908.patch.ee092d086f41@nixpkgs.nixlore.dev>
+In-Reply-To: <89908@nixpkgs.nixlore.dev>
+References: <89908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89908/commits/ee092d086f4162f48e636603278d5fc9079ce819
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/DNSCrypt/dnscrypt-proxy/blob/2.0.43/ChangeLog#L1
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89908
-base-commit: 38de173440d5bdf3ff35e9587c6176da94c2b758
+ pkgs/tools/networking/dnscrypt-proxy2/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnscrypt-proxy2/default.nix b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
+index 7f16d9478f3f..508d9ecd0f30 100644
+--- a/pkgs/tools/networking/dnscrypt-proxy2/default.nix
++++ b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "dnscrypt-proxy2";
+-  version = "2.0.42";
++  version = "2.0.43";
+ 
+-  goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
++  vendorSha256 = null;
+ 
+   src = fetchFromGitHub {
+-    owner = "jedisct1";
++    owner = "DNSCrypt";
+     repo = "dnscrypt-proxy";
+     rev = version;
+-    sha256 = "1v4n0pkwcilxm4mnj4fsd4gf8pficjj40jnmfkiwl7ngznjxwkyw";
++    sha256 = "1c12y8h7dww72a3agb74vr5fzxzy6k8394rdbgz9knk82fdwah1c";
+   };
+ 
+   meta = with stdenv.lib; {
