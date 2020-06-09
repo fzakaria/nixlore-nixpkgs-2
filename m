@@ -1,34 +1,31 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/make-iso9660: fix zstd input
-Date: Tue, 09 Jun 2020 09:41:50 +0000
-Message-ID: <89903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/make-iso9660: fix zstd input
+Date: Tue, 09 Jun 2020 09:41:51 +0000
+Message-ID: <89903.patch.f73436b37481@nixpkgs.nixlore.dev>
+In-Reply-To: <89903@nixpkgs.nixlore.dev>
+References: <89903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89903/commits/f73436b3748183377e4e18810cc552408c1c338f
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-hydra fails on nixos iso
-
-
-###### Things done
-fix nixos iso
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89903
-base-commit: 51e8a82f1e8a6790d940fee17d810007b85b206f
+ nixos/lib/make-iso9660-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-iso9660-image.nix b/nixos/lib/make-iso9660-image.nix
+index be8ad9912db0..12a6cf649966 100644
+--- a/nixos/lib/make-iso9660-image.nix
++++ b/nixos/lib/make-iso9660-image.nix
+@@ -35,7 +35,7 @@
+   isohybridMbrImage ? ""
+ 
+ , # Whether to compress the resulting ISO image with zstd.
+-  compressImage ? false
++  compressImage ? false, zstd
+ 
+ , # The volume ID.
+   volumeID ? ""
