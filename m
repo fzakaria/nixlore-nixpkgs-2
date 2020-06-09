@@ -1,15 +1,21 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php --ini has unexpected output when built with xml extension
-Date: Tue, 09 Jun 2020 19:26:48 +0000
-Message-ID: <89913.c641522765@nixpkgs.nixlore.dev>
-In-Reply-To: <89913@nixpkgs.nixlore.dev>
-References: <89913@nixpkgs.nixlore.dev>
+Subject: Re: Silent runtime error due to not finding LLVMPolly.so
+Date: Tue, 09 Jun 2020 19:30:36 +0000
+Message-ID: <89954.c641524580@nixpkgs.nixlore.dev>
+In-Reply-To: <89954@nixpkgs.nixlore.dev>
+References: <89954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913#issuecomment-641522765
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89954#issuecomment-641524580
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Well, mainly because it doesn't really have a way of knowing what extensions are built into PHP right now - we would need to expose that from the PHP derivation somehow, but it's probably not worth the effort, since this only is a warning and can be easily solved by disabling the `xml` extension until we can build PHP without it.
+Yes, `OCL_ICD_VENDORS` is the way to go, as explained in the [documentation](https://github.com/pocl/pocl/blob/master/doc/sphinx/source/using.rst). You'll also need to build with `-DENABLE_LLVM=1 -DENABLE_HOST_CPU_DEVICES=1`, SLEEF is then on by default IIRC.
+
+When you have it built, set `POCL_DEVICES=basic` to enable the CPU as a compute device.
+
+I used to import things like llvmPackages.libstdcxxClang since I was getting some build errors without them. Seems that is not necessary anymore with clang_10 and llvm_10, nice. 
+
+Anyhow even with the environment set up like yours I still get `build/lib/CL/libpocl.so.2.5.0: error: symbol lookup error: undefined symbol: _Z18getPollyPluginInfov (fatal)` when running clinfo with `LD_DEBUG=libs`.
