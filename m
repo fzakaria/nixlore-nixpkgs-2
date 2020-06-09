@@ -1,52 +1,47 @@
 From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] direnv: compatibility with environment.shellFiles
-Date: Tue, 09 Jun 2020 16:17:31 +0000
-Message-ID: <89943.patch.87914f28ce25@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] fasd: compatibility with environment.shellFiles
+Date: Tue, 09 Jun 2020 16:17:32 +0000
+Message-ID: <89943.patch.697088684d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <89943@nixpkgs.nixlore.dev>
 References: <89943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943/commits/87914f28ce251887e4a725ade23f98159bf1f661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943/commits/697088684d6bf18bb0fe9df054d4dcf5c7de1cf3
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/direnv/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/fasd/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-index 47668986a460..855720fef85b 100644
---- a/pkgs/tools/misc/direnv/default.nix
-+++ b/pkgs/tools/misc/direnv/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchFromGitHub, buildGoModule, bash }:
--
--buildGoModule rec {
+diff --git a/pkgs/tools/misc/fasd/default.nix b/pkgs/tools/misc/fasd/default.nix
+index 6c2cbd257442..03bdbf3c9b94 100644
+--- a/pkgs/tools/misc/fasd/default.nix
++++ b/pkgs/tools/misc/fasd/default.nix
+@@ -1,6 +1,8 @@
+ { stdenv, fetchFromGitHub } :
+ 
+-stdenv.mkDerivation rec {
 +let
 +  shells = [ "bash" "fish" "zsh" ];
-+in buildGoModule rec {
-   pname = "direnv";
-   version = "2.21.3";
++in stdenv.mkDerivation rec {
+   pname = "fasd";
+   name = "${pname}-unstable-2016-08-11";
  
-@@ -23,10 +24,18 @@ buildGoModule rec {
-     make BASH_PATH=$BASH_PATH
-   '';
+@@ -11,8 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0i22qmhq3indpvwbxz7c472rdyp8grag55x7iyjz8gmyn8gxjc11";
+   };
  
 +  outputs = [ "out" ]
 +    ++ map (sh:"${sh}_interactiveShellInit") shells;
 +
    installPhase = ''
-     make install DESTDIR=$out
-     mkdir -p $out/share/fish/vendor_conf.d
--    echo "eval ($out/bin/direnv hook fish)" > $out/share/fish/vendor_conf.d/direnv.fish
-+
+     PREFIX=$out make install
 +    ${stdenv.lib.concatMapStrings (sh: ''
-+      $out/bin/direnv hook ${sh} > $${sh}_interactiveShellInit
++      ln $out/bin/fasd $${sh}_interactiveShellInit
 +    '') shells}
-+
-+    ln -s $fish_interactiveShellInit $out/share/fish/vendor_conf.d/direnv.fish
    '';
  
-   meta = with stdenv.lib; {
+   meta = {
