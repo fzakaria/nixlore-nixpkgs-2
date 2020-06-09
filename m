@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-initial-setup: 3.36.2 -> 3.36.3
-Date: Tue, 09 Jun 2020 20:51:54 +0000
-Message-ID: <89975.patch.5a57efe9e4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <89975@nixpkgs.nixlore.dev>
-References: <89975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lattice-diamond: add libusb-compat-0_1 dependency
+Date: Tue, 09 Jun 2020 20:57:19 +0000
+Message-ID: <89976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89975/commits/5a57efe9e4f40fe44dad6c2d8c809b29fd787ee7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89976
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Lattice Diamond won't be able to produce a PROM file
+without libusb 0.1 so one has to be supplied.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-index fb801ca19a61..ff7463b940ec 100644
---- a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-@@ -36,11 +36,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-initial-setup";
--  version = "3.36.2";
-+  version = "3.36.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0mjp2j4smikmr4fa0y8wrw2srlfjahiixzphz3dmc30hx8df92sg";
-+    sha256 = "11f2yj8q844gks3jkfbi4ap448snz1wjflqbq4y2kk12r3w37afq";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+Can't use Lattice Diamond productively without this change.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89976
+base-commit: 168846fa8ec3a4649aefdc7cea9b7a65e5270ece
