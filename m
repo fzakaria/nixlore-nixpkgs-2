@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.19.0 -> 0.21.0
-Date: Tue, 09 Jun 2020 12:04:27 +0000
-Message-ID: <89916.patch.d8291bb1f89c@nixpkgs.nixlore.dev>
-In-Reply-To: <89916@nixpkgs.nixlore.dev>
-References: <89916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: fix build dependency on SDL2
+Date: Tue, 09 Jun 2020 12:11:02 +0000
+Message-ID: <89843.c641248234@nixpkgs.nixlore.dev>
+In-Reply-To: <89843@nixpkgs.nixlore.dev>
+References: <89843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89916/commits/d8291bb1f89c92c3f95c0cad3253183fc084a880
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89843#issuecomment-641248234
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm not a C/C++ developer, so it's a bit hard for me to know. There is a notion of dynamic SDL2 [here](https://github.com/diasurgical/devilutionX/blob/master/CMake/FindSDL2.cmake#L7), but only for windows AFAIK.
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 18fb37aa41c0..4fce86557372 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.19.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "0xlr7hsncih4nzydi6sphp7j7k82cbhmi7jb0sd954i8kzl3sc1q";
-+    sha256 = "0pfjv5m1fly7n9hmxy8bnpblfh5rzbjkiav3dczy4hkmq226gjsa";
-   };
- 
--  vendorSha256 = "14d9hl01z7ixp1wa8kp1zs0z1p3pvz6hkp49z582nqllpb2xjmkx";
-+  vendorSha256 = "09c3a5g27aqmy4ml42c6zwzrv8yas7i04w3j9jbvp90npwvc62cz";
- 
-   subPackages = [ "cmd/eksctl" ];
- 
+I just managed to make it work with some local upstream changes in their `CMakeLists.txt`. I'll create an upstream PR and see what happens. 
+
+I'm closing this PR for now. Thank you @aanderse for your help!
