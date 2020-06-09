@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sushi can't show videos
-Date: Tue, 09 Jun 2020 13:21:55 +0000
-Message-ID: <89922.c641293602@nixpkgs.nixlore.dev>
-In-Reply-To: <89922@nixpkgs.nixlore.dev>
-References: <89922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: add settings option to supersede configFile
+Date: Tue, 09 Jun 2020 13:22:38 +0000
+Message-ID: <89781.rc437412281@nixpkgs.nixlore.dev>
+In-Reply-To: <89781.patch.f1a4b100fd19@nixpkgs.nixlore.dev>
+References: <89781@nixpkgs.nixlore.dev> <89781.patch.f1a4b100fd19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-641293602
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89781#discussion_r437412281
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4f9e07deb2645999257a5de7cc15e15c1d4a8744/pkgs/desktops/gnome-3/core/sushi/default.nix#L58-L60
+> diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
+> @@ -4,18 +4,58 @@ with lib;
+> [...]
+> -  };
+> +  meta.maintainers = with maintainers; [ mdlayher ];
+>  
+>    options.services.corerad = {
+>      enable = mkEnableOption "CoreRAD IPv6 NDP RA daemon";
+>  
+> +    settings = mkOption {
+> +      default = null;
 
-Would need to add `bad` here, I think.
+Then you can remove the default here too, which means it will ask people to set a `settings` value.
