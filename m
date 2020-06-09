@@ -1,54 +1,56 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python does not build on macOS with current staging
-Date: Tue, 09 Jun 2020 11:32:03 +0000
-Message-ID: <89912@nixpkgs.nixlore.dev>
+Subject: php --ini has unexpected output when built with xml extension
+Date: Tue, 09 Jun 2020 11:33:00 +0000
+Message-ID: <89913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89912
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-#84072 seems to have broken the build for python3Minimal on macOS. The error is:
+A clear and concise description of what the bug is.
 
-```bash
-$ clang -L/nix/store/53kj31vsfqa4j8p1dz2y6n85sn5dbn3d-zlib-1.2.11/lib -L/nix/store/i36f95v4mjdx7bll0kzhl5mwqk49cj1m-bzip2-1.0.6.0.1/lib -L/nix/store/xv5zvirmalz6x7fx2h3axzkqxfpxicb6-expat-2.2.8/lib -L/nix/store/my4hsdi9hhp6lgh90vf6v8rsqmwaqwh5-xz-5.2.5/lib -L/nix/store/ppm2qmsxip74vxzrdvwg14f66ar9hzv9-libffi-3.3/lib -L/nix/store/53kj31vsfqa4j8p1dz2y6n85sn5dbn3d-zlib-1.2.11/lib -L/nix/store/i36f95v4mjdx7bll0kzhl5mwqk49cj1m-bzip2-1.0.6.0.1/lib -L/nix/store/xv5zvirmalz6x7fx2h3axzkqxfpxicb6-expat-2.2.8/lib -L/nix/store/my4hsdi9hhp6lgh90vf6v8rsqmwaqwh5-xz-5.2.5/lib -L/nix/store/ppm2qmsxip74vxzrdvwg14f66ar9hzv9-libffi-3.3/lib   -Wl,-stack_size,1000000  -framework CoreFoundation -o Programs/_testembed Programs/_testembed.o -L. -lpython3.8 -lintl -ldl    -framework CoreFoundation    
-ld: warning: ld: warning: object file (/nix/store/0lsij4jl35bnhqhdzla8md6xiswgig5q-Libsystem-osx-10.12.6/lib/crt1.10.6.o) was built for newer OSX version (10.12) than being linked (10.6)object file (/nix/store/0lsij4jl35bnhqhdzla8md6xiswgig5q-Libsystem-osx-10.12.6/lib/crt1.10.6.o) was built for newer OSX version (10.12) than being linked (10.6)
-```
-
-Reverting that MR seems to work fine.
+I noticed a warning with our new `php` build that I was hoping we might be able to dig into.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. check out staging
-2. nix-build . -A pkgs.python3Minimal
+1. build `php.withExtensions ({ all, enabled }: with all; [ bcmath ctype fileinfo json mbstring openssl pdo pdo_mysql tokenizer xml ])`
+2. run `php` binary built from above expression: `/nix/store/zrbqc3i9fbi2znb0sb23p2j7j2xad1lh-php-with-extensions-7.4.6/bin/php --ini`
 
-**Expected behavior**
-The package should build correctly.
+**UNexpected behavior**
+A clear and concise description of what you *didn't* expect to happen.
+```
+PHP Warning:  Module 'xml' already loaded in Unknown on line 0
+Configuration File (php.ini) Path: /nix/store/mzd7225qpg6m005fqnlhd5b97yg07dpi-php-7.4.6/lib
+Loaded Configuration File:         (none)
+Scan for additional .ini files in: /nix/store/zrbqc3i9fbi2znb0sb23p2j7j2xad1lh-php-with-extensions-7.4.6/lib
+Additional .ini files parsed:      /nix/store/zrbqc3i9fbi2znb0sb23p2j7j2xad1lh-php-with-extensions-7.4.6/lib/php.ini
+```
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
 
 **Notify maintainers**
-@gnprice @FRidh 
+
+ping @etu @talyz
 
 **Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.4.0, macOS 10.15.4`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.3`
- - channels(parthy): `"nixpkgs-20.09pre226586.571212eb839"`
- - nixpkgs: `/Users/parthy/.nix-defexpr/channels/nixpkgs`
-```
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Running on a recent copy of `master`.
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute:
+attribute: php
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/89912
+GitHub: https://github.com/NixOS/nixpkgs/issues/89913
