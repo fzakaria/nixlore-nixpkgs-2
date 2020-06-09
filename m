@@ -1,25 +1,28 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_5_7: init at 5.7.1
-Date: Tue, 09 Jun 2020 13:13:50 +0000
-Message-ID: <89820.rc437406277@nixpkgs.nixlore.dev>
-In-Reply-To: <89820.rc436907463@nixpkgs.nixlore.dev>
-References: <89820@nixpkgs.nixlore.dev> <89820.rc436907463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.03] Gnome and Pantheon: install nixos wallpapers
+Date: Tue, 09 Jun 2020 13:14:28 +0000
+Message-ID: <89763.rc437406736@nixpkgs.nixlore.dev>
+In-Reply-To: <89763.patch.f70a5992878d@nixpkgs.nixlore.dev>
+References: <89763@nixpkgs.nixlore.dev> <89763.patch.f70a5992878d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89820#discussion_r437406277
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89763#discussion_r437406736
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17118,8 +17126,9 @@ in
->    linux = linuxPackages.kernel;
->  
->    # Update this when adding the newest kernel major version!
-> -  linuxPackages_latest = linuxPackages_5_6;
-> +  linuxPackages_latest = linuxPackages_5_7;
->    linux_latest = linuxPackages_latest.kernel;
-> +  linux_latest_for_hardened = linuxPackages_5_6.kernel; # The hardened patches can lag behind
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -316,6 +316,8 @@ in
+>          gnome-shell
+>          gnome-shell-extensions
+>          gnome-themes-extra
+> +        nixos-artwork.wallpapers.simple-dark-gray
+> +        nixos-artwork.wallpapers.simple-dark-gray-bottom
 
-@xaverdh yes, thanks. I considered that as well but given that no one else uses is (only the old `self` attribute ist there) and that it's so far away from the other kernel related definitions (which might make it more difficult to find) I decided to drop that idea for now.
+```suggestion
+        pkgs.nixos-artwork.wallpapers.simple-dark-gray
+        pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom
+```
+
+as reported in https://github.com/NixOS/nixpkgs/pull/89881.
