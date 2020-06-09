@@ -1,17 +1,27 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust `wasm32-unknown-unknown` backend
-Date: Tue, 09 Jun 2020 08:29:53 +0000
-Message-ID: <89426.c641122574@nixpkgs.nixlore.dev>
-In-Reply-To: <89426@nixpkgs.nixlore.dev>
-References: <89426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Yggdrasil manual section
+Date: Tue, 09 Jun 2020 08:46:44 +0000
+Message-ID: <89209.rc437239954@nixpkgs.nixlore.dev>
+In-Reply-To: <89209.rc432879197@nixpkgs.nixlore.dev>
+References: <89209@nixpkgs.nixlore.dev> <89209.rc432879197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89426#issuecomment-641122574
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89209#discussion_r437239954
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know our current rustc derivation doesn't support compiling the buildroot for a different target (unless you recompile the whole compiler, possibly)
+> diff --git a/nixos/modules/services/networking/yggdrasil.xml b/nixos/modules/services/networking/yggdrasil.xml
+> @@ -0,0 +1,167 @@
+> [...]
+> +}
+> +</programlisting>
+> +  </para>
+> +    </section>
+> +    <section xml:id="module-services-networking-yggdrasil-configuration-container">
+> +      <title>Yggdrasil attached Container</title>
+> +      <para>
+> +A NixOS container attached to the Yggdrasil network via a node running on the
 
-That is definitely something that I think should be fixed
+Wow, TIL ;)
