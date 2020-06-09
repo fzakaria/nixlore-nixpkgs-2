@@ -1,74 +1,17 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mooSpace: init at unstable-2020-06-10
-Date: Tue, 09 Jun 2020 18:28:04 +0000
-Message-ID: <89960.patch.ab29752b62cb@nixpkgs.nixlore.dev>
-In-Reply-To: <89960@nixpkgs.nixlore.dev>
-References: <89960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.4.2 -> 1.5.1
+Date: Tue, 09 Jun 2020 18:34:53 +0000
+Message-ID: <89957.c641496841@nixpkgs.nixlore.dev>
+In-Reply-To: <89957@nixpkgs.nixlore.dev>
+References: <89957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89960/commits/ab29752b62cb9d9cb5b0aff504459e8ac4e204a6
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89957#issuecomment-641496841
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mooSpace/default.nix | 35 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/audio/mooSpace/default.nix
+https://www.alsa-project.org/files/pub/misc/sof/ is deprecated and replaced by https://github.com/thesofproject/sof-bin. However, it's "(...) still very much WiP and may churn a little until things settle down", so I'm not sure about this change.
 
-diff --git a/pkgs/applications/audio/mooSpace/default.nix b/pkgs/applications/audio/mooSpace/default.nix
-new file mode 100644
-index 000000000000..f6958c5e974a
---- /dev/null
-+++ b/pkgs/applications/audio/mooSpace/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, faust2jaqt, faust2lv2 }:
-+stdenv.mkDerivation rec {
-+  pname = "mooSpace";
-+  version = "unstable-2020-06-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "modularev";
-+    repo = pname;
-+    rev = "e5440407ea6ef9f7fcca838383b2b9a388c22874";
-+    sha256 = "10vsbddf6d7i06040850v8xkmqh3bqawczs29kfgakair809wqxl";
-+  };
-+
-+  buildInputs = [ faust2jaqt faust2lv2 ];
-+
-+  patchPhase = "mv ${pname}_faust.dsp ${pname}.dsp";
-+
-+  buildPhase = ''
-+    faust2jaqt -time -vec -t 0 ${pname}.dsp
-+    faust2lv2  -time -vec -t 0 -gui ${pname}.dsp
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ${pname} $out/bin/
-+      mkdir -p $out/lib/lv2
-+      cp -r ${pname}.lv2 $out/lib/lv2
-+  '';
-+
-+  meta = {
-+    description = "Variable reverb audio effect, jack and lv2";
-+    homepage = "https://github.com/modularev/mooSpace";
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.magnetophon ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 045a11b7d65e..aef5bd4546b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20899,6 +20899,8 @@ in
- 
-   moonlight-embedded = callPackage ../applications/misc/moonlight-embedded { };
- 
-+  mooSpace = callPackage ../applications/audio/mooSpace { };
-+
-   mop = callPackage ../applications/misc/mop { };
- 
-   mopidyPackages = callPackages ../applications/audio/mopidy/default.nix {
+In the `stable-1.4.2` branch, there's a `go.sh` script that handles installation. The same file is not (yet) implemented in the `stable-1.5` branch, but as far as I can tell, the exact same script works with version 1.5. Therefore, I inlined the contents of the 1.4.2 script in the `installPhase` verbatim (except for the part that removes any old version). When the install script in the version 1.5 branch is updated, we could just call that instead. Or use our own - not sure what is preferred.
