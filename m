@@ -1,15 +1,35 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBCDrivers: fix sqlite driver to link with sqlite3
-Date: Tue, 09 Jun 2020 06:35:19 +0000
-Message-ID: <89879.c641064215@nixpkgs.nixlore.dev>
-In-Reply-To: <89879@nixpkgs.nixlore.dev>
-References: <89879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fetchurl: allow empty hash
+Date: Tue, 09 Jun 2020 06:38:30 +0000
+Message-ID: <89885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89879#issuecomment-641064215
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89885
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need this change for some of the tools in #89787 to work properly; I can confirm that I've tested this patch and it makes broken things un-broken for me.
+Meant as a companion to https://github.com/NixOS/nix/pull/3674
+
+This just resets outputHash if nothing is passed in.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89885
+base-commit: 2af99b8ba1a9b81df88819f7cd84bec18befbabc
