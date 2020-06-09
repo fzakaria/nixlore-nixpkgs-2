@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-chess: 3.36.0 -> 3.36.1
-Date: Tue, 09 Jun 2020 16:37:14 +0000
-Message-ID: <89947.patch.9bf115567109@nixpkgs.nixlore.dev>
-In-Reply-To: <89947@nixpkgs.nixlore.dev>
-References: <89947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Generated factorio mods
+Date: Tue, 09 Jun 2020 16:40:57 +0000
+Message-ID: <89799.c641425156@nixpkgs.nixlore.dev>
+In-Reply-To: <89799@nixpkgs.nixlore.dev>
+References: <89799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89947/commits/9bf1155671090d557100a25fa93a613d3239c909
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89799#issuecomment-641425156
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-chess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Edit: I mixed up some things here. I removed the part that does not make sense.
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-index 21348370579d..7747676f09e3 100644
---- a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-@@ -3,11 +3,11 @@
+Hi @elitak, thanks for your reply!
  
- stdenv.mkDerivation rec {
-   pname = "gnome-chess";
--  version = "3.36.0";
-+  version = "3.36.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-chess/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1a9fgi749gy1f60vbcyrqqkab9vqs42hji70q73k1xx8rv0agmg0";
-+    sha256 = "165bk8s3nngyqbikggspj4rff5nxxfkfcmgzjb4grmsrgbqwk5di";
-   };
- 
-   nativeBuildInputs = [ meson ninja vala pkgconfig gettext itstool libxml2 python3 wrapGAppsHook gobject-introspection ];
+I did not know about your branch, I wrote this from scratch.
+
+- To get sha256 in the json would be nice but I see that as a future improvement, not as a blocker. Is there any discussion (in the forums?) on this topic that I could follow up on?
+- Authentication for downloads is not that much of an issue from my point of view, since factorio has a token authentication and I don't need to provide my password anymore. ~~Ideally I'd like to have pkgs.factorio.mods (and pkgs.factorio-experimental.mods), so I have to "override" only one package to add username and token. That would be a breaking change, but my guess is that nobody uses the current factorio-mods since they are pretty outdated.~~
+- For the mod versions: My plan was to provide always the latest versions compatible with factorio and factorio-experimental and refresh regularly. My hope was that this way we might always get mod versions compatible to each other and for more difficult cases, provide a simple way to add own mods with a fixed mod version. Creating a mirror is really difficult, since you have to make sure that you are allowed to distribute the mods you are distributing and AFAIK they can all have their own licenses and restrictions.
+
+My current "workflow" when playing factorio is to use services.factorio and the client syncs with the server (so I think, we don't need to be able to provide mods for the non-headless version anymore in the factorio package, but that's another story). And with the mod sync it's less of a problem to have slightly outdated versions on the server, since it's fixed automatically when connecting to the game. At least that's my current observation and hope.
+
+I would prefer to get something merged rather sooner than later and base the flakes version on it.
