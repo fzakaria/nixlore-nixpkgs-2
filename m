@@ -1,25 +1,33 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_5_7: init at 5.7.1
-Date: Tue, 09 Jun 2020 12:42:26 +0000
-Message-ID: <89820.rc437381607@nixpkgs.nixlore.dev>
-In-Reply-To: <89820.rc436907463@nixpkgs.nixlore.dev>
-References: <89820@nixpkgs.nixlore.dev> <89820.rc436907463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment.efl: add dependence mint-x-icons
+Date: Tue, 09 Jun 2020 12:49:43 +0000
+Message-ID: <89918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89820#discussion_r437381607
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89918
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17118,8 +17126,9 @@ in
->    linux = linuxPackages.kernel;
->  
->    # Update this when adding the newest kernel major version!
-> -  linuxPackages_latest = linuxPackages_5_6;
-> +  linuxPackages_latest = linuxPackages_5_7;
->    linux_latest = linuxPackages_latest.kernel;
-> +  linux_latest_for_hardened = linuxPackages_5_6.kernel; # The hardened patches can lag behind
+###### Motivation for this change
 
-I guess you could just bind `linuxPackages_latest_hardened` in the `let` on top of all-packages.nix? That way it won't be visible in `pkgs` to users. Not sure if this is acceptable practice though.
+It provides the Mint-X icon theme, which is a parent of the Enlightenment-X icon theme.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89918
+base-commit: 2c79d7f0c22e79398e67c33054b8d9938b60830e
