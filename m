@@ -1,19 +1,32 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taisei: 1.3 -> 1.3.1
-Date: Tue, 09 Jun 2020 08:43:26 +0000
-Message-ID: <89870.r426916379@nixpkgs.nixlore.dev>
-In-Reply-To: <89870@nixpkgs.nixlore.dev>
-References: <89870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-httpauth: 4.0.0 -> 4.1.0
+Date: Tue, 09 Jun 2020 08:50:21 +0000
+Message-ID: <89898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89870#pullrequestreview-426916379
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89898
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Version bump.
 
-Tested on NixOS.
+###### Things done
 
-Reviewed-by: lambda-11235 <lambda-11235@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89898
+base-commit: 6fc4c561d17e2e44f6916b87d98de2a6d428eae0
