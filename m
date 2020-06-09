@@ -1,32 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hostapd: add hexa as maintainer
-Date: Tue, 09 Jun 2020 13:02:19 +0000
-Message-ID: <89920.patch.0094820f68df@nixpkgs.nixlore.dev>
-In-Reply-To: <89920@nixpkgs.nixlore.dev>
-References: <89920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38.pkgs.gst-python: Fix build
+Date: Tue, 09 Jun 2020 13:03:40 +0000
+Message-ID: <89921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89920/commits/0094820f68dfcc85dd62baf9527449923966c59a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89921
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c898b5c05739dbfc86fd5f3cc15639fed6244e89)
----
- pkgs/os-specific/linux/hostapd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Closes: https://github.com/NixOS/nixpkgs/issues/82974
 
-diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-index b6dd14a2f76a..87354998a7b9 100644
---- a/pkgs/os-specific/linux/hostapd/default.nix
-+++ b/pkgs/os-specific/linux/hostapd/default.nix
-@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
-     repositories.git = git://w1.fi/hostap.git;
-     description = "A user space daemon for access point and authentication servers";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ phreedom ninjatrappeur ];
-+    maintainers = with maintainers; [ phreedom ninjatrappeur hexa ];
-     platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89921
+base-commit: a9627ecc384c0624c7f1ceabb31572ba42340332
