@@ -1,23 +1,43 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitit: init at 0.13.0.0
-Date: Tue, 09 Jun 2020 07:44:08 +0000
-Message-ID: <89795.rc437201688@nixpkgs.nixlore.dev>
-In-Reply-To: <89795.rc436635142@nixpkgs.nixlore.dev>
-References: <89795@nixpkgs.nixlore.dev> <89795.rc436635142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sloccount: fix locale warnings when running with non-default locale
+Date: Tue, 09 Jun 2020 07:47:00 +0000
+Message-ID: <89891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89795#discussion_r437201688
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89891
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1405,6 +1405,9 @@ self: super: {
->    # $HOME, which we don't have in our build sandbox.
->    cabal-install-parsers = dontCheck super.cabal-install-parsers;
->  
-> +  # gitit is unbroken in the latest release
-> +  gitit = markUnbroken super.gitit;
+###### Motivation for this change
 
-I fear I didn't mention the fact that hackage2nix generates the broken flags explicitly.
+When running with a irregular locale, sloccount will spew a ton of
+locale warnings.
+
+We now wrap the main sloccount script to look into `glibcLocales`.
+
+A few other minor things:
+
+1. use perlPackages.buildPerlPackage instead of having to manually patch
+   things up
+
+2. move all helper scripts into libexec so as to not pollute the global bin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89891
+base-commit: 22c98819ccdf042b30103d827d35644ed0f17831
