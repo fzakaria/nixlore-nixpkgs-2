@@ -1,31 +1,30 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ginger: unbreak
-Date: Tue, 09 Jun 2020 16:19:59 +0000
-Message-ID: <89945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ginger: unbreak
+Date: Tue, 09 Jun 2020 16:20:00 +0000
+Message-ID: <89945.patch.e7762497de96@nixpkgs.nixlore.dev>
+In-Reply-To: <89945@nixpkgs.nixlore.dev>
+References: <89945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89945/commits/e7762497de964f9581465098d76bdc691c6d9240
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/89945
-base-commit: 0fd154d30dcbe17e15d57342dde24654403bcaee
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 1b02c07bbc20..d860db1c283c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5106,7 +5106,6 @@ broken-packages:
+   - gi-wnck
+   - giak
+   - Gifcurry
+-  - ginger
+   - ginsu
+   - gipeda
+   - GiST
