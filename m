@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php --ini has unexpected output when built with xml extension
-Date: Tue, 09 Jun 2020 11:57:23 +0000
-Message-ID: <89913.c641242285@nixpkgs.nixlore.dev>
-In-Reply-To: <89913@nixpkgs.nixlore.dev>
-References: <89913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-iso9660: fix zstd input
+Date: Tue, 09 Jun 2020 11:58:54 +0000
+Message-ID: <89903.c641242945@nixpkgs.nixlore.dev>
+In-Reply-To: <89903@nixpkgs.nixlore.dev>
+References: <89903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913#issuecomment-641242285
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89903#issuecomment-641242945
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `xml` extensions is one of very few that we actually have enabled by default in the minimal build.
+Closed my PR https://github.com/NixOS/nixpkgs/pull/89883 in favor of this one
