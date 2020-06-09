@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dash: 0.5.10.2 -> 0.5.11
-Date: Tue, 09 Jun 2020 11:09:40 +0000
-Message-ID: <89911.patch.6e746a6e2c94@nixpkgs.nixlore.dev>
-In-Reply-To: <89911@nixpkgs.nixlore.dev>
-References: <89911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-unstable: 2020-04-16 -> 2020-06-06
+Date: Tue, 09 Jun 2020 11:20:41 +0000
+Message-ID: <89805.c641225299@nixpkgs.nixlore.dev>
+In-Reply-To: <89805@nixpkgs.nixlore.dev>
+References: <89805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89911/commits/6e746a6e2c94c2b60898f8a2251a49f042f9a997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89805#issuecomment-641225299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index 7aedd0189e44..f4ee68f7444b 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "dash-0.5.10.2";
-+  name = "dash-0.5.11";
- 
-   src = fetchurl {
-     url = "http://gondor.apana.org.au/~herbert/dash/files/${name}.tar.gz";
--    sha256 = "0wb0bwmqc661hylqcfdp7l7x12myw3vpqk513ncyqrjwvhckjriw";
-+    sha256 = "1jwilfsy249d3q7fagg1ga4bgc2bg1fzw63r2nan0m77bznsdnad";
-   };
- 
-   hardeningDisable = [ "format" ];
+Fixed on master in 51e8a82f1e8a6790d940fee17d810007b85b206f
