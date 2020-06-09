@@ -1,15 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBCDrivers: fix sqlite driver to link with sqlite3
-Date: Tue, 09 Jun 2020 10:35:32 +0000
-Message-ID: <89879.merged.1591698932@nixpkgs.nixlore.dev>
-In-Reply-To: <89879@nixpkgs.nixlore.dev>
-References: <89879@nixpkgs.nixlore.dev>
+Subject: Re: InfluxDB NixOS module uses `systemd.tmpfiles` for the datadir
+Date: Tue, 09 Jun 2020 10:37:29 +0000
+Message-ID: <89815.c641202204@nixpkgs.nixlore.dev>
+In-Reply-To: <89815@nixpkgs.nixlore.dev>
+References: <89815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89815#issuecomment-641202204
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ab23a0f79895204109b3e97c5f450a5cd0d5b9d.
+Unfortunately upstream isn't interested in changing the name. We asked.
+
+I'm working on an RFC to address concerns here. Hopefully soon... no promises, though.
