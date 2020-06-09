@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
-Date: Tue, 09 Jun 2020 03:58:28 +0000
-Message-ID: <89545.rc437124171@nixpkgs.nixlore.dev>
-In-Reply-To: <89545.rc437046606@nixpkgs.nixlore.dev>
-References: <89545@nixpkgs.nixlore.dev> <89545.rc437046606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.rollup: init
+Date: Tue, 09 Jun 2020 04:35:58 +0000
+Message-ID: <89509.c641022461@nixpkgs.nixlore.dev>
+In-Reply-To: <89509@nixpkgs.nixlore.dev>
+References: <89509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#discussion_r437124171
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89509#issuecomment-641022461
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2lv2.nix b/pkgs/applications/audio/faust/faust2lv2.nix
-> @@ -10,6 +10,6 @@ faust.wrapWithBuildEnv {
->  
->    baseName = "faust2lv2";
->  
-> -  propagatedBuildInputs = [ boost lv2 qt4 which ];
-> +  propagatedBuildInputs = [ boost lv2_1_16 qt4 which ];
-
-Can you drop `lv2_1_16` then?
+Landed in 43adf0c9acf40020aadb2a4221c56b17da75c12e
