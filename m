@@ -1,30 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blender: add veprbl to maintainers
-Date: Tue, 09 Jun 2020 06:50:46 +0000
-Message-ID: <89886.patch.3d6ea5fd08af@nixpkgs.nixlore.dev>
-In-Reply-To: <89886@nixpkgs.nixlore.dev>
-References: <89886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pygments: 2.5.2 -> 2.6.1
+Date: Tue, 09 Jun 2020 06:58:08 +0000
+Message-ID: <89845.c641074704@nixpkgs.nixlore.dev>
+In-Reply-To: <89845@nixpkgs.nixlore.dev>
+References: <89845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89886/commits/3d6ea5fd08afe318f35d789109664fe5a6dcc107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89845#issuecomment-641074704
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 54aad945f077..60514c92b338 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -142,6 +142,6 @@ stdenv.mkDerivation rec {
-     # say: "We've decided to cancel the BL offering for an indefinite period."
-     license = licenses.gpl2Plus;
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
--    maintainers = [ maintainers.goibhniu ];
-+    maintainers = with maintainers; [ goibhniu veprbl ];
-   };
- }
+part of https://github.com/NixOS/nixpkgs/pull/89723
