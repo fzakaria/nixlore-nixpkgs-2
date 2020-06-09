@@ -1,35 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] facter: 3.14.10 -> 3.14.11
-Date: Tue, 09 Jun 2020 14:34:17 +0000
-Message-ID: <89928.patch.fff8963272de@nixpkgs.nixlore.dev>
-In-Reply-To: <89928@nixpkgs.nixlore.dev>
-References: <89928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: 0.9 -> 0.11
+Date: Tue, 09 Jun 2020 14:37:58 +0000
+Message-ID: <89927.rc437474328@nixpkgs.nixlore.dev>
+In-Reply-To: <89927.patch.d020ee07cda3@nixpkgs.nixlore.dev>
+References: <89927@nixpkgs.nixlore.dev> <89927.patch.d020ee07cda3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89928/commits/fff8963272de700a75939497634cbcc33e93f39e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89927#discussion_r437474328
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/facter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+> @@ -1,16 +1,17 @@
+> [...]
+> +    sha256 = "16ms3ijcihb88j3x6cl8cbvhia72afmfcphczb9cfwr0gbc22chx";
+>    };
+>  
+>    setupHook = [ ./setup-hook.sh ];
+>  
+> -  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
+> +  # fails 8 out of 24 tests, problems when loading libc.so.6
+> +  doCheck = stdenv.name == "stdenv-linux" || stdenv.name == "stdenv-darwin";
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index 0d2d704ea6c2..b6a04f808a4c 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "facter";
--  version = "3.14.10";
-+  version = "3.14.11";
- 
-   src = fetchFromGitHub {
--    sha256 = "0yblz8k30kv9jpfs6bd0hcx5nfr23l7nxyw0q7p7c4ygkx3mb1ji";
-+    sha256 = "1x7m11bda86xkr8mncy50nga9q3gnvnklcvwwpa7frka99kgai26";
-     rev = version;
-     repo = pname;
-     owner = "puppetlabs";
+I'm just curious and it doesn't really matter: why `stdenv.name` instead of the usual `stdenv.isLinux` and `stdenv.isDarwin`?
