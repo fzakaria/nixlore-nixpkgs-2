@@ -1,17 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: deterministic .desktop file
-Date: Wed, 10 Jun 2020 20:04:28 +0000
-Message-ID: <89179.c642228309@nixpkgs.nixlore.dev>
-In-Reply-To: <89179@nixpkgs.nixlore.dev>
-References: <89179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/prometheus-bitcoin-exporter: init
+Date: Wed, 10 Jun 2020 20:04:48 +0000
+Message-ID: <89267.rc438377625@nixpkgs.nixlore.dev>
+In-Reply-To: <89267.patch.6b028bcf358f@nixpkgs.nixlore.dev>
+References: <89267@nixpkgs.nixlore.dev> <89267.patch.6b028bcf358f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-642228309
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89267#discussion_r438377625
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm going to close this PR since now it is possible to set the sway package in home-manager to null.
-The only reason against closing, it's that I prefer to be more deterministic, instead of picking the first sway version in `PATH`
-I'm going to think a bit more about it, but if I cannot find a better reason for this PR, I'll close it
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix b/nixos/modules/services/monitoring/prometheus/exporters/bitcoin.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +      type = types.port;
+> +      default = 8332;
+> +      description = ''
+> +        RPC port number.
+> +      '';
+> +    };
+> +
+> +    refreshSeconds = mkOption {
+
+Typically you would want a Prometheus exporter to fetch all metrics immediately whenever queried, so that way it's up to Prometheus to decide how often the scrape interval should be. Why is this exporter configured this way?
