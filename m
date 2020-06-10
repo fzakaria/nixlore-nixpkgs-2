@@ -1,33 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.spidev: init at 3.5
-Date: Wed, 10 Jun 2020 00:33:00 +0000
-Message-ID: <90000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.spidev: init at 3.5
+Date: Wed, 10 Jun 2020 00:33:01 +0000
+Message-ID: <90000.patch.cace0f76e4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <90000@nixpkgs.nixlore.dev>
+References: <90000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90000/commits/cace0f76e4d06dff5e9a07f5118c5e0ab8fa914b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need this library to control APA102 LEDs ✨ on my ReSpeaker Mic Array 🎤.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90000
-base-commit: d540339699f91a1b0dc13bd2029d67c357b19707
+ .../python-modules/spidev/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spidev/default.nix
+
+diff --git a/pkgs/development/python-modules/spidev/default.nix b/pkgs/development/python-modules/spidev/default.nix
+new file mode 100644
+index 000000000000..0d0fd582363e
+--- /dev/null
++++ b/pkgs/development/python-modules/spidev/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "spidev";
++  version = "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "03cicc9kpi5khhq0bl4dcy8cjcl2j488mylp8sna47hnkwl5qzwa";
++  };
++
++  # package does not include tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "spidev" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/doceme/py-spidev";
++    description = "Python bindings for Linux SPI access through spidev";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 69284f90582b..642e2ad06292 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1567,6 +1567,8 @@ in {
+ 
+   spglib = callPackage ../development/python-modules/spglib { };
+ 
++  spidev = callPackage ../development/python-modules/spidev { };
++
+   srvlookup = callPackage ../development/python-modules/srvlookup { };
+ 
+   sshpubkeys = callPackage ../development/python-modules/sshpubkeys { };
