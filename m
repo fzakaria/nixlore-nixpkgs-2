@@ -1,17 +1,17 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.4.2 -> 1.5.1
-Date: Wed, 10 Jun 2020 12:37:50 +0000
-Message-ID: <89957.c641977903@nixpkgs.nixlore.dev>
-In-Reply-To: <89957@nixpkgs.nixlore.dev>
-References: <89957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.5 -> 0.3.6
+Date: Wed, 10 Jun 2020 12:39:13 +0000
+Message-ID: <90039.r428009011@nixpkgs.nixlore.dev>
+In-Reply-To: <90039@nixpkgs.nixlore.dev>
+References: <90039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89957#issuecomment-641977903
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90039#pullrequestreview-428009011
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I was hoping for some improvements on the X1 Carbon Gen 7 too, but it's pretty much the same :) Nevertheless, I don't see a reason not to update.
+Approved.
 
-I see that there's [a pending PR for a generic install script](https://github.com/thesofproject/sof-bin/pull/10), maybe it's right around the corner.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
