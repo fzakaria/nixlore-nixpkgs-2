@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: apply patch providing absolute path to pipewire-media-session
-Date: Wed, 10 Jun 2020 12:51:04 +0000
-Message-ID: <89611.rc438096019@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2020 12:51:55 +0000
+Message-ID: <89611.rc438096558@nixpkgs.nixlore.dev>
 In-Reply-To: <89611.rc438094249@nixpkgs.nixlore.dev>
 References: <89611@nixpkgs.nixlore.dev> <89611.rc438094249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#discussion_r438096019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#discussion_r438096558
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "04wp8hnxlxbsfa946gw07w7xsrsqv4kax410kbk9wly1jcbf2rfi";
 > +  })];
 
-Maybe use the commit from master: https://gitlab.freedesktop.org/pipewire/pipewire/commit/d1162f28efd502fcb973e172867970f5cc8d7a6b to make it easier to track its status.
+It contains wrong uninstalled path but that should not matter for installed package.
