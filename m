@@ -1,61 +1,60 @@
 From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.fake-useragent: init at 0.1.11
-Date: Wed, 10 Jun 2020 17:11:27 +0000
-Message-ID: <90071.patch.146270ce40aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.scrapy-fake-useragent: init at 1.2.0
+Date: Wed, 10 Jun 2020 17:11:28 +0000
+Message-ID: <90071.patch.1428125f68db@nixpkgs.nixlore.dev>
 In-Reply-To: <90071@nixpkgs.nixlore.dev>
 References: <90071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071/commits/146270ce40aa82d95493053aece4c6ca937e4b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071/commits/1428125f68dbbcf9a772d2f74b07398a6c272e00
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fake-useragent/default.nix | 22 +++++++++++++++++++
+ .../scrapy-fake-useragent/default.nix         | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/fake-useragent/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrapy-fake-useragent/default.nix
 
-diff --git a/pkgs/development/python-modules/fake-useragent/default.nix b/pkgs/development/python-modules/fake-useragent/default.nix
+diff --git a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
 new file mode 100644
-index 000000000000..fb85408dd3d2
+index 000000000000..26e142434c59
 --- /dev/null
-+++ b/pkgs/development/python-modules/fake-useragent/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, six, pytest }:
++++ b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchPypi, buildPythonPackage, pytest, fake-useragent, scrapy }:
 +
 +buildPythonPackage rec {
-+  pname = "fake-useragent";
-+  version = "0.1.11";
++  pname = "scrapy-fake-useragent";
++  version = "1.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0dfz3bpmjmaxlhda6hfgsac7afb65pljibi8zkp9gc0ffn5rj161";
++    sha256 = "02mayk804vdl15wjpx7jcjkc4zgrra4izf6iv00mcxq4fd4ck03l";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ fake-useragent ];
 +
-+  checkInputs = [ pytest ];
++  checkInputs = [ pytest scrapy ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Up to date simple useragent faker with real world database";
-+    homepage = "https://github.com/hellysmile/fake-useragent";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ evanjs ];
++    description = "Random User-Agent middleware based on fake-useragent";
++    homepage = "https://github.com/alecxe/scrapy-fake-useragent";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ea7ee183549..55b7a1d22867 100644
+index 55b7a1d22867..00104604b3a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2808,6 +2808,8 @@ in {
+@@ -6902,6 +6902,8 @@ in {
  
-   fake_factory = callPackage ../development/python-modules/fake_factory { };
+   scrapy = callPackage ../development/python-modules/scrapy { };
  
-+  fake-useragent = callPackage ../development/python-modules/fake-useragent { };
++  scrapy-fake-useragent = callPackage ../development/python-modules/scrapy-fake-useragent { };
 +
-   factory_boy = callPackage ../development/python-modules/factory_boy { };
+   pandocfilters = callPackage ../development/python-modules/pandocfilters { };
  
-   Fabric = callPackage ../development/python-modules/Fabric { };
+   pandoc-attributes = callPackage ../development/python-modules/pandoc-attributes { };
