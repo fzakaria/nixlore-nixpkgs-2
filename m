@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: deterministic .desktop file
-Date: Wed, 10 Jun 2020 13:27:45 +0000
-Message-ID: <89179.c642009023@nixpkgs.nixlore.dev>
-In-Reply-To: <89179@nixpkgs.nixlore.dev>
-References: <89179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 10 Jun 2020 14:17:18 +0000
+Message-ID: <89388.merged.1591798638@nixpkgs.nixlore.dev>
+In-Reply-To: <89388@nixpkgs.nixlore.dev>
+References: <89388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89179#issuecomment-642009023
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89388
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The home-manager change went through, was there any decision on what to do with this?
+Merged into master as a5f5d020c69c22ddc6be48123ef4d30fd262c403.
