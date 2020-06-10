@@ -1,45 +1,32 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/36] Comment out broken packages hasura-cli & hasura-graphql-engine.
-Date: Wed, 10 Jun 2020 08:56:24 +0000
-Message-ID: <90032.patch.008570968ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <90032@nixpkgs.nixlore.dev>
-References: <90032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-engineio: build on macOS
+Date: Wed, 10 Jun 2020 09:12:51 +0000
+Message-ID: <90033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/008570968ca42afa078c54cde3a3b3c650c6c3b9
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90033
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages don't evaluate and I couldn't find out how to fix that or how to
-mark them broken. If I may say so, it is a really bad idea to duplicate Haskell
-packages locally like that.
+###### Motivation for this change
+It builds just fine on macOS.
 
-Ping @offlinehacker.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b587ee846f69..39f7770a4da4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15772,9 +15772,17 @@ in
- 
-   hashi-ui = callPackage ../servers/hashi-ui {};
- 
-+  /* This package duplicates a lot of functionality from haskellPackages
-+     instead of using the packages we maintain there. Now, a recent update to
-+     haskellPackages causes these tools to fail evaluation, and I have been
-+     unable to mark them as "broken" in a way that ofBorg bot recognizes. Since
-+     I don't want to merge code into master that generates evaluation errors, I
-+     have no other idea but to comment them out entirely.
-+
-   inherit (callPackage ../servers/hasura { })
-     hasura-cli
-     hasura-graphql-engine;
-+   */
- 
-   heapster = callPackage ../servers/monitoring/heapster { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/90033
+base-commit: 496bc90c6c9b54e8200a069862e3c4fad21f9f58
