@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename 1000101 to b1000101
-Date: Wed, 10 Jun 2020 08:14:58 +0000
-Message-ID: <90029.c641822910@nixpkgs.nixlore.dev>
-In-Reply-To: <90029@nixpkgs.nixlore.dev>
-References: <90029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.1.4 -> 2.2.1
+Date: Wed, 10 Jun 2020 08:17:26 +0000
+Message-ID: <89819.r427818647@nixpkgs.nixlore.dev>
+In-Reply-To: <89819@nixpkgs.nixlore.dev>
+References: <89819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90029#issuecomment-641822910
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89819#pullrequestreview-427818647
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @1000101
+Approved.
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
