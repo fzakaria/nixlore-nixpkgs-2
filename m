@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: apply patch providing absolute path to pipewire-media-session
-Date: Wed, 10 Jun 2020 12:48:20 +0000
-Message-ID: <89611.rc438094249@nixpkgs.nixlore.dev>
-In-Reply-To: <89611.patch.2d544307e58c@nixpkgs.nixlore.dev>
-References: <89611@nixpkgs.nixlore.dev> <89611.patch.2d544307e58c@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2020 12:51:04 +0000
+Message-ID: <89611.rc438096019@nixpkgs.nixlore.dev>
+In-Reply-To: <89611.rc438094249@nixpkgs.nixlore.dev>
+References: <89611@nixpkgs.nixlore.dev> <89611.rc438094249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#discussion_r438094249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#discussion_r438096019
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "04wp8hnxlxbsfa946gw07w7xsrsqv4kax410kbk9wly1jcbf2rfi";
 > +  })];
 
-```suggestion
-  patches = [
-    # https://gitlab.freedesktop.org/pipewire/pipewire/merge_requests/263
-    (fetchpatch {
-      url = "https://gitlab.freedesktop.org/flokli/pipewire/commit/195978c75f8e9e04e826c62414a54a8cded794ea.patch";
-      sha256 = "04wp8hnxlxbsfa946gw07w7xsrsqv4kax410kbk9wly1jcbf2rfi";
-    })
-  ];
-```
+Maybe use the commit from master: https://gitlab.freedesktop.org/pipewire/pipewire/commit/d1162f28efd502fcb973e172867970f5cc8d7a6b to make it easier to track its status.
