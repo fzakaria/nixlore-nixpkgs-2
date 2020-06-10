@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.iagno: 3.36.2 -> 3.36.3
-Date: Wed, 10 Jun 2020 00:35:19 +0000
-Message-ID: <89982.merged.1591749319@nixpkgs.nixlore.dev>
-In-Reply-To: <89982@nixpkgs.nixlore.dev>
-References: <89982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-sw-tpm2: 1563 -> 1628
+Date: Wed, 10 Jun 2020 00:49:19 +0000
+Message-ID: <89992.r427639529@nixpkgs.nixlore.dev>
+In-Reply-To: <89992@nixpkgs.nixlore.dev>
+References: <89992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89982
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89992#pullrequestreview-427639529
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ac6d63050d9230d20c9ae7ae97d9027083f52f.
+Approved.
+
+Reviewed-by: delroth <delroth@users.noreply.github.com>
