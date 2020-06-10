@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumina.lumina: make bsdtar available for lumina-archiver
-Date: Wed, 10 Jun 2020 10:05:13 +0000
-Message-ID: <89736.merged.1591783513@nixpkgs.nixlore.dev>
-In-Reply-To: <89736@nixpkgs.nixlore.dev>
-References: <89736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: apply patch providing absolute path to pipewire-media-session
+Date: Wed, 10 Jun 2020 12:46:33 +0000
+Message-ID: <89611.c641983015@nixpkgs.nixlore.dev>
+In-Reply-To: <89611@nixpkgs.nixlore.dev>
+References: <89611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89736
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#issuecomment-641983015
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a25acbac4074994584712ae4dd9db655b67404a.
+I rebased on top of master (which includes the bump to 0.3.6), and updated the patch url to the commit that landed in master (not yet released).
+
+@jtojnar , can you take a look?
