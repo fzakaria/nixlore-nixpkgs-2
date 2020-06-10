@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.35.3 -> 0.35.4
-Date: Wed, 10 Jun 2020 19:10:17 +0000
-Message-ID: <90042.merged.1591816217@nixpkgs.nixlore.dev>
-In-Reply-To: <90042@nixpkgs.nixlore.dev>
-References: <90042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hostapd: apply patches for CVE-2020-12695
+Date: Wed, 10 Jun 2020 19:10:22 +0000
+Message-ID: <89919.r428351740@nixpkgs.nixlore.dev>
+In-Reply-To: <89919@nixpkgs.nixlore.dev>
+References: <89919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90042
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89919#pullrequestreview-428351740
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5ace74d447bab0e0df06cb9471df8421d61026.
+Approved.
+
+LGTM, thanks!
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
