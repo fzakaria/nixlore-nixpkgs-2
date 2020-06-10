@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.zimports: add missing setuptools
-Date: Wed, 10 Jun 2020 13:04:44 +0000
-Message-ID: <90026.r428030234@nixpkgs.nixlore.dev>
-In-Reply-To: <90026@nixpkgs.nixlore.dev>
-References: <90026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename 1000101 to b1000101
+Date: Wed, 10 Jun 2020 13:06:45 +0000
+Message-ID: <90029.c641993715@nixpkgs.nixlore.dev>
+In-Reply-To: <90029@nixpkgs.nixlore.dev>
+References: <90029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90026#pullrequestreview-428030234
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90029#issuecomment-641993715
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Alternately, we could explicitly use `maintainers."1000101"`.
 
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+It also feels like a good reason to support attrsets in `meta.maintainers` so that we can do `meta.maintainers = { inherit (lib.maintainers) "1000101"; };`.
