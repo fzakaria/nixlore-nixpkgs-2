@@ -1,32 +1,30 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-engineio: build on macOS
-Date: Wed, 10 Jun 2020 09:12:51 +0000
-Message-ID: <90033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-engineio: build on macOS
+Date: Wed, 10 Jun 2020 09:12:52 +0000
+Message-ID: <90033.patch.83e6b6d906e8@nixpkgs.nixlore.dev>
+In-Reply-To: <90033@nixpkgs.nixlore.dev>
+References: <90033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90033/commits/83e6b6d906e85d61d3f6f24c431830d29efb062b
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It builds just fine on macOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90033
-base-commit: 496bc90c6c9b54e8200a069862e3c4fad21f9f58
+ pkgs/development/python-modules/python-engineio/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+index 128fb8961d4d..cb3fe1a9f38d 100644
+--- a/pkgs/development/python-modules/python-engineio/default.nix
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -47,7 +47,6 @@ buildPythonPackage rec {
+     description = "Engine.IO server";
+     homepage = "https://github.com/miguelgrinberg/python-engineio/";
+     license = licenses.mit;
+-    platforms = platforms.linux;
+     maintainers = [ maintainers.mic92 ];
+   };
+ }
