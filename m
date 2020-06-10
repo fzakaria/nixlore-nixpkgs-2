@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: InfluxDB NixOS module uses `systemd.tmpfiles` for the datadir
-Date: Wed, 10 Jun 2020 17:01:07 +0000
-Message-ID: <89815.closed.1591808467@nixpkgs.nixlore.dev>
-In-Reply-To: <89815@nixpkgs.nixlore.dev>
-References: <89815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-keylight-exporter: init at 0.1.1
+Date: Wed, 10 Jun 2020 17:13:49 +0000
+Message-ID: <89810.c642144750@nixpkgs.nixlore.dev>
+In-Reply-To: <89810@nixpkgs.nixlore.dev>
+References: <89810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89815
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89810#issuecomment-642144750
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Ma27 @WilliButz module is added, tested, and ready for review!
