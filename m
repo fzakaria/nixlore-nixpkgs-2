@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpop: 1.4.9 -> 1.4.10
-Date: Wed, 10 Jun 2020 15:52:51 +0000
-Message-ID: <90066.patch.c588f51f51d7@nixpkgs.nixlore.dev>
-In-Reply-To: <90066@nixpkgs.nixlore.dev>
-References: <90066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sympa: fix PATH_INFO splitting for sympa-6.2.56
+Date: Wed, 10 Jun 2020 15:53:23 +0000
+Message-ID: <90067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90066/commits/c588f51f51d75c49cf4e636eb82bb69cf2927c50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90067
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mpop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mpop/default.nix b/pkgs/applications/networking/mpop/default.nix
-index 8a0980286df9..f6c979b5173b 100644
---- a/pkgs/applications/networking/mpop/default.nix
-+++ b/pkgs/applications/networking/mpop/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mpop";
--  version = "1.4.9";
-+  version = "1.4.10";
- 
-   src = fetchurl {
-     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
--    sha256 = "0hinmyd4lipy9wi3grwm72vv6xrpf4m08i9g9nlxzxnwfanw885q";
-+    sha256 = "1243hazpiwgvz2m3p48cdh0yw1019i6xjxgc7qyhmxcdy0inb6wy";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Our regex for splitting HTTP path into SCRIPT_NAME and PATH_INFO was incorrect when webLocation was set to "/". Since Sympa 6.2.56 (updated in #89671) this has caused the web interface to return *421 Misdirected Request*.
+
+Since 6.2.56 Sympa can do the splitting on its own so we can simply remove it from nginx configuration.
+
+See also:
+- https://github.com/sympa-community/sympa/issues/879
+- https://github.com/sympa-community/sympa/pull/910
+- https://github.com/sympa-community/sympa-community.github.io/pull/53
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90067
+base-commit: a691394d18a182e9e564c380125b542acfb03931
