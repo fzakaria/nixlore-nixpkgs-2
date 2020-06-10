@@ -1,36 +1,15 @@
-From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python: coverage: 4.5.4 -> 5.1
-Date: Wed, 10 Jun 2020 14:22:32 +0000
-Message-ID: <90058.patch.d2d070015b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Merge pull request #84072 from gnprice/python-build
+Date: Wed, 10 Jun 2020 14:22:33 +0000
+Message-ID: <90058.patch.a2be64bf13bf@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/d2d070015b6daefc7dd5428b88cbfdca5de8d562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/a2be64bf13bf23c69f5e67401bab96408cfd75cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coverage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
-index 04c469204d78..a22009ac9db1 100644
---- a/pkgs/development/python-modules/coverage/default.nix
-+++ b/pkgs/development/python-modules/coverage/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "coverage";
--  version = "4.5.4";
-+  version = "5.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e07d9f1a23e9e93ab5c62902833bf3e4b1f65502927379148b6622686223125c";
-+    sha256 = "0ll0hr8g3szbxa4al6khhzi6l92a3vwyldj0085whl44s55gq2zr";
-   };
- 
-   # No tests in archive
+[nixlore: commit a2be64bf13bf23c69f5e67401bab96408cfd75cb is a merge and has no patch of its own.]
