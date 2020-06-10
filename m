@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensmtpd: add a setgid wrapper for smtpctl
-Date: Wed, 10 Jun 2020 13:08:37 +0000
-Message-ID: <89962.merged.1591794517@nixpkgs.nixlore.dev>
-In-Reply-To: <89962@nixpkgs.nixlore.dev>
-References: <89962@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable: network manager broken
+Date: Wed, 10 Jun 2020 13:13:31 +0000
+Message-ID: <90015.c641999526@nixpkgs.nixlore.dev>
+In-Reply-To: <90015@nixpkgs.nixlore.dev>
+References: <90015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89962
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90015#issuecomment-641999526
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a421af29e46854fd1327585e269e60d510300024.
+Also, Removing `networking.networkmanager.enable = true;` from my config gets `nixos-rebuild switch --upgrade` working without any errors.
