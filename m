@@ -1,46 +1,39 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] hackage2nix: update the set of broken packages to fix evaluation
-Date: Wed, 10 Jun 2020 08:55:54 +0000
-Message-ID: <90032.patch.1cfe7187bb9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] hackage2nix.yaml: un-break maintained packages
+Date: Wed, 10 Jun 2020 08:55:55 +0000
+Message-ID: <90032.patch.4ae36e1c3e08@nixpkgs.nixlore.dev>
 In-Reply-To: <90032@nixpkgs.nixlore.dev>
 References: <90032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/1cfe7187bb9e90b2b445d34d33e2f205c13c1d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/4ae36e1c3e08128e53c0449430528f4d983b101a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ping @sorki to please fix gcodehs and ttn-client.
 ---
- .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 0f8b77235795..e2a183cf5b99 100644
+index e2a183cf5b99..1c9e1c139fcb 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -4922,6 +4922,7 @@ broken-packages:
-   - fingertree-tf
-   - finitary
-   - finitary-derive
-+  - finitary-optics
-   - FiniteMap
-   - firefly-example
-   - first-and-last
-@@ -8546,6 +8547,7 @@ broken-packages:
-   - postgres-embedded
-   - postgres-tmp
-   - postgres-websockets
-+  - postgresql-libpq-notify
-   - postgresql-lo-stream
-   - postgresql-named
-   - postgresql-query
-@@ -10223,7 +10225,6 @@ broken-packages:
-   - tldr
-   - tls-extra
-   - tlynx
--  - tmp-postgres
-   - tn
-   - to-haskell
-   - to-string-class
+@@ -5148,7 +5148,6 @@ broken-packages:
+   - gas
+   - gbu
+   - gc-monitoring-wai
+-  - gcodehs
+   - gconf
+   - gdax
+   - gdiff-ig
+@@ -10336,7 +10335,6 @@ broken-packages:
+   - tsvsql
+   - tsweb
+   - ttask
+-  - ttn-client
+   - tttool
+   - tubes
+   - tuntap
