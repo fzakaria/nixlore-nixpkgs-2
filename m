@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python: Mako: 1.1.2 -> 1.1.3
-Date: Wed, 10 Jun 2020 14:22:59 +0000
-Message-ID: <90058.patch.41be5ce3806d@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python: aioharmony: 0.2.1 -> 0.2.3
+Date: Wed, 10 Jun 2020 14:23:00 +0000
+Message-ID: <90058.patch.5bd70130501b@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/41be5ce3806d4f210d5cbf35342d60cf7042ee25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/5bd70130501bf715f36937774544b7ce081a497d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Mako/default.nix | 4 ++--
+ pkgs/development/python-modules/aioharmony/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
-index 597a4695c0cb..375a02968646 100644
---- a/pkgs/development/python-modules/Mako/default.nix
-+++ b/pkgs/development/python-modules/Mako/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
+index 13769bbeaed3..09b6919495de 100644
+--- a/pkgs/development/python-modules/aioharmony/default.nix
++++ b/pkgs/development/python-modules/aioharmony/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "Mako";
--  version = "1.1.2";
-+  version = "1.1.3";
+   pname = "aioharmony";
+-  version = "0.2.1";
++  version = "0.2.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3139c5d64aa5d175dbafb95027057128b5fbd05a40c53999f3905ceb53366d9d";
-+    sha256 = "8195c8c1400ceb53496064314c6736719c6f25e7479cd24c77be3d9361cddc27";
+-    sha256 = "8c8f6e3b776e4e7eba5a1d2ae739aac6a1dd558a7f15951c34ffe0ee28f7f538";
++    sha256 = "445323810978454ba3b32be53ba6b43cf9948586de3f9734b8743b55858b3cc7";
    };
  
-   checkInputs = [ markupsafe nose mock ];
+   disabled = !isPy3k;
