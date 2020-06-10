@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnetfilter_queue: 1.0.3 -> 1.0.4
-Date: Wed, 10 Jun 2020 10:50:00 +0000
-Message-ID: <90040.patch.47958558e524@nixpkgs.nixlore.dev>
-In-Reply-To: <90040@nixpkgs.nixlore.dev>
-References: <90040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] slurm: 19.05.5.1 -> 19.05.7.1 (+bugfixes)
+Date: Wed, 10 Jun 2020 10:51:54 +0000
+Message-ID: <90041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90040/commits/47958558e524922050fdaac798460d81dcec4064
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90041
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnetfilter_queue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[Bugfix relase](https://github.com/SchedMD/slurm/blob/slurm-19.05/NEWS) and a bugfix that prevents `slurmd` from crashing, when submitting jobs with `--export` or `--get-user-env`.
+Needs back port to 20.03.
 
-diff --git a/pkgs/development/libraries/libnetfilter_queue/default.nix b/pkgs/development/libraries/libnetfilter_queue/default.nix
-index 556db28f8568..55e07c03b287 100644
---- a/pkgs/development/libraries/libnetfilter_queue/default.nix
-+++ b/pkgs/development/libraries/libnetfilter_queue/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, libmnl, libnfnetlink }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.3";
-+  version = "1.0.4";
-   pname = "libnetfilter_queue";
- 
-   src = fetchurl {
-     url = "https://www.netfilter.org/projects/libnetfilter_queue/files/${pname}-${version}.tar.bz2";
--    sha256 = "0x77m1fvbqzz5z64jz59fb6j8dvv8b9pg4fmznqwax4x6imjcncq";
-+    sha256 = "0w7s6g8bikch1m4hnxdakpkwgrkw64ikb6wb4v4zvgyiywrk5yai";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90041
+base-commit: d2d9ce8ca29f8b4b741dbf6085f907b4f1d5a3e4
