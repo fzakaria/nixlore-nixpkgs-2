@@ -1,17 +1,15 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: shared clipboard does not work
-Date: Wed, 10 Jun 2020 12:14:03 +0000
-Message-ID: <89923.c641963368@nixpkgs.nixlore.dev>
-In-Reply-To: <89923@nixpkgs.nixlore.dev>
-References: <89923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: increase awareness of NIXPKGS_ALLOW_INSECURE=1
+Date: Wed, 10 Jun 2020 12:16:38 +0000
+Message-ID: <90031.merged.1591791398@nixpkgs.nixlore.dev>
+In-Reply-To: <90031@nixpkgs.nixlore.dev>
+References: <90031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89923#issuecomment-641963368
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90031
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using the provided OVA (https://nixos.org/download.html#nixos-virtualbox) works for me OotB for the bidirectionally shared clipboard on nixOS host as well after enabling it in the machine settings.
-
-Not for me though, with the exact same error (`Error connecting to host service, rc=VERR_NOT_IMPLEMENTED`), which seems to rule out that this is somehow related to my NixOS configuration, although it doesn't quite explain the source of the problem yet.
+Merged into master as 0e1384f109c739a9ff93b7a5c150ed192e00ad01.
