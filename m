@@ -1,46 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-mpris: 3.0.1 -> 3.0.2
-Date: Wed, 10 Jun 2020 14:57:47 +0000
-Message-ID: <90063.patch.0b2f4fd3ec0b@nixpkgs.nixlore.dev>
-In-Reply-To: <90063@nixpkgs.nixlore.dev>
-References: <90063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.03] Backport of nixpart0 fixes against glibc >= 2.28
+Date: Wed, 10 Jun 2020 14:59:35 +0000
+Message-ID: <90064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90063/commits/0b2f4fd3ec0b7e56f3a287d8d84fd6fbb0eb90a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90064
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/mpris.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of pull request #89948 by @pbogdan against NixOS 20.03:
 
-diff --git a/pkgs/applications/audio/mopidy/mpris.nix b/pkgs/applications/audio/mopidy/mpris.nix
-index 16fbfab380ba..1c6d841a34e4 100644
---- a/pkgs/applications/audio/mopidy/mpris.nix
-+++ b/pkgs/applications/audio/mopidy/mpris.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-mpris";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = python3Packages.fetchPypi {
-     inherit version;
-     pname = "Mopidy-MPRIS";
--    sha256 = "0qk46aq5r92qgkldzl41x09naww1gv92l4c4hknyl7yymyvm9lr2";
-+    sha256 = "0mmdaikw00f43gzjdbvlcvzff6yppm7v8mv012r79adzd992q9y0";
-   };
- 
-   propagatedBuildInputs = [
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.mopidy.com/;
-+    homepage = "https://www.mopidy.com/";
-     description = "Mopidy extension for controlling Mopidy through D-Bus using the MPRIS specification";
-     license = licenses.asl20;
-     maintainers = [ maintainers.nickhu ];
+> ##### Motivation for this change
+>
+> While AFAICT not used directly in nixpkgs the package is used for provisioning new servers in nixops' Hetzner module.
+>
+> This PR contains a collection of fixes for the package's dependencies to unblock its build. Closes #86403.
+>
+> This branch contains the same commits as in https://github.com/NixOS/nixpkgs/issues/86403#issuecomment-628891971 just rebased onto more recent master.
+>
+> If accepted I will make a backport PR to 20.03 as well as per the discussion on the linked issue.
+>
+> /cc @nh2 
+> /cc @kolloch @mkg20001 who might still be interested as well
+>
+> ###### Things done
+>
+> - [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+> - Built on platform(s)
+>    - [x] NixOS
+>    - [ ] macOS
+>    - [ ] other Linux distributions
+> - [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+> - [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+> - [ ] Tested execution of all binary files (usually in `./result/bin/`)
+> - [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+> - [ ] Ensured that relevant documentation is up to date
+> - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Cc: @NixOS/backports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90064
+base-commit: db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6
