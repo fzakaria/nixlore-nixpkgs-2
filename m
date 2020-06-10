@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] red: init at 0bfb499
-Date: Wed, 10 Jun 2020 12:20:11 +0000
-Message-ID: <90035.rc438077851@nixpkgs.nixlore.dev>
-In-Reply-To: <90035.patch.e511f30d02c5@nixpkgs.nixlore.dev>
-References: <90035@nixpkgs.nixlore.dev> <90035.patch.e511f30d02c5@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2020 12:20:41 +0000
+Message-ID: <90035.rc438078132@nixpkgs.nixlore.dev>
+In-Reply-To: <90035.rc438077851@nixpkgs.nixlore.dev>
+References: <90035@nixpkgs.nixlore.dev> <90035.rc438077851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90035#discussion_r438077851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90035#discussion_r438078132
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Terminal log analysis tools";
 > +    homepage = https://github.com/analysis/red;
 
-Dead link.
+Also unquoted URLs are being phased out: https://github.com/NixOS/rfcs/pull/45
