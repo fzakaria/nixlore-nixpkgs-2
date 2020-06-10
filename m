@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Update Haskell package set to LTS 15.15 (plus other fixes)
-Date: Wed, 10 Jun 2020 08:56:13 +0000
-Message-ID: <89456.c641855849@nixpkgs.nixlore.dev>
-In-Reply-To: <89456@nixpkgs.nixlore.dev>
-References: <89456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] firmwareLinuxNonfree: 2020-01-22 -> 2020-05-19
+Date: Wed, 10 Jun 2020 10:16:26 +0000
+Message-ID: <89311.c641904934@nixpkgs.nixlore.dev>
+In-Reply-To: <89311@nixpkgs.nixlore.dev>
+References: <89311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89456#issuecomment-641855849
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89311#issuecomment-641904934
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next week, we'll merge https://github.com/NixOS/nixpkgs/pull/90032.
+Ah okay. @fpletz then?
