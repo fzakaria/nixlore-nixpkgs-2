@@ -1,19 +1,34 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add CF Checker and its cfunits dependency
-Date: Thu, 03 Dec 2026 01:04:31 +0000
-Message-ID: <90606.c7363920334@nixpkgs.nixlore.dev>
-In-Reply-To: <90606@nixpkgs.nixlore.dev>
-References: <90606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.41.3 -> 0.42.0
+Date: Wed, 10 Jun 2020 13:56:54 +0000
+Message-ID: <90056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90606#issuecomment-7363920334
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90056
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! These are rebase requirements from current master:
-- `stdenv.lib` is gone, and `nix-instantiate -A python3Packages.cfunits` fails with `does not configure a format` (same for `cfchecker`); `pyproject = true; build-system = [ setuptools ];` fixes that.
-- cfunits 3.2.7's `setup.py` fails on Python 3.14 with `No module named 'imp'`; 3.3.7 doesn't import `imp`, but it quotes `find_library("udunits2")` with double quotes, so the `postPatch` pattern needs updating.
-- cfchecker doesn't evaluate on the default Python: `future` is marked unsupported on 3.14, and `cfchecks.py` imports `past.builtins` and `builtins`.
-- The commit title says `cfunits: init at 2.3.7`, but the version is 3.2.7.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/j93j3z326zb8bdl812kixxs6yana3g8w-starship-0.41.3	  40.0M
+/nix/store/s6bkayysh9k31gcq7rf4mj52s9sw6cbi-starship-0.42.0	  40.2M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90056
+base-commit: 9b47854f24b5235a7ed300c4039793875eb807ad
