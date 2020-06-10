@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] red: init at 0bfb499
-Date: Wed, 10 Jun 2020 12:24:31 +0000
-Message-ID: <90035.rc438080268@nixpkgs.nixlore.dev>
-In-Reply-To: <90035.patch.e511f30d02c5@nixpkgs.nixlore.dev>
-References: <90035@nixpkgs.nixlore.dev> <90035.patch.e511f30d02c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.4 -> 3.4.1
+Date: Wed, 10 Jun 2020 12:24:33 +0000
+Message-ID: <89940.merged.1591791873@nixpkgs.nixlore.dev>
+In-Reply-To: <89940@nixpkgs.nixlore.dev>
+References: <89940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90035#discussion_r438080268
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89940
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/red/default.nix b/pkgs/tools/admin/red/default.nix
-> @@ -0,0 +1,23 @@
-> +{ buildGoModule, fetchFromGitHub, lib }:
-> +
-> +buildGoModule rec {
-> +  pname = "red";
-> +  version = "g${lib.substring 0 7 src.rev}";
-
-VCS commits should use `yyyy-mm-dd-unstable` as version, see https://nixos.org/nixpkgs/manual/#sec-package-naming and the discussion in  https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-630326316
+Merged into master as 1095a14993020b3d79599b3fed459d67006ab72d.
