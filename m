@@ -1,38 +1,15 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agrep: enable on darwin
-Date: Wed, 10 Jun 2020 06:38:16 +0000
-Message-ID: <90021.patch.c4cd635283ca@nixpkgs.nixlore.dev>
-In-Reply-To: <90021@nixpkgs.nixlore.dev>
-References: <90021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: fix a couple of bugs
+Date: Wed, 10 Jun 2020 06:45:13 +0000
+Message-ID: <90019.c641764683@nixpkgs.nixlore.dev>
+In-Reply-To: <90019@nixpkgs.nixlore.dev>
+References: <90019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90021/commits/c4cd635283ca68797ef4d803f298c0d8ee1e82b7
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90019#issuecomment-641764683
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/agrep/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/agrep/default.nix b/pkgs/tools/text/agrep/default.nix
-index c285b892b925..c0816f8ab76c 100644
---- a/pkgs/tools/text/agrep/default.nix
-+++ b/pkgs/tools/text/agrep/default.nix
-@@ -21,10 +21,12 @@ stdenv.mkDerivation {
-     install -Dm 444 docs/* -t "$out/doc"
-   '';
- 
--  meta = {
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+
-+  meta = with stdenv.lib; {
-     description = "Approximate grep for fast fuzzy string searching";
-     homepage = "https://www.tgries.de/agrep/";
--    license = stdenv.lib.licenses.isc;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.isc;
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
+My aim here was to get a working xonotic package for myself. I originally had a comment in the PR stating that I do not expect this to be merged in this form - it somehow got lost during my fumbling with PR (I don't do that too often ;)). But maybe the maintainers of the original package can take inspiration from the changes and use it to fix the one in nixpkgs.
