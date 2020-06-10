@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jsonrpc{client,server}: init at {3.3.6,4.1.3}
-Date: Wed, 10 Jun 2020 08:18:25 +0000
-Message-ID: <89549.closed.1591777105@nixpkgs.nixlore.dev>
-In-Reply-To: <89549@nixpkgs.nixlore.dev>
-References: <89549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Update Haskell package set to LTS 15.15 (plus other fixes)
+Date: Wed, 10 Jun 2020 08:56:13 +0000
+Message-ID: <89456.c641855849@nixpkgs.nixlore.dev>
+In-Reply-To: <89456@nixpkgs.nixlore.dev>
+References: <89456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89549
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89456#issuecomment-641855849
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Next week, we'll merge https://github.com/NixOS/nixpkgs/pull/90032.
