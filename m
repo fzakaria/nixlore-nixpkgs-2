@@ -1,52 +1,33 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "David Baynard" <david@lanternventures.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/36] haskellPackages.c2hsc: apply patchto find gcc
-Date: Wed, 10 Jun 2020 08:56:07 +0000
-Message-ID: <90032.patch.116021c98a2a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_20/36]_haskellPackages.x509-validation:_Don=E2=80=99t_ch?= =?utf-8?q?eck_tests?=
+Date: Wed, 10 Jun 2020 08:56:08 +0000
+Message-ID: <90032.patch.6dcb4185f605@nixpkgs.nixlore.dev>
 In-Reply-To: <90032@nixpkgs.nixlore.dev>
 References: <90032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/116021c98a2ade19b1f48b205e83acdeae836d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/6dcb4185f605ad0c5c54e04a554974e9c88c474b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...used in tests.
+The test suite hangs — issue vincenthz/hs-certificate#120.
 
-Fix is upstream but there has been no sign of release for the past 6
-months, fixes https://github.com/NixOS/nixpkgs/issues/63764.
+Required to build tls, and thereby stack.
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d23d504d110f..84f33911f31e 100644
+index 84f33911f31e..4b5df5082c83 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -26,6 +26,12 @@ self: super: {
-   # successfully with recent versions of the compiler).
-   bin-package-db = null;
+@@ -1484,4 +1484,7 @@ self: super: {
+     dhall = self.dhall_1_30_0;
+   };
  
-+  # waiting for release: https://github.com/jwiegley/c2hsc/issues/41
-+  c2hsc = appendPatch super.c2hsc (pkgs.fetchpatch {
-+    url = "https://github.com/jwiegley/c2hsc/commit/490ecab202e0de7fc995eedf744ad3cb408b53cc.patch";
-+    sha256 = "1c7knpvxr7p8c159jkyk6w29653z5yzgjjqj11130bbb8mk9qhq7";
-+  });
++  # Stack
++  x509-validation = dontCheck super.x509-validation;
 +
-   # Some Hackage packages reference this attribute, which exists only in the
-   # GHCJS package set. We provide a dummy version here to fix potential
-   # evaluation errors.
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3acdf164e6f8..50b47ab30514 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3562,7 +3562,6 @@ broken-packages:
-   - c0parser
-   - c10k
-   - c2ats
--  - c2hsc
-   - cabal-audit
-   - cabal-bounds
-   - cabal-bundle-clib
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
