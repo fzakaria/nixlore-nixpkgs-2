@@ -1,258 +1,57 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] libssh2: fix broken patch hash
-Date: Wed, 10 Jun 2020 14:22:24 +0000
-Message-ID: <90058.patch.62ee86086c61@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libgpgerror: 1.36 -> 1.38
+Date: Wed, 10 Jun 2020 14:22:25 +0000
+Message-ID: <90058.patch.683004d092e6@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/62ee86086c611e2209e11615cfc5fa96384ef468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/683004d092e6c4b5dc68d40684e8ecf65c87c1fc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches from direct URLs on github are not stable (comment headers change w/
-server settings), hence why we usually use `fetchpatch`. In lieu of that, vendor
-the unstable patch.
+https://github.com/gpg/libgpg-error/blob/libgpg-error-1.38/NEWS
 ---
- .../libraries/libssh2/CVE-2019-17498.patch    | 210 ++++++++++++++++++
- .../development/libraries/libssh2/default.nix |   8 +-
- 2 files changed, 212 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/libraries/libssh2/CVE-2019-17498.patch
+ .../libraries/libgpg-error/default.nix          | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libssh2/CVE-2019-17498.patch b/pkgs/development/libraries/libssh2/CVE-2019-17498.patch
-new file mode 100644
-index 000000000000..8681c3ef6091
---- /dev/null
-+++ b/pkgs/development/libraries/libssh2/CVE-2019-17498.patch
-@@ -0,0 +1,210 @@
-+From b9aa7c2495694d0527e4e7fd560a3f0f18556c72 Mon Sep 17 00:00:00 2001
-+From: Will Cosgrove <will@panic.com>
-+Date: Thu, 29 Aug 2019 15:14:19 -0700
-+Subject: [PATCH 1/5] packet.c: improve parsing of packets
-+
-+file: packet.c
-+
-+notes:
-+Use _libssh2_get_string API in SSH_MSG_DEBUG, additional uint32 bounds check in SSH_MSG_GLOBAL_REQUEST
-+---
-+ src/packet.c | 30 +++++++++++++++---------------
-+ 1 file changed, 15 insertions(+), 15 deletions(-)
-+
-+diff --git a/src/packet.c b/src/packet.c
-+index 38ab62944..ac69768cd 100644
-+--- a/src/packet.c
-++++ b/src/packet.c
-+@@ -537,26 +537,26 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+         case SSH_MSG_DEBUG:
-+             if(datalen >= 2) {
-+                 int always_display = data[1];
-+-
-++            
-+                 if(datalen >= 6) {
-+-                    message_len = _libssh2_ntohu32(data + 2);
-+-
-+-                    if(message_len <= (datalen - 10)) {
-+-                        /* 6 = packet_type(1) + display(1) + message_len(4) */
-+-                        message = (char *) data + 6;
-+-                        language_len = _libssh2_ntohu32(data + 6 +
-+-                                                        message_len);
-+-
-+-                        if(language_len <= (datalen - 10 - message_len))
-+-                            language = (char *) data + 10 + message_len;
-+-                    }
-++                    struct string_buf buf;
-++                    buf.data = (unsigned char *)data;
-++                    buf.dataptr = buf.data;
-++                    buf.len = datalen;
-++                    buf.dataptr += 2; /* advance past type & always display */
-++
-++                    _libssh2_get_string(&buf, &message, &message_len);
-++                    _libssh2_get_string(&buf, &language, &language_len);
-+                 }
-+ 
-+                 if(session->ssh_msg_debug) {
-+-                    LIBSSH2_DEBUG(session, always_display, message,
-+-                                  message_len, language, language_len);
-++                    LIBSSH2_DEBUG(session, always_display,
-++                                  (const char *)message,
-++                                  message_len, (const char *)language,
-++                                  language_len);
-+                 }
-+             }
-++
-+             /*
-+              * _libssh2_debug will actually truncate this for us so
-+              * that it's not an inordinate about of data
-+@@ -579,7 +579,7 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+                 uint32_t len = 0;
-+                 unsigned char want_reply = 0;
-+                 len = _libssh2_ntohu32(data + 1);
-+-                if(datalen >= (6 + len)) {
-++                if((len <= (UINT_MAX - 6) && (datalen >= (6 + len))) {
-+                     want_reply = data[5 + len];
-+                     _libssh2_debug(session,
-+                                    LIBSSH2_TRACE_CONN,
-+
-+From 8b3cf0b17c1b84a138bed9423a9e0743452b4de9 Mon Sep 17 00:00:00 2001
-+From: Will Cosgrove <will@panic.com>
-+Date: Thu, 29 Aug 2019 15:15:33 -0700
-+Subject: [PATCH 2/5] stray whitespace
-+
-+---
-+ src/packet.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/packet.c b/src/packet.c
-+index ac69768cd..8908b2c5a 100644
-+--- a/src/packet.c
-++++ b/src/packet.c
-+@@ -537,7 +537,7 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+         case SSH_MSG_DEBUG:
-+             if(datalen >= 2) {
-+                 int always_display = data[1];
-+-            
-++
-+                 if(datalen >= 6) {
-+                     struct string_buf buf;
-+                     buf.data = (unsigned char *)data;
-+
-+From 1c6fa92b77e34d089493fe6d3e2c6c8775858b94 Mon Sep 17 00:00:00 2001
-+From: Will Cosgrove <will@panic.com>
-+Date: Thu, 29 Aug 2019 15:24:22 -0700
-+Subject: [PATCH 3/5] fixed type issue, updated SSH_MSG_DISCONNECT
-+
-+SSH_MSG_DISCONNECT now also uses  _libssh2_get API.
-+---
-+ src/packet.c | 40 +++++++++++++++-------------------------
-+ 1 file changed, 15 insertions(+), 25 deletions(-)
-+
-+diff --git a/src/packet.c b/src/packet.c
-+index 8908b2c5a..97f0cdd4b 100644
-+--- a/src/packet.c
-++++ b/src/packet.c
-+@@ -419,8 +419,8 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+                     size_t datalen, int macstate)
-+ {
-+     int rc = 0;
-+-    char *message = NULL;
-+-    char *language = NULL;
-++    unsigned char *message = NULL;
-++    unsigned char *language = NULL;
-+     size_t message_len = 0;
-+     size_t language_len = 0;
-+     LIBSSH2_CHANNEL *channelp = NULL;
-+@@ -472,33 +472,23 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+ 
-+         case SSH_MSG_DISCONNECT:
-+             if(datalen >= 5) {
-+-                size_t reason = _libssh2_ntohu32(data + 1);
-++                uint32_t reason = 0;
-++                struct string_buf buf;
-++                buf.data = (unsigned char *)data;
-++                buf.dataptr = buf.data;
-++                buf.len = datalen;
-++                buf.dataptr++; /* advance past type */
-+ 
-+-                if(datalen >= 9) {
-+-                    message_len = _libssh2_ntohu32(data + 5);
-++                _libssh2_get_u32(&buf, &reason);
-++                _libssh2_get_string(&buf, &message, &message_len);
-++                _libssh2_get_string(&buf, &language, &language_len);
-+ 
-+-                    if(message_len < datalen-13) {
-+-                        /* 9 = packet_type(1) + reason(4) + message_len(4) */
-+-                        message = (char *) data + 9;
-+-
-+-                        language_len =
-+-                            _libssh2_ntohu32(data + 9 + message_len);
-+-                        language = (char *) data + 9 + message_len + 4;
-+-
-+-                        if(language_len > (datalen-13-message_len)) {
-+-                            /* bad input, clear info */
-+-                            language = message = NULL;
-+-                            language_len = message_len = 0;
-+-                        }
-+-                    }
-+-                    else
-+-                        /* bad size, clear it */
-+-                        message_len = 0;
-+-                }
-+                 if(session->ssh_msg_disconnect) {
-+-                    LIBSSH2_DISCONNECT(session, reason, message,
-+-                                       message_len, language, language_len);
-++                    LIBSSH2_DISCONNECT(session, reason, (const char *)message,
-++                                       message_len, (const char *)language,
-++                                       language_len);
-+                 }
-++
-+                 _libssh2_debug(session, LIBSSH2_TRACE_TRANS,
-+                                "Disconnect(%d): %s(%s)", reason,
-+                                message, language);
-+
-+From 77616117cc9dbbdd0fe1157098435bff73a83a0f Mon Sep 17 00:00:00 2001
-+From: Will Cosgrove <will@panic.com>
-+Date: Thu, 29 Aug 2019 15:26:32 -0700
-+Subject: [PATCH 4/5] fixed stray (
-+
-+bad paste
-+---
-+ src/packet.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/packet.c b/src/packet.c
-+index 97f0cdd4b..bd4c39e46 100644
-+--- a/src/packet.c
-++++ b/src/packet.c
-+@@ -569,7 +569,7 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+                 uint32_t len = 0;
-+                 unsigned char want_reply = 0;
-+                 len = _libssh2_ntohu32(data + 1);
-+-                if((len <= (UINT_MAX - 6) && (datalen >= (6 + len))) {
-++                if(len <= (UINT_MAX - 6) && datalen >= (6 + len)) {
-+                     want_reply = data[5 + len];
-+                     _libssh2_debug(session,
-+                                    LIBSSH2_TRACE_CONN,
-+
-+From 436c45dc143cadc8c59afac6c4255be332856581 Mon Sep 17 00:00:00 2001
-+From: Will Cosgrove <will@panic.com>
-+Date: Thu, 29 Aug 2019 15:29:00 -0700
-+Subject: [PATCH 5/5] added additional parentheses for clarity
-+
-+---
-+ src/packet.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/packet.c b/src/packet.c
-+index bd4c39e46..2e01bfc5d 100644
-+--- a/src/packet.c
-++++ b/src/packet.c
-+@@ -569,7 +569,7 @@ _libssh2_packet_add(LIBSSH2_SESSION * session, unsigned char *data,
-+                 uint32_t len = 0;
-+                 unsigned char want_reply = 0;
-+                 len = _libssh2_ntohu32(data + 1);
-+-                if(len <= (UINT_MAX - 6) && datalen >= (6 + len)) {
-++                if((len <= (UINT_MAX - 6)) && (datalen >= (6 + len))) {
-+                     want_reply = data[5 + len];
-+                     _libssh2_debug(session,
-+                                    LIBSSH2_TRACE_CONN,
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index 5cc0232e17de..8ce9c814df05 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -15,12 +15,8 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64;
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index e170e4931b83..1e49a72096a3 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPackages, fetchurl, gettext, fetchpatch
++{ stdenv, lib, buildPackages, fetchurl, gettext
+ , genPosixLockObjOnly ? false
+ }: let
+   genPosixLockObjOnlyAttrs = lib.optionalAttrs genPosixLockObjOnly {
+@@ -17,25 +17,14 @@
+   };
+ in stdenv.mkDerivation (rec {
+   pname = "libgpg-error";
+-  version = "1.36";
++  version = "1.38";
  
-   patches = [
--    # not able to use fetchpatch here: infinite recursion
--    (fetchurl {
--      name = "CVE-2019-17498.patch";
--      url = "https://github.com/libssh2/libssh2/pull/402.patch";
--      sha256 = "1n9s2mcz5dkw0xpm3c5x4hzj8bar4i6z0pr1rmqjplhfg888vdvc";
+   src = fetchurl {
+     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "0z696dmhfxm2n6pmr8b857wwljq9h633yi99bhbn7h88f91rigds";
++    sha256 = "00px79xzyc5lj8aig7i4fhk29h1lkqp4840wjfgi9mv9m9sq566q";
+   };
+ 
+-  # Remove gawk buildfix on > 1.36
+-  patches = [
+-    (fetchpatch {
+-      url = "https://dev.gnupg.org/rE7865041c77f4f7005282f10f9b6666b19072fbdf?diff=1";
+-      sha256 = "0hs4rpwqq2afpsbqliq451jjaysq2iyzxvd9sx3992b4vnllgqqq";
 -    })
-+    # Not able to use fetchpatch here: infinite recursion
-+    ./CVE-2019-17498.patch
-   ];
- 
-   meta = with stdenv.lib; {
+-  ];
+-
+   postPatch = ''
+-    # Remove on > 1.36 release: gawk upgrade fix didn't include Makefile regeneration
+-    sed 's/-v namespace=errnos_/-v pkg_namespace=errnos_/' -i src/Makefile.in
+-
+     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+   '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
+     ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
