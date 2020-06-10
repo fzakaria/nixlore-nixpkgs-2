@@ -1,19 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual section on Cleaning the Nix Store is missing useful info
-Date: Wed, 10 Jun 2020 17:53:49 +0000
-Message-ID: <89998.c642165803@nixpkgs.nixlore.dev>
-In-Reply-To: <89998@nixpkgs.nixlore.dev>
-References: <89998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gjs: 1.64.2 -> 1.64.3
+Date: Wed, 10 Jun 2020 18:00:02 +0000
+Message-ID: <89955.c642169162@nixpkgs.nixlore.dev>
+In-Reply-To: <89955@nixpkgs.nixlore.dev>
+References: <89955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89998#issuecomment-642165803
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89955#issuecomment-642169162
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file where this is documented is this one:
+Yeah, unfortunately the installedTests have been broken for a while: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.installed-tests.gjs.x86_64-linux 
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/administration/cleaning-store.xml
-
-Can you try to work on a pull request where you describe the suggested changes so we can review them? Thank you!
+IIRC the environment require something extra for the Gio override test. Think we looked at it when doing 3.36 without finding a solution?
