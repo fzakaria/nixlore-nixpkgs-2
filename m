@@ -1,15 +1,19 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add python packages for fake-useragent, scrapy-fake-useragent, scrapy-deltafetch, scrapy-splash
-Date: Wed, 10 Jun 2020 21:54:03 +0000
-Message-ID: <90071.c642287580@nixpkgs.nixlore.dev>
-In-Reply-To: <90071@nixpkgs.nixlore.dev>
-References: <90071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving: 4.4.1 -> 4.5
+Date: Wed, 10 Jun 2020 23:46:04 +0000
+Message-ID: <90073.c642323524@nixpkgs.nixlore.dev>
+In-Reply-To: <90073@nixpkgs.nixlore.dev>
+References: <90073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071#issuecomment-642287580
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90073#issuecomment-642323524
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python37Packages.scrapy-fake-useragent python37Packages.scrapy-splash python37Packages.scrapy-deltafetch
+Additionally tested `ocaml-ng.ocamlPackages_4_06.bap`, found it was working.
+
+Both `ocamlPackages.irmin-http` and `ocamlPackages.irmin-unix` built on my machine with this change pulled down. I don't know why they failed on the automated build.
+
+I would support the merge of this update.
