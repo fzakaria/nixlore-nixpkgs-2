@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
-Date: Wed, 10 Jun 2020 02:40:12 +0000
-Message-ID: <89493.rc437827953@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2020 02:45:55 +0000
+Message-ID: <89493.rc437829454@nixpkgs.nixlore.dev>
 In-Reply-To: <89493.rc435589340@nixpkgs.nixlore.dev>
 References: <89493@nixpkgs.nixlore.dev> <89493.rc435589340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#discussion_r437827953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#discussion_r437829454
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  name = "wait-for-it";
 
-`-p` uses attribute names so it behaves correctly. Only `nix-env` without `-A` will be problematic. I suggested using `yyyy-mm-dd-unstable` version format to sidestep this elsewhere.
+See also https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-630326316
