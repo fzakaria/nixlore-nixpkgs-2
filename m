@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
-Date: Wed, 10 Jun 2020 02:47:18 +0000
-Message-ID: <89493.rc437829798@nixpkgs.nixlore.dev>
-In-Reply-To: <89493.rc435589895@nixpkgs.nixlore.dev>
-References: <89493@nixpkgs.nixlore.dev> <89493.rc435589895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.simple-mpv-webui: init at 1.0.0
+Date: Wed, 10 Jun 2020 03:48:53 +0000
+Message-ID: <89262.rc437843999@nixpkgs.nixlore.dev>
+In-Reply-To: <89262.rc436288972@nixpkgs.nixlore.dev>
+References: <89262@nixpkgs.nixlore.dev> <89262.rc436288972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#discussion_r437829798
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89262#discussion_r437843999
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wait-for-it/default.nix b/pkgs/tools/networking/wait-for-it/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    repo = "wait-for-it";
-> +    rev = "c096cface5fbd9f2d6b037391dfecae6fde1362e";
-> +    sha256 = "1k1il4bk8l2jmfrrcklznc8nbm69qrjgxm20l02k01vhv2m2jc85";
-> +  };
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./wait-for-it.sh $out/bin
-> +  '';
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20967,6 +20967,7 @@ in
+>    mpvScripts = recurseIntoAttrs {
+>      convert = callPackage ../applications/video/mpv/scripts/convert.nix {};
+>      mpris = callPackage ../applications/video/mpv/scripts/mpris.nix {};
+> +    simple-mpv-webui = callPackage ../applications/video/mpv/scripts/simple-mpv-webui.nix {};
 
-It is just a standard UNIX utility, see [`install(1)`](https://linux.die.net/man/1/install).
+I personally prefer to use the same name as in the GitHub repo in order to make searching easier, even if it implies repeating "mpv". I think this approach is used in other places, such as Python packages (e.g. `pythonPackages.python-dateutil`).
