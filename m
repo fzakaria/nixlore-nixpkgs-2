@@ -1,41 +1,40 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyside2: don't fail import on missing `shiboken2`
-Date: Wed, 10 Jun 2020 22:52:18 +0000
-Message-ID: <90103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyside2: resolve failing import
+Date: Wed, 10 Jun 2020 22:52:19 +0000
+Message-ID: <90103.patch.6df8995af947@nixpkgs.nixlore.dev>
+In-Reply-To: <90103@nixpkgs.nixlore.dev>
+References: <90103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90103/commits/6df8995af94751be183903cf4dc4650a10373d3e
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't fail on
-`nix-shell -p "python3.withPackages (p: with p; [ pyside2 ])" --run 'python -c "import pyside2"'`
- with a `ModuleNotFoundError: No module named 'shiboken2'`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-# before
-/nix/store/w88qlmzijrqm68j8xx1xm1x8r9q6vlv7-pyside2-5.12.3       1419920272
-# after
-/nix/store/lyca0iilbgpj9izrdglm9zlvpc6hgznq-pyside2-5.12.3       1420060640
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Currently,
+  `nix-shell -p "python3.withPackages (p: with p; [ pyside2 ])" --run 'python -c "import pyside2"'`
+fails with a:
+  `ModuleNotFoundError: No module named 'shiboken2'`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90103
-base-commit: e596d5cd63d2751b610f7d54a6877d8cf2116707
+ pkgs/development/python-modules/pyside2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
+index afa48569e2ac..8134e8a573af 100644
+--- a/pkgs/development/python-modules/pyside2/default.nix
++++ b/pkgs/development/python-modules/pyside2/default.nix
+@@ -23,11 +23,12 @@ stdenv.mkDerivation rec {
+     "-DPYTHON_EXECUTABLE=${python.interpreter}"
+   ];
+ 
+-  nativeBuildInputs = [ cmake ninja qt5.qmake shiboken2 python ];
++  nativeBuildInputs = [ cmake ninja qt5.qmake python ];
+   buildInputs = with qt5; [
+     qtbase qtxmlpatterns qtmultimedia qttools qtx11extras qtlocation qtscript
+     qtwebsockets qtwebengine qtwebchannel qtcharts qtsensors qtsvg
+   ];
++  propagatedBuildInputs = [ shiboken2 ];
+ 
+   meta = with stdenv.lib; {
+     description = "LGPL-licensed Python bindings for Qt";
