@@ -1,60 +1,58 @@
 From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.scrapy-deltafetch: init at 1.2.1
-Date: Wed, 10 Jun 2020 17:11:29 +0000
-Message-ID: <90071.patch.50932c3c8543@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.scrapy-splash: init at 0.7.2
+Date: Wed, 10 Jun 2020 17:11:30 +0000
+Message-ID: <90071.patch.0247a56a46cf@nixpkgs.nixlore.dev>
 In-Reply-To: <90071@nixpkgs.nixlore.dev>
 References: <90071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071/commits/50932c3c854375d820a8abe38d545188f76b9ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071/commits/0247a56a46cffbe7dbac9ec24e8f5f8bbc297401
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scrapy-deltafetch/default.nix             | 22 +++++++++++++++++++
+ .../python-modules/scrapy-splash/default.nix  | 20 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapy-deltafetch/default.nix
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrapy-splash/default.nix
 
-diff --git a/pkgs/development/python-modules/scrapy-deltafetch/default.nix b/pkgs/development/python-modules/scrapy-deltafetch/default.nix
+diff --git a/pkgs/development/python-modules/scrapy-splash/default.nix b/pkgs/development/python-modules/scrapy-splash/default.nix
 new file mode 100644
-index 000000000000..cf6f8a010714
+index 000000000000..7799186d6216
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrapy-deltafetch/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, pytest, scrapy, bsddb3 }:
++++ b/pkgs/development/python-modules/scrapy-splash/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchPypi, buildPythonPackage, pytest, hypothesis, scrapy }:
 +
 +buildPythonPackage rec {
-+  pname = "scrapy-deltafetch";
-+  version = "1.2.1";
++  pname = "scrapy-splash";
++  version = "0.7.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1m511psddvlapg492ny36l8rzy7z4i39yx6a1agxzfz6s9b83fq8";
++    sha256 = "1dg7csdza2hzqskd9b9gx0v3saqsch4f0fwdp0a3p0822aqqi488";
 +  };
 +
-+  propagatedBuildInputs = [ bsddb3 scrapy ];
-+
-+  checkInputs = [ pytest ];
++  checkInputs = [ pytest hypothesis scrapy ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Scrapy spider middleware to ignore requests to pages containing items seen in previous crawls";
-+    homepage = "https://github.com/scrapy-plugins/scrapy-deltafetch";
++    description = "Scrapy+Splash for JavaScript integration";
++    homepage = "https://github.com/scrapy-plugins/scrapy-splash";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ evanjs ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00104604b3a3..4aa900ae1a07 100644
+index 4aa900ae1a07..a91912b36bfa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6904,6 +6904,8 @@ in {
+@@ -6906,6 +6906,8 @@ in {
  
-   scrapy-fake-useragent = callPackage ../development/python-modules/scrapy-fake-useragent { };
+   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
  
-+  scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
++  scrapy-splash = callPackage ../development/python-modules/scrapy-splash { };
 +
    pandocfilters = callPackage ../development/python-modules/pandocfilters { };
  
