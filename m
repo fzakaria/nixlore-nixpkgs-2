@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromiumBeta and chromiumDev are broken on master, chromiumBeta broken on 20.03
-Date: Wed, 10 Jun 2020 09:23:30 +0000
-Message-ID: <89615.closed.1591781010@nixpkgs.nixlore.dev>
-In-Reply-To: <89615@nixpkgs.nixlore.dev>
-References: <89615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumina.lumina: make bsdtar available for lumina-archiver
+Date: Wed, 10 Jun 2020 10:05:13 +0000
+Message-ID: <89736.merged.1591783513@nixpkgs.nixlore.dev>
+In-Reply-To: <89736@nixpkgs.nixlore.dev>
+References: <89736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89615
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89736
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7a25acbac4074994584712ae4dd9db655b67404a.
