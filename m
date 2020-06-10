@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python: bugsnag: 3.6.0 -> 3.6.1
-Date: Wed, 10 Jun 2020 14:23:12 +0000
-Message-ID: <90058.patch.41dba08dd0ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python: python-can: 3.3.2 -> 3.3.3
+Date: Wed, 10 Jun 2020 14:23:13 +0000
+Message-ID: <90058.patch.2f44bcd02a3a@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/41dba08dd0ca5df86616f1857f8d01e715e7ceba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/2f44bcd02a3a90c43d4b5d04140142bac41a58f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bugsnag/default.nix | 4 ++--
+ pkgs/development/python-modules/can/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
-index 2f0e67683d9a..612ab13c1934 100644
---- a/pkgs/development/python-modules/bugsnag/default.nix
-+++ b/pkgs/development/python-modules/bugsnag/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
+index 3629e0097eda..0a7e58ac8006 100644
+--- a/pkgs/development/python-modules/can/default.nix
++++ b/pkgs/development/python-modules/can/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "bugsnag";
--  version = "3.6.0";
-+  version = "3.6.1";
+   pname = "python-can";
+-  version = "3.3.2";
++  version = "3.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17cjh7g8gbr0gb22nzybkw7vq9x5wfa5ln94hhzijbz934bw1f37";
-+    sha256 = "8878437aa44ec485cecb255742035b3b98a6c7e7d167a943b5fbe597b2f8f7f9";
+-    sha256 = "5fefb5c1e7e7f07faefc02c6eac79f9b58376f007048a04d8e7f325d48ec6b2e";
++    sha256 = "ecd69cf6b2f0235345ebe607a15325cf1384c85b24ffbe1d68c3754357f87488";
    };
  
-   propagatedBuildInputs = [ six webob ];
+   propagatedBuildInputs = [ wrapt pyserial aenum ] ++ lib.optional (pythonOlder "3.5") typing;
