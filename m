@@ -1,39 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/36] hackage2nix.yaml: un-break maintained packages
-Date: Wed, 10 Jun 2020 08:55:55 +0000
-Message-ID: <90032.patch.4ae36e1c3e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/36] hackage2nix: gitit is still broken, I'm afraid
+Date: Wed, 10 Jun 2020 08:55:56 +0000
+Message-ID: <90032.patch.90656c850ea1@nixpkgs.nixlore.dev>
 In-Reply-To: <90032@nixpkgs.nixlore.dev>
 References: <90032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/4ae36e1c3e08128e53c0449430528f4d983b101a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032/commits/90656c850ea1e176e8ae2450d284452691e0fdf7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @sorki to please fix gcodehs and ttn-client.
+Related to https://github.com/NixOS/nixpkgs/pull/89795.
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e2a183cf5b99..1c9e1c139fcb 100644
+index 1c9e1c139fcb..6f66cdcc8c14 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5148,7 +5148,6 @@ broken-packages:
-   - gas
-   - gbu
-   - gc-monitoring-wai
--  - gcodehs
-   - gconf
-   - gdax
-   - gdiff-ig
-@@ -10336,7 +10335,6 @@ broken-packages:
-   - tsvsql
-   - tsweb
-   - ttask
--  - ttn-client
-   - tttool
-   - tubes
-   - tuntap
+@@ -5307,6 +5307,7 @@ broken-packages:
+   - github-webhooks
+   - githud
+   - gitignore
++  - gitit
+   - gitlab-api
+   - gitlib
+   - gitlib-cmdline
