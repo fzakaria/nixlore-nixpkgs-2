@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-language-server: 0.1.1 -> 0.1.2
-Date: Wed, 10 Jun 2020 17:42:49 +0000
-Message-ID: <89780.merged.1591810969@nixpkgs.nixlore.dev>
-In-Reply-To: <89780@nixpkgs.nixlore.dev>
-References: <89780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corerad: add settings option to supersede configFile
+Date: Wed, 10 Jun 2020 17:49:49 +0000
+Message-ID: <89781.c642163390@nixpkgs.nixlore.dev>
+In-Reply-To: <89781@nixpkgs.nixlore.dev>
+References: <89781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89780
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89781#issuecomment-642163390
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ebfdad49e8985792c0d1af43ff1be6c87c9a9e.
+@GrahamcOfBorg test corerad
