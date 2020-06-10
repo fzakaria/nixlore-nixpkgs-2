@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man: 2.9.0 -> 2.9.2
-Date: Wed, 10 Jun 2020 12:39:42 +0000
-Message-ID: <90050.patch.12d4cbc55c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <90050@nixpkgs.nixlore.dev>
-References: <90050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-applets: 3.36.3 -> 3.36.4
+Date: Wed, 10 Jun 2020 12:40:42 +0000
+Message-ID: <89979.r428010197@nixpkgs.nixlore.dev>
+In-Reply-To: <89979@nixpkgs.nixlore.dev>
+References: <89979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90050/commits/12d4cbc55c5a8f9351a67b86cc62b84f22cfe004
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89979#pullrequestreview-428010197
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/man-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index f19e5fd5b9df..7b8835622c8d 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
- 
- stdenv.mkDerivation rec {
--  name = "man-db-2.9.0";
-+  name = "man-db-2.9.2";
- 
-   src = fetchurl {
-     url = "mirror://savannah/man-db/${name}.tar.xz";
--    sha256 = "0qg2sdn8mayya0ril484iz1r7hi46l68d2d80cr6lvc7x3csqjjx";
-+    sha256 = "0z04kwv5ymmd0pzadpaag696jfckg6rbz8x4jrgj09bmqqk3yf3v";
-   };
- 
-   outputs = [ "out" "doc" ];
+Changes look okay: https://ftp.gnome.org/pub/GNOME/sources/gnome-applets/3.36/gnome-applets-3.36.4.news
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
