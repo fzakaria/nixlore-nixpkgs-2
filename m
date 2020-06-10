@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Support Raspberry Pi 4 (8 GB)
-Date: Wed, 10 Jun 2020 20:15:31 +0000
-Message-ID: <89717.r428385873@nixpkgs.nixlore.dev>
-In-Reply-To: <89717@nixpkgs.nixlore.dev>
-References: <89717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Wed, 10 Jun 2020 21:35:06 +0000
+Message-ID: <89723.c642280309@nixpkgs.nixlore.dev>
+In-Reply-To: <89723@nixpkgs.nixlore.dev>
+References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89717#pullrequestreview-428385873
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723#issuecomment-642280309
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The change is listed in-line, and is as @arachnist said.
-
-Everything else looks alright, though I could not test the following, only built them: `rpiboot-unstable`, `libraspberrypi` and `raspberrypi-tools`.
+Will the maintainers of the affected packages be notified in any way?
