@@ -1,50 +1,68 @@
-From: "Greg Price" <gnprice@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cpython: Drop unrecognized --with-threads configure flag.
-Date: Wed, 10 Jun 2020 14:21:34 +0000
-Message-ID: <90058.patch.9d8831c8fe31@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] rustPlatform: increase build-speed of `checkPhase` for rust-packages
+Date: Wed, 10 Jun 2020 14:21:35 +0000
+Message-ID: <90058.patch.04248f606f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/9d8831c8fe31ce26777274af68054c55342f48dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/04248f606f4ebfe298bfbfed3680a2fd5dacf796
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ./configure script prints a warning when passed this flag,
-starting with 3.7:
-
-  configure: WARNING: unrecognized options: --with-threads
-
-The reason is that there's no longer such a thing as a build
-without threads.
-
-Eliminate the warning, by only passing the flag on the older releases
-that accept it.
-
-Upstream change and discussion:
-  https://github.com/python/cpython/commit/a6a4dc816
-  https://bugs.python.org/issue31370
+When running `cargo test --release`, the artifacts from `buildPhase`
+will be reused here. Previously, most of the stuff had to be recompiled
+without optimizations.
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/rust/default.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index b778b62f908d..1df70fb99ccb 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -136,10 +136,12 @@ in with passthru; stdenv.mkDerivation {
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 93770d71a10d..6cece0048333 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -162,22 +162,17 @@ stdenv.mkDerivation (args // {
+         --frozen ${concatStringsSep " " cargoBuildFlags}
+     )
  
-   configureFlags = [
-     "--enable-shared"
--    "--with-threads"
-     "--without-ensurepip"
-     "--with-system-expat"
-     "--with-system-ffi"
-+  ] ++ optionals (pythonOlder "3.7") [
-+    # This is unconditionally true starting in CPython 3.7.
-+    "--with-threads"
-   ] ++ optionals (sqlite != null && isPy3k) [
-     "--enable-loadable-sqlite-extensions"
-   ] ++ optionals (openssl != null) [
+-    # rename the output dir to a architecture independent one
+-    mapfile -t targets < <(find "$NIX_BUILD_TOP" -type d | grep '${releaseDir}$')
+-    for target in "''${targets[@]}"; do
+-      rm -rf "$target/../../${buildType}"
+-      ln -srf "$target" "$target/../../"
+-    done
+-
+     runHook postBuild
+   '';
+ 
+-  checkPhase = args.checkPhase or ''
++  checkPhase = args.checkPhase or (let
++    argstr = "${stdenv.lib.optionalString (buildType == "release") "--release"} --target ${rustTarget} --frozen";
++  in ''
+     runHook preCheck
+-    echo "Running cargo cargo test -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
+-    cargo test -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
++    echo "Running cargo cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
++    cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+     runHook postCheck
+-  '';
++  '');
+ 
+   doCheck = args.doCheck or true;
+ 
+@@ -187,6 +182,13 @@ stdenv.mkDerivation (args // {
+ 
+   installPhase = args.installPhase or ''
+     runHook preInstall
++
++    # rename the output dir to a architecture independent one
++    mapfile -t targets < <(find "$NIX_BUILD_TOP" -type d | grep '${releaseDir}$')
++    for target in "''${targets[@]}"; do
++      rm -rf "$target/../../${buildType}"
++      ln -srf "$target" "$target/../../"
++    done
+     mkdir -p $out/bin $out/lib
+ 
+     find $releaseDir \
