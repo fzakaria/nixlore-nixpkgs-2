@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osinfo-db-tools: 1.7.0 -> 1.8.0
-Date: Wed, 10 Jun 2020 21:05:51 +0000
-Message-ID: <90093.patch.ffe966a3359a@nixpkgs.nixlore.dev>
-In-Reply-To: <90093@nixpkgs.nixlore.dev>
-References: <90093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-apcupsd-exporter: new module
+Date: Wed, 10 Jun 2020 21:10:00 +0000
+Message-ID: <90077.rc438410120@nixpkgs.nixlore.dev>
+In-Reply-To: <90077.patch.e45146d94bf6@nixpkgs.nixlore.dev>
+References: <90077@nixpkgs.nixlore.dev> <90077.patch.e45146d94bf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90093/commits/ffe966a3359ad7a8b7e14bc20f64ff7b2b77e573
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90077#discussion_r438410120
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/osinfo-db-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/apcupsd.nix b/nixos/modules/services/monitoring/prometheus/exporters/apcupsd.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  cfg = config.services.prometheus.exporters.apcupsd;
+> +in
+> +{
+> +  port = 9162;
+> +  extraOpts = {
+> +    apcupsdAddress = mkOption {
+> +      type = types.str;
+> +      default = ":3551";
 
-diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
-index a93ec0ab573f..c0921a496cc2 100644
---- a/pkgs/tools/misc/osinfo-db-tools/default.nix
-+++ b/pkgs/tools/misc/osinfo-db-tools/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osinfo-db-tools";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    sha256 = "08x8mrafphyll0d35xdc143rip3ahrz6bmzhc85nwhq7yk2vxpab";
-+    sha256 = "038q3gzdbkfkhpicj0755mw1q4gbvn57pslpw8n2dp3lds9im0g9";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gettext perl python3 ];
+Does this connect to localhost by default? Probably a NIS thing, not familiar with it.
