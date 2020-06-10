@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python: pandas: 1.0.3 -> 1.0.4
-Date: Wed, 10 Jun 2020 14:22:43 +0000
-Message-ID: <90058.patch.63767fc2548c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python: tqdm: 4.46.0 -> 4.46.1
+Date: Wed, 10 Jun 2020 14:22:44 +0000
+Message-ID: <90058.patch.462aa777dfbb@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/63767fc2548c39de568077dd41242f1adb7ea95a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/462aa777dfbb45829321dead7749382e3d551e8c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 0f4a35420865..5d7bb4a6d696 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -30,11 +30,11 @@ let
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index af72dc6b8a5f..138c24ebbe3c 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -9,11 +9,11 @@
  
- in buildPythonPackage rec {
-   pname = "pandas";
--  version = "1.0.3";
-+  version = "1.0.4";
+ buildPythonPackage rec {
+   pname = "tqdm";
+-  version = "4.46.0";
++  version = "4.46.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "11j5s6hz29yh3rwa2rjgric0knbhp9shphd4i7hx00xr5wr2xx1j";
-+    sha256 = "b35d625282baa7b51e82e52622c300a1ca9f786711b2af7cbe64f1e6831f4126";
+-    sha256 = "4733c4a10d0f2a4d098d801464bdaf5240c7dadd2a7fde4ee93b0a0efd9fb25e";
++    sha256 = "cd140979c2bebd2311dfb14781d8f19bd5a9debb92dcab9f6ef899c987fcf71f";
    };
  
-   checkInputs = [ pytest glibcLocales moto hypothesis ];
+   checkInputs = [ nose coverage glibcLocales flake8 ];
