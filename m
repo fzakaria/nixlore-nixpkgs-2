@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabianhauser" <fabianhauser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: network manager broken
-Date: Wed, 10 Jun 2020 13:33:55 +0000
-Message-ID: <90015.c642012908@nixpkgs.nixlore.dev>
-In-Reply-To: <90015@nixpkgs.nixlore.dev>
-References: <90015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamster: init at 3.0.2
+Date: Wed, 10 Jun 2020 13:45:16 +0000
+Message-ID: <90051.rc438133539@nixpkgs.nixlore.dev>
+In-Reply-To: <90051.rc438119275@nixpkgs.nixlore.dev>
+References: <90051@nixpkgs.nixlore.dev> <90051.rc438119275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90015#issuecomment-642012908
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90051#discussion_r438133539
+X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting, pushed dc318b393feb004890c18a6683fe66af25a54ad2 and 9b47854f24b5235a7ed300c4039793875eb807ad, which should fix that. We might need to apply similar fixes to other VPN plug-ins.
+> diff --git a/pkgs/applications/misc/hamster-time-tracker/default.nix b/pkgs/applications/misc/hamster-time-tracker/default.nix
+> @@ -0,0 +1,49 @@
+> +{ stdenv, fetchzip, python3Packages, intltool, dbus-glib, glib, itstool
+
+Fixed with 41829d56444ed8e46208f6121552c9c99f969eb0
