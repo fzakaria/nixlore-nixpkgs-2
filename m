@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dovecot2: turn `mailboxes`-option into an attr-set
-Date: Wed, 10 Jun 2020 17:45:44 +0000
-Message-ID: <89486.c642161109@nixpkgs.nixlore.dev>
-In-Reply-To: <89486@nixpkgs.nixlore.dev>
-References: <89486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: add libstdc++ and libgcc_s permissions to apparmor profile
+Date: Wed, 10 Jun 2020 17:50:25 +0000
+Message-ID: <89530.merged.1591811425@nixpkgs.nixlore.dev>
+In-Reply-To: <89530@nixpkgs.nixlore.dev>
+References: <89530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89486#issuecomment-642161109
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89530
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this didn't get any feedback until now, I decided to request a review from the folks suggested by GitHub :)
+Merged into master as f2d1568282807adee0c985ffda243caea7d16b28.
