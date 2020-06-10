@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: Add Bluetooth
-Date: Wed, 10 Jun 2020 17:53:30 +0000
-Message-ID: <89461.merged.1591811610@nixpkgs.nixlore.dev>
-In-Reply-To: <89461@nixpkgs.nixlore.dev>
-References: <89461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dovecot2: turn `mailboxes`-option into an attr-set
+Date: Wed, 10 Jun 2020 17:54:09 +0000
+Message-ID: <89486.r428295238@nixpkgs.nixlore.dev>
+In-Reply-To: <89486@nixpkgs.nixlore.dev>
+References: <89486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89461
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89486#pullrequestreview-428295238
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9930b8fd3d98a6d44c4518a10056ee0b9f0866fc.
+Approved.
+
+Small nit, else LGTM. Though, I don't use dovecot, so I can't verify this works... I'm trusting you already did that ;)
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
