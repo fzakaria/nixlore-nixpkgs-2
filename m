@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.34 -> 0.35
-Date: Wed, 10 Jun 2020 10:42:52 +0000
-Message-ID: <90038.c641918507@nixpkgs.nixlore.dev>
-In-Reply-To: <90038@nixpkgs.nixlore.dev>
-References: <90038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.13.6 -> 1.14.0
+Date: Wed, 10 Jun 2020 10:43:42 +0000
+Message-ID: <89944.merged.1591785822@nixpkgs.nixlore.dev>
+In-Reply-To: <89944@nixpkgs.nixlore.dev>
+References: <89944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90038#issuecomment-641918507
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89944
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, trying to compile this with 0.34 fails because of changes to the doc generator... we probably have to write the buildPhase manually now to make it compile Crystal first and then use the compiled version to generate the docs.
+Merged into master as 9bfa44f745e23cf3c9d6b753b368b91ae91353f2.
