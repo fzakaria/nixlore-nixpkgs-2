@@ -1,21 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: shared clipboard does not work
-Date: Wed, 10 Jun 2020 06:57:10 +0000
-Message-ID: <89923.c641771593@nixpkgs.nixlore.dev>
-In-Reply-To: <89923@nixpkgs.nixlore.dev>
-References: <89923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: fix a couple of bugs
+Date: Wed, 10 Jun 2020 07:02:10 +0000
+Message-ID: <90019.c641774567@nixpkgs.nixlore.dev>
+In-Reply-To: <90019@nixpkgs.nixlore.dev>
+References: <90019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89923#issuecomment-641771593
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90019#issuecomment-641774567
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the provided OVA (https://nixos.org/download.html#nixos-virtualbox) works for me OotB for the bidirectionally shared clipboard on nixOS host as well after enabling it in the machine settings.
+I used the default.nix from master. The biggest issues:
 
-Won't go to the office today, so can't tell more about the windows hosted machine.
+- Player UID tracking (for keeping player stats and records in defrag) not working
+- Xolonium font missing
 
-Anyway, automatic resize did not work, but thats kind of expected as I neither have installed the patch from the forum, nor the PR from the repo as this was just a 5 minute test machine.
+It's obvious from the package in master that especially player UIDs are not working because source/d0_blind_id is not built and linked, nor is the public key copied over to the installation path.
 
-You need to show more of your configuration.
+Also the xolonium font can't work since the freetype shared library path is not patchElf'ed in.
