@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baobab: Fix missing icons on KDE
-Date: Wed, 10 Jun 2020 09:38:20 +0000
-Message-ID: <90030.rc437994181@nixpkgs.nixlore.dev>
-In-Reply-To: <90030.patch.d58823e85a35@nixpkgs.nixlore.dev>
-References: <90030@nixpkgs.nixlore.dev> <90030.patch.d58823e85a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] red: init at 0bfb499
+Date: Wed, 10 Jun 2020 09:39:03 +0000
+Message-ID: <90035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90030#discussion_r437994181
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90035
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
-> @@ -1,30 +1,54 @@
-> [...]
-> +  postPatch = ''
-> +    cp -r ../icons .
-> +  '';
-> +
-> +  # Deletes traductions for Icon Entry in .desktop
-> +  # And deletes the NotShowIn=KDE thing.
-> +  postBuild = ''
-> +    sed -i "/^Icon\[.*\].*$/d" data/org.gnome.baobab.desktop
+###### Motivation for this change
 
-What is wrong with translations? Translators are explicitly told not to translate the icon names. It would only be used for RTL icon if applicable.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90035
+base-commit: 9c6c7acf2218dc38009a5e630bb7ce1034b93318
