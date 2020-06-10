@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.34 -> 0.35
-Date: Wed, 10 Jun 2020 10:40:37 +0000
-Message-ID: <90038.c641917347@nixpkgs.nixlore.dev>
-In-Reply-To: <90038@nixpkgs.nixlore.dev>
-References: <90038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 6.4.2 -> 6.4.3
+Date: Wed, 10 Jun 2020 10:41:33 +0000
+Message-ID: <89978.merged.1591785693@nixpkgs.nixlore.dev>
+In-Reply-To: <89978@nixpkgs.nixlore.dev>
+References: <89978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90038#issuecomment-641917347
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89978
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For playing around @NixOS/crystal-lang
+Merged into master as 744f87ab7d957608429e552769c0f20708024a95.
