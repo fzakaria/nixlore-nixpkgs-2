@@ -1,35 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pcre2: 10.34 -> 10.35
-Date: Wed, 10 Jun 2020 14:22:27 +0000
-Message-ID: <90058.patch.55258867b922@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] linux: CONFIG_MOUSE_ELAN_I2C_SMBUS=y
+Date: Wed, 10 Jun 2020 14:22:28 +0000
+Message-ID: <90058.patch.0f2e56950559@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/55258867b922839d8349a2483ceeecf81703907c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/0f2e569505597fc700049d06eeb54b3cf7656582
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/development/libraries/pcre2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-index 6c5d526d523b..d39b91355b98 100644
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ b/pkgs/development/libraries/pcre2/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index d239455ad344..148a2c83c8ad 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -720,6 +720,7 @@ let
+       PSI = whenAtLeast "4.20" yes;
  
- stdenv.mkDerivation rec {
-   pname = "pcre2";
--  version = "10.34";
-+  version = "10.35";
-   src = fetchurl {
-     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
--    sha256 = "1jlqnzcz2yi70dm40wyfa9w8is9z2kh4dl8zjnv3vqd9mgzp7i3l";
-+    sha256 = "04s6kmk9qdd4rjz477h547j4bx7hfz0yalpvrm381rqc5ghaijww";
-   };
- 
-   configureFlags = [
+       MODVERSIONS        = whenOlder "4.9" yes;
++      MOUSE_ELAN_I2C_SMBUS = yes;
+       MOUSE_PS2_ELANTECH = yes; # Elantech PS/2 protocol extension
+       MTRR_SANITIZER     = yes;
+       NET_FC             = yes; # Fibre Channel driver support
