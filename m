@@ -1,84 +1,51 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] libexif: 0.6.21 -> 0.6.22
-Date: Wed, 10 Jun 2020 14:22:29 +0000
-Message-ID: <90058.patch.e761cfe50ac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] jbig2dec: 0.17 -> 0.18
+Date: Wed, 10 Jun 2020 14:22:30 +0000
+Message-ID: <90058.patch.d1dcd310ddaf@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/e761cfe50ac6a9204af703e2bb91e89ba521db02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/d1dcd310ddaf4dfcd192fb09e97c441836082cd8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- build from git
-- enable cross compilation
----
- .../development/libraries/libexif/default.nix | 47 +++++--------------
- 1 file changed, 13 insertions(+), 34 deletions(-)
+Fixes https://nvd.nist.gov/vuln/detail/CVE-2020-12268
 
-diff --git a/pkgs/development/libraries/libexif/default.nix b/pkgs/development/libraries/libexif/default.nix
-index 090c6a2fff34..fd2ed39e34a4 100644
---- a/pkgs/development/libraries/libexif/default.nix
-+++ b/pkgs/development/libraries/libexif/default.nix
-@@ -1,45 +1,24 @@
--{ stdenv, fetchurl, fetchpatch, gettext }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, gettext }:
+autoreconfHook was added because the build was failing on missing
+install-sh.
+---
+ pkgs/development/libraries/jbig2dec/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index 8cc2ce008716..22d38a080cab 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -1,18 +1,19 @@
+-{ stdenv, fetchurl, python3, autoconf }:
++{ stdenv, fetchurl, python3, autoreconfHook }:
  
  stdenv.mkDerivation rec {
--  name = "libexif-0.6.21";
-+  pname = "libexif";
-+  version = "0.6.22";
+-  name = "jbig2dec-0.17";
++  pname = "jbig2dec";
++  version = "0.18";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/libexif/${name}.tar.bz2";
--    sha256 = "06nlsibr3ylfwp28w8f5466l6drgrnydgxrm4jmxzrmk5svaxk8n";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "${pname}-${builtins.replaceStrings ["."] ["_"] version}-release";
-+    sha256 = "0mzndakdi816zcs13z7yzp7hj031p2dcyfq2p391r63d9z21jmy1";
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs950/${name}.tar.gz";
+-    sha256 = "0wpvslmwazia3z8gyk343kbq6yj47pxr4x5yjvx332v309qssazp";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs952/${pname}-${version}.tar.gz";
++    sha256 = "0pigfw2v0ppvr0lbysm69gx0zsa5q2q92yrb8af2j3im6x97f6cy";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2017-7544.patch";
--      url = "https://github.com/libexif/libexif/commit/c39acd1692023b26290778a02a9232c873f9d71a.patch";
--      sha256 = "0xgx6ly2i4q05shb61mfx6njwf1yp347jkznm0ka4m85i41xm6sd";
--    })
--    (fetchpatch {
--      name = "CVE-2018-20030-1.patch";
--      url = "https://github.com/libexif/libexif/commit/5d28011c40ec86cf52cffad541093d37c263898a.patch";
--      sha256 = "1wv8s962wmbn2m2xypgirf12g6msrbplpsmd5bh86irfwhkcppj3";
--    })
--    (fetchpatch {
--      name = "CVE-2018-20030-2.patch";
--      url = "https://github.com/libexif/libexif/commit/6aa11df549114ebda520dde4cdaea2f9357b2c89.patch";
--      sha256 = "01aqvz63glwq6wg0wr7ykqqghb4abgq77ghvhizbzadg1k4h7drx";
--      excludes = [ "NEWS" ];
--    })
--    (fetchpatch {
--      name = "CVE-2019-9278.patch";
--      url = "https://github.com/libexif/libexif/commit/75aa73267fdb1e0ebfbc00369e7312bac43d0566.patch";
--      sha256 = "10ikg33mips5zq9as7l9xqnyzbg1wwr4sw17517nzf4hafjpasrj";
--    })
--  ];
-+  nativeBuildInputs = [ autoreconfHook gettext ];
+   postPatch = ''
+     patchShebangs test_jbig2dec.py
+   '';
  
--  buildInputs = [ gettext ];
--
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = "https://libexif.github.io/";
-     description = "A library to read and manipulate EXIF data in digital photographs";
--    license = stdenv.lib.licenses.lgpl21;
--    platforms = stdenv.lib.platforms.unix;
--    maintainers = [ stdenv.lib.maintainers.erictapen ];
-+    license = licenses.lgpl21;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ erictapen ];
-   };
+-  buildInputs = [ autoconf ];
++  buildInputs = [ autoreconfHook ];
  
- }
+   checkInputs = [ python3 ];
+   doCheck = true;
