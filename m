@@ -1,39 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] interception-tools: 0.1.1 -> 0.2.1
-Date: Tue, 09 Jun 2020 23:57:28 +0000
-Message-ID: <89996.patch.764e06928bab@nixpkgs.nixlore.dev>
-In-Reply-To: <89996@nixpkgs.nixlore.dev>
-References: <89996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add snappy dependency to leveldb.
+Date: Wed, 10 Jun 2020 00:06:39 +0000
+Message-ID: <89852.r427626312@nixpkgs.nixlore.dev>
+In-Reply-To: <89852@nixpkgs.nixlore.dev>
+References: <89852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89996/commits/764e06928bab8e9c9a5a6dd1aba5347a153bf842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89852#pullrequestreview-427626312
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/interception-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/inputmethods/interception-tools/default.nix b/pkgs/tools/inputmethods/interception-tools/default.nix
-index a6aed47d964c..39a28214fe20 100644
---- a/pkgs/tools/inputmethods/interception-tools/default.nix
-+++ b/pkgs/tools/inputmethods/interception-tools/default.nix
-@@ -2,14 +2,14 @@
-   libevdev, udev }:
- 
- let
--  version = "0.1.1";
-+  version = "0.2.1";
-   baseName = "interception-tools";
- in stdenv.mkDerivation {
-   name = "${baseName}-${version}";
- 
-   src = fetchurl {
-     url = "https://gitlab.com/interception/linux/tools/repository/v${version}/archive.tar.gz";
--    sha256 = "14g4pphvylqdb922va322z1pbp12ap753hcf7zf9sii1ikvif83j";
-+    sha256 = "0lqz89wsf9r5xdgflincysxg4l8fpgg5z8zczhhrg9s5787srfzi";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+```
+7 package marked as broken and skipped:
+bareos chaps chronos cpp_ethereum marathon mesos spark
+
+3 package failed to build:
+caffe python37Packages.caffe python38Packages.caffe
+
+19 package built:
+brise ceph ceph-client fcitx-engines.rime gerbil gerbil-unstable haskellPackages.higher-leveldb haskellPackages.leveldb-haskell haskellPackages.leveldb-haskell-fork leveldb libceph librime minetestserver_4 minetestserver_5 python27Packages.plyvel python37Packages.plyvel python38Packages.plyvel sambaFull wiredtiger
+```
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
