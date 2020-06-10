@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcodeIntel: 20200520 -> 20200609
-Date: Wed, 10 Jun 2020 19:28:25 +0000
-Message-ID: <89981.c642211159@nixpkgs.nixlore.dev>
-In-Reply-To: <89981@nixpkgs.nixlore.dev>
-References: <89981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamster: init at 3.0.2
+Date: Wed, 10 Jun 2020 19:43:43 +0000
+Message-ID: <90051.rc438366558@nixpkgs.nixlore.dev>
+In-Reply-To: <90051.rc438152718@nixpkgs.nixlore.dev>
+References: <90051@nixpkgs.nixlore.dev> <90051.rc438152718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89981#issuecomment-642211159
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90051#discussion_r438366558
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the security label *sigh*.
+> diff --git a/pkgs/applications/misc/hamster-time-tracker/default.nix b/pkgs/applications/misc/hamster-time-tracker/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    python3Packages.setuptools
+> +    wrapGAppsHook
+> +    glib
+> +    gobject-introspection
+> +    pango
+> +    gdk-pixbuf
+> +    atk
 
-> CrossTalk/SRBDS Shows Possibility Of Leaking Information Across Physical CPU Cores
-
-https://www.phoronix.com/scan.php?page=article&item=crosstalk-srbds-vulnerability&num=1
-
-> Ha, Intel were *so proud* of their high throughput RDRAND, and now it turns out they leak the values all over the other cores and the microcode patch to fix it... has a 97% performance hit. As in you get ~1/30th of the performance you used to. Whoops!
-> 
-> https://www.phoronix.com/scan.php?page=news_item&px=RdRand-3-Percent
-
-https://twitter.com/marcan42/status/1270641885288165378
+Weird. Either way, they should go to `buildInputs` as runtime dependencies.
