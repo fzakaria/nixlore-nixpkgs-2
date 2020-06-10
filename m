@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: 7.4.0 -> 7.4.1
-Date: Wed, 10 Jun 2020 12:43:18 +0000
-Message-ID: <89905.merged.1591792998@nixpkgs.nixlore.dev>
-In-Reply-To: <89905@nixpkgs.nixlore.dev>
-References: <89905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execline: 2.6.0.0 -> 2.6.1.0
+Date: Wed, 10 Jun 2020 12:49:07 +0000
+Message-ID: <89985.merged.1591793347@nixpkgs.nixlore.dev>
+In-Reply-To: <89985@nixpkgs.nixlore.dev>
+References: <89985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89905
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89985
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 879202bf3747e69868065973bc6ad5bc4620bfb3.
+Merged into master as a3698d9f36b4135143fd61dcd04c09823d2c2fcc.
