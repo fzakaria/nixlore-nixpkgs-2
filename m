@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.gnome-music: 3.36.2 -> 3.36.3
-Date: Wed, 10 Jun 2020 01:08:30 +0000
-Message-ID: <89950.r427645067@nixpkgs.nixlore.dev>
-In-Reply-To: <89950@nixpkgs.nixlore.dev>
-References: <89950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: 2.64.2 -> 2.64.3
+Date: Wed, 10 Jun 2020 01:11:48 +0000
+Message-ID: <89942.r427646078@nixpkgs.nixlore.dev>
+In-Reply-To: <89942@nixpkgs.nixlore.dev>
+References: <89942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89950#pullrequestreview-427645067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89942#pullrequestreview-427646078
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes okay: https://ftp.gnome.org/pub/GNOME/sources/gnome-music/3.36/gnome-music-3.36.3.news
-Builds and runs.
+Changes look okay: https://ftp.gnome.org/pub/GNOME/sources/glib-networking/2.64/glib-networking-2.64.3.news
 
 Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
