@@ -1,31 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] rustPlatform: fix log
-Date: Wed, 10 Jun 2020 14:21:37 +0000
-Message-ID: <90058.patch.f236714d65ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] Merge branch 'staging-next' into PR 82342
+Date: Wed, 10 Jun 2020 14:21:38 +0000
+Message-ID: <90058.patch.5eaabaf08914@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/f236714d65baa74404e5e25a24b6208134971752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/5eaabaf08914bb6c73173aa135643eb696735f16
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 9f11919974a8..b7d19ccd4a0a 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -180,7 +180,7 @@ stdenv.mkDerivation (args // {
-     argstr = "${stdenv.lib.optionalString (buildType == "release") "--release"} --target ${rustTarget} --frozen";
-   in ''
-     runHook preCheck
--    echo "Running cargo cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
-+    echo "Running cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
-     cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
-     runHook postCheck
-   '');
+[nixlore: commit 5eaabaf08914bb6c73173aa135643eb696735f16 is a merge and has no patch of its own.]
