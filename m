@@ -1,63 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.7-apsw fails tests on 20.03
-Date: Wed, 10 Jun 2020 21:45:55 +0000
-Message-ID: <90097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asio: 1.12 -> 1.16
+Date: Wed, 10 Jun 2020 21:50:42 +0000
+Message-ID: <90098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90098
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The tests for python3.7-apsw fails on 20.03. This breaks `weechat-matrix` for me.
+1.16 will now build on Darwin, properly mark it as such.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A python3Packages.apsw`
+Keep asio_1_10 and asio_1_12 for applications which cannot easily upgrade.
 
-**Additional context**
-```
-/nix/store/wpr0wiflmp7q738kykaz0nzhcwzzwpai-python3.7-setuptools-44.0.0/lib/python3.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '3.30.1-r1' to '3.30.1.post1'
-  normalized_version,
-running test
-                Python /nix/store/izgnj066l940pn1gy3zg3m2mpp7lh21a-python3-3.7.6/bin/python3.7 sys.version_info(major=3, minor=7, micro=6, releaselevel='final', serial=0)
-Testing with APSW file /nix/store/vz0fg0vrfgb2xiqjh9fkwp85p53syi6a-python3.7-apsw-3.30.1-r1/lib/python3.7/site-packages/apsw.cpython-37m-x86_64-linux-gnu.so
-          APSW version 3.30.1-r1
-    SQLite lib version 3.32.2
-SQLite headers version 3032002
-    Using amalgamation False
-.............................................................F.........................
-======================================================================
-FAIL: testScalarFunctions (tests.APSW)
-Verify scalar functions
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests.py", line 1325, in testScalarFunctions
-    self.assertEqual(c.execute("select deterministic()=deterministic()").fetchall()[0][0], 1)
-AssertionError: 0 != 1
+Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 
-----------------------------------------------------------------------
-Ran 87 tests in 100.179s
+###### Motivation for this change
+Another package dependency on `asio` broken in Darwin (will not compile).
+The latest version will compile: upgraded.
 
-FAILED (failures=1)
-builder for '/nix/store/y1f81nk5170gayb3gjmxr95js3yd7bpj-python3.7-apsw-3.30.1-r1.drv' failed with exit code 1
-```
-**Notify maintainers**
+###### Things done
 
-No maintainer for package :(
-
-**Metadata**
-release-20.03 @ 20.03-713-gd3bfabe7b5b
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3Packages.apsw
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions (Ubuntu 18.04)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev 931cd746"`
+- [n/a] Tested execution of all binary files (usually in `./result/bin/`)
+- [n/a] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90097
+GitHub: https://github.com/NixOS/nixpkgs/pull/90098
+base-commit: ccaa301add0b33b233627d4e974adc4a4b4fd9da
