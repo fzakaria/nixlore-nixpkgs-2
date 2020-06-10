@@ -1,42 +1,35 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gdb: 9.1 -> 9.2
-Date: Wed, 10 Jun 2020 14:22:26 +0000
-Message-ID: <90058.patch.3d2010311fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pcre2: 10.34 -> 10.35
+Date: Wed, 10 Jun 2020 14:22:27 +0000
+Message-ID: <90058.patch.55258867b922@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/3d2010311fd2280728dd404d4157086222a8c57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/55258867b922839d8349a2483ceeecf81703907c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2020-05/msg00008.html
-for release information
 ---
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
+ pkgs/development/libraries/pcre2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index f6a001e488c3..7702df423bb5 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index 6c5d526d523b..d39b91355b98 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -2,10 +2,10 @@
  
- let
-   basename = "gdb-${version}";
--  version = "9.1";
-+  version = "9.2";
- in
- 
- assert pythonSupport -> python3 != null;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
+ stdenv.mkDerivation rec {
+   pname = "pcre2";
+-  version = "10.34";
++  version = "10.35";
    src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
--    sha256 = "0dqp1p7w836iwijg1zb4a784n0j4pyjiw5v6h8fg5lpx6b40x7k9";
-+    sha256 = "0mf5fn8v937qwnal4ykn3ji1y2sxk0fa1yfqi679hxmpg6pdf31n";
+     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
+-    sha256 = "1jlqnzcz2yi70dm40wyfa9w8is9z2kh4dl8zjnv3vqd9mgzp7i3l";
++    sha256 = "04s6kmk9qdd4rjz477h547j4bx7hfz0yalpvrm381rqc5ghaijww";
    };
  
-   postPatch = if stdenv.isDarwin then ''
+   configureFlags = [
