@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mcbeth" <mcbeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slurm: 19.05.5.1 -> 19.05.7.1 (+bugfixes)
-Date: Wed, 10 Jun 2020 14:56:11 +0000
-Message-ID: <90041.c642064242@nixpkgs.nixlore.dev>
-In-Reply-To: <90041@nixpkgs.nixlore.dev>
-References: <90041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setzer: init at 0.2.8
+Date: Wed, 10 Jun 2020 15:18:01 +0000
+Message-ID: <90047.c642078149@nixpkgs.nixlore.dev>
+In-Reply-To: <90047@nixpkgs.nixlore.dev>
+References: <90047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90041#issuecomment-642064242
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90047#issuecomment-642078149
+X-GitHub-Login: mcbeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back ported to 20.03 in 118e07c36106fa8e8529e397d85eda8cff55b24b and 8946799e079e466c0420c18312861090e08a8fe7
+I'm on a weird frankenstein environment still, but when I check out this branch and build, everything I tried seems to work, except GTK throws a bunch of warnings about being unable to load SVG icons, which makes many of the features difficult to decode (the sidebar and the build button are two examples):
+![image](https://user-images.githubusercontent.com/683809/84285833-f284c980-ab0b-11ea-81fc-56ae3dd6e57e.png)
