@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 46.0.0 -> 47.0.0
-Date: Wed, 10 Jun 2020 12:22:31 +0000
-Message-ID: <90048.patch.59ceaf7e3393@nixpkgs.nixlore.dev>
-In-Reply-To: <90048@nixpkgs.nixlore.dev>
-References: <90048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.4.2 -> 1.5.1
+Date: Wed, 10 Jun 2020 12:22:55 +0000
+Message-ID: <89957.c641967716@nixpkgs.nixlore.dev>
+In-Reply-To: <89957@nixpkgs.nixlore.dev>
+References: <89957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90048/commits/59ceaf7e33935313f0ae33400e69a24f6285fab0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89957#issuecomment-641967716
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just booted my x1 carbon gen 7 with new firmware, it works normally:
+```
+[    7.345822] sof-audio-pci 0000:00:1f.3: use msi interrupt mode
+[    7.371687] sof-audio-pci 0000:00:1f.3: hda codecs found, mask 5
+[    7.371689] sof-audio-pci 0000:00:1f.3: using HDA machine driver skl_hda_dsp_generic now
+[    7.373705] sof-audio-pci 0000:00:1f.3: unexpected ipc interrupt raised!
+[    7.373706] sof-audio-pci 0000:00:1f.3: error: no reply expected, received 0x0
+[    7.476532] sof-audio-pci 0000:00:1f.3: Firmware info: version 1:5:0-7e6cd
+[    7.476534] sof-audio-pci 0000:00:1f.3: Firmware: ABI 3:16:0 Kernel ABI 3:12:0
+[    7.476534] sof-audio-pci 0000:00:1f.3: warn: FW ABI is more recent than kernel
+[    7.476866] sof-audio-pci 0000:00:1f.3: warning: unknown ext header type 3 size 0x1c
+[    7.476883] sof-audio-pci 0000:00:1f.3: warning: unknown ext header type 4 size 0x10
+[    7.476902] sof-audio-pci 0000:00:1f.3: firmware boot complete
+```
+With same errors like before ( error: no reply expected, received 0x0 ), dmic works normally (like before).
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 87b4a5418cef..68f3cac1bfac 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "46.0.0";
-+  version = "47.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "1vyfvpsllnzhzaaz3s9lqlnkmnqchyhxj2d47bfyizs982r5kg24";
-+    sha256 = "1s8y9khyfjg06mr7rmm26pk0b3nbkcrs56r29a9l57wbkqyl7qp9";
-   };
- 
-   nativeBuildInputs = [
+I'm happy with the patch, hope they will add `go.sh` next time we will do update.
+
+Thanks!
