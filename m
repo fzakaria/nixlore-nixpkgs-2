@@ -1,75 +1,64 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Greg Price" <gnprice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] ripasso-cursive: fix tests
-Date: Wed, 10 Jun 2020 14:21:46 +0000
-Message-ID: <90058.patch.913dcddb6852@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] cpython: Use autoreconfHook to rebuild configure script.
+Date: Wed, 10 Jun 2020 14:21:47 +0000
+Message-ID: <90058.patch.52c04b0347d6@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/913dcddb6852e53e64cd6f6e7f998d6b6f57841e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/52c04b0347d60064f11ae8430e5a6c57a30ec831
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed since we store artifacts in `target/<arch>/<profile>`.
+In particular this will let us use patches that apply to configure.ac.
 ---
- pkgs/tools/security/ripasso/cursive.nix     |  2 ++
- pkgs/tools/security/ripasso/fix-tests.patch | 35 +++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/security/ripasso/fix-tests.patch
+ .../development/interpreters/python/cpython/2.7/default.nix | 6 ++++--
+ pkgs/development/interpreters/python/cpython/default.nix    | 2 ++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ripasso/cursive.nix b/pkgs/tools/security/ripasso/cursive.nix
-index c8a55d3f397f..29229bff0028 100644
---- a/pkgs/tools/security/ripasso/cursive.nix
-+++ b/pkgs/tools/security/ripasso/cursive.nix
-@@ -12,6 +12,8 @@ buildRustPackage rec {
-     sha256 = "164da20j727p8l7hh37j2r8pai9sj402nhswvg0nrlgj53nr6083";
-   };
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index 0df49213f5a3..e9d6c97cfd45 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -12,6 +12,7 @@
+ , zlib
+ , self
+ , configd, coreutils
++, autoreconfHook
+ , python-setup-hook
+ # Some proprietary libs assume UCS2 unicode, especially on darwin :(
+ , ucsEncoding ? 4
+@@ -186,8 +187,9 @@ let
+     ++ optionals x11Support [ tcl tk xlibsWrapper libX11 ]
+     ++ optional (stdenv.isDarwin && configd != null) configd;
+   nativeBuildInputs =
+-    optionals (stdenv.hostPlatform != stdenv.buildPlatform)
+-    [ buildPackages.stdenv.cc buildPackages.python ];
++    [ autoreconfHook ]
++    ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform)
++      [ buildPackages.stdenv.cc buildPackages.python ];
  
-+  patches = [ ./fix-tests.patch ];
-+
-   cargoSha256 = "1wpn67v0xmxhn1dgzhh1pwz1yc3cizmfxhpb7qv9b27ynx4486ji";
+   mkPaths = paths: {
+     C_INCLUDE_PATH = makeSearchPathOutput "dev" "include" paths;
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 7dbe6216e728..b860e357b04b 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -12,6 +12,7 @@
+ , zlib
+ , self
+ , configd
++, autoreconfHook
+ , python-setup-hook
+ , nukeReferences
+ # For the Python package set
+@@ -51,6 +52,7 @@ let
+   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";
  
-   cargoBuildFlags = [ "-p ripasso-cursive -p ripasso-man" ];
-diff --git a/pkgs/tools/security/ripasso/fix-tests.patch b/pkgs/tools/security/ripasso/fix-tests.patch
-new file mode 100644
-index 000000000000..433ff933b1f7
---- /dev/null
-+++ b/pkgs/tools/security/ripasso/fix-tests.patch
-@@ -0,0 +1,35 @@
-+diff --git a/src/pass/test.rs b/src/pass/test.rs
-+index c980a2f..2e6c8cc 100644
-+--- a/src/pass/test.rs
-++++ b/src/pass/test.rs
-+@@ -56,6 +56,7 @@ fn populate_password_list_small_repo() {
-+     base_path.pop();
-+     base_path.pop();
-+     base_path.pop();
-++    base_path.pop();
-+     base_path.push("testres");
-+ 
-+     let mut password_dir: PathBuf = base_path.clone();
-+@@ -84,6 +85,7 @@ fn populate_password_list_repo_with_deleted_files() {
-+     base_path.pop();
-+     base_path.pop();
-+     base_path.pop();
-++    base_path.pop();
-+     base_path.push("testres");
-+ 
-+     let mut password_dir: PathBuf = base_path.clone();
-+@@ -112,6 +114,7 @@ fn populate_password_list_directory_without_git() {
-+     base_path.pop();
-+     base_path.pop();
-+     base_path.pop();
-++    base_path.pop();
-+     base_path.push("testres");
-+ 
-+     let mut password_dir: PathBuf = base_path.clone();
-+@@ -149,4 +152,4 @@ fn parse_signing_keys_empty() {
-+     let result = PasswordStore::parse_signing_keys(&None).unwrap();
-+ 
-+     assert_eq!(result.len(), 0);
-+-}
-+\ No newline at end of file
-++}
+   nativeBuildInputs = [
++    autoreconfHook
+     nukeReferences
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     buildPackages.stdenv.cc
