@@ -1,59 +1,33 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "jobojeha" <jobojeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.scrapy-splash: init at 0.7.2
-Date: Wed, 10 Jun 2020 17:11:30 +0000
-Message-ID: <90071.patch.0247a56a46cf@nixpkgs.nixlore.dev>
-In-Reply-To: <90071@nixpkgs.nixlore.dev>
-References: <90071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paraview: 5.6.3 -> 5.8.0
+Date: Wed, 10 Jun 2020 17:12:51 +0000
+Message-ID: <90072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071/commits/0247a56a46cffbe7dbac9ec24e8f5f8bbc297401
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90072
+X-GitHub-Login: jobojeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scrapy-splash/default.nix  | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapy-splash/default.nix
+###### Motivation for this change
+Update ParaView to latest release 5.8.0.
+Closing my packaging request at https://github.com/NixOS/nixpkgs/issues/89167
 
-diff --git a/pkgs/development/python-modules/scrapy-splash/default.nix b/pkgs/development/python-modules/scrapy-splash/default.nix
-new file mode 100644
-index 000000000000..7799186d6216
---- /dev/null
-+++ b/pkgs/development/python-modules/scrapy-splash/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchPypi, buildPythonPackage, pytest, hypothesis, scrapy }:
-+
-+buildPythonPackage rec {
-+  pname = "scrapy-splash";
-+  version = "0.7.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1dg7csdza2hzqskd9b9gx0v3saqsch4f0fwdp0a3p0822aqqi488";
-+  };
-+
-+  checkInputs = [ pytest hypothesis scrapy ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Scrapy+Splash for JavaScript integration";
-+    homepage = "https://github.com/scrapy-plugins/scrapy-splash";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ evanjs ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4aa900ae1a07..a91912b36bfa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6906,6 +6906,8 @@ in {
- 
-   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
- 
-+  scrapy-splash = callPackage ../development/python-modules/scrapy-splash { };
-+
-   pandocfilters = callPackage ../development/python-modules/pandocfilters { };
- 
-   pandoc-attributes = callPackage ../development/python-modules/pandoc-attributes { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90072
+base-commit: 0bee0cb8224dfc3c2388413a2d774727ddb0a0c3
