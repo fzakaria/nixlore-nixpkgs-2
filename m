@@ -1,26 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: apply patch providing absolute path to pipewire-media-session
-Date: Wed, 10 Jun 2020 12:51:55 +0000
-Message-ID: <89611.rc438096558@nixpkgs.nixlore.dev>
-In-Reply-To: <89611.rc438094249@nixpkgs.nixlore.dev>
-References: <89611@nixpkgs.nixlore.dev> <89611.rc438094249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Update qemu to qemu 5.0.0
+Date: Wed, 10 Jun 2020 16:22:57 +0000
+Message-ID: <89678.c642117970@nixpkgs.nixlore.dev>
+In-Reply-To: <89678@nixpkgs.nixlore.dev>
+References: <89678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89611#discussion_r438096558
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89678#issuecomment-642117970
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -44,6 +45,12 @@ stdenv.mkDerivation rec {
->      sha256 = "0g149vyaigf4gzm764fcgxxci9niw19z0af9afs4diwq5xzr1qd3";
->    };
->  
-> +  patches = [ (fetchpatch {
-> +    # https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/263
-> +    url = "https://gitlab.freedesktop.org/flokli/pipewire/-/commit/195978c75f8e9e04e826c62414a54a8cded794ea.patch";
-> +    sha256 = "04wp8hnxlxbsfa946gw07w7xsrsqv4kax410kbk9wly1jcbf2rfi";
-> +  })];
+Just a draft attempt. Wanted to see if it would build without patches :)
 
-It contains wrong uninstalled path but that should not matter for installed package.
+On Sat, Jun 6, 2020 at 9:23 PM ajs124 <notifications@github.com> wrote:
+
+> Duplicate of #86291 <https://github.com/NixOS/nixpkgs/pull/86291>
+>
+> And what's with the patches and foo thing?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/89678#issuecomment-640141770>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADWWN7LKD4CCYTFCO3XLFTRVLTYBANCNFSM4NWGFZ5Q>
+> .
+>
