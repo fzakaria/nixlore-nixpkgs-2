@@ -1,23 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perlPackages.ExtUtilsPkgConfig is broken on master
-Date: Wed, 10 Jun 2020 19:54:48 +0000
-Message-ID: <90084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.merlin:_3.3.4_=E2=86=92_3.3.6?=
+Date: Wed, 10 Jun 2020 19:58:11 +0000
+Message-ID: <90085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90084
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90085
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A perlPackages.ExtUtilsPkgConfig`
+Fixes & improvements: https://github.com/ocaml/merlin/releases/tag/v3.3.5 https://github.com/ocaml/merlin/releases/tag/v3.3.6
 
-This is a bit annoying, as `perlPackages.ExtUtilsPkgConfig` -> `rxvt-unicode-plugins.bidi` -> `rxvt-unicode`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90084
+GitHub: https://github.com/NixOS/nixpkgs/pull/90085
+base-commit: ff53f0930e0effde74823ed7fa1bb7d521a627df
