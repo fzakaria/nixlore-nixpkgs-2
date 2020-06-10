@@ -1,33 +1,81 @@
-From: "mgdm" <mgdm@users.noreply.github.com>
+From: "Michael Maclean" <michael@mgdm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl-ais: init at 0.8.1
-Date: Wed, 10 Jun 2020 21:33:41 +0000
-Message-ID: <90095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl-ais: init at 0.8.1
+Date: Wed, 10 Jun 2020 21:33:42 +0000
+Message-ID: <90095.patch.5b8a78a97209@nixpkgs.nixlore.dev>
+In-Reply-To: <90095@nixpkgs.nixlore.dev>
+References: <90095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90095/commits/5b8a78a972092f7236179293c5cdcd7fb9358d45
 X-GitHub-Login: mgdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A package to receive AIS with RTL-SDR devices
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90095
-base-commit: e596d5cd63d2751b610f7d54a6877d8cf2116707
+ maintainers/maintainer-list.nix             |  6 ++++++
+ pkgs/applications/radio/rtl-ais/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/radio/rtl-ais/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8260f6fb27d4..e16a7ed02f80 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5027,6 +5027,12 @@
+     githubId = 223323;
+     name = "Miguel de la Cruz";
+   };
++  mgdm = {
++    email = "michael@mgdm.net";
++    github = "mgdm";
++    githubId = 71893;
++    name = "Michael Maclean";
++  };
+   mgregoire = {
+     email = "gregoire@martinache.net";
+     github = "M-Gregoire";
+diff --git a/pkgs/applications/radio/rtl-ais/default.nix b/pkgs/applications/radio/rtl-ais/default.nix
+new file mode 100644
+index 000000000000..f806f07d597d
+--- /dev/null
++++ b/pkgs/applications/radio/rtl-ais/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, pkgconfig, libusb1, rtl-sdr }:
++
++stdenv.mkDerivation {
++  name = "rtl-ais";
++  version = "0.8.1";
++  buildInputs = [ pkgconfig rtl-sdr libusb1 ];
++
++  src = fetchFromGitHub {
++    owner = "dgiardini";
++    repo = "rtl-ais";
++    rev = "0e85f4e5f9ce7378834c3129bc894580efc24291";
++    sha256 = "0wm4zai1vs89mf0zgz52q5w5rj8f3i3v6zg42hfb7aqabi25r3jf";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "A simple AIS tuner and generic dual-frequency FM demodulator";
++    homepage = "https://github.com/dgiardini/rtl-ais";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ mgdm ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc405432704d..83f43a6cdef4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21911,6 +21911,8 @@ in
+ 
+   rtl_433 = callPackage ../applications/radio/rtl_433 { };
+ 
++  rtl-ais = callPackage ../applications/radio/rtl-ais { };
++
+   rtl-sdr = callPackage ../applications/radio/rtl-sdr { };
+ 
+   rtv = callPackage ../applications/misc/rtv { };
