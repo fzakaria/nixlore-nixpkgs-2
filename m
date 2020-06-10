@@ -1,40 +1,15 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] urjtag: upgrade libftdi -> libftdi1
-Date: Wed, 10 Jun 2020 19:16:37 +0000
-Message-ID: <90083.patch.0448356c2ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <90083@nixpkgs.nixlore.dev>
-References: <90083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.gidgethub: 3.2.0 -> 4.1.1
+Date: Wed, 10 Jun 2020 19:29:49 +0000
+Message-ID: <90078.c642211832@nixpkgs.nixlore.dev>
+In-Reply-To: <90078@nixpkgs.nixlore.dev>
+References: <90078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90083/commits/0448356c2ef9fb008989662d32683b4376387efc
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90078#issuecomment-642211832
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, it has been observed to crash trying to connect to
-a device.
----
- pkgs/tools/misc/urjtag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/urjtag/default.nix b/pkgs/tools/misc/urjtag/default.nix
-index 63b809d6e9fa..f058f2cb8dde 100644
---- a/pkgs/tools/misc/urjtag/default.nix
-+++ b/pkgs/tools/misc/urjtag/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, autoconf, automake, pkgconfig, gettext, libtool, bison
--, flex, which, subversion, fetchurl, makeWrapper, libftdi, libusb-compat-0_1, readline
-+, flex, which, subversion, fetchurl, makeWrapper, libftdi1, libusb-compat-0_1, readline
- , python3
- , svfSupport ? true
- , bsdlSupport ? true
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ gettext autoconf automake libtool bison flex which
--    subversion makeWrapper readline libftdi libusb-compat-0_1 python3 ];
-+    subversion makeWrapper readline libftdi1 libusb-compat-0_1 python3 ];
- 
-   configureFlags = [
-     (stdenv.lib.enableFeature svfSupport   "svf")
+I have tested this and it works fine: https://github.com/timokau/marvins-playground/issues/15
