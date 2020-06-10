@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python: aioharmony: 0.2.1 -> 0.2.3
-Date: Wed, 10 Jun 2020 14:23:00 +0000
-Message-ID: <90058.patch.5bd70130501b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python: aiolifx: 0.6.7 -> 0.6.8
+Date: Wed, 10 Jun 2020 14:23:01 +0000
+Message-ID: <90058.patch.47f854075133@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/5bd70130501bf715f36937774544b7ce081a497d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/47f8540751331a2fdb76d3d0cf5a5588e45e7df3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioharmony/default.nix | 4 ++--
+ pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
-index 13769bbeaed3..09b6919495de 100644
---- a/pkgs/development/python-modules/aioharmony/default.nix
-+++ b/pkgs/development/python-modules/aioharmony/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
+index c40f8d3b4471..7b33b1c508f8 100644
+--- a/pkgs/development/python-modules/aiolifx/default.nix
++++ b/pkgs/development/python-modules/aiolifx/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "aioharmony";
--  version = "0.2.1";
-+  version = "0.2.3";
+   pname = "aiolifx";
+-  version = "0.6.7";
++  version = "0.6.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8c8f6e3b776e4e7eba5a1d2ae739aac6a1dd558a7f15951c34ffe0ee28f7f538";
-+    sha256 = "445323810978454ba3b32be53ba6b43cf9948586de3f9734b8743b55858b3cc7";
+-    sha256 = "cf53c9faea6eee25a466e73eef1753b82a75c7497648149c19c15342df2678f2";
++    sha256 = "9f9055bc2a9a72c5eab17e0ce5522edecd6de07e21cf347bf0cffabdabe5570e";
    };
  
-   disabled = !isPy3k;
+   # tests are not implemented
