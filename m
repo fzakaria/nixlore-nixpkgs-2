@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: boto3: 1.13.6 -> 1.13.23
-Date: Wed, 10 Jun 2020 14:23:10 +0000
-Message-ID: <90058.patch.2335a24f5d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: botocore: 1.16.6 -> 1.16.23
+Date: Wed, 10 Jun 2020 14:23:11 +0000
+Message-ID: <90058.patch.0b81332a8591@nixpkgs.nixlore.dev>
 In-Reply-To: <90058@nixpkgs.nixlore.dev>
 References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/2335a24f5d8a7f82911c7c5646aadccae010d434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058/commits/0b81332a85912d95e84b3650665a634e14eb3a57
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 2903b8ae7c66..1baa668d3c89 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 9bf977f831dd..060abad204b0 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.13.6"; # N.B: if you change this, change botocore too
-+  version = "1.13.23"; # N.B: if you change this, change botocore too
+   pname = "botocore";
+-  version = "1.16.6"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.16.23"; # N.B: if you change this, change boto3 and awscli to a matching version
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f1ac7eb23ff8b1d7e314123668ff1e93b874dd396ac5424adc443d68bd8a6fbf";
-+    sha256 = "bcaa88b2f81b88741c47da52f3414c876236700441df87b6198f860e6a200d6f";
+-    sha256 = "b9c8e0aa07770b7b371d586db41eef46e70bfc4ab47f7a1ee1acd4e9c811c6c9";
++    sha256 = "5831068c9b49b4c91b0733e0ec784a7733d8732359d73c67a07a0b0868433cae";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   propagatedBuildInputs = [
