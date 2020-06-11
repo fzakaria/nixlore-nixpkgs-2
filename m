@@ -1,87 +1,108 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/undervolt: fix up options' descriptions
-Date: Thu, 11 Jun 2020 14:50:54 +0000
-Message-ID: <90144.patch.f224b243db40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/undervolt: use `int` type for numeric options
+Date: Thu, 11 Jun 2020 14:50:55 +0000
+Message-ID: <90144.patch.24e0e0565413@nixpkgs.nixlore.dev>
 In-Reply-To: <90144@nixpkgs.nixlore.dev>
 References: <90144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144/commits/f224b243db40b79d8d6bc65916cc7b419c555c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144/commits/24e0e056541369dd8559c74bdf0f5060eb518b8c
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default `undervolt` package does not accept floating point numbers for any of its numeric
-arguments. This also mentions in what units are the values expressed.
 ---
- nixos/modules/services/hardware/undervolt.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ nixos/modules/services/hardware/undervolt.nix | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-index 284440975fe3..1e89e74cad08 100644
+index 1e89e74cad08..2e6fadc26fc1 100644
 --- a/nixos/modules/services/hardware/undervolt.nix
 +++ b/nixos/modules/services/hardware/undervolt.nix
-@@ -30,7 +30,7 @@ in
-       type = types.nullOr types.str;
-       default = null;
-       description = ''
--        The amount of voltage to offset the CPU cores by. Accepts a floating point number.
-+        The amount of voltage in mV to offset the CPU cores by.
-       '';
+@@ -27,7 +27,7 @@ in
      };
  
-@@ -38,7 +38,7 @@ in
-       type = types.nullOr types.str;
+     coreOffset = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The amount of voltage to offset the GPU by. Accepts a floating point number.
-+        The amount of voltage in mV to offset the GPU by.
-       '';
+         The amount of voltage in mV to offset the CPU cores by.
+@@ -35,7 +35,7 @@ in
      };
  
-@@ -46,7 +46,7 @@ in
-       type = types.nullOr types.str;
+     gpuOffset = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The amount of voltage to offset uncore by. Accepts a floating point number.
-+        The amount of voltage in mV to offset uncore by.
-       '';
+         The amount of voltage in mV to offset the GPU by.
+@@ -43,7 +43,7 @@ in
      };
  
-@@ -54,7 +54,7 @@ in
-       type = types.nullOr types.str;
+     uncoreOffset = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The amount of voltage to offset analogio by. Accepts a floating point number.
-+        The amount of voltage in mV to offset analogio by.
-       '';
+         The amount of voltage in mV to offset uncore by.
+@@ -51,7 +51,7 @@ in
      };
  
-@@ -62,7 +62,7 @@ in
-       type = types.nullOr types.str;
+     analogioOffset = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The temperature target. Accepts a floating point number.
-+        The temperature target in Celsius degrees.
-       '';
+         The amount of voltage in mV to offset analogio by.
+@@ -59,7 +59,7 @@ in
      };
  
-@@ -70,7 +70,7 @@ in
-       type = types.nullOr types.str;
+     temp = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The temperature target on AC power. Accepts a floating point number.
-+        The temperature target on AC power in Celsius degrees.
-       '';
+         The temperature target in Celsius degrees.
+@@ -67,7 +67,7 @@ in
      };
  
-@@ -78,7 +78,7 @@ in
-       type = types.nullOr types.str;
+     tempAc = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
        default = null;
        description = ''
--        The temperature target on battery power. Accepts a floating point number.
-+        The temperature target on battery power in Celsius degrees.
-       '';
+         The temperature target on AC power in Celsius degrees.
+@@ -75,7 +75,7 @@ in
      };
-   };
+ 
+     tempBat = mkOption {
+-      type = types.nullOr types.str;
++      type = types.nullOr types.int;
+       default = null;
+       description = ''
+         The temperature target on battery power in Celsius degrees.
+@@ -104,14 +104,14 @@ in
+         ExecStart = ''
+           ${pkgs.undervolt}/bin/undervolt \
+             ${optionalString cfg.verbose "--verbose"} \
+-            ${optionalString (cfg.coreOffset != null) "--core ${cfg.coreOffset}"} \
+-            ${optionalString (cfg.coreOffset != null) "--cache ${cfg.coreOffset}"} \
+-            ${optionalString (cfg.gpuOffset != null) "--gpu ${cfg.gpuOffset}"} \
+-            ${optionalString (cfg.uncoreOffset != null) "--uncore ${cfg.uncoreOffset}"} \
+-            ${optionalString (cfg.analogioOffset != null) "--analogio ${cfg.analogioOffset}"} \
+-            ${optionalString (cfg.temp != null) "--temp ${cfg.temp}"} \
+-            ${optionalString (cfg.tempAc != null) "--temp-ac ${cfg.tempAc}"} \
+-            ${optionalString (cfg.tempBat != null) "--temp-bat ${cfg.tempBat}"}
++            ${optionalString (cfg.coreOffset != null) "--core ${toString cfg.coreOffset}"} \
++            ${optionalString (cfg.coreOffset != null) "--cache ${toString cfg.coreOffset}"} \
++            ${optionalString (cfg.gpuOffset != null) "--gpu ${toString cfg.gpuOffset}"} \
++            ${optionalString (cfg.uncoreOffset != null) "--uncore ${toString cfg.uncoreOffset}"} \
++            ${optionalString (cfg.analogioOffset != null) "--analogio ${toString cfg.analogioOffset}"} \
++            ${optionalString (cfg.temp != null) "--temp ${toString cfg.temp}"} \
++            ${optionalString (cfg.tempAc != null) "--temp-ac ${toString cfg.tempAc}"} \
++            ${optionalString (cfg.tempBat != null) "--temp-bat ${toString cfg.tempBat}"}
+         '';
+       };
+     };
