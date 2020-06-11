@@ -1,17 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
-Date: Thu, 11 Jun 2020 15:43:53 +0000
-Message-ID: <90143.r429046315@nixpkgs.nixlore.dev>
-In-Reply-To: <90143@nixpkgs.nixlore.dev>
-References: <90143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos i18n.supportedLocales: increase systemPackages priority
+Date: Thu, 11 Jun 2020 15:44:25 +0000
+Message-ID: <90128.c642753342@nixpkgs.nixlore.dev>
+In-Reply-To: <90128@nixpkgs.nixlore.dev>
+References: <90128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#pullrequestreview-429046315
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90128#issuecomment-642753342
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+Looks good
