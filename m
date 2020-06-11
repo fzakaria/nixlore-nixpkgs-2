@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.14.0 -> 1.14.1
-Date: Thu, 11 Jun 2020 05:38:50 +0000
-Message-ID: <90089.reopened.1591853930@nixpkgs.nixlore.dev>
-In-Reply-To: <90089@nixpkgs.nixlore.dev>
-References: <90089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 2.1.1 -> 2.1.3
+Date: Thu, 11 Jun 2020 05:38:58 +0000
+Message-ID: <90104.reopened.1591853938@nixpkgs.nixlore.dev>
+In-Reply-To: <90104@nixpkgs.nixlore.dev>
+References: <90104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90104
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
