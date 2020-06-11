@@ -1,17 +1,26 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop-unwrapped: 5.5.1 -> 5.5.2
-Date: Thu, 11 Jun 2020 16:32:10 +0000
-Message-ID: <90011.r429087878@nixpkgs.nixlore.dev>
-In-Reply-To: <90011@nixpkgs.nixlore.dev>
-References: <90011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 0.12.1 -> 0.13.0
+Date: Thu, 11 Jun 2020 17:05:43 +0000
+Message-ID: <89994.r429113270@nixpkgs.nixlore.dev>
+In-Reply-To: <89994@nixpkgs.nixlore.dev>
+References: <89994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90011#pullrequestreview-429087878
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89994#pullrequestreview-429113270
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Anton-Latukha <Anton-Latukha@users.noreply.github.com>
+LGTM
+shows usage
+
+```[5 built, 8 copied (422.9 MiB), 102.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/89994
+1 package built:
+ipfs-cluster
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
