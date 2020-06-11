@@ -1,35 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] tinywm: add license
-Date: Thu, 11 Jun 2020 15:57:46 +0000
-Message-ID: <90148.patch.b2955e5000f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] licenses: add GNU Free Documentation License v1.1
+Date: Thu, 11 Jun 2020 15:57:47 +0000
+Message-ID: <90148.patch.d75a478ff243@nixpkgs.nixlore.dev>
 In-Reply-To: <90148@nixpkgs.nixlore.dev>
 References: <90148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/b2955e5000f54e89ec14fba648fb4589e09e0430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/d75a478ff24323ea32f29b740c77b414ae99f177
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/tinywm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/tinywm/default.nix b/pkgs/applications/window-managers/tinywm/default.nix
-index 0e30857267bd..d6ff4ad51a2e 100644
---- a/pkgs/applications/window-managers/tinywm/default.nix
-+++ b/pkgs/applications/window-managers/tinywm/default.nix
-@@ -42,10 +42,11 @@ stdenv.mkDerivation rec {
-       - Resize windows interactively with Alt+Button3 drag (right mouse button)
-       - Raise windows with Alt+F1 (not high on usability I know, but I needed a
-         keybinding in there somewhere)
--      - Focus windows with the mouse pointer (X does this on its own)      
-+      - Focus windows with the mouse pointer (X does this on its own)
-     '';
-     homepage = "http://incise.org/tinywm.html";
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = libX11.meta.platforms;
-+    license = licenses.publicDomain;
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 4c07797b16c2..b799a6ae8a43 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -276,6 +276,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "European Union Public License 1.2";
    };
- }
+ 
++  fdl11 = spdx {
++    spdxId = "GFDL-1.1-only";
++    fullName = "GNU Free Documentation License v1.1 only";
++  };
++
+   fdl12 = spdx {
+     spdxId = "GFDL-1.2-only";
+     fullName = "GNU Free Documentation License v1.2 only";
