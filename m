@@ -1,20 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rl2009.xml: Mention wrapMpv's new interface
-Date: Thu, 11 Jun 2020 13:17:31 +0000
-Message-ID: <89208.c642641484@nixpkgs.nixlore.dev>
-In-Reply-To: <89208@nixpkgs.nixlore.dev>
-References: <89208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_13: fix julia_13 missing Lib of lapack.
+Date: Thu, 11 Jun 2020 14:38:18 +0000
+Message-ID: <89270.merged.1591886298@nixpkgs.nixlore.dev>
+In-Reply-To: <89270@nixpkgs.nixlore.dev>
+References: <89270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89208#issuecomment-642641484
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89270
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that I switched from `super.wrapMpv` to `self.wrapMpv` in my example
-above. It applied the override script just fine here.
-
-Didn't notice. nice :+1:.
-
-I've updated the PR to include your diff and my release notes changes rebased on latest master.
+Merged into master as d65bcef36d38b77ecedd2c4b779c4faeb0c8e6d4.
