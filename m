@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "silviogutierrez" <silviogutierrez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix breaking change in lv2 1.18.0
-Date: Thu, 11 Jun 2020 20:08:02 +0000
-Message-ID: <89545.c642901839@nixpkgs.nixlore.dev>
-In-Reply-To: <89545@nixpkgs.nixlore.dev>
-References: <89545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Thu, 11 Jun 2020 21:16:20 +0000
+Message-ID: <89493.c642932019@nixpkgs.nixlore.dev>
+In-Reply-To: <89493@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89545#issuecomment-642901839
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#issuecomment-642932019
+X-GitHub-Login: silviogutierrez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Thank *you*!
-
-If you are interested, I have [a bunch of other, mostly audio related, PR's](https://github.com/NixOS/nixpkgs/pulls/magnetophon) open!  ;)
+Hi all, I think this is ready to go. Please let me know and many thanks for all your help.
