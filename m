@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.21.33 -> 0.21.36
-Date: Thu, 11 Jun 2020 05:16:58 +0000
-Message-ID: <89864.reopened.1591852618@nixpkgs.nixlore.dev>
-In-Reply-To: <89864@nixpkgs.nixlore.dev>
-References: <89864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.25.0 -> 2.26.1
+Date: Thu, 11 Jun 2020 05:18:05 +0000
+Message-ID: <89862.reopened.1591852685@nixpkgs.nixlore.dev>
+In-Reply-To: <89862@nixpkgs.nixlore.dev>
+References: <89862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89862
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
