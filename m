@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protozero: 1.6.8 -> 1.7.0
-Date: Thu, 11 Jun 2020 05:29:54 +0000
-Message-ID: <90122.reopened.1591853394@nixpkgs.nixlore.dev>
-In-Reply-To: <90122@nixpkgs.nixlore.dev>
-References: <90122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.88.0 -> 0.89.0
+Date: Thu, 11 Jun 2020 05:32:43 +0000
+Message-ID: <90123.reopened.1591853563@nixpkgs.nixlore.dev>
+In-Reply-To: <90123@nixpkgs.nixlore.dev>
+References: <90123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90123
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
