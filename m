@@ -1,19 +1,23 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "zzywysm" <zzywysm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
-Date: Thu, 11 Jun 2020 16:32:33 +0000
-Message-ID: <90142.c642793231@nixpkgs.nixlore.dev>
-In-Reply-To: <90142@nixpkgs.nixlore.dev>
-References: <90142@nixpkgs.nixlore.dev>
+Subject: Re: Musl as default instead of glibc
+Date: Thu, 11 Jun 2020 16:34:34 +0000
+Message-ID: <90147.c642794303@nixpkgs.nixlore.dev>
+In-Reply-To: <90147@nixpkgs.nixlore.dev>
+References: <90147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90142#issuecomment-642793231
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-642794303
+X-GitHub-Login: zzywysm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I somehow missed that the original author is semi-maintaining his github repo at https://github.com/jbeverly/pam_ssh_agent_auth
+musl advertises that it is "lightweight, fast, simple, free, correct", but one thing they do not advertise is resistance against exploitation.
 
-I updated some issues there and added a PR for Eelco's multi-keyfile patch. I'll wait for a bit, hopefully he'll answer soon.
+glibc has long been in an arms race against hackers, and as new techniques are found for attacking the glibc heap, glibc introduces mitigations against them.  A small part of this history is found here:
 
-@edolstra it turns out that the segfault is due to using EDCSA keys
+http://phrack.org/issues/61/6.html
+http://phrack.org/issues/66/10.html
+https://github.com/shellphish/how2heap
+
+What mitigations does musl offer to protect users from malicious input attempting to corrupt their processes' heaps?  Without this information, we can't tell if switching to musl is a security regression or not.
