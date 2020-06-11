@@ -1,15 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.110.1 -> 0.111.0
-Date: Thu, 11 Jun 2020 08:41:45 +0000
-Message-ID: <90126.c642503065@nixpkgs.nixlore.dev>
-In-Reply-To: <90126@nixpkgs.nixlore.dev>
-References: <90126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpcs3: 0.0.8-9300-341fdf7eb -> 0.0.10-10310-7df825855
+Date: Thu, 11 Jun 2020 08:48:00 +0000
+Message-ID: <90130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90126#issuecomment-642503065
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90130
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the documentation still mentions the legacy api password: https://www.home-assistant.io/docs/authentication/providers/#legacy-api-password
+**Requires #84232**
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90130
+base-commit: 8deeeb02197d67234ca8549d6876383a368f47f8
