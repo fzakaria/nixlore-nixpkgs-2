@@ -1,20 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Musl as default instead of glibc
-Date: Thu, 11 Jun 2020 15:48:16 +0000
-Message-ID: <90147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
+Date: Thu, 11 Jun 2020 15:55:32 +0000
+Message-ID: <90143.rc438895548@nixpkgs.nixlore.dev>
+In-Reply-To: <90143.rc438884897@nixpkgs.nixlore.dev>
+References: <90143@nixpkgs.nixlore.dev> <90143.rc438884897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#discussion_r438895548
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to many distributions such as Alpine Linux, a lot of software compiles with musl nowadays.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -2537,6 +2537,7 @@ default-package-overrides:
+> 
+>  extra-packages:
+>    - aeson < 0.8                         # newer versions don't work with GHC 7.6.x or earlier
+> +  - Agda == 2.6.1                       # Fix agda version
 
-It would mainly reduce the closure size significantly and improve static linking support. See https://www.etalabs.net/compare_libcs.html
-
-It would be interesting to see how much compiles under `pkgsMusl` attribute and make the switch at some point.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90147
+I've put "allows agdaPackages to depend on a fixed version"
