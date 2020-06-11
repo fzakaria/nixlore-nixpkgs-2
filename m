@@ -1,19 +1,30 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Agda: Fix haskell version 2.6.1
-Date: Thu, 11 Jun 2020 14:37:35 +0000
-Message-ID: <90143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Agda: Fix version 2.6.1
+Date: Thu, 11 Jun 2020 14:37:36 +0000
+Message-ID: <90143.patch.b381d9b4cc5b@nixpkgs.nixlore.dev>
+In-Reply-To: <90143@nixpkgs.nixlore.dev>
+References: <90143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143/commits/b381d9b4cc5bbdcd84ad9f2da24333d4f178048b
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future, it would be good to maintain multiple `agdaPackages` sets along side different versions, like how `coq-packages` is set up. To do this we would need access to different versions of Agda. As a start I have tried to fix version `2.6.1` of `Agda` so that the current package set can be fixed to this version and won't break when another version comes out.
-
-My understanding is that this will make an `Agda` package which follows the latest version, and an `Agda_2_6_1` package which is fixed on `2.6.1`. Apologies if what I have done in this PR does not do this or if there is a better way to achieve this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90143
-base-commit: 2d3f0fef7a13333ee76e3467aa80f64254274009
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 334f6a64b23c..8e4b0cba3581 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2537,6 +2537,7 @@ default-package-overrides:
+ 
+ extra-packages:
+   - aeson < 0.8                         # newer versions don't work with GHC 7.6.x or earlier
++  - Agda == 2.6.1                       # allows the agdaPackage set to be fixed to this version so that it won't break when another agda version is released.
+   - ansi-terminal == 0.10.3             # required by cabal-plan, and policeman in ghc-8.8.x
+   - aeson-pretty < 0.8                  # required by elm compiler
+   - apply-refact < 0.4                  # newer versions don't work with GHC 8.0.x
