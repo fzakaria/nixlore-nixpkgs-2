@@ -1,17 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] p7zip: switch to maintained fork
-Date: Thu, 11 Jun 2020 14:30:08 +0000
-Message-ID: <90140.c642696200@nixpkgs.nixlore.dev>
-In-Reply-To: <90140@nixpkgs.nixlore.dev>
-References: <90140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: don't move pam files on Darwin
+Date: Thu, 11 Jun 2020 14:32:56 +0000
+Message-ID: <90139.rc438831605@nixpkgs.nixlore.dev>
+In-Reply-To: <90139.patch.1f13d6506f39@nixpkgs.nixlore.dev>
+References: <90139@nixpkgs.nixlore.dev> <90139.patch.1f13d6506f39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90140#issuecomment-642696200
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90139#discussion_r438831605
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c I left you as the maintainer of 7zip, if that's OK.
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -201,12 +201,12 @@ server = stdenv.mkDerivation (common // {
+>      chmod +x "$out"/bin/wsrep_sst_common
+>      rm "$out"/bin/{mariadb-client-test,mariadb-test,mysql_client_test,mysqltest}
+>      rm -r "$out"/data # Don't need testing data
+> -    mv "$out"/OFF/suite/plugins/pam/pam_mariadb_mtr.so "$out"/share/pam/lib/security
+> -    mv "$out"/OFF/suite/plugins/pam/mariadb_mtr "$out"/share/pam/etc/security
+>      rm -r "$out"/OFF
 
-I couldn't test the osx specific parts.
+The `"$out"/OFF` directory is removed here, before the plugins are moved from it.
