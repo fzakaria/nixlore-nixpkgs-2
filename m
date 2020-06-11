@@ -1,73 +1,101 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruby: Make it possible for it to not reference cc at all
-Date: Thu, 11 Jun 2020 18:19:08 +0000
-Message-ID: <90151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby: Rename removeReferencesToCC flag to `!jitSupport`
+Date: Thu, 11 Jun 2020 18:19:09 +0000
+Message-ID: <90151.patch.f59f04352aac@nixpkgs.nixlore.dev>
+In-Reply-To: <90151@nixpkgs.nixlore.dev>
+References: <90151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90151/commits/f59f04352aace7ba228695de0ec8e716ce82134f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+If JIT support is built in to ruby, there's no choice other then to
+leave this cc reference as is. removeReferencesToCC didn't do it's job
+completely since some time ago. That's why it was practically redundant
+- `lib/ruby/${version}/<platform>/rbconfig.rb` still referenced cc.
+Removing this reference from
+`lib/ruby/${version}/<platform>/rbconfig.rb` as well might lead to
+breakage in some Gems that require this feature.
 
-Fix #89445.
-
-Ruby's build flag called `removeReferencesToCC` doesn't do it's job completely - The file `rbconfig.rb` still retained the reference to CC. It seems that's unavoidable if JIT support is enabled. JIT support is enabled by default and it's probable that some Gems require this feature. Since the normal `ruby` we are shipping ever since a while always retained this cc reference, I think it should be best to make it possible to build a ruby flavor such as `rubyMinimal` without cc reference and let that derivation alone while leaving all of the regular `ruby`'s cc references as are (After @peterhoeg 's [comment](https://github.com/NixOS/nixpkgs/issues/89445#issuecomment-643081163)).
-
-This for example allows for someone to add an override such as (tested):
-```nix
-self: super:
-
-{
-  ruby = super.ruby.override {
-    # rubyMinimal disables too much features required by asciidoctor
-    rubygemsSupport = true;
-    jitSupport = false;
-    useRailsExpress = false;
-    zlibSupport = true;
-    opensslSupport = true;
-    gdbmSupport = false;
-    cursesSupport = false;
-    docSupport = false;
-    yamlSupport = false;
-    fiddleSupport = false;
-  };
-}
-```
-And this will allow them to not need GCC on their system for their usage of Ruby. For example, run with this PR and that overlay applied:
-```sh
-$ nix why-depends -f. asciidoctor gcc
-```
-And you should get:
-```
-'asciidoctor' does not depend on 'gcc'
-```
-But without this PR, (and the overlay would fail without the PR) you should get:
-```
-/nix/store/nyb3ry2yvhskrlni9dphfmj3w1ylakaw-asciidoctor-2.0.10
-╚═══bin/asciidoctor -> /nix/store/06rmj52zhnb7kkp3dzvicaiddj9a8zmx-asciidoctor-2.0.10/bin/asciidoctor
-    => /nix/store/06rmj52zhnb7kkp3dzvicaiddj9a8zmx-asciidoctor-2.0.10
-    ╚═══bin/.asciidoctor-epub3-wrapped: …#!/nix/store/ighz4wp6bmpsm8x1lrsvwjz4m81r6a6d-ruby-2.6.6/bin/ruby.#.# This fi…
-        => /nix/store/ighz4wp6bmpsm8x1lrsvwjz4m81r6a6d-ruby-2.6.6
-        ╚═══lib/ruby/2.6.0/x86_64-linux/rbconfig.rb: …CONFIG["MJIT_CC"] = "/nix/store/r4l53b461b2lyclxn1pdj0n4hvbxl2l6-gcc-wrapper-9.3.0/bin/gcc".  CO…
-            => /nix/store/r4l53b461b2lyclxn1pdj0n4hvbxl2l6-gcc-wrapper-9.3.0
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+But, if JIT support is not desired, it should be safe enough to
+completely remove all cc references, both in
+lib/ruby/${version}/<platform>/rbconfig.rb and in $out/lib/libruby.so .
+Hence now `rubyMinimal` has JIT support disabled and it has no
+references at all to stdenv.cc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90151
-base-commit: 8aaf2e60e54409dfa06011077991d20600365386
+ .../development/interpreters/ruby/default.nix | 28 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 189be8945fa9..ec65eaad8ce3 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -44,11 +44,23 @@ let
+       , groff, docSupport ? true
+       , libyaml, yamlSupport ? true
+       , libffi, fiddleSupport ? true
+-      # ruby -e "puts RbConfig::CONFIG['configure_args']"
+-      # puts a reference to the C compiler in the binary.
+-      # This might be required by some gems at runtime,
+-      # but we allow to strip it out for smaller closure size.
+-      , removeReferencesTo, removeReferenceToCC ? true
++      # By default, ruby has 3 observed references to stdenv.cc:
++      #
++      # - If you run:
++      #     ruby -e "puts RbConfig::CONFIG['configure_args']"
++      # - In:
++      #     $out/${passthru.libPath}/${stdenv.targetPlatform.system}/rbconfig.rb
++      #   Or (usually):
++      #     $(nix-build -A ruby)/lib/ruby/2.6.0/x86_64-linux/rbconfig.rb
++      # - In $out/lib/libruby.so and/or $out/lib/libruby.dylib
++      #
++      # Since some Gems require JIT support, there's probably no
++      # escape from this reference. Hence, it was decided to enable this
++      # feature by default, as it's enabled by default by ruby's ./configure
++      # script. We do disable this feature though for the other cc references
++      # in all of the locations given above for the `rubyMinimal` build defined
++      # in all-packages.nix.
++      , removeReferencesTo, jitSupport ? true
+       , autoreconfHook, bison, autoconf
+       , buildEnv, bundler, bundix
+       , libiconv, libobjc, libunwind, Foundation
+@@ -121,6 +133,7 @@ let
+ 
+         configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby-${version}"]
+           ++ op useRailsExpress "--with-baseruby=${baseruby}/bin/ruby"
++          ++ op (!jitSupport) "--disable-jit-support"
+           ++ op (!docSupport) "--disable-install-doc"
+           ++ ops stdenv.isDarwin [
+             # on darwin, we have /usr/include/tk.h -- so the configure script detects
+@@ -157,11 +170,14 @@ let
+           # Remove unnecessary groff reference from runtime closure, since it's big
+           sed -i '/NROFF/d' $out/lib/ruby/*/*/rbconfig.rb
+           ${
+-            lib.optionalString removeReferenceToCC ''
++            lib.optionalString (!jitSupport) ''
+               # Get rid of the CC runtime dependency
+               ${removeReferencesTo}/bin/remove-references-to \
+                 -t ${stdenv.cc} \
+                 $out/lib/libruby*
++              ${removeReferencesTo}/bin/remove-references-to \
++                -t ${stdenv.cc} \
++                $out/${passthru.libPath}/${stdenv.targetPlatform.system}/rbconfig.rb
+             ''
+           }
+           # Bundler tries to create this directory
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2f06713de0a5..db6e59c003fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10548,6 +10548,7 @@ in
+   rubyMinimal = ruby.override {
+     # gem support is minimal overhead
+     rubygemsSupport = true;
++    jitSupport = false;
+     useRailsExpress = false;
+     zlibSupport = false;
+     opensslSupport = false;
