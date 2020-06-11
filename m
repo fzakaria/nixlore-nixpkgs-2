@@ -1,23 +1,23 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl as default instead of glibc
-Date: Thu, 11 Jun 2020 16:34:34 +0000
-Message-ID: <90147.c642794303@nixpkgs.nixlore.dev>
-In-Reply-To: <90147@nixpkgs.nixlore.dev>
-References: <90147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] p7zip: switch to maintained fork
+Date: Thu, 11 Jun 2020 16:38:30 +0000
+Message-ID: <90140.c642797268@nixpkgs.nixlore.dev>
+In-Reply-To: <90140@nixpkgs.nixlore.dev>
+References: <90140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-642794303
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90140#issuecomment-642797268
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-musl advertises that it is "lightweight, fast, simple, free, correct", but one thing they do not advertise is resistance against exploitation.
+>Just to be clear, you mean keep the ``This reverts commit 5e52a39.`` but lose the
+>```
+>p7zip is now switched to a maintained fork, see commit:
+>944f51c71328ce0e6bca32ad5da17738fa8a64c6
+>```
+>
+>Correct?
 
-glibc has long been in an arms race against hackers, and as new techniques are found for attacking the glibc heap, glibc introduces mitigations against them.  A small part of this history is found here:
-
-http://phrack.org/issues/61/6.html
-http://phrack.org/issues/66/10.html
-https://github.com/shellphish/how2heap
-
-What mitigations does musl offer to protect users from malicious input attempting to corrupt their processes' heaps?  Without this information, we can't tell if switching to musl is a security regression or not.
+Well, only the second part (see commit)
