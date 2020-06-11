@@ -1,58 +1,41 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rl2009.xml: Mention wrapMpv's new interface
-Date: Thu, 11 Jun 2020 12:31:12 +0000
-Message-ID: <89208.c642612861@nixpkgs.nixlore.dev>
-In-Reply-To: <89208@nixpkgs.nixlore.dev>
-References: <89208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-lnd-exporter: init
+Date: Thu, 11 Jun 2020 12:52:45 +0000
+Message-ID: <89449.rc438758941@nixpkgs.nixlore.dev>
+In-Reply-To: <89449.patch.876bf3abc932@nixpkgs.nixlore.dev>
+References: <89449@nixpkgs.nixlore.dev> <89449.patch.876bf3abc932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89208#issuecomment-642612861
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89449#discussion_r438758941
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I switched from `super.wrapMpv` to `self.wrapMpv` in my example
-above. It applied the override script just fine here.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/lnd.nix b/nixos/modules/services/monitoring/prometheus/exporters/lnd.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        --prometheus.logdir=/var/log/prometheus-lnd-exporter \
+> +        --lnd.host=${cfg.lndHost} \
+> +        --lnd.tlspath=${cfg.lndTlsPath} \
+> +        --lnd.macaroondir=${cfg.lndMacaroonDir} \
+> +        ${concatStringsSep " \\\n  " cfg.extraFlags}
+> +    '';
+> +    serviceConfig.LogsDirectory = "prometheus-lnd-exporter";
+> +  };
 
-To be perfectly clear, I don’t think it’s optional that we provide a
-backwards-compatible `mpv-with-scripts` symbol. We can’t just make breaking
-changes like these if there is a viable migration path.
-
-On Wed, Jun 10, 2020 at 12:55 PM Doron Behar <notifications@github.com>
-wrote:
-
-> @Profpatsch <https://github.com/Profpatsch> if you'll apply that diff and
-> run:
->
-> nix-build -A mpv-with-scripts
->
-> You should be able to get a working mpv wrapper. But if you will add this
-> overlay to your nixpkgs' config:
->
-> self: super:
->
-> {
->   test-mpv-with-scripts = super.mpv-with-scripts.override {
->     scripts = [ super.mpvScripts.mpris ];
->   };
-> }
->
-> And run:
->
-> nix-build -A test-mpv-with-scripts
->
-> You should be able to see that:
->
-> cat result/bin/mpv | grep mpris.so
->
-> is empty - meaning the .override wasn't applied.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/89208#issuecomment-641924643>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZVOPNDQBBUWCH7SM23RV5RB3ANCNFSM4NOUK23Q>
-> .
->
+```suggestion
+  serviceOpts.serviceConfig = {
+    ExecStart = ''
+      ${pkgs.prometheus-lnd-exporter}/bin/lndmon \
+        --prometheus.listenaddr=${cfg.listenAddress}:${toString cfg.port} \
+        --prometheus.logdir=/var/log/prometheus-lnd-exporter \
+        --lnd.host=${cfg.lndHost} \
+        --lnd.tlspath=${cfg.lndTlsPath} \
+        --lnd.macaroondir=${cfg.lndMacaroonDir} \
+        ${concatStringsSep " \\\n  " cfg.extraFlags}
+    '';
+    LogsDirectory = "prometheus-lnd-exporter";
+    ReadOnlyPaths = "${cfg.lndTlsPath} ${lndMacaroonDir}";
+  };
+```
