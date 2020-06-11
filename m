@@ -1,24 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildPythonPackage: do not add `checkInputs` to PYTHONPATH until checkPhase
-Date: Thu, 11 Jun 2020 09:00:32 +0000
-Message-ID: <90131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protozero: 1.6.8 -> 1.7.0
+Date: Thu, 11 Jun 2020 09:05:12 +0000
+Message-ID: <90122.c642516092@nixpkgs.nixlore.dev>
+In-Reply-To: <90122@nixpkgs.nixlore.dev>
+References: <90122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90131
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90122#issuecomment-642516092
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`checkInputs` get added to `PYTHONPATH`, hiding the fact a runtime dependency may be missing
+Result of `nixpkgs-review pr 90122` [1](https://github.com/Mic92/nixpkgs-review)
 
-**Expected behavior**
-Dependencies added in `checkInputs` should not be seen during `installPhase`.
+  6 packages built:
+- libosmium
 
-Python's setup hook does not consider phases. `checkInputs` should not be added to `buildInputs` until the `checkPhase` is reached. That would require a different approach in the `stdenv`, essentially, inputs per phase as a new dimension. What do you think here @Ericson2314 ?
+- osmium-tool
 
-Alternatively, we should consider running tests in a separate derivation.
+- protozero
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90131
+- python27Packages.pyosmium
+
+- python37Packages.pyosmium
+
+- python38Packages.pyosmium
