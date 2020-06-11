@@ -1,15 +1,24 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google_api_python_client: 1.9.1 -> 1.9.2
-Date: Thu, 11 Jun 2020 08:55:03 +0000
-Message-ID: <90096.closed.1591865703@nixpkgs.nixlore.dev>
-In-Reply-To: <90096@nixpkgs.nixlore.dev>
-References: <90096@nixpkgs.nixlore.dev>
+Subject: buildPythonPackage: do not add `checkInputs` to PYTHONPATH until checkPhase
+Date: Thu, 11 Jun 2020 09:00:32 +0000
+Message-ID: <90131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90096
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90131
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Describe the bug**
+`checkInputs` get added to `PYTHONPATH`, hiding the fact a runtime dependency may be missing
+
+**Expected behavior**
+Dependencies added in `checkInputs` should not be seen during `installPhase`.
+
+Python's setup hook does not consider phases. `checkInputs` should not be added to `buildInputs` until the `checkPhase` is reached. That would require a different approach in the `stdenv`, essentially, inputs per phase as a new dimension. What do you think here @Ericson2314 ?
+
+Alternatively, we should consider running tests in a separate derivation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90131
