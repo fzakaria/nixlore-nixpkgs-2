@@ -1,17 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set major updates
-Date: Wed, 10 Jun 2020 23:14:56 +0000
-Message-ID: <89723.c642314875@nixpkgs.nixlore.dev>
-In-Reply-To: <89723@nixpkgs.nixlore.dev>
-References: <89723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helm: Use vendor instead of redownloading modules
+Date: Thu, 11 Jun 2020 00:48:00 +0000
+Message-ID: <89695.rc438483167@nixpkgs.nixlore.dev>
+In-Reply-To: <89695.rc436312376@nixpkgs.nixlore.dev>
+References: <89695@nixpkgs.nixlore.dev> <89695.rc436312376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723#issuecomment-642314875
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89695#discussion_r438483167
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will the maintainers of the affected packages be notified in any way?
+> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+> @@ -28,4 +28,4 @@ buildGoModule rec {
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman ];
+>    };
+> -}
+> +}
 
-Most likely not, hydra used to have an email feature, but I believe that has been turned off.
+Ironically enough - This was automated :D.
