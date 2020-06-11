@@ -1,33 +1,68 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyspinel: fix build
-Date: Thu, 11 Jun 2020 00:46:40 +0000
-Message-ID: <90108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyspinel: fix build
+Date: Thu, 11 Jun 2020 00:46:41 +0000
+Message-ID: <90108.patch.ea4d9179b33c@nixpkgs.nixlore.dev>
+In-Reply-To: <90108@nixpkgs.nixlore.dev>
+References: <90108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90108/commits/ea4d9179b33c5c85e9b0504a85889f5566e4496b
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Adopt upstream patch accepted here:
+https://github.com/openthread/pyspinel/pull/98
 
-Update to reference an upstream fix to build on python >=3.3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
+Co-Authored-By: Jon <jonringer@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90108
-base-commit: f70a54893e564509553241de349117aebf4aed83
+ .../python-modules/pyspinel/default.nix       | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
+index d841a4162186..dcd35132c2ed 100644
+--- a/pkgs/development/python-modules/pyspinel/default.nix
++++ b/pkgs/development/python-modules/pyspinel/default.nix
+@@ -1,21 +1,32 @@
+-{ buildPythonPackage, fetchPypi, lib, future, pyserial, ipaddress }:
++{ lib, buildPythonPackage, fetchFromGitHub, isPy27
++, future, pyserial, ipaddress
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pyspinel";
+-  version = "1.0.1";
++  version = "unstable-2020-06-19";  # no versioned release since 2018
++  disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "5cbfd0f6e9ef3b5cd3a4e72a9a0cee1fe50d518b43746be07a1fd17e883328c2";
++  src = fetchFromGitHub {
++    owner = "openthread";
++    repo = pname;
++    rev = "e0bb3f8e6f49b593ab248a75de04a71626ae8101";
++    sha256 = "0nfmdkgbhmkl82dfxjpwiiarxngm6a3fvdrzpaqp60a4b17pipqg";
+   };
+ 
+-  propagatedBuildInputs = [ pyserial ipaddress future ];
++  propagatedBuildInputs = [
++    future
++    ipaddress
++    pyserial
++  ];
+ 
+   doCheck = false;
++  pythonImportsCheck = [ "spinel" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Interface to the OpenThread Network Co-Processor (NCP)";
+     homepage = "https://github.com/openthread/pyspinel";
+-    maintainers = with lib.maintainers; [ gebner ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ gebner ];
+   };
+ }
