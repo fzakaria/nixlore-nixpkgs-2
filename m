@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.110.1 -> 0.111.0
-Date: Thu, 11 Jun 2020 08:20:11 +0000
-Message-ID: <90126.c642491294@nixpkgs.nixlore.dev>
-In-Reply-To: <90126@nixpkgs.nixlore.dev>
-References: <90126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google_api_python_client: 1.9.1 -> 1.9.2
+Date: Thu, 11 Jun 2020 08:25:13 +0000
+Message-ID: <90096.c642493743@nixpkgs.nixlore.dev>
+In-Reply-To: <90096@nixpkgs.nixlore.dev>
+References: <90096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90126#issuecomment-642491294
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90096#issuecomment-642493743
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test requires a human to perform the initial setup. We would need to either include this data or remove tests that require a login.
+These updates are part of https://github.com/NixOS/nixpkgs/pull/89723, although more testing/fixing is needed.
