@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piper: 0.4 -> 0.5
-Date: Thu, 11 Jun 2020 00:43:50 +0000
-Message-ID: <90106.patch.2265f3828b98@nixpkgs.nixlore.dev>
-In-Reply-To: <90106@nixpkgs.nixlore.dev>
-References: <90106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss: fix build on darwin
+Date: Thu, 11 Jun 2020 00:44:07 +0000
+Message-ID: <90107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90106/commits/2265f3828b986b8815de68a9671d5a246306af99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90107
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/piper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
-index f097f3e5465c..0da972316788 100644
---- a/pkgs/os-specific/linux/piper/default.nix
-+++ b/pkgs/os-specific/linux/piper/default.nix
-@@ -4,7 +4,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "piper";
--  version = "0.4";
-+  version = "0.5";
- 
-   format = "other";
- 
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner  = "libratbag";
-     repo   = "piper";
-     rev    =  version;
--    sha256 = "17h06j8lxpbfygq8fzycl7lml4vv7r05bsyhh3gga2hp0zms4mvg";
-+    sha256 = "00vrcsbsv2477l1ncpyzc61lhxgac84dsgr3sjs8qxw3nh1gaasv";
-   };
- 
-   nativeBuildInputs = [ meson ninja gettext pkgconfig wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
+https://hydra.nixos.org/build/121853929
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90107
+base-commit: d6c0115cee9507b1908e7e1b4ce08995e429611d
