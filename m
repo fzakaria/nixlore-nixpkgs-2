@@ -1,59 +1,26 @@
-From: "Habbie" <Habbie@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: p11-kit binaries are in p11-kit.dev
-Date: Thu, 11 Jun 2020 20:49:46 +0000
-Message-ID: <90156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Add socket-based IPFS support
+Date: Thu, 11 Jun 2020 20:53:49 +0000
+Message-ID: <90157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90156
-X-GitHub-Login: Habbie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`nix run p11-kit` does not provide the `p11-kit` binary, while I would expect it to.
+Does a few things:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix run p11-kit`
-2. note `/nix/store/g42ihp14dd8hz4lmp0kysgfd16yqldry-p11-kit-0.23.20/bin` in `$PATH`
-3. `ls: cannot access '/nix/store/g42ihp14dd8hz4lmp0kysgfd16yqldry-p11-kit-0.23.20/bin': No such file or directory`
+- Previously we had three services for different config flavors. This is
+confusing because only one instance of IPFS can run on a host / port
+combination at once. So move all into ipfs.service, which contains the
+configuration specified in services.ipfs.
 
-**Expected behavior**
-`p11-kit` (and `trust`) are installed for operator usage of p11-kit.
+- Cleanup; Remove unused auto-migrate feature, remove wrapper usages
 
-**Screenshots**
-See step 3.
-
-**Additional context**
-It turns out the binaries are present when I do `nix run p11-kit.dev`.
-
-Debian ships the binaries as part of the base non-dev package. RHEL/CentOS ship the `p11-kit` binary as part of `p11-kit` and have `trust` separated out into `p11-kit-trust`.
-
-**Notify maintainers**
-(based on git history, there is no meta.maintainers for p11-kit)
-@worldofpeace @hedning 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.0-0.bpo.2-amd64, Debian GNU/Linux, 10 (buster)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(peter): `"nixpkgs-20.09pre226586.571212eb839"`
- - nixpkgs: `/home/peter/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Add startWhenNeeded for systemd-based socket/tcp activation.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90156
+GitHub: https://github.com/NixOS/nixpkgs/pull/90157
+base-commit: 2fc097ad74d8d04aa512ac8d49948cd61afe6eaa
