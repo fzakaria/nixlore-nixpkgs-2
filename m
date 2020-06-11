@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-jsonnet: 0.15.0 -> 0.16.0
-Date: Thu, 11 Jun 2020 13:56:54 +0000
-Message-ID: <89832.merged.1591883814@nixpkgs.nixlore.dev>
-In-Reply-To: <89832@nixpkgs.nixlore.dev>
-References: <89832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename 1000101 to b1000101
+Date: Thu, 11 Jun 2020 14:12:36 +0000
+Message-ID: <90029.c642683007@nixpkgs.nixlore.dev>
+In-Reply-To: <90029@nixpkgs.nixlore.dev>
+References: <90029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89832
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90029#issuecomment-642683007
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce2d2c4a4a6c16a713fb294f18ea867613f17fe.
+Maybe we should fix the meta check fix instead of this work around?
