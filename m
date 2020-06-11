@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-cairo: 1.11.0 -> 1.11.1
-Date: Thu, 11 Jun 2020 05:56:37 +0000
-Message-ID: <89993.reopened.1591854997@nixpkgs.nixlore.dev>
-In-Reply-To: <89993@nixpkgs.nixlore.dev>
-References: <89993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.16.2 -> 0.17.2
+Date: Thu, 11 Jun 2020 05:56:50 +0000
+Message-ID: <89990.reopened.1591855010@nixpkgs.nixlore.dev>
+In-Reply-To: <89990@nixpkgs.nixlore.dev>
+References: <89990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89990
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
