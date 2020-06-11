@@ -1,34 +1,29 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] rubyripper: add license and description
-Date: Thu, 11 Jun 2020 15:57:40 +0000
-Message-ID: <90148.patch.40a04df6fef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] dashpay: add license
+Date: Thu, 11 Jun 2020 15:57:41 +0000
+Message-ID: <90148.patch.74fb58b60101@nixpkgs.nixlore.dev>
 In-Reply-To: <90148@nixpkgs.nixlore.dev>
 References: <90148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/40a04df6fef3f9a156d7755f5a3c82bf4946edcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/74fb58b60101ce9fa63234ac0a7f26cd9b0c2392
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/rubyripper/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/dashpay.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/audio/rubyripper/default.nix b/pkgs/applications/audio/rubyripper/default.nix
-index 82aa86f795bb..eb6de8431803 100644
---- a/pkgs/applications/audio/rubyripper/default.nix
-+++ b/pkgs/applications/audio/rubyripper/default.nix
-@@ -17,7 +17,9 @@ stdenv.mkDerivation rec {
-       --prefix PATH : "${cdparanoia}/bin"
-   '';
- 
--  meta = {
--    platforms = stdenv.lib.platforms.linux;
-+  meta = with stdenv.lib; {
-+    description = "High quality CD audio ripper";
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
+diff --git a/pkgs/applications/blockchains/dashpay.nix b/pkgs/applications/blockchains/dashpay.nix
+index d0c3fed4350b..b88aa3af19e3 100644
+--- a/pkgs/applications/blockchains/dashpay.nix
++++ b/pkgs/applications/blockchains/dashpay.nix
+@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.dash.org";
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    license = licenses.mit;
    };
  }
