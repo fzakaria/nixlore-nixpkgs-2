@@ -1,41 +1,41 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "python.pkgs.binwalk: remove p7zip from propagatedBuildInputs"
-Date: Thu, 11 Jun 2020 13:28:45 +0000
-Message-ID: <90140.patch.133e10fb8e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Revert "ark: remove p7zip"
+Date: Thu, 11 Jun 2020 13:28:46 +0000
+Message-ID: <90140.patch.331fb4c9e2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <90140@nixpkgs.nixlore.dev>
 References: <90140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90140/commits/133e10fb8e5cd1dd0fd7d4a63b87d5f0f2f35544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90140/commits/331fb4c9e2b6c001c3a7b8ec5d0379d39923c900
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9a2ec56ad4587b3aa3777e6fd480980c4d51b292.
+This reverts commit 06fa14fd7d1b1a3a82644bd2a8d735ec6150d750.
 p7zip is now switched to a maintained fork
 ---
- pkgs/development/python-modules/binwalk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/ark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index e8a20b6df47d..97c6b957a437 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -7,6 +7,7 @@
- , gzip
- , bzip2
- , gnutar
-+, p7zip
- , cabextract
- , lzma
- , nose
-@@ -28,7 +29,7 @@ buildPythonPackage {
-     sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
-   };
+diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
+index dbbfcf80c6b0..76cc423f5460 100644
+--- a/pkgs/applications/kde/ark/default.nix
++++ b/pkgs/applications/kde/ark/default.nix
+@@ -9,14 +9,14 @@
+   libarchive, libzip,
  
--  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar cabextract lzma pycrypto ]
-+  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
-   ++ stdenv.lib.optional visualizationSupport pyqtgraph;
+   # Archive tools
+-  lrzip,
++  p7zip, lrzip,
  
-   # setup.py only installs version.py during install, not test
+   # Unfree tools
+   unfreeEnableUnrar ? false, unrar,
+ }:
+ 
+ let
+-  extraTools = [ lrzip ] ++ lib.optional unfreeEnableUnrar unrar;
++  extraTools = [ p7zip lrzip ] ++ lib.optional unfreeEnableUnrar unrar;
+ in
+ 
+ mkDerivation {
