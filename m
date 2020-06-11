@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mcbeth" <mcbeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename 1000101 to b1000101
-Date: Thu, 11 Jun 2020 14:12:36 +0000
-Message-ID: <90029.c642683007@nixpkgs.nixlore.dev>
-In-Reply-To: <90029@nixpkgs.nixlore.dev>
-References: <90029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setzer: init at 0.2.8
+Date: Thu, 11 Jun 2020 14:30:57 +0000
+Message-ID: <90047.c642696679@nixpkgs.nixlore.dev>
+In-Reply-To: <90047@nixpkgs.nixlore.dev>
+References: <90047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90029#issuecomment-642683007
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90047#issuecomment-642696679
+X-GitHub-Login: mcbeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should fix the meta check fix instead of this work around?
+I can confirm that adding librsvg fixed the icons for me.
