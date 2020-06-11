@@ -1,15 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] p7zip: switch to maintained fork
-Date: Thu, 11 Jun 2020 15:19:14 +0000
-Message-ID: <90140.c642730931@nixpkgs.nixlore.dev>
-In-Reply-To: <90140@nixpkgs.nixlore.dev>
-References: <90140@nixpkgs.nixlore.dev>
+Subject: IPFS module should use upstream systemd files for socket-based activation
+Date: Thu, 11 Jun 2020 15:22:56 +0000
+Message-ID: <90145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90140#issuecomment-642730931
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90145
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Thanks, done.
+**Describe the bug**
+
+IPFS module should use upstream systemd files for socket-based activation. Right now we have a custom service file that is different from the one in ipfs-go 0.5.0. This is something quickly I can do.
+
+/cc @parkan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90145
