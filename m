@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-unstable fails on Hydra because of `mariadb`
-Date: Thu, 11 Jun 2020 12:04:12 +0000
-Message-ID: <90134.c642600053@nixpkgs.nixlore.dev>
-In-Reply-To: <90134@nixpkgs.nixlore.dev>
-References: <90134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.14.0 -> 0.15.0
+Date: Thu, 11 Jun 2020 12:09:12 +0000
+Message-ID: <90137.rc438736389@nixpkgs.nixlore.dev>
+In-Reply-To: <90137.patch.0cbf4c87f975@nixpkgs.nixlore.dev>
+References: <90137@nixpkgs.nixlore.dev> <90137.patch.0cbf4c87f975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90134#issuecomment-642600053
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90137#discussion_r438736389
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduction: are you sure you tried it on darwin?  (That's what fails on Hydra.)
+> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+> @@ -36,16 +35,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    checkPhase = ''
+>      runHook preCheck
+> -    echo "Running cargo cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
+> -    cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+> +    echo "Running cargo cargo test -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
+> +    cargo test -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+>      runHook postCheck
+>    '';
+
+I think you can remove the remove the `checkPhase`. Besides that, lgtm
