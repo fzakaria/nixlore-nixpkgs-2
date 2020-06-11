@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: 2.7.3a -> 2.7.4a
-Date: Thu, 11 Jun 2020 05:16:21 +0000
-Message-ID: <89868.reopened.1591852581@nixpkgs.nixlore.dev>
-In-Reply-To: <89868@nixpkgs.nixlore.dev>
-References: <89868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: 0.10.1 -> 0.11.1
+Date: Thu, 11 Jun 2020 05:16:38 +0000
+Message-ID: <89867.reopened.1591852598@nixpkgs.nixlore.dev>
+In-Reply-To: <89867@nixpkgs.nixlore.dev>
+References: <89867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89867
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
