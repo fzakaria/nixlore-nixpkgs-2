@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix building of emacsWithPackages not findind subdirs.el
-Date: Thu, 11 Jun 2020 15:52:25 +0000
-Message-ID: <89351.merged.1591890745@nixpkgs.nixlore.dev>
-In-Reply-To: <89351@nixpkgs.nixlore.dev>
-References: <89351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: increase the page size alignment on Aarch64 to support 64K pages
+Date: Thu, 11 Jun 2020 15:53:41 +0000
+Message-ID: <89317.c642763103@nixpkgs.nixlore.dev>
+In-Reply-To: <89317@nixpkgs.nixlore.dev>
+References: <89317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89317#issuecomment-642763103
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5c1ab06afa84473d0fdea025df9215115705a06.
+Could patchelf also check for aarch64 and set the proper with-page-size value?
