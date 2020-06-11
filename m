@@ -1,24 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
-Date: Thu, 11 Jun 2020 14:39:25 +0000
-Message-ID: <90142.rc438836030@nixpkgs.nixlore.dev>
-In-Reply-To: <90142.rc438832704@nixpkgs.nixlore.dev>
-References: <90142@nixpkgs.nixlore.dev> <90142.rc438832704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode, vscodium: 1.45.1 -> 1.46.0
+Date: Thu, 11 Jun 2020 14:40:12 +0000
+Message-ID: <90125.c642702424@nixpkgs.nixlore.dev>
+In-Reply-To: <90125@nixpkgs.nixlore.dev>
+References: <90125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90142#discussion_r438836030
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90125#issuecomment-642702424
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix b/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix
-> @@ -1,31 +1,22 @@
-> -{ stdenv, fetchpatch, fetchurl, pam, openssl, perl }:
-> +{ stdenv, fetchpatch, fetchgit, pam, openssl, perl }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "pam_ssh_agent_auth-0.10.3";
-> +  name = "pam_ssh_agent_auth-git-master";
+> Does it make sense to introduce a small script to automatically update versions? If so, what tech is considered OK for this task (such that perhaps later on it is possible to automate on a bigger scale in NixPkgs)? ping @Mic92 .
 
-The problem is that they didn't update the version, so their version number is lower than the original but they have more fixes :-( should I just use their version?
+I don't think there is standardised tech for this; perhaps something to integrate it with nixpkgs-auto-upgrade would be nice. An "update-script" meta field?
