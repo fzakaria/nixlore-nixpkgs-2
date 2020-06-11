@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable jit support for rubyMinimal - to reduce closure size significantly
-Date: Thu, 11 Jun 2020 16:01:41 +0000
-Message-ID: <89445.closed.1591891301@nixpkgs.nixlore.dev>
-In-Reply-To: <89445@nixpkgs.nixlore.dev>
-References: <89445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-lnd-exporter: init
+Date: Thu, 11 Jun 2020 16:28:17 +0000
+Message-ID: <89449.c642790291@nixpkgs.nixlore.dev>
+In-Reply-To: <89449@nixpkgs.nixlore.dev>
+References: <89449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89445
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89449#issuecomment-642790291
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @WilliButz, I've applied your suggestions and rebased on master to resolve conflicts.
