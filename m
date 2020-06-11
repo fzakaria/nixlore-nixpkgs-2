@@ -1,57 +1,51 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sd-image: Make firmware partition name configurable
-Date: Thu, 11 Jun 2020 03:39:25 +0000
-Message-ID: <90119.patch.34caab71bbd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sd-image-raspberrypi4: mount boot partition
+Date: Thu, 11 Jun 2020 03:39:26 +0000
+Message-ID: <90119.patch.476c8e075496@nixpkgs.nixlore.dev>
 In-Reply-To: <90119@nixpkgs.nixlore.dev>
 References: <90119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90119/commits/34caab71bbd2ae342c65667cc999a3be8a1ad336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90119/commits/476c8e0754968cc0d56479894ea5c3037dd70892
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be helpful in the now too-long-lived image for the Raspberry
-Pi 4. We'll be able to properly configure the partition to be useful.
----
- nixos/modules/installer/cd-dvd/sd-image.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+This should have been done initially, as otherwise it gets awfully
+awkward to boot into new generations by default.
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
-index 589bf74263b9..d0ef55bd0e16 100644
---- a/nixos/modules/installer/cd-dvd/sd-image.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image.nix
-@@ -63,6 +63,14 @@ in
-       '';
-     };
+This system-specific image wasn't expected to be long-lived, thus why it
+didn't end up being polished much.
+
+Reality shows us we may be stuck with it for a bit longer, so let's make
+it easier to use for new users.
+---
+ nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+index c545a1e7e242..79c835dc3909 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+@@ -18,6 +18,7 @@
  
-+    firmwarePartitionName = mkOption {
-+      type = types.str;
-+      default = "FIRMWARE";
-+      description = ''
-+        Name of the filesystem which holds the boot firmware.
-+      '';
-+    };
+   sdImage = {
+     firmwareSize = 128;
++    firmwarePartitionName = "NIXOS_BOOT";
+     # This is a hack to avoid replicating config.txt from boot.loader.raspberryPi
+     populateFirmwareCommands =
+       "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
+@@ -25,6 +26,12 @@
+     populateRootCommands = "";
+   };
+ 
++  fileSystems."/boot/firmware" = {
++    # This effectively "renames" the loaOf entry set in sd-image.nix
++    mountPoint = "/boot";
++    neededForBoot = true;
++  };
 +
-     rootPartitionUUID = mkOption {
-       type = types.nullOr types.str;
-       default = null;
-@@ -114,7 +122,7 @@ in
-   config = {
-     fileSystems = {
-       "/boot/firmware" = {
--        device = "/dev/disk/by-label/FIRMWARE";
-+        device = "/dev/disk/by-label/${config.sdImage.firmwarePartitionName}";
-         fsType = "vfat";
-         # Alternatively, this could be removed from the configuration.
-         # The filesystem is not needed at runtime, it could be treated
-@@ -178,7 +186,7 @@ in
-         # Create a FAT32 /boot/firmware partition of suitable size into firmware_part.img
-         eval $(partx $img -o START,SECTORS --nr 1 --pairs)
-         truncate -s $((SECTORS * 512)) firmware_part.img
--        faketime "1970-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.firmwarePartitionID} -n FIRMWARE firmware_part.img
-+        faketime "1970-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.firmwarePartitionID} -n ${config.sdImage.firmwarePartitionName} firmware_part.img
- 
-         # Populate the files intended for /boot/firmware
-         mkdir firmware
+   # the installation media is also the installation target,
+   # so we don't want to provide the installation configuration.nix.
+   installer.cloneConfig = false;
