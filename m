@@ -1,52 +1,27 @@
-From: "Alex Rice" <alexrice999@hotmail.co.uk>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agda-categories: 0.1 -> 0.1.3.1
-Date: Thu, 11 Jun 2020 22:02:37 +0000
-Message-ID: <90161.patch.fa3bd91478c4@nixpkgs.nixlore.dev>
-In-Reply-To: <90161@nixpkgs.nixlore.dev>
-References: <90161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add socket-based IPFS support
+Date: Thu, 11 Jun 2020 22:02:41 +0000
+Message-ID: <90157.rc439096601@nixpkgs.nixlore.dev>
+In-Reply-To: <90157.patch.2c2f6c0b381a@nixpkgs.nixlore.dev>
+References: <90157@nixpkgs.nixlore.dev> <90157.patch.2c2f6c0b381a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90161/commits/fa3bd91478c43e2e2497578d04a47c26e335b9b5
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157#discussion_r439096601
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/agda/agda-categories/default.nix        | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -251,34 +198,61 @@ in {
+> [...]
+> 
+> -    systemd.services.ipfs-offline = recursiveUpdate baseService {
+> -      description = "IPFS Daemon (offline mode)";
+> -      wantedBy = mkIf (cfg.defaultMode == "offline") [ "multi-user.target" ];
+> -      after = [ "ipfs-init.service" ];
+> -      conflicts = [ "ipfs.service" "ipfs-norouting.service"];
+> +    # Note the upstream service assumes default host / port
+> +    # we should override it when a custom is provided above.
 
-diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-index 9eb68b5a64ac..13ca6c52d71a 100644
---- a/pkgs/development/libraries/agda/agda-categories/default.nix
-+++ b/pkgs/development/libraries/agda/agda-categories/default.nix
-@@ -1,14 +1,14 @@
- { lib, mkDerivation, fetchFromGitHub, standard-library }:
- 
- mkDerivation rec {
--  version = "0.1";
-+  version = "0.1.3.1";
-   pname = "agda-categories";
- 
-   src = fetchFromGitHub {
-     owner = "agda";
-     repo = "agda-categories";
--    rev = "release/v${version}";
--    sha256 = "0m4pjy92jg6zfziyv0bxv5if03g8k4413ld8c3ii2xa8bzfn04m2";
-+    rev = "v${version}";
-+    sha256 = "08mc20qaz9vp5rhi60rh8wvjkg5aby3bgwwdhfnxha1663qf1q24";
-   };
- 
-   buildInputs = [ standard-library ];
-@@ -18,11 +18,6 @@ mkDerivation rec {
-     description = "A new Categories library";
-     license = licenses.bsd3;
-     platforms = platforms.unix;
--    # agda categories takes a lot of memory to build.
--    # This can be removed if this is eventually fixed upstream.
--    hydraPlatforms = [];
--    # Waiting for release 0.2 for this to work
--    broken = true;
-     maintainers = with maintainers; [ alexarice turion ];
-   };
- }
+https://www.freedesktop.org/software/systemd/man/systemd.socket.html Perhaps NixOS handles this better already, but `ListenStream=` in an overrides file will reset the list, so then we can enable just the addresses specified above (which can be a list instead of a single address).
