@@ -1,29 +1,51 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gimp: 2.10.18 -> 2.10.20
-Date: Thu, 11 Jun 2020 18:46:36 +0000
-Message-ID: <90154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] babl: 0.1.74 -> 0.1.78
+Date: Thu, 11 Jun 2020 18:46:37 +0000
+Message-ID: <90154.patch.badb95586aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <90154@nixpkgs.nixlore.dev>
+References: <90154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90154/commits/badb95586aa2a7cabbc7aae91dda68ec5c6fb412
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90154
-base-commit: 5528185628098a136a9383d8cb32bf2232ca87c0
+ pkgs/development/libraries/babl/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+index dbf7afd596fb..12547bcb4c75 100644
+--- a/pkgs/development/libraries/babl/default.nix
++++ b/pkgs/development/libraries/babl/default.nix
+@@ -5,17 +5,18 @@
+ , pkgconfig
+ , gobject-introspection
+ , lcms2
++, vala
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "babl";
+-  version = "0.1.74";
++  version = "0.1.78";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/babl/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "03nfcvy3453xkfvsfcnsfcjf2vg2pin09qnr9jlssdysa1lhnwcs";
++    sha256 = "F9VJNjO/9VhdnzdbxN9ZJRV80ccMzXwipjW+dcFyUjo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkgconfig
+     gobject-introspection
++    vala
+   ];
+ 
+   buildInputs = [
