@@ -1,15 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perlPackages.ExtUtilsPkgConfig is broken on master
-Date: Thu, 11 Jun 2020 12:25:50 +0000
-Message-ID: <90084.c642610425@nixpkgs.nixlore.dev>
-In-Reply-To: <90084@nixpkgs.nixlore.dev>
-References: <90084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.110.1 -> 0.111.0
+Date: Thu, 11 Jun 2020 12:28:19 +0000
+Message-ID: <90126.c642611540@nixpkgs.nixlore.dev>
+In-Reply-To: <90126@nixpkgs.nixlore.dev>
+References: <90126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90084#issuecomment-642610425
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90126#issuecomment-642611540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is expecting `test_glib-2.0.pc` in `PKG_CONFIG_PATH`, but `glib` doesn't seem to provide it, so I have no idea what should provide it...
+Hmm, we could do that with Selenium, but I'm not sure to what degree the Onboarding Process is a moving target.
