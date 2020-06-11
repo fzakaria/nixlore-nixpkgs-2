@@ -1,15 +1,19 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-keylight-exporter: init at 0.1.1
-Date: Thu, 11 Jun 2020 13:14:17 +0000
-Message-ID: <89810.merged.1591881257@nixpkgs.nixlore.dev>
-In-Reply-To: <89810@nixpkgs.nixlore.dev>
-References: <89810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jsonnet: 0.15.0 -> 0.16.0
+Date: Thu, 11 Jun 2020 13:30:43 +0000
+Message-ID: <89832.r428911194@nixpkgs.nixlore.dev>
+In-Reply-To: <89832@nixpkgs.nixlore.dev>
+References: <89832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89810
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89832#pullrequestreview-428911194
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 016a538f71551b06d469a46ba92e54cac833f401.
+Approved.
+
+Bots are amazing!
+
+Reviewed-by: nshalman <nshalman@users.noreply.github.com>
