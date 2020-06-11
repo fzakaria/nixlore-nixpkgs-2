@@ -1,70 +1,46 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl as default instead of glibc
-Date: Thu, 11 Jun 2020 18:29:59 +0000
-Message-ID: <90147.c642856830@nixpkgs.nixlore.dev>
-In-Reply-To: <90147@nixpkgs.nixlore.dev>
-References: <90147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: don't move pam files on Darwin
+Date: Thu, 11 Jun 2020 18:31:26 +0000
+Message-ID: <90139.rc438990155@nixpkgs.nixlore.dev>
+In-Reply-To: <90139.rc438949108@nixpkgs.nixlore.dev>
+References: <90139@nixpkgs.nixlore.dev> <90139.rc438949108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-642856830
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90139#discussion_r438990155
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What mitigations does musl offer to protect users from malicious input attempting to corrupt their processes' heaps? Without this information, we can't tell if switching to musl is a security regression or not.
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -201,12 +201,12 @@ server = stdenv.mkDerivation (common // {
+> [...]
+> -    mv "$out"/OFF/suite/plugins/pam/mariadb_mtr "$out"/share/pam/etc/security
+> -    rm -r "$out"/OFF
+>    '' + optionalString withStorageMroonga ''
+>      mv "$out"/share/{groonga,groonga-normalizer-mysql} "$out"/share/doc/mysql
+>    '' + optionalString (!stdenv.hostPlatform.isDarwin) ''
+> +    mv "$out"/OFF/suite/plugins/pam/pam_mariadb_mtr.so "$out"/share/pam/lib/security
+> +    mv "$out"/OFF/suite/plugins/pam/mariadb_mtr "$out"/share/pam/etc/security
+> +    rm -r "$out"/OFF
 
-To determine the level of robustness between the glibc and musl malloc implementations, I constructed the following (rough) metric.
-
-I searched through each implementation's malloc.c file to see how many error conditions will lead to an immediate abort.  The results:
-
-musl-1.2.0:
-src/malloc/malloc.c:388: 		if (extra & 1) a_crash();
-src/malloc/malloc.c:406: 	if (next->psize != self->csize) a_crash();
-src/malloc/malloc.c:450: 	if (next->psize != self->csize) a_crash();
-src/malloc/malloc.c:515: 	if (extra & 1) a_crash();
-(4 results)
-
-glibc-2.31:
-malloc/malloc.c:1454:     malloc_printerr ("corrupted size vs. prev_size");
-malloc/malloc.c:1460:     malloc_printerr ("corrupted double-linked list");
-malloc/malloc.c:1468: 	malloc_printerr ("corrupted double-linked list (not small)");
-malloc/malloc.c:2537: 	    malloc_printerr ("break adjusted to free malloc space");
-malloc/malloc.c:2830:     malloc_printerr ("munmap_chunk(): invalid pointer");
-malloc/malloc.c:2858:     malloc_printerr("mremap_chunk(): invalid pointer");
-malloc/malloc.c:3175:       malloc_printerr ("realloc(): invalid pointer");
-malloc/malloc.c:3594: 		malloc_printerr ("malloc(): memory corruption (fast)");
-malloc/malloc.c:3644: 	    malloc_printerr ("malloc(): smallbin double linked list corrupted");
-malloc/malloc.c:3736:             malloc_printerr ("malloc(): invalid size (unsorted)");
-malloc/malloc.c:3739:             malloc_printerr ("malloc(): invalid next size (unsorted)");
-malloc/malloc.c:3741:             malloc_printerr ("malloc(): mismatching next->prev_size (unsorted)");
-malloc/malloc.c:3744:             malloc_printerr ("malloc(): unsorted double linked list corrupted");
-malloc/malloc.c:3746:             malloc_printerr ("malloc(): invalid next->prev_inuse (unsorted)");
-malloc/malloc.c:3786:             malloc_printerr ("malloc(): corrupted unsorted chunks 3");
-malloc/malloc.c:3868:                             malloc_printerr ("malloc(): largebin double linked list corrupted (nextsize)");
-malloc/malloc.c:3874:                         malloc_printerr ("malloc(): largebin double linked list corrupted (bk)");
-malloc/malloc.c:3957: 		    malloc_printerr ("malloc(): corrupted unsorted chunks");
-malloc/malloc.c:4061: 		    malloc_printerr ("malloc(): corrupted unsorted chunks 2");
-malloc/malloc.c:4107:         malloc_printerr ("malloc(): corrupted top size");
-malloc/malloc.c:4173:     malloc_printerr ("free(): invalid pointer");
-malloc/malloc.c:4177:     malloc_printerr ("free(): invalid size");
-malloc/malloc.c:4201: 		malloc_printerr ("free(): double free detected in tcache 2");
-malloc/malloc.c:4249: 	  malloc_printerr ("free(): invalid next size (fast)");
-malloc/malloc.c:4266: 	  malloc_printerr ("double free or corruption (fasttop)");
-malloc/malloc.c:4276: 	    malloc_printerr ("double free or corruption (fasttop)");
-malloc/malloc.c:4288:       malloc_printerr ("invalid fastbin entry (free)");
-malloc/malloc.c:4309:       malloc_printerr ("double free or corruption (top)");
-malloc/malloc.c:4314: 	malloc_printerr ("double free or corruption (out)");
-malloc/malloc.c:4317:       malloc_printerr ("double free or corruption (!prev)");
-malloc/malloc.c:4322:       malloc_printerr ("free(): invalid next size (normal)");
-malloc/malloc.c:4332:         malloc_printerr ("corrupted size vs. prev_size while consolidating");
-malloc/malloc.c:4356: 	malloc_printerr ("free(): corrupted unsorted chunks");
-malloc/malloc.c:4477: 	    malloc_printerr ("malloc_consolidate(): invalid chunk size");
-malloc/malloc.c:4493: 	    malloc_printerr ("corrupted size vs. prev_size in fastbins");
-malloc/malloc.c:4553:     malloc_printerr ("realloc(): invalid old size");
-malloc/malloc.c:4564:     malloc_printerr ("realloc(): invalid next size");
-(37 results)
-
-Admittedly, this is not a perfect metric, because the glibc malloc is more complicated, has a fastpath and slower paths, etc.  But in general it seems like glibc is being much more careful.
-
-I think sticking with glibc is the smarter decision from a security perspective.
+It doesn't actually seem to be created on darwin, so the build now fails because we try to remove it:
+```
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/apparmor/usr.sbin.mysqld.local
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/selinux
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/selinux/README
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/selinux/mariadb-server.te
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/selinux/mariadb-server.fc
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/policy/selinux/mariadb.te
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/lib/pkgconfig/mariadb.pc
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/aclocal/mysql.m4
+  -- Installing: /nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/share/doc/mysql/mysql.server
+  rm: cannot remove '/nix/store/2f7mg8dm4xh7hk2vvvdadia7gwaa785f-mariadb-server-10.4.13/OFF': No such file or directory
+cannot build derivation '/nix/store/zap5nxyb8kkdldla5hi9hyb4hn15f2gj-diesel-cli-1.4.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7jxmgixk4ax0jm07hvaqsb2r25fbd7sj-env.drv': 2 dependencies couldn't be built
+[0 built (1 failed), 202 copied (2112.6 MiB), 572.0 MiB DL]
+error: build of '/nix/store/7jxmgixk4ax0jm07hvaqsb2r25fbd7sj-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/90139
+2 packages failed to build:
+diesel-cli mysql
+```
