@@ -1,67 +1,31 @@
-From: "Philipp Mildenberger" <philipp.mildenberger@koeln.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.14.0 -> 0.15.0
-Date: Thu, 11 Jun 2020 11:14:35 +0000
-Message-ID: <90137.patch.0cbf4c87f975@nixpkgs.nixlore.dev>
-In-Reply-To: <90137@nixpkgs.nixlore.dev>
-References: <90137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] carla: 2.1 -> 2.1.1
+Date: Thu, 11 Jun 2020 11:26:13 +0000
+Message-ID: <90138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90137/commits/0cbf4c87f975385f751ba90e6e88c0014538cf2c
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90138
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index ecef2fc436e5..5994e2829ed6 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -10,21 +10,20 @@
- , AppKit
- , Security
- , withStableFeatures ? true
--, withTestBinaries ? true
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1g289zma19mh85xl5ffq1f3cv76piqavbhzs9m55mkg9wrhmgljd";
-+    sha256 = "1s08shhg826hbpcjzlhwj0r5qqckz8rv2xjg22rz1qvsjyhkmv7r";
-   };
- 
--  cargoSha256 = "16a32q2la7f4628m947dwif3j3wszsy603sj29ch6l2vdab40i3p";
-+  cargoSha256 = "0lz7119znpxyaj9ac1skfbx0s0dkh3hwk00g0zjn3r6k8fh9gj4d";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
-@@ -36,19 +35,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = lib.optional withStableFeatures "--features stable";
- 
--  cargoTestFlags = lib.optional withTestBinaries "--features test-bins";
--
-   preCheck = ''
-     export HOME=$TMPDIR
-   '';
- 
--  checkPhase = ''
--    runHook preCheck
--    echo "Running cargo cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
--    cargo test ${lib.strings.concatStringsSep " " cargoTestFlags} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
--    runHook postCheck
--  '';
--
-   meta = with lib; {
-     description = "A modern shell written in Rust";
-     homepage = "https://www.nushell.sh/";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90138
+base-commit: 3a70659b4d012cd662be1579a662a4e00118c66c
