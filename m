@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.110.1 -> 0.111.0
-Date: Thu, 11 Jun 2020 20:14:10 +0000
-Message-ID: <90126.r429257205@nixpkgs.nixlore.dev>
-In-Reply-To: <90126@nixpkgs.nixlore.dev>
-References: <90126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl-ais: init at 0.8.1
+Date: Thu, 11 Jun 2020 20:15:05 +0000
+Message-ID: <90095.merged.1591906505@nixpkgs.nixlore.dev>
+In-Reply-To: <90095@nixpkgs.nixlore.dev>
+References: <90095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90126#pullrequestreview-429257205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90095
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 80b39add79e5ba54fba002751e7e966e09f864f7.
