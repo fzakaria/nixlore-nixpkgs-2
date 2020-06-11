@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepo: 1.11.3 -> 1.12.0
-Date: Thu, 11 Jun 2020 05:49:42 +0000
-Message-ID: <89637.reopened.1591854582@nixpkgs.nixlore.dev>
-In-Reply-To: <89637@nixpkgs.nixlore.dev>
-References: <89637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiio: 0.19 -> 0.20
+Date: Thu, 11 Jun 2020 05:50:54 +0000
+Message-ID: <89634.reopened.1591854654@nixpkgs.nixlore.dev>
+In-Reply-To: <89634@nixpkgs.nixlore.dev>
+References: <89634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89634
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
