@@ -1,19 +1,28 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problematic behavior of `buildGoModule` in conjunction with `vendorSha256`
-Date: Thu, 11 Jun 2020 02:07:43 +0000
-Message-ID: <89310.c642362044@nixpkgs.nixlore.dev>
-In-Reply-To: <89310@nixpkgs.nixlore.dev>
-References: <89310@nixpkgs.nixlore.dev>
+Subject: Re: Chromium seems blurry since 81 -> 83 update
+Date: Thu, 11 Jun 2020 02:24:10 +0000
+Message-ID: <89512.c642366407@nixpkgs.nixlore.dev>
+In-Reply-To: <89512@nixpkgs.nixlore.dev>
+References: <89512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89310#issuecomment-642362044
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-642366407
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you elaborate this, please? Can't you patch e.g. the go.mod of a repo for modifications? Or are you explicitly talking about sources within vendor/? (fair point then - didn't know that).
+@primeos:
+> Can you check that value on your setup (e.g. as described in the [Arch wiki](https://wiki.archlinux.org/index.php/Xorg#Display_size_and_DPI))?
 
-No one patched the results of downloading go modules because it was ... hard enough to be functionally impossible without writing code. We also had a gloriously hard time making it deterministic (I think it took 3 passes and an upstream go issue).
+```
+$ nix-env -iA nixos.xorg.xdpyinfo
+...
+$ xdpyinfo | grep -B2 resolution
+screen #0:
+  dimensions:    1920x1080 pixels (508x285 millimeters)
+  resolution:    96x96 dots per inch
+```
+"1920x1080 pixels" looks correct, but I don't know the dimensions of the display in millimeters. (I imagine I can find them if they're important.)
 
-People are patching the sources within vendor, which is great :) I should probably do a review of people using this besides me, to see what they're doing.
+I'm using the i3 window manager without Wayland.  I don't believe I set DPI anywhere — a case-insensitive search for "dpi" in my NixOS configuration returns nothing, and I don't have a `~/.Xresources` file.
