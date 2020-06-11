@@ -1,32 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Fix licenses
-Date: Thu, 11 Jun 2020 15:57:37 +0000
-Message-ID: <90148@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] hdf4: add license
+Date: Thu, 11 Jun 2020 15:57:38 +0000
+Message-ID: <90148.patch.e174d249df77@nixpkgs.nixlore.dev>
+In-Reply-To: <90148@nixpkgs.nixlore.dev>
+References: <90148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/e174d249df771929f540e0c2e9047aad4bb2ec5e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Continuation on the way to resolve https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90148
-base-commit: f6243aba728206c88b11318ec097bd5bb7f82e93
+ pkgs/tools/misc/hdf4/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index 8d694aa88b75..d5b8291d78ed 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -84,10 +84,11 @@ stdenv.mkDerivation rec {
+     moveToOutput bin "$bin"
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Data model, library, and file format for storing and managing data";
+     homepage = "https://support.hdfgroup.org/products/hdf4/";
+-    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
+-    platforms = stdenv.lib.platforms.unix;
++    maintainers = with maintainers; [ knedlsepp ];
++    platforms = platforms.unix;
++    license = licenses.bsdOriginal;
+   };
+ }
