@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sloccount: fix locale warnings when running with non-default locale
-Date: Thu, 11 Jun 2020 08:51:17 +0000
-Message-ID: <89891.c642507629@nixpkgs.nixlore.dev>
-In-Reply-To: <89891@nixpkgs.nixlore.dev>
-References: <89891@nixpkgs.nixlore.dev>
+Subject: Re: Crash when running as a guest on VirtualBox, after laptop lid reopen
+Date: Thu, 11 Jun 2020 09:13:29 +0000
+Message-ID: <90044.c642520846@nixpkgs.nixlore.dev>
+In-Reply-To: <90044@nixpkgs.nixlore.dev>
+References: <90044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89891#issuecomment-642507629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90044#issuecomment-642520846
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The symptoms are the same as with this upstream bugreport:
 
-https://discourse.nixos.org/t/conflict-between-glibc-and-glibclocales-tl-dr-i-messed-it-up/7608/6
+https://www.virtualbox.org/ticket/19041
