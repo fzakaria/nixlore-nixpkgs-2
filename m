@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPythonPackage: use python-build instead of pip in build phase
-Date: Thu, 11 Jun 2020 12:47:07 +0000
-Message-ID: <90132.c642622848@nixpkgs.nixlore.dev>
-In-Reply-To: <90132@nixpkgs.nixlore.dev>
-References: <90132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protozero: 1.6.8 -> 1.7.0
+Date: Thu, 11 Jun 2020 13:02:08 +0000
+Message-ID: <90122.merged.1591880528@nixpkgs.nixlore.dev>
+In-Reply-To: <90122@nixpkgs.nixlore.dev>
+References: <90122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90132#issuecomment-642622848
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90122
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package in f3a693122c38f8baabebb97ac31bbb7d0237e0fa. Bootstrapping may be challenging because of the dependencies it has, although, its not much different from how we do it now with setuptools and pip.
+Merged into master as 083cabb8c7ac158ed6a319e2de44727e1f2ba121.
