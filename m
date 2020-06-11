@@ -1,196 +1,115 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/ipfs: consolidate services into one ipfs.service
-Date: Thu, 11 Jun 2020 20:53:52 +0000
-Message-ID: <90157.patch.c5f40198f384@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/ipfs: add startWhenNeeded option
+Date: Thu, 11 Jun 2020 20:53:53 +0000
+Message-ID: <90157.patch.b36ef706fb8d@nixpkgs.nixlore.dev>
 In-Reply-To: <90157@nixpkgs.nixlore.dev>
 References: <90157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157/commits/c5f40198f384697bc96faf3e29a1e69c29e2ca6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157/commits/b36ef706fb8d10d3602179c1975eb62b1c3a9ac3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we had three services for different config flavors. This is
-confusing because only one instance of IPFS can run on a host / port
-combination at once. So move all into ipfs.service, which contains the
-configuration specified in services.ipfs.
+This makes it possible to only start IPFS when needed. So a user’s
+IPFS daemon only starts when they actually use it.
 
-Also remove the env wrapper and just use systemd env configuration.
+A few important warnings though:
+
+  - This probably shouldn’t be mixed with services.ipfs.autoMount
+    since you want /ipfs and /ipns aren’t activated like this
+  - ipfs.socket assumes that you are using ports 5001 and 8080 for the
+    API and gateway respectively. We could do some parsing to figure
+    out what is in apiAddress and gatewayAddress, but that’s kind of
+    difficult given the nonstandard address format.
+  - Apparently? this doesn’t work with the --api commands used in the tests.
+
+Of course you can always start automatically with startWhenNeeded =
+false, or just running ‘systemctl start ipfs.service’.
+
+Tested with the following test (modified from tests/ipfs.nix):
+
+  import ./make-test-python.nix ({ pkgs, ...} : {
+    name = "ipfs";
+
+    nodes.machine = { ... }: {
+      services.ipfs = {
+        enable = true;
+        startWhenNeeded = true;
+      };
+    };
+
+    testScript = ''
+      start_all()
+
+      machine.wait_until_succeeds("ipfs id")
+      ipfs_hash = machine.succeed("echo fnord | ipfs add | awk '{ print $2 }'")
+
+      machine.succeed(f"ipfs cat /ipfs/{ipfs_hash.strip()} | grep fnord")
+    '';
+  })
+
+Fixes #90145
+
+Update nixos/modules/services/network-filesystems/ipfs.nix
+
+Co-authored-by: Florian Klink <flokli@flokli.de>
 ---
- .../services/network-filesystems/ipfs.nix     | 118 +++++++-----------
- 1 file changed, 44 insertions(+), 74 deletions(-)
+ .../services/network-filesystems/ipfs.nix     | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 1e97dcd1731f..9b8fe6d5f10b 100644
+index 9b8fe6d5f10b..f7a611399923 100644
 --- a/nixos/modules/services/network-filesystems/ipfs.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -1,8 +1,6 @@
- { config, lib, pkgs, ... }:
- with lib;
- let
--  inherit (pkgs) ipfs runCommand makeWrapper;
--
-   cfg = config.services.ipfs;
- 
-   ipfsFlags = toString ([
-@@ -13,55 +11,6 @@ let
-     (optionalString (cfg.defaultMode == "norouting") "--routing=none")
-   ] ++ cfg.extraFlags);
- 
--  defaultDataDir = if versionAtLeast config.system.stateVersion "17.09" then
--    "/var/lib/ipfs" else
--    "/var/lib/ipfs/.ipfs";
--
--  # Wrapping the ipfs binary with the environment variable IPFS_PATH set to dataDir because we can't set it in the user environment
--  wrapped = runCommand "ipfs" { buildInputs = [ makeWrapper ]; preferLocalBuild = true; } ''
--    mkdir -p "$out/bin"
--    makeWrapper "${ipfs}/bin/ipfs" "$out/bin/ipfs" \
--      --set IPFS_PATH ${cfg.dataDir} \
--      --prefix PATH : /run/wrappers/bin
--  '';
--
--
--  commonEnv = {
--    environment.IPFS_PATH = cfg.dataDir;
--    path = [ wrapped ];
--    serviceConfig.User = cfg.user;
--    serviceConfig.Group = cfg.group;
--  };
--
--  baseService = recursiveUpdate commonEnv {
--    wants = [ "ipfs-init.service" ];
--    preStart = optionalString cfg.autoMount ''
--      ipfs --local config Mounts.FuseAllowOther --json true
--      ipfs --local config Mounts.IPFS ${cfg.ipfsMountDir}
--      ipfs --local config Mounts.IPNS ${cfg.ipnsMountDir}
--    '' + concatStringsSep "\n" (collect
--          isString
--          (mapAttrsRecursive
--            (path: value:
--            # Using heredoc below so that the value is never improperly quoted
--            ''
--              read value <<EOF
--              ${builtins.toJSON value}
--              EOF
--              ipfs --local config --json "${concatStringsSep "." path}" "$value"
--            '')
--            ({ Addresses.API = cfg.apiAddress;
--               Addresses.Gateway = cfg.gatewayAddress;
--               Addresses.Swarm = cfg.swarmAddress;
--            } //
--            cfg.extraConfig))
--        );
--    serviceConfig = {
--      ExecStart = "${wrapped}/bin/ipfs daemon ${ipfsFlags}";
--      Restart = "on-failure";
--      RestartSec = 1;
--    } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
--  };
- in {
- 
-   ###### interface
-@@ -86,7 +35,9 @@ in {
- 
-       dataDir = mkOption {
-         type = types.str;
--        default = defaultDataDir;
-+        default = if versionAtLeast config.system.stateVersion "17.09"
-+                  then "/var/lib/ipfs"
-+                  else "/var/lib/ipfs/.ipfs";
-         description = "The data dir for IPFS";
+@@ -136,6 +136,12 @@ in {
+         example = 64*1024;
        };
  
-@@ -191,7 +142,9 @@ in {
-   ###### implementation
- 
-   config = mkIf cfg.enable {
--    environment.systemPackages = [ wrapped ];
-+    environment.systemPackages = [ pkgs.ipfs ];
-+    environment.variables.IPFS_PATH = cfg.dataDir;
++      startWhenNeeded = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to use socket activation to start IPFS when needed.";
++      };
 +
-     programs.fuse = mkIf cfg.autoMount {
-       userAllowOther = true;
      };
-@@ -220,10 +173,12 @@ in {
-       "d '${cfg.ipnsMountDir}' - ${cfg.user} ${cfg.group} - -"
-     ];
+   };
  
--    systemd.services.ipfs-init = recursiveUpdate commonEnv {
-+    systemd.services.ipfs-init = {
-       description = "IPFS Initializer";
+@@ -192,6 +198,8 @@ in {
+         fi
+       '';
  
--      before = [ "ipfs.service" "ipfs-offline.service" "ipfs-norouting.service" ];
-+      environment.IPFS_PATH = cfg.dataDir;
++      wantedBy = [ "default.target" ];
 +
-+      path = [ pkgs.ipfs ];
- 
-       script = ''
-         if [[ ! -f ${cfg.dataDir}/config ]]; then
-@@ -240,31 +195,46 @@ in {
        serviceConfig = {
          Type = "oneshot";
          RemainAfterExit = true;
-+        User = cfg.user;
-+        Group = cfg.group;
-       };
-     };
- 
--    # TODO These 3 definitions possibly be further abstracted through use of a function
--    # like: mutexServices "ipfs" [ "", "offline", "norouting" ] { ... shared conf here ... }
--
--    systemd.services.ipfs = recursiveUpdate baseService {
--      description = "IPFS Daemon";
--      wantedBy = mkIf (cfg.defaultMode == "online") [ "multi-user.target" ];
--      after = [ "network.target" "ipfs-init.service" ];
--      conflicts = [ "ipfs-offline.service" "ipfs-norouting.service"];
--    };
-+    systemd.services.ipfs = {
-+      path = [ "/run/wrappers" pkgs.ipfs ];
-+      environment.IPFS_PATH = cfg.dataDir;
- 
--    systemd.services.ipfs-offline = recursiveUpdate baseService {
--      description = "IPFS Daemon (offline mode)";
--      wantedBy = mkIf (cfg.defaultMode == "offline") [ "multi-user.target" ];
-+      wants = [ "ipfs-init.service" ];
+@@ -207,8 +215,6 @@ in {
+       wants = [ "ipfs-init.service" ];
        after = [ "ipfs-init.service" ];
--      conflicts = [ "ipfs.service" "ipfs-norouting.service"];
--    };
  
--    systemd.services.ipfs-norouting = recursiveUpdate baseService {
--      description = "IPFS Daemon (no routing mode)";
--      wantedBy = mkIf (cfg.defaultMode == "norouting") [ "multi-user.target" ];
--      after = [ "ipfs-init.service" ];
--      conflicts = [ "ipfs.service" "ipfs-offline.service"];
+-      wantedBy = [ "default.target" ];
+-
+       preStart = optionalString cfg.autoMount ''
+         ipfs --local config Mounts.FuseAllowOther --json true
+         ipfs --local config Mounts.IPFS ${cfg.ipfsMountDir}
+@@ -235,6 +241,18 @@ in {
+         User = cfg.user;
+         Group = cfg.group;
+       } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
++    } // optionalAttrs (!cfg.startWhenNeeded) {
 +      wantedBy = [ "default.target" ];
++    };
 +
-+      preStart = optionalString cfg.autoMount ''
-+        ipfs --local config Mounts.FuseAllowOther --json true
-+        ipfs --local config Mounts.IPFS ${cfg.ipfsMountDir}
-+        ipfs --local config Mounts.IPNS ${cfg.ipnsMountDir}
-+      '' + concatStringsSep "\n" (collect
-+            isString
-+            (mapAttrsRecursive
-+              (path: value:
-+              # Using heredoc below so that the value is never improperly quoted
-+              ''
-+                read value <<EOF
-+                ${builtins.toJSON value}
-+                EOF
-+                ipfs --local config --json "${concatStringsSep "." path}" "$value"
-+              '')
-+              ({ Addresses.API = cfg.apiAddress;
-+                 Addresses.Gateway = cfg.gatewayAddress;
-+                 Addresses.Swarm = cfg.swarmAddress;
-+              } //
-+              cfg.extraConfig))
-+          );
-+      serviceConfig = {
-+        ExecStart = "${pkgs.ipfs}/bin/ipfs daemon ${ipfsFlags}";
-+        User = cfg.user;
-+        Group = cfg.group;
-+      } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
++    # Note the upstream service assumes default host / port
++    # we should override it when a custom is provided above.
++    systemd.sockets.ipfs-gateway = mkIf cfg.startWhenNeeded {
++      wantedBy = [ "sockets.target" ];
++    };
++
++    systemd.sockets.ipfs-api = mkIf cfg.startWhenNeeded {
++      wantedBy = [ "sockets.target" ];
      };
  
    };
