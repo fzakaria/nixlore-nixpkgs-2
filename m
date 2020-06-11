@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nushell: 0.14.0 -> 0.15.0
-Date: Thu, 11 Jun 2020 12:09:12 +0000
-Message-ID: <90137.rc438736389@nixpkgs.nixlore.dev>
-In-Reply-To: <90137.patch.0cbf4c87f975@nixpkgs.nixlore.dev>
-References: <90137@nixpkgs.nixlore.dev> <90137.patch.0cbf4c87f975@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2020 12:13:18 +0000
+Message-ID: <90137.rc438738303@nixpkgs.nixlore.dev>
+In-Reply-To: <90137.rc438736389@nixpkgs.nixlore.dev>
+References: <90137@nixpkgs.nixlore.dev> <90137.rc438736389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90137#discussion_r438736389
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90137#discussion_r438738303
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      runHook postCheck
 >    '';
 
-I think you can remove the remove the `checkPhase`. Besides that, lgtm
+The complete `checkPhase`?
+
+Shouldn't the tests still be executed (including the now built-in testbinaries)?
