@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unetbootin: 677 -> 681
-Date: Thu, 11 Jun 2020 22:25:24 +0000
-Message-ID: <90141.merged.1591914324@nixpkgs.nixlore.dev>
-In-Reply-To: <90141@nixpkgs.nixlore.dev>
-References: <90141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mat2: init at 0.11.0
+Date: Thu, 11 Jun 2020 22:32:23 +0000
+Message-ID: <90160.rc439106904@nixpkgs.nixlore.dev>
+In-Reply-To: <90160.rc439102389@nixpkgs.nixlore.dev>
+References: <90160@nixpkgs.nixlore.dev> <90160.rc439102389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90141
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90160#discussion_r439106904
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f624005e22378cde339e2678d63c8bcb8fda1fd.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3123,6 +3123,8 @@ in
+>  
+>    magic-vlsi = callPackage ../applications/science/electronics/magic-vlsi { };
+>  
+> +  mat2 = callPackage ../tools/graphics/mat2 {};
+
+Yes, it works with many multimedia types. I'll move it to misc.
