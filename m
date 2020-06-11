@@ -1,15 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google_api_python_client: 1.9.1 -> 1.9.2
-Date: Thu, 11 Jun 2020 08:25:13 +0000
-Message-ID: <90096.c642493743@nixpkgs.nixlore.dev>
-In-Reply-To: <90096@nixpkgs.nixlore.dev>
-References: <90096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos i18n.supportedLocales: increase systemPackages priority
+Date: Thu, 11 Jun 2020 08:25:31 +0000
+Message-ID: <90128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90096#issuecomment-642493743
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90128
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These updates are part of https://github.com/NixOS/nixpkgs/pull/89723, although more testing/fixing is needed.
+##### Motivation for this change
+See the diff and
+https://discourse.nixos.org/t/conflict-between-glibc-and-glibclocales-workaround-inside/7608
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90128
+base-commit: 8deeeb02197d67234ca8549d6876383a368f47f8
