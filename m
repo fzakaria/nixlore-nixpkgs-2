@@ -1,33 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpcs3: 0.0.8-9300-341fdf7eb -> 0.0.10-10310-7df825855
-Date: Thu, 11 Jun 2020 08:48:00 +0000
-Message-ID: <90130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpcs3: 0.0.8-9300-341fdf7eb -> 0.0.10-10310-7df825855
+Date: Thu, 11 Jun 2020 08:48:01 +0000
+Message-ID: <90130.patch.e891de1cb6d3@nixpkgs.nixlore.dev>
+In-Reply-To: <90130@nixpkgs.nixlore.dev>
+References: <90130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90130/commits/e891de1cb6d3694ee41753634ca077fedf6755f5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Requires #84232**
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90130
-base-commit: 8deeeb02197d67234ca8549d6876383a368f47f8
+ pkgs/misc/emulators/rpcs3/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
+index 4e022b2868fa..63c9b2e79f52 100644
+--- a/pkgs/misc/emulators/rpcs3/default.nix
++++ b/pkgs/misc/emulators/rpcs3/default.nix
+@@ -6,8 +6,8 @@
+ }:
+ 
+ let
+-  majorVersion = "0.0.8";
+-  gitVersion = "9300-341fdf7eb"; # echo $(git rev-list HEAD --count)-$(git rev-parse --short HEAD)
++  majorVersion = "0.0.10";
++  gitVersion = "10310-7df825855"; # echo $(git rev-list HEAD --count)-$(git rev-parse --short HEAD)
+ in
+ mkDerivation {
+   pname = "rpcs3";
+@@ -15,8 +15,8 @@ mkDerivation {
+ 
+   src = fetchgit {
+     url = "https://github.com/RPCS3/rpcs3";
+-    rev = "341fdf7eb14763fd06e2eab9a4b2b8f1adf9fdbd";
+-    sha256 = "1qx97zkkjl6bmv5rhfyjqynbz0v8h40b2wxqnl59g287wj0yk3y1";
++    rev = "v${majorVersion}";
++    sha256 = "1nhyqyh0l63h6mhyznqmixf3n7vb6bi4p88zgjpywy2lmyy79973";
+   };
+ 
+   preConfigure = ''
