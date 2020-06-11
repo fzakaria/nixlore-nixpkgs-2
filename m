@@ -1,37 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] xhyve: add license
-Date: Thu, 11 Jun 2020 15:57:45 +0000
-Message-ID: <90148.patch.22ff32d74087@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] tinywm: add license
+Date: Thu, 11 Jun 2020 15:57:46 +0000
+Message-ID: <90148.patch.b2955e5000f5@nixpkgs.nixlore.dev>
 In-Reply-To: <90148@nixpkgs.nixlore.dev>
 References: <90148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/22ff32d74087650d70e0464199b4d49c3f953189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90148/commits/b2955e5000f54e89ec14fba648fb4589e09e0430
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/xhyve/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/window-managers/tinywm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/xhyve/default.nix b/pkgs/applications/virtualization/xhyve/default.nix
-index 921a54b11a2e..db9a7ef82577 100644
---- a/pkgs/applications/virtualization/xhyve/default.nix
-+++ b/pkgs/applications/virtualization/xhyve/default.nix
-@@ -27,10 +27,11 @@ stdenv.mkDerivation rec {
-     cp build/xhyve $out/bin
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Lightweight Virtualization on macOS Based on bhyve";
-     homepage = "https://github.com/mist64/xhyve";
--    maintainers = [ lib.maintainers.lnl7 ];
--    platforms = lib.platforms.darwin;
-+    maintainers = [ maintainers.lnl7 ];
-+    license = licenses.bsd2;
-+    platforms = platforms.darwin;
+diff --git a/pkgs/applications/window-managers/tinywm/default.nix b/pkgs/applications/window-managers/tinywm/default.nix
+index 0e30857267bd..d6ff4ad51a2e 100644
+--- a/pkgs/applications/window-managers/tinywm/default.nix
++++ b/pkgs/applications/window-managers/tinywm/default.nix
+@@ -42,10 +42,11 @@ stdenv.mkDerivation rec {
+       - Resize windows interactively with Alt+Button3 drag (right mouse button)
+       - Raise windows with Alt+F1 (not high on usability I know, but I needed a
+         keybinding in there somewhere)
+-      - Focus windows with the mouse pointer (X does this on its own)      
++      - Focus windows with the mouse pointer (X does this on its own)
+     '';
+     homepage = "http://incise.org/tinywm.html";
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = libX11.meta.platforms;
++    license = licenses.publicDomain;
    };
  }
