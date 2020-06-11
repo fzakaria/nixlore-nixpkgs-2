@@ -1,29 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "shanesmith" <shanesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some pitfalls from the Raspberry Pi 4 specific sd image
-Date: Thu, 11 Jun 2020 18:40:35 +0000
-Message-ID: <90119.rc438994846@nixpkgs.nixlore.dev>
-In-Reply-To: <90119.rc438871952@nixpkgs.nixlore.dev>
-References: <90119@nixpkgs.nixlore.dev> <90119.rc438871952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowenv: 2.0.2 -> 2.0.3
+Date: Thu, 11 Jun 2020 18:46:10 +0000
+Message-ID: <90153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90119#discussion_r438994846
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90153
+X-GitHub-Login: shanesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
-> @@ -18,13 +18,20 @@
-> [...]
->        "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
->      # As the boot process is done entirely in the firmware partition.
->      populateRootCommands = "";
->    };
->  
-> +  fileSystems."/boot/firmware" = {
-> +    # This effectively "renames" the loaOf entry set in sd-image.nix
-> +    mountPoint = "/boot";
+###### Motivation for this change
 
-This is not the "FIRMWARE", but the raspberry-pi-boot-chain specific config.txt, kernel, initrd, and old boot entries. And [yes it does](https://github.com/NixOS/nixpkgs/blob/8c521cb815afce585b828f4d72baadb069c88829/nixos/modules/system/boot/loader/raspberrypi/raspberrypi-builder.sh#L14). While the script has an option for `target`, the module does not implement a way to change it.
+Version bump.
 
-Anyway, this is the *expectation* for a mutable raspberry pi image.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90153
+base-commit: 5528185628098a136a9383d8cb32bf2232ca87c0
