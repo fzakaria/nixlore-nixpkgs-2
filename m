@@ -1,110 +1,39 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] casperjs: remove
-Date: Fri, 12 Jun 2020 23:10:46 +0000
-Message-ID: <90212.patch.dbf352aca1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <90212@nixpkgs.nixlore.dev>
-References: <90212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] palemoon: 28.9.3 -> 28.10.0
+Date: Fri, 12 Jun 2020 23:18:00 +0000
+Message-ID: <90213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90212/commits/dbf352aca1d0e860fd1b3c8fe7ebd08257e6b103
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90213
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/casperjs/default.nix | 56 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  4 --
- 3 files changed, 1 insertion(+), 60 deletions(-)
- delete mode 100644 pkgs/development/tools/casperjs/default.nix
+Backport of PR #89931.
 
-diff --git a/pkgs/development/tools/casperjs/default.nix b/pkgs/development/tools/casperjs/default.nix
-deleted file mode 100644
-index 80786a10f5f1..000000000000
---- a/pkgs/development/tools/casperjs/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ stdenv, fetchFromGitHub, fontsConf, phantomjs2, python, nodePackages }:
--
--let version = "1.1.1";
--
--in stdenv.mkDerivation {
--
--  pname = "casperjs";
--  inherit version;
--
--  src = fetchFromGitHub {
--    owner = "casperjs";
--    repo = "casperjs";
--    rev = version;
--    sha256 = "187prrm728xpn0nx9kxfxa4fwd7w25z78nsxfk6a6kl7c5656jpz";
--  };
--
--  buildInputs = [ phantomjs2 python nodePackages.eslint ];
--
--  patchPhase = ''
--    substituteInPlace bin/casperjs --replace "/usr/bin/env python" "${python}/bin/python" \
--                                   --replace "'phantomjs'" "'${phantomjs2}/bin/phantomjs'"
--  '';
--
--  dontBuild = true;
--
--  doCheck = true;
--  checkPhase = ''
--    export FONTCONFIG_FILE=${fontsConf}
--    make test
--  '';
--
--  installPhase = ''
--    cp -r . $out
--  '';
--
--  meta = {
--
--    description = ''
--      Navigation scripting & testing utility for PhantomJS and SlimerJS
--    '';
--
--    longDescription = ''
--      CasperJS is a navigation scripting & testing utility for PhantomJS and
--      SlimerJS (still experimental). It eases the process of defining a full
--      navigation scenario and provides useful high-level functions, methods &
--      syntactic sugar for doing common tasks.
--    '';
--
--    homepage = "http://casperjs.org";
--    license = stdenv.lib.licenses.mit;
--
--    maintainers = [ stdenv.lib.maintainers.bluescreen303 ];
--    platforms = stdenv.lib.platforms.linux;
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d96a16b13998..33b2c84f327a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -66,6 +66,7 @@ mapAliases ({
-   buildGo112Module = throw "buildGo112Module has been removed"; # added 2020-04-26
-   bundler_HEAD = bundler; # added 2015-11-15
-   cantarell_fonts = cantarell-fonts; # added 2018-03-03
-+  casperjs = throw "casperjs has been removed, it was abandoned by upstream and broken.";
-   catfish = xfce.catfish; # added 2019-12-22
-   cgmanager = throw "cgmanager was deprecated by lxc and therefore removed from nixpkgs."; # added 2020-06-05
-   checkbashism = checkbashisms; # added 2016-08-16
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 128d580d1903..145975d96b49 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10149,10 +10149,6 @@ in
- 
-   cask = callPackage ../development/tools/cask { };
- 
--  casperjs = callPackage ../development/tools/casperjs {
--    inherit (texFunctions) fontsConf;
--  };
--
-   cbrowser = callPackage ../development/tools/misc/cbrowser { };
- 
-   ccache = callPackage ../development/tools/misc/ccache { };
+> This is a development, bugfix and security update.
+
+(Fixes CVE-2020-12399 & CVE-2020-12409, among general update things)
+
+See http://www.palemoon.org/releasenotes.shtml.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90213
+base-commit: db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6
