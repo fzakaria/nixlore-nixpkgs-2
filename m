@@ -1,24 +1,33 @@
-From: "royneary" <royneary@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epkowa recognizes GT-F720 USB scanner only as root
-Date: Fri, 12 Jun 2020 16:14:39 +0000
-Message-ID: <90184.c643358040@nixpkgs.nixlore.dev>
-In-Reply-To: <90184@nixpkgs.nixlore.dev>
-References: <90184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] diffoscope: 146 -> 147
+Date: Fri, 12 Jun 2020 16:25:38 +0000
+Message-ID: <90196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90184#issuecomment-643358040
-X-GitHub-Login: royneary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90196
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using bash and AFAIK I didn't configure anything special for it. 
+###### Motivation for this change
+Bump to latest version. Tested working with and without `enableBloat`. I also added a patch for a PR I have upstream to fix the CBFS comparator:
+https://salsa.debian.org/reproducible-builds/diffoscope/-/merge_requests/50
 
-What I find strange is that ``SANE_CONFIG_DIR`` is set:
+###### Things done
 
-```
-$ echo $SANE_CONFIG_DIR
-/nix/store/kyyjfjx4i2vgldbxjn7z6nkr1dxb7c05-sane-config/etc/sane.d
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I had a look in ``/etc/profile`` and both ``SANE_CONFIG_DIR`` and ``LD_LIBRARY_PATH`` are set from ``/nix/store/1iwzrq3w7g3r9dsddcmzzpki5piyvsfm-set-environment``. So ``LD_LIBRARY_PATH`` seems to be overwritten after sourcing ``/etc/profile``.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90196
+base-commit: 5a17473f0a22f8ce86d74d3b691c397378cf01a0
