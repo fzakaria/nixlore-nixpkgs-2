@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.tls: 0.12.0 -> 0.12.1
-Date: Fri, 12 Jun 2020 21:30:39 +0000
-Message-ID: <90210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.tls: 0.12.0 -> 0.12.1
+Date: Fri, 12 Jun 2020 21:30:40 +0000
+Message-ID: <90210.patch.7f4d9eb23133@nixpkgs.nixlore.dev>
+In-Reply-To: <90210@nixpkgs.nixlore.dev>
+References: <90210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90210/commits/7f4d9eb23133e0699134c56e6045df007db3a74d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90210
-base-commit: 8f8e34cb0c2bf33bdc44ec09bf5601ac4360b8a4
+ pkgs/development/ocaml-modules/tls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+index dea03f2b38a7..0c3eaf33e782 100644
+--- a/pkgs/development/ocaml-modules/tls/default.nix
++++ b/pkgs/development/ocaml-modules/tls/default.nix
+@@ -6,12 +6,12 @@
+ buildDunePackage rec {
+   minimumOCamlVersion = "4.07";
+ 
+-  version = "0.12.0";
++  version = "0.12.1";
+   pname = "tls";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-v${version}.tbz";
+-    sha256 = "0fy38qmy7rcld1b4qzz4ycl1fr0v1wa7qd24125lpd6hly86fn57";
++    sha256 = "09jhzjhni3il5bmy2c6gylmg9s45ppckjc7nm5nyg5dbm699cwxg";
+   };
+ 
+   useDune2 = true;
