@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: 1.12 -> 1.16
-Date: Fri, 12 Jun 2020 16:54:35 +0000
-Message-ID: <90098.c643381954@nixpkgs.nixlore.dev>
-In-Reply-To: <90098@nixpkgs.nixlore.dev>
-References: <90098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piccata 1.0.1 -> 2.0.0
+Date: Fri, 12 Jun 2020 16:56:27 +0000
+Message-ID: <90105.c643382826@nixpkgs.nixlore.dev>
+In-Reply-To: <90105@nixpkgs.nixlore.dev>
+References: <90105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90098#issuecomment-643381954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90105#issuecomment-643382826
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.gi
 
 This can be done with:
 ```
-git reset HEAD~1
+git reset HEAD~2
 git add -- pkgs/
 git commit --amend --no-edit
 git push ... ... --force
