@@ -1,39 +1,21 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdk-pixbuf-xlib: fix the pkg-config file
-Date: Fri, 12 Jun 2020 11:51:11 +0000
-Message-ID: <90183.patch.f4f67e30535e@nixpkgs.nixlore.dev>
-In-Reply-To: <90183@nixpkgs.nixlore.dev>
-References: <90183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
+Date: Fri, 12 Jun 2020 11:51:14 +0000
+Message-ID: <90143.c643229759@nixpkgs.nixlore.dev>
+In-Reply-To: <90143@nixpkgs.nixlore.dev>
+References: <90143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90183/commits/f4f67e30535e1c455a20d012216a92a265307755
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#issuecomment-643229759
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pkg-config file gdk-pixbuf-xlib-2.0.pc contains the line:
+> I'm not sure I understand, if Agda has hydraPlatforms = [] then surely that isn't being fixed in cabal2nix.
 
-  Cflags:-I${includedir}/gdk-pixbuf-xlib-2.0
+I believe that `cabal2nix` is the codebase that has the logic that sets `hydraPlatforms` to `[]` if the license is `OtherLicense`.
 
-But the header files are installed at include/gdk-pixbuf-2.0. Notice
-the missing xlib in the directory name.
----
- pkgs/development/libraries/gdk-pixbuf/xlib.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I had a look, it seems to use a custom license and has OtherLicense in its cabal file
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/xlib.nix b/pkgs/development/libraries/gdk-pixbuf/xlib.nix
-index 53414d921288..2959f508b724 100644
---- a/pkgs/development/libraries/gdk-pixbuf/xlib.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/xlib.nix
-@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
-     "-Dgtk_doc=true"
-   ];
- 
-+  postInstall = ''
-+    substituteInPlace $out/lib/pkgconfig/gdk-pixbuf-xlib-2.0.pc --replace gdk-pixbuf-xlib-2.0 gdk-pixbuf-2.0
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Deprecated API for integrating GdkPixbuf with Xlib data types";
-     homepage = "https://gitlab.gnome.org/Archive/gdk-pixbuf-xlib";
+I believe the correct solution here is to add the license to the list of known licenses here in nixpkgs, and then send a PR to `cabal2nix` that adds a special case to to the `Agda` package to use that license.
