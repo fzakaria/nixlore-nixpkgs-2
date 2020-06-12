@@ -1,41 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jakefwoods" <jakefwoods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdk-pixbuf-xlib include dir in .pc file is wrong
-Date: Fri, 12 Jun 2020 01:22:45 +0000
-Message-ID: <90168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/undervolt: misc cleanups / fixes
+Date: Fri, 12 Jun 2020 01:31:37 +0000
+Message-ID: <90144.rc439160540@nixpkgs.nixlore.dev>
+In-Reply-To: <90144.patch.afae933693b8@nixpkgs.nixlore.dev>
+References: <90144@nixpkgs.nixlore.dev> <90144.patch.afae933693b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90168
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144#discussion_r439160540
+X-GitHub-Login: jakefwoods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -1,18 +1,32 @@
+> [...]
+> +    cache = cfg.coreOffset;
+> +    gpu = cfg.gpuOffset;
+> +    uncore = cfg.uncoreOffset;
+> +    analogio = cfg.analogioOffset;
+> +
+> +    temp-bat = cfg.tempBat;
+> +    temp-ac = cfg.tempAc;
+> +  };
 
-`lib/pkgconfig/gdk-pixbuf-xlib-2.0.pc` contains the line:
-```
-Cflags:-I${includedir}/gdk-pixbuf-xlib-2.0
-```
-But the header files are installed at `include/gdk-pixbuf-2.0`. Notice the missing `xlib` in the directory name.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.16, NixOS, 20.09.git.0cd503d6ff1 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre228622.029a5de0839"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gdk-pixbuf-xlib
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90168
+This is really nice :+1:
