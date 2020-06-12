@@ -2,14 +2,14 @@ From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3.7-apsw fails tests on 20.03
 Date: Fri, 12 Jun 2020 20:33:52 +0000
-Message-ID: <90097.c643472008@nixpkgs.nixlore.dev>
+Message-ID: <90097.closed.1591994032@nixpkgs.nixlore.dev>
 In-Reply-To: <90097@nixpkgs.nixlore.dev>
 References: <90097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097#issuecomment-643472008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I've pushed db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6 to release-20.03. It should land in the channel soon.
+Closed.
