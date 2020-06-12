@@ -1,31 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bslizr: 1.2.6 -> 1.2.8
-Date: Fri, 12 Jun 2020 13:40:24 +0000
-Message-ID: <90187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bslizr: 1.2.6 -> 1.2.8
+Date: Fri, 12 Jun 2020 13:40:25 +0000
+Message-ID: <90187.patch.cc858e743431@nixpkgs.nixlore.dev>
+In-Reply-To: <90187@nixpkgs.nixlore.dev>
+References: <90187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90187/commits/cc858e7434312ac4267931f317f8363ec3de0194
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90187
-base-commit: 147c1d58cf64dc0655d599ad6fb3ca1ae1cdd9c1
+ pkgs/applications/audio/bslizr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/bslizr/default.nix b/pkgs/applications/audio/bslizr/default.nix
+index bae2407ec7b9..5a2675187c02 100644
+--- a/pkgs/applications/audio/bslizr/default.nix
++++ b/pkgs/applications/audio/bslizr/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "BSlizr";
+-  version = "1.2.6";
++  version = "1.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "sjaehn";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "1l0znwvvqd2s24c652q54pkizlh86mvmr8h0qqp9xma0i575fcrh";
++    sha256 = "1f7xrljvsy7a1p8c7wln2zhwarl3ara7gbjxkpyh47wfdpigpdb0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
