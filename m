@@ -1,23 +1,33 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.11.0
-Date: Fri, 12 Jun 2020 07:32:22 +0000
-Message-ID: <90158.rc439255546@nixpkgs.nixlore.dev>
-In-Reply-To: <90158.patch.47d4c5baa3ca@nixpkgs.nixlore.dev>
-References: <90158@nixpkgs.nixlore.dev> <90158.patch.47d4c5baa3ca@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.piqi:_0.6.14_=E2=86=92_0.6.15?=
+Date: Fri, 12 Jun 2020 07:50:17 +0000
+Message-ID: <90175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90158#discussion_r439255546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90175
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-> @@ -94,7 +96,7 @@ let
->      # mathcomp preferred versions by decreasing order
->      # (the first version in the list will be tried first)
->      version-preferences =
-> -      [ "1.10.0" "1.9.0" "1.11.0+beta1" "1.8.0" "1.7.0" "1.6.1" ];
-> +      [ "1.10.0" "1.11.0" "1.9.0" "1.11+beta1" "1.8.0" "1.7.0" "1.6.1" ];
+###### Motivation for this change
 
-Why is the β version kept in this list?
+Compatibility with OCaml ≥ 4.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90175
+base-commit: e45ff84e2343b86022b92973a8e15d5dd31147ab
