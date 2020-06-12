@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html5validator: init at 0.3.3
-Date: Fri, 12 Jun 2020 17:07:53 +0000
-Message-ID: <90190.rc439541800@nixpkgs.nixlore.dev>
-In-Reply-To: <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
-References: <90190@nixpkgs.nixlore.dev> <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.13.6 -> 0.15.1
+Date: Fri, 12 Jun 2020 17:10:54 +0000
+Message-ID: <90194.c643389350@nixpkgs.nixlore.dev>
+In-Reply-To: <90194@nixpkgs.nixlore.dev>
+References: <90194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439541800
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90194#issuecomment-643389350
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/html5validator/default.nix b/pkgs/applications/misc/html5validator/default.nix
-> @@ -0,0 +1,22 @@
-> +{ buildPythonPackage, fetchFromGitHub, nose, openjdk, stdenv }:
-> +buildPythonPackage rec {
-
-it's not being exported in python-modules, so need to export library
-```suggestion
-buildPythonApplication rec {
-```
+@GrahamcOfBorg build broot
