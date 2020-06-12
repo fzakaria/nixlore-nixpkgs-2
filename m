@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.6.13 -> 3.6.14
-Date: Fri, 12 Jun 2020 17:49:21 +0000
-Message-ID: <89884.c643406064@nixpkgs.nixlore.dev>
-In-Reply-To: <89884@nixpkgs.nixlore.dev>
-References: <89884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.duecredit: init at 0.8.0
+Date: Fri, 12 Jun 2020 18:36:42 +0000
+Message-ID: <89971.rc439583202@nixpkgs.nixlore.dev>
+In-Reply-To: <89971.rc439535776@nixpkgs.nixlore.dev>
+References: <89971@nixpkgs.nixlore.dev> <89971.rc439535776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89884#issuecomment-643406064
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89971#discussion_r439583202
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solved until it rears its ugly head again, at least. It was (probably) caused by a sick server: https://logs.nix.samueldr.com/nixos-dev/2020-06-11#1591912418-1591912502.
+> diff --git a/pkgs/development/python-modules/citeproc-py/default.nix b/pkgs/development/python-modules/citeproc-py/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  buildInputs = [ rnc2rng ];
+> +
+> +  propagatedBuildInputs = [ lxml ];
+> +
+> +  checkInputs = [ nose git ];
+> +  checkPhase = "nosetests tests";
+> +  doCheck = false;  # seems to want a Git repository, but fetchgit with leaveDotGit also fails
+
+Done, thanks.
