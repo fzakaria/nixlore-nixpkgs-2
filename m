@@ -1,15 +1,19 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "kaniini" <kaniini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.7-apsw fails tests on 20.03
-Date: Fri, 12 Jun 2020 20:46:05 +0000
-Message-ID: <90097.c643476313@nixpkgs.nixlore.dev>
-In-Reply-To: <90097@nixpkgs.nixlore.dev>
-References: <90097@nixpkgs.nixlore.dev>
+Subject: Re: Musl as default instead of glibc
+Date: Fri, 12 Jun 2020 20:47:54 +0000
+Message-ID: <90147.c643476934@nixpkgs.nixlore.dev>
+In-Reply-To: <90147@nixpkgs.nixlore.dev>
+References: <90147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097#issuecomment-643476313
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-643476934
+X-GitHub-Login: kaniini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: I had compile errors (missing symbols) with reverse dependencies of apsw. I'll see if I can reproduce it with current release-20.03.
+> FORTIFY_SOURCE isn't implemented in musl,
+
+While it is true that musl itself does not ship with a FORTIFY_SOURCE implementation, Alpine (and other apk distributions) have support for FORTIFY_SOURCE thanks to the work of our toolchain maintainers, actually.  We believe it to be of higher quality than the glibc one.
+
+But Nix's userbase is probably best off staying with glibc because there are a number of differences (even with layering other libraries on top) between musl and glibc environments, and in general, the folks maintaining the musl ecosystem at large don't wish to evolve the environment into a glibc clone.
