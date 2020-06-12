@@ -1,17 +1,17 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.11.0
-Date: Fri, 12 Jun 2020 11:10:40 +0000
-Message-ID: <90158.c643215029@nixpkgs.nixlore.dev>
-In-Reply-To: <90158@nixpkgs.nixlore.dev>
-References: <90158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
+Date: Fri, 12 Jun 2020 11:14:31 +0000
+Message-ID: <90115.r429656305@nixpkgs.nixlore.dev>
+In-Reply-To: <90115@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90158#issuecomment-643215029
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#pullrequestreview-429656305
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why isn’t 1.11.0 the default version for mathcomp?
+Changes requested.
 
-There are some major backward incompatibilities in there + we did not release odd-order and four-color for 1.11.0 yet. I thought I will not give it priority until at least those two packages are out.
+If I understand  correctly, the client certificate was no longer requested by our smtpd postfix configuration and this is why you remove the `smtpd_tls_CAfile` option. Is it correct?
