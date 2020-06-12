@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musl as default instead of glibc
-Date: Fri, 12 Jun 2020 08:20:45 +0000
-Message-ID: <90147.c643142091@nixpkgs.nixlore.dev>
-In-Reply-To: <90147@nixpkgs.nixlore.dev>
-References: <90147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 4.5.0 -> 4.8.0
+Date: Fri, 12 Jun 2020 08:34:33 +0000
+Message-ID: <90176.c643148639@nixpkgs.nixlore.dev>
+In-Reply-To: <90176@nixpkgs.nixlore.dev>
+References: <90176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90147#issuecomment-643142091
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90176#issuecomment-643148639
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa smaller closure size, easier static linking. See https://www.etalabs.net/compare_libcs.html
+/cc @thorstenweber83 @mmahut @rasendubi
