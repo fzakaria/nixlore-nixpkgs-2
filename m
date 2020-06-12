@@ -1,46 +1,18 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.14.0 -> 1.15.1
-Date: Fri, 12 Jun 2020 10:28:33 +0000
-Message-ID: <90179.patch.9fc60b36cbd5@nixpkgs.nixlore.dev>
-In-Reply-To: <90179@nixpkgs.nixlore.dev>
-References: <90179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: don't use optimizations on Darwin
+Date: Fri, 12 Jun 2020 10:31:58 +0000
+Message-ID: <90174.c643200908@nixpkgs.nixlore.dev>
+In-Reply-To: <90174@nixpkgs.nixlore.dev>
+References: <90174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90179/commits/9fc60b36cbd5839d40571f0fba3b57824d2604bd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90174#issuecomment-643200908
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.15.0
-https://github.com/matrix-org/synapse/releases/tag/v1.15.1
----
- pkgs/servers/matrix-synapse/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 15df735b7072..f2abcc4c024b 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -9,11 +9,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.14.0";
-+  version = "1.15.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09drdqcjvpk9s3hq5rx9yxsxq0wak5fg5gfaiqfnbnxav2c2v7kq";
-+    sha256 = "1hfyqp5bzsqp002synxp9jcm9fwzw9p0gcklmycmv616x3flylkf";
-   };
- 
-   patches = [
-@@ -58,6 +58,7 @@ buildPythonApplication rec {
-     unpaddedbase64
-     typing-extensions
-     authlib
-+    pyjwt
-   ] ++ lib.optional enableSystemd systemd;
- 
-   checkInputs = [ mock parameterized openssl ];
+Just asked on nix-darwin if anyone could run
+```
+$ nix build -f https://github.com/FRidh/nixpkgs/archive/opt-darwin.tar.gz python python3 
+```
