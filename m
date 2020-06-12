@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.duecredit: init at 0.8.0
-Date: Fri, 12 Jun 2020 14:39:02 +0000
-Message-ID: <89971.c643306629@nixpkgs.nixlore.dev>
-In-Reply-To: <89971@nixpkgs.nixlore.dev>
-References: <89971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 28.9.3 -> 28.10.0
+Date: Fri, 12 Jun 2020 14:40:02 +0000
+Message-ID: <89931.merged.1591972802@nixpkgs.nixlore.dev>
+In-Reply-To: <89931@nixpkgs.nixlore.dev>
+References: <89931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89971#issuecomment-643306629
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89931
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build python2Packages.duecredit python3Packages.duecredit python38Packages.duecredit
+Merged into master as 184ecdbf0f29f463d19fa474407d33f58c06000e.
