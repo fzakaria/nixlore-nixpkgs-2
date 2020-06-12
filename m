@@ -1,15 +1,26 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: 3.17.7 -> 3.18.0
-Date: Fri, 12 Jun 2020 09:35:32 +0000
-Message-ID: <89609.c643177358@nixpkgs.nixlore.dev>
-In-Reply-To: <89609@nixpkgs.nixlore.dev>
-References: <89609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
+Date: Fri, 12 Jun 2020 10:41:15 +0000
+Message-ID: <89662.rc439343469@nixpkgs.nixlore.dev>
+In-Reply-To: <89662.rc436359421@nixpkgs.nixlore.dev>
+References: <89662@nixpkgs.nixlore.dev> <89662.rc436359421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89609#issuecomment-643177358
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662#discussion_r439343469
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SSB DB is borked on my machine so can't really test this :(
+> diff --git a/nixos/modules/programs/ssmtp.nix b/nixos/modules/programs/ssmtp.nix
+> @@ -45,6 +47,21 @@ in
+>          '';
+>        };
+>  
+> +      settings = mkOption {
+> +        type = with types; attrsOf (oneOf [ bool str ]);
+> +        default = {};
+> +        description = ''
+> +          ssmtp configuration. Refer to
+
+Thanks for the info!
