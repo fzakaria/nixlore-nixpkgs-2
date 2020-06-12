@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add python packages for fake-useragent, scrapy-fake-useragent, scrapy-deltafetch, scrapy-splash
-Date: Fri, 12 Jun 2020 00:49:59 +0000
-Message-ID: <90071.rc439150417@nixpkgs.nixlore.dev>
-In-Reply-To: <90071.patch.146270ce40aa@nixpkgs.nixlore.dev>
-References: <90071@nixpkgs.nixlore.dev> <90071.patch.146270ce40aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 12 Jun 2020 07:01:19 +0000
+Message-ID: <90058.c643104156@nixpkgs.nixlore.dev>
+In-Reply-To: <90058@nixpkgs.nixlore.dev>
+References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071#discussion_r439150417
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058#issuecomment-643104156
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fake-useragent/default.nix b/pkgs/development/python-modules/fake-useragent/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "0.1.11";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0dfz3bpmjmaxlhda6hfgsac7afb65pljibi8zkp9gc0ffn5rj161";
-> +  };
-> +
-> +  buildInputs = [ six ];
+Potential Python 3 fix for darwin https://github.com/NixOS/nixpkgs/pull/90174.
 
-```suggestion
-  propagatedBuildInputs = [ six ];
-```
+Let's wait and see with 3.8. I am actually quite confident that we won't get many issues due to aiohttp despite the failing tests.
