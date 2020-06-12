@@ -1,32 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycocotools: init at 2.0.0
-Date: Fri, 12 Jun 2020 17:24:50 +0000
-Message-ID: <90127.rc439549797@nixpkgs.nixlore.dev>
-In-Reply-To: <90127.patch.7c71d09c1532@nixpkgs.nixlore.dev>
-References: <90127@nixpkgs.nixlore.dev> <90127.patch.7c71d09c1532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html5validator: init at 0.3.3
+Date: Fri, 12 Jun 2020 17:26:18 +0000
+Message-ID: <90190.rc439550598@nixpkgs.nixlore.dev>
+In-Reply-To: <90190.rc439541244@nixpkgs.nixlore.dev>
+References: <90190@nixpkgs.nixlore.dev> <90190.rc439541244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90127#discussion_r439549797
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439550598
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycocotools/default.nix b/pkgs/development/python-modules/pycocotools/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version ;
-> +    sha256 = "cbb8c2fbab80450a67ee9879c63b0bc8a69e58dd9a0153d55de404c0d383a94b";
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26814,4 +26814,8 @@ in
+>    vpsfree-client = callPackage ../tools/virtualization/vpsfree-client {};
+>  
+>    gpio-utils = callPackage ../os-specific/linux/kernel/gpio-utils.nix { };
 > +
-> +  nativeBuildInputs = [
-> +    cython
-> +    numpy
+> +  html5validator = callPackage ../applications/misc/html5validator {
+> +    inherit (python36Packages) buildPythonPackage nose;
+> +  };
 
-numpy will likely be needed at runtime
-```suggestion
-  ];
-
-  propagatedBuildInputs = [  numpy
-```
+I moved this to the first plausible position
