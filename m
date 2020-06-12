@@ -1,39 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] palemoon: 28.9.3 -> 28.10.0
-Date: Fri, 12 Jun 2020 23:18:00 +0000
-Message-ID: <90213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 28.9.3 -> 28.10.0
+Date: Fri, 12 Jun 2020 23:18:01 +0000
+Message-ID: <90213.patch.807d383ce0a6@nixpkgs.nixlore.dev>
+In-Reply-To: <90213@nixpkgs.nixlore.dev>
+References: <90213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90213/commits/807d383ce0a6c10421c36b54d46a2914936d039f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of PR #89931.
-
-> This is a development, bugfix and security update.
-
-(Fixes CVE-2020-12399 & CVE-2020-12409, among general update things)
-
-See http://www.palemoon.org/releasenotes.shtml.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7c65275595ed047d78233ba5e0ae6c49d66196ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90213
-base-commit: db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 4593e30f2fa5..4a64d0af0189 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -16,12 +16,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "28.9.3";
++  version = "28.10.0";
+ 
+   src = fetchgit {
+     url = "https://github.com/MoonchildProductions/Pale-Moon.git";
+     rev = "${version}_Release";
+-    sha256 = "1f8vfjyihlr2l79mkfgdcvwjnh261n6imkps310x9x3977jiq2wr";
++    sha256 = "0c64vmrp46sbl1dgl9dq2vkmpgz9gvgd59dk02jqwyhx4lln1g2l";
+     fetchSubmodules = true;
+   };
+ 
