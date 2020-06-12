@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssmtp: add settings option
-Date: Fri, 12 Jun 2020 14:09:14 +0000
-Message-ID: <89662.merged.1591970954@nixpkgs.nixlore.dev>
-In-Reply-To: <89662@nixpkgs.nixlore.dev>
-References: <89662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssb-patchwork: 3.17.7 -> 3.18.0
+Date: Fri, 12 Jun 2020 14:48:41 +0000
+Message-ID: <89609.c643312247@nixpkgs.nixlore.dev>
+In-Reply-To: <89609@nixpkgs.nixlore.dev>
+References: <89609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89662
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89609#issuecomment-643312247
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 267b93da3407081559482141345a5bd8d25bd73b.
+@cyplo if you provide me with instructions, yes :)
+
+(Anyway, I can't merge this so you'd get only marginal benefits by me approving this, since another maintainer already has)
