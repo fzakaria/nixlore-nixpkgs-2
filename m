@@ -1,15 +1,15 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.7-apsw fails tests on 20.03
-Date: Fri, 12 Jun 2020 20:40:39 +0000
-Message-ID: <90097.c643474524@nixpkgs.nixlore.dev>
-In-Reply-To: <90097@nixpkgs.nixlore.dev>
-References: <90097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper: 0.4 -> 0.5
+Date: Fri, 12 Jun 2020 20:41:04 +0000
+Message-ID: <90106.merged.1591994464@nixpkgs.nixlore.dev>
+In-Reply-To: <90106@nixpkgs.nixlore.dev>
+References: <90106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097#issuecomment-643474524
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90106
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: I was also trying this, I did not know about the fix in python-unstable. I think the apsw version needs to be in sync with sqlite, so w eneed 3.31 or an sqlite version bump.
+Merged into master as 2a6cc3f3f2f9ed1acba65344b3a0faf1fbdfd2f9.
