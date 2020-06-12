@@ -1,19 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add socket-based IPFS support
-Date: Fri, 12 Jun 2020 00:15:16 +0000
-Message-ID: <90157.c642992477@nixpkgs.nixlore.dev>
-In-Reply-To: <90157@nixpkgs.nixlore.dev>
-References: <90157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] gitAndTools.gh: 0.9.0 -> 0.10.0
+Date: Fri, 12 Jun 2020 00:25:06 +0000
+Message-ID: <90167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157#issuecomment-642992477
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90167
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer sounds plausible to me, though I'm happy to do that later.
+###### Motivation for this change
 
---------
+Auth config changes.
 
-CC @Mic92
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90167
+base-commit: f09d7434099d12a8240eee851f1f7cf981f69191
