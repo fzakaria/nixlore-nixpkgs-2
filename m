@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hikari: init at 2.0.2
-Date: Fri, 12 Jun 2020 16:29:59 +0000
-Message-ID: <89414.c643371068@nixpkgs.nixlore.dev>
-In-Reply-To: <89414@nixpkgs.nixlore.dev>
-References: <89414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: default to ffmpeg_4
+Date: Fri, 12 Jun 2020 17:29:42 +0000
+Message-ID: <89264.r429918736@nixpkgs.nixlore.dev>
+In-Reply-To: <89264@nixpkgs.nixlore.dev>
+References: <89264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89414#issuecomment-643371068
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89264#pullrequestreview-429918736
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/185
+diff and package set difference LGTM
+
+```
+[1 built, 1 copied (1.1 MiB), 0.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/89264
+1 package built:
+ffmpeg
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
