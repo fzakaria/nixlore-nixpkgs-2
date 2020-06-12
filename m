@@ -1,15 +1,33 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
-Date: Fri, 12 Jun 2020 14:28:33 +0000
-Message-ID: <90143.c643300604@nixpkgs.nixlore.dev>
-In-Reply-To: <90143@nixpkgs.nixlore.dev>
-References: <90143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] html5validator: init at 0.3.3
+Date: Fri, 12 Jun 2020 14:37:16 +0000
+Message-ID: <90190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#issuecomment-643300604
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the vast majority of haskell packages have `hydraPlatforms = []`
+###### Motivation for this change
+
+Add new package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90190
+base-commit: 8ff73e4f2f0b5a4659715d7bfb953b431506dedd
