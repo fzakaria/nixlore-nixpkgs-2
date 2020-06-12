@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libucl: init at 0.8.1
-Date: Fri, 12 Jun 2020 14:22:41 +0000
-Message-ID: <89408.merged.1591971761@nixpkgs.nixlore.dev>
-In-Reply-To: <89408@nixpkgs.nixlore.dev>
-References: <89408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nixpkgs support for `dhall-to-nixpkgs`
+Date: Fri, 12 Jun 2020 15:37:27 +0000
+Message-ID: <89237.c643339772@nixpkgs.nixlore.dev>
+In-Reply-To: <89237@nixpkgs.nixlore.dev>
+References: <89237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89408
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89237#issuecomment-643339772
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e9434457f3582db788c792ab93bd924b7dcd771.
+@Profpatsch: Is there anything left to do here?
