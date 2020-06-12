@@ -1,31 +1,33 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] diffoscope: add danielfullmer as maintainer
-Date: Fri, 12 Jun 2020 16:25:40 +0000
-Message-ID: <90196.patch.ce19435604af@nixpkgs.nixlore.dev>
-In-Reply-To: <90196@nixpkgs.nixlore.dev>
-References: <90196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.neuron: Fix build
+Date: Fri, 12 Jun 2020 16:26:48 +0000
+Message-ID: <90197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90196/commits/ce19435604af57e5c668ed3a38dbfeb72cb8f1d2
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90197
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index a4d787b1fc14..dfd227f917ed 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -88,7 +88,7 @@ python3Packages.buildPythonApplication rec {
-     '';
-     homepage    = "https://diffoscope.org/";
-     license     = licenses.gpl3Plus;
--    maintainers = with maintainers; [ dezgeg ma27 ];
-+    maintainers = with maintainers; [ dezgeg ma27 danielfullmer ];
-     platforms   = platforms.unix;
-   };
- }
+Working with upstreams to make all overrides unnecessary. But don‘t want to have this broken in master.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90197
+base-commit: 578d5aecbf5cf141ab07a8a09421a5c919b28fd6
