@@ -1,21 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p11-kit binaries are in p11-kit.dev
-Date: Fri, 12 Jun 2020 23:00:10 +0000
-Message-ID: <90156.c643514659@nixpkgs.nixlore.dev>
-In-Reply-To: <90156@nixpkgs.nixlore.dev>
-References: <90156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] casperjs: remove
+Date: Fri, 12 Jun 2020 23:10:45 +0000
+Message-ID: <90212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90156#issuecomment-643514659
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90212
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-p11-kit is a library as well, so it makes sense to have headers, library, and binaries in separate outputs.  I think we can fixed this by setting:
+###### Motivation for this change
+The package is abandoned upstream[1] and no longer builds. Encountered while testing #90211 .
 
-```
-outputs = [ "bin" "out" "dev" ];
-```
+[1]: https://github.com/casperjs/casperjs
 
-in the derivation.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90212
+base-commit: 1c4480e9318fa211568dcb6b71ff039ae9c5595a
