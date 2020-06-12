@@ -1,26 +1,24 @@
 From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piccata 1.0.1 -> 2.0.0
-Date: Fri, 12 Jun 2020 13:44:18 +0000
-Message-ID: <90105.rc439426602@nixpkgs.nixlore.dev>
-In-Reply-To: <90105.rc438483113@nixpkgs.nixlore.dev>
-References: <90105@nixpkgs.nixlore.dev> <90105.rc438483113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: 1.12 -> 1.16
+Date: Fri, 12 Jun 2020 13:45:41 +0000
+Message-ID: <90098.rc439427432@nixpkgs.nixlore.dev>
+In-Reply-To: <90098.rc438998180@nixpkgs.nixlore.dev>
+References: <90098@nixpkgs.nixlore.dev> <90098.rc438998180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90105#discussion_r439426602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90098#discussion_r439427432
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/piccata/default.nix b/pkgs/development/python-modules/piccata/default.nix
-> @@ -1,16 +1,21 @@
-> -{ buildPythonPackage, fetchPypi, lib, ipaddress, isPy3k }:
-> +{ buildPythonPackage, fetchFromGitHub, lib, ipaddress }:
->  
->  buildPythonPackage rec {
->    pname = "piccata";
-> -  version = "1.0.1";
-> -  disabled = isPy3k;
-> +  version = "2.0.0";
+> diff --git a/pkgs/development/libraries/asio/generic.nix b/pkgs/development/libraries/asio/generic.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation {
+>      homepage = "http://asio.sourceforge.net/";
+>      description = "Cross-platform C++ library for network and low-level I/O programming";
+>      license = licenses.boost;
+> -    broken = stdenv.isDarwin;  # test when updating to >=1.12.1
+> +    broken = stdenv.isDarwin && version < "1.16.1";
 
-Thank you, much appreciated
+Ooh, thank you!
+I learned something with that
