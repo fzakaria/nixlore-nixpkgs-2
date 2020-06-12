@@ -1,33 +1,39 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bravia-tv: 1.0.1 -> 1.0.5
-Date: Fri, 12 Jun 2020 06:39:34 +0000
-Message-ID: <90171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.bravia-tv: 1.0.1 -> 1.0.5
+Date: Fri, 12 Jun 2020 06:39:35 +0000
+Message-ID: <90171.patch.a267b8379116@nixpkgs.nixlore.dev>
+In-Reply-To: <90171@nixpkgs.nixlore.dev>
+References: <90171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90171/commits/a267b8379116b24eca5d064cffc96b6ca6cfcd64
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `bravia-tv` to latest.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90171
-base-commit: dbdc5af9e8145dbc7ffe71cf1c7287d7497f1c16
+ pkgs/development/python-modules/bravia-tv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bravia-tv/default.nix b/pkgs/development/python-modules/bravia-tv/default.nix
+index 2df937f4232c..8050f886db5a 100644
+--- a/pkgs/development/python-modules/bravia-tv/default.nix
++++ b/pkgs/development/python-modules/bravia-tv/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "bravia-tv";
+-  version = "1.0.1";
++  version = "1.0.5";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "dcnielsen90";
+     repo = "python-bravia-tv";
+     rev = "v${version}";
+-    sha256 = "0jlrin5qw3ny2r961y5divd5xa9giprxhhxdc84rjlq9qdmnsk68";
++    sha256 = "17nd0v3pgmbfafi3vypls9jnpg4dk7wyh7fl7gpzcnkq1f8pf087";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
