@@ -1,17 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add socket-based IPFS support
-Date: Fri, 12 Jun 2020 19:35:40 +0000
-Message-ID: <90157.c643450171@nixpkgs.nixlore.dev>
-In-Reply-To: <90157@nixpkgs.nixlore.dev>
-References: <90157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.dns(-client): 4.5.0 -> 4.6.0
+Date: Fri, 12 Jun 2020 19:39:59 +0000
+Message-ID: <90207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90157#issuecomment-643450171
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90207
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given you also reviewed #43089, does this solve all the concerns from here and fix #42672?
+###### Motivation for this change
 
-I think some of it - at least you don't need the wrapper anymore.
+New Release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90207
+base-commit: a6d8a12e4eb20ecd7c97ae695a87fa5fbab28cae
