@@ -1,15 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.13.6 -> 0.15.1
-Date: Fri, 12 Jun 2020 17:10:54 +0000
-Message-ID: <90194.c643389350@nixpkgs.nixlore.dev>
-In-Reply-To: <90194@nixpkgs.nixlore.dev>
-References: <90194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.iterm2: init at 1.14
+Date: Fri, 12 Jun 2020 17:12:07 +0000
+Message-ID: <90199.rc439543734@nixpkgs.nixlore.dev>
+In-Reply-To: <90199.rc439538377@nixpkgs.nixlore.dev>
+References: <90199@nixpkgs.nixlore.dev> <90199.rc439538377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90194#issuecomment-643389350
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90199#discussion_r439543734
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build broot
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3514,6 +3514,12 @@
+> [...]
+>      name = "Jens Binkert";
+>    };
+> +  jeremyschlatter = {
+> +    email = "github@jeremyschlatter.com";
+> +    github = "jeremyschlatter";
+> +    githubId = 5741620;
+> +    name = "Jeremy Schlatter";
+> +  };
+
+Done.
