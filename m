@@ -1,44 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitAndTools.gh: 0.9.0 -> 0.10.0
-Date: Fri, 12 Jun 2020 00:25:08 +0000
-Message-ID: <90167.patch.10ceb8f543f5@nixpkgs.nixlore.dev>
-In-Reply-To: <90167@nixpkgs.nixlore.dev>
-References: <90167@nixpkgs.nixlore.dev>
+Subject: gdk-pixbuf-xlib include dir in .pc file is wrong
+Date: Fri, 12 Jun 2020 01:22:45 +0000
+Message-ID: <90168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90167/commits/10ceb8f543f561e37682df03386824ed34d3cde5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90168
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.10.0
-(cherry picked from commit b479619da828d58bb6d98a434492ecd2c5511d13)
----
- .../version-management/git-and-tools/gh/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index cf4836b8b7ef..2274b3e7889c 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "050wqjng0l42ilaiglwm1mzrrmnk0bg9icnzq9sm88axgl4xpmdy";
-+    sha256 = "0m4qgvhd4fzl83acfbpwff0sqshyfhqiy5q4i7ly8h6rdsjysdck";
-   };
- 
--  modSha256 = "0v33x9bnwjfg4425vralnsb4i22c0g1rcmaga9911v0i7d51k0fn";
-+  modSha256 = "1cw3l6zka4mnis6zd0gc3zspw22b7vkdlcfskmgw1m1207jcscmz";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+`lib/pkgconfig/gdk-pixbuf-xlib-2.0.pc` contains the line:
+```
+Cflags:-I${includedir}/gdk-pixbuf-xlib-2.0
+```
+But the header files are installed at `include/gdk-pixbuf-2.0`. Notice the missing `xlib` in the directory name.
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.16, NixOS, 20.09.git.0cd503d6ff1 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre228622.029a5de0839"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: gdk-pixbuf-xlib
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90168
