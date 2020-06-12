@@ -1,37 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdk-pixbuf-xlib: fix the pkg-config file
-Date: Fri, 12 Jun 2020 11:51:10 +0000
-Message-ID: <90183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdk-pixbuf-xlib: fix the pkg-config file
+Date: Fri, 12 Jun 2020 11:51:11 +0000
+Message-ID: <90183.patch.f4f67e30535e@nixpkgs.nixlore.dev>
+In-Reply-To: <90183@nixpkgs.nixlore.dev>
+References: <90183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90183/commits/f4f67e30535e1c455a20d012216a92a265307755
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The pkg-config file gdk-pixbuf-xlib-2.0.pc contains the line:
 
-The pkg-config file `gdk-pixbuf-xlib-2.0.pc` contains the line:
-```
-Cflags:-I${includedir}/gdk-pixbuf-xlib-2.0
-```
-But the header files are installed at `include/gdk-pixbuf-2.0`. Notice the missing **`xlib`** in the directory name.
+  Cflags:-I${includedir}/gdk-pixbuf-xlib-2.0
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+But the header files are installed at include/gdk-pixbuf-2.0. Notice
+the missing xlib in the directory name.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90183
-base-commit: 91340aeea87aa25f8265b0a69af88d7d36fcf04f
+ pkgs/development/libraries/gdk-pixbuf/xlib.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/gdk-pixbuf/xlib.nix b/pkgs/development/libraries/gdk-pixbuf/xlib.nix
+index 53414d921288..2959f508b724 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/xlib.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/xlib.nix
+@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=true"
+   ];
+ 
++  postInstall = ''
++    substituteInPlace $out/lib/pkgconfig/gdk-pixbuf-xlib-2.0.pc --replace gdk-pixbuf-xlib-2.0 gdk-pixbuf-2.0
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Deprecated API for integrating GdkPixbuf with Xlib data types";
+     homepage = "https://gitlab.gnome.org/Archive/gdk-pixbuf-xlib";
