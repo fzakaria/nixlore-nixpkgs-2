@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 46.0.0 -> 47.0.0
-Date: Fri, 12 Jun 2020 13:48:44 +0000
-Message-ID: <90048.merged.1591969724@nixpkgs.nixlore.dev>
-In-Reply-To: <90048@nixpkgs.nixlore.dev>
-References: <90048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP]linux_testing_bcachefs : 5.3.2020.04.04 -> 5.6.2020.06.04
+Date: Fri, 12 Jun 2020 14:15:55 +0000
+Message-ID: <89855.c643293262@nixpkgs.nixlore.dev>
+In-Reply-To: <89855@nixpkgs.nixlore.dev>
+References: <89855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90048
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89855#issuecomment-643293262
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9a0ec8142c366777792d12e97798eb81ade0de7.
+@pasqui23 could you update? It's based on 5.7 now
