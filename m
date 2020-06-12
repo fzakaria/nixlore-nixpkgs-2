@@ -1,27 +1,54 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iterm2: init at 1.14
-Date: Fri, 12 Jun 2020 17:01:33 +0000
-Message-ID: <90199.rc439538746@nixpkgs.nixlore.dev>
-In-Reply-To: <90199.patch.cf0cf953e743@nixpkgs.nixlore.dev>
-References: <90199@nixpkgs.nixlore.dev> <90199.patch.cf0cf953e743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html5validator: init at 0.3.3
+Date: Fri, 12 Jun 2020 17:04:49 +0000
+Message-ID: <90190.rc439540309@nixpkgs.nixlore.dev>
+In-Reply-To: <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
+References: <90190@nixpkgs.nixlore.dev> <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90199#discussion_r439538746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439540309
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/iterm2/default.nix b/pkgs/development/python-modules/iterm2/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/applications/misc/html5validator/default.nix b/pkgs/applications/misc/html5validator/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
+> +  };
 > +
-> +  propagatedBuildInputs = [ protobuf websockets ];
-> +
-> +  # The tests require pyobjc. We can't use pyobjc because at
-> +  # time of writing the pyobjc derivation is disabled on python 3.
-> +  # iterm2 won't build on python 2 because it depends on websockets
-> +  # which is disabled below python 3.3.
-> +  doCheck = false;
+> +  meta = with stdenv.lib; {
+> +    description = "Command line tool that tests files for HTML5 validity";
+> +    license = licenses.mit;
+> +    maintainers = [maintainers.phunehehe];
+> +  };
+> +}
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors.
+generally accepted layout in nixpkgs
+
+```suggestion
+{ buildPythonPackage, fetchFromGitHub, nose, openjdk, stdenv }:
+
+buildPythonPackage rec {
+  pname = "html5validator";
+  version = "0.3.3";
+  
+    src = fetchFromGitHub {
+    owner = "svenkreiss";
+    repo = "html5validator";
+    rev = "v${version}";
+    sha256 = "130acqi0dsy3midg7hwslykzry6crr4ln6ia0f0avyywkz4bplsv";
+  };
+
+  propagatedBuildInputs = [openjdk];
+
+  checkInputs = [nose];
+  checkPhase = "PATH=$PATH:$out/bin nosetests";
+
+  meta = with stdenv.lib; {
+    description = "Command line tool that tests files for HTML5 validity";
+    license = licenses.mit;
+    maintainers = [maintainers.phunehehe];
+  };
+}
+```
