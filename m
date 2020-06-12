@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] hostapd: apply patches for CVE-2020-12695
-Date: Fri, 12 Jun 2020 12:40:17 +0000
-Message-ID: <89920.merged.1591965617@nixpkgs.nixlore.dev>
-In-Reply-To: <89920@nixpkgs.nixlore.dev>
-References: <89920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 46.0.0 -> 47.0.0
+Date: Fri, 12 Jun 2020 13:48:44 +0000
+Message-ID: <90048.merged.1591969724@nixpkgs.nixlore.dev>
+In-Reply-To: <90048@nixpkgs.nixlore.dev>
+References: <90048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89920
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90048
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as ec7fdd68e5894cbd71ea32ec0a97edc6343d34de.
+Merged into master as e9a0ec8142c366777792d12e97798eb81ade0de7.
