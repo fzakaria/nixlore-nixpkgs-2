@@ -1,32 +1,38 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifiStable: 5.12.72 -> 5.13.29
-Date: Fri, 12 Jun 2020 06:47:44 +0000
-Message-ID: <90173.patch.0693bed8eea0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifiStable: 5.12.72 -> 5.13.29
+Date: Fri, 12 Jun 2020 06:48:01 +0000
+Message-ID: <90173.c643098773@nixpkgs.nixlore.dev>
 In-Reply-To: <90173@nixpkgs.nixlore.dev>
 References: <90173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90173/commits/0693bed8eea074db1a052bbebe14e71b4994d774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90173#issuecomment-643098773
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nixpkgs-review passed:
+```
+> nixpkgs-review rev HEAD
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/cole/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774/nixpkgs dbdc5af9e8145dbc7ffe71cf1c7287d7497f1c16
+Preparing worktree (detached HEAD dbdc5af9e81)
+Updating files: 100% (21848/21848), done.
+HEAD is now at dbdc5af9e81 discord-canary: 0.0.103 -> 0.0.104
+$ nix-env -f /home/cole/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit 0693bed8eea074db1a052bbebe14e71b4994d774
+Automatic merge went well; stopped before committing as requested
+$ nix-env -f /home/cole/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774/nixpkgs -qaP --xml --out-path --show-trace --meta
+1 package updated:
+unifi (5.12.72 → 5.13.29)
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 56141be5f0ab..a6e055dd0630 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -49,7 +49,7 @@ in {
-   };
- 
-   unifiStable = generic {
--    version = "5.12.72";
--    sha256 = "00d7kxn3f1c0i4kg81hz2hf9bdbccb3d1zs7js414rpc5k3xg3kz";
-+    version = "5.13.29";
-+    sha256 = "0j1spid9q41l57gyphg8smn92iy52z4x4wy236a2a15p731gllh8";
-   };
- }
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/cole/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774/build.nix
+[2 built, 1 copied (7.3 MiB), 1.3 MiB DL]
+1 package built:
+unifi
+
+$ nix-shell /home/cole/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774/shell.nix
+
+[nix-shell:~/.cache/nixpkgs-review/rev-0693bed8eea074db1a052bbebe14e71b4994d774]$
+```
