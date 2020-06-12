@@ -1,24 +1,24 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: 1.12 -> 1.16
-Date: Fri, 12 Jun 2020 13:45:41 +0000
-Message-ID: <90098.rc439427432@nixpkgs.nixlore.dev>
-In-Reply-To: <90098.rc438998180@nixpkgs.nixlore.dev>
-References: <90098@nixpkgs.nixlore.dev> <90098.rc438998180@nixpkgs.nixlore.dev>
+Subject: Re: extlinux doesn't install from nixos-rebuild
+Date: Fri, 12 Jun 2020 13:47:03 +0000
+Message-ID: <90182.c643279248@nixpkgs.nixlore.dev>
+In-Reply-To: <90182@nixpkgs.nixlore.dev>
+References: <90182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90098#discussion_r439427432
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90182#issuecomment-643279248
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/asio/generic.nix b/pkgs/development/libraries/asio/generic.nix
-> @@ -21,7 +21,7 @@ stdenv.mkDerivation {
->      homepage = "http://asio.sourceforge.net/";
->      description = "Cross-platform C++ library for network and low-level I/O programming";
->      license = licenses.boost;
-> -    broken = stdenv.isDarwin;  # test when updating to >=1.12.1
-> +    broken = stdenv.isDarwin && version < "1.16.1";
+@dezgeg since you last touched the extlinux conf builder, do you think  it would be a good idea to add an option that runs `extlinux -i /boot/extlinux` after building the conf file?
 
-Ooh, thank you!
-I learned something with that
+and perhaps we could rename the loader set to `extlinux` so it'd be like 
+```
+boot.loader.extlinux = {
+  enabled = true;
+  install = true;
+}
+```
+?
