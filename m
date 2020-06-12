@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: updates
-Date: Fri, 12 Jun 2020 20:40:47 +0000
-Message-ID: <89438.c643474568@nixpkgs.nixlore.dev>
-In-Reply-To: <89438@nixpkgs.nixlore.dev>
-References: <89438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-rerunfailures: 8.0 -> 9.0
+Date: Fri, 12 Jun 2020 20:57:54 +0000
+Message-ID: <89514.c643480309@nixpkgs.nixlore.dev>
+In-Reply-To: <89514@nixpkgs.nixlore.dev>
+References: <89514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89438#issuecomment-643474568
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89514#issuecomment-643480309
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`firefox` would fail, but I didn't push that.  I tested running all those I pushed.
+I cherry-picked these to https://github.com/NixOS/nixpkgs/pull/89723
