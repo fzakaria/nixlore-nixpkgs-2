@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] html5validator: init at 0.3.3
-Date: Fri, 12 Jun 2020 17:07:09 +0000
-Message-ID: <90190.rc439541463@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2020 17:07:53 +0000
+Message-ID: <90190.rc439541800@nixpkgs.nixlore.dev>
 In-Reply-To: <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
 References: <90190@nixpkgs.nixlore.dev> <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439541463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439541800
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,8 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,22 @@
 > +{ buildPythonPackage, fetchFromGitHub, nose, openjdk, stdenv }:
 > +buildPythonPackage rec {
-> +  pname = "html5validator";
-> +  version = "0.3.3";
-> +  propagatedBuildInputs = [openjdk];
 
+it's not being exported in python-modules, so need to export library
 ```suggestion
-  propagatedBuildInputs = [ openjdk ];
+buildPythonApplication rec {
 ```
