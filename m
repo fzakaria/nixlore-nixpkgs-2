@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: 0.9.24 -> 0.9.25
-Date: Sat, 13 Jun 2020 18:39:10 +0000
-Message-ID: <90247.c643661509@nixpkgs.nixlore.dev>
-In-Reply-To: <90247@nixpkgs.nixlore.dev>
-References: <90247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ArchiSteamFarm: 4.2.0.6 -> 4.2.2.1
+Date: Sat, 13 Jun 2020 18:45:37 +0000
+Message-ID: <90219.rc439760183@nixpkgs.nixlore.dev>
+In-Reply-To: <90219.patch.f69f0e642cd7@nixpkgs.nixlore.dev>
+References: <90219@nixpkgs.nixlore.dev> <90219.patch.f69f0e642cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90247#issuecomment-643661509
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90219#discussion_r439760183
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://git.openldap.org/openldap/openldap/-/blob/LMDB_0.9.25/libraries/liblmdb/CHANGES#L3) look quite minimal and safe, but I'd prefer to do also a bit testing anyway before merging this.
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+> @@ -1,51 +1,41 @@
+> [...]
+>    meta = with stdenv.lib; {
+>      description = "Application with primary purpose of idling Steam cards from multiple accounts simultaneously";
+>      homepage = "https://github.com/JustArchiNET/ArchiSteamFarm";
+>      license = licenses.asl20;
+> -    platforms = [ "x86_64-linux" "armv7l-linux" "aarch64-linux" ];
+> +    platforms = dotnetCorePackages.aspnetcore_3_1.meta.platforms;
+>      maintainers = with maintainers; [ gnidorah ];
+>      hydraPlatforms = [];
+
+Do you think we could enable builds on Hydra now?
