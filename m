@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.merlin:_3.3.4_=E2=86=92_3.3.6?=
-Date: Sat, 13 Jun 2020 09:47:44 +0000
-Message-ID: <90085.c643599549@nixpkgs.nixlore.dev>
-In-Reply-To: <90085@nixpkgs.nixlore.dev>
-References: <90085@nixpkgs.nixlore.dev>
+Subject: Re: Dust3D
+Date: Sat, 13 Jun 2020 09:51:42 +0000
+Message-ID: <90231.c643599947@nixpkgs.nixlore.dev>
+In-Reply-To: <90231@nixpkgs.nixlore.dev>
+References: <90231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90085#issuecomment-643599549
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90231#issuecomment-643599947
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  ocamlPackages.merlin
+Very usefull to easily create models that can be exported into Sweet Home 3D...
