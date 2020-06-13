@@ -1,31 +1,38 @@
-From: "chrbauer" <chrbauer@users.noreply.github.com>
+From: "Christoph Bauer" <mail@christoph-bauer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-engineio: 3.10.0 -> 3.11.2
-Date: Sat, 13 Jun 2020 09:07:16 +0000
-Message-ID: <90228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-engineio: 3.10.0 -> 3.11.2
+Date: Sat, 13 Jun 2020 09:07:17 +0000
+Message-ID: <90228.patch.e05f80303e28@nixpkgs.nixlore.dev>
+In-Reply-To: <90228@nixpkgs.nixlore.dev>
+References: <90228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90228/commits/e05f80303e283b2f3b646f5fb58e2974db76c650
 X-GitHub-Login: chrbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90228
-base-commit: 0905a5d99031c213c20c962e9501a2202602741b
+ pkgs/development/python-modules/python-engineio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+index 128fb8961d4d..46cfef2cb3c2 100644
+--- a/pkgs/development/python-modules/python-engineio/default.nix
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-engineio";
+-  version = "3.10.0";
++  version = "3.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = "python-engineio";
+     rev = "v${version}";
+-    sha256 = "1495r55177c38wq88pb28l50dfd4213iyxwq1k5rmsgp66vww09s";
++    sha256 = "1aq9cgl70adiyq8f2959c31rx901ysvc17wakkrphl1qvmddxaj4";
+   };
+ 
+   propagatedBuildInputs = [
