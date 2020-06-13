@@ -1,22 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
-Date: Sat, 13 Jun 2020 22:45:52 +0000
-Message-ID: <90257.r430174290@nixpkgs.nixlore.dev>
-In-Reply-To: <90257@nixpkgs.nixlore.dev>
-References: <90257@nixpkgs.nixlore.dev>
+Subject: discord 0.10.0 broken on master
+Date: Sat, 13 Jun 2020 22:57:30 +0000
+Message-ID: <90265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#pullrequestreview-430174290
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90265
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+Discord 0.10.0 cannot be built on master
 
-diff LGTM
-1 package is getting updated, but I think that's acceptable.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
 
-just want to hear from some others
+**Expected behavior**
+A clear and concise description of what you expected to happen.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: discord
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90265
