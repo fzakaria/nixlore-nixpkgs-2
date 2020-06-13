@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-rerunfailures: 8.0 -> 9.0
-Date: Sat, 13 Jun 2020 22:46:02 +0000
-Message-ID: <89514.reopened.1592088362@nixpkgs.nixlore.dev>
-In-Reply-To: <89514@nixpkgs.nixlore.dev>
-References: <89514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: 0.9.3 -> 0.9.4
+Date: Sat, 13 Jun 2020 23:53:38 +0000
+Message-ID: <89277.merged.1592092418@nixpkgs.nixlore.dev>
+In-Reply-To: <89277@nixpkgs.nixlore.dev>
+References: <89277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89514
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89277
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 4361446b99f1a2c76ce30b18ac1496cef1a1c767.
