@@ -1,38 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] go: 1.14.2 -> 1.14.3
-Date: Sat, 13 Jun 2020 03:35:23 +0000
-Message-ID: <90217.patch.2a1c67cb2dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] go_1_13: 1.13.8 -> 1.13.11
+Date: Sat, 13 Jun 2020 03:35:24 +0000
+Message-ID: <90217.patch.203fcbada9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <90217@nixpkgs.nixlore.dev>
 References: <90217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90217/commits/2a1c67cb2dbe535d0d8f08be620860a1f6b65213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90217/commits/203fcbada9d49d2bf4b5899dafa2473791c58cbf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://golang.org/doc/devel/release.html#go1.14.minor
-(cherry picked from commit 8d41f9f281a8317faa45c4270e8d48bf657cc1a0)
+(cherry picked from commit d1e7b0049ca5bfb48a3fd597278acdc5b97b700f)
 ---
- pkgs/development/compilers/go/1.14.nix | 4 ++--
+ pkgs/development/compilers/go/1.13.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index 8a2ff280c0c1..94e6cf98c81f 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
+diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
+index a1052e387ef1..0731b5082a1e 100644
+--- a/pkgs/development/compilers/go/1.13.nix
++++ b/pkgs/development/compilers/go/1.13.nix
 @@ -30,11 +30,11 @@ in
  
  stdenv.mkDerivation rec {
    pname = "go";
--  version = "1.14.2";
-+  version = "1.14.3";
+-  version = "1.13.8";
++  version = "1.13.11";
  
    src = fetchurl {
      url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0z3zxsnhmsxplnwfw1l9gr6jgglwp50sr3p5njknv9i6jzk89plq";
-+    sha256 = "0mmgf74snprdiajgh99jjliwjl5im71qcgm5qrxpnyfisiw3f0lk";
+-    sha256 = "0d7cxffk72568h46srzswrxd0bsdip7amgkf499wzn6l6d3g0fxi";
++    sha256 = "0y86q2k00lh8c7wj3lha43g804iwr61nap8j3i907l2sway1mvc9";
    };
  
    # perl is used for testing go vet
