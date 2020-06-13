@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: install static libraries to dev
-Date: Sat, 13 Jun 2020 03:50:13 +0000
-Message-ID: <90218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: install static libraries to dev
+Date: Sat, 13 Jun 2020 03:50:14 +0000
+Message-ID: <90218.patch.9d1db4bf7df6@nixpkgs.nixlore.dev>
+In-Reply-To: <90218@nixpkgs.nixlore.dev>
+References: <90218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90218/commits/9d1db4bf7df68262b344a31e285789e33427c0b8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,33 @@ If we don't want to build static libraries we should be setting
 ZSTD_BUILD_STATIC to OFF instead.
 
 Fixes: 7f76daac ('zstd: get rid of static libs if enableShared')
-
-###### Motivation for this change
-
-Fixes some of the fallout from #78910
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90218
-base-commit: c2ce7eb7f19c66b0e3d60f76993f4188fedda28a
+ pkgs/tools/compression/zstd/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index f919fb92ed1d..a12bd7c3b8c3 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
+     # work fine, and I'm not sure how to write the condition.
+     ++ stdenv.lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
+ 
++  postPatch = ''
++    substituteInPlace build/cmake/lib/CMakeLists.txt \
++      --replace 'ARCHIVE DESTINATION "''${CMAKE_INSTALL_LIBDIR}"' \
++                "ARCHIVE DESTINATION \"''${!outputDev}/lib\""
++  '';
++
+   cmakeFlags = [
+     "-DZSTD_BUILD_SHARED:BOOL=${if enableShared then "ON" else "OFF"}"
+     # They require STATIC for bin/zstd and tests.
+@@ -56,8 +62,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace ../programs/zstdless \
+       --replace "zstdcat" "$bin/bin/zstdcat"
+   '';
+-  # Don't duplicate the library code in runtime closures.
+-  postInstall = stdenv.lib.optionalString enableShared ''rm "$out"/lib/libzstd.a'';
+ 
+   outputs = [ "bin" "dev" "man" "out" ];
+ 
