@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php --ini has unexpected output when built with xml extension
-Date: Sat, 13 Jun 2020 22:57:44 +0000
-Message-ID: <89913.c643688863@nixpkgs.nixlore.dev>
-In-Reply-To: <89913@nixpkgs.nixlore.dev>
-References: <89913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ncdns: init at 0.0.10.3
+Date: Sat, 13 Jun 2020 23:26:24 +0000
+Message-ID: <89773.c643692011@nixpkgs.nixlore.dev>
+In-Reply-To: <89773@nixpkgs.nixlore.dev>
+References: <89773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913#issuecomment-643688863
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89773#issuecomment-643692011
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz what would it take for us to compile without? Are there any major obstacles?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/190
