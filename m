@@ -1,27 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 13 Jun 2020 21:11:55 +0000
-Message-ID: <90058.rc439769450@nixpkgs.nixlore.dev>
-In-Reply-To: <90058.rc439769002@nixpkgs.nixlore.dev>
-References: <90058@nixpkgs.nixlore.dev> <90058.rc439769002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add python packages for fake-useragent, scrapy-fake-useragent, scrapy-deltafetch, scrapy-splash
+Date: Sat, 13 Jun 2020 22:05:03 +0000
+Message-ID: <90071.r430170988@nixpkgs.nixlore.dev>
+In-Reply-To: <90071@nixpkgs.nixlore.dev>
+References: <90071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058#discussion_r439769450
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071#pullrequestreview-430170988
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
-> @@ -62,9 +61,13 @@ stdenv.mkDerivation rec {
-> [...]
->        sed -e "s|$lib/lib|/no-such-autogen-lib-path|" -i $f
->      done
-> -  '';
->  
-> -  #doCheck = true; # 2 tests fail because of missing /dev/tty
-> +    # remove /build/** from RPATHs
-> +    for f in "$bin"/bin/*; do
-> +      local nrp="$(patchelf --print-rpath "$f" | sed -E 's@(:|^)/build/[^:]*:@\1@g')"
+Approved.
 
-Oh, right, I think this isn't the first time I forgot about patchelf on darwin.  I can have a look, in about 12h, probably.
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/90071
+3 packages failed to build:
+python38Packages.scrapy-deltafetch python38Packages.scrapy-fake-useragent python38Packages.scrapy-splash
+
+6 packages built:
+python27Packages.fake-useragent python37Packages.fake-useragent python37Packages.scrapy-deltafetch python37Packages.scrapy-fake-useragent python37Packages.scrapy-splash python38Packages.fake-useragent
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
