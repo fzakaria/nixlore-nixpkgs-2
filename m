@@ -1,32 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: buildPythonPackage: perform tests in separate derivation
-Date: Sat, 13 Jun 2020 22:18:02 +0000
-Message-ID: <90240.rc439773409@nixpkgs.nixlore.dev>
-In-Reply-To: <90240.patch.19d6066e8ed5@nixpkgs.nixlore.dev>
-References: <90240@nixpkgs.nixlore.dev> <90240.patch.19d6066e8ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] images: remove original files when using zstd for compression
+Date: Sat, 13 Jun 2020 22:21:18 +0000
+Message-ID: <90261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90240#discussion_r439773409
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90261
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -163,15 +157,42 @@ let
-> [...]
-> +      nativeBuildInputs = [
-> +        self
-> +      ] ++ lib.optionals (format == "setuptools") [
-> +        # Longer-term we should get rid of this and require
-> +        # users of this function to set the `installCheckPhase` or
-> +        # pass in a hook that sets it.
-> +        #setuptoolsCheckHook
-> +      ] ++ checkInputs ++ propagatedBuildInputs;
+###### Motivation for this change
 
-it might be time to just drop this altogether, already commented it out:
-```suggestion
-      nativeBuildInputs = [
-        self
-      ] ++ checkInputs ++ propagatedBuildInputs;
-```
+Hopefully fixes https://github.com/NixOS/nixpkgs/issues/90230
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90261
+base-commit: d6d07f262b171bb1e415e1a06c52288af056a98d
