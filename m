@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cde-gtk-theme: small adjustments
-Date: Sat, 13 Jun 2020 05:39:22 +0000
-Message-ID: <90221.c643573739@nixpkgs.nixlore.dev>
-In-Reply-To: <90221@nixpkgs.nixlore.dev>
-References: <90221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: ffmpeg_4 -> ffmpeg
+Date: Sat, 13 Jun 2020 06:17:07 +0000
+Message-ID: <90216.c643577249@nixpkgs.nixlore.dev>
+In-Reply-To: <90216@nixpkgs.nixlore.dev>
+References: <90216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90221#issuecomment-643573739
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90216#issuecomment-643577249
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Good idea and thanks for doing this.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/186
+@jonringer note that this got labeled as: "10.rebuild-linux: 0" so it should be as safe to merge it as my ffmpeg rename.
