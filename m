@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbeans: 11.3 -> 12.0
-Date: Sat, 13 Jun 2020 10:58:42 +0000
-Message-ID: <89492.c643607130@nixpkgs.nixlore.dev>
-In-Reply-To: <89492@nixpkgs.nixlore.dev>
-References: <89492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot/networkd: enable socket activation
+Date: Sat, 13 Jun 2020 11:22:47 +0000
+Message-ID: <89064.c643609809@nixpkgs.nixlore.dev>
+In-Reply-To: <89064@nixpkgs.nixlore.dev>
+References: <89064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89492#issuecomment-643607130
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89064#issuecomment-643609809
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/189
+@andir with https://github.com/NixOS/nixpkgs/pull/88158 merged, can you rebase your changes on top of that?
