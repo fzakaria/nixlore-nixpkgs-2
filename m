@@ -1,26 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dust3D
-Date: Sat, 13 Jun 2020 09:35:25 +0000
-Message-ID: <90231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dns(-client): 4.5.0 -> 4.6.0
+Date: Sat, 13 Jun 2020 09:45:38 +0000
+Message-ID: <90207.merged.1592041538@nixpkgs.nixlore.dev>
+In-Reply-To: <90207@nixpkgs.nixlore.dev>
+References: <90207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90231
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90207
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Making 3D Model Has Never Been So Easy
-Auto UV unwrapping, auto rigging with PBR Material support, pose and motion authoring all in one. 3D Modeling in a blink, try it now!
-
-**Metadata**
-
-* homepage URL: https://dust3d.org/
-* source URL: https://github.com/huxingyi/dust3d
-* license: Dust3D's source code is available under the MIT license, however, some third party libraries we use are not MIT license compatible, such as CGAL. You can use the released Dust3D software freely no matter for personal or for commercial purpose, and you can integrate the source code of Dust3D to your project as MIT licensed, but with the third party libraries on the specified license respectively.
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90231
+Merged into master as ff53f0930e0effde74823ed7fa1bb7d521a627df.
