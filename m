@@ -1,32 +1,43 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/misc/ArchiSteamFarm/default.nix
-Date: Sat, 13 Jun 2020 05:26:06 +0000
-Message-ID: <90219.patch.f69f0e642cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <90219@nixpkgs.nixlore.dev>
-References: <90219@nixpkgs.nixlore.dev>
+Subject: qutebrowser / QtWebEngine is out of date? (Chromium 69.0.3497.128)
+Date: Sat, 13 Jun 2020 05:26:39 +0000
+Message-ID: <90220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90219/commits/f69f0e642cd70b5cde736e8e0dc4b6096e4e425f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90220
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- pkgs/applications/misc/ArchiSteamFarm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+QtWebEngine should be at Chromium 77.0.3865.98 or above
 
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-index b7c5c9d3d6ff..6201d881a882 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-       --run "[ -d config ] || cp --no-preserve=mode -r $dist/config ." \
-       --run "[ -d logs ] || cp --no-preserve=mode -r $dist/logs ." \
-       --run "[ -d plugins ] || cp --no-preserve=mode -r $dist/plugins ." \
--      --run "ln -sf $dist/www ."
-+      --run "[ -d www ] || ln -sf $dist/www ."
-   '';
- 
-   meta = with stdenv.lib; {
+**To Reproduce**
+1. `nix-env -i qutebrowser`
+2. `qutebrowser`
+3. `:version`
+
+**Notify maintainers**
+@matthewbauer 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.16, NixOS, 20.09pre228622.029a5de0839 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre228622.029a5de0839"`
+ - channels(josephtheengineer): `"nixos-19.09pre186326.62cb4f72282"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: qutebrowser, QtWebEngine
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90220
