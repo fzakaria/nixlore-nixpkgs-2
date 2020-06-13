@@ -1,45 +1,17 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: discord 0.10.0 broken on master
-Date: Sat, 13 Jun 2020 22:57:30 +0000
-Message-ID: <90265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox: Add WavPack support
+Date: Sat, 13 Jun 2020 23:21:02 +0000
+Message-ID: <90172.r430176249@nixpkgs.nixlore.dev>
+In-Reply-To: <90172@nixpkgs.nixlore.dev>
+References: <90172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90265
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90172#pullrequestreview-430176249
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Discord 0.10.0 cannot be built on master
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: discord
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90265
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
