@@ -1,17 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-engineio: build on macOS
-Date: Sat, 13 Jun 2020 11:41:54 +0000
-Message-ID: <90033.c643611806@nixpkgs.nixlore.dev>
-In-Reply-To: <90033@nixpkgs.nixlore.dev>
-References: <90033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Update Haskell package set to LTS 16.1 (plus other fixes)
+Date: Sat, 13 Jun 2020 13:42:16 +0000
+Message-ID: <90032.c643625625@nixpkgs.nixlore.dev>
+In-Reply-To: <90032@nixpkgs.nixlore.dev>
+References: <90032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90033#issuecomment-643611806
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90032#issuecomment-643625625
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you either disable or fix new dependencies that are now failing because of enabling this?
+> I'm trying to build stack (as part of ZuriHac).
 
-`appdaemon` is building on multi-user nix.
+The `x509-validation` test suite hangs and the `tls` test suite fails. Without them, stack builds. Should I disable the breaking test suites, or dig further?
+
+`cabal-install` builds without any issues.
