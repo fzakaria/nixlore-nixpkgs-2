@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] html5validator: init at 0.3.3
-Date: Sat, 13 Jun 2020 21:40:21 +0000
-Message-ID: <90190.rc439771448@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2020 21:40:28 +0000
+Message-ID: <90190.rc439771452@nixpkgs.nixlore.dev>
 In-Reply-To: <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
 References: <90190@nixpkgs.nixlore.dev> <90190.patch.39b081fcd73a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439771448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90190#discussion_r439771452
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,5 @@ Content-Transfer-Encoding: 8bit
 > +{ buildPythonApplication, fetchFromGitHub, nose, openjdk, stdenv }:
 
 ```suggestion
-{ buildPythonApplication, fetchFromGitHub, nose, openjdk, stdenv }:
-
+{ buildPythonApplication, fetchFromGitHub, nose, openjdk, lib }:
 ```
