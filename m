@@ -1,21 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: buildPythonPackage: perform tests in separate derivation
-Date: Sat, 13 Jun 2020 22:42:41 +0000
-Message-ID: <90240.c643687240@nixpkgs.nixlore.dev>
-In-Reply-To: <90240@nixpkgs.nixlore.dev>
-References: <90240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh: 8.2p1 -> 8.3p1
+Date: Sat, 13 Jun 2020 22:44:08 +0000
+Message-ID: <90264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90240#issuecomment-643687240
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90264
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-having some tests I think is really beneficial for checking for regressions, and it pairs will with `nixpkgs-review` which essentially means that if it builds, it's working. 
+###### Motivation for this change
 
-I think having separate derivations for tests might be really useful for something like pytorch, in which the test suite is very resource and time intensive. But, only ofborg is realistically going to run it, maybe if `nixpkgs-review` supports running the `tests` passthru will it be more useful. But I think the usefulness of this is limited by how much this will be enforced.
+Version update: https://www.openssh.com/releasenotes.html
 
-Another idea is to have two checkPhases, one that gets ran with the build, and an optional longer test which gets added to `passthru.tests`. Something like `checkPhase` and `longCheckPhase` ... or something to that effect.
+Fixes https://github.com/NixOS/nixpkgs/pull/90262 + compiles openssh_hpn with recent openssl
 
-I might also be missing what a separate test derivation is trying to solve.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90264
+base-commit: d489409aaa93cf70b57ad2c4b7986ea0acb78ec0
