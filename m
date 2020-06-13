@@ -1,37 +1,38 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] go_1_13: 1.13.8 -> 1.13.11
-Date: Sat, 13 Jun 2020 03:35:24 +0000
-Message-ID: <90217.patch.203fcbada9d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] go_1_13: 1.13.11 -> 1.13.12
+Date: Sat, 13 Jun 2020 03:35:25 +0000
+Message-ID: <90217.patch.b1cbd0870337@nixpkgs.nixlore.dev>
 In-Reply-To: <90217@nixpkgs.nixlore.dev>
 References: <90217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90217/commits/203fcbada9d49d2bf4b5899dafa2473791c58cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90217/commits/b1cbd0870337da098feb6887a8891299727e9857
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1e7b0049ca5bfb48a3fd597278acdc5b97b700f)
+https://golang.org/doc/devel/release.html#go1.13.minor
+(cherry picked from commit 7da08afd273f13124ab708a2c969e426f70fa08e)
 ---
  pkgs/development/compilers/go/1.13.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-index a1052e387ef1..0731b5082a1e 100644
+index 0731b5082a1e..1e1f53746c5d 100644
 --- a/pkgs/development/compilers/go/1.13.nix
 +++ b/pkgs/development/compilers/go/1.13.nix
 @@ -30,11 +30,11 @@ in
  
  stdenv.mkDerivation rec {
    pname = "go";
--  version = "1.13.8";
-+  version = "1.13.11";
+-  version = "1.13.11";
++  version = "1.13.12";
  
    src = fetchurl {
      url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0d7cxffk72568h46srzswrxd0bsdip7amgkf499wzn6l6d3g0fxi";
-+    sha256 = "0y86q2k00lh8c7wj3lha43g804iwr61nap8j3i907l2sway1mvc9";
+-    sha256 = "0y86q2k00lh8c7wj3lha43g804iwr61nap8j3i907l2sway1mvc9";
++    sha256 = "0d5s5rqyzp6ykj4x1dz8infcsmj3gy8djnf63ji971ypwi6jrfhp";
    };
  
    # perl is used for testing go vet
