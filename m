@@ -1,33 +1,39 @@
-From: "mgdm" <mgdm@users.noreply.github.com>
+From: "Michael Maclean" <michael@mgdm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.golang.Go: rename
-Date: Sat, 13 Jun 2020 19:25:01 +0000
-Message-ID: <90251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.golang.Go: rename
+Date: Sat, 13 Jun 2020 19:25:02 +0000
+Message-ID: <90251.patch.36302c0b4156@nixpkgs.nixlore.dev>
+In-Reply-To: <90251@nixpkgs.nixlore.dev>
+References: <90251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90251/commits/36302c0b41563cecd1873853c0745062d87c4f4d
 X-GitHub-Login: mgdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The VS Code Go extension has moved from Microsoft to the Go project. The package name has changed as a result
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90251
-base-commit: 7602241fbd4e1336638399a9c63c97a43c3e22ca
+ pkgs/misc/vscode-extensions/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index cb145ade054c..b41956cc576f 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -108,12 +108,12 @@ in
+     };
+   };
+ 
+-  ms-vscode.Go = buildVscodeMarketplaceExtension {
++  golang.Go = buildVscodeMarketplaceExtension {
+     mktplcRef = {
+       name = "Go";
+-      publisher = "ms-vscode";
+-      version = "0.11.7";
+-      sha256 = "1l6jjdfivw1pn9y4d4i7zf80ls1k1b0ap1d828ah57ad3bgmyqfi";
++      publisher = "golang";
++      version = "0.14.4";
++      sha256 = "1rid3vxm4j64kixlm65jibwgm4gimi9mry04lrgv0pa96q5ya4pi";
+     };
+     meta = {
+       license = stdenv.lib.licenses.mit;
