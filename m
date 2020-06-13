@@ -1,33 +1,45 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] images: remove original files when using zstd for compression
-Date: Sat, 13 Jun 2020 22:21:18 +0000
-Message-ID: <90261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] images: remove original files when using zstd for compression
+Date: Sat, 13 Jun 2020 22:21:19 +0000
+Message-ID: <90261.patch.490fc040be1c@nixpkgs.nixlore.dev>
+In-Reply-To: <90261@nixpkgs.nixlore.dev>
+References: <90261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90261/commits/490fc040be1c85ab7f61fa72e0cb4cc1a5adec7c
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hopefully fixes https://github.com/NixOS/nixpkgs/issues/90230
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90261
-base-commit: d6d07f262b171bb1e415e1a06c52288af056a98d
+ nixos/lib/make-iso9660-image.sh             | 2 +-
+ nixos/modules/installer/cd-dvd/sd-image.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
+index eb9edcd70269..d64fe9a365e7 100644
+--- a/nixos/lib/make-iso9660-image.sh
++++ b/nixos/lib/make-iso9660-image.sh
+@@ -129,7 +129,7 @@ fi
+ 
+ if test -n "$compressImage"; then
+     echo "Compressing image..."
+-    zstd -T$NIX_BUILD_CORES $out/iso/$isoName
++    zstd -T$NIX_BUILD_CORES --rm $out/iso/$isoName
+ fi
+ 
+ mkdir -p $out/nix-support
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index 589bf74263b9..98c12e30633c 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -190,7 +190,7 @@ in
+         fsck.vfat -vn firmware_part.img
+         dd conv=notrunc if=firmware_part.img of=$img seek=$START count=$SECTORS
+         if test -n "$compressImage"; then
+-            zstd -T$NIX_BUILD_CORES $img
++            zstd -T$NIX_BUILD_CORES --rm $img
+         fi
+       '';
+     }) {};
