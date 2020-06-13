@@ -1,16 +1,27 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add python packages for fake-useragent, scrapy-fake-useragent, scrapy-deltafetch, scrapy-splash
-Date: Sat, 13 Jun 2020 20:06:48 +0000
-Message-ID: <90071.c643671596@nixpkgs.nixlore.dev>
-In-Reply-To: <90071@nixpkgs.nixlore.dev>
-References: <90071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 13 Jun 2020 21:03:02 +0000
+Message-ID: <90058.rc439769002@nixpkgs.nixlore.dev>
+In-Reply-To: <90058@nixpkgs.nixlore.dev>
+References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071#issuecomment-643671596
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058#discussion_r439769002
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All set.  Squashed and cleaned up, etc.
-Let me know if there's anything else.
+> diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+> @@ -62,9 +61,13 @@ stdenv.mkDerivation rec {
+> [...]
+>        sed -e "s|$lib/lib|/no-such-autogen-lib-path|" -i $f
+>      done
+> -  '';
+>  
+> -  #doCheck = true; # 2 tests fail because of missing /dev/tty
+> +    # remove /build/** from RPATHs
+> +    for f in "$bin"/bin/*; do
+> +      local nrp="$(patchelf --print-rpath "$f" | sed -E 's@(:|^)/build/[^:]*:@\1@g')"
+
+This is problematic for darwin https://hydra.nixos.org/build/122123361
