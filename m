@@ -1,31 +1,40 @@
 From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openjdk: added myself as maintainer
-Date: Sat, 13 Jun 2020 11:58:00 +0000
-Message-ID: <90234.patch.1c61d8707ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openjdk: 11.0.6 -> 11.0.7
+Date: Sat, 13 Jun 2020 11:58:01 +0000
+Message-ID: <90234.patch.890485a2bd8a@nixpkgs.nixlore.dev>
 In-Reply-To: <90234@nixpkgs.nixlore.dev>
 References: <90234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90234/commits/1c61d8707ac8ecf76a656255ee5bb6df978894dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90234/commits/890485a2bd8ab4318048e24987d91986a4758ed3
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/openjdk/11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index ef496f5f7c52..f29de168633d 100644
+index f29de168633d..9edb70074c7d 100644
 --- a/pkgs/development/compilers/openjdk/11.nix
 +++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -135,7 +135,7 @@ let
-       homepage = "http://openjdk.java.net/";
-       license = licenses.gpl2;
-       description = "The open-source Java Development Kit";
--      maintainers = with maintainers; [ edwtjo ];
-+      maintainers = with maintainers; [ edwtjo asbachb ];
-       platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
+@@ -10,7 +10,7 @@
+ 
+ let
+   major = "11";
+-  update = ".0.6";
++  update = ".0.7";
+   build = "ga";
+ 
+   openjdk = stdenv.mkDerivation rec {
+@@ -19,7 +19,7 @@ let
+ 
+     src = fetchurl {
+       url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1w6n0cnz9izpjb3sc870q7a0jz85a6c7fiszymxin10cnsajkzir";
++      sha256 = "14daacng9ndxf4kmvsn7nracwfiwwmw5rha8rkk3723pfk9g8q7p";
      };
  
+     nativeBuildInputs = [ pkgconfig autoconf ];
