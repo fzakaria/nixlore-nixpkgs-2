@@ -1,27 +1,27 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] EFI improvements for qemu-vm.nix
-Date: Sun, 14 Jun 2020 09:22:26 +0000
-Message-ID: <90280.rc439809353@nixpkgs.nixlore.dev>
-In-Reply-To: <90280.patch.b278a7d75ae9@nixpkgs.nixlore.dev>
-References: <90280@nixpkgs.nixlore.dev> <90280.patch.b278a7d75ae9@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 09:24:20 +0000
+Message-ID: <90280.rc439809464@nixpkgs.nixlore.dev>
+In-Reply-To: <90280.patch.0b4e21677521@nixpkgs.nixlore.dev>
+References: <90280@nixpkgs.nixlore.dev> <90280.patch.0b4e21677521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280#discussion_r439809353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280#discussion_r439809464
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-> @@ -6,26 +6,55 @@
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -147,18 +151,19 @@ let
 > [...]
-> -    machine.wait_for_unit("multi-user.target")
-> +      machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
->  
-> -    machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
-> +      # Ensure we actually booted using systemd-boot
-> +      # Magic number is the vendor UUID used by systemd-boot.
-> +      machine.succeed(
-> +          "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
+>                '' else ''
+>                ''}
+>              '';
+>            buildInputs = [ pkgs.utillinux ];
+> -          QEMU_OPTS = if cfg.useEFIBoot
+> -                      then "-pflash $out/bios.bin -nographic -serial pty"
+> -                      else "-nographic -serial pty";
+> +          QEMU_OPTS = "-nographic -serial stdio -monitor none"
 
-Should this not also be done on the fallback test?
+Why `-monitor none`? I often rely on the monitor being available on stdio.
