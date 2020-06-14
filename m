@@ -1,40 +1,17 @@
-From: "Lila" <lila91142@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] haskell: Make callPackage overridable
-Date: Sun, 14 Jun 2020 00:46:24 +0000
-Message-ID: <90271.patch.8c8a678bc14e@nixpkgs.nixlore.dev>
-In-Reply-To: <90271@nixpkgs.nixlore.dev>
-References: <90271@nixpkgs.nixlore.dev>
+Subject: Re: python3.7-apsw fails tests on 20.03
+Date: Sun, 14 Jun 2020 00:50:07 +0000
+Message-ID: <90097.c643701598@nixpkgs.nixlore.dev>
+In-Reply-To: <90097@nixpkgs.nixlore.dev>
+References: <90097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271/commits/8c8a678bc14e8ebf368ba68b3d7413a7968f460c
-X-GitHub-Login: Aver1y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90097#issuecomment-643701598
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/make-package-set.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index ac65fad35270..738f0b08839d 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -169,7 +169,7 @@ let
-       };
-     });
- 
--in package-set { inherit pkgs stdenv callPackage; } self // {
-+in package-set { inherit pkgs stdenv; inherit (self) callPackage; } self // {
- 
-     inherit mkDerivation callPackage haskellSrc2nix hackage2nix buildHaskellPackages;
- 
-@@ -248,7 +248,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     ghcWithHoogle = selectFrom:
-       let
-         packages = selectFrom self;
--        hoogle = callPackage ./hoogle.nix {
-+        hoogle = self.callPackage ./hoogle.nix {
-           inherit packages;
-         };
-       in withPackages (packages ++ [ hoogle ]);
+https://discourse.nixos.org/t/nixos-fails-to-build-during-update/7652/2
