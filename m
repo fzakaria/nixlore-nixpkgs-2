@@ -1,29 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add python packages for fake-useragent, scrapy-fake-useragent, scrapy-deltafetch, scrapy-splash
-Date: Sat, 13 Jun 2020 22:05:03 +0000
-Message-ID: <90071.r430170988@nixpkgs.nixlore.dev>
-In-Reply-To: <90071@nixpkgs.nixlore.dev>
-References: <90071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.03] Backport of nixpart0 fixes against glibc >= 2.28
+Date: Sun, 14 Jun 2020 03:21:27 +0000
+Message-ID: <90064.c643712156@nixpkgs.nixlore.dev>
+In-Reply-To: <90064@nixpkgs.nixlore.dev>
+References: <90064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90071#pullrequestreview-430170988
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90064#issuecomment-643712156
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Would you be able to use `git cherry-pick -x` for the commits to record where they originated from (https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches)? Otherwise LGTM.
 
-LGTM
+When writing that part of the manual back then, I was referring to *single* commits only and not merge commits (maybe that should have been made clear). If I'd were to merge this, I'd probably either just cherry-pick the merge commit or merge the branch with a note to the original merge, since cherry-picking with `-x` would (at least to me) indicate a *disjoint* set of commits.
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/90071
-3 packages failed to build:
-python38Packages.scrapy-deltafetch python38Packages.scrapy-fake-useragent python38Packages.scrapy-splash
-
-6 packages built:
-python27Packages.fake-useragent python37Packages.fake-useragent python37Packages.scrapy-deltafetch python37Packages.scrapy-fake-useragent python37Packages.scrapy-splash python38Packages.fake-useragent
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+However, if you insist I could re-do everything as cherry-picks as well.
