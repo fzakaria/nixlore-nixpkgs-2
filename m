@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uriparser: 0.9.3 -> 0.9.4
-Date: Sat, 13 Jun 2020 23:53:38 +0000
-Message-ID: <89277.merged.1592092418@nixpkgs.nixlore.dev>
-In-Reply-To: <89277@nixpkgs.nixlore.dev>
-References: <89277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.11 -> 3.13
+Date: Sun, 14 Jun 2020 03:29:44 +0000
+Message-ID: <89133.closed.1592105384@nixpkgs.nixlore.dev>
+In-Reply-To: <89133@nixpkgs.nixlore.dev>
+References: <89133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89277
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89133
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4361446b99f1a2c76ce30b18ac1496cef1a1c767.
+Closed without merging.
