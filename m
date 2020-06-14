@@ -1,27 +1,33 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 0.18.2 -> 0.19.0
-Date: Sun, 14 Jun 2020 15:56:55 +0000
-Message-ID: <90363.rc439843504@nixpkgs.nixlore.dev>
-In-Reply-To: <90363.rc439843280@nixpkgs.nixlore.dev>
-References: <90363@nixpkgs.nixlore.dev> <90363.rc439843280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flake8: fix dependencies
+Date: Sun, 14 Jun 2020 15:57:24 +0000
+Message-ID: <90366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90363#discussion_r439843504
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90366
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-> @@ -2,19 +2,19 @@
-> [...]
-> +  version = "0.18.4";
->  
->    src = fetchFromGitHub {
->      owner = "lunaryorn";
->      repo = pname;
->      rev = "mdcat-${version}";
-> -    sha256 = "0rbfx7951ascgd16jx0d9vcr46ca1v040dc0kfcdfisr6s9ifygw";
-> +    hash = "sha256-ifNKRZqG+Sy1q0xeHhA+Vl8EYnSyM1WbRmVEnCZgfjk=";
+###### Motivation for this change
+https://gitlab.com/pycqa/flake8/-/blob/3.8.3/setup.cfg#L44-51
+https://gitlab.com/pycqa/flake8/-/commit/d3c95f00d0ac14adcceb423173ff7106aa42d116
 
-I'm not sure - I'm using `nixFlakes` locally and that's what it outputs - not sure how to change that.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90366
+base-commit: c6810456308d48f1e662367a0ccba1d385adaf2d
