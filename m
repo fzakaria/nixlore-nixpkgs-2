@@ -1,30 +1,33 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] haskellPackages.quickcheck-instances: no longer needs doJailbreak in ghc-8.8.
-Date: Sun, 14 Jun 2020 00:46:18 +0000
-Message-ID: <90271.patch.33ac966ab5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] haskellPackages.binary-instances: get building again
+Date: Sun, 14 Jun 2020 00:46:19 +0000
+Message-ID: <90271.patch.df6e0d3842e6@nixpkgs.nixlore.dev>
 In-Reply-To: <90271@nixpkgs.nixlore.dev>
 References: <90271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271/commits/33ac966ab5da17bb1737271f8ba7888480791b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271/commits/df6e0d3842e6813c7983c7fdcfa7a8e0f40136d3
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 220a8e5c207a..d0a070a72e15 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -69,7 +69,6 @@ self: super: {
-   integer-logarithms = doJailbreak super.integer-logarithms;
-   lucid = doJailbreak super.lucid;
-   parallel = doJailbreak super.parallel;
--  quickcheck-instances = doJailbreak super.quickcheck-instances;
-   setlocale = doJailbreak super.setlocale;
-   split = doJailbreak super.split;
-   system-fileio = doJailbreak super.system-fileio;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4dd0586a0b83..ca30a69fa2d8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1471,6 +1471,10 @@ self: super: {
+     optparse-applicative = self.optparse-applicative_0_16_0_0;
+   };
+ 
++  # Our quickcheck-instances is too old for the newer binary-instances, but
++  # quickcheck-instances is only used in the tests of binary-instances.
++  binary-instances = dontCheck super.binary-instances;
++
+   # INSERT NEW OVERRIDES ABOVE THIS LINE
+ } // (let
+   inherit (self) hls-ghcide hls-brittany;
