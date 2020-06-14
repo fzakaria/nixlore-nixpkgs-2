@@ -1,27 +1,17 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] EFI improvements for qemu-vm.nix
-Date: Sun, 14 Jun 2020 21:27:18 +0000
-Message-ID: <90280.rc439869148@nixpkgs.nixlore.dev>
-In-Reply-To: <90280.rc439863686@nixpkgs.nixlore.dev>
-References: <90280@nixpkgs.nixlore.dev> <90280.rc439863686@nixpkgs.nixlore.dev>
+Subject: Re: Kodi cannot be built with enableControllers
+Date: Sun, 14 Jun 2020 21:28:01 +0000
+Message-ID: <90235.c643824526@nixpkgs.nixlore.dev>
+In-Reply-To: <90235@nixpkgs.nixlore.dev>
+References: <90235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280#discussion_r439869148
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90235#issuecomment-643824526
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -38,14 +38,13 @@ edk2.mkDerivation projectDscPath {
-> [...]
-> -    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=/dev/zero bs=1M    count=64
-> -    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=$fd/FV/QEMU_EFI.fd conv=notrunc
-> -    dd of=$fd/AAVMF/vars-template-pflash.raw if=/dev/zero bs=1M    count=64
-> +    # Use Debian dir layout: https://salsa.debian.org/qemu-team/edk2/blob/debian/debian/rules
-> +    # Note that Fedora dir layout is different: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
-> +    dd of=$fd/FV/AAVMF_CODE.fd  if=/dev/zero bs=1M    count=64
-> +    dd of=$fd/FV/AAVMF_CODE.fd  if=$fd/FV/QEMU_EFI.fd conv=notrunc
-> +    dd of=$fd/FV/AAVMF_VARS.fd  if=/dev/zero bs=1M    count=64
+Apparently the `default` and `snes` game controllers are installed by default, so they cause a conflict when enabled again. Since I am not interested in other controllers than the default, I am simply disabling `enableControllers`.
 
-Done
+I think a quick fix would be to remove `default` and `snes` from the controller installed by `enableControllers`.
