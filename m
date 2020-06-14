@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 6.1.0 -> 6.3.0
-Date: Sun, 14 Jun 2020 16:59:32 +0000
-Message-ID: <90359.merged.1592153972@nixpkgs.nixlore.dev>
-In-Reply-To: <90359@nixpkgs.nixlore.dev>
-References: <90359@nixpkgs.nixlore.dev>
+Subject: caprine
+Date: Sun, 14 Jun 2020 17:08:41 +0000
+Message-ID: <90375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90359
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90375
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13231517a293eb0b835d1e12dffceeffdb1d472d.
+**Project description**
+Caprine is an unofficial and privacy-focused Facebook Messenger app with many useful features.
+
+**Metadata**
+* homepage URL: <https://sindresorhus.com/caprine/>
+* source URL: <https://github.com/sindresorhus/caprine>
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90375
