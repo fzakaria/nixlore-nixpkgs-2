@@ -1,37 +1,38 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gio-sharp: add missing glib dependency
-Date: Sun, 14 Jun 2020 08:04:17 +0000
-Message-ID: <90288.patch.0cb5116fafd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dotnetPackages.FSharpAutoComplete: add missing glib dependency
+Date: Sun, 14 Jun 2020 08:04:18 +0000
+Message-ID: <90288.patch.8dd26c6d858c@nixpkgs.nixlore.dev>
 In-Reply-To: <90288@nixpkgs.nixlore.dev>
 References: <90288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90288/commits/0cb5116fafd1611b0eabc371098259158a0d89b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90288/commits/8dd26c6d858c57b7e55e4ef685502739c23d40f4
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gio-sharp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/dotnet-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/gio-sharp/default.nix b/pkgs/development/libraries/gio-sharp/default.nix
-index d7df4ab72127..a19febbfd66e 100644
---- a/pkgs/development/libraries/gio-sharp/default.nix
-+++ b/pkgs/development/libraries/gio-sharp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoconf, automake, which, pkgconfig, mono, gtk-sharp-2_0 }:
-+{ stdenv, fetchFromGitHub, autoconf, automake, which, pkgconfig, mono, glib, gtk-sharp-2_0 }:
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 3b58e1937b60..f14ae3133b8b 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , fetchFromGitHub
+ , fetchNuGet
++, glib
+ , pkgconfig
+ , mono
+ , fsharp
+@@ -544,6 +545,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
  
- stdenv.mkDerivation rec {
-   pname = "gio-sharp";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoconf automake which ];
--  buildInputs = [ mono gtk-sharp-2_0 ];
-+  buildInputs = [ mono glib gtk-sharp-2_0 ];
- 
-   dontStrip = true;
- 
+     buildInputs = [
+       fsharp
++      glib
+       dotnetPackages.FSharpCompilerService
+       dotnetPackages.NewtonsoftJson
+       dotnetPackages.NDeskOptions
