@@ -1,85 +1,41 @@
 From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] qemu-vm: treat EFI vars as state, similarly to diskImage
-Date: Sun, 14 Jun 2020 04:29:24 +0000
-Message-ID: <90280.patch.0b4e21677521@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] OVMF: add symlinks for Fedora dir layout
+Date: Sun, 14 Jun 2020 04:29:25 +0000
+Message-ID: <90280.patch.37bb17cdd498@nixpkgs.nixlore.dev>
 In-Reply-To: <90280@nixpkgs.nixlore.dev>
 References: <90280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/0b4e2167752110ddc03f6ca91872c7e612931f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/37bb17cdd498e85ac76bb9e946a351de1204d9bb
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 26 ++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/applications/virtualization/OVMF/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 757952f20293..a927766eabbc 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -105,7 +105,7 @@ let
-     else if pkgs.stdenv.isAarch64 then "${pkgs.OVMF.fd}/FV/AAVMF"
-     else throw "No EFI firmware available for platform";
-   efiFirmware = "${efiPrefix}_CODE.fd";
--  efiVars = "${efiPrefix}_VARS.fd";
-+  efiVarsDefault = "${efiPrefix}_VARS.fd";
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 9ce9a22381b0..94d0ae94dbde 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -38,13 +38,17 @@ edk2.mkDerivation projectDscPath {
  
-   # Shell script to start the VM.
-   startVM =
-@@ -132,10 +132,14 @@ let
-         # A writable boot disk can be booted from automatically.
-         ${qemu}/bin/qemu-img create -f qcow2 -b ${bootDisk}/disk.img $TMPDIR/disk.img || exit 1
+   postFixup = if stdenv.isAarch64 then ''
+     mkdir -vp $fd/FV
++    mkdir -vp $fd/AAVMF
+     mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
  
-+        NIX_EFI_VARS=$(readlink -f ''${NIX_EFI_VARS:-${cfg.efiVars}})
+     # Use Debian dir layout: https://salsa.debian.org/qemu-team/edk2/blob/debian/debian/rules
+-    # Note that Fedora dir layout is different: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
+     dd of=$fd/FV/AAVMF_CODE.fd  if=/dev/zero bs=1M    count=64
+     dd of=$fd/FV/AAVMF_CODE.fd  if=$fd/FV/QEMU_EFI.fd conv=notrunc
+     dd of=$fd/FV/AAVMF_VARS.fd  if=/dev/zero bs=1M    count=64
 +
-         ${if cfg.useEFIBoot then ''
-           # VM needs writable EFI vars
--          cp ${bootDisk}/EFI_VARS.fd $TMPDIR || exit 1
--          chmod 0644 $TMPDIR/EFI_VARS.fd || exit 1
-+          if ! test -e "$NIX_EFI_VARS"; then
-+            cp ${bootDisk}/efi-vars.fd "$NIX_EFI_VARS" || exit 1
-+            chmod 0644 "$NIX_EFI_VARS" || exit 1
-+          fi
-         '' else ''
-         ''}
-       '' else ''
-@@ -182,8 +186,8 @@ let
-               diskImage=$out/disk.img
-               ${qemu}/bin/qemu-img create -f qcow2 $diskImage "60M"
-               ${if cfg.useEFIBoot then ''
--                efiVars=$out/EFI_VARS.fd
--                cp ${efiVars} $efiVars
-+                efiVars=$out/efi-vars.fd
-+                cp ${efiVarsDefault} $efiVars
-                 chmod 0644 $efiVars
-               '' else ''
-               ''}
-@@ -480,6 +484,16 @@ in
-           '';
-       };
- 
-+    virtualisation.efiVars =
-+      mkOption {
-+        default = "./${vmName}-efi-vars.fd";
-+        description =
-+          ''
-+            Path to nvram image containing UEFI variables.  The will be created
-+            on startup if it does not exist.
-+          '';
-+      };
-+
-     virtualisation.bios =
-       mkOption {
-         default = null;
-@@ -570,7 +584,7 @@ in
-       ])
-       (mkIf cfg.useEFIBoot [
-         "-drive if=pflash,format=raw,unit=0,readonly,file=${efiFirmware}"
--        "-drive if=pflash,format=raw,unit=1,file=$TMPDIR/EFI_VARS.fd"
-+        "-drive if=pflash,format=raw,unit=1,file=$NIX_EFI_VARS"
-       ])
-       (mkIf (cfg.bios != null) [
-         "-bios ${cfg.bios}/bios.bin"
++    # Also add symlinks for Fedora dir layout: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
++    ln -s $fd/FV/AAVMF_CODE.fd $fd/AAVMF/QEMU_EFI-pflash.raw
++    ln -s $fd/FV/AAVMF_VARS.fd $fd/AAVMF/vars-template-pflash.raw
+   '' else ''
+     mkdir -vp $fd/FV
+     mv -v $out/FV/OVMF{,_CODE,_VARS}.fd $fd/FV
