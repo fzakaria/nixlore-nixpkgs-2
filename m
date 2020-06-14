@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.45.0 -> 1.45.1
-Date: Sun, 14 Jun 2020 13:33:02 +0000
-Message-ID: <90346.patch.063abf2af82b@nixpkgs.nixlore.dev>
-In-Reply-To: <90346@nixpkgs.nixlore.dev>
-References: <90346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
+Date: Sun, 14 Jun 2020 13:38:30 +0000
+Message-ID: <90257.c643767889@nixpkgs.nixlore.dev>
+In-Reply-To: <90257@nixpkgs.nixlore.dev>
+References: <90257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90346/commits/063abf2af82be20509e31e5f008a47cc5e19561f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-643767889
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> But it shouldn't be too much of an issue unless `generated.nix` is recreated from scratch.
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index 5fe7ca69b036..e65fb4a64b73 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.45.0";
-+  version = "1.45.1";
- 
-   vendorSha256 = null;
- 
-@@ -30,7 +30,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "1wnrvswysms8p26d8hnxpimx12bhi3sa9k4kwd2dbxg74569gq6d";
-+    sha256 = "1zzdjpbag23kr6j3c7zkgqaavlna1q792qhs6s234vxm85zmwh4j";
-   };
- 
-   meta = with lib; {
+That happens a lot though. Every time we update the vim plugins, which often happens when someone adds a new plugin. Requiring an oauth token increases the friction, meaning it will happen less often.
+
+> I also got rate-limited on `commits.atom`
+
+I added the backoff-retry mechanism at some point to work around that. Doesn't that work anymore?
+
+The advantage is that the rate limit is much softer than the one for the API. A backoff of ~10 seconds may already help. The API has a strict *hourly* rate limit (60 unauthenticated requests / hour), so just waiting it out is not really an option.
+
+I think the best way forward would be to teach nixpkgs-update about vim plugins (https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-605213836). Then individual contributors would only be concerned with new additions, which should fit into the 60 request limits.
+
+As long as vim plugin updates are manual, I'd prefer to keep the friction as low as possible so that people will keep doing it.
