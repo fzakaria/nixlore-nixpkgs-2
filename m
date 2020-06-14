@@ -1,55 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapcast: v0.15.0 -> v0.20.0
-Date: Sun, 14 Jun 2020 08:34:13 +0000
-Message-ID: <90294.patch.af632c92887a@nixpkgs.nixlore.dev>
-In-Reply-To: <90294@nixpkgs.nixlore.dev>
-References: <90294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix running rmlint --gui
+Date: Sun, 14 Jun 2020 08:35:36 +0000
+Message-ID: <90267.rc439805597@nixpkgs.nixlore.dev>
+In-Reply-To: <90267.patch.35040cfafdba@nixpkgs.nixlore.dev>
+References: <90267@nixpkgs.nixlore.dev> <90267.patch.35040cfafdba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90294/commits/af632c92887a99ccb09413918d523025bfa64a3f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90267#discussion_r439805597
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/snapcast/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/misc/rmlint/default.nix b/pkgs/tools/misc/rmlint/default.nix
+> @@ -17,15 +18,36 @@ stdenv.mkDerivation rec {
+> [...]
+> +    python3.pkgs.pygobject3
+> +    utillinux
+>    ];
+>  
+>    prefixKey = "--prefix=";
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/rmlint \
 
-diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
-index 531a633f05da..25b8f9456a07 100644
---- a/pkgs/applications/audio/snapcast/default.nix
-+++ b/pkgs/applications/audio/snapcast/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, cmake, pkgconfig
--, alsaLib, asio, avahi, flac, libogg, libvorbis }:
-+, alsaLib, asio, avahi, boost170, flac, libogg, libvorbis, soxr }:
- 
- let
- 
-@@ -33,21 +33,21 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "snapcast";
--  version = "0.15.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner  = "badaix";
-     repo   = "snapcast";
-     rev    = "v${version}";
--    sha256 = "11rnpy6w3wm240qgmkp74k5w8wh5b7hzfx05qrnh6l7ng7m25ky2";
-+    sha256 = "152ic8hlyawcmj9pykb33xc6yx7il6yb9ilmsy6m9nlh40m8yxls";
-   };
- 
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ cmake pkgconfig boost170.dev ];
-   # snapcast also supports building against tremor but as we have libogg, that's
-   # not needed
-   buildInputs = [
-     alsaLib asio avahi flac libogg libvorbis
--    aixlog popl
-+    aixlog popl soxr
-   ];
- 
-   # Upstream systemd unit files are pretty awful, so we provide our own in a
+We usually use `wrapPython` for this.
+
+```
+nativeBuildInputs = [
+  pythonPackages.wrapPython
+];
+```
+
+```
+  pythonPath = [ python3.pkgs.pygobject3 python3.pkgs.pycairo ];
+  # not sure if this line is needed, wrapPythonProgramsIn might already prefix `$out/bin`.
+  makeWrapperArgs = ["--prefix" "PATH" ":" "$out/bin"];
+  postFixup = ''
+    wrapPythonProgramsIn "$out/bin/rmlint" "$out $pythonPath"
+  '';
+```
