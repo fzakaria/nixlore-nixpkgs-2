@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-engineio: build on macOS
-Date: Sun, 14 Jun 2020 13:58:19 +0000
-Message-ID: <90033.c643770282@nixpkgs.nixlore.dev>
-In-Reply-To: <90033@nixpkgs.nixlore.dev>
-References: <90033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.25.0 -> 2.26.1
+Date: Sun, 14 Jun 2020 14:01:36 +0000
+Message-ID: <89862.merged.1592143296@nixpkgs.nixlore.dev>
+In-Reply-To: <89862@nixpkgs.nixlore.dev>
+References: <89862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90033#issuecomment-643770282
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89862
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is your list complete?
-
-According to grep - it is :D
+Merged into master as 447bc432d99d79e10abb7881f4d3c266abb6c531.
