@@ -1,68 +1,42 @@
 From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/systemd-boot: test for EFI boot entry
-Date: Sun, 14 Jun 2020 04:29:19 +0000
-Message-ID: <90280.patch.b278a7d75ae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] OVMF: use Debian dir layout for aarch64
+Date: Sun, 14 Jun 2020 04:29:20 +0000
+Message-ID: <90280.patch.90bf7332e119@nixpkgs.nixlore.dev>
 In-Reply-To: <90280@nixpkgs.nixlore.dev>
 References: <90280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/b278a7d75ae96d1416791da99b778eb46018a9b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/90bf7332e119b1049c7c1c388fab89c5d3154c69
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-boot.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ pkgs/applications/virtualization/OVMF/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index eba4729d6de8..7a663dd9b428 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -11,6 +11,8 @@ let
-     virtualisation.useBootLoader = true;
-     virtualisation.useEFIBoot = true;
-     boot.loader.systemd-boot.enable = true;
-+    boot.loader.efi.canTouchEfiVariables = true;
-+    environment.systemPackages = [ pkgs.efibootmgr ];
-   };
- in
- {
-@@ -31,6 +33,36 @@ in
-       machine.succeed(
-           "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
-       )
-+
-+      # "bootctl install" should have created an EFI entry
-+      machine.succeed('efibootmgr | grep "Linux Boot Manager"')
-+    '';
-+  };
-+
-+  # Boot without having created an EFI entry--instead using default "/EFI/BOOT/BOOTX64.EFI"
-+  fallback = makeTest {
-+    name = "systemd-boot-fallback";
-+    meta.maintainers = with pkgs.stdenv.lib.maintainers; [ danielfullmer ];
-+
-+    machine = { pkgs, lib, ... }: {
-+      imports = [ common ];
-+      boot.loader.efi.canTouchEfiVariables = mkForce false;
-+    };
-+
-+    testScript = ''
-+      machine.start()
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
-+
-+      # Ensure we actually booted using systemd-boot
-+      # Magic number is the vendor UUID used by systemd-boot.
-+      machine.succeed(
-+          "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
-+      )
-+
-+      # "bootctl install" should _not_ have created an EFI entry
-+      machine.fail('efibootmgr | grep "Linux Boot Manager"')
-     '';
-   };
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 19ba8ced4973..9ce9a22381b0 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -38,14 +38,13 @@ edk2.mkDerivation projectDscPath {
  
+   postFixup = if stdenv.isAarch64 then ''
+     mkdir -vp $fd/FV
+-    mkdir -vp $fd/AAVMF
+     mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
+ 
+-    # Uses Fedora dir layout: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
+-    # FIXME: why is it different from Debian dir layout? https://salsa.debian.org/qemu-team/edk2/blob/debian/debian/rules
+-    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=/dev/zero bs=1M    count=64
+-    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=$fd/FV/QEMU_EFI.fd conv=notrunc
+-    dd of=$fd/AAVMF/vars-template-pflash.raw if=/dev/zero bs=1M    count=64
++    # Use Debian dir layout: https://salsa.debian.org/qemu-team/edk2/blob/debian/debian/rules
++    # Note that Fedora dir layout is different: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
++    dd of=$fd/FV/AAVMF_CODE.fd  if=/dev/zero bs=1M    count=64
++    dd of=$fd/FV/AAVMF_CODE.fd  if=$fd/FV/QEMU_EFI.fd conv=notrunc
++    dd of=$fd/FV/AAVMF_VARS.fd  if=/dev/zero bs=1M    count=64
+   '' else ''
+     mkdir -vp $fd/FV
+     mv -v $out/FV/OVMF{,_CODE,_VARS}.fd $fd/FV
