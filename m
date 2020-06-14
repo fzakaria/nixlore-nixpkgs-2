@@ -1,34 +1,27 @@
-From: "tyrion" <tyrion@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: desktopManager.kodi.enable does not work on 20.03
-Date: Sun, 14 Jun 2020 21:25:13 +0000
-Message-ID: <90405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] EFI improvements for qemu-vm.nix
+Date: Sun, 14 Jun 2020 21:27:18 +0000
+Message-ID: <90280.rc439869148@nixpkgs.nixlore.dev>
+In-Reply-To: <90280.rc439863686@nixpkgs.nixlore.dev>
+References: <90280@nixpkgs.nixlore.dev> <90280.rc439863686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90405
-X-GitHub-Login: tyrion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280#discussion_r439869148
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `services.xserver.desktopManager.kodi.enable = true` in configuration.nix causes the following error in 20.03:
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -38,14 +38,13 @@ edk2.mkDerivation projectDscPath {
+> [...]
+> -    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=/dev/zero bs=1M    count=64
+> -    dd of=$fd/AAVMF/QEMU_EFI-pflash.raw       if=$fd/FV/QEMU_EFI.fd conv=notrunc
+> -    dd of=$fd/AAVMF/vars-template-pflash.raw if=/dev/zero bs=1M    count=64
+> +    # Use Debian dir layout: https://salsa.debian.org/qemu-team/edk2/blob/debian/debian/rules
+> +    # Note that Fedora dir layout is different: https://src.fedoraproject.org/cgit/rpms/edk2.git/tree/edk2.spec
+> +    dd of=$fd/FV/AAVMF_CODE.fd  if=/dev/zero bs=1M    count=64
+> +    dd of=$fd/FV/AAVMF_CODE.fd  if=$fd/FV/QEMU_EFI.fd conv=notrunc
+> +    dd of=$fd/FV/AAVMF_VARS.fd  if=/dev/zero bs=1M    count=64
 
-```
-error: The option value `environment.systemPackages.[definition 3-entry 1]' in `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/kodi.nix' is not of type `package'.
-```
-
-**Notify maintainers**
-Not sure who is maintaining this so I am tagging the last two persons who made changes: @xaverdh and @ckesg   
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.42, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-hardware, nixos-20.03.1950.48723f48ab9, unstable-20.09pre226148.0f5ce2fac0c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90405
+Done
