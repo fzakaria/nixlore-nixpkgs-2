@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: 0.8.1 -> 0.8.3
-Date: Sun, 14 Jun 2020 03:51:21 +0000
-Message-ID: <89995.reopened.1592106681@nixpkgs.nixlore.dev>
-In-Reply-To: <89995@nixpkgs.nixlore.dev>
-References: <89995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: 1.6.5 -> 1.6.6
+Date: Sun, 14 Jun 2020 03:54:53 +0000
+Message-ID: <89987.reopened.1592106893@nixpkgs.nixlore.dev>
+In-Reply-To: <89987@nixpkgs.nixlore.dev>
+References: <89987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89987
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
