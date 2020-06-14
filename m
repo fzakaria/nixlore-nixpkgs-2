@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin-classic: 1.3.8 -> 1.3.8uahf
-Date: Sun, 14 Jun 2020 09:51:35 +0000
-Message-ID: <90306.patch.15c8e5a7ad38@nixpkgs.nixlore.dev>
-In-Reply-To: <90306@nixpkgs.nixlore.dev>
-References: <90306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boot.initrd.luks.devices: add preOpenCommands and postOpenCommands
+Date: Sun, 14 Jun 2020 10:06:09 +0000
+Message-ID: <90307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90306/commits/15c8e5a7ad3823f6eb92693f12e9e82863ec27aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90307
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin-classic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Until we get systemd for stage-1, there are some obstacles for various filesystem things.
+My usecase is, that I have a ZFS encrypted pool/drive, and a LUKS encrypted drive.
+The key to the LUKS encrypted drive is in a dataset in my ZFS pool, so I need to mount that before I can get the key to unlock, which this fixes.
 
-diff --git a/pkgs/applications/blockchains/bitcoin-classic.nix b/pkgs/applications/blockchains/bitcoin-classic.nix
-index 01c1264567ce..94e74f66f0fc 100644
---- a/pkgs/applications/blockchains/bitcoin-classic.nix
-+++ b/pkgs/applications/blockchains/bitcoin-classic.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-classic-" + version;
--  version = "1.3.8";
-+  version = "1.3.8uahf";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoinclassic";
-     repo = "bitcoinclassic";
-     rev = "v${version}";
--    sha256 = "06ij9v7zbdnhxq9429nnxiw655cp8idldj18l7fmj94gqx07n5vh";
-+    sha256 = "02dvwdxgqbn25n99sa7nzfpv4f48bajzva9vws9d38jbj43hwmsp";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+###### Things done
+Simple to see in the diff.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90307
+base-commit: 29f3a2fd1a913735759b008afa0c40e9e5d765e2
