@@ -1,33 +1,38 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-universal-prefetch: 0.2.0 -> 0.3.0
-Date: Sun, 14 Jun 2020 01:45:13 +0000
-Message-ID: <90274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-universal-prefetch: 0.2.0 -> 0.3.0
+Date: Sun, 14 Jun 2020 01:45:14 +0000
+Message-ID: <90274.patch.f9b4dd6133be@nixpkgs.nixlore.dev>
+In-Reply-To: <90274@nixpkgs.nixlore.dev>
+References: <90274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90274/commits/f9b4dd6133be29cb8e451ce2bc52891f77e4fa9f
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `fetchFromGithub` alias broke the tool. The update fixes it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90274
-base-commit: f97f334a6c1b610d8dbcadb15e9c982090c664ad
+ .../package-management/nix-universal-prefetch/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-universal-prefetch/default.nix b/pkgs/tools/package-management/nix-universal-prefetch/default.nix
+index 7079904735d7..224ccd1cd9ed 100644
+--- a/pkgs/tools/package-management/nix-universal-prefetch/default.nix
++++ b/pkgs/tools/package-management/nix-universal-prefetch/default.nix
+@@ -6,13 +6,13 @@
+ # No gems used, so mkDerivation is fine.
+ stdenv.mkDerivation rec {
+   pname = "nix-universal-prefetch";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "samueldr";
+     repo = "nix-universal-prefetch";
+     rev = "v${version}";
+-    sha256 = "1id9iaibrm2d3fa9dkcxnb3sd0j1vh502181gdd199a1cfsmzh1i";
++    sha256 = "1nmxp6846ip2x3mibys3ymgi0813g18p9szqnsciiib3dbis4kwf";
+   };
+ 
+   installPhase = ''
