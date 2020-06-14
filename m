@@ -1,25 +1,19 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php < 7.4: Fix validation of PKG_CONFIG var
-Date: Sun, 14 Jun 2020 09:44:06 +0000
-Message-ID: <90249.rc439811043@nixpkgs.nixlore.dev>
-In-Reply-To: <90249.patch.c1b9f86cdd27@nixpkgs.nixlore.dev>
-References: <90249@nixpkgs.nixlore.dev> <90249.patch.c1b9f86cdd27@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2020 09:46:48 +0000
+Message-ID: <90249.r430203462@nixpkgs.nixlore.dev>
+In-Reply-To: <90249@nixpkgs.nixlore.dev>
+References: <90249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90249#discussion_r439811043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90249#pullrequestreview-430203462
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -195,9 +195,10 @@ let
->  
->            hardeningDisable = [ "bindnow" ];
->  
-> -          preConfigure = ''
-> -            # Don't record the configure flags since this causes unnecessary
-> -            # runtime dependencies
-> +          preConfigure =
+Approved.
 
-It would probably have been better to skip the whitespace changes here, since they will cause rebuilds for pho >= 7.4. ofBorg says its in the <=500 range though, which should be okay.
+I propose we prioritize fixing the breakage asap and merge this now. The warnings could be taken care of in a follow up PR.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
