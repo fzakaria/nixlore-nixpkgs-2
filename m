@@ -1,38 +1,15 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.19.2.2852 -> 1.19.4.2935
-Date: Sun, 14 Jun 2020 12:43:02 +0000
-Message-ID: <90336.patch.3d62c20133da@nixpkgs.nixlore.dev>
-In-Reply-To: <90336@nixpkgs.nixlore.dev>
-References: <90336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.6.2 -> 3.7.2
+Date: Sun, 14 Jun 2020 12:43:31 +0000
+Message-ID: <90292.merged.1592138611@nixpkgs.nixlore.dev>
+In-Reply-To: <90292@nixpkgs.nixlore.dev>
+References: <90292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90336/commits/3d62c20133da3e29d67ece2180656787a73ea2fd
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90292
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index aa8bac28bbdc..c916a0949d93 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -8,13 +8,13 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.19.3.2852-219a9974e";
-+  version = "1.19.4.2935-79e214ead";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
--    sha256 = "0sp7lnzf3zrwdmcg54mpvml89q1cbaq6s1cl9gj2z31xfiz07a26";
-+    sha256 = "0wzbdr89janyrbilvxrxfvhy02c1j5dsrcyjxnj4ryab0qc4sv04";
-   };
- 
-   outputs = [ "out" "basedb" ];
+Merged into master as 8ff73e4f2f0b5a4659715d7bfb953b431506dedd.
