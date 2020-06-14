@@ -1,23 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clickhouse: upgrade to latest version
-Date: Sun, 14 Jun 2020 14:41:42 +0000
-Message-ID: <90354@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stage-1: initialRamdiskSecretAppender does not respect boot.initrd.compressor
+Date: Sun, 14 Jun 2020 14:47:19 +0000
+Message-ID: <90352.c643776693@nixpkgs.nixlore.dev>
+In-Reply-To: <90352@nixpkgs.nixlore.dev>
+References: <90352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90354
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90352#issuecomment-643776693
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is blocking an upgrade of `capnproto`:
-https://github.com/NixOS/nixpkgs/pull/86809
-
-It would be nice to upgrade to a newer stable release:
-https://github.com/ClickHouse/ClickHouse/blob/master/CHANGELOG.md
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/clickhouse/default.nix
-
-CC @orivej
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90354
+Gzip should be replaced by `${config.boot.initrd.compressor}` in this line.
