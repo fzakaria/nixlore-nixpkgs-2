@@ -1,55 +1,34 @@
-From: "vegaelle" <vegaelle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma5 has several display problems
-Date: Sun, 14 Jun 2020 14:31:43 +0000
-Message-ID: <90353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
+Date: Sun, 14 Jun 2020 14:39:24 +0000
+Message-ID: <90257.c643775679@nixpkgs.nixlore.dev>
+In-Reply-To: <90257@nixpkgs.nixlore.dev>
+References: <90257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90353
-X-GitHub-Login: vegaelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-643775679
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On a fresh nixos install, or on an upgrade from 19.09, Plasma doesn’t display most icons anymore, for example in the main menu, or in dolphin. The cursor theme doesn’t seem to be applied everywhere (for example, when the cursor is on the desktop, it shows as a default xorg cursor instead of using the Breeze theme). 
+> > > I added the backoff-retry mechanism at some point to work around that. Doesn't that work anymore?
+> > 
+> > 
+> > not with the default value of `--proc` (and probably only when git repositories are already cached locally), I had to lower it and try a couple of times.
+> > Or maybe it's because I already did a bunch of requests before doing a full run, or GitHub doesn't like my IP range, who knows
+> 
+> That's a shame. The way we currently do things definitely isn't idea. Once we have nixpkgs-update do the package set updates, we could also start using the proper API for everything else the script does.
+> 
+> > > As long as vim plugin updates are manual, I'd prefer to keep the friction as low as possible so that people will keep doing it.
+> > 
+> > 
+> > Understandable. Should I close this PR?
+> 
+> I have my concerns, but I don't want to block this PR alone. I'm curious what @jonringer, @teto or @evanjs think.
+> 
+> Another approach would be to conditionally only fetch descriptions if the oauth token is set. That would mean that the descriptions would sometimes be available, sometimes not (depending on who last made the update). Might be confusing.
+> 
+> If you do want to invest some time into improving the vim plugin infrastructure on nix, consider working on the nixpkgs-update integration. @ryantm has previously [said](https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-605290297) that he would be open to contributions there.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install NixOS with Plasma support (`services.xserver.desktopManager.plasma5.enable = true;`)
-2. Launch Plasma (either with SDDM or `startx`)
-
-**Expected behavior**
-Plasma should show icons, and Konsole should be usable (ie. with at least a monospace font)
-
-**Screenshots**
-
-![Screenshot_20200614_162201](https://user-images.githubusercontent.com/5214490/84596050-a6af8880-ae5b-11ea-880b-cd029541fee7.png)
-
-
-**Additional context**
-Changing the icon theme sometimes bring back a few icons, but only temporarily.
-
-**Notify maintainers**
-I’m not sure who to mention
-
-**Metadata**
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.45, NixOS, 20.03.2141.8b071be7512 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"home-manager-20.03, nixos-20.03.2141.8b071be7512, nixos-hardware, unstable-20.09pre228622.029a5de0839"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90353
+I think we actually need to switch to `GITHUB_TOKEN` because github also sets tight rate limits when cloning repositories or fetching rss feeds, which breaks parallel downloads. If we get descriptions that's another plus making having to generate a token.
