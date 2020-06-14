@@ -1,31 +1,35 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betaflight-configurator: 10.6.0 -> 10.7.0
-Date: Sun, 14 Jun 2020 10:34:19 +0000
-Message-ID: <90311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betaflight-configurator: 10.6.0 -> 10.7.0
+Date: Sun, 14 Jun 2020 10:34:20 +0000
+Message-ID: <90311.patch.e4183aaa7637@nixpkgs.nixlore.dev>
+In-Reply-To: <90311@nixpkgs.nixlore.dev>
+References: <90311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90311/commits/e4183aaa7637285696ca739e49b9a383be9139da
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90311
-base-commit: 20e62aa580c2ed83b1a1b9caf0bd8431c0ab3666
+ .../science/robotics/betaflight-configurator/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
+index 4684ba8c1937..66b9a1ef63a1 100644
+--- a/pkgs/applications/science/robotics/betaflight-configurator/default.nix
++++ b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
+@@ -13,10 +13,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version = "10.6.0";
++  version = "10.7.0";
+   src = fetchurl {
+     url = "https://github.com/betaflight/${pname}/releases/download/${version}/${pname}_${version}_linux64.zip";
+-    sha256 = "09hayzhwangh8b81r038p320vbg0xxlyzrdp9pcmfyxp6s00xslw";
++    sha256 = "07r60n9422g5sm7x5b62p044cp961l51vx0s8ig2hy24s74hkam1";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
