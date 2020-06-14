@@ -1,47 +1,42 @@
-From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] printrun: 1.6.0 -> 2.0.0rc5
-Date: Sun, 14 Jun 2020 01:30:23 +0000
-Message-ID: <90272.patch.400213309ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <90272@nixpkgs.nixlore.dev>
-References: <90272@nixpkgs.nixlore.dev>
+Subject: tintin failing to build on darwin
+Date: Sun, 14 Jun 2020 01:35:03 +0000
+Message-ID: <90273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90272/commits/400213309ce3b6716767f53eea5809c757623ba5
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90273
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/printrun/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+**Describe the bug**
+Tintin started failing to build on macOS at the end of January. I see the same failures local as [appear in hydra](https://hydra.nixos.org/build/121877653). The errors look like:
 
-diff --git a/pkgs/applications/misc/printrun/default.nix b/pkgs/applications/misc/printrun/default.nix
-index bd45e742f54b..13f9178f330c 100644
---- a/pkgs/applications/misc/printrun/default.nix
-+++ b/pkgs/applications/misc/printrun/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, python27Packages, fetchFromGitHub }:
-+{ lib, stdenv, python3Packages, fetchFromGitHub }:
- 
--python27Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "printrun";
--  version = "1.6.0";
-+  version = "2.0.0rc5";
- 
-   src = fetchFromGitHub {
-     owner = "kliment";
-     repo = "Printrun";
-     rev = "${pname}-${version}";
--    sha256 = "0nhcx1bi1hals0a6d6994y0kcwsfqx3hplwbmn9136hgrplg0l2l";
-+    sha256 = "179x8lwrw2h7cxnkq7izny6qcb4nhjnd8zx893i77zfhzsa6kx81";
-   };
- 
--  propagatedBuildInputs = with python27Packages; [
--    wxPython30 pyserial dbus-python psutil numpy pyopengl pyglet cython
-+  propagatedBuildInputs = with python3Packages; [
-+    appdirs cython dbus-python numpy six wxPython_4_0 psutil pyglet pyopengl pyserial
-   ];
- 
-   doCheck = false;
+```
+Undefined symbols for architecture x86_64:
+  "_fmemopen", referenced from:
+      _class_load in class.o
+  "_open_memstream", referenced from:
+      _class_save in class.o
+ld: symbol(s) not found for architecture x86_64
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Makefile:76: tt++] Error 1
+builder for '/nix/store/h4lib9n0zhsd99yaba0i0djixxhn76vj-tintin-2.02.01.drv' failed with exit code 2
+error: build of '/nix/store/h4lib9n0zhsd99yaba0i0djixxhn76vj-tintin-2.02.01.drv' failed
+```
+
+I've tried to do as much legwork as I can, but I don't understand the details well enough to have any sense of what the resolution may be.
+
+1. Here's the [last successful](https://github.com/NixOS/nixpkgs/pull/74684/checks?check_run_id=326615425) check on a version-bump PR, and the [first failed](https://github.com/NixOS/nixpkgs/pull/78884/checks?check_run_id=417891626) check on a version bump PR.
+2. It looks like the build started breaking after an update to tintin introduced calls to `open_memstream` and `fmemopen`, which I gather historically didn't exist in libc on macOS (but it sounds like they've been present since 10.13). Here's a link to the diff adding each to tintin:
+
+    - https://github.com/scandum/tintin/commit/4048d5a5ea8b424ed02cd10bdf9ae5f016ba2134#diff-e36164a4409c5c551aac2adcbcbae376R244
+    - https://github.com/scandum/tintin/commit/4048d5a5ea8b424ed02cd10bdf9ae5f016ba2134#diff-e36164a4409c5c551aac2adcbcbae376R300
+3. I can't swear it's up-to-date, but here are the macOS installation instructions from the official site in case they're meaningful: https://tintin.mudhalla.net/install.php#OSX
+
+**Notify maintainers**
+Pinging a few people I've seen dealing with compilation on Darwin. @matthewbauer @LnL7 @vcunat @veprbl @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90273
