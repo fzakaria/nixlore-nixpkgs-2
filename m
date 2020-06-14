@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyx: 2.3.4.3 -> 2.3.5.1
-Date: Sun, 14 Jun 2020 08:12:58 +0000
-Message-ID: <90043.r430197477@nixpkgs.nixlore.dev>
-In-Reply-To: <90043@nixpkgs.nixlore.dev>
-References: <90043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Sun, 14 Jun 2020 08:44:55 +0000
+Message-ID: <89794.c643737173@nixpkgs.nixlore.dev>
+In-Reply-To: <89794@nixpkgs.nixlore.dev>
+References: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90043#pullrequestreview-430197477
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-643737173
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If Python packaging using Nix needs it, then it needs to propagate the hook. Just make sure you propagate from the right tools.
 
-Seems OK.  I started using it now.  Feel free to merge, or I can do it if I encounter no problems within a few days.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+So should we added it to python's setup hook?
