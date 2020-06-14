@@ -1,31 +1,47 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dqlite: 1.4.1 -> 1.4.4, raft-canonical: 0.9.18 -> 0.9.23
-Date: Sun, 14 Jun 2020 11:10:09 +0000
-Message-ID: <90316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dqlite: 1.4.1 -> 1.4.4
+Date: Sun, 14 Jun 2020 11:10:10 +0000
+Message-ID: <90316.patch.a0b01992314b@nixpkgs.nixlore.dev>
+In-Reply-To: <90316@nixpkgs.nixlore.dev>
+References: <90316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90316/commits/a0b01992314b877c547c4b4fc036296e431a3243
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90316
-base-commit: 20e62aa580c2ed83b1a1b9caf0bd8431c0ab3666
+ pkgs/development/libraries/dqlite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
+index aed7dc59bcbc..9ebdeda781de 100644
+--- a/pkgs/development/libraries/dqlite/default.nix
++++ b/pkgs/development/libraries/dqlite/default.nix
+@@ -5,13 +5,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dqlite";
+-  version = "1.4.1";
++  version = "1.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "04h3wbfv6bkzzmcwaja33x2qkj3czn0p6fgbdgqd1xli8sx2c2k4";
++    sha256 = "0wm7vkapjg8hdjm6bi48hwsf4w4ppgn3r655gqms5ssjxm50m15d";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook file pkgconfig ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     sqlite-replication
+   ];
+ 
+-  # tests hang for ever on x86_64-linux
++  # tests fail
+   doCheck = false;
+ 
+   outputs = [ "dev" "out" ];
