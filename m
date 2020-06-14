@@ -1,28 +1,36 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.path-io: Instability in cabal2nix hash?
-Date: Sun, 14 Jun 2020 01:58:49 +0000
-Message-ID: <90255.c643706733@nixpkgs.nixlore.dev>
-In-Reply-To: <90255@nixpkgs.nixlore.dev>
-References: <90255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: Patch rpath to find libudev, which is part of systemd.
+Date: Sun, 14 Jun 2020 02:00:58 +0000
+Message-ID: <90275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90255#issuecomment-643706733
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90275
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what could be going on here, but there is a weird line in the log:
+###### Motivation for this change
+This fixes #87642, allowing U2F to work during OAUTH2 authentication flows, which is necessary for Thunderbird to work with Google accounts which are set to require U2F as an authentication method. The fix works by ensuring that the systemd lib directory is in Thunderbird's rpath, thus allowing Thunderbird to locate libudev at runtime.
 
-```
-trying http://hackage.haskell.org/package/path-io-1.6.0/revision/2.cabal
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  2668    0  2668    0     0   3822      0 --:--:-- --:--:-- --:--:--  3816
-(23) Failed writing body
-fixed-output derivation produced path '/nix/store/89s969r5mn9w7vmy39z8cpm8ckl3c73y-path-io-1.6.0-r2.cabal' with sha256 hash '0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73' instead of the expected hash '1x52j77g075k79c7fma0khhbcpja88wylgllnky6q7nccwazm2c2'
-```
+I first tried to do this by symlinking libudev, as several other packages do, but it didn't work and I don't know why. This approach does work, so it has that going for it, which is nice.
 
-The line `(23) Failed writing body` is somewhat worrying.
+Given how subtle this issue is, it would be really nice to have an automated test for it, to prevent regressions. To write one, though, I would need to spin up a web server running some form of U2F code, and script the Thunderbird UI heavily. I'm not aware that there's any testing framework in nixpkgs for that sort of thing. So I'm not going to do that work, but if somebody with more experience writing testing harnesses in nixpkgs wants to take it on, I'd be happy to advise.
 
-Maybe someone like @peti or @domenkozar could restart the build at https://hydra.nixos.org/build/121987969 for us?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90275
+base-commit: f97f334a6c1b610d8dbcadb15e9c982090c664ad
