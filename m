@@ -1,32 +1,35 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zplugin: init at 2.3
-Date: Sun, 14 Jun 2020 11:35:55 +0000
-Message-ID: <90322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mantainers: add pasqui23
+Date: Sun, 14 Jun 2020 11:35:56 +0000
+Message-ID: <90322.patch.73dd8a73a48d@nixpkgs.nixlore.dev>
+In-Reply-To: <90322@nixpkgs.nixlore.dev>
+References: <90322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90322/commits/73dd8a73a48d54a9d75a1df8e4d3dc6ef92d57fb
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I don't know how to solve merge conflicts without doubling the entire nixpkgs history,so I put this new pr
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90322
-base-commit: 20e62aa580c2ed83b1a1b9caf0bd8431c0ab3666
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b75cb49467a0..493a975aae14 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5972,6 +5972,12 @@
+     githubId = 131844;
+     name = "Igor Pashev";
+   };
++  pasqui23 = {
++    email = "p3dimaria@hotmail.it";
++    github = "pasqui23";
++    githubId = 6931743;
++    name = "pasqui23";
++  };
+   patryk27 = {
+     email = "wychowaniec.patryk@gmail.com";
+     github = "Patryk27";
