@@ -1,34 +1,33 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 18.0.4 -> 18.0.6 [20.03]
-Date: Sun, 14 Jun 2020 00:05:47 +0000
-Message-ID: <90269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 18.0.4 -> 18.0.6
+Date: Sun, 14 Jun 2020 00:05:48 +0000
+Message-ID: <90269.patch.f6faec26e31d@nixpkgs.nixlore.dev>
+In-Reply-To: <90269@nixpkgs.nixlore.dev>
+References: <90269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90269/commits/f6faec26e31d8ae468945500b958cb5f1cf41895
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport of #90268 for 20.03
-runs on my system
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 660973d8239797a63a7de91478c9126dee707ca1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90269
-base-commit: db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 541804702a52..c1a595b32024 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -31,7 +31,7 @@ in {
+   };
+ 
+   nextcloud18 = generic {
+-    version = "18.0.4";
+-    sha256 = "0aa3f4xbkzacfw0h9aic0ywk5mqlwka83qaszizj8lmk68kf3n7s";
++    version = "18.0.6";
++    sha256 = "1chmkg31jc1nr53y8r886mmd2jzb78094mrx7ggcfpjfkkv8b89s";
+   };
+ }
