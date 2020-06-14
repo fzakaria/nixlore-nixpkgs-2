@@ -1,15 +1,15 @@
-From: "rtldg" <rtldg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord 0.10.0 broken on master
-Date: Sun, 14 Jun 2020 04:48:23 +0000
-Message-ID: <90265.c643718070@nixpkgs.nixlore.dev>
-In-Reply-To: <90265@nixpkgs.nixlore.dev>
-References: <90265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin: 2.0.61 -> 2.0.63
+Date: Sun, 14 Jun 2020 04:59:22 +0000
+Message-ID: <90074.reopened.1592110762@nixpkgs.nixlore.dev>
+In-Reply-To: <90074@nixpkgs.nixlore.dev>
+References: <90074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90265#issuecomment-643718070
-X-GitHub-Login: rtldg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90074
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `libuuid` to `nativeBuildInputs` allows the package to build for me. I don't what changed to need this https://github.com/NixOS/nixpkgs/blob/dbdc5af9e8145dbc7ffe71cf1c7287d7497f1c16/pkgs/applications/networking/instant-messengers/discord/base.nix#L15
+Reopened.
