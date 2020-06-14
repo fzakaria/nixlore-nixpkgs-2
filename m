@@ -1,34 +1,33 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] haskellPackages.optparse-applicative_0_16_0_0: Fix for compgen error
-Date: Sun, 14 Jun 2020 00:46:12 +0000
-Message-ID: <90271.patch.df7f9d1905be@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] haskellPackages.optparse-generic_1_4_4: Correct version of dependency
+Date: Sun, 14 Jun 2020 00:46:13 +0000
+Message-ID: <90271.patch.ccacffc59acd@nixpkgs.nixlore.dev>
 In-Reply-To: <90271@nixpkgs.nixlore.dev>
 References: <90271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271/commits/df7f9d1905bee84619cd89ea3ce0b358840fa2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271/commits/ccacffc59acdbeb1355432045a2562607a494640
 X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 83542fbe708c..c7b46c4421a3 100644
+index c7b46c4421a3..8d10bdf7c04e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -85,6 +85,11 @@ self: super: {
-     url = "https://github.com/hercules-ci/optparse-applicative/compare/0.15.1...hercules-ci:0.15.1-nixpkgs-compgen.diff";
-     sha256 = "1bcp6b7gvc8pqbn1n1ybhizkkl5if7hk9ipgl746vk08v0d3xxql";
-   });
-+  optparse-applicative_0_16_0_0 = appendPatch super.optparse-applicative_0_16_0_0 (pkgs.fetchpatch {
-+    name = "optparse-applicative-0.15.1-hercules-ci-compgen.diff";
-+    url = "https://github.com/hercules-ci/optparse-applicative/compare/0.15.1...hercules-ci:0.15.1-nixpkgs-compgen.diff";
-+    sha256 = "1bcp6b7gvc8pqbn1n1ybhizkkl5if7hk9ipgl746vk08v0d3xxql";
-+  });
+@@ -1450,6 +1450,10 @@ self: super: {
+   # binary-instances needs the latest version.
+   time-compat = self.time-compat_1_9_4;
  
-   # Fix test trying to access /home directory
-   shell-conduit = overrideCabal super.shell-conduit (drv: {
++  optparse-generic_1_4_4 = super.optparse-generic_1_4_4.override {
++    optparse-applicative = self.optparse-applicative_0_16_0_0;
++  };
++
+   # INSERT NEW OVERRIDES ABOVE THIS LINE
+ } // (let
+   inherit (self) hls-ghcide hls-brittany;
