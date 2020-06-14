@@ -1,47 +1,53 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dqlite: 1.4.1 -> 1.4.4
-Date: Sun, 14 Jun 2020 11:10:10 +0000
-Message-ID: <90316.patch.a0b01992314b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] raft-canonical: 0.9.18 -> 0.9.23
+Date: Sun, 14 Jun 2020 11:10:11 +0000
+Message-ID: <90316.patch.ec1fe345da0c@nixpkgs.nixlore.dev>
 In-Reply-To: <90316@nixpkgs.nixlore.dev>
 References: <90316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90316/commits/a0b01992314b877c547c4b4fc036296e431a3243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90316/commits/ec1fe345da0c18c13bb704a49b81ff97867d4bc9
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/libraries/raft-canonical/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
-index aed7dc59bcbc..9ebdeda781de 100644
---- a/pkgs/development/libraries/dqlite/default.nix
-+++ b/pkgs/development/libraries/dqlite/default.nix
-@@ -5,13 +5,13 @@ with stdenv.lib;
+diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
+index ed3d7ae9e701..68c4a95d0b68 100644
+--- a/pkgs/development/libraries/raft-canonical/default.nix
++++ b/pkgs/development/libraries/raft-canonical/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "dqlite";
--  version = "1.4.1";
-+  version = "1.4.4";
+   pname = "raft-canonical";
+-  version = "0.9.18";
++  version = "0.9.23";
  
    src = fetchFromGitHub {
      owner = "canonical";
-     repo = pname;
+     repo = "raft";
      rev = "v${version}";
--    sha256 = "04h3wbfv6bkzzmcwaja33x2qkj3czn0p6fgbdgqd1xli8sx2c2k4";
-+    sha256 = "0wm7vkapjg8hdjm6bi48hwsf4w4ppgn3r655gqms5ssjxm50m15d";
+-    sha256 = "0f613aiyxqskz9d10f7r37ar9ngqsf9qsyk3jjf7s5l14wh6vl5k";
++    sha256 = "0swn95cf11fqczllmxr0nj3ig532rw4n3w6g3ckdnqka8520xjyr";
    };
  
    nativeBuildInputs = [ autoreconfHook file pkgconfig ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     sqlite-replication
-   ];
+@@ -18,13 +18,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace configure --replace /usr/bin/ " "
+   '';
  
--  # tests hang for ever on x86_64-linux
-+  # tests fail
-   doCheck = false;
+-  # test fails
+-  #
+-  #append/finalizeSegment                                      [ ERROR ]
+-  #Error: test/integration/test_uv_append.c:264: assertion failed: test_dir_has_file(f->dir, "0000000000000001-0000000000000004") is not true
+-  #Error: child killed by signal 6 (Aborted)
+-
+-  doCheck = false;
++  doCheck = true;
  
    outputs = [ "dev" "out" ];
+ 
