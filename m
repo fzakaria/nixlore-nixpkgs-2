@@ -1,36 +1,35 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Aver1y" <Aver1y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opentyrian segfaults when built without debugging
-Date: Sun, 14 Jun 2020 00:17:21 +0000
-Message-ID: <90270@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] haskell: Make haskellPackages.callPackage overridable
+Date: Sun, 14 Jun 2020 00:46:08 +0000
+Message-ID: <90271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90270
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271
+X-GitHub-Login: Aver1y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -E 'with import <nixpkgs> {}; opentyrian' && ./result/bin/opentyrian`
-2. Start a new game and get damaged - **game segfaults**
-3. `nix-build -E 'with import <nixpkgs> {}; enableDebugging opentyrian' && ./result/bin/opentyrian`
-4. Start a new game and get damaged - **game works normally**
+#### Motivation for this change
 
-**Expected behavior**
-Default build settings should not cause the game to segfault.
+Currently [nh2/static-haskell-nix](https://github.com/nh2/static-haskell-nix) overrides every executable package to add the required options for static compilation. This works, but it would be much nicer to just override `callPackage` to add these options, so that users can just use `callPackage`, `callCabal2nix` and `developPackage` from the resulting package set and have them work as expected (i.e. generate statically linked executables).
 
-**Additional context**
-Disabling stripping on its own still leads to a segfault.
+Previously `self.callPackage` was used in some places and `callPackage` in others. This patch makes it so that `self.callPackage` is used consistently, so we can override `callPackage` and have the overriden version be used everywhere.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.7, NixOS, 20.03.git.5b3dca9e321 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre217261.a2e06fc3423"`
- - nixpkgs: `/var/nixpkgs-channels/nixos`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90270
+GitHub: https://github.com/NixOS/nixpkgs/pull/90271
+base-commit: 631bba9bb043bd0b6e56c94b04a728c7845c7588
