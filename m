@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyrpg-player: 0.6.2 -> 0.6.2.1
-Date: Sun, 14 Jun 2020 14:07:25 +0000
-Message-ID: <90349.patch.0a56f1092050@nixpkgs.nixlore.dev>
-In-Reply-To: <90349@nixpkgs.nixlore.dev>
-References: <90349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [haskellUpdates] Unblock stack for stackage lts-16.0
+Date: Sun, 14 Jun 2020 14:16:16 +0000
+Message-ID: <90263.rc439834385@nixpkgs.nixlore.dev>
+In-Reply-To: <90263.patch.6723c692d60b@nixpkgs.nixlore.dev>
+References: <90263@nixpkgs.nixlore.dev> <90263.patch.6723c692d60b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90349/commits/0a56f10920502120adb9ff59d0fc59f26cb7ce84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90263#discussion_r439834385
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/easyrpg-player/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1484,4 +1484,8 @@ self: super: {
+>      dhall = self.dhall_1_30_0;
+>    };
+>  
+> +  # Stack
+> +  x509-validation = dontCheck super.x509-validation;
+> +  tls = dontCheck super.tls;
 
-diff --git a/pkgs/games/easyrpg-player/default.nix b/pkgs/games/easyrpg-player/default.nix
-index 1a540c6489c6..79628d0d2ae9 100644
---- a/pkgs/games/easyrpg-player/default.nix
-+++ b/pkgs/games/easyrpg-player/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "easyrpg-player";
--  version = "0.6.2";
-+  version = "0.6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "EasyRPG";
-     repo = "Player";
-     rev = version;
--    sha256 = "1xjisqxmx1jc1afsr55hyr0l9v20gvchllby76pygkfkgifyidyp";
-+    sha256 = "19wpjvlkjmjhdv1dbph6i2da1xx479zhr532x0ili1aphw1j9hi6";
-   };
- 
-   nativeBuildInputs = [ cmake doxygen pkgconfig ];
+@dbaynard Thanks for taking the time to figure this out!  I know it can be tough working with nix.
+
+Could you add a more descriptive error message here, so that the next time someone is looking through this they can hopefully figure out why these two things have been marked `dontCheck`?  Is it because the tests for `x509-validation` and `tls` try to access the network?
+
+Once you update this comment I will merge this PR in.
