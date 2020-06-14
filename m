@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coquelicot:_3.0.3_=E2=86=92_3.1.0?=
-Date: Sun, 14 Jun 2020 08:43:44 +0000
-Message-ID: <90291.c643737050@nixpkgs.nixlore.dev>
-In-Reply-To: <90291@nixpkgs.nixlore.dev>
-References: <90291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manual: use less weird way of installing nixos tools
+Date: Sun, 14 Jun 2020 08:45:15 +0000
+Message-ID: <90297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90291#issuecomment-643737050
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90297
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages.interval coqPackages_8_11.coquelicot
+###### Motivation for this change
+It's confusing enough as is!
+
+###### Things done
+
+- [x] Built manual
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90297
+base-commit: cdfb8286d93a073fba893a2b187ecfcb89888092
