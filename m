@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: 0.10.1 -> 0.11.1
-Date: Sun, 14 Jun 2020 04:24:41 +0000
-Message-ID: <89867.reopened.1592108681@nixpkgs.nixlore.dev>
-In-Reply-To: <89867@nixpkgs.nixlore.dev>
-References: <89867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.21.33 -> 0.21.36
+Date: Sun, 14 Jun 2020 04:25:40 +0000
+Message-ID: <89864.reopened.1592108740@nixpkgs.nixlore.dev>
+In-Reply-To: <89864@nixpkgs.nixlore.dev>
+References: <89864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89864
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
