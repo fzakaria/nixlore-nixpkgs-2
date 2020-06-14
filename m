@@ -1,30 +1,16 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
-Date: Sun, 14 Jun 2020 14:03:28 +0000
-Message-ID: <90257.c643770900@nixpkgs.nixlore.dev>
-In-Reply-To: <90257@nixpkgs.nixlore.dev>
-References: <90257@nixpkgs.nixlore.dev>
+Subject: Re: Package request: itch.io app
+Date: Sun, 14 Jun 2020 14:06:06 +0000
+Message-ID: <90233.c643771232@nixpkgs.nixlore.dev>
+In-Reply-To: <90233@nixpkgs.nixlore.dev>
+References: <90233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-643770900
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90233#issuecomment-643771232
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I added the backoff-retry mechanism at some point to work around that. Doesn't that work anymore?
-> 
-> not with the default value of `--proc` (and probably only when git repositories are already cached locally), I had to lower it and try a couple of times.
-> Or maybe it's because I already did a bunch of requests before doing a full run, or GitHub doesn't like my IP range, who knows
-
-That's a shame. The way we currently do things definitely isn't idea. Once we have nixpkgs-update do the package set updates, we could also start using the proper API for everything else the script does.
-
-> > As long as vim plugin updates are manual, I'd prefer to keep the friction as low as possible so that people will keep doing it.
-> 
-> Understandable. Should I close this PR?
-
-I have my concerns, but I don't want to block this PR alone. I'm curious what @jonringer, @teto or @evanjs think.
-
-Another approach would be to conditionally only fetch descriptions if the oauth token is set. That would mean that the descriptions would sometimes be available, sometimes not (depending on who last made the update). Might be confusing.
-
-If you do want to invest some time into improving the vim plugin infrastructure on nix, consider working on the nixpkgs-update integration. @ryantm has previously [said](https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-605290297) that he would be open to contributions there.
+Maybe helpful: https://github.com/openlab-aux/vuizvui/tree/master/pkgs/games/itch
+Also pinging @aszlig since he worked on that if i remember right.
