@@ -1,79 +1,39 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fastdownward: 2019-05-13 -> 19.12
-Date: Sun, 14 Jun 2020 05:56:33 +0000
-Message-ID: <90281.patch.af76ba6c576b@nixpkgs.nixlore.dev>
-In-Reply-To: <90281@nixpkgs.nixlore.dev>
-References: <90281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: Xonotic fix 2
+Date: Sun, 14 Jun 2020 06:06:23 +0000
+Message-ID: <90282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90281/commits/af76ba6c576b450dacfb91ebd692503d080796db
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90282
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use supplied build.py mechanism instead of working around it
-- Freeze release location into resulting Python so fast-downward script actually works
----
- .../science/logic/fast-downward/default.nix   | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/fast-downward/default.nix b/pkgs/applications/science/logic/fast-downward/default.nix
-index 6802e71489ac..a46542095373 100644
---- a/pkgs/applications/science/logic/fast-downward/default.nix
-+++ b/pkgs/applications/science/logic/fast-downward/default.nix
-@@ -1,12 +1,13 @@
- { stdenv, lib, fetchhg, cmake, which, python3, osi, cplex }:
- 
- stdenv.mkDerivation {
--  name = "fast-downward-2019-05-13";
-+  version = "19.12";
-+  pname = "fast-downward";
- 
-   src = fetchhg {
-     url = "http://hg.fast-downward.org/";
--    rev = "090f5df5d84a";
--    sha256 = "14pcjz0jfzx5269axg66iq8js7lm2w3cnqrrhhwmz833prjp945g";
-+    rev = "41688a4f16b3";
-+    sha256 = "08m4k1mkx4sz7c2ab7xh7ip6b67zxv7kl68xrvwa83xw1yigqkna";
-   };
- 
-   nativeBuildInputs = [ cmake which ];
-@@ -17,19 +18,22 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  configurePhase = ''
-+    python build.py release
-+  '';
-+
-   postPatch = ''
--    cd src
-     # Needed because the package tries to be too smart.
-     export CC="$(which $CC)"
-     export CXX="$(which $CXX)"
-   '';
- 
-   installPhase = ''
--    install -Dm755 bin/downward $out/libexec/fast-downward/downward
--    cp -r ../translate $out/libexec/fast-downward/
--    install -Dm755 ../../fast-downward.py $out/bin/fast-downward
-+    install -Dm755 builds/release/bin/downward $out/libexec/fast-downward/downward
-+    cp -r builds/release/bin/translate $out/libexec/fast-downward/
-+    install -Dm755 fast-downward.py $out/bin/fast-downward
-     mkdir -p $out/${python3.sitePackages}
--    cp -r ../../driver $out/${python3.sitePackages}
-+    cp -r driver $out/${python3.sitePackages}
- 
-     wrapPythonProgramsIn $out/bin "$out $pythonPath"
-     wrapPythonProgramsIn $out/libexec/fast-downward/translate "$out $pythonPath"
-@@ -43,6 +47,9 @@ stdenv.mkDerivation {
-       echo "Moving $i to $dest"
-       mv "$i" "$dest"
-     done
-+
-+    substituteInPlace $out/${python3.sitePackages}/driver/arguments.py \
-+      --replace 'args.build = "release"' "args.build = \"$out/libexec/fast-downward\""
-   '';
- 
-   meta = with stdenv.lib; {
+The xonotic package missed some features:
+
+- in-game video encoding
+- the nice xolonium font with unicode support
+- player UID support
+
+Since I'm rather inexperienced with nixpkgs I would welcome changes/additions by the original maintainers before merging.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90282
+base-commit: 90d95d451393d46712ebac906c13d1cdbd43de5a
