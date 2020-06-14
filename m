@@ -1,16 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: 245.5 -> 245.6
-Date: Sun, 14 Jun 2020 12:27:41 +0000
-Message-ID: <90333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 245.5 -> 245.6
+Date: Sun, 14 Jun 2020 12:27:42 +0000
+Message-ID: <90333.patch.08096e8ccf00@nixpkgs.nixlore.dev>
+In-Reply-To: <90333@nixpkgs.nixlore.dev>
+References: <90333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90333/commits/08096e8ccf005b7bec460f5247f097aa1b997077
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps systemd to their latest minor release.
+changes:
 
  - aa0cb635f1 (tag: v245.6) network: L2TP fix crash
  - 9774347b57 Fix typo.
@@ -136,21 +138,382 @@ This bumps systemd to their latest minor release.
  - 6576058fab journald: add configuration option for enabling/disabling audit during journald startup
  - 52c5909f15 man/systemd-service: clarify env variable expansion
  - ac08df59c0 resolved: fix typo in an unused function and add comment
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90333
-base-commit: c6810456308d48f1e662367a0ccba1d385adaf2d
+ ...ts-for-uninitialised-encrypted-devic.patch |  2 +-
+ ...on-t-try-to-unmount-nix-or-nix-store.patch | 22 +++++++++----------
+ .../systemd/0003-Fix-NixOS-containers.patch   |  8 +++----
+ ...004-Look-for-fsck-in-the-right-place.patch |  2 +-
+ ...some-NixOS-specific-unit-directories.patch |  2 +-
+ ...f-a-useless-message-in-user-sessions.patch |  4 ++--
+ ...d-timedated-disable-methods-that-cha.patch |  2 +-
+ .../linux/systemd/0008-Fix-hwdb-paths.patch   |  2 +-
+ ...e-usr-share-zoneinfo-to-etc-zoneinfo.patch |  4 ++--
+ ...calectl-use-etc-X11-xkb-for-list-x11.patch |  2 +-
+ ...te-statedir-and-don-t-touch-prefixdi.patch |  6 ++---
+ ...configuration-into-out-share-factory.patch | 12 +++++-----
+ ...-environment-when-calling-generators.patch |  6 ++---
+ ...4-add-rootprefix-to-lookup-dir-paths.patch |  2 +-
+ ...-execute-scripts-in-etc-systemd-syst.patch |  6 ++---
+ ...ecute-scripts-in-etc-systemd-system-.patch |  2 +-
+ ...s.service-Update-ConditionFileNotEmp.patch |  2 +-
+ ...-placeholder-for-DEFAULT_PATH_NORMAL.patch |  2 +-
+ pkgs/os-specific/linux/systemd/default.nix    |  6 ++---
+ 19 files changed, 47 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch b/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
+index c88d0eeeff2b..ab04ea91644e 100644
+--- a/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
++++ b/pkgs/os-specific/linux/systemd/0001-Start-device-units-for-uninitialised-encrypted-devic.patch
+@@ -1,4 +1,4 @@
+-From b873e4c0de3e24f2ec9370e5a217247217e90587 Mon Sep 17 00:00:00 2001
++From 22f46f55c81d84e83a4614856d84e63c8400165c Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Tue, 8 Jan 2013 15:46:30 +0100
+ Subject: [PATCH 01/18] Start device units for uninitialised encrypted devices
+diff --git a/pkgs/os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch b/pkgs/os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch
+index 4f94cb465d4e..c52a13c9a41c 100644
+--- a/pkgs/os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch
++++ b/pkgs/os-specific/linux/systemd/0002-Don-t-try-to-unmount-nix-or-nix-store.patch
+@@ -1,4 +1,4 @@
+-From bdd3ff777dd8253ff5732118dd6de0fa9a9b95fe Mon Sep 17 00:00:00 2001
++From e5b2b1e90d055068936336f6f01639bcde251b96 Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Fri, 12 Apr 2013 13:16:57 +0200
+ Subject: [PATCH 02/18] Don't try to unmount /nix or /nix/store
+@@ -7,18 +7,18 @@ They'll still be remounted read-only.
+ 
+ https://github.com/NixOS/nixos/issues/126
+ ---
+- src/core/mount.c      | 2 ++
+- src/shutdown/umount.c | 2 ++
++ src/shared/fstab-util.c | 2 ++
++ src/shutdown/umount.c   | 2 ++
+  2 files changed, 4 insertions(+)
+ 
+-diff --git a/src/core/mount.c b/src/core/mount.c
+-index 1c4aefd734..a5553226f8 100644
+---- a/src/core/mount.c
+-+++ b/src/core/mount.c
+-@@ -412,6 +412,8 @@ static bool mount_is_extrinsic(Mount *m) {
+- 
+-         if (PATH_IN_SET(m->where,  /* Don't bother with the OS data itself */
+-                         "/",       /* (strictly speaking redundant: should already be covered by the perpetual flag check above) */
++diff --git a/src/shared/fstab-util.c b/src/shared/fstab-util.c
++index b19127be09..f9adca1100 100644
++--- a/src/shared/fstab-util.c
+++++ b/src/shared/fstab-util.c
++@@ -40,6 +40,8 @@ bool fstab_is_extrinsic(const char *mount, const char *opts) {
++         /* Don't bother with the OS data itself */
++         if (PATH_IN_SET(mount,
++                         "/",
+ +                        "/nix",
+ +                        "/nix/store",
+                          "/usr",
+diff --git a/pkgs/os-specific/linux/systemd/0003-Fix-NixOS-containers.patch b/pkgs/os-specific/linux/systemd/0003-Fix-NixOS-containers.patch
+index 73aab8dd91ca..e96593a59387 100644
+--- a/pkgs/os-specific/linux/systemd/0003-Fix-NixOS-containers.patch
++++ b/pkgs/os-specific/linux/systemd/0003-Fix-NixOS-containers.patch
+@@ -1,4 +1,4 @@
+-From c28b3b2e254433e93549ee6fe8c93b43ce455776 Mon Sep 17 00:00:00 2001
++From ca7f6286c518d7ef3877458bbdf8e01f5518ab0e Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Wed, 16 Apr 2014 10:59:28 +0200
+ Subject: [PATCH 03/18] Fix NixOS containers
+@@ -10,10 +10,10 @@ container, so checking early whether it exists will fail.
+  1 file changed, 2 insertions(+)
+ 
+ diff --git a/src/nspawn/nspawn.c b/src/nspawn/nspawn.c
+-index 734dee1130..a97b1a4bc9 100644
++index 51d0c2a75b..4d3451ff3b 100644
+ --- a/src/nspawn/nspawn.c
+ +++ b/src/nspawn/nspawn.c
+-@@ -5018,6 +5018,7 @@ static int run(int argc, char *argv[]) {
++@@ -5017,6 +5017,7 @@ static int run(int argc, char *argv[]) {
+                                  goto finish;
+                          }
+                  } else {
+@@ -21,7 +21,7 @@ index 734dee1130..a97b1a4bc9 100644
+                          const char *p, *q;
+  
+                          if (arg_pivot_root_new)
+-@@ -5032,6 +5033,7 @@ static int run(int argc, char *argv[]) {
++@@ -5031,6 +5032,7 @@ static int run(int argc, char *argv[]) {
+                                  r = -EINVAL;
+                                  goto finish;
+                          }
+diff --git a/pkgs/os-specific/linux/systemd/0004-Look-for-fsck-in-the-right-place.patch b/pkgs/os-specific/linux/systemd/0004-Look-for-fsck-in-the-right-place.patch
+index e10726a2cb1f..4b2c059afd59 100644
+--- a/pkgs/os-specific/linux/systemd/0004-Look-for-fsck-in-the-right-place.patch
++++ b/pkgs/os-specific/linux/systemd/0004-Look-for-fsck-in-the-right-place.patch
+@@ -1,4 +1,4 @@
+-From baf52609ad18785aa1d2cd043185ae9438d59411 Mon Sep 17 00:00:00 2001
++From c87cc5b1cf9c37f195e6b362352279e14289554e Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Thu, 1 May 2014 14:10:10 +0200
+ Subject: [PATCH 04/18] Look for fsck in the right place
+diff --git a/pkgs/os-specific/linux/systemd/0005-Add-some-NixOS-specific-unit-directories.patch b/pkgs/os-specific/linux/systemd/0005-Add-some-NixOS-specific-unit-directories.patch
+index 23aa893362b5..d12a6c828600 100644
+--- a/pkgs/os-specific/linux/systemd/0005-Add-some-NixOS-specific-unit-directories.patch
++++ b/pkgs/os-specific/linux/systemd/0005-Add-some-NixOS-specific-unit-directories.patch
+@@ -1,4 +1,4 @@
+-From 45f80155b7c2edb1e73c233283f1ab1582e1cfbe Mon Sep 17 00:00:00 2001
++From 450c133c1815b473136b2a5540f9213fef5506ee Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Fri, 19 Dec 2014 14:46:17 +0100
+ Subject: [PATCH 05/18] Add some NixOS-specific unit directories
+diff --git a/pkgs/os-specific/linux/systemd/0006-Get-rid-of-a-useless-message-in-user-sessions.patch b/pkgs/os-specific/linux/systemd/0006-Get-rid-of-a-useless-message-in-user-sessions.patch
+index 0b57dc1f9c89..ac3d3b0bd6fe 100644
+--- a/pkgs/os-specific/linux/systemd/0006-Get-rid-of-a-useless-message-in-user-sessions.patch
++++ b/pkgs/os-specific/linux/systemd/0006-Get-rid-of-a-useless-message-in-user-sessions.patch
+@@ -1,4 +1,4 @@
+-From d52058070c0c12bb05f82460f0b4b55678b724e9 Mon Sep 17 00:00:00 2001
++From f88a9bb1e6080b539ed0116caa9781e7f6755f54 Mon Sep 17 00:00:00 2001
+ From: Eelco Dolstra <eelco.dolstra@logicblox.com>
+ Date: Mon, 11 May 2015 15:39:38 +0200
+ Subject: [PATCH 06/18] Get rid of a useless message in user sessions
+@@ -13,7 +13,7 @@ in containers.
+  1 file changed, 2 insertions(+), 1 deletion(-)
+ 
+ diff --git a/src/core/unit.c b/src/core/unit.c
+-index 97e1b0004c..d3cc2ba9ec 100644
++index c306183555..3db39fa435 100644
+ --- a/src/core/unit.c
+ +++ b/src/core/unit.c
+ @@ -2043,7 +2043,8 @@ static void unit_check_binds_to(Unit *u) {
+diff --git a/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch b/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
+index 5703c4f43fd4..70fc147232b7 100644
+--- a/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
++++ b/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
+@@ -1,4 +1,4 @@
+-From 409fc808794942ad1736c2cc74853d9792e4ad02 Mon Sep 17 00:00:00 2001
++From e2b25ce3606d05ff8a387185c41ab32fb2a36161 Mon Sep 17 00:00:00 2001
+ From: Gabriel Ebner <gebner@gebner.org>
+ Date: Sun, 6 Dec 2015 14:26:36 +0100
+ Subject: [PATCH 07/18] hostnamed, localed, timedated: disable methods that
+diff --git a/pkgs/os-specific/linux/systemd/0008-Fix-hwdb-paths.patch b/pkgs/os-specific/linux/systemd/0008-Fix-hwdb-paths.patch
+index a9bf9abee520..36d82e22f8c7 100644
+--- a/pkgs/os-specific/linux/systemd/0008-Fix-hwdb-paths.patch
++++ b/pkgs/os-specific/linux/systemd/0008-Fix-hwdb-paths.patch
+@@ -1,4 +1,4 @@
+-From b56fc7b6ae8014eb2f71924c89498f395a1a81bd Mon Sep 17 00:00:00 2001
++From 5a6aad633a7ceffd62b009ce0c4ab6673129f7ff Mon Sep 17 00:00:00 2001
+ From: Nikolay Amiantov <ab@fmap.me>
+ Date: Thu, 7 Jul 2016 02:47:13 +0300
+ Subject: [PATCH 08/18] Fix hwdb paths
+diff --git a/pkgs/os-specific/linux/systemd/0009-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch b/pkgs/os-specific/linux/systemd/0009-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+index 12a9dd5a77f6..8b5c807e4a89 100644
+--- a/pkgs/os-specific/linux/systemd/0009-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
++++ b/pkgs/os-specific/linux/systemd/0009-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+@@ -1,4 +1,4 @@
+-From 4d304a321796db4de827aa39a149bea23d039214 Mon Sep 17 00:00:00 2001
++From b509dbd302a7933ae0002f44b99aac6a1fd5775b Mon Sep 17 00:00:00 2001
+ From: Nikolay Amiantov <ab@fmap.me>
+ Date: Tue, 11 Oct 2016 13:12:08 +0300
+ Subject: [PATCH 09/18] Change /usr/share/zoneinfo to /etc/zoneinfo
+@@ -79,7 +79,7 @@ index 901fbf0815..b57bdd8fbe 100644
+          (void) mkdir_parents(etc_localtime, 0755);
+          if (symlink(e, etc_localtime) < 0)
+ diff --git a/src/nspawn/nspawn.c b/src/nspawn/nspawn.c
+-index a97b1a4bc9..aed60439e3 100644
++index 4d3451ff3b..1adb91335c 100644
+ --- a/src/nspawn/nspawn.c
+ +++ b/src/nspawn/nspawn.c
+ @@ -1657,8 +1657,8 @@ static int userns_mkdir(const char *root, const char *path, mode_t mode, uid_t u
+diff --git a/pkgs/os-specific/linux/systemd/0010-localectl-use-etc-X11-xkb-for-list-x11.patch b/pkgs/os-specific/linux/systemd/0010-localectl-use-etc-X11-xkb-for-list-x11.patch
+index 7e6453f2ddd3..b18ffb401664 100644
+--- a/pkgs/os-specific/linux/systemd/0010-localectl-use-etc-X11-xkb-for-list-x11.patch
++++ b/pkgs/os-specific/linux/systemd/0010-localectl-use-etc-X11-xkb-for-list-x11.patch
+@@ -1,4 +1,4 @@
+-From cb3f1ec1793cbf74c4b5663e038bd49ff4576192 Mon Sep 17 00:00:00 2001
++From b5665ef8b9266c662c3a137df1ef1721cdff346e Mon Sep 17 00:00:00 2001
+ From: Imuli <i@imu.li>
+ Date: Wed, 19 Oct 2016 08:46:47 -0400
+ Subject: [PATCH 10/18] localectl: use /etc/X11/xkb for list-x11-*
+diff --git a/pkgs/os-specific/linux/systemd/0011-build-don-t-create-statedir-and-don-t-touch-prefixdi.patch b/pkgs/os-specific/linux/systemd/0011-build-don-t-create-statedir-and-don-t-touch-prefixdi.patch
+index 080cd4670e6f..bc9efaed23ee 100644
+--- a/pkgs/os-specific/linux/systemd/0011-build-don-t-create-statedir-and-don-t-touch-prefixdi.patch
++++ b/pkgs/os-specific/linux/systemd/0011-build-don-t-create-statedir-and-don-t-touch-prefixdi.patch
+@@ -1,4 +1,4 @@
+-From 0ffb786d0e12a61899af448b1e4dd32a53ea5a8e Mon Sep 17 00:00:00 2001
++From be6b5c37779302384079b22b7fd767daad878fa9 Mon Sep 17 00:00:00 2001
+ From: Franz Pletz <fpletz@fnordicwalking.de>
+ Date: Sun, 11 Feb 2018 04:37:44 +0100
+ Subject: [PATCH 11/18] build: don't create statedir and don't touch prefixdir
+@@ -8,10 +8,10 @@ Subject: [PATCH 11/18] build: don't create statedir and don't touch prefixdir
+  1 file changed, 3 deletions(-)
+ 
+ diff --git a/meson.build b/meson.build
+-index fc216d22da..078db3bb5d 100644
++index c09115e06a..62eba4186c 100644
+ --- a/meson.build
+ +++ b/meson.build
+-@@ -3176,9 +3176,6 @@ install_data('LICENSE.GPL2',
++@@ -3184,9 +3184,6 @@ install_data('LICENSE.GPL2',
+               'src/libsystemd/sd-bus/GVARIANT-SERIALIZATION',
+               install_dir : docdir)
+  
+diff --git a/pkgs/os-specific/linux/systemd/0012-Install-default-configuration-into-out-share-factory.patch b/pkgs/os-specific/linux/systemd/0012-Install-default-configuration-into-out-share-factory.patch
+index 2961a2ebe56f..5d67ce0ca31e 100644
+--- a/pkgs/os-specific/linux/systemd/0012-Install-default-configuration-into-out-share-factory.patch
++++ b/pkgs/os-specific/linux/systemd/0012-Install-default-configuration-into-out-share-factory.patch
+@@ -1,4 +1,4 @@
+-From 3dbcdab1ba22c4eeca6d61718c09bcb9b5551764 Mon Sep 17 00:00:00 2001
++From 9262f52b0e30cf8c39d9f7684a8c0e8fd4887cd5 Mon Sep 17 00:00:00 2001
+ From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
+ Date: Mon, 26 Feb 2018 14:25:57 +0000
+ Subject: [PATCH 12/18] Install default configuration into $out/share/factory
+@@ -44,7 +44,7 @@ index 4df6dabf89..02d8d69095 100644
+          meson.add_install_script('sh', '-c',
+                                   'test -n "$DESTDIR" || @0@/systemd-hwdb update'
+ diff --git a/meson.build b/meson.build
+-index 078db3bb5d..6e1a6483fc 100644
++index 62eba4186c..b0b2edbb5a 100644
+ --- a/meson.build
+ +++ b/meson.build
+ @@ -154,6 +154,9 @@ udevhwdbdir = join_paths(udevlibexecdir, 'hwdb.d')
+@@ -57,7 +57,7 @@ index 078db3bb5d..6e1a6483fc 100644
+  bootlibdir = join_paths(prefixdir, 'lib/systemd/boot/efi')
+  testsdir = join_paths(prefixdir, 'lib/systemd/tests')
+  systemdstatedir = join_paths(localstatedir, 'lib/systemd')
+-@@ -2503,7 +2506,7 @@ if conf.get('ENABLE_BINFMT') == 1
++@@ -2511,7 +2514,7 @@ if conf.get('ENABLE_BINFMT') == 1
+          meson.add_install_script('sh', '-c',
+                                   mkdir_p.format(binfmtdir))
+          meson.add_install_script('sh', '-c',
+@@ -66,7 +66,7 @@ index 078db3bb5d..6e1a6483fc 100644
+  endif
+  
+  if conf.get('ENABLE_REPART') == 1
+-@@ -2604,7 +2607,7 @@ executable('systemd-sleep',
++@@ -2612,7 +2615,7 @@ executable('systemd-sleep',
+             install_dir : rootlibexecdir)
+  
+  install_data('src/sleep/sleep.conf',
+@@ -75,7 +75,7 @@ index 078db3bb5d..6e1a6483fc 100644
+  
+  exe = executable('systemd-sysctl',
+                   'src/sysctl/sysctl.c',
+-@@ -2916,7 +2919,7 @@ if conf.get('HAVE_KMOD') == 1
++@@ -2924,7 +2927,7 @@ if conf.get('HAVE_KMOD') == 1
+          meson.add_install_script('sh', '-c',
+                                   mkdir_p.format(modulesloaddir))
+          meson.add_install_script('sh', '-c',
+@@ -84,7 +84,7 @@ index 078db3bb5d..6e1a6483fc 100644
+  endif
+  
+  exe = executable('systemd-nspawn',
+-@@ -3159,7 +3162,7 @@ install_subdir('factory/etc',
++@@ -3167,7 +3170,7 @@ install_subdir('factory/etc',
+                 install_dir : factorydir)
+  
+  install_data('xorg/50-systemd-user.sh',
+diff --git a/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch b/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
+index 5aa397afe8e6..11d2dc26e38d 100644
+--- a/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
++++ b/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
+@@ -1,4 +1,4 @@
+-From 0b0510aa72cf8026f34f300efa3f150f45971404 Mon Sep 17 00:00:00 2001
++From 05c2761f6a981c8576fc47a3dd8beb5a2af3ef09 Mon Sep 17 00:00:00 2001
+ From: Andreas Rammhold <andreas@rammhold.de>
+ Date: Fri, 2 Nov 2018 21:15:42 +0100
+ Subject: [PATCH 13/18] inherit systemd environment when calling generators.
+@@ -16,10 +16,10 @@ executables that are being called from managers.
+  1 file changed, 8 insertions(+), 3 deletions(-)
+ 
+ diff --git a/src/core/manager.c b/src/core/manager.c
+-index 25afdbea04..7afd5e5a37 100644
++index 4412e7a849..b799eeca95 100644
+ --- a/src/core/manager.c
+ +++ b/src/core/manager.c
+-@@ -3896,9 +3896,14 @@ static int manager_run_generators(Manager *m) {
++@@ -3901,9 +3901,14 @@ static int manager_run_generators(Manager *m) {
+          argv[4] = NULL;
+  
+          RUN_WITH_UMASK(0022)
+diff --git a/pkgs/os-specific/linux/systemd/0014-add-rootprefix-to-lookup-dir-paths.patch b/pkgs/os-specific/linux/systemd/0014-add-rootprefix-to-lookup-dir-paths.patch
+index 91c091baa9e7..06b00b82cb96 100644
+--- a/pkgs/os-specific/linux/systemd/0014-add-rootprefix-to-lookup-dir-paths.patch
++++ b/pkgs/os-specific/linux/systemd/0014-add-rootprefix-to-lookup-dir-paths.patch
+@@ -1,4 +1,4 @@
+-From 4bd20cf0450455e2f9831b09ba91811ba3d58961 Mon Sep 17 00:00:00 2001
++From c70029539d0aec5df0c1e4203359335a3841a1e5 Mon Sep 17 00:00:00 2001
+ From: Andreas Rammhold <andreas@rammhold.de>
+ Date: Thu, 9 May 2019 11:15:22 +0200
+ Subject: [PATCH 14/18] add rootprefix to lookup dir paths
+diff --git a/pkgs/os-specific/linux/systemd/0015-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch b/pkgs/os-specific/linux/systemd/0015-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch
+index 2bc75e279282..6431b56ea3e3 100644
+--- a/pkgs/os-specific/linux/systemd/0015-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch
++++ b/pkgs/os-specific/linux/systemd/0015-systemd-shutdown-execute-scripts-in-etc-systemd-syst.patch
+@@ -1,4 +1,4 @@
+-From f23a1e00de028048a2a21d322493039cce7ee214 Mon Sep 17 00:00:00 2001
++From 98580b4aa34f3d2e7401f54d6561c5af27ea3437 Mon Sep 17 00:00:00 2001
+ From: Nikolay Amiantov <ab@fmap.me>
+ Date: Thu, 25 Jul 2019 20:45:55 +0300
+ Subject: [PATCH 15/18] systemd-shutdown: execute scripts in
+@@ -10,10 +10,10 @@ This is needed for NixOS to use such scripts as systemd directory is immutable.
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/src/shutdown/shutdown.c b/src/shutdown/shutdown.c
+-index 15e6c1799e..412bdefe74 100644
++index 523040b57c..561d91c94c 100644
+ --- a/src/shutdown/shutdown.c
+ +++ b/src/shutdown/shutdown.c
+-@@ -298,7 +298,7 @@ int main(int argc, char *argv[]) {
++@@ -299,7 +299,7 @@ int main(int argc, char *argv[]) {
+          _cleanup_free_ char *cgroup = NULL;
+          char *arguments[3], *watchdog_device;
+          int cmd, r, umount_log_level = LOG_INFO;
+diff --git a/pkgs/os-specific/linux/systemd/0016-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch b/pkgs/os-specific/linux/systemd/0016-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+index 97f63c02c380..c27d1a10d588 100644
+--- a/pkgs/os-specific/linux/systemd/0016-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
++++ b/pkgs/os-specific/linux/systemd/0016-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+@@ -1,4 +1,4 @@
+-From 758b8211e6e76524d62a2e0ffcf37dcf55e3be87 Mon Sep 17 00:00:00 2001
++From 3821e20966ee20f74986041f33c4934ad20385b2 Mon Sep 17 00:00:00 2001
+ From: Nikolay Amiantov <ab@fmap.me>
+ Date: Thu, 25 Jul 2019 20:46:58 +0300
+ Subject: [PATCH 16/18] systemd-sleep: execute scripts in
+diff --git a/pkgs/os-specific/linux/systemd/0017-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch b/pkgs/os-specific/linux/systemd/0017-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
+index 2a0bb0103f54..9fae2d5767cd 100644
+--- a/pkgs/os-specific/linux/systemd/0017-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
++++ b/pkgs/os-specific/linux/systemd/0017-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
+@@ -1,4 +1,4 @@
+-From ce9fe2249c91fdfb224eaffce63e3dbdb4a5c25d Mon Sep 17 00:00:00 2001
++From b07defe819e0f66d08563690b3a5abea5da08620 Mon Sep 17 00:00:00 2001
+ From: Florian Klink <flokli@flokli.de>
+ Date: Sat, 7 Mar 2020 22:40:27 +0100
+ Subject: [PATCH 17/18] kmod-static-nodes.service: Update ConditionFileNotEmpty
+diff --git a/pkgs/os-specific/linux/systemd/0018-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch b/pkgs/os-specific/linux/systemd/0018-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+index 08b2fa056f8b..321817dad6ff 100644
+--- a/pkgs/os-specific/linux/systemd/0018-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
++++ b/pkgs/os-specific/linux/systemd/0018-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+@@ -1,4 +1,4 @@
+-From 55b69fc1b5441e3aff8f1ab684ba8eed3718a32d Mon Sep 17 00:00:00 2001
++From 9c1ac48a7d95c09bef5a924bb5db6908596403b4 Mon Sep 17 00:00:00 2001
+ From: Florian Klink <flokli@flokli.de>
+ Date: Sun, 8 Mar 2020 01:05:54 +0100
+ Subject: [PATCH 18/18] path-util.h: add placeholder for DEFAULT_PATH_NORMAL
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 722b4db9a80a..8f8e44354702 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -31,7 +31,7 @@ let gnupg-minimal = gnupg.override {
+   bzip2 = null;
+ };
+ in stdenv.mkDerivation {
+-  version = "245.5";
++  version = "245.6";
+   pname = "systemd";
+ 
+   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+@@ -39,8 +39,8 @@ in stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "systemd";
+     repo = "systemd-stable";
+-    rev = "9a506b7e9291d997a920af9ac299e7b834368119";
+-    sha256 = "19qd92hjlsljr6x5mbw1l2vdzz5y9hy7y7g0dwgpfifb0lwkxqbr";
++    rev = "aa0cb635f1f6a4d9b50ed2cca7782f3f751be933";
++    sha256 = "191f0r1g946bsqxky00z78wygsxi9pld11y2q4374bshnpsff2ll";
+   };
+ 
+   patches = [
