@@ -1,46 +1,33 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.tsun: add typescript to NODE_PATH
-Date: Sun, 14 Jun 2020 11:50:17 +0000
-Message-ID: <90326.patch.cd9b4e02d0be@nixpkgs.nixlore.dev>
-In-Reply-To: <90326@nixpkgs.nixlore.dev>
-References: <90326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobufc: 1.3.1 -> 1.3.3
+Date: Sun, 14 Jun 2020 11:52:05 +0000
+Message-ID: <90327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90326/commits/cd9b4e02d0be7d215cb3a8bd383d52fd66b29d97
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has typescript as dependency, but it is specified as peer
-dependency which is not reflected via the nodePackages generation script
-which is using node2nix which is requiring `--include-peer-dependencies`
-to include such dependencies.
+###### Motivation for this change
 
-In order to be able to run this package stand alone, it needs to add the
-typescript module to the NODE_PATH.
+###### Things done
 
-Fix #88046
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @7c6f434c @orivej @abbradar
+
 ---
- pkgs/development/node-packages/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 2ceef0f477f2..6768c6834dc3 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -131,6 +131,14 @@ let
-       '';
-     };
- 
-+    tsun = super.tsun.overrideAttrs (oldAttrs: {
-+      buildInputs = oldAttrs.buildInputs ++ [ pkgs.makeWrapper ];
-+      postInstall = ''
-+        wrapProgram "$out/bin/tsun" \
-+        --prefix NODE_PATH : ${self.typescript}/lib/node_modules
-+      '';
-+    });
-+
-     stf = super.stf.override {
-       meta.broken = since "10";
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/90327
+base-commit: 20e62aa580c2ed83b1a1b9caf0bd8431c0ab3666
