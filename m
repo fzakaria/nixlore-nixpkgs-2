@@ -1,91 +1,39 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/systemd-boot: add test for updating
-Date: Sun, 14 Jun 2020 18:23:38 +0000
-Message-ID: <90386.patch.5cd28326dbe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/systemd-boot: fix default boot entry selection
+Date: Sun, 14 Jun 2020 18:23:39 +0000
+Message-ID: <90386.patch.42b92250b95a@nixpkgs.nixlore.dev>
 In-Reply-To: <90386@nixpkgs.nixlore.dev>
 References: <90386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90386/commits/5cd28326dbe955c4793bb79ba8a927f7454974c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90386/commits/42b92250b95a9092b7fc08dd623ec23bbffe96ce
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-boot.nix | 57 ++++++++++++++++++++++++++----------
- 1 file changed, 42 insertions(+), 15 deletions(-)
+https://github.com/systemd/systemd/commit/6cd12ebcfe459466257ea63022a32515d756e719
+changed behaviour - now the "default" entry needs to identity an entry
+with its full name, including the ".conf".
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index e911c3933616..eba4729d6de8 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -6,26 +6,53 @@
- with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
- 
--makeTest {
--  name = "systemd-boot";
--  meta.maintainers = with pkgs.stdenv.lib.maintainers; [ danielfullmer ];
--
--  machine = { pkgs, lib, ... }: {
-+let
-+  common = {
-     virtualisation.useBootLoader = true;
-     virtualisation.useEFIBoot = true;
-     boot.loader.systemd-boot.enable = true;
-   };
-+in
-+{
-+  basic = makeTest {
-+    name = "systemd-boot";
-+    meta.maintainers = with pkgs.stdenv.lib.maintainers; [ danielfullmer ];
-+
-+    machine = common;
-+
-+    testScript = ''
-+      machine.start()
-+      machine.wait_for_unit("multi-user.target")
- 
--  testScript = ''
--    machine.start()
--    machine.wait_for_unit("multi-user.target")
-+      machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
-+
-+      # Ensure we actually booted using systemd-boot
-+      # Magic number is the vendor UUID used by systemd-boot.
-+      machine.succeed(
-+          "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
-+      )
-+    '';
-+  };
- 
--    machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
-+  update = makeTest {
-+    name = "systemd-boot-update";
-+    meta.maintainers = with pkgs.stdenv.lib.maintainers; [ danielfullmer ];
- 
--    # Ensure we actually booted using systemd-boot.
--    # Magic number is the vendor UUID used by systemd-boot.
--    machine.succeed(
--        "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
--    )
--  '';
-+    machine = common;
-+
-+    testScript = ''
-+      machine.succeed("mount -o remount,rw /boot")
-+
-+      # Replace version inside sd-boot with something older. See magic[] string in systemd src/boot/efi/boot.c
-+      machine.succeed(
-+          """
-+        find /boot -iname '*.efi' -print0 | \
-+        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 001 ####/' '{}'
-+      """
-+      )
-+
-+      output = machine.succeed("/run/current-system/bin/switch-to-configuration boot")
-+      assert "updating systemd-boot from 001 to " in output
-+    '';
-+  };
- }
+Reported-In: https://github.com/NixOS/nixpkgs/issues/86422
+---
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 788b2014cedf..d8baed65c6df 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -47,9 +47,9 @@ def write_loader_conf(profile, generation):
+         if "@timeout@" != "":
+             f.write("timeout @timeout@\n")
+         if profile:
+-            f.write("default nixos-%s-generation-%d\n" % (profile, generation))
++            f.write("default nixos-%s-generation-%d.conf\n".format(profile, generation))
+         else:
+-            f.write("default nixos-generation-%d\n" % (generation))
++            f.write("default nixos-generation-%d.conf\n".format(generation))
+         if not @editor@:
+             f.write("editor 0\n");
+         f.write("console-mode @consoleMode@\n");
