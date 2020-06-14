@@ -1,28 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [haskellUpdates] Unblock stack for stackage lts-16.0
-Date: Sun, 14 Jun 2020 14:16:16 +0000
-Message-ID: <90263.rc439834385@nixpkgs.nixlore.dev>
-In-Reply-To: <90263.patch.6723c692d60b@nixpkgs.nixlore.dev>
-References: <90263@nixpkgs.nixlore.dev> <90263.patch.6723c692d60b@nixpkgs.nixlore.dev>
+Subject: Re: Package request: itch.io app
+Date: Sun, 14 Jun 2020 14:18:29 +0000
+Message-ID: <90233.c643772800@nixpkgs.nixlore.dev>
+In-Reply-To: <90233@nixpkgs.nixlore.dev>
+References: <90233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90263#discussion_r439834385
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90233#issuecomment-643772800
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1484,4 +1484,8 @@ self: super: {
->      dhall = self.dhall_1_30_0;
->    };
->  
-> +  # Stack
-> +  x509-validation = dontCheck super.x509-validation;
-> +  tls = dontCheck super.tls;
+@manveru I think that one just downloads a precompiled release from itch.io
 
-@dbaynard Thanks for taking the time to figure this out!  I know it can be tough working with nix.
+My first attempt of packaging this was by following https://nixos.org/nixpkgs/manual/#node.js and just add `itch` to `pkgs/development/node-packages/node-packages.json`. That did not work however because the app does not exist on npmjs as far as I can see.
 
-Could you add a more descriptive error message here, so that the next time someone is looking through this they can hopefully figure out why these two things have been marked `dontCheck`?  Is it because the tests for `x509-validation` and `tls` try to access the network?
-
-Once you update this comment I will merge this PR in.
+According to https://itch.io/docs/itch/developing/getting-started.html it should just be installed by a `git clone` and `npm install`. But I cannot find any documentation about what the nixpkgs approach would be for this.
