@@ -1,33 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coquelicot:_3.0.3_=E2=86=92_3.1.0?=
-Date: Sun, 14 Jun 2020 08:25:46 +0000
-Message-ID: <90291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.coquelicot:_3.0.3_=E2=86=92_3.1.0?=
+Date: Sun, 14 Jun 2020 08:25:47 +0000
+Message-ID: <90291.patch.87cee265b6a1@nixpkgs.nixlore.dev>
+In-Reply-To: <90291@nixpkgs.nixlore.dev>
+References: <90291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90291/commits/87cee265b6a15bcf78f025c3b486010989e5e18f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with Coq ≥ 8.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90291
-base-commit: cdfb8286d93a073fba893a2b187ecfcb89888092
+ pkgs/development/coq-modules/coquelicot/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+index 2eb3021ada73..e45077f89fdd 100644
+--- a/pkgs/development/coq-modules/coquelicot/default.nix
++++ b/pkgs/development/coq-modules/coquelicot/default.nix
+@@ -3,9 +3,9 @@
+ let param =
+   if stdenv.lib.versionAtLeast coq.coq-version "8.8"
+   then {
+-    version = "3.0.3";
+-    uid = "38105";
+-    sha256 = "0y52lqx1jphv6fwf0d702vzprxmfmxggnh1hy3fznxyl4isfpg4j";
++    version = "3.1.0";
++    uid = "38287";
++    sha256 = "07436wkvnq9jyf7wyhp77bpl157s3qhba1ay5xrkxdi26qdf3h14";
+   } else {
+     version = "3.0.2";
+     uid = "37523";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+   };
+ 
+   passthru = {
+-    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" "8.9" "8.10" ];
++    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" "8.9" "8.10" "8.11" "8.12" ];
+   };
+ 
+ }
