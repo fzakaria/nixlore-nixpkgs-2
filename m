@@ -1,32 +1,58 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pfstools: fix Qt environment
-Date: Sun, 14 Jun 2020 02:59:19 +0000
-Message-ID: <90276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pfstools: fix Qt environment
+Date: Sun, 14 Jun 2020 02:59:20 +0000
+Message-ID: <90276.patch.eee815842a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <90276@nixpkgs.nixlore.dev>
+References: <90276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90276/commits/eee815842a4a27f60446bab6a73db13b7cc9832a
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This package is broken on master and 20.03 (and elsewhere?). See https://github.com/NixOS/nixpkgs/issues/65399 for details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90276
-base-commit: eb62c7edc8fe007a0e2cfa408ddb74b4f6a9bbd1
+ pkgs/tools/graphics/pfstools/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix          | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/graphics/pfstools/default.nix b/pkgs/tools/graphics/pfstools/default.nix
+index 1c437a3f05cd..f570251374cf 100644
+--- a/pkgs/tools/graphics/pfstools/default.nix
++++ b/pkgs/tools/graphics/pfstools/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, darwin
++{ stdenv, mkDerivation, fetchurl, cmake, pkgconfig, darwin
+ , openexr, zlib, imagemagick, libGLU, libGL, freeglut, fftwFloat
+-, fftw, gsl, libexif, perl, opencv2, qt5, netpbm
++, fftw, gsl, libexif, perl, opencv2, qtbase, netpbm
+ }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "pfstools";
+   version = "2.1.0";
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [
+     openexr zlib imagemagick fftwFloat
+-    fftw gsl libexif perl opencv2 qt5.qtbase netpbm
++    fftw gsl libexif perl opencv2 qtbase netpbm
+   ] ++ (if stdenv.isDarwin then (with darwin.apple_sdk.frameworks; [
+     OpenGL GLUT
+   ]) else [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 062e5bc97bc1..26234e1d5822 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5951,7 +5951,7 @@ in
+ 
+   pfetch = callPackage ../tools/misc/pfetch { };
+ 
+-  pfstools = callPackage ../tools/graphics/pfstools { };
++  pfstools = libsForQt5.callPackage ../tools/graphics/pfstools { };
+ 
+   philter = callPackage ../tools/networking/philter { };
+ 
