@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shards: 0.10.0 -> 0.11.0
-Date: Sun, 14 Jun 2020 04:26:10 +0000
-Message-ID: <89863.reopened.1592108770@nixpkgs.nixlore.dev>
-In-Reply-To: <89863@nixpkgs.nixlore.dev>
-References: <89863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.25.0 -> 2.26.1
+Date: Sun, 14 Jun 2020 04:28:50 +0000
+Message-ID: <89862.reopened.1592108930@nixpkgs.nixlore.dev>
+In-Reply-To: <89862@nixpkgs.nixlore.dev>
+References: <89862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89862
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
