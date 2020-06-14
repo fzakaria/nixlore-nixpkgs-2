@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.19.4 -> 0.20.5
-Date: Sun, 14 Jun 2020 03:29:48 +0000
-Message-ID: <89841.closed.1592105388@nixpkgs.nixlore.dev>
-In-Reply-To: <89841@nixpkgs.nixlore.dev>
-References: <89841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdev-php: 5.5.1 -> 5.5.2
+Date: Sun, 14 Jun 2020 03:29:49 +0000
+Message-ID: <90008.closed.1592105389@nixpkgs.nixlore.dev>
+In-Reply-To: <90008@nixpkgs.nixlore.dev>
+References: <90008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90008
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
