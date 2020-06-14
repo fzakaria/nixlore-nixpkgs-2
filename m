@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: install example config
-Date: Sun, 14 Jun 2020 03:02:30 +0000
-Message-ID: <90278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: install example config
+Date: Sun, 14 Jun 2020 03:02:31 +0000
+Message-ID: <90278.patch.c615ba3f6a6f@nixpkgs.nixlore.dev>
+In-Reply-To: <90278@nixpkgs.nixlore.dev>
+References: <90278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90278/commits/c615ba3f6a6ff1b9c6d73d1ecd2e9fd2d9278f3a
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,20 @@ operating systems, like Arch, install it). Now it can be accessed by
 building alacritty and referring to `result/share/doc/alacritty.yml`.
 
 [1] https://logs.nix.samueldr.com/nixos/2020-06-13#3598860;
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90278
-base-commit: eb62c7edc8fe007a0e2cfa408ddb74b4f6a9bbd1
+ pkgs/applications/misc/alacritty/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 9e04a738db30..6bd35bd51eb3 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -121,6 +121,8 @@ rustPlatform.buildRustPackage rec {
+     install -dm 755 "$out/share/man/man1"
+     gzip -c extra/alacritty.man > "$out/share/man/man1/alacritty.1.gz"
+ 
++    install -Dm 644 alacritty.yml $out/share/doc/alacritty.yml
++
+     install -dm 755 "$terminfo/share/terminfo/a/"
+     tic -xe alacritty,alacritty-direct -o "$terminfo/share/terminfo" extra/alacritty.info
+     mkdir -p $out/nix-support
