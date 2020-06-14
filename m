@@ -1,55 +1,36 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] EFI improvements for qemu-vm.nix
-Date: Sun, 14 Jun 2020 04:29:17 +0000
-Message-ID: <90280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] qemu-vm: allow bootloader to set EFI vars
+Date: Sun, 14 Jun 2020 04:29:18 +0000
+Message-ID: <90280.patch.4d1482682587@nixpkgs.nixlore.dev>
+In-Reply-To: <90280@nixpkgs.nixlore.dev>
+References: <90280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/4d148268258732a216dc83327fe16073082d1063
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The most user-visible change is that this adds support for `nixos-rebuild build-vm-with-bootloader` on `aarch64-linux`.
-
-Take a look at these commits in order so they make more sense. They were unfortunately not  independently separable into multiple PRs, as the later commits depend on the earlier ones.
-
-These changes also help set the foundation for testing secure boot with systemd-boot properly: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-612722455
-
-I've done the following to test, both on `x86_64-linux` and `aarch64-linux`:
-```console
-$ nix-build ./nixos/tests/systemd-boot.nix
-```
-as well as:
-```console
-$ nix-build ./nixos -A vmWithBootLoader -I nixos-config=./test.nix
-$ ./result/bin/run-nixos-vm -nographic -serial stdio -monitor none
-```
-where `test.nix` is:
-```nix
-{
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  virtualisation.useEFIBoot = true;
-}
-```
-CC @samueldr @lheckemann @flokli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Without this, systemd-boot does not add an EFI boot entry for itself.
+The reason it worked before this fix is because it would fall back to
+the default installed \EFI\BOOT\BOOTX64.EFI
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90280
-base-commit: e218d2f13c95fca15871ef9e1697ef22e20bddb8
+ nixos/modules/virtualisation/qemu-vm.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 5a502c361808..c9061ea0608c 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -210,6 +210,10 @@ let
+           mkdir /boot
+           mount /dev/vda2 /boot
+ 
++          ${optionalString config.boot.loader.efi.canTouchEfiVariables ''
++            mount -t efivarfs efivarfs /sys/firmware/efi/efivars
++          ''}
++
+           # This is needed for GRUB 0.97, which doesn't know about virtio devices.
+           mkdir /boot/grub
+           echo '(hd0) /dev/vda' > /boot/grub/device.map
