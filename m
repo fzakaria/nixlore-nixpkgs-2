@@ -1,39 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobufc: 1.3.1 -> 1.3.3
-Date: Sun, 14 Jun 2020 11:52:06 +0000
-Message-ID: <90327.patch.929537dbebcd@nixpkgs.nixlore.dev>
-In-Reply-To: <90327@nixpkgs.nixlore.dev>
-References: <90327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sane-backends: 1.0.28 -> 1.0.30
+Date: Sun, 14 Jun 2020 11:52:55 +0000
+Message-ID: <90328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90327/commits/929537dbebcd22119847e333c3cd6dbe94754bf2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90328
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobufc/1.3.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/protobufc/1.3.nix b/pkgs/development/libraries/protobufc/1.3.nix
-index 304f9d61f397..82126727282c 100644
---- a/pkgs/development/libraries/protobufc/1.3.nix
-+++ b/pkgs/development/libraries/protobufc/1.3.nix
-@@ -1,12 +1,11 @@
- { callPackage, fetchFromGitHub, ... } @ args:
- 
--callPackage ./generic.nix (args // {
--  version = "1.3.1";
-+callPackage ./generic.nix (args // rec {
-+  version = "1.3.3";
-   src = fetchFromGitHub {
-     owner = "protobuf-c";
-     repo = "protobuf-c";
--    #rev = "v${version}";
--    rev = "9412830d0680150d429d2aa170b8d7218ab49397";
--    sha256 = "175cmaj5231iqzhf5a9sxw2y3i165chk3681m1b5mp8di927q5ai";
-+    rev = "v${version}";
-+    sha256 = "13948amsjj9xpa4yl6amlyk3ksr96bbd4ngshh2yzflwcslhg6gv";
-   };
- })
+My CanoScan LiDE 50 does not work with 1.0.28. It looks like the cause is https://gitlab.com/sane-project/backends/-/issues/136, quoting from the issue: "There has been a large refactoring in the genesys backend which could have broken the scanner in question." Updating to 1.0.30 works for me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90328
+base-commit: 20e62aa580c2ed83b1a1b9caf0bd8431c0ab3666
