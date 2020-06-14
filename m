@@ -1,154 +1,51 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php < 7.4: Fix validation of PKG_CONFIG var
+Subject: [PATCH 0/1] steam: switch to correct runtime tarball
 Date: Sun, 14 Jun 2020 07:19:09 +0000
-Message-ID: <90249.c643729432@nixpkgs.nixlore.dev>
-In-Reply-To: <90249@nixpkgs.nixlore.dev>
-References: <90249@nixpkgs.nixlore.dev>
+Message-ID: <90286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90249#issuecomment-643729432
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90286
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need add this path to `pkgs/top-level/php-packages.nix` ?
+In my previous PR (#87243) I used the wrong upstream artifact for
+the runtime. After reading the documentation in the
+ValveSoftware/steam-runtime repo, I now know that the steam-runtime
+tarball is what I actually wanted.
 
-In the build log lot of warning mesages:
-```
-...
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './Zend/acinclude.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './Zend/Zend.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/libxml/config0.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/dba/config.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/xml/config.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/tidy/config.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/date/config0.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/json/config.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/pdo_sqlite/config.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/xmlrpc/libxmlrpc/acinclude.m4'
-substituteStream(): WARNING: pattern 'test -x "$PKG_CONFIG"' doesn't match anything in file './ext/xmlrpc/libxmlrpc/xmlrpc.m4'
-...
-```
-It is possible to replace this patch? -
-```
-diff --git a/acinclude.m4 b/acinclude.m4
-index 0690ec7d..3eb8b7c9 100644
---- a/acinclude.m4
-+++ b/acinclude.m4
-@@ -2208,7 +2208,7 @@ AC_DEFUN([PHP_SETUP_ICU],[
-   fi
+I also used 'diff' to compare the various artifacts with the old runtime
+this package used before, and the steam-runtime one is certainly the
+closest.
 
-   dnl If pkg-config is found try using it
--  if test "$PHP_ICU_DIR" = "DEFAULT" && test -x "$PKG_CONFIG" && $PKG_CONFIG --exists icu-uc icu-io icu-i18n; then
-+  if test "$PHP_ICU_DIR" = "DEFAULT" && type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists icu-uc icu-io icu-i18n; then
-     if $PKG_CONFIG --atleast-version=4.0 icu-uc; then
-       found_icu=yes
-       icu_version_full=`$PKG_CONFIG --modversion icu-uc`
-@@ -2361,7 +2361,7 @@ AC_DEFUN([PHP_SETUP_OPENSSL],[
-   fi
+Most importantly, switching to the right steam-runtime package
+reportedly fixes issues for other users (fixes #90229).
 
-   dnl If pkg-config is found try using it
--  if test "$PHP_OPENSSL_DIR" = "yes" && test -x "$PKG_CONFIG" && $PKG_CONFIG --exists openssl; then
-+  if test "$PHP_OPENSSL_DIR" = "yes" && type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists openssl; then
-     if $PKG_CONFIG --atleast-version=1.0.1 openssl; then
-       found_openssl=yes
-       OPENSSL_LIBS=`$PKG_CONFIG --libs openssl`
-@@ -2596,7 +2596,7 @@ AC_DEFUN([PHP_SETUP_LIBXML], [
-     fi
+This also entirely removes the amd64/i386 split from runtime.nix because
+the upstream package bundles both together, and if that's how upstream
+wants to distribute this, it seems best to follow their lead.
 
-     dnl If pkg-config is found try using it
--    if test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libxml-2.0; then
-+    if type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libxml-2.0; then
-       if $PKG_CONFIG --atleast-version=2.6.11 libxml-2.0; then
-         found_libxml=yes
-         LIBXML_LIBS=`$PKG_CONFIG --libs libxml-2.0`
-diff --git a/ext/curl/config.m4 b/ext/curl/config.m4
-index 10055837..c13fc413 100644
---- a/ext/curl/config.m4
-+++ b/ext/curl/config.m4
-@@ -10,7 +10,7 @@ if test "$PHP_CURL" != "no"; then
-     AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
-   fi
+###### Motivation for this change
 
--  if test -x "$PKG_CONFIG"; then
-+  if type -P "$PKG_CONFIG" >/dev/null; then
-     dnl using pkg-config output
+Fixes an issue reported in #90229
 
-     AC_MSG_CHECKING(for libcurl.pc)
-diff --git a/ext/odbc/config.m4 b/ext/odbc/config.m4
-index 21fd94c8..fb77ffe5 100644
---- a/ext/odbc/config.m4
-+++ b/ext/odbc/config.m4
-@@ -395,7 +395,7 @@ PHP_ARG_WITH(iodbc,,
-     if test -z "$PKG_CONFIG"; then
-       AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
-     fi
--    if test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libiodbc ; then
-+    if type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libiodbc ; then
-       PHP_ADD_LIBRARY_WITH_PATH(iodbc, $PHP_IODBC/$PHP_LIBDIR)
-       ODBC_TYPE=iodbc
-       ODBC_INCLUDE=`$PKG_CONFIG --cflags-only-I libiodbc`
-diff --git a/ext/pdo_pgsql/config.m4 b/ext/pdo_pgsql/config.m4
-index 1b6dd0e1..2c75063d 100644
---- a/ext/pdo_pgsql/config.m4
-+++ b/ext/pdo_pgsql/config.m4
-@@ -74,7 +74,7 @@ if test "$PHP_PDO_PGSQL" != "no"; then
-     AC_MSG_RESULT([yes])
-     dnl First try to find pkg-config
-     AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
--    if test -x "$PKG_CONFIG" && $PKG_CONFIG --exists openssl; then
-+    if type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists openssl; then
-       PDO_PGSQL_CFLAGS=`$PKG_CONFIG openssl --cflags`
-     fi
-   else
-diff --git a/ext/sodium/config.m4 b/ext/sodium/config.m4
-index 9388fc21..225f7e2f 100644
---- a/ext/sodium/config.m4
-+++ b/ext/sodium/config.m4
-@@ -17,7 +17,7 @@ if test "$PHP_SODIUM" != "no"; then
-     AC_MSG_RESULT([found in $PHP_SODIUM])
+###### Things done
 
-   dnl pkg-config output
--  elif test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libsodium; then
-+  elif type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libsodium; then
-     LIBSODIUM_VERSION=`$PKG_CONFIG libsodium --modversion`
-     if $PKG_CONFIG libsodium --atleast-version=1.0.8; then
-       LIBSODIUM_CFLAGS=`$PKG_CONFIG libsodium --cflags`
-diff --git a/ext/zip/config.m4 b/ext/zip/config.m4
-index 58c78538..7f68011d 100644
---- a/ext/zip/config.m4
-+++ b/ext/zip/config.m4
-@@ -62,7 +62,7 @@ if test "$PHP_ZIP" != "no"; then
-       LIBZIP_LIBDIR="$PHP_LIBZIP/$PHP_LIBDIR"
-       AC_MSG_RESULT(from option: found in $PHP_LIBZIP)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--    elif test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libzip; then
-+    elif type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libzip; then
-       if $PKG_CONFIG libzip --atleast-version 0.11; then
-         LIBZIP_CFLAGS=`$PKG_CONFIG libzip --cflags`
-         LIBZIP_LIBDIR=`$PKG_CONFIG libzip --variable=libdir`
-diff --git a/sapi/fpm/config.m4 b/sapi/fpm/config.m4
-index 4cf4ba49..864c707d 100644
---- a/sapi/fpm/config.m4
-+++ b/sapi/fpm/config.m4
-@@ -593,7 +593,7 @@ if test "$PHP_FPM" != "no"; then
-     unset SYSTEMD_LIBS
-     unset SYSTEMD_INCS
+cc @hrdinka since you helped with the last PR. Apologies for my mistake here :sweat_smile:
 
--    if test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libsystemd; then
-+    if type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libsystemd; then
-       dnl systemd version >= 209 provides libsystemd
-       AC_MSG_CHECKING([for libsystemd])
-       SYSTEMD_LIBS=`$PKG_CONFIG --libs libsystemd`
-@@ -601,7 +601,7 @@ if test "$PHP_FPM" != "no"; then
-       SYSTEMD_VERS=`$PKG_CONFIG --modversion libsystemd`
-       AC_MSG_RESULT([version $SYSTEMD_VERS])
-
--    elif test -x "$PKG_CONFIG" && $PKG_CONFIG --exists libsystemd-daemon; then
-+    elif type -P "$PKG_CONFIG" >/dev/null && $PKG_CONFIG --exists libsystemd-daemon; then
-       dnl systemd version < 209 provides libsystemd-daemon
-       AC_MSG_CHECKING([for libsystemd-daemon])
-       SYSTEMD_LIBS=`$PKG_CONFIG --libs libsystemd-daemon`
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90286
+base-commit: a9b1845d608e49b7c2f0a55e14b6bb5bce4b8677
