@@ -1,15 +1,27 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean: 3.15.0 -> 3.16.2
-Date: Sun, 14 Jun 2020 19:54:33 +0000
-Message-ID: <90397.merged.1592164473@nixpkgs.nixlore.dev>
-In-Reply-To: <90397@nixpkgs.nixlore.dev>
-References: <90397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.js_of_ocaml_2: remove at 2.7 & 2.8.4
+Date: Sun, 14 Jun 2020 19:56:42 +0000
+Message-ID: <90133.rc439862487@nixpkgs.nixlore.dev>
+In-Reply-To: <90133.rc439496603@nixpkgs.nixlore.dev>
+References: <90133@nixpkgs.nixlore.dev> <90133.rc439496603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90397
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90133#discussion_r439862487
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a2ac6d8e260b6c52e9c7109f24ee1be08de3d91.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -401,15 +401,7 @@ let
+> [...]
+> -    then callPackage ../development/tools/ocaml/js_of_ocaml/3.0.nix { }
+> -    else js_of_ocaml_2;
+> -
+> -    js_of_ocaml_2 = callPackage ../development/tools/ocaml/js_of_ocaml {
+> -      base64 = base64_2;
+> -      lwt = lwt2;
+> -    };
+> +    js_of_ocaml = callPackage ../development/tools/ocaml/js_of_ocaml/3.0.nix { };
+
+You’re right. This change belongs to this PR. Thanks.
