@@ -1,82 +1,60 @@
 From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] qemu-vm: split EFI NVRAM into CODE and VARS
-Date: Sun, 14 Jun 2020 04:29:21 +0000
-Message-ID: <90280.patch.d7e3312ab12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] qemu-vm: add EFI support for aarch64
+Date: Sun, 14 Jun 2020 04:29:22 +0000
+Message-ID: <90280.patch.fec163d21ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <90280@nixpkgs.nixlore.dev>
 References: <90280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/d7e3312ab12e54757bc939c210f6be31634829f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280/commits/fec163d21ca7b8ff5369428037406f23d9a19bdb
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 26 +++++++++++++++---------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index c9061ea0608c..c896dfb590f9 100644
+index c896dfb590f9..757952f20293 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -99,6 +99,10 @@ let
+@@ -81,6 +81,7 @@ let
+ 
+   drivesCmdLine = drives: concatStringsSep " " (imap1 driveCmdline drives);
+ 
++
+   # Creates a device name from a 1-based a numerical index, e.g.
+   # * `driveDeviceName 1` -> `/dev/vda`
+   # * `driveDeviceName 2` -> `/dev/vdb`
+@@ -99,7 +100,10 @@ let
    addDeviceNames =
      imap1 (idx: drive: drive // { device = driveDeviceName idx; });
  
-+  efiPrefix = "${pkgs.OVMF.fd}/FV/OVMF";
-+  efiFirmware = "${efiPrefix}_CODE.fd";
-+  efiVars = "${efiPrefix}_VARS.fd";
-+
-   # Shell script to start the VM.
-   startVM =
-     ''
-@@ -125,9 +129,9 @@ let
-         ${qemu}/bin/qemu-img create -f qcow2 -b ${bootDisk}/disk.img $TMPDIR/disk.img || exit 1
+-  efiPrefix = "${pkgs.OVMF.fd}/FV/OVMF";
++  efiPrefix =
++    if (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) then "${pkgs.OVMF.fd}/FV/OVMF"
++    else if pkgs.stdenv.isAarch64 then "${pkgs.OVMF.fd}/FV/AAVMF"
++    else throw "No EFI firmware available for platform";
+   efiFirmware = "${efiPrefix}_CODE.fd";
+   efiVars = "${efiPrefix}_VARS.fd";
  
-         ${if cfg.useEFIBoot then ''
--          # VM needs a writable flash BIOS.
--          cp ${bootDisk}/bios.bin $TMPDIR || exit 1
--          chmod 0644 $TMPDIR/bios.bin || exit 1
-+          # VM needs writable EFI vars
-+          cp ${bootDisk}/EFI_VARS.fd $TMPDIR || exit 1
-+          chmod 0644 $TMPDIR/EFI_VARS.fd || exit 1
-         '' else ''
-         ''}
-       '' else ''
-@@ -172,18 +176,19 @@ let
+@@ -176,7 +180,7 @@ let
              ''
                mkdir $out
                diskImage=$out/disk.img
--              bootFlash=$out/bios.bin
-               ${qemu}/bin/qemu-img create -f qcow2 $diskImage "40M"
+-              ${qemu}/bin/qemu-img create -f qcow2 $diskImage "40M"
++              ${qemu}/bin/qemu-img create -f qcow2 $diskImage "60M"
                ${if cfg.useEFIBoot then ''
--                cp ${pkgs.OVMF-CSM.fd}/FV/OVMF.fd $bootFlash
--                chmod 0644 $bootFlash
-+                efiVars=$out/EFI_VARS.fd
-+                cp ${efiVars} $efiVars
-+                chmod 0644 $efiVars
-               '' else ''
-               ''}
-             '';
-           buildInputs = [ pkgs.utillinux ];
--          QEMU_OPTS = if cfg.useEFIBoot
--                      then "-pflash $out/bios.bin -nographic -serial pty"
--                      else "-nographic -serial pty";
-+          QEMU_OPTS = "-nographic -serial stdio -monitor none"
-+                      + lib.optionalString cfg.useEFIBoot (
-+                        " -drive if=pflash,format=raw,unit=0,readonly=on,file=${efiFirmware}"
-+                      + " -drive if=pflash,format=raw,unit=1,file=$efiVars");
+                 efiVars=$out/EFI_VARS.fd
+                 cp ${efiVars} $efiVars
+@@ -191,7 +195,7 @@ let
+                       + " -drive if=pflash,format=raw,unit=1,file=$efiVars");
          }
          ''
-           # Create a /boot EFI partition with 40M and arbitrary but fixed GUIDs for reproducibility
-@@ -560,7 +565,8 @@ in
-         ''-append "$(cat ${config.system.build.toplevel}/kernel-params) init=${config.system.build.toplevel}/init regInfo=${regInfo}/registration ${consoles} $QEMU_KERNEL_PARAMS"''
-       ])
-       (mkIf cfg.useEFIBoot [
--        "-pflash $TMPDIR/bios.bin"
-+        "-drive if=pflash,format=raw,unit=0,readonly,file=${efiFirmware}"
-+        "-drive if=pflash,format=raw,unit=1,file=$TMPDIR/EFI_VARS.fd"
-       ])
-       (mkIf (cfg.bios != null) [
-         "-bios ${cfg.bios}/bios.bin"
+-          # Create a /boot EFI partition with 40M and arbitrary but fixed GUIDs for reproducibility
++          # Create a /boot EFI partition with 60M and arbitrary but fixed GUIDs for reproducibility
+           ${pkgs.gptfdisk}/bin/sgdisk \
+             --set-alignment=1 --new=1:34:2047 --change-name=1:BIOSBootPartition --typecode=1:ef02 \
+             --set-alignment=512 --largest-new=2 --change-name=2:EFISystem --typecode=2:ef00 \
