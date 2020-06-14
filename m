@@ -1,40 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.11.0 -> 0.12.0
-Date: Sun, 14 Jun 2020 14:54:27 +0000
-Message-ID: <90356.patch.a9135d5fa7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <90356@nixpkgs.nixlore.dev>
-References: <90356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.croniter: fix build
+Date: Sun, 14 Jun 2020 14:54:29 +0000
+Message-ID: <90357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90356/commits/a9135d5fa7dc2d2da752da39fbe41928f9e0220d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90357
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Has new dependencies after update:
+https://github.com/taichino/croniter/blob/master/requirements/base.txt
+https://github.com/taichino/croniter/blob/master/requirements/test.txt
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index a52088ed231d..7ecfb559dcc7 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -4,7 +4,7 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "flannel";
--  version = "0.11.0";
-+  version = "0.12.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/coreos/flannel";
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "coreos";
-     repo = "flannel";
--    sha256 = "0akxlrrsm2w51g0qd7dnsdy0hdajx98sdhxw4iknjr2kn7j3gph9";
-+    sha256 = "04g7rzgyi3xs3sf5p1a9dmd08crdrz6y1b02ziv3444qk40jyswd";
-   };
- 
-   meta = {
+CC @fridh @jonringer
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90357
+base-commit: ff5f77688612a46bddcba990a3e3d8dc7e257c81
