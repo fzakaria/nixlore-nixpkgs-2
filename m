@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please, update `nixos-unstable` channel, if it is possible - more frequently, so contributors can test and contribute
-Date: Sun, 14 Jun 2020 22:28:36 +0000
-Message-ID: <90384.c643830526@nixpkgs.nixlore.dev>
-In-Reply-To: <90384@nixpkgs.nixlore.dev>
-References: <90384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
+Date: Sun, 14 Jun 2020 22:32:16 +0000
+Message-ID: <90254.c643830871@nixpkgs.nixlore.dev>
+In-Reply-To: <90254@nixpkgs.nixlore.dev>
+References: <90254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90384#issuecomment-643830526
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90254#issuecomment-643830871
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-status.nixos.org is broken, channels are being updated: https://channels.nixos.org/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/191
