@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterircd: 0.18.2 -> 0.19.4
-Date: Sun, 14 Jun 2020 21:31:49 +0000
-Message-ID: <90406.patch.e5e75d96c93a@nixpkgs.nixlore.dev>
-In-Reply-To: <90406@nixpkgs.nixlore.dev>
-References: <90406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bbswitch: fix build with Linux kernel version >= 5.6.0
+Date: Sun, 14 Jun 2020 21:54:05 +0000
+Message-ID: <90407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90406/commits/e5e75d96c93ae47edd6ee7c0c5b8561bb83957a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90407
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/matterircd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/servers/mattermost/matterircd.nix b/pkgs/servers/mattermost/matterircd.nix
-index bb6d1584a670..d644e985db5a 100644
---- a/pkgs/servers/mattermost/matterircd.nix
-+++ b/pkgs/servers/mattermost/matterircd.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "matterircd";
--  version = "0.18.2";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
-     rev = "v${version}";
--    sha256 = "0g57g91v7208yynf758k9v73jdhz4fbc1v23p97rzrl97aq0rd5r";
-+    sha256 = "1kwyk6gy4d4v2rzyr7vwvi8vm69rz1hdn0gkpan2kh1p63z77gbv";
-   };
- 
-   goPackagePath = "github.com/42wim/matterircd";
+Same issue as described here also happens in `20.03`: https://github.com/NixOS/nixpkgs/issues/85564
+
+Cherry-pick commit 00222db to `release-20.03`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90407
+base-commit: db31e48c5c8d99dcaf4e5883a96181f6ac4ad6f6
