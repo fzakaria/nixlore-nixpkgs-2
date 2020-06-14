@@ -1,17 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
-Date: Sun, 14 Jun 2020 22:07:28 +0000
-Message-ID: <90254.r430255028@nixpkgs.nixlore.dev>
-In-Reply-To: <90254@nixpkgs.nixlore.dev>
-References: <90254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: Add description attribute from GitHub metadata.
+Date: Sun, 14 Jun 2020 22:23:38 +0000
+Message-ID: <90257.c643830061@nixpkgs.nixlore.dev>
+In-Reply-To: <90257@nixpkgs.nixlore.dev>
+References: <90257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90254#pullrequestreview-430255028
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90257#issuecomment-643830061
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We probably need to switch at some point, but I think currently at least without any parallelism the update still works right?
 
-Reviewed-by: wucke13 <wucke13@users.noreply.github.com>
+Being able to use the oauth token would be much nicer, but I do think it would decrease the amount of people willing to do an update.
