@@ -1,19 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php --ini has unexpected output when built with xml extension
-Date: Sun, 14 Jun 2020 10:03:32 +0000
-Message-ID: <89913.c643744978@nixpkgs.nixlore.dev>
-In-Reply-To: <89913@nixpkgs.nixlore.dev>
-References: <89913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set SOURCE_DATE_EPOCH to a value python supports
+Date: Sun, 14 Jun 2020 10:20:23 +0000
+Message-ID: <89794.c643746797@nixpkgs.nixlore.dev>
+In-Reply-To: <89794@nixpkgs.nixlore.dev>
+References: <89794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89913#issuecomment-643744978
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89794#issuecomment-643746797
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have two problems to compile without XML:
-- pearSupport requires XML
-
-And even if we were to ditch pearSupport by default (who uses that?), we ran into:
-- It seems like mysql, but worse, needs patching, and not sure how much or little patching.
+I agree with @Mic92. The python issue is a major annoyance with a non-trivial fix. We can work around it with little to no cost. The fix isn't perfect, but strictly better than the status quo.
