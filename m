@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.libobjc: 1.9 -> 2.0
-Date: Sun, 14 Jun 2020 04:07:40 +0000
-Message-ID: <90017.reopened.1592107660@nixpkgs.nixlore.dev>
-In-Reply-To: <90017@nixpkgs.nixlore.dev>
-References: <90017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsolv: 0.7.13 -> 0.7.14
+Date: Sun, 14 Jun 2020 04:08:38 +0000
+Message-ID: <90024.reopened.1592107718@nixpkgs.nixlore.dev>
+In-Reply-To: <90024@nixpkgs.nixlore.dev>
+References: <90024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90024
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
