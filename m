@@ -1,27 +1,21 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Mon, 15 Jun 2020 15:24:39 +0000
-Message-ID: <90245.rc440257353@nixpkgs.nixlore.dev>
-In-Reply-To: <90245.rc440244043@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev> <90245.rc440244043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ejabberd: 20.03 -> 20.04
+Date: Mon, 15 Jun 2020 15:24:48 +0000
+Message-ID: <90462.c644202504@nixpkgs.nixlore.dev>
+In-Reply-To: <90462@nixpkgs.nixlore.dev>
+References: <90462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#discussion_r440257353
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90462#issuecomment-644202504
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/alegreya-sans/default.nix b/pkgs/data/fonts/alegreya-sans/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  '';
-> +
-> +  sha256 = "07yi9viil2k4hrw18525cc9apcz9ynk1vsinc5n7snwnky2mj97y";
-> +
-> +  meta = with lib; {
-> +    description = "Humanist sans serif family with a calligraphic feeling";
-> +    longDescription = ''
-> +      Alegreya Sans is a humanist sans serif family with a calligraphic feeling that conveys a dynamic and varied rhythm, This gives a pleasant feeling to readers of long texts.
+Thank you for your feedback and for pointing me to the failing test (for any onlookers, [here is the log of the failing test](https://hydra.nixos.org/build/122152627/nixlog/21)). :-) I had a quick look. The test looks reasonable enough and I cannot really fathom why it should fail.
 
-I'm not sure the longDescriptions are particularly informative to be honest. I suspect the original author was mainly trying to use more characters to show off their font rather than inform the reader. I can't comment on the rendering, as I'm not even sure where they are used (`nix search` doesn't seem to return them in any of its output formats).
+Perhaps it's just because ejabberd is too slow to create the `.erlang.cookie` file? If so, we should give it some more slack by adding directly after [line 253 of the test](https://github.com/NixOS/nixpkgs/blob/76605b21272f6bcc45a8d90009163c6f899024eb/nixos/tests/xmpp/ejabberd.nix#L253) the following instruction:
+
+    server.sleep(15)
+
+Unfortunately I cannot test this proposal, as I don't have access to any machine on which the flavor of qemu used by the test suite works.
