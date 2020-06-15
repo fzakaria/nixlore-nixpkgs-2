@@ -1,33 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.async=5Funix:_0.13.0_=E2=86=92_0.13.1?=
-Date: Mon, 15 Jun 2020 15:57:41 +0000
-Message-ID: <90507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.async=5Funix:_0.13.0_=E2=86=92_0.13.1?=
+Date: Mon, 15 Jun 2020 15:57:42 +0000
+Message-ID: <90507.patch.16c97ba70297@nixpkgs.nixlore.dev>
+In-Reply-To: <90507@nixpkgs.nixlore.dev>
+References: <90507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90507/commits/16c97ba70297ae74b46d3c03ec646891f8d32cf1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90507
-base-commit: af3c1000a4c519348a527a07497646c915a01857
+ pkgs/development/ocaml-modules/janestreet/0.13.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.13.nix b/pkgs/development/ocaml-modules/janestreet/0.13.nix
+index 4682a744d6f5..d16ceefd04cc 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.13.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.13.nix
+@@ -357,7 +357,8 @@ rec {
+ 
+   async_unix = janePackage {
+     pname = "async_unix";
+-    hash = "0n3jz3qjlphyhkqgnbjbwf2fqxaksws82dx1mk4m4wnw3275gdi5";
++    version = "0.13.1";
++    hash = "1sb8grbj4bv6ih3yfdihxhn5c9rqczr56b5bhl85wy2mi92m17xv";
+     meta.description = "Monadic concurrency library";
+     propagatedBuildInputs = [ async_kernel core ];
+   };
