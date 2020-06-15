@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardware/u2f: remove module
-Date: Mon, 15 Jun 2020 15:53:47 +0000
-Message-ID: <90343.merged.1592236427@nixpkgs.nixlore.dev>
-In-Reply-To: <90343@nixpkgs.nixlore.dev>
-References: <90343@nixpkgs.nixlore.dev>
+Subject: Re: Please, update `nixos-unstable` channel, if it is possible - more frequently, so contributors can test and contribute
+Date: Mon, 15 Jun 2020 15:54:21 +0000
+Message-ID: <90384.closed.1592236461@nixpkgs.nixlore.dev>
+In-Reply-To: <90384@nixpkgs.nixlore.dev>
+References: <90384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90343
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90384
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3c1000a4c519348a527a07497646c915a01857.
+Closed.
