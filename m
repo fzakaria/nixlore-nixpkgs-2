@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycurl: Exclude another flaky test
-Date: Mon, 15 Jun 2020 22:53:21 +0000
-Message-ID: <89544.c644430277@nixpkgs.nixlore.dev>
-In-Reply-To: <89544@nixpkgs.nixlore.dev>
-References: <89544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: install literate files
+Date: Mon, 15 Jun 2020 23:30:43 +0000
+Message-ID: <89245.c644443177@nixpkgs.nixlore.dev>
+In-Reply-To: <89245@nixpkgs.nixlore.dev>
+References: <89245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89544#issuecomment-644430277
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89245#issuecomment-644443177
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.03 backport PR: #90543
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/169
