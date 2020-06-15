@@ -1,109 +1,67 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python.pkgs.blaze: remove
-Date: Mon, 15 Jun 2020 06:31:58 +0000
-Message-ID: <90447.patch.d43a33333d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python.pkgs.cppy: init at 1.1.0
+Date: Mon, 15 Jun 2020 06:31:59 +0000
+Message-ID: <90447.patch.936b2b8782e4@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/d43a33333d216a5c8da7646373088c68fa11909e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/936b2b8782e43f6a1c6e7dc802127129a8379aa7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-broken and unmaintained upstream
 ---
- .../python-modules/blaze/default.nix          | 69 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 71 deletions(-)
- delete mode 100644 pkgs/development/python-modules/blaze/default.nix
+ .../python-modules/cppy/default.nix           | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cppy/default.nix
 
-diff --git a/pkgs/development/python-modules/blaze/default.nix b/pkgs/development/python-modules/blaze/default.nix
-deleted file mode 100644
-index cff84775aecb..000000000000
---- a/pkgs/development/python-modules/blaze/default.nix
-+++ /dev/null
-@@ -1,69 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pytest
--, contextlib2
--, cytoolz
--, dask
--, datashape
--, flask
--, flask-cors
--, h5py
--, multipledispatch
--, numba
--, numpy
--, pandas
--, psutil
--, pymongo
--, pyyaml
--, requests
--, sqlalchemy
--, tables
--, toolz
--}:
--
--buildPythonPackage rec {
--  pname = "blaze";
--  version = "0.11.3";
--
--  src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
--    rev = version;
--    sha256 = "0w916k125058p40cf7i090f75pgv3cqdb8vwjzqhb9r482fa6717";
--  };
--
--  checkInputs = [ pytest ];
--  propagatedBuildInputs = [
--    contextlib2
--    cytoolz
--    dask
--    datashape
--    flask
--    flask-cors
--    h5py
--    multipledispatch
--    numba
--    numpy
--    pandas
--    psutil
--    pymongo
--    pyyaml
--    requests
--    sqlalchemy
--    tables
--    toolz
--  ];
--
--  checkPhase = ''
--    rm pytest.ini # Not interested in coverage
--    py.test blaze/tests
--  '';
--
--  meta = {
--    homepage = "https://github.com/ContinuumIO/blaze";
--    description = "Allows Python users a familiar interface to query data living in other data storage systems";
--    license = lib.licenses.bsdOriginal;
--    maintainers = with lib.maintainers; [ fridh ];
--  };
--}
+diff --git a/pkgs/development/python-modules/cppy/default.nix b/pkgs/development/python-modules/cppy/default.nix
+new file mode 100644
+index 000000000000..c6477c155332
+--- /dev/null
++++ b/pkgs/development/python-modules/cppy/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "cppy";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "4eda6f1952054a270f32dc11df7c5e24b259a09fddf7bfaa5f33df9fb4a29642";
++  };
++
++  # Headers-only library, no tests
++  doCheck = false;
++
++  # Not supported
++  disabled = !isPy3k;
++
++  meta = {
++    description = "C++ headers for C extension development";
++    homepage = "https://github.com/nucleic/cppy";
++    license = lib.licenses.bsd3;
++  };
++}
+\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ed5ef465710..d8852e04ebfa 100644
+index d8852e04ebfa..8617f13be49d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2100,8 +2100,6 @@ in {
+@@ -2323,6 +2323,8 @@ in {
  
-   bitstring = callPackage ../development/python-modules/bitstring { };
+   cytoolz = callPackage ../development/python-modules/cytoolz { };
  
--  blaze = callPackage ../development/python-modules/blaze { };
--
-   html5-parser = callPackage ../development/python-modules/html5-parser {
-     inherit (pkgs) pkgconfig;
-   };
++  cppy = callPackage ../development/python-modules/cppy { };
++
+   cryptacular = callPackage ../development/python-modules/cryptacular { };
+ 
+   cryptography = callPackage ../development/python-modules/cryptography { };
