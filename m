@@ -1,46 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python.pkgs.gevent: fix build
-Date: Mon, 15 Jun 2020 06:32:15 +0000
-Message-ID: <90447.patch.1bb2cf2bb1f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python.pkgs.pytest-xprocess: fix
+Date: Mon, 15 Jun 2020 06:32:16 +0000
+Message-ID: <90447.patch.93db78ddfd3c@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/1bb2cf2bb1f13ffa0c2d81a4094108de5650a64c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/93db78ddfd3c20fe097dd2f70c33b9acb0d7b5a3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gevent/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytest-xprocess/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index 4140b0893e04..4eb5c7cdbb9f 100644
---- a/pkgs/development/python-modules/gevent/default.nix
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -1,8 +1,11 @@
--{ stdenv, fetchPypi, buildPythonPackage, isPyPy, python, libev, greenlet }:
-+{ stdenv, fetchPypi, buildPythonPackage, isPyPy, python, libev, greenlet
-+, zope_interface
-+}:
+diff --git a/pkgs/development/python-modules/pytest-xprocess/default.nix b/pkgs/development/python-modules/pytest-xprocess/default.nix
+index c6b9557fc57f..8548dba8d8c0 100644
+--- a/pkgs/development/python-modules/pytest-xprocess/default.nix
++++ b/pkgs/development/python-modules/pytest-xprocess/default.nix
+@@ -1,6 +1,7 @@
+ { lib, buildPythonPackage, fetchPypi
+ , psutil
+ , pytest
++, setuptools_scm
+ }:
  
  buildPythonPackage rec {
-   pname = "gevent";
-   version = "20.5.2";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -10,7 +13,9 @@ buildPythonPackage rec {
+@@ -12,6 +13,7 @@ buildPythonPackage rec {
+     sha256 = "779aeca517cd9c996d1544bdc510cb3cff40c48136d94bbce6148e27f30a93ff";
    };
  
-   buildInputs = [ libev ];
--  propagatedBuildInputs = stdenv.lib.optionals (!isPyPy) [ greenlet ];
-+  propagatedBuildInputs = [
-+    zope_interface
-+  ] ++ stdenv.lib.optionals (!isPyPy) [ greenlet ];
++  nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ psutil pytest ];
  
-   checkPhase = ''
-     cd greentest
+   # Remove test QoL package from install_requires
