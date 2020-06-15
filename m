@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asunder: 2.9.5 -> 2.9.6
-Date: Mon, 15 Jun 2020 12:49:23 +0000
-Message-ID: <90479.patch.955bef45acc3@nixpkgs.nixlore.dev>
-In-Reply-To: <90479@nixpkgs.nixlore.dev>
-References: <90479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 1.10.1 -> 1.11.0
+Date: Mon, 15 Jun 2020 12:49:50 +0000
+Message-ID: <90429.merged.1592225390@nixpkgs.nixlore.dev>
+In-Reply-To: <90429@nixpkgs.nixlore.dev>
+References: <90429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90479/commits/955bef45acc37643f23272432aec6bd057098f7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90429
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/asunder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/asunder/default.nix b/pkgs/applications/audio/asunder/default.nix
-index 7d90ac36f366..998535a8eb0b 100644
---- a/pkgs/applications/audio/asunder/default.nix
-+++ b/pkgs/applications/audio/asunder/default.nix
-@@ -12,11 +12,11 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "2.9.5";
-+  version = "2.9.6";
-   pname = "asunder";
-   src = fetchurl {
-     url = "http://littlesvr.ca/asunder/releases/${pname}-${version}.tar.bz2";
--    sha256 = "069x6az2r3wlb2hd07iz0hxpxwknw7s9h7pyhnkmzv1pw9ci3kk4";
-+    sha256 = "1ycnd82lh7qy1pcbngd4b41s16j9hnm2kyfrncg4cwr3bfk7yg7a";
-   };
- 
-   nativeBuildInputs = [ intltool makeWrapper pkgconfig ];
+Merged into master as 4e224086c25615baf03ba44db460314f8c9a4194.
