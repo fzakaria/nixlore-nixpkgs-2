@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: structlog: 19.2.0 -> 20.1.0
-Date: Mon, 15 Jun 2020 06:30:46 +0000
-Message-ID: <90447.patch.48c7101f600b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: supervisor: 4.1.0 -> 4.2.0
+Date: Mon, 15 Jun 2020 06:30:47 +0000
+Message-ID: <90447.patch.6e028919aa48@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/48c7101f600b277d4fff9129c04791b3f2293475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/6e028919aa481c7d79995cc206798db954faeb2c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/structlog/default.nix | 4 ++--
+ pkgs/development/python-modules/supervisor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
-index 2156c7f28021..89b37bc8cf3a 100644
---- a/pkgs/development/python-modules/structlog/default.nix
-+++ b/pkgs/development/python-modules/structlog/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index 93dc91b4d10a..343aaddfbb5d 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "structlog";
--  version = "19.2.0";
-+  version = "20.1.0";
+   pname = "supervisor";
+-  version = "4.1.0";
++  version = "4.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4287058cf4ce1a59bc5dea290d6386d37f29a37529c9a51cdf7387e51710152b";
-+    sha256 = "7a48375db6274ed1d0ae6123c486472aa1d0890b08d314d2b016f3aa7f35990b";
+-    sha256 = "2dc86fe0476e945e61483d614ceb2cf4f93b95282eb243bdf792621994360383";
++    sha256 = "64082ebedf6d36ff409ab2878f1aad5c9035f916c5f15a9a1ec7dffc6dfbbed8";
    };
  
-   checkInputs = [ pytest pretend freezegun simplejson twisted ]
+   # wants to write to /tmp/foo which is likely already owned by another
