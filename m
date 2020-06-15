@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python: tasklib: 1.3.0 -> 2.1.1
-Date: Mon, 15 Jun 2020 06:30:49 +0000
-Message-ID: <90447.patch.0839dece4f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python: tbm-utils: 2.5.1 -> 2.6.0
+Date: Mon, 15 Jun 2020 06:30:50 +0000
+Message-ID: <90447.patch.039f1daa9fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/0839dece4f99586138a702f08c66661e3b30b953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/039f1daa9fd39a6d6d817ad80389477f3f506f0d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tasklib/default.nix | 4 ++--
+ pkgs/development/python-modules/tbm-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
-index 9e37df17bf29..a49ba37e91a4 100644
---- a/pkgs/development/python-modules/tasklib/default.nix
-+++ b/pkgs/development/python-modules/tasklib/default.nix
-@@ -8,11 +8,11 @@ wsl_stub = writeShellScriptBin "wsl" "true";
+diff --git a/pkgs/development/python-modules/tbm-utils/default.nix b/pkgs/development/python-modules/tbm-utils/default.nix
+index f3199f7e5d11..bb3cd9462068 100644
+--- a/pkgs/development/python-modules/tbm-utils/default.nix
++++ b/pkgs/development/python-modules/tbm-utils/default.nix
+@@ -10,12 +10,12 @@
  
- in buildPythonPackage rec {
-   pname = "tasklib";
--  version = "1.3.0";
-+  version = "2.1.1";
+ buildPythonPackage rec {
+   pname = "tbm-utils";
+-  version = "2.5.1";
++  version = "2.6.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "19yra86g3wz2xgk22dnrjjh3gla969vb8jrps5rf0cdmsm9qqisv";
-+    sha256 = "e2cfe5073b9d30c564e6c547fdb0f45eb66da5d4d138c20fb87d549315892f2c";
+-    sha256 = "5909852f8ce350631cdaaecaf0aee45569148d22bd429360a1c92a203ba5706b";
++    sha256 = "235748cceeb22c042e32d2fdfd4d710021bac9b938c4f2c35e1fce1cfd58f7ec";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ attrs pendulum pprintpp wrapt ];
