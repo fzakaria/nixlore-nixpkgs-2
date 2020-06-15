@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.cinnamon-menus: 4.4.0 -> 4.6.0
-Date: Mon, 15 Jun 2020 16:56:58 +0000
-Message-ID: <90517.patch.e7dc2dc1d20f@nixpkgs.nixlore.dev>
-In-Reply-To: <90517@nixpkgs.nixlore.dev>
-References: <90517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: recompile bytecode for reproducibility
+Date: Mon, 15 Jun 2020 17:00:48 +0000
+Message-ID: <90208.c644254484@nixpkgs.nixlore.dev>
+In-Reply-To: <90208@nixpkgs.nixlore.dev>
+References: <90208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90517/commits/e7dc2dc1d20f4fa674bed2ffc0f2f68cb4f55e5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90208#issuecomment-644254484
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/cinnamon-menus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-index 47242cdf38a5..972cc7350a43 100644
---- a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cinnamon-menus";
--  version = "4.4.0";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "0q4qj28swi2y93fj7pfil68l2cf9gmhbk6jmr8d70l54xf7sigsh";
-+    sha256 = "00jzb3fd96ydi15lrnwnjai12wvka5zlandn9xc61s8iim48lplq";
-   };
- 
-   buildInputs = [
+@adisbladis @davhau you may want to pass `dontUsePythonRecompileBytecode = true;` in `poetry2nix` and `mach-nix`. I don't expect trouble with Python 3 but there are already some Python 2 regressions. Depending on how many there are it may be disabled altogether for Python 2.
