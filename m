@@ -1,38 +1,24 @@
-From: "fomichevmi" <59839128+fomichevmi@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremor: fix src link
-Date: Mon, 15 Jun 2020 10:47:43 +0000
-Message-ID: <90464.patch.5399b4f9b492@nixpkgs.nixlore.dev>
-In-Reply-To: <90464@nixpkgs.nixlore.dev>
-References: <90464@nixpkgs.nixlore.dev>
+Subject: Re: Firefox start crashes in sway while checking if it's default browser or not.
+Date: Mon, 15 Jun 2020 10:48:36 +0000
+Message-ID: <90436.c644054048@nixpkgs.nixlore.dev>
+In-Reply-To: <90436@nixpkgs.nixlore.dev>
+References: <90436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90464/commits/5399b4f9b4929bc2d26c74ff4c3ee7b79e9db144
-X-GitHub-Login: fomichevmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90436#issuecomment-644054048
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tremor/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> Starting Firefox with "Always check if Firefox is your default browser" checked in preferences crashes it possibly only in sway as I haven't tried with other environments.
 
-diff --git a/pkgs/development/libraries/tremor/default.nix b/pkgs/development/libraries/tremor/default.nix
-index c2cb8a836bfa..722094f859c5 100644
---- a/pkgs/development/libraries/tremor/default.nix
-+++ b/pkgs/development/libraries/tremor/default.nix
-@@ -1,10 +1,12 @@
--{ stdenv, fetchgit, autoreconfHook, pkgconfig, libogg }:
-+{ stdenv, fetchFromGitLab, autoreconfHook, pkgconfig, libogg }:
- 
- stdenv.mkDerivation {
-   name = "tremor-unstable-2018-03-16";
- 
--  src = fetchgit {
--    url = "https://git.xiph.org/tremor.git";
-+  src = fetchFromGitLab {
-+    owner = "xiph";
-+    repo = "tremor";
-+    domain = "gitlab.xiph.org";
-     rev = "562307a4a7082e24553f3d2c55dab397a17c4b4f";
-     sha256 = "0m07gq4zfgigsiz8b518xyb19v7qqp76qmp7lb262825vkqzl3zq";
-   };
+We'd need some more details on why it crashes. AFAIK the Wayland support in Firefox is still considered experimental, so this might be an upstream bug in Firefox.
+
+E.g. the Sway developers suggest the following ([ISSUE_TEMPLATE.md](https://github.com/swaywm/sway/blob/master/ISSUE_TEMPLATE.md)):
+> Additionally, problems with Firefox are almost certainly Firefox bugs, not sway bugs. Start by submitting your issue to the Firefox Bugzilla and come back here only after they confirm otherwise.
+
+> I might need to open a new issue for it, but making firefox default browser setting doesn't do anything in sway.
+
+This might be a NixOS issue. I'm not sure how Firefox implements this, but if they don't use a library it could be due to a missing reference for `xdg-settings`, etc (that could e.g. be confirmed with `strace`).
