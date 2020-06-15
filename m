@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: zeroconf: 0.26.3 -> 0.27.1
-Date: Mon, 15 Jun 2020 06:31:36 +0000
-Message-ID: <90447.patch.9898902d9fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: zict: 1.0.0 -> 2.0.0
+Date: Mon, 15 Jun 2020 06:31:37 +0000
+Message-ID: <90447.patch.1e2a6e992f26@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/9898902d9fc82962499e2ccdb5aa23c01b428d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/1e2a6e992f26a354caf59de1f1026ac9d3c4c9d5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
+ pkgs/development/python-modules/zict/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index e9d3c6e038ea..1e51db1ab528 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/zict/default.nix b/pkgs/development/python-modules/zict/default.nix
+index 9208b54981bc..0aa379322ee6 100644
+--- a/pkgs/development/python-modules/zict/default.nix
++++ b/pkgs/development/python-modules/zict/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.26.3";
-+  version = "0.27.1";
-   disabled = isPy27;
+   pname = "zict";
+-  version = "1.0.0";
++  version = "2.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "43ad5006c00be2040cdca1fe768206f4a25356d3cc87eff8b66bd7ead2a82440";
-+    sha256 = "51a8bc581036cabcf82523c81b72f6a11b2c7913eb7eb418b6dad60cd40f9ef2";
+-    sha256 = "04532600mnsvzv43l2jvjrn7sflg0wkjqzy7nj7m3vvxm5gd4kg3";
++    sha256 = "8e2969797627c8a663575c2fc6fcb53a05e37cdb83ee65f341fc6e0c3d0ced16";
    };
  
-   propagatedBuildInputs = [ ifaddr ]
+   buildInputs = [ pytest ];
