@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2020.5.1 -> 2020.6.1
-Date: Mon, 15 Jun 2020 15:27:41 +0000
-Message-ID: <90505.patch.c41809df2e09@nixpkgs.nixlore.dev>
-In-Reply-To: <90505@nixpkgs.nixlore.dev>
-References: <90505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ejabberd: 20.03 -> 20.04
+Date: Mon, 15 Jun 2020 15:42:43 +0000
+Message-ID: <90462.c644212788@nixpkgs.nixlore.dev>
+In-Reply-To: <90462@nixpkgs.nixlore.dev>
+References: <90462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90505/commits/c41809df2e09bff938c95a9a1ad9c4e4e85e9876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90462#issuecomment-644212788
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, that's a different unrelated failure. Which might be fixed by a sleep in there, yes.
+What I'm talking about is the client failing [like this](https://gist.github.com/ajs124/8ef26ee865cc7aaa9be4947d3744280e).
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index aca523545adb..98336e0835ad 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2020.5.1";
-+  version = "2020.6.1";
- 
-   src = fetchFromGitHub {
-     owner  = "cloudflare";
-     repo   = "cloudflared";
-     rev    = version;
--    sha256 = "0r1n3a8h8gyww4p2amb24jmp8zkyxy1ava3nbqgwlfjr3zagga00";
-+    sha256 = "09jdgpglm4v7pivx8016zzdvj0xkdhaa8xl71p2akc2jn8i8i6gb";
-   };
- 
-   vendorSha256 = null;
+What's weird is that it works in the prosody test, which calls the exact same client code.
+
+Aha! 8aea5288725688f7f71bf12c8ee1bb83147b22c6 is probably at fault then. The test works again when reverting it at least. @NinjaTrappeur could you maybe look into this? Seems like the ejabberd test might not be configured for some of the features this is trying to test now.
