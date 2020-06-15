@@ -1,15 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: recompile bytecode for reproducibility
-Date: Mon, 15 Jun 2020 17:00:48 +0000
-Message-ID: <90208.c644254484@nixpkgs.nixlore.dev>
-In-Reply-To: <90208@nixpkgs.nixlore.dev>
-References: <90208@nixpkgs.nixlore.dev>
+Subject: Re: pythonRecompileBytecodeHook regressions
+Date: Mon, 15 Jun 2020 17:04:11 +0000
+Message-ID: <90516.c644256182@nixpkgs.nixlore.dev>
+In-Reply-To: <90516@nixpkgs.nixlore.dev>
+References: <90516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90208#issuecomment-644254484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90516#issuecomment-644256182
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis @davhau you may want to pass `dontUsePythonRecompileBytecode = true;` in `poetry2nix` and `mach-nix`. I don't expect trouble with Python 3 but there are already some Python 2 regressions. Depending on how many there are it may be disabled altogether for Python 2.
+zope-testrunner
+```
+pythonRecompileBytecodePhase
+*** Error compiling '/nix/store/ggczy6q0ind1wkllzviil5a5n5gb6kgj-python3.8-zope.testrunner-5.1/lib/python3.8/site-packages/zope/testrunner/tests/testrunner-ex/sample2/badsyntax.py'...
+  File "/nix/store/ggczy6q0ind1wkllzviil5a5n5gb6kgj-python3.8-zope.testrunner-5.1/lib/python3.8/site-packages/zope/testrunner/tests/testrunner-ex/sample2/badsyntax.py", line 16
+    importx unittest
+            ^
+SyntaxError: invalid syntax
+
+builder for '/nix/store/mndgcl5f2mrfvgzzfvlkk94vi1q80cca-python3.8-zope.testrunner-5.1.drv' failed with exit code 1
+```
+Again its the tests that are installed.
