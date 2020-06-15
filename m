@@ -1,15 +1,32 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.3.3 -> 0.3.4
-Date: Mon, 15 Jun 2020 20:18:19 +0000
-Message-ID: <90310.merged.1592252299@nixpkgs.nixlore.dev>
-In-Reply-To: <90310@nixpkgs.nixlore.dev>
-References: <90310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.06.06 -> 2020.06.16.1
+Date: Mon, 15 Jun 2020 20:23:43 +0000
+Message-ID: <90531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90310
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90531
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f676408e8c769c6505637745853a5964f7e3b092.
+###### Motivation for this change
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.06.16
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90531
+base-commit: ac7a5f3685687351ba3085a0e5080ae1a75c1456
