@@ -1,40 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 1.10.1 -> 1.11.0
-Date: Mon, 15 Jun 2020 03:31:21 +0000
-Message-ID: <90429.patch.c6f8333fa434@nixpkgs.nixlore.dev>
-In-Reply-To: <90429@nixpkgs.nixlore.dev>
-References: <90429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] byobu: add screen backend
+Date: Mon, 15 Jun 2020 03:40:28 +0000
+Message-ID: <90430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90429/commits/c6f8333fa43427a1e62a8f87929f82ac1893debe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 2d87c490452b..e104784fbe8f 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "skaffold";
--  version = "1.10.1";
-+  version = "1.11.0";
-   # rev is the ${version} commit, mainly for skaffold version command output
-   rev = "931a70a6334436735bfc4ff7633232dd5fc73cc1";
- 
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "1qi4b0304jjpv5npa5yfrrfg7yv5p838qqql3sgx4f47ysyyq0as";
-+    sha256 = "035xp34m8kzb75mivgf3kw026n2h6g2a7j2mi32nxl1a794w36zi";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Screen backend was missing.
+``` console
+[nix-shell:~/dev/nixpkgs/result]$ byobu-screen - -v
+Screen version 4.08.00 (GNU) 05-Feb-20
+```
+Closure size:
+``` text
+before: /nix/store/44rqjxl15zqlizgkwnxjxl8428asjm57-byobu-5.133	 156.1M
+after:  /nix/store/a2lzmr53zvjbg9d5jdcxsj4v1nfvmc0f-byobu-5.133	 226.6M
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90430
+base-commit: 1dc37370c489b610f8b91d7fdd40633163ffbafd
