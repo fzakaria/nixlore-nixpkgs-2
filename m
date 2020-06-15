@@ -1,67 +1,82 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] impy: init at 0.1
-Date: Mon, 15 Jun 2020 16:49:43 +0000
-Message-ID: <90515.patch.d3e96b4c3a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] evilpixie: init at 0.2
+Date: Mon, 15 Jun 2020 16:49:44 +0000
+Message-ID: <90515.patch.21720b4c9325@nixpkgs.nixlore.dev>
 In-Reply-To: <90515@nixpkgs.nixlore.dev>
 References: <90515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90515/commits/d3e96b4c3a943766aa276d505b5217cf330ca1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90515/commits/21720b4c9325092aafecd80b6d657a6d7306ec08
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/impy/default.nix | 44 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/impy/default.nix
+ .../graphics/evilpixie/default.nix            | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/graphics/evilpixie/default.nix
 
-diff --git a/pkgs/development/libraries/impy/default.nix b/pkgs/development/libraries/impy/default.nix
+diff --git a/pkgs/applications/graphics/evilpixie/default.nix b/pkgs/applications/graphics/evilpixie/default.nix
 new file mode 100644
-index 000000000000..c865b25c0009
+index 000000000000..1f6a52aa0b0c
 --- /dev/null
-+++ b/pkgs/development/libraries/impy/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv
++++ b/pkgs/applications/graphics/evilpixie/default.nix
+@@ -0,0 +1,59 @@
++{ mkDerivation
++, lib
 +, fetchFromGitHub
-+, cmake
-+, pkg-config
++, makeDesktopItem
++, qmake
++, qtbase
 +, libpng
-+, zlib
 +, giflib
-+, libjpeg
-+, SDL2
++, impy
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "impy";
-+  version = "0.1";
++let
++  desktopItem = makeDesktopItem {
++    name = "EvilPixie";
++    desktopName = "EvilPixie";
++    exec = "evilpixie %F";
++    icon = "evilpixie";
++    genericName = "Image Editor";
++    categories = "Graphics;2DGraphics;RasterGraphics;";
++    mimeType = "image/bmp;image/gif;image/jpeg;image/jpg;image/png;image/x-pcx;image/x-targa;image/x-tga;";
++  };
++
++in mkDerivation rec {
++  pname = "evilpixie";
++  version = "0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "bcampbell";
-+    repo = "impy";
++    repo = "evilpixie";
 +    rev = "v${version}";
-+    sha256 = "1h45xjms56radhknspyx17a12dpnm7xgqm1x1chy42aw5ic8b5qf";
++    sha256 = "1yg4ic3kcxqmr7k5bbvrv5iavlnhpdx6510z5wha9k9k5q9c4dvh";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++    qmake
 +  ];
 +
 +  buildInputs = [
++    qtbase
 +    libpng
-+    zlib
 +    giflib
-+    libjpeg
-+    SDL2
++    impy
 +  ];
 +
-+  meta = with stdenv.lib; {
-+    description = "A simple library for loading/saving images and animations, written in C";
-+    homepage = "https://github.com/bcampbell/impy";
++  postInstall = ''
++    ln -s ${desktopItem}/share/applications $out/share
++    install -Dm 444 icon_128x128.png $out/share/icons/hicolor/128x128/apps/evilpixie.png
++  '';
++
++  meta = with lib; {
++    description = "Pixel-oriented paint program, modelled on Deluxe Paint";
++    homepage = "http://evilpixie.scumways.com/";
++    downloadPage = "https://github.com/bcampbell/evilpixie/releases";
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ fgaz ];
 +    platforms = platforms.all;
@@ -69,15 +84,15 @@ index 000000000000..c865b25c0009
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c62d3ed96f4..121b7312561d 100644
+index 121b7312561d..d1a9109721fa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12416,6 +12416,8 @@ in
+@@ -19413,6 +19413,8 @@ in
  
-   imlibsetroot = callPackage ../applications/graphics/imlibsetroot { libXinerama = xorg.libXinerama; } ;
+   evilvte = callPackage ../applications/misc/evilvte (config.evilvte or {});
  
-+  impy = callPackage ../development/libraries/impy { };
++  evilpixie = libsForQt5.callPackage ../applications/graphics/evilpixie { };
 +
-   ineffassign = callPackage ../development/tools/ineffassign { };
+   exercism = callPackage ../applications/misc/exercism { };
  
-   ijs = callPackage ../development/libraries/ijs { };
+   go-motion = callPackage ../development/tools/go-motion { };
