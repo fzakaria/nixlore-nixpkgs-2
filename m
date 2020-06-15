@@ -1,39 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.194 -> 1.195
-Date: Mon, 15 Jun 2020 13:52:12 +0000
-Message-ID: <90487.patch.ad52b197b7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <90487@nixpkgs.nixlore.dev>
-References: <90487@nixpkgs.nixlore.dev>
+Subject: nixos/pam: ability to calls an external command
+Date: Mon, 15 Jun 2020 13:52:31 +0000
+Message-ID: <90488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90487/commits/ad52b197b7a644371a2f16030e9e452a2bc9f53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90488
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I would like to receive an email notification for every successful login in a server by taking advantage of the `pam_exec` module.
 
-diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
-index dc665bf9c41b..74a6777d9491 100644
---- a/pkgs/tools/X11/ckbcomp/default.nix
-+++ b/pkgs/tools/X11/ckbcomp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.194";
-+  version = "1.195";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "0fkabv05j5dj10mfrpjyvv7lnxl9qaqkbjhwj72r18i9i4019vgh";
-+    sha256 = "0d0xagigs5k3appzz5lzxdjncvnkgz4amz6ks7imiq8kkjixvmfy";
-   };
- 
-   buildInputs = [ perl ];
+An example setup is given on the webpage https://medium.com/@alessandrocuda/ssh-login-alerts-with-sendmail-and-pam-3ef53aca1381.
+
+I managed to implement the setup on NixOS and I modified nixos/pam in order to do that.
+
+I do not fully understanding the implications of the nixos/pam module. Also I would be glad to have feedback about the pull request that I will reference here in a few minutes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90488
