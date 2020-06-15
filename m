@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pueue: 0.5.1 -> 0.6.0
-Date: Mon, 15 Jun 2020 07:15:38 +0000
-Message-ID: <90422.merged.1592205338@nixpkgs.nixlore.dev>
-In-Reply-To: <90422@nixpkgs.nixlore.dev>
-References: <90422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] EFI improvements for qemu-vm.nix
+Date: Mon, 15 Jun 2020 07:22:47 +0000
+Message-ID: <90280.rc439976504@nixpkgs.nixlore.dev>
+In-Reply-To: <90280.rc439809464@nixpkgs.nixlore.dev>
+References: <90280@nixpkgs.nixlore.dev> <90280.rc439809464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90422
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280#discussion_r439976504
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52e06c553c6a6b1ddabec703631d291b520ef34.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -147,18 +151,19 @@ let
+> [...]
+>                '' else ''
+>                ''}
+>              '';
+>            buildInputs = [ pkgs.utillinux ];
+> -          QEMU_OPTS = if cfg.useEFIBoot
+> -                      then "-pflash $out/bios.bin -nographic -serial pty"
+> -                      else "-nographic -serial pty";
+> +          QEMU_OPTS = "-nographic -serial stdio -monitor none"
+
+Right, makes sense! :)
