@@ -1,38 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3.pkgs.pylast: add missing dep
-Date: Mon, 15 Jun 2020 06:32:08 +0000
-Message-ID: <90447.patch.93c3c181fa06@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3.pkgs.httpretty: only run unit tests
+Date: Mon, 15 Jun 2020 06:32:09 +0000
+Message-ID: <90447.patch.c1faf4efd875@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/93c3c181fa066294518aec8a080db6093058e013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/c1faf4efd8753747f322f6eeddac65fafc88f09c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/httpretty/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index a85c0be6b680..060dc02a03a1 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy3k, certifi, six }:
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k, certifi, six
-+, setuptools_scm
-+}:
+diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
+index 3dd5b63bbf7d..895a28356ee5 100644
+--- a/pkgs/development/python-modules/httpretty/default.nix
++++ b/pkgs/development/python-modules/httpretty/default.nix
+@@ -12,6 +12,9 @@
+ , nose-randomly
+ , six
+ , mock
++, eventlet
++, pytest
++, freezegun
+ }:
  
  buildPythonPackage rec {
-   pname = "pylast";
-@@ -11,6 +13,7 @@ buildPythonPackage rec {
-     sha256 = "3c984be04c9a22a884c3106a7f75749466d27c68870d6fb7e1f56b71becea7c0";
-   };
+@@ -29,11 +32,15 @@ buildPythonPackage rec {
  
-+  nativeBuildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ certifi six ];
+   propagatedBuildInputs = [ six ];
  
-   # tests require last.fm credentials
+-  checkInputs = [ nose sure coverage mock rednose
++  checkInputs = [ nose sure coverage mock rednose pytest
+     # Following not declared in setup.py
+-    nose-randomly requests tornado httplib2 nose-exclude
++    nose-randomly requests tornado httplib2 nose-exclude freezegun
+   ];
+ 
++  checkPhase = ''
++    nosetests tests/unit # functional tests cause trouble requiring /etc/protocol
++  '';
++
+   __darwinAllowLocalNetworking = true;
+ 
+   # Those flaky tests are failing intermittently on all platforms
