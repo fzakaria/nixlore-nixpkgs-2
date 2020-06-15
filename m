@@ -1,16 +1,34 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ejabberd: 20.03 -> 20.04
-Date: Mon, 15 Jun 2020 14:13:48 +0000
-Message-ID: <90462.c644160540@nixpkgs.nixlore.dev>
-In-Reply-To: <90462@nixpkgs.nixlore.dev>
-References: <90462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.5.2 -> 3.5.3
+Date: Mon, 15 Jun 2020 14:13:50 +0000
+Message-ID: <90493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90462#issuecomment-644160540
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90493
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test (in `nixos/tests/xmpp/ejabberd.nix`) doesn't seem to work anymore, but that's true on master with or without this PR.
-So if you want to fix it, that would be really cool. We can probably merge this either way.
+###### Motivation for this change
+http://www.postfix.org/announcements/postfix-3.5.3.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @asbachb @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90493
+base-commit: 67a080588c133d68c42c7720a83eead14361cea4
