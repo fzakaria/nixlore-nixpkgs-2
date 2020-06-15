@@ -1,36 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-control-center: 3.36.2 -> 3.36.3
-Date: Mon, 15 Jun 2020 23:22:12 +0000
-Message-ID: <90546.patch.3141a111313a@nixpkgs.nixlore.dev>
-In-Reply-To: <90546@nixpkgs.nixlore.dev>
-References: <90546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pycurl issue 77304 backports 20.03
+Date: Mon, 15 Jun 2020 23:22:33 +0000
+Message-ID: <90543.r431057090@nixpkgs.nixlore.dev>
+In-Reply-To: <90543@nixpkgs.nixlore.dev>
+References: <90543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90546/commits/3141a111313a0ba51c3f88fbdbe51b4dbc3fdfac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90543#pullrequestreview-431057090
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index 79d28ae8ced8..d282fec2e851 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -68,11 +68,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-control-center";
--  version = "3.36.2";
-+  version = "3.36.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "05vqhj5z4w4vaphp541zxxkx6x781m371l2gqnq2vhnnqvqfz9g0";
-+    sha256 = "0739qcwfwrimfrpf3gaakkf7ipwy3virs096kkhkxjmy1nbls5xw";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 90543 [1](https://github.com/Mic92/nixpkgs-review)  26 packages built:
+- pyCA
+- python27Packages.blivet
+- python27Packages.koji
+- python27Packages.nixpart
+- python27Packages.nixpart0
+- python27Packages.osc
+- python27Packages.pycurl
+- python27Packages.pykickstart
+- python27Packages.urlgrabber
+- python27Packages.wfuzz
+- python37Packages.bugwarrior
+- python37Packages.nvchecker
+- python37Packages.osc
+- python37Packages.patator
+- python37Packages.pycurl
+- python37Packages.urlgrabber
+- wfuzz (python37Packages.wfuzz)
+- python38Packages.bugwarrior
+- python38Packages.nvchecker
+- python38Packages.osc
+- python38Packages.patator
+- python38Packages.pycurl
+- python38Packages.urlgrabber
+- python38Packages.wfuzz
+- system-config-printer
+- udocker
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
