@@ -1,24 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
-Date: Mon, 15 Jun 2020 21:54:36 +0000
-Message-ID: <90115.rc440468606@nixpkgs.nixlore.dev>
-In-Reply-To: <90115.rc440443916@nixpkgs.nixlore.dev>
-References: <90115@nixpkgs.nixlore.dev> <90115.rc440443916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: add golang
+Date: Mon, 15 Jun 2020 21:54:48 +0000
+Message-ID: <90225.r431020680@nixpkgs.nixlore.dev>
+In-Reply-To: <90225@nixpkgs.nixlore.dev>
+References: <90225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#discussion_r440468606
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90225#pullrequestreview-431020680
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -89,6 +89,11 @@ services.mysql.initialScript = pkgs.writeText "mariadb-init.sql" ''
->        When MariaDB data directory is just upgraded (not initialized), the users are not created or modified.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     <varname>services.postfix.sslCACert</varname> was replaced by <varname>services.postfix.tlsTrustedAuthorities</varname> which now defaults to system certifcate authorities.
+Approved.
 
-It would be also good to mention what the implication for the user for this change is.
+Reviewed-by: c00w <c00w@users.noreply.github.com>
