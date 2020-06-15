@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python: Twiggy: 0.4.7 -> 0.5.0
-Date: Mon, 15 Jun 2020 06:31:05 +0000
-Message-ID: <90447.patch.31209f7358bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python: twill: 1.8.0 -> 2.0
+Date: Mon, 15 Jun 2020 06:31:06 +0000
+Message-ID: <90447.patch.13b389ebd369@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/31209f7358bf519ebc4eca3a25785988f473cad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/13b389ebd369543546b1a57230fa4096fb60791a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twiggy/default.nix | 4 ++--
+ pkgs/development/python-modules/twill/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twiggy/default.nix b/pkgs/development/python-modules/twiggy/default.nix
-index 6c502ebe011c..01cd945fdc40 100644
---- a/pkgs/development/python-modules/twiggy/default.nix
-+++ b/pkgs/development/python-modules/twiggy/default.nix
-@@ -5,11 +5,11 @@
- 
+diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
+index e11d7392e1c0..15953a923b81 100644
+--- a/pkgs/development/python-modules/twill/default.nix
++++ b/pkgs/development/python-modules/twill/default.nix
+@@ -1,13 +1,13 @@
+ { lib, buildPythonPackage, fetchPypi, isPy3k, nose }:
  buildPythonPackage rec {
-   pname = "Twiggy";
--  version = "0.4.7";
-+  version = "0.5.0";
+   pname = "twill";
+-  version = "1.8.0";
++  version = "2.0";
+ 
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "44d8aa51110efaab0712b5ec2b015149ad4f28e28f729004aac45d0ad8e19be0";
-+    sha256 = "259ae96cb22e80c49e75c37dc2f7497028c5dc19018958f05fa00ec08fc2569f";
+-    sha256 = "d63e8b09aa4f6645571c70cd3ba47a911abbae4d7baa4b38fc7eb72f6cfda188";
++    sha256 = "225e114da85555d50433a1e242ed4215fe613c30072d13fbe4c4aacf0ad53b0a";
    };
  
-   doCheck = false;
+   checkInputs = [ nose ];
