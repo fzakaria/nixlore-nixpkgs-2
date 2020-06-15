@@ -1,36 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.5.2 -> 3.5.3
-Date: Mon, 15 Jun 2020 14:13:51 +0000
-Message-ID: <90493.patch.4150d083630a@nixpkgs.nixlore.dev>
-In-Reply-To: <90493@nixpkgs.nixlore.dev>
-References: <90493@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pam: ability to calls an external command
+Date: Mon, 15 Jun 2020 14:15:17 +0000
+Message-ID: <90488.c644161492@nixpkgs.nixlore.dev>
+In-Reply-To: <90488@nixpkgs.nixlore.dev>
+References: <90488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90493/commits/4150d083630a63936624d174b30ea06a69d985a0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90488#issuecomment-644161492
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here is how I use this:
+```nix
+{ config, lib, pkgs, ... }:
+let
+  notify = with pkgs; writeScriptBin "login-email-notification" ''
+    #! ${runtimeShell} -e
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 3b14fab68753..585a6196831b 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.5.2";
-+  version = "3.5.3";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "1hxy9458apnzfg4n0alncsdgy5dwzn5dbn4xm46iv15xynbj9gz3";
-+    sha256 = "0xcd9pmv2p4znn6bqvka19h5h2lw90inyxrm5020acd0yaf0i0g3";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+    EMAIL_FROM="system@example.com"
+    EMAIL_TO="admin@example.com"
+
+    SUBJECT="SSH Login ''${PAM_USER}@''$(hostname).''$(domainname)"
+
+    MESSAGE="
+    A user signed into your server through SSH.
+
+    User: ''${PAM_USER}
+    Host: ''$(hostname).''$(domainname)
+
+    From IP address: ''${PAM_RHOST}
+
+    if [ ''${PAM_TYPE} = "open_session" ]; then
+      echo "''${MESSAGE}" | ${pkgs.mailutils}/bin/mail -n -a From:"''${EMAIL_FROM}" -s "''${SUBJECT}" "''${EMAIL_TO}"
+    fi
+
+    exit 0
+
+  '';
+in
+{
+  security.pam.services.sshd.externalCommand = {
+    type = "session";
+    control = "required";
+    command = "${notify}/bin/login-email-notification";
+  };
+}
+```
