@@ -1,33 +1,83 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] impy,evilpixie: init
-Date: Mon, 15 Jun 2020 16:49:42 +0000
-Message-ID: <90515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] impy: init at 0.1
+Date: Mon, 15 Jun 2020 16:49:43 +0000
+Message-ID: <90515.patch.d3e96b4c3a94@nixpkgs.nixlore.dev>
+In-Reply-To: <90515@nixpkgs.nixlore.dev>
+References: <90515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90515/commits/d3e96b4c3a943766aa276d505b5217cf330ca1a3
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Cool pixel-oriented image editor. We're missing those.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90515
-base-commit: af3c1000a4c519348a527a07497646c915a01857
+ pkgs/development/libraries/impy/default.nix | 44 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/libraries/impy/default.nix
+
+diff --git a/pkgs/development/libraries/impy/default.nix b/pkgs/development/libraries/impy/default.nix
+new file mode 100644
+index 000000000000..c865b25c0009
+--- /dev/null
++++ b/pkgs/development/libraries/impy/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libpng
++, zlib
++, giflib
++, libjpeg
++, SDL2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "impy";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "bcampbell";
++    repo = "impy";
++    rev = "v${version}";
++    sha256 = "1h45xjms56radhknspyx17a12dpnm7xgqm1x1chy42aw5ic8b5qf";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libpng
++    zlib
++    giflib
++    libjpeg
++    SDL2
++  ];
++
++  meta = with stdenv.lib; {
++    description = "A simple library for loading/saving images and animations, written in C";
++    homepage = "https://github.com/bcampbell/impy";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c62d3ed96f4..121b7312561d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12416,6 +12416,8 @@ in
+ 
+   imlibsetroot = callPackage ../applications/graphics/imlibsetroot { libXinerama = xorg.libXinerama; } ;
+ 
++  impy = callPackage ../development/libraries/impy { };
++
+   ineffassign = callPackage ../development/tools/ineffassign { };
+ 
+   ijs = callPackage ../development/libraries/ijs { };
