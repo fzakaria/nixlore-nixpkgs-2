@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pydantic: fix tests
-Date: Mon, 15 Jun 2020 22:04:44 +0000
-Message-ID: <90482.merged.1592258684@nixpkgs.nixlore.dev>
-In-Reply-To: <90482@nixpkgs.nixlore.dev>
-References: <90482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.awkward1: 0.2.22 -> 0.2.23
+Date: Mon, 15 Jun 2020 22:05:32 +0000
+Message-ID: <90250.c644414413@nixpkgs.nixlore.dev>
+In-Reply-To: <90250@nixpkgs.nixlore.dev>
+References: <90250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90482
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90250#issuecomment-644414413
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb6d7a106acafda48fa3a71a97e673e34cf5a44.
+@GrahamcOfBorg build python37Packages.awkward1 python38Packages.awkward1
