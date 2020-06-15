@@ -1,21 +1,33 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Mon, 15 Jun 2020 14:41:09 +0000
-Message-ID: <90245.c644177026@nixpkgs.nixlore.dev>
-In-Reply-To: <90245@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio{,-headless}-experimental: 0.18.30 -> 0.18.32
+Date: Mon, 15 Jun 2020 14:46:37 +0000
+Message-ID: <90499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#issuecomment-644177026
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90499
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we could write a section about packaging fonts in the [manual](https://nixos.org/nixpkgs/manual/index.html). I looked there for guidelines on packaging fonts before copying an existing package. Other questions I would have liked answers to:
-* Should font variants be packaged individually or together (common to have serif and sans versions, as in this PR) (Perhaps they should even be grouped by foundry?)
-* Where multiple formats are available (e.g. otf, ttf, woff), should we choose a format or package all of them? If the latter, should they all be in a single package? or separated into fontname-ttf, fontname-otf, etc.?
-* What should the package name be? Just the font name? fontname-font? fontname-tff?
-* Any guidelines on what makes a font a good candidate for inclusion in nixpkgs. Only a tiny percentage of fonts are packaged at the moment, but I assume we don't want to package every font we can find.
+###### Motivation for this change
 
-I don't have any strong opinions on any of these issues. I just want to be able to follow some guidelines. I think guidelines make new contributors feel more confident, and thus more welcome (when you start a new job, it's nice to be told exactly what to do: you don't want to be left wondering whether you're doing the right thing).
+Update to latest experimental factorio version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90499
+base-commit: 62c02ec3bda563ce5623915ec3b0d9daa77da324
