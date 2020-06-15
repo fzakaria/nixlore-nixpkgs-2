@@ -1,67 +1,94 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python.pkgs.cppy: init at 1.1.0
-Date: Mon, 15 Jun 2020 06:31:59 +0000
-Message-ID: <90447.patch.936b2b8782e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python.pkgs.kiwisolver: fix build
+Date: Mon, 15 Jun 2020 06:32:00 +0000
+Message-ID: <90447.patch.9a49beb08d02@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/936b2b8782e43f6a1c6e7dc802127129a8379aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/9a49beb08d02b74c6440896fd55a18b260a7f305
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cppy/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/cppy/default.nix
+ .../python-modules/kiwisolver/1_1.nix         | 28 +++++++++++++++++++
+ .../python-modules/kiwisolver/default.nix     |  5 ++++
+ pkgs/top-level/python-packages.nix            |  5 +++-
+ 3 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/kiwisolver/1_1.nix
 
-diff --git a/pkgs/development/python-modules/cppy/default.nix b/pkgs/development/python-modules/cppy/default.nix
+diff --git a/pkgs/development/python-modules/kiwisolver/1_1.nix b/pkgs/development/python-modules/kiwisolver/1_1.nix
 new file mode 100644
-index 000000000000..c6477c155332
+index 000000000000..f4621c9c54de
 --- /dev/null
-+++ b/pkgs/development/python-modules/cppy/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/kiwisolver/1_1.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, stdenv
++, libcxx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cppy";
++  pname = "kiwisolver";
 +  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4eda6f1952054a270f32dc11df7c5e24b259a09fddf7bfaa5f33df9fb4a29642";
++    sha256 = "53eaed412477c836e1b9522c19858a8557d6e595077830146182225613b11a75";
 +  };
 +
-+  # Headers-only library, no tests
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
++
++  # Does not include tests
 +  doCheck = false;
 +
-+  # Not supported
-+  disabled = !isPy3k;
-+
 +  meta = {
-+    description = "C++ headers for C extension development";
-+    homepage = "https://github.com/nucleic/cppy";
++    description = "A fast implementation of the Cassowary constraint solver";
++    homepage = "https://github.com/nucleic/kiwi";
 +    license = lib.licenses.bsd3;
 +  };
++
 +}
-\ No newline at end of file
+diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
+index e55a85748193..23cff218e83a 100644
+--- a/pkgs/development/python-modules/kiwisolver/default.nix
++++ b/pkgs/development/python-modules/kiwisolver/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , stdenv
+ , libcxx
++, cppy
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,6 +17,10 @@ buildPythonPackage rec {
+   
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   
++  nativeBuildInputs = [
++    cppy
++  ];
++
+   # Does not include tests
+   doCheck = false;
+ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8852e04ebfa..8617f13be49d 100644
+index 8617f13be49d..4b1d0ff01fc6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2323,6 +2323,8 @@ in {
+@@ -4265,7 +4265,10 @@ in {
  
-   cytoolz = callPackage ../development/python-modules/cytoolz { };
+   keyutils = callPackage ../development/python-modules/keyutils { inherit (pkgs) keyutils; };
  
-+  cppy = callPackage ../development/python-modules/cppy { };
-+
-   cryptacular = callPackage ../development/python-modules/cryptacular { };
+-  kiwisolver = callPackage ../development/python-modules/kiwisolver { };
++  kiwisolver = if isPy3k then
++    callPackage ../development/python-modules/kiwisolver { }
++  else
++    callPackage ../development/python-modules/kiwisolver/1_1.nix { };
  
-   cryptography = callPackage ../development/python-modules/cryptography { };
+   klaus = callPackage ../development/python-modules/klaus {};
+ 
