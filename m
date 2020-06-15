@@ -1,31 +1,64 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] i3pystatus: 2019-06-10 -> 2020-07-14; fix desktop notifications
-Date: Mon, 15 Jun 2020 08:46:33 +0000
-Message-ID: <90456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] i3pystatus: 2019-06-10 -> 2020-06-12
+Date: Mon, 15 Jun 2020 08:46:34 +0000
+Message-ID: <90456.patch.4378ec4805ea@nixpkgs.nixlore.dev>
+In-Reply-To: <90456@nixpkgs.nixlore.dev>
+References: <90456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90456/commits/4378ec4805ea6cb501d566692ddb3c5638d94b74
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90456
-base-commit: eb1dd0cb02ffbcbdf194198bfb1a9855607f8cca
+ .../window-managers/i3/pystatus.nix           | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+index 29bda8e4e2b0..1a6d3d591e1d 100644
+--- a/pkgs/applications/window-managers/i3/pystatus.nix
++++ b/pkgs/applications/window-managers/i3/pystatus.nix
+@@ -1,26 +1,32 @@
+ { stdenv, fetchFromGitHub, libpulseaudio, python3Packages, extraLibs ? [] }:
+ 
+-python3Packages.buildPythonApplication rec {
++let
++  ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${stdenv.lib.makeLibraryPath [ libpulseaudio ]}\"";
++in python3Packages.buildPythonApplication rec {
+   # i3pystatus moved to rolling release:
+   # https://github.com/enkore/i3pystatus/issues/584
+-  version = "unstable-2019-06-10";
++  version = "unstable-2020-06-12";
+   pname = "i3pystatus";
+ 
+-  src = fetchFromGitHub
+-  {
++  src = fetchFromGitHub {
+     owner = "enkore";
+     repo = "i3pystatus";
+-    rev = "56ce08d0ff8d5d64950d6b588ebede35a95e0ce2";
+-    sha256 = "12938860jbcly1xwhd71jvy2dff28pwv9kqh6mab1859148bzmcg";
++    rev = "dad5eb0c5c8a2ecd20c37ade4732586c6e53f44b";
++    sha256 = "18ygvkl92yr69kxsym57k1mc90asdxpz4b943i61qr0s4fc5n4mq";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [ keyring colour netifaces psutil basiciw ] ++
+     [ libpulseaudio ] ++ extraLibs;
+ 
+-  libpulseaudioPath = stdenv.lib.makeLibraryPath [ libpulseaudio ];
+-  ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${libpulseaudioPath}\"";
+   # LC_TIME != C results in locale.Error: unsupported locale setting
+-  makeWrapperArgs = [ "--set LC_TIME C" ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
++  makeWrapperArgs = [
++    "--set" "LC_TIME" "C"
++    ldWrapperSuffix
++  ]; # libpulseaudio.so is loaded manually
++
++  postConfigure = ''
++    makeWrapperArgs+=("--set" "GI_TYPELIB_PATH" "$GI_TYPELIB_PATH")
++  '';
+ 
+   postInstall = ''
+     makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
