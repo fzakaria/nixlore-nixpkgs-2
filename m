@@ -1,17 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmlint: fix running rmlint --gui
-Date: Mon, 15 Jun 2020 22:48:01 +0000
-Message-ID: <90267.c644428310@nixpkgs.nixlore.dev>
-In-Reply-To: <90267@nixpkgs.nixlore.dev>
-References: <90267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pycurl issue 77304 backports 20.03
+Date: Mon, 15 Jun 2020 22:53:04 +0000
+Message-ID: <90543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90267#issuecomment-644428310
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90543
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar, @Mic92 did I oversee something, or is the `wrapProgram` the only approach possible here?
+###### Motivation for this change
 
-In that case, I'd go with that (and add a `withGui` option and pass `--without-gui` conditionally, as suggested in https://github.com/NixOS/nixpkgs/pull/90267#issuecomment-643720856).
+20.03 backports (to fix flaky `pycurl` tests) of
+
+* #89544
+* #90481
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90543
+base-commit: db0200e52c673277899516ca5d281e4dfc339182
