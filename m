@@ -1,36 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pycurl issue 77304 backports 20.03
-Date: Mon, 15 Jun 2020 22:53:04 +0000
-Message-ID: <90543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pycurl: Exclude another flaky test. Fixes #77304
+Date: Mon, 15 Jun 2020 22:53:05 +0000
+Message-ID: <90543.patch.28db0bb51f25@nixpkgs.nixlore.dev>
+In-Reply-To: <90543@nixpkgs.nixlore.dev>
+References: <90543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90543/commits/28db0bb51f25c7c3da2dd725604a9d6d6474ff98
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-20.03 backports (to fix flaky `pycurl` tests) of
-
-* #89544
-* #90481
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d29a4e46156b994b00461f8f36233691a26b72ba)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90543
-base-commit: db0200e52c673277899516ca5d281e4dfc339182
+ pkgs/development/python-modules/pycurl/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
+index 36e5b96319e3..fb59c1c8267f 100644
+--- a/pkgs/development/python-modules/pycurl/default.nix
++++ b/pkgs/development/python-modules/pycurl/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+   ];
+ 
+   # skip impure or flakey tests
++  # See also:
++  #   * https://github.com/NixOS/nixpkgs/issues/77304
+   checkPhase = ''
+     HOME=$TMPDIR pytest tests -k "not test_ssl_in_static_libs \
+                      and not test_keyfunction \
+@@ -44,7 +46,8 @@ buildPythonPackage rec {
+                      and not test_libcurl_ssl_nss \
+                      and not test_libcurl_ssl_openssl" \
+                  --ignore=tests/getinfo_test.py \
+-                 --ignore=tests/memory_mgmt_test.py
++                 --ignore=tests/memory_mgmt_test.py \
++                 --ignore=tests/multi_memory_mgmt_test.py
+   '';
+ 
+   preConfigure = ''
