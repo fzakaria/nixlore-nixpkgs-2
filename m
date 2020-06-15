@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbec: 0.11.2 -> 0.12.0
-Date: Mon, 15 Jun 2020 02:00:38 +0000
-Message-ID: <90423.patch.b663749a25f2@nixpkgs.nixlore.dev>
-In-Reply-To: <90423@nixpkgs.nixlore.dev>
-References: <90423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drat-trim: 2017-08-31 -> 2020-06-05
+Date: Mon, 15 Jun 2020 02:21:19 +0000
+Message-ID: <90424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90423/commits/b663749a25f2a645877d8ab59166eea6f8c6f3c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90424
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/qbec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-index a48016d5069c..0689fd096b3b 100644
---- a/pkgs/applications/networking/cluster/qbec/default.nix
-+++ b/pkgs/applications/networking/cluster/qbec/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "qbec";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "splunk";
-     repo = "qbec";
-     rev = "v${version}";
--    sha256 = "1lf9srkmi7r6p3him19akzag13hj8arwlkm9mdy8a8fg1ascqbm4";
-+    sha256 = "0vy1cqqyga68qjbvyhsgl281qkbsvhvmwbxc93hygsxzm9kczy4p";
-   };
- 
--  vendorSha256 = "1cyr621fb6hxwswz9lf75brc9qjy1n9rqjkwi6r8s3y6nhw20db6";
-+  vendorSha256 = "15hbjghi2ifylg7nr85qlk0alsy97h9zj6hf5w84m76dla2bcjf3";
- 
-   meta = with lib; {
-     description = "Configure kubernetes objects on multiple clusters using jsonnet https://qbec.io";
+Bump version and include `lrat-check` tool.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90424
+base-commit: 0ae51edb29dc6aa5f86c1e3686047032818af089
