@@ -1,15 +1,15 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: fix Darwin build
-Date: Mon, 15 Jun 2020 17:16:32 +0000
-Message-ID: <89674.c644262084@nixpkgs.nixlore.dev>
-In-Reply-To: <89674@nixpkgs.nixlore.dev>
-References: <89674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luxcorerender: dependency: python35 -> python36
+Date: Mon, 15 Jun 2020 19:38:54 +0000
+Message-ID: <89755.c644337164@nixpkgs.nixlore.dev>
+In-Reply-To: <89755@nixpkgs.nixlore.dev>
+References: <89755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#issuecomment-644262084
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89755#issuecomment-644337164
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anton-Latukha It’s difficult for me to test a separate PR for the version bump because the package doesn’t build at all for me (on Darwin) without the changes in this current PR.
+@FRidh merge?
