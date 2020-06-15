@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpython: substituteAll the path to `which`
-Date: Mon, 15 Jun 2020 22:45:57 +0000
-Message-ID: <89439.merged.1592261157@nixpkgs.nixlore.dev>
-In-Reply-To: <89439@nixpkgs.nixlore.dev>
-References: <89439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycurl: Exclude another flaky test
+Date: Mon, 15 Jun 2020 22:53:21 +0000
+Message-ID: <89544.c644430277@nixpkgs.nixlore.dev>
+In-Reply-To: <89544@nixpkgs.nixlore.dev>
+References: <89544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89439
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89544#issuecomment-644430277
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 825721005a1d5a44a7b8aa076d69f6221147f52f.
+20.03 backport PR: #90543
