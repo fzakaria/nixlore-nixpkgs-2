@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 0.6.10 -> 0.6.12
-Date: Mon, 15 Jun 2020 04:05:09 +0000
-Message-ID: <90433.patch.914b060f26fb@nixpkgs.nixlore.dev>
-In-Reply-To: <90433@nixpkgs.nixlore.dev>
-References: <90433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ArchiSteamFarm: 4.2.0.6 -> 4.2.2.1
+Date: Mon, 15 Jun 2020 04:16:22 +0000
+Message-ID: <90219.rc439922334@nixpkgs.nixlore.dev>
+In-Reply-To: <90219.rc439857810@nixpkgs.nixlore.dev>
+References: <90219@nixpkgs.nixlore.dev> <90219.rc439857810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90433/commits/914b060f26fb0f92fbf496721e5245be97cd767a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90219#discussion_r439922334
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+> @@ -1,51 +1,41 @@
+> [...]
+>        --add-flags "--path ~/.config/asf" \
+>        --run "mkdir -p ~/.config/asf" \
+>        --run "cd ~/.config/asf" \
+>        --run "[ -d config ] || cp --no-preserve=mode -r $dist/config ." \
+>        --run "[ -d logs ] || cp --no-preserve=mode -r $dist/logs ." \
+>        --run "[ -d plugins ] || cp --no-preserve=mode -r $dist/plugins ." \
+> -      --run "[ -d www ] || cp --no-preserve=mode -r $dist/www ." \
+> +      --run "ln -sf $dist/www ."
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index dce73c386707..4a195b4c3456 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -35,13 +35,13 @@
- 
- mkDerivation rec {
-   pname = "strawberry";
--  version = "0.6.10";
-+  version = "0.6.12";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    sha256 = "0qf510hlxbndqzwq62mdzfclqxr3caf1a34kd770k84x8vrb4pld";
-+    sha256 = "0p09xp7andfg0gvarzc979pwglr0xjj1c0cziqj0c9z7p1v0fkws";
-   };
- 
-   buildInputs = [
+@veprbl We need to rewrite www unconditionally, so user will have an updated ASF-ui on new ASF release in nixpkgs. Also it should be safe, since we ensure `cd ~/.config/asf` is done
