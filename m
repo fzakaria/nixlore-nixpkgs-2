@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: twill: 1.8.0 -> 2.0
-Date: Mon, 15 Jun 2020 06:31:06 +0000
-Message-ID: <90447.patch.13b389ebd369@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: txaio: 18.8.1 -> 20.4.1
+Date: Mon, 15 Jun 2020 06:31:07 +0000
+Message-ID: <90447.patch.98cc47c44c4f@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/13b389ebd369543546b1a57230fa4096fb60791a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/98cc47c44c4f479b673346184f19cf084cb82fce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twill/default.nix | 4 ++--
+ pkgs/development/python-modules/txaio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
-index e11d7392e1c0..15953a923b81 100644
---- a/pkgs/development/python-modules/twill/default.nix
-+++ b/pkgs/development/python-modules/twill/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildPythonPackage, fetchPypi, isPy3k, nose }:
- buildPythonPackage rec {
-   pname = "twill";
--  version = "1.8.0";
-+  version = "2.0";
+diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
+index 7fb1b9e5b5cd..efadddade1e1 100644
+--- a/pkgs/development/python-modules/txaio/default.nix
++++ b/pkgs/development/python-modules/txaio/default.nix
+@@ -2,11 +2,11 @@
  
-   disabled = isPy3k;
+ buildPythonPackage rec {
+   pname = "txaio";
+-  version = "18.8.1";
++  version = "20.4.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d63e8b09aa4f6645571c70cd3ba47a911abbae4d7baa4b38fc7eb72f6cfda188";
-+    sha256 = "225e114da85555d50433a1e242ed4215fe613c30072d13fbe4c4aacf0ad53b0a";
+-    sha256 = "67e360ac73b12c52058219bb5f8b3ed4105d2636707a36a7cdafb56fe06db7fe";
++    sha256 = "17938f2bca4a9cabce61346758e482ca4e600160cbc28e861493eac74a19539d";
    };
  
-   checkInputs = [ nose ];
+   checkInputs = [ pytest mock ];
