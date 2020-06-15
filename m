@@ -1,32 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia fails to build on unstable
-Date: Mon, 15 Jun 2020 09:04:24 +0000
-Message-ID: <90459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deno: 1.0.5 -> 1.1.0
+Date: Mon, 15 Jun 2020 09:56:38 +0000
+Message-ID: <90460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90460
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Nvidia fails to build with 5.7 on unstable.
-```
-/build/kernel/nvidia/nv-vm.c: In function 'nv_set_memory_array_type':
-/build/kernel/nvidia/nv-vm.c:66:13: error: implicit declaration of function 'set_memory_array_uc'; did you mean 'set_pages_array_uc'? [-Werror=implicit-function-declaration]
-   66 |             set_memory_array_uc(pages, num_pages);
-      |             ^~~~~~~~~~~~~~~~~~~
-      |             set_pages_array_uc
-/build/kernel/nvidia/nv-vm.c:69:13: error: implicit declaration of function 'set_memory_array_wb'; did you mean 'set_pages_array_wb'? [-Werror=implicit-function-declaration]
-   69 |             set_memory_array_wb(pages, num_pages);
-      |             ^~~~~~~~~~~~~~~~~~~
-      |             set_pages_array_wb
+###### Motivation for this change
 
-builder for '/nix/store/qlkblmpmz43vgl8ydh3zj7if0mzrp1jl-nvidia-x11-440.82-5.7.2.drv' failed with exit code 2
-```
+Upgrade `deno` to `1.1.0`
 
-Seems like there is a fix
+Fix dependency issue in update script
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90459
+GitHub: https://github.com/NixOS/nixpkgs/pull/90460
+base-commit: 63d98cab9badccc2c76dc16b15a3c68e0b7eca4e
