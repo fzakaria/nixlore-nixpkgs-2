@@ -1,94 +1,69 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python.pkgs.kiwisolver: fix build
-Date: Mon, 15 Jun 2020 06:32:00 +0000
-Message-ID: <90447.patch.9a49beb08d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python.pkgs.pygments: fixup
+Date: Mon, 15 Jun 2020 06:32:01 +0000
+Message-ID: <90447.patch.535ae9d44ead@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/9a49beb08d02b74c6440896fd55a18b260a7f305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/535ae9d44ead71cf362122e341485eb48238d3eb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kiwisolver/1_1.nix         | 28 +++++++++++++++++++
- .../python-modules/kiwisolver/default.nix     |  5 ++++
+ .../python-modules/Pygments/2_5.nix           | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  5 +++-
- 3 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/kiwisolver/1_1.nix
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/Pygments/2_5.nix
 
-diff --git a/pkgs/development/python-modules/kiwisolver/1_1.nix b/pkgs/development/python-modules/kiwisolver/1_1.nix
+diff --git a/pkgs/development/python-modules/Pygments/2_5.nix b/pkgs/development/python-modules/Pygments/2_5.nix
 new file mode 100644
-index 000000000000..f4621c9c54de
+index 000000000000..a0c40550c9a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/kiwisolver/1_1.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/Pygments/2_5.nix
+@@ -0,0 +1,27 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, stdenv
-+, libcxx
++, docutils
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "kiwisolver";
-+  version = "1.1.0";
++  pname = "Pygments";
++  version = "2.5.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "53eaed412477c836e1b9522c19858a8557d6e595077830146182225613b11a75";
++    sha256 = "98c8aa5a9f778fcd1026a17361ddaf7330d1b7c62ae97c3bb0ae73e0b9b6b0fe";
 +  };
 +
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
++  propagatedBuildInputs = [ docutils ];
 +
-+  # Does not include tests
++  # Circular dependency with sphinx
 +  doCheck = false;
 +
 +  meta = {
-+    description = "A fast implementation of the Cassowary constraint solver";
-+    homepage = "https://github.com/nucleic/kiwi";
-+    license = lib.licenses.bsd3;
++    homepage = "https://pygments.org/";
++    description = "A generic syntax highlighter";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ ];
 +  };
-+
 +}
-diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
-index e55a85748193..23cff218e83a 100644
---- a/pkgs/development/python-modules/kiwisolver/default.nix
-+++ b/pkgs/development/python-modules/kiwisolver/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , stdenv
- , libcxx
-+, cppy
- }:
- 
- buildPythonPackage rec {
-@@ -16,6 +17,10 @@ buildPythonPackage rec {
-   
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
-   
-+  nativeBuildInputs = [
-+    cppy
-+  ];
-+
-   # Does not include tests
-   doCheck = false;
- 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8617f13be49d..4b1d0ff01fc6 100644
+index 4b1d0ff01fc6..d6b46fa9e76a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4265,7 +4265,10 @@ in {
+@@ -5267,7 +5267,10 @@ in {
  
-   keyutils = callPackage ../development/python-modules/keyutils { inherit (pkgs) keyutils; };
+   pyglet = callPackage ../development/python-modules/pyglet {};
  
--  kiwisolver = callPackage ../development/python-modules/kiwisolver { };
-+  kiwisolver = if isPy3k then
-+    callPackage ../development/python-modules/kiwisolver { }
+-  pygments = callPackage ../development/python-modules/Pygments { };
++  pygments = if isPy3k then
++    callPackage ../development/python-modules/Pygments { }
 +  else
-+    callPackage ../development/python-modules/kiwisolver/1_1.nix { };
++    callPackage ../development/python-modules/Pygments/2_5.nix { };
  
-   klaus = callPackage ../development/python-modules/klaus {};
+   pygpgme = callPackage ../development/python-modules/pygpgme { };
  
