@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.6.2 -> 3.6.3
-Date: Sun, 14 Jun 2020 14:37:10 +0000
-Message-ID: <89712.closed.1592145430@nixpkgs.nixlore.dev>
-In-Reply-To: <89712@nixpkgs.nixlore.dev>
-References: <89712@nixpkgs.nixlore.dev>
+Subject: Re: python-xdis out of date for uncompyle6
+Date: Mon, 15 Jun 2020 02:43:19 +0000
+Message-ID: <89713.c643872371@nixpkgs.nixlore.dev>
+In-Reply-To: <89713@nixpkgs.nixlore.dev>
+References: <89713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89712
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89713#issuecomment-643872371
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I also have this issue.
