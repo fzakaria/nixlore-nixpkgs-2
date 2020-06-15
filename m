@@ -1,38 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python: wptserve: 2.0 -> 3.0
-Date: Mon, 15 Jun 2020 06:31:28 +0000
-Message-ID: <90447.patch.19e34f1a0c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python: wrapt: 1.11.2 -> 1.12.1
+Date: Mon, 15 Jun 2020 06:31:29 +0000
+Message-ID: <90447.patch.e4ad125b41e7@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/19e34f1a0c28c1733e4e86e1f37667cf402df917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/e4ad125b41e77867905df86c3c1c5b1cba87be56
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wptserve/default.nix | 4 ++--
+ pkgs/development/python-modules/wrapt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wptserve/default.nix b/pkgs/development/python-modules/wptserve/default.nix
-index 65e3669734f6..7caf36fa6b2b 100644
---- a/pkgs/development/python-modules/wptserve/default.nix
-+++ b/pkgs/development/python-modules/wptserve/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
+index a380e6ac3798..0d5376e10047 100644
+--- a/pkgs/development/python-modules/wrapt/default.nix
++++ b/pkgs/development/python-modules/wrapt/default.nix
+@@ -5,14 +5,14 @@
  
  buildPythonPackage rec {
-   pname = "wptserve";
--  version = "2.0";
-+  version = "3.0";
+   pname = "wrapt";
+-  version = "1.11.2";
++  version = "1.12.1";
  
-   disabled = isPy3k;
+   # No tests in archive
+   doCheck = false;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9d0c6adc279748abea81ac12b7a2cac97ebbdd87826dc11f6dbd85b781e9442a";
-+    sha256 = "11990a92b07e4535c2723c34a88bd905c66acec9cda6efa7a7b61371bfe8d87a";
+-    sha256 = "565a021fd19419476b9362b05eeaa094178de64f8361e44468f9e9d7843901e1";
++    sha256 = "b62ffa81fb85f4332a4f609cab4ac40709470da05643a082ec1eb88e6d9b97d7";
    };
  
-   postPatch = ''
+   meta = {
