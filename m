@@ -1,15 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Submit/stagit gopher
-Date: Mon, 15 Jun 2020 16:46:00 +0000
-Message-ID: <90502.c644246948@nixpkgs.nixlore.dev>
-In-Reply-To: <90502@nixpkgs.nixlore.dev>
-References: <90502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] impy,evilpixie: init
+Date: Mon, 15 Jun 2020 16:49:42 +0000
+Message-ID: <90515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90502#issuecomment-644246948
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90515
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, except that the maintainer file changes can be in this PR, it should just be in a different commit than the actual package addition.
+##### Motivation for this change
+
+Cool pixel-oriented image editor. We're missing those.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90515
+base-commit: af3c1000a4c519348a527a07497646c915a01857
