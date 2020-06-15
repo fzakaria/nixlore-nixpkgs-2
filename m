@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python: yattag: 1.12.2 -> 1.13.2
-Date: Mon, 15 Jun 2020 06:31:32 +0000
-Message-ID: <90447.patch.5aeb36ac1a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python: yt: 3.5.1 -> 3.6.0
+Date: Mon, 15 Jun 2020 06:31:33 +0000
+Message-ID: <90447.patch.2989bc70ec94@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/5aeb36ac1a972ca59b27ac22aa925d803d600d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/2989bc70ec94af346356a0cea1d1fde632e4e5c2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yattag/default.nix | 4 ++--
+ pkgs/development/python-modules/yt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yattag/default.nix b/pkgs/development/python-modules/yattag/default.nix
-index 32b378ddd57b..f9b597e9f785 100644
---- a/pkgs/development/python-modules/yattag/default.nix
-+++ b/pkgs/development/python-modules/yattag/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/yt/default.nix b/pkgs/development/python-modules/yt/default.nix
+index ce89ec0fd3d4..353400120f3c 100644
+--- a/pkgs/development/python-modules/yt/default.nix
++++ b/pkgs/development/python-modules/yt/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "yattag";
--  version = "1.12.2";
-+  version = "1.13.2";
+   pname = "yt";
+-  version = "3.5.1";
++  version = "3.6.0";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1g0zhf09vs8cq0l5lx10dnqpimvg5mzh9k0z12n6nnfsw11cila7";
-+    sha256 = "41c1182f81e69bc53d8763c5bb9d27f54ae05ce581ee4e41c7931cc2f2479262";
+-    sha256 = "c8ef8eceb934dc189d63dc336109fad3002140a9a32b19f38d1812d5d5a30d71";
++    sha256 = "effb00536f19fd2bdc18f67dacd5550b82066a6adce5b928f27a01d7505109ec";
    };
  
-   meta = with lib; {
+   buildInputs = [
