@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python: typeguard: 2.7.1 -> 2.8.0
-Date: Mon, 15 Jun 2020 06:31:08 +0000
-Message-ID: <90447.patch.9993c38682d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python: tzlocal: 2.0.0 -> 2.1
+Date: Mon, 15 Jun 2020 06:31:09 +0000
+Message-ID: <90447.patch.fff2887cd412@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/9993c38682d2889b784c845145d7b00c1fb126ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/fff2887cd412e264f7a35a75c376ba6f69540898
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typeguard/default.nix | 4 ++--
+ pkgs/development/python-modules/tzlocal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
-index 042bd2e76547..da75b7f18dca 100644
---- a/pkgs/development/python-modules/typeguard/default.nix
-+++ b/pkgs/development/python-modules/typeguard/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/tzlocal/default.nix b/pkgs/development/python-modules/tzlocal/default.nix
+index f10f76d53cf3..e5ab11595303 100644
+--- a/pkgs/development/python-modules/tzlocal/default.nix
++++ b/pkgs/development/python-modules/tzlocal/default.nix
+@@ -3,13 +3,13 @@
  
  buildPythonPackage rec {
-   pname = "typeguard";
--  version = "2.7.1";
-+  version = "2.8.0";
+   pname = "tzlocal";
+-  version = "2.0.0";
++  version = "2.1";
+ 
+   propagatedBuildInputs = [ pytz ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2d545c71e9439c21bcd7c28f5f55b3606e6106f7031ab58375656a1aed483ef2";
-+    sha256 = "e718f493d805d596cba238a61aa83b874530a333783ca9d597fe5bf27143f042";
+-    sha256 = "949b9dd5ba4be17190a80c0268167d7e6c92c62b30026cf9764caf3e308e5590";
++    sha256 = "643c97c5294aedc737780a49d9df30889321cbe1204eac2c2ec6134035a92e44";
    };
  
-   buildInputs = [ setuptools_scm ];
+   # test fail (timezone test fail)
