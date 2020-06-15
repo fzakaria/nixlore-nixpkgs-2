@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Mon, 15 Jun 2020 18:35:23 +0000
-Message-ID: <90245.c644307011@nixpkgs.nixlore.dev>
-In-Reply-To: <90245@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Submit/stagit gopher
+Date: Mon, 15 Jun 2020 18:36:33 +0000
+Message-ID: <90502.rc440370255@nixpkgs.nixlore.dev>
+In-Reply-To: <90502.patch.9a8e69f734b6@nixpkgs.nixlore.dev>
+References: <90502@nixpkgs.nixlore.dev> <90502.patch.9a8e69f734b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#issuecomment-644307011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90502#discussion_r440370255
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/stagit-gopher/default.nix b/pkgs/development/tools/stagit-gopher/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  pname = "stagit-gopher";
+> +  version = "0.9.3";
+> +
+> +  src = fetchgit {
+> +    url = "git://git.codemadness.org/stagit-gopher";
+> +    rev = version;
+> +    sha256 = "0dcyi3k900jb8p5qhgfk91gvplblysgfz1vyn6pqrlk931hpac80";
+> +    };
 
-https://discourse.nixos.org/t/guidelines-on-packaging-fonts/7683/1
+Indentation seems to be wrong here
