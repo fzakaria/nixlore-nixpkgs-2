@@ -1,29 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Mon, 15 Jun 2020 21:34:05 +0000
-Message-ID: <90245.rc440459933@nixpkgs.nixlore.dev>
-In-Reply-To: <90245.rc440244043@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev> <90245.rc440244043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-desktop: 3.36.2 -> 3.36.3.1
+Date: Mon, 15 Jun 2020 21:49:22 +0000
+Message-ID: <90534.c644408431@nixpkgs.nixlore.dev>
+In-Reply-To: <90534@nixpkgs.nixlore.dev>
+References: <90534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#discussion_r440459933
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90534#issuecomment-644408431
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/alegreya-sans/default.nix b/pkgs/data/fonts/alegreya-sans/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  '';
-> +
-> +  sha256 = "07yi9viil2k4hrw18525cc9apcz9ynk1vsinc5n7snwnky2mj97y";
-> +
-> +  meta = with lib; {
-> +    description = "Humanist sans serif family with a calligraphic feeling";
-> +    longDescription = ''
-> +      Alegreya Sans is a humanist sans serif family with a calligraphic feeling that conveys a dynamic and varied rhythm, This gives a pleasant feeling to readers of long texts.
-
-[Issue](https://github.com/NixOS/nixos-homepage/issues/473) opened... and subsequently closed, as they will soon be switching to a new page which renders it better.
-
-I also fixed the typo.
+[Changes](https://gitlab.gnome.org/GNOME/gnome-desktop/-/blob/ee338733ce62f1fa6203c12693469b8b6cfa2106/NEWS) look fine.
