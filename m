@@ -1,67 +1,67 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python2.pkgs.catalogue: keep 1.0.0 for python 2
-Date: Mon, 15 Jun 2020 06:32:04 +0000
-Message-ID: <90447.patch.82c8cfe12c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python.pkgs.sphinxcontrib-websupport: keep 1.1.2 for python 2
+Date: Mon, 15 Jun 2020 06:32:05 +0000
+Message-ID: <90447.patch.5b0379ba9012@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/82c8cfe12c0a417b3102703003b5375ef9e07d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/5b0379ba90121a9a16354e9dff9ec51956de2483
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/catalogue/1.nix            | 24 +++++++++++++++++++
+ .../sphinxcontrib-websupport/1_1.nix          | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  5 +++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/catalogue/1.nix
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-websupport/1_1.nix
 
-diff --git a/pkgs/development/python-modules/catalogue/1.nix b/pkgs/development/python-modules/catalogue/1.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-websupport/1_1.nix b/pkgs/development/python-modules/sphinxcontrib-websupport/1_1.nix
 new file mode 100644
-index 000000000000..9376377e9c77
+index 000000000000..b1bdf6a0dff6
 --- /dev/null
-+++ b/pkgs/development/python-modules/catalogue/1.nix
-@@ -0,0 +1,24 @@
-+{ stdenv
++++ b/pkgs/development/python-modules/sphinxcontrib-websupport/1_1.nix
+@@ -0,0 +1,25 @@
++{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, importlib-metadata
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "catalogue";
-+  version = "1.0.0";
++  pname = "sphinxcontrib-websupport";
++  version = "1.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d74d1d856c6b36a37bf14aa6dbbc27d0582667b7ab979a6108e61a575e8723f5";
++    sha256 = "1501befb0fdf1d1c29a800fdbf4ef5dc5369377300ddbdd16d2cd40e54c6eefc";
 +  };
 +
-+  propagatedBuildInputs = [ importlib-metadata ];
++  propagatedBuildInputs = [ six ];
 +
-+  meta = with stdenv.lib; {
-+    description = "Tiny library for adding function or object registries";
-+    homepage = "https://github.com/explosion/catalogue";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ danieldk ];
-+    };
++  doCheck = false;
++
++  meta = {
++    description = "Sphinx API for Web Apps";
++    homepage = "http://sphinx-doc.org/";
++    license = lib.licenses.bsd2;
++  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d795669d2c7..31cfe3cd60a8 100644
+index 31cfe3cd60a8..3612ff772a97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -566,7 +566,10 @@ in {
+@@ -5862,7 +5862,10 @@ in {
  
-   cadquery = callPackage ../development/python-modules/cadquery { };
+   sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
  
--  catalogue = callPackage ../development/python-modules/catalogue { };
-+  catalogue = if isPy3k then
-+    callPackage ../development/python-modules/catalogue { }
+-  sphinxcontrib-websupport = callPackage ../development/python-modules/sphinxcontrib-websupport { };
++  sphinxcontrib-websupport = if isPy3k then
++    callPackage ../development/python-modules/sphinxcontrib-websupport { }
 +  else
-+    callPackage ../development/python-modules/catalogue/1.nix { };
++    callPackage ../development/python-modules/sphinxcontrib-websupport/1_1.nix { };
  
-   cbeams = callPackage ../misc/cbeams { };
+   hieroglyph = callPackage ../development/python-modules/hieroglyph { };
  
