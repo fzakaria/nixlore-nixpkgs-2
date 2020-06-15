@@ -1,41 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: set BUILD_CC for cross compilation
-Date: Mon, 15 Jun 2020 19:20:35 +0000
-Message-ID: <90527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: set BUILD_CC for cross compilation
+Date: Mon, 15 Jun 2020 19:20:36 +0000
+Message-ID: <90527.patch.6cdbb1fb1feb@nixpkgs.nixlore.dev>
+In-Reply-To: <90527@nixpkgs.nixlore.dev>
+References: <90527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90527/commits/6cdbb1fb1febfd97ab4490fba461c9eb6453fa33
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Fix the cross compilation for `bind`, that was broken in #86166.
-
-```
-nix build nixpkgs.pkgsCross.aarch64-multiplatform.bind
-```
-
-###### Things done
-
-I followed the suggestion in https://github.com/NixOS/nixpkgs/pull/86166#issuecomment-633153996.
-
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is due to a hint by @Ericson2314 in
+https://github.com/NixOS/nixpkgs/pull/86166#issuecomment-633153996
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90527
-base-commit: eaac62106419a4275d1c333a961e93e58d23ce94
+ pkgs/servers/dns/bind/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index a7581ccbb119..2aae5634cc5e 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -54,7 +54,8 @@ stdenv.mkDerivation rec {
+     "--without-eddsa"
+     "--with-aes"
+   ] ++ lib.optional stdenv.isLinux "--with-libcap=${libcap.dev}"
+-    ++ lib.optional enableSeccomp "--enable-seccomp";
++    ++ lib.optional enableSeccomp "--enable-seccomp"
++    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "BUILD_CC=$(CC_FOR_BUILD)";
+ 
+   postInstall = ''
+     moveToOutput bin/bind9-config $dev
