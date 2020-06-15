@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 15 Jun 2020 06:26:50 +0000
-Message-ID: <90058.merged.1592202410@nixpkgs.nixlore.dev>
-In-Reply-To: <90058@nixpkgs.nixlore.dev>
-References: <90058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.03] Backport of nixpart0 fixes against glibc >= 2.28
+Date: Mon, 15 Jun 2020 10:01:03 +0000
+Message-ID: <90064.merged.1592215263@nixpkgs.nixlore.dev>
+In-Reply-To: <90064@nixpkgs.nixlore.dev>
+References: <90064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90064
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5f77688612a46bddcba990a3e3d8dc7e257c81.
+Merged into release-20.03 as 927d4e68500c1672beefe356bf1bda7474933e8f.
