@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python: vcrpy: 3.0.0 -> 4.0.2
-Date: Mon, 15 Jun 2020 06:31:17 +0000
-Message-ID: <90447.patch.5f0d149848e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python: vega: 2.6.0 -> 3.4.0
+Date: Mon, 15 Jun 2020 06:31:18 +0000
+Message-ID: <90447.patch.3eba59e24fae@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/5f0d149848e8612f2c0765a90816318f8112a49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/3eba59e24fae1e135ec4a731e66a7c11406f6a8f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vcrpy/default.nix | 4 ++--
+ pkgs/development/python-modules/vega/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
-index ddd4015aad1e..0dd88ba19798 100644
---- a/pkgs/development/python-modules/vcrpy/default.nix
-+++ b/pkgs/development/python-modules/vcrpy/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
+index 4bd3f1b99318..6f445e9474e4 100644
+--- a/pkgs/development/python-modules/vega/default.nix
++++ b/pkgs/development/python-modules/vega/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "vcrpy";
--  version = "3.0.0";
-+  version = "4.0.2";
+   pname = "vega";
+-  version = "2.6.0";
++  version = "3.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "21168d5ae14263a833d4b71acfd8278d8841114f24be1b4ab4a5719d0c7f07bc";
-+    sha256 = "9740c5b1b63626ec55cefb415259a2c77ce00751e97b0f7f214037baaf13c7bf";
+-    sha256 = "c66354d6d164cc3d7254bcd129d8d861daf4a9e9cb8738b1724791777f6c29f0";
++    sha256 = "f343ceb11add58d24cd320d69e410b111a56c98c9069ebb4ef89c608c4c1950d";
    };
  
-   checkInputs = [
+   buildInputs = [ pytest ];
