@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python: sympy: 1.5.1 -> 1.6
-Date: Mon, 15 Jun 2020 06:30:48 +0000
-Message-ID: <90447.patch.2d1ac526f453@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python: tasklib: 1.3.0 -> 2.1.1
+Date: Mon, 15 Jun 2020 06:30:49 +0000
+Message-ID: <90447.patch.0839dece4f99@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/2d1ac526f4538b5e2611cffb1fa242746b5e8a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/0839dece4f99586138a702f08c66661e3b30b953
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sympy/default.nix | 4 ++--
+ pkgs/development/python-modules/tasklib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
-index 3a03fae154d7..59605f555d36 100644
---- a/pkgs/development/python-modules/sympy/default.nix
-+++ b/pkgs/development/python-modules/sympy/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
+index 9e37df17bf29..a49ba37e91a4 100644
+--- a/pkgs/development/python-modules/tasklib/default.nix
++++ b/pkgs/development/python-modules/tasklib/default.nix
+@@ -8,11 +8,11 @@ wsl_stub = writeShellScriptBin "wsl" "true";
  
- buildPythonPackage rec {
-   pname = "sympy";
--  version = "1.5.1"; # Upgrades may break sage. Please test or ping @timokau.
-+  version = "1.6"; # Upgrades may break sage. Please test or ping @timokau.
+ in buildPythonPackage rec {
+   pname = "tasklib";
+-  version = "1.3.0";
++  version = "2.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d77901d748287d15281f5ffe5b0fef62dd38f357c2b827c44ff07f35695f4e7e";
-+    sha256 = "9769e3d2952e211b1245f1d0dfdbfbdde1f7779a3953832b7dd2b88a21ca6cc6";
+-    sha256 = "19yra86g3wz2xgk22dnrjjh3gla969vb8jrps5rf0cdmsm9qqisv";
++    sha256 = "e2cfe5073b9d30c564e6c547fdb0f45eb66da5d4d138c20fb87d549315892f2c";
    };
  
-   checkInputs = [ glibcLocales ];
+   propagatedBuildInputs = [
