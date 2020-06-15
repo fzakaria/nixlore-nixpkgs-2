@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luxcorerender: dependency: python35 -> python36
-Date: Mon, 15 Jun 2020 19:38:54 +0000
-Message-ID: <89755.c644337164@nixpkgs.nixlore.dev>
-In-Reply-To: <89755@nixpkgs.nixlore.dev>
-References: <89755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pantalaimon: fix build
+Date: Mon, 15 Jun 2020 20:11:22 +0000
+Message-ID: <89694.c644353573@nixpkgs.nixlore.dev>
+In-Reply-To: <89694@nixpkgs.nixlore.dev>
+References: <89694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89755#issuecomment-644337164
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89694#issuecomment-644353573
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh merge?
+rebased on staging-next. I don't know why some r-ryantm and others commits are here, though.
