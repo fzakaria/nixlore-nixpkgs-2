@@ -1,38 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmapshack: 1.14.1 -> 1.15.0
-Date: Mon, 15 Jun 2020 14:30:39 +0000
-Message-ID: <90496.patch.aef4e068ab1e@nixpkgs.nixlore.dev>
-In-Reply-To: <90496@nixpkgs.nixlore.dev>
-References: <90496@nixpkgs.nixlore.dev>
+Subject: Re: Please, update `nixos-unstable` channel, if it is possible - more frequently, so contributors can test and contribute
+Date: Mon, 15 Jun 2020 14:32:50 +0000
+Message-ID: <90384.c644172256@nixpkgs.nixlore.dev>
+In-Reply-To: <90384@nixpkgs.nixlore.dev>
+References: <90384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90496/commits/aef4e068ab1ef8a22f38dc830dc08df72d6512b4
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90384#issuecomment-644172256
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qmapshack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't know... more Hydra power would help (more frequent evaluations, faster builds of any fixes), and more people watching the channel-critical jobs and doing whatever they need to fix them (sometimes issues are not even related to any nixpkgs commits).  I do watch the jobs relatively frequently, but my paid work isn't really related to any Nix* stuff, so for me it's just free time and I certainly can't seriously promise anything... not sure if someone else would be willing to provide such guarantees to the community for free :-)
 
-diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-index edb5a9b37889..1a8758955cef 100644
---- a/pkgs/applications/misc/qmapshack/default.nix
-+++ b/pkgs/applications/misc/qmapshack/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "qmapshack";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "Maproom";
-     repo = pname;
-     rev = "V_${version}";
--    sha256 = "0hghynb4ac98fg1pwc645zriqkghxwp8mr3jhr87pa6fh0y848py";
-+    sha256 = "157bssrbwcc1w58b0v60jb3wrjf2ig4z6z6crjnpvflkqj5p8vwy";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Yes, maybe some other technical measures could be implemented to decrease the longest waits (I'm not sure), but first... it holds the same &ndash; someone has to implement them.
+
+BTW, anyone can try newer stuff _easily_ without waiting for channels (or use the small channels) and still get all binaries that are available at that time, but I'll assume all readers of this thread already know about that...
