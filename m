@@ -1,27 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: set CARGO_FEATURE_* when running the build script
-Date: Mon, 15 Jun 2020 13:30:28 +0000
-Message-ID: <90193.rc440176238@nixpkgs.nixlore.dev>
-In-Reply-To: <90193.rc440129905@nixpkgs.nixlore.dev>
-References: <90193@nixpkgs.nixlore.dev> <90193.rc440129905@nixpkgs.nixlore.dev>
+Subject: Re: Please, update `nixos-unstable` channel, if it is possible - more frequently, so contributors can test and contribute
+Date: Mon, 15 Jun 2020 13:32:07 +0000
+Message-ID: <90384.c644137169@nixpkgs.nixlore.dev>
+In-Reply-To: <90384@nixpkgs.nixlore.dev>
+References: <90384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90193#discussion_r440176238
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90384#issuecomment-644137169
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-> @@ -161,14 +165,24 @@ in ''
-> [...]
->       mkdir -p $OUT_DIR
-> -     target/build/${crateName}/build_script_build > target/build/${crateName}.opt
-> +
-> +     (
-> +       # Features should be set as environment variable for build scripts:
-> +       # https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-build-scripts
-> +       for feature in ${envFeatures}; do
-> +         export CARGO_FEATURE_$feature=1
+> Why close a report when the topic of the Report was not addressed in any way, shape, or form?
 
-Interesting, Cargo will set the environment variable with a space in it. So I guess we'll have to do that too.
+The report (and title at that point) was about channel not being updated.  That had been fixed.
