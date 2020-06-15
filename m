@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di: 4.47.3 -> 4.48
-Date: Mon, 15 Jun 2020 19:52:06 +0000
-Message-ID: <90529.patch.efb4e8d764f8@nixpkgs.nixlore.dev>
-In-Reply-To: <90529@nixpkgs.nixlore.dev>
-References: <90529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arb: 2.17.0 -> 2.18.0
+Date: Mon, 15 Jun 2020 19:58:31 +0000
+Message-ID: <90466.c644346997@nixpkgs.nixlore.dev>
+In-Reply-To: <90466@nixpkgs.nixlore.dev>
+References: <90466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90529/commits/efb4e8d764f84661958fae9ca48a8de8d7a875a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90466#issuecomment-644346997
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/di/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
-index 239544d20a6d..0a6ae26547bf 100644
---- a/pkgs/tools/system/di/default.nix
-+++ b/pkgs/tools/system/di/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "di";
--  version = "4.47.3";
-+  version = "4.48";
- 
-   src = fetchurl {
-     url = "https://gentoo.com/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0m4npba50sf5s61g5z3xd2r7937zwja941f2h3f081xi24c2hfck";
-+    sha256 = "0crvvfsxh8ryc0j19a2x52i9zacvggm8zi6j3kzygkcwnpz4km8r";
-   };
- 
-   makeFlags = [ "INSTALL_DIR=$(out)" ];
+https://trac.sagemath.org/ticket/28623#comment:9
