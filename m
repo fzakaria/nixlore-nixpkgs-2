@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: timezonefinder: 4.2.0 -> 4.4.0
-Date: Mon, 15 Jun 2020 06:30:55 +0000
-Message-ID: <90447.patch.712b2fff3a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: tld: 0.11.11 -> 0.12.2
+Date: Mon, 15 Jun 2020 06:30:56 +0000
+Message-ID: <90447.patch.9c4413db7275@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/712b2fff3a286e00079cbf580971417d6cab769a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/9c4413db72751cf8d10900ea8140f9730260a600
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/timezonefinder/default.nix | 4 ++--
+ pkgs/development/python-modules/tld/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
-index f4339bbce4a8..895ebd130ea2 100644
---- a/pkgs/development/python-modules/timezonefinder/default.nix
-+++ b/pkgs/development/python-modules/timezonefinder/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+index 1256ee7ff963..a8d00d075142 100644
+--- a/pkgs/development/python-modules/tld/default.nix
++++ b/pkgs/development/python-modules/tld/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "timezonefinder";
--  version = "4.2.0";
-+  version = "4.4.0";
- 
-   disabled = isPy27;
+ python.pkgs.buildPythonPackage rec {
+   pname   = "tld";
+-  version = "0.11.11";
++  version = "0.12.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0q8nd279labn03dz17s4xrglk1d31q9y8wcx99l51i5cxx53zsap";
-+    sha256 = "ccb7ee58f5da4b05eae2154eb615eb791487d3cfeaa2a690877737a898580a9e";
+-    sha256 = "72c7170f68ade92a07be43b363afc8e42a98ffa3700d899a984fdbeedb339bac";
++    sha256 = "cf8410a7ed7b9477f563fa158dabef5117d8374cba55f65142ba0af6dcd15d4d";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with python.pkgs; [ six ];
