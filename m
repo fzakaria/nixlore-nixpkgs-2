@@ -1,34 +1,38 @@
-From: "tapayne88" <tapayne88@users.noreply.github.com>
+From: "Tom Payne" <tom@tompayne.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fpp: fix python2 replace command and add python3 replace command
-Date: Mon, 15 Jun 2020 13:48:16 +0000
-Message-ID: <90485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fpp: fix python2 replace command and add python3 replace command, required since fpp swapped to use python3 by default
+Date: Mon, 15 Jun 2020 13:48:17 +0000
+Message-ID: <90485.patch.f0d2dd76823f@nixpkgs.nixlore.dev>
+In-Reply-To: <90485@nixpkgs.nixlore.dev>
+References: <90485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90485/commits/f0d2dd76823f92adf786ad6acdcb2765777feb99
 X-GitHub-Login: tapayne88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix fpp since they swapped to use python3 by default.
-https://github.com/facebook/PathPicker/blob/0.9.2/fpp#L20
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90485
-base-commit: 67a080588c133d68c42c7720a83eead14361cea4
+ pkgs/tools/misc/fpp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fpp/default.nix b/pkgs/tools/misc/fpp/default.nix
+index 7f68a14c5aa2..0df51aa7f712 100644
+--- a/pkgs/tools/misc/fpp/default.nix
++++ b/pkgs/tools/misc/fpp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, python3 }:
++{ stdenv, fetchFromGitHub, python2, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fpp";
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace fpp --replace 'PYTHONCMD="python"' 'PYTHONCMD="${python3.interpreter}"'
++    substituteInPlace fpp --replace 'PYTHONCMD="python2"' 'PYTHONCMD="${python2.interpreter}"'
++    substituteInPlace fpp --replace 'PYTHONCMD="python3"' 'PYTHONCMD="${python3.interpreter}"'
+   '';
+ 
+   installPhase = ''
