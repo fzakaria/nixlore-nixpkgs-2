@@ -1,54 +1,32 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gtk-doc broken on staging
-Date: Mon, 15 Jun 2020 09:02:43 +0000
-Message-ID: <90458@nixpkgs.nixlore.dev>
+Subject: nvidia fails to build on unstable
+Date: Mon, 15 Jun 2020 09:04:24 +0000
+Message-ID: <90459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90458
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-gtk-doc fails to build on staging
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `git checkout staging`
-2. `nix-build -A gtk-doc`
-
-**Expected behavior**
-It should build, like on master.
-
-**Screenshots**
+Nvidia fails to build with 5.7 on unstable.
 ```
-pythonRecompileBytecodePhase
-find: ‘/nix/store/mc57fx9abyhiskmxrmc1bb7sqlwx6y54-gtk-doc-1.32/lib/python3.8/site-packages’: No such file or directory
-builder for '/nix/store/mylaa1gjjmwg3y2sfzyg4pn76qc6ar86-gtk-doc-1.32.drv' failed with exit code 1
-error: build of '/nix/store/mylaa1gjjmwg3y2sfzyg4pn76qc6ar86-gtk-doc-1.32.drv' failed
+/build/kernel/nvidia/nv-vm.c: In function 'nv_set_memory_array_type':
+/build/kernel/nvidia/nv-vm.c:66:13: error: implicit declaration of function 'set_memory_array_uc'; did you mean 'set_pages_array_uc'? [-Werror=implicit-function-declaration]
+   66 |             set_memory_array_uc(pages, num_pages);
+      |             ^~~~~~~~~~~~~~~~~~~
+      |             set_pages_array_uc
+/build/kernel/nvidia/nv-vm.c:69:13: error: implicit declaration of function 'set_memory_array_wb'; did you mean 'set_pages_array_wb'? [-Werror=implicit-function-declaration]
+   69 |             set_memory_array_wb(pages, num_pages);
+      |             ^~~~~~~~~~~~~~~~~~~
+      |             set_pages_array_wb
+
+builder for '/nix/store/qlkblmpmz43vgl8ydh3zj7if0mzrp1jl-nvidia-x11-440.82-5.7.2.drv' failed with exit code 2
 ```
-**Notify maintainers**
 
-@pSub @worldofpeace
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.17, NixOS, 20.09.git.dad4bcd22bd (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `""`
- - channels(lucas): `""`
- - nixpkgs: `/home/lucas/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gtk-doc
-# a list of nixos modules affected by the problem
-module:
-```
+Seems like there is a fix
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90458
+GitHub: https://github.com/NixOS/nixpkgs/issues/90459
