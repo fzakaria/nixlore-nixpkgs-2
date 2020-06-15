@@ -1,22 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blockbook: 0.3.3 -> 0.3.4
-Date: Mon, 15 Jun 2020 10:28:36 +0000
-Message-ID: <90310.r430516377@nixpkgs.nixlore.dev>
-In-Reply-To: <90310@nixpkgs.nixlore.dev>
-References: <90310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimmm: init at 0.1.2
+Date: Mon, 15 Jun 2020 10:28:58 +0000
+Message-ID: <90451.c644045279@nixpkgs.nixlore.dev>
+In-Reply-To: <90451@nixpkgs.nixlore.dev>
+References: <90451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90310#pullrequestreview-430516377
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90451#issuecomment-644045279
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+(Just a random passer-by.) I just tested this build and can confirm that everything works. :-) I know a couple persons for which this tool might be useful. Thank you @joachimschmidt557 for your work!
