@@ -1,60 +1,159 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebazel: init at 0.1.4
-Date: Mon, 15 Jun 2020 17:16:31 +0000
-Message-ID: <90521.patch.6cddce1d1d5f@nixpkgs.nixlore.dev>
-In-Reply-To: <90521@nixpkgs.nixlore.dev>
-References: <90521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wxGTK3: make gtk2 and gtk3 specific variants
+Date: Mon, 15 Jun 2020 17:17:47 +0000
+Message-ID: <90428.r430842088@nixpkgs.nixlore.dev>
+In-Reply-To: <90428@nixpkgs.nixlore.dev>
+References: <90428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90521/commits/6cddce1d1d5fd0dca9ca955be41ce20f7495e40d
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90428#pullrequestreview-430842088
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rebazel/default.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/tools/rebazel/default.nix
+Approved.
 
-diff --git a/pkgs/development/tools/rebazel/default.nix b/pkgs/development/tools/rebazel/default.nix
-new file mode 100644
-index 000000000000..73a58ee100bf
---- /dev/null
-+++ b/pkgs/development/tools/rebazel/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+rustPlatform.buildRustPackage rec {
-+  pname = "rebazel";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "meetup";
-+    repo = "rebazel";
-+    rev = "v${version}";
-+    hash = "sha256-v84ZXhtJpejQmP61NmP06+qrtMu/0yb7UyD7U12xlME=";
-+  };
-+
-+  cargoSha256 = "sha256-2FmtbvtNfNoocj3Ly553KBLfOgBAa/eAxOrfZ3NGzzw=";
-+
-+  meta = with lib; {
-+    description = "tool for expediting bazel build workflows";
-+    homepage = "https://github.com/meetup/rebazel";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ zimbatm ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78f1bf6ac241..51e438517790 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10075,6 +10075,8 @@ in
- 
-   bazelisk = callPackage ../development/tools/bazelisk { };
- 
-+  rebazel = callPackage ../development/tools/rebazel { };
-+
-   buildBazelPackage = callPackage ../build-support/build-bazel-package { };
- 
-   bear = callPackage ../development/tools/build-managers/bear { };
+nix-review looks good (the two failures seem to be unrelated).
+
+Result of `nix-review pr 90428` [1](https://github.com/Mic92/nix-review)
+
+  9 package are marked as broken and were skipped:
+- couchdb (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - cuter (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlangR18 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlangR19 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - flamerobin (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - lfe_1_2 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.runsnakerun (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.squaremap (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - yaws (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+
+  2 package failed to build:
+- electricsheep (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - salut_a_toi (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+
+  121 package were build:
+- aegisub (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - audacity (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - boinc (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - bossa (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - cl (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - couchdb2 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - cubicsdr (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - curaByDagoma (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - cura_stable (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - diff-pdf (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - digikam (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - displaycal (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - dolphinEmu (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - dvdstyler (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - ejabberd (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - elixir (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - elixir_1_6 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - elixir_1_7 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - elixir_1_8 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - elixir_1_9 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlang (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlangR20 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlangR21 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlang_javac (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlang_odbc (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - erlang_odbc_javac (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - far2l (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - filezilla (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - fityk (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gnss-sdr (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gnuradio (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gnuradio-with-packages (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - golly (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - golly-beta (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gqrx (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-ais (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-gsm (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-limesdr (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-nacl (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-osmosdr (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - gr-rds (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - grandorgue (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - grass (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - hugin (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - inspectrum (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - kicad-small (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - kicad-unstable-small (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - lenmus (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - lfe (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - limesuite (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - loxodo (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - lutris (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - lutris-free (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - mavproxy (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - mercury (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - metamorphose2 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - mmex (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - notmuch-bower (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - odamex (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - opencpn (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - pantheon.nixpkgs-github-update (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl528Packages.AlienWxWidgets (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl528Packages.Wx (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl528Packages.WxGLCanvas (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl530Packages.AlienWxWidgets (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl530Packages.Wx (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - perl530Packages.WxGLCanvas (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - playonlinux (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - plover.stable (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - poedit (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - printrun (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - prusa-slicer (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - pwsafe (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.robotframework-ride (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.soapysdr-with-plugins (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.wxPython (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python27Packages.wxPython_4_0 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python37Packages.kicad (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python37Packages.soapysdr-with-plugins (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python37Packages.wxPython_4_0 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python38Packages.kicad (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python38Packages.soapysdr-with-plugins (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - python38Packages.wxPython_4_0 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - qradiolink (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - rabbitmq-server (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - radiotray-ng (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - rebar (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - rebar3 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - relxExe (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - rtl_433 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - saga (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - scyther (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - sdrangel (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - slade (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - sladeUnstable (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - slic3r (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - soapysdr-with-plugins (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - sooperlooper (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - spek (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - springLobby (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - torchat (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - treesheets (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - tsung (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - urh (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - veracrypt (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - welle-io (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wings (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - winpdb (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - woeusb (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+ - wxGTK30 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxGTK30-gtk3 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxGTK31 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxGTK31-gtk3 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxSVG (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxhexeditor (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxmaxima (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxsqlite3 (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - wxsqliteplus (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - xchm (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - xylib (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+  - zeroad (elixir_1_10 ,erlangR22 ,lfe_1_3 ,python27Packages.wxPython30 ,wxGTK30-gtk2 ,wxGTK31-gtk2)
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
