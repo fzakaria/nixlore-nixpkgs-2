@@ -1,39 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport: 4.1.0 -> 4.2.10
-Date: Mon, 15 Jun 2020 04:24:25 +0000
-Message-ID: <90435.patch.ade51901f1c7@nixpkgs.nixlore.dev>
-In-Reply-To: <90435@nixpkgs.nixlore.dev>
-References: <90435@nixpkgs.nixlore.dev>
+Subject: Firefox start crashes in sway while checking if it's default browser or not.
+Date: Mon, 15 Jun 2020 04:25:13 +0000
+Message-ID: <90436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90435/commits/ade51901f1c76db3d63fcb27347c1ccb6f266dde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90436
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Starting Firefox with "Always check if Firefox is your default browser" checked in preferences crashes it possibly only in sway as I haven't tried with other environments.
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 1e1c0f938dbe..bfd00a08e6ff 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -3,14 +3,14 @@
- 
- buildGoPackage rec {
-   pname = "teleport";
--  version = "4.1.0";
-+  version = "4.2.10";
- 
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
-   src = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "1yj4z9lzvwvv566d8c4351xj23vmw8zh9scx87dlf0qzqxri91wk";
-+    sha256 = "0y6qih4m8snzfj8ddbcfqx0cz4ric0i5vgz0rgqp6wpi2arwysnn";
-   };
- 
-   goPackagePath = "github.com/gravitational/teleport";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Check "Always check if Firefox is your default browser"
+2. Start Firefox
+3. Start again, it gives option to start it in safe mode.
+
+**Additional context**
+Problem occures in swaywm.
+I tried both firefox-wayland and unstable.firefox-wayland, no luck.
+I might need to open a new issue for it, but making firefox default browser setting doesn't do anything in sway.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+`these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/wqfv04xz2rpl2326ijghn1f2qgiyplb4-bash-interactive-4.4-p23-dev
+copying path '/nix/store/wqfv04xz2rpl2326ijghn1f2qgiyplb4-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.18, NixOS, 20.03.2157.db31e48c5c8 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2157.db31e48c5c8, nixos-unstable-20.09pre228622.029a5de0839"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos``
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90436
