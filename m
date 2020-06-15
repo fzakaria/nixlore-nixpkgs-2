@@ -1,12 +1,12 @@
 From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustCrate: set CARGO_FEATURE_* when running the build script
-Date: Mon, 15 Jun 2020 12:19:51 +0000
-Message-ID: <90193.rc440135259@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2020 12:23:20 +0000
+Message-ID: <90193.rc440137087@nixpkgs.nixlore.dev>
 In-Reply-To: <90193.rc440129905@nixpkgs.nixlore.dev>
 References: <90193@nixpkgs.nixlore.dev> <90193.rc440129905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90193#discussion_r440135259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90193#discussion_r440137087
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +       for feature in ${envFeatures}; do
 > +         export CARGO_FEATURE_$feature=1
 
-> are features allowed to contain whitespaces?
+Value is hardcoded to 1 in cargo 
 
-Yes, they are, though I don’t believe anybody actually uses features with spaces in them. Still a worthwhile corner-case to handle.
+https://github.com/rust-lang/cargo/blob/c719a05a81339ec6626965871fb93dcc6be8c14c/src/cargo/core/compiler/custom_build.rs#L213-L215
