@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datovka: 4.15.0 -> 4.15.1
-Date: Mon, 15 Jun 2020 17:12:18 +0000
-Message-ID: <90520.patch.004c6c149aae@nixpkgs.nixlore.dev>
-In-Reply-To: <90520@nixpkgs.nixlore.dev>
-References: <90520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rebazel: init at 0.1.4
+Date: Mon, 15 Jun 2020 17:16:30 +0000
+Message-ID: <90521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90520/commits/004c6c149aae67256853e7cd69a86626a04d02d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/datovka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+using this on a project
 
-diff --git a/pkgs/applications/networking/datovka/default.nix b/pkgs/applications/networking/datovka/default.nix
-index 976541177ddb..6dc996c79754 100644
---- a/pkgs/applications/networking/datovka/default.nix
-+++ b/pkgs/applications/networking/datovka/default.nix
-@@ -11,11 +11,11 @@
- 
- mkDerivation rec {
-   pname = "datovka";
--  version = "4.15.0";
-+  version = "4.15.1";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/datove_schranky/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1f311qnyiay34iqpik4x492py46my89j4nnbdf6qcidnydzas8r1";
-+    sha256 = "0ab1s1r6zrqxcfjnij5ar352kzyrl1m92c04nqk6hahpzzma2p3r";
-   };
- 
-   buildInputs = [ libisds qmake qtbase qtsvg libxml2 ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90521
+base-commit: ac897afeb320a662c4bf5d5f6ff672f6aafbd957
