@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
-Date: Mon, 15 Jun 2020 20:59:54 +0000
-Message-ID: <90115.rc440443916@nixpkgs.nixlore.dev>
-In-Reply-To: <90115.patch.632104e5a462@nixpkgs.nixlore.dev>
-References: <90115@nixpkgs.nixlore.dev> <90115.patch.632104e5a462@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2020 21:00:48 +0000
+Message-ID: <90115.rc440444393@nixpkgs.nixlore.dev>
+In-Reply-To: <90115.rc440443916@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev> <90115.rc440443916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#discussion_r440443916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#discussion_r440444393
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    <para>
 > +     <varname>services.postfix.sslCACert</varname> was replaced by <varname>services.postfix.tlsTrustedAuthorities</varname> which now defaults to system certifcate authorities.
 
-```suggestion
-     <varname>services.postfix.sslCACert</varname> was replaced by <varname>services.postfix.tlsTrustedAuthorities</varname> which now defaults to  the Nixpkgs certificate authorities (<varname>pkgs.cacert</varname>).
-```
+This should be moved to the section "Backward Incompatibilities".
