@@ -1,32 +1,45 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python37Packages.pydantic: fix tests
-Date: Mon, 15 Jun 2020 13:29:09 +0000
-Message-ID: <90482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python37Packages.pydantic: fix tests
+Date: Mon, 15 Jun 2020 13:29:10 +0000
+Message-ID: <90482.patch.5b9930026155@nixpkgs.nixlore.dev>
+In-Reply-To: <90482@nixpkgs.nixlore.dev>
+References: <90482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90482/commits/5b99300261558d347bf5d7d3c1422b7a9baea99c
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/122072923
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90482
-base-commit: 67a080588c133d68c42c7720a83eead14361cea4
+ pkgs/development/python-modules/pydantic/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index ef33b6fb2bd5..371bfba2f0f9 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , ujson
+ , email_validator
+ , typing-extensions
+@@ -22,6 +23,14 @@ buildPythonPackage rec {
+     sha256 = "0fwrx7p6d5vskg9ibganahiz9y9299idvdmzhjw62jy84gn1vrb4";
+   };
+ 
++  # fix tests, remove on next version bump
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/samuelcolvin/pydantic/commit/a5b0e741e585040a0ab8b0be94dd9dc2dd3afcc7.patch";
++      sha256 = "0v91ac3dw23rm73370s2ns84vi0xqbfzpvj84zb7xdiicx8fhmf1";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     ujson
+     email_validator
