@@ -1,31 +1,33 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "tasmo" <tasmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deno: fix update script dependency
-Date: Mon, 15 Jun 2020 09:56:40 +0000
-Message-ID: <90460.patch.5adbf9ad3962@nixpkgs.nixlore.dev>
-In-Reply-To: <90460@nixpkgs.nixlore.dev>
-References: <90460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] bitwig-studio3: 3.1.3 -> 3.2.2
+Date: Mon, 15 Jun 2020 09:59:17 +0000
+Message-ID: <90461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90460/commits/5adbf9ad3962f3df137c8332fdfd21bca2387730
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90461
+X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-prefetch-url comes with nix and isn't a package on it's own
----
- pkgs/development/web/deno/update/update.ts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/deno/update/update.ts b/pkgs/development/web/deno/update/update.ts
-index ab13cee9dbe2..18d451480137 100755
---- a/pkgs/development/web/deno/update/update.ts
-+++ b/pkgs/development/web/deno/update/update.ts
-@@ -1,6 +1,6 @@
- #!/usr/bin/env nix-shell
- /*
--#!nix-shell -i "deno run --allow-net --allow-run --allow-read --allow-write" -p deno git nix-prefetch nix-prefetch-url
-+#!nix-shell -i "deno run --allow-net --allow-run --allow-read --allow-write" -p deno git nix-prefetch
- */
- import {
-   commit,
+Update Bitwig Studio 3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90461
+base-commit: 63d98cab9badccc2c76dc16b15a3c68e0b7eca4e
