@@ -1,46 +1,29 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update-luarocks-packages script changes fetch url
-Date: Mon, 15 Jun 2020 20:49:01 +0000
-Message-ID: <90532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
+Date: Mon, 15 Jun 2020 20:56:13 +0000
+Message-ID: <90115.rc440441876@nixpkgs.nixlore.dev>
+In-Reply-To: <90115.patch.632104e5a462@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev> <90115.patch.632104e5a462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90532
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#discussion_r440441876
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I ran `update-luarocks-packages`, the `generated-packages` which previously has `fetchurl` set to `http://luarocks.org` is changed to `mirror://luarocks`. I don't know if this is an expected behaviour or not, in case it is I would like to be explained how can I contribute a luarocks package to nixpkgs.
+> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+> @@ -466,16 +466,18 @@ in
+> [...]
+> -      sslCert = mkOption {
+> +      tlsTrustedAuthorities = mkOption {
+>          type = types.str;
+> -        default = "";
+> -        description = "SSL certificate to use.";
+> +        default = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+> +        description = ''
+> +          File containing trusted certification authorities (CA) to verify certificates of mailservers contacted for mail delivery. This basically sets smtp_tls_CAfile and enables opportunistic tls. Defaults to NixOS trusted certification authorities.
 
-Also the `luv` derivation stops working on my system.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add an entry to `maintainers/scripts/luarocks-packages.csv` (optional)
-2. Run `maintainers/scripts/update-luarocks-packages pkgs/development/lua-modules/generated-packages.nix`
-
-**Expected behavior**
-The `generated-packages` diff shows a new derivation for the added entry and maybe some updated derivations for some other package.
-
-**Actual behavior**
-The `generated-packages` diff shows the new derivations, but show changes for all derivations. Mainly changes urls from `http://luarocks.org` to `mirror://luarocks` and license from a block to a one-liner.
-
-**Notify maintainers**
-
-@teto @Shados
-
-**Metadata**
+```suggestion
+          File containing trusted certification authorities (CA) to verify certificates of mailservers contacted for mail delivery. This basically sets smtp_tls_CAfile and enables opportunistic tls. Defaults to Nixpkgs trusted certification authorities.
 ```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.44, NixOS, 20.03.git.d4be3fdc80eM (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(pablo): `"home-manager-20.03"`
- - nixpkgs: `/home/pablo/code/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90532
