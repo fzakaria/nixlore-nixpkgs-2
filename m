@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bashmount: 3.2.0 -> 4.2.5
-Date: Mon, 15 Jun 2020 08:43:34 +0000
-Message-ID: <90454.patch.c8d1771277f8@nixpkgs.nixlore.dev>
-In-Reply-To: <90454@nixpkgs.nixlore.dev>
-References: <90454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cquery: remove
+Date: Mon, 15 Jun 2020 08:43:59 +0000
+Message-ID: <90455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90454/commits/c8d1771277f8db40e1f2e81e11a25e7a72a35633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90455
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bashmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/bashmount/default.nix b/pkgs/tools/filesystems/bashmount/default.nix
-index 5aeff6baaa9a..2d66dfcee9bb 100644
---- a/pkgs/tools/filesystems/bashmount/default.nix
-+++ b/pkgs/tools/filesystems/bashmount/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bashmount";
--  version = "3.2.0";
-+  version = "4.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "jamielinux";
-     repo = "bashmount";
-     rev = version;
--    sha256 = "0rki4s0jgz6vkywc6hcx9qa551r5bnjs7sw0rdh93k64l32kh644";
-+    sha256 = "1gvi2562vng887ba33s774lhhkacl8yl7d8b0yaxylzx0ap2y7l0";
-   };
- 
-   installPhase = ''
+cquery has been removed because it is abandoned by upstream. Consider switching to clangd or ccls instead.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90455
+base-commit: bec05ceb5b3711d15853b41586296f9b6653b4ad
