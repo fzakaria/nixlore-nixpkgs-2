@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python: yubico-client: 1.12.0 -> 1.13.0
-Date: Mon, 15 Jun 2020 06:31:34 +0000
-Message-ID: <90447.patch.4d12357dee75@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python: zarr: 2.3.2 -> 2.4.0
+Date: Mon, 15 Jun 2020 06:31:35 +0000
+Message-ID: <90447.patch.e5a6b00f8236@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/4d12357dee75fde389735b517293cbb099a26cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/e5a6b00f82363b52c4333402b7397e627c524745
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yubico-client/default.nix | 4 ++--
+ pkgs/development/python-modules/zarr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yubico-client/default.nix b/pkgs/development/python-modules/yubico-client/default.nix
-index f679c54f96ca..e8457055c180 100644
---- a/pkgs/development/python-modules/yubico-client/default.nix
-+++ b/pkgs/development/python-modules/yubico-client/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index ac7c2b6af010..d7d1df5993b7 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "yubico-client";
--  version = "1.12.0";
-+  version = "1.13.0";
+   pname = "zarr";
+-  version = "2.3.2";
++  version = "2.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d74c6341210c94b639f7c7c8930550e73d5c1be60402e418e9dc95e038f8527";
-+    sha256 = "e3b86cd2a123105edfacad40551c7b26e9c1193d81ffe168ee704ebfd3d11162";
+-    sha256 = "c62d0158fb287151c978904935a177b3d2d318dea3057cfbeac8541915dfa105";
++    sha256 = "53aa21b989a47ddc5e916eaff6115b824c0864444b1c6f3aaf4f6cf9a51ed608";
    };
  
-   propagatedBuildInputs = [ requests ];
+   nativeBuildInputs = [
