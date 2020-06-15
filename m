@@ -1,33 +1,35 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3.pkgs.curio: fix build
-Date: Mon, 15 Jun 2020 06:32:17 +0000
-Message-ID: <90447.patch.0fd6b52880b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] pythonPackages.txaio: disabled python2
+Date: Mon, 15 Jun 2020 06:32:18 +0000
+Message-ID: <90447.patch.7670a03a6394@nixpkgs.nixlore.dev>
 In-Reply-To: <90447@nixpkgs.nixlore.dev>
 References: <90447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/0fd6b52880b91848b4417d414f3a913b9507f632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447/commits/7670a03a6394037e1a49932ee1376d5c8ddd196d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+  Processing ./txaio-20.4.1-py2.py3-none-any.whl
+  ERROR: Package 'txaio' requires a different Python: 2.7.18 not in '>=3.5'
 ---
- pkgs/development/python-modules/curio/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/txaio/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
-index 16162b27dc6a..5852f518ab52 100644
---- a/pkgs/development/python-modules/curio/default.nix
-+++ b/pkgs/development/python-modules/curio/default.nix
-@@ -24,9 +24,7 @@ buildPythonPackage rec {
-   # test_aside_basic times out,
-   # test_aside_cancel fails because modifies PYTHONPATH and cant find pytest
-   checkPhase = ''
--    # __pycache__ was packaged accidentally, https://github.com/dabeaz/curio/issues/301
--    rm -r tests/__pycache__
--    pytest --deselect tests/test_task.py::test_aside_basic --deselect tests/test_task.py::test_aside_cancel
-+    pytest --deselect tests/test_task.py::test_aside_basic --deselect tests/test_task.py::test_aside_cancel -k "not test_ssl_outgoing"
-   '';
+diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
+index efadddade1e1..7e87a2d59ea4 100644
+--- a/pkgs/development/python-modules/txaio/default.nix
++++ b/pkgs/development/python-modules/txaio/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, six, twisted,isPy37 }:
++{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, six, twisted, isPy37, isPy27 }:
  
-   meta = with lib; {
+ buildPythonPackage rec {
+   pname = "txaio";
+   version = "20.4.1";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
