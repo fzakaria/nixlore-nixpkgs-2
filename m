@@ -1,34 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] python2Packages: default to dontUsePythonRecompileBytecode = true;
-Date: Tue, 16 Jun 2020 20:05:15 +0000
-Message-ID: <90636@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] python2Packages: default to dontUsePythonRecompileBytecode = true;
+Date: Tue, 16 Jun 2020 20:05:16 +0000
+Message-ID: <90636.patch.b6654d9d6cad@nixpkgs.nixlore.dev>
+In-Reply-To: <90636@nixpkgs.nixlore.dev>
+References: <90636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636/commits/b6654d9d6cad615835d6d60b9a8da8f41bfdcc77
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Help alleviate some of the pain around python2, just disable recompiling the bytecode, as many packages either contain python3-only test or sample code.
-
-related: #90447
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90636
-base-commit: 5815ecae38e7e1466639f6187dc7da03e64f2b7f
+ .../development/interpreters/python/mk-python-derivation.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 41efddbb3e02..595102524091 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -165,6 +165,11 @@ let
+   # Python packages built through cross-compilation are always for the host platform.
+   disallowedReferences = lib.optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [ python.pythonForBuild ];
+ 
++  # many packages that support python2, may include code
++  # which python2 is not able to compile
++  # mkDerivation hash will not change when passed null attrs
++  dontUsePythonRecompileBytecode = attrs.dontUsePythonRecompileBytecode or (if python.isPy27 then true else null);
++
+   meta = {
+     # default to python's platforms
+     platforms = python.meta.platforms;
