@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexibee: 2019.3.1.3 -> 2020.2.0.7
-Date: Tue, 16 Jun 2020 10:38:44 +0000
-Message-ID: <90550.closed.1592303924@nixpkgs.nixlore.dev>
-In-Reply-To: <90550@nixpkgs.nixlore.dev>
-References: <90550@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build simpy
+Date: Tue, 16 Jun 2020 10:47:17 +0000
+Message-ID: <90494.c644687297@nixpkgs.nixlore.dev>
+In-Reply-To: <90494@nixpkgs.nixlore.dev>
+References: <90494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90550
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90494#issuecomment-644687297
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Simpy is now building, but importing and using it in Python yields another error: `ModuleNotFoundError: No module named 'pkg_resources'`, which seems to stem from a „broken“ `setuptools` package as far as my research led me. So maybe something with the `setuptools_scm` package may not be right?
