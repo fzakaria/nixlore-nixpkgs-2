@@ -1,83 +1,47 @@
 From: "Dominik Michael Rauh" <dmrauh@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gretl: init at 2020b
-Date: Tue, 16 Jun 2020 11:09:16 +0000
-Message-ID: <90596.patch.70036d8b2bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] simpy: add missing dependencies
+Date: Tue, 16 Jun 2020 11:09:17 +0000
+Message-ID: <90596.patch.c2eb932e31a6@nixpkgs.nixlore.dev>
 In-Reply-To: <90596@nixpkgs.nixlore.dev>
 References: <90596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90596/commits/70036d8b2bd7402d5b6f018173fc928d2092b2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90596/commits/c2eb932e31a6821a20791aa750dc7e67cb0d6113
 X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/gretl/default.nix            | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/science/math/gretl/default.nix
+ pkgs/development/python-modules/simpy/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
-new file mode 100644
-index 000000000000..91b01c895d3f
---- /dev/null
-+++ b/pkgs/applications/science/math/gretl/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, fetchurl, curl, fftw, gmp, gnuplot, gtk3, gtksourceview3, json-glib
-+, lapack, libxml2, mpfr, openblas, pkg-config, readline }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gretl";
-+  version = "2020b";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
-+    sha256 = "0mpb8gc0mcfql8lzwknpkf1sg7mj9ikzd8r1x5xniabd9mmdhplm";
-+  };
-+
-+  buildInputs = [
-+    curl
-+    fftw
-+    gmp
-+    gnuplot
-+    gtk3
-+    gtksourceview3
-+    json-glib
-+    lapack
-+    libxml2
-+    mpfr
-+    openblas
-+    readline
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "A software package for econometric analysis";
-+    longDescription = ''
-+      gretl is a cross-platform software package for econometric analysis,
-+      written in the C programming language.
-+    '';
-+    homepage = "http://gretl.sourceforge.net";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ dmrauh ];
-+    platforms = with platforms; all;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc405432704d..d5d39d8807d0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -211,6 +211,8 @@ in
+diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
+index bcf853e999ce..fdc8d95484a8 100644
+--- a/pkgs/development/python-modules/simpy/default.nix
++++ b/pkgs/development/python-modules/simpy/default.nix
+@@ -1,4 +1,5 @@
+-{ buildPythonPackage, fetchPypi, lib }:
++{ buildPythonPackage, fetchPypi, lib, pytestCheckHook, setuptools
++, setuptools_scm }:
  
-   digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox { };
+ buildPythonPackage rec {
+   pname = "simpy";
+@@ -9,10 +10,16 @@ buildPythonPackage rec {
+     sha256 = "dd8c16ca3cff1574c99fe9f5ea4019c631c327f2bdc842e8b1a5c55f5e3e9d27";
+   };
  
-+  gretl = callPackage ../applications/science/math/gretl { };
++  nativeBuildInputs = [ setuptools_scm setuptools ];
 +
-   grsync = callPackage ../applications/misc/grsync { };
- 
-   dockerTools = callPackage ../build-support/docker { };
++  propagatedBuildInputs = [ setuptools ];
++
++  checkInputs = [ pytestCheckHook ];
++
+   meta = with lib; {
+     homepage = "https://simpy.readthedocs.io/en/latest/";
+     description = "A process-based discrete-event simulation framework based on standard Python.";
+     license = [ licenses.mit ];
+-    maintainers = with maintainers; [ shlevy ];
++    maintainers = with maintainers; [ dmrauh shlevy ];
+   };
+ }
