@@ -1,39 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jc: 1.11.2 -> 1.11.6
-Date: Tue, 16 Jun 2020 02:43:05 +0000
-Message-ID: <90571.patch.9130ec5be1dc@nixpkgs.nixlore.dev>
-In-Reply-To: <90571@nixpkgs.nixlore.dev>
-References: <90571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpplint: 1.3.0 -> 1.5.1
+Date: Tue, 16 Jun 2020 02:55:41 +0000
+Message-ID: <90556.c644500867@nixpkgs.nixlore.dev>
+In-Reply-To: <90556@nixpkgs.nixlore.dev>
+References: <90556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90571/commits/9130ec5be1dc37f9c7c2fd3af6f7cb0f9fa641eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90556#issuecomment-644500867
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 90556` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index e7942760b72c..e48fec89b9d7 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.11.2";
-+  version = "1.11.6";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = "jc";
-     rev = "v${version}";
--    sha256 = "1gsvjgypjgw5a0k85kdvbbf7q6wspmv6z76acrgnidhav8sdn4dm";
-+    sha256 = "0jyygq7zmam7yriiv5j4d6mpjdi2p3p7d53bn3qwfzkh4ifsbfan";
-   };
- 
-   propagatedBuildInputs = [ ruamel_yaml xmltodict pygments ];
+  1 package built:
+- cpplint
