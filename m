@@ -1,19 +1,17 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pantalaimon: fix build
-Date: Tue, 16 Jun 2020 14:46:08 +0000
-Message-ID: <89694.r431582561@nixpkgs.nixlore.dev>
-In-Reply-To: <89694@nixpkgs.nixlore.dev>
-References: <89694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiio: 0.19 -> 0.20
+Date: Tue, 16 Jun 2020 15:14:22 +0000
+Message-ID: <89634.r431614214@nixpkgs.nixlore.dev>
+In-Reply-To: <89634@nixpkgs.nixlore.dev>
+References: <89634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89694#pullrequestreview-431582561
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89634#pullrequestreview-431614214
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I've confirmed that this works with my dependencies on `janus`.
-
-Reviewed-by: simonchatts <simonchatts@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
