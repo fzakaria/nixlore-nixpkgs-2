@@ -1,46 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] matrix-synapse: 1.14.0 -> 1.15.1
-Date: Tue, 16 Jun 2020 05:38:49 +0000
-Message-ID: <90579.patch.9fc60b36cbd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] protobufc: 1.3.1 -> 1.3.3 (#90327)
+Date: Tue, 16 Jun 2020 05:38:50 +0000
+Message-ID: <90579.patch.213275ca72e2@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/9fc60b36cbd5839d40571f0fba3b57824d2604bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/213275ca72e271acc0881bcce4a1e7e8cb58ac8d
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.15.0
-https://github.com/matrix-org/synapse/releases/tag/v1.15.1
 ---
- pkgs/servers/matrix-synapse/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/protobufc/1.3.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 15df735b7072..f2abcc4c024b 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -9,11 +9,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.14.0";
-+  version = "1.15.1";
+diff --git a/pkgs/development/libraries/protobufc/1.3.nix b/pkgs/development/libraries/protobufc/1.3.nix
+index 304f9d61f397..82126727282c 100644
+--- a/pkgs/development/libraries/protobufc/1.3.nix
++++ b/pkgs/development/libraries/protobufc/1.3.nix
+@@ -1,12 +1,11 @@
+ { callPackage, fetchFromGitHub, ... } @ args:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09drdqcjvpk9s3hq5rx9yxsxq0wak5fg5gfaiqfnbnxav2c2v7kq";
-+    sha256 = "1hfyqp5bzsqp002synxp9jcm9fwzw9p0gcklmycmv616x3flylkf";
+-callPackage ./generic.nix (args // {
+-  version = "1.3.1";
++callPackage ./generic.nix (args // rec {
++  version = "1.3.3";
+   src = fetchFromGitHub {
+     owner = "protobuf-c";
+     repo = "protobuf-c";
+-    #rev = "v${version}";
+-    rev = "9412830d0680150d429d2aa170b8d7218ab49397";
+-    sha256 = "175cmaj5231iqzhf5a9sxw2y3i165chk3681m1b5mp8di927q5ai";
++    rev = "v${version}";
++    sha256 = "13948amsjj9xpa4yl6amlyk3ksr96bbd4ngshh2yzflwcslhg6gv";
    };
- 
-   patches = [
-@@ -58,6 +58,7 @@ buildPythonApplication rec {
-     unpaddedbase64
-     typing-extensions
-     authlib
-+    pyjwt
-   ] ++ lib.optional enableSystemd systemd;
- 
-   checkInputs = [ mock parameterized openssl ];
+ })
