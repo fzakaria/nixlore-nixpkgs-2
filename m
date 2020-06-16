@@ -1,39 +1,63 @@
 From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tpm2-tss: extract checkPhase dependencies into checkInputs
-Date: Tue, 16 Jun 2020 11:04:14 +0000
-Message-ID: <90595.patch.aa7ca6f7b436@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tpm2-tss: build from source instead of release tarball
+Date: Tue, 16 Jun 2020 11:04:15 +0000
+Message-ID: <90595.patch.789bf9773693@nixpkgs.nixlore.dev>
 In-Reply-To: <90595@nixpkgs.nixlore.dev>
 References: <90595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595/commits/aa7ca6f7b436ab1d8927a8c1cf133c22e3215db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595/commits/789bf9773693818887160dfb9f4cffebd7102cab
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tpm2-tss/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../libraries/tpm2-tss/default.nix            | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index a242484e8976..b2595193aad2 100644
+index b2595193aad2..f4d8b58a0da2 100644
 --- a/pkgs/development/libraries/tpm2-tss/default.nix
 +++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -14,13 +14,12 @@ stdenv.mkDerivation rec {
+@@ -1,27 +1,30 @@
+-{ stdenv, lib, fetchurl, fetchpatch
+-, cmocka, doxygen, ibm-sw-tpm2, iproute, openssl, perl, pkgconfig, procps, json_c, curl
+-, uthash, which
++{ stdenv, lib, fetchFromGitHub
++, autoreconfHook, autoconf-archive, pkg-config, doxygen, perl
++, openssl, json_c, curl, libgcrypt
++, cmocka, uthash, ibm-sw-tpm2, iproute, procps, which
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tss";
+   version = "2.4.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "03g6l64nzkpadjyabmbhnhs8648iqb95fviinnpslggzp75azmsq";
++  src = fetchFromGitHub {
++    owner = "tpm2-software";
++    repo = pname;
++    rev = version;
++    sha256 = "09x5czaj4a8cyf8cxavcasx3yy1kik1s45a90c7zvxb7y1kfp9zs";
+   };
  
    nativeBuildInputs = [
-     doxygen perl pkgconfig
--    # For unit tests and integration tests.
--    ibm-sw-tpm2 iproute procps which
+-    doxygen perl pkgconfig
+-  ];
+-  buildInputs = [
+-    openssl json_c curl
++    autoreconfHook autoconf-archive pkg-config doxygen perl libgcrypt.dev
    ];
-   buildInputs = [
-     openssl json_c curl
--    # For unit tests and integration tests.
--    cmocka uthash
-+  ];
-+  checkInputs = [
-+    cmocka uthash ibm-sw-tpm2 iproute procps which
++  buildInputs = [ openssl json_c curl libgcrypt ];
+   checkInputs = [
+     cmocka uthash ibm-sw-tpm2 iproute procps which
    ];
  
++  preAutoreconf = "./bootstrap";
++
    enableParallelBuilding = true;
+ 
+   postPatch = "patchShebangs script";
