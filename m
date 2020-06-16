@@ -1,57 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: redis warns about transparent huge pages support in kernel
-Date: Tue, 16 Jun 2020 11:55:19 +0000
-Message-ID: <90602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] chromium: 83.0.4103.97 -> 83.0.4103.106 + VA-API (backport)
+Date: Tue, 16 Jun 2020 12:08:30 +0000
+Message-ID: <90603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90602
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90603
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install redis via:
-```
-services.redis.enable = true;
-services.redis.vmOverCommit = true;
-```
-2. Look at the `redis` log `journalctl -u redis.service` and observe:
-> WARNING you have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis. To fix this issue run the command 'echo never > /sys/kernel/mm/transparent_hugepage/enabled' as root, and add it to your /etc/rc.local in order to retain the setting after a reboot. Redis must be restarted after THP is disabled.
-3. reboot
+Backport of #90538 and #85253 (since it works on nixos-unstable for almost two months now without any bug reports so far and could be useful on 20.03 too, as well as to reduce the differences between 20.03 and nixos-unstable).
 
-**Expected behavior**
-No warnings or errors in `redis` log.
+##### Testing status
 
-**Additional context**
-I thought [this](https://github.com/NixOS/nixpkgs/blob/a84b797b28eb104db758b5cb2b61ba8face6744b/nixos/modules/services/databases/redis.nix#L196) line was supposed to prevent such a warning... :thinking:
+| platform | attribute | status | tester |
+| --- | --- | --- | --- |
+| x86_64 | chromium | :heavy_check_mark: | @Frostman  |
+| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
+| x86_64 | google-chrome | :heavy_check_mark: | @primeos |
+| aarch64 | chromium | - | - |
 
-**Notify maintainers**
+###### Things done
 
-ping @peti @flokli @Mic92 @maralorn
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.35, NixOS, 20.03.1589.9137f05564e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.03.1589.9137f05564e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: redis
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90602
+GitHub: https://github.com/NixOS/nixpkgs/pull/90603
+base-commit: a84b797b28eb104db758b5cb2b61ba8face6744b
