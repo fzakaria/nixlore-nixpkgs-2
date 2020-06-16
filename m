@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfprint: 1.90.1 -> 1.90.2
-Date: Tue, 16 Jun 2020 08:34:48 +0000
-Message-ID: <90590.patch.292a997da764@nixpkgs.nixlore.dev>
-In-Reply-To: <90590@nixpkgs.nixlore.dev>
-References: <90590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sequoia: 0.16.0 -> 0.17.0
+Date: Tue, 16 Jun 2020 08:38:55 +0000
+Message-ID: <90591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90590/commits/292a997da764d99bddd506a9dbe19d93594d5811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90591
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`sequoia` version 0.17.0 has been released
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-index e2552ba713e0..7c6168c3d3e4 100644
---- a/pkgs/development/libraries/libfprint/default.nix
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfprint";
--  version = "1.90.1";
-+  version = "1.90.2";
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchFromGitLab {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "libfprint";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0fdaak7qjr9b4482g7fhhqpyfdqpxq5kpmyzkp7f5i7qq2ynb78a";
-+    sha256 = "0g890y49anqd7yfz86iyvywxgbfmfmj6813fy58m5n8jain7iy1b";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Ping maintainers: @minijackson, @doronbehar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90591
+base-commit: f2592c0b946d09b6ab627bd9815ebfcc4e8d0f9c
