@@ -1,27 +1,30 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
-Date: Tue, 16 Jun 2020 18:29:07 +0000
-Message-ID: <90624.rc441058808@nixpkgs.nixlore.dev>
-In-Reply-To: <90624.rc441028239@nixpkgs.nixlore.dev>
-References: <90624@nixpkgs.nixlore.dev> <90624.rc441028239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: Fix missing library
+Date: Tue, 16 Jun 2020 18:35:15 +0000
+Message-ID: <90609.c644941757@nixpkgs.nixlore.dev>
+In-Reply-To: <90609@nixpkgs.nixlore.dev>
+References: <90609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441058808
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90609#issuecomment-644941757
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    description = "Photoelectronic microtonal/spectral musical instrument";
-> +    homepage = "https://warmplace.ru/soft/ans/";
-> +    license = licenses.free;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ jacg ];
-> +  };
-> +
-> +  nativeBuildInputs = [
+Hmm, even with that patch, running the application (from another nixpkgs checkout) fails, as the QT stuff isn't wrapped:
 
-As described in the [nixpkgs manual](https://nixos.org/nixpkgs/manual/#ssec-stdenv-dependencies), some should still be `nativeBuildInputs`. In this case, just `autoPatchelfHook` i think (`unzip` as well, but that isn't required when using `fetchzip`).
+```
+HP Linux Imaging and Printing System (ver. 3.20.5)
+Printer/Fax Setup Utility ver. 9.0
+
+Copyright (c) 2001-18 HP Development Company, LP
+This software comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to distribute it
+under certain conditions. See COPYING file for more details.
+
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+[1]    4543 abort (core dumped)  result/bin/hp-setup
+```
