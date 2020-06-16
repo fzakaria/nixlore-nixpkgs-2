@@ -1,15 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backintime-common: 1.1.24 -> 1.2.1
-Date: Tue, 16 Jun 2020 19:08:30 +0000
-Message-ID: <90301.c644957110@nixpkgs.nixlore.dev>
-In-Reply-To: <90301@nixpkgs.nixlore.dev>
-References: <90301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: add pinentry to systemPackages
+Date: Tue, 16 Jun 2020 19:19:09 +0000
+Message-ID: <90214.rc441086521@nixpkgs.nixlore.dev>
+In-Reply-To: <90214.rc439875615@nixpkgs.nixlore.dev>
+References: <90214@nixpkgs.nixlore.dev> <90214.rc439875615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90301#issuecomment-644957110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90214#discussion_r441086521
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's a related backintime{,-qt} package which also needs some love
+> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+> @@ -123,7 +123,7 @@ in
+>  
+>      services.dbus.packages = mkIf (cfg.agent.pinentryFlavor == "gnome3") [ pkgs.gcr ];
+>  
+> -    environment.systemPackages = with pkgs; [ cfg.package ];
+> +    environment.systemPackages = with pkgs; [ cfg.package pinentry ];
+
+Not really sure how to implement that logic
