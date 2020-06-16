@@ -1,34 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustCrate does not support features with spaces
-Date: Tue, 16 Jun 2020 12:57:41 +0000
-Message-ID: <90605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-open: 2.0.0 -> 2.1.0
+Date: Tue, 16 Jun 2020 12:59:16 +0000
+Message-ID: <90557.merged.1592312356@nixpkgs.nixlore.dev>
+In-Reply-To: <90557@nixpkgs.nixlore.dev>
+References: <90557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90557
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If a crate provides a feature with a space and it is enabled, the feature is incorrectly passed to the `rustc` command. Moreover `CARGO_FEATURE_*` is not set correctly.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add a feature with a space to: https://github.com/NixOS/nixpkgs/blob/cdc56bcc2bedb4f6aa025704bff2d80319082440/pkgs/build-support/rust/build-rust-crate/test/default.nix#L349
-2. `nix-build -A buildRustCrateTests`
-
-**Expected behavior**
-A successful build with the right features enabled.
-
-**Additional context**
-Background: https://github.com/NixOS/nixpkgs/pull/90193
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: buildRustCrateTests
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90605
+Merged into master as a61b4946d13edd265406670c546dab13ce9f43d2.
