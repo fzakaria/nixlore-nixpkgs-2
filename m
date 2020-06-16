@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nilp0inter" <nilp0inter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.4.2 -> 1.4.4
-Date: Tue, 16 Jun 2020 14:43:34 +0000
-Message-ID: <90539.merged.1592318614@nixpkgs.nixlore.dev>
-In-Reply-To: <90539@nixpkgs.nixlore.dev>
-References: <90539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiimms-iso-tools: init at 3.02a
+Date: Tue, 16 Jun 2020 14:48:57 +0000
+Message-ID: <90324.rc440910723@nixpkgs.nixlore.dev>
+In-Reply-To: <90324.rc440837374@nixpkgs.nixlore.dev>
+References: <90324@nixpkgs.nixlore.dev> <90324.rc440837374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90539
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90324#discussion_r440910723
+X-GitHub-Login: nilp0inter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c20a53506da63b084f1a1e76735374f0cca4117.
+> diff --git a/pkgs/tools/filesystems/wiimms-iso-tools/default.nix b/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
+> +
+> +  configurePhase = ''
+> +    INSTALL_PATH="$out" ./setup.sh
+> +  '';
+> +
+> +  buildFlags = [ "INSTALL_PATH=$(out)" ];
+
+But `configurePhase` should be defined anyways as `./setup.sh`, right?
