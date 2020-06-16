@@ -1,31 +1,33 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
-Date: Tue, 16 Jun 2020 11:52:51 +0000
-Message-ID: <90595.rc440791322@nixpkgs.nixlore.dev>
-In-Reply-To: <90595.patch.26e44ab10a3b@nixpkgs.nixlore.dev>
-References: <90595@nixpkgs.nixlore.dev> <90595.patch.26e44ab10a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perlPackages.MojoliciousPluginAssetPack: init at 2.08
+Date: Tue, 16 Jun 2020 11:53:38 +0000
+Message-ID: <90600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595#discussion_r440791322
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90600
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -1,35 +1,28 @@
-> [...]
-> -    (fetchpatch {
-> -      url = "https://patch-diff.githubusercontent.com/raw/tpm2-software/tpm2-tss/pull/1585.patch";
-> -      sha256 = "0ak3l588ahzv3yx1gfa4sa6p74lsffxzkr23ppznm34wvlcci86n";
-> -    })
-> -  ];
-> -
->    nativeBuildInputs = [
->      doxygen perl pkgconfig
+This adds the `Mojolicious::Plugin::AssetPack` perl module.
 
-Nitpick: It would be nice not to use the alias but the actual package name:
+`JavaScriptMinifierXS`, `CSSMinifierXS` are not strictly dependencies, but the module is not particularly useful without them.
 
-```suggestion
-    doxygen perl pkg-config
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90600
+base-commit: 5cb5ccb54229efd9a4cd1fccc0f43e0bbed81c5d
