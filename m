@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flake8: fix dependencies
-Date: Tue, 16 Jun 2020 16:44:39 +0000
-Message-ID: <90366.c644882488@nixpkgs.nixlore.dev>
-In-Reply-To: <90366@nixpkgs.nixlore.dev>
-References: <90366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.ldbus: init at scm-0
+Date: Tue, 16 Jun 2020 16:52:00 +0000
+Message-ID: <90542.c644886277@nixpkgs.nixlore.dev>
+In-Reply-To: <90542@nixpkgs.nixlore.dev>
+References: <90542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90366#issuecomment-644882488
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90542#issuecomment-644886277
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this should be cherry-picked to staging-next as well.
+when there is a server set, luarocks-nix shouldn't use a mirror. I don't remember if I already fixed it or not but while waiting for an update, you could fix the url manually and use http://luarocks.org/dev/ldbus-scm-0.rockspec instead of mirror:///
