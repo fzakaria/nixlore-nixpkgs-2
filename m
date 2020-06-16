@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "progval" <progval@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olm: 3.1.4 -> 3.1.5
-Date: Tue, 16 Jun 2020 22:48:59 +0000
-Message-ID: <90647.patch.14f5f8a73c61@nixpkgs.nixlore.dev>
-In-Reply-To: <90647@nixpkgs.nixlore.dev>
-References: <90647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: 3.0.10 -> 3.0.11
+Date: Tue, 16 Jun 2020 22:51:52 +0000
+Message-ID: <90642.c645051043@nixpkgs.nixlore.dev>
+In-Reply-To: <90642@nixpkgs.nixlore.dev>
+References: <90642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90647/commits/14f5f8a73c61f2ac3b064f64dadea8bb5479b920
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90642#issuecomment-645051043
+X-GitHub-Login: progval
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/olm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 2 packages failed to build:
+> - obs-ndi
+> - tribler
 
-diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-index c84e66608f2a..3b0c1c9a6b45 100644
---- a/pkgs/development/libraries/olm/default.nix
-+++ b/pkgs/development/libraries/olm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "olm";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchurl {
-     url = "https://matrix.org/git/olm/-/archive/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0f7azjxc77n4ib9nj3cwyk3vhk8r2dsyf7id6nvqyxqxwxn95a8w";
-+    sha256 = "15l6cf029ghfk5bf8ii6nyy86gc90ji8n5hspjhj1xmzmk61xb4j";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+They both fail to be for me too, but for unrelated failures in their dependencies (which also happen on master). For obs-ndi, it's `InstallNDISDK_v4_Linux` which requires some manual install:
+
+```
+building '/nix/store/k8vnh3q05vkjghmb1jxx57v36c9qsw40-InstallNDISDK_v4_Linux.tar.gz.drv'...
+
+***
+In order to use NDI SDK version 4.5.1, you need to comply with
+NewTek's license and download the appropriate Linux tarball from:
+
+  https://ndi.tv/sdk/
+
+Once you have downloaded the file, please use the following command and
+re-run the installation:
+
+  $ nix-prefetch-url file://$PWD/InstallNDISDK_v4_Linux.tar.gz
+
+***
+```
+
+and for tribler, it's test failures in cheroot.
+
+> what's up with the backslashes in the links?
+
+zsh messed with me, I'll fix them
