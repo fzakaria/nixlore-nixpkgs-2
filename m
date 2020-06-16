@@ -1,27 +1,18 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
-Date: Tue, 16 Jun 2020 13:17:37 +0000
-Message-ID: <90595.rc440841292@nixpkgs.nixlore.dev>
-In-Reply-To: <90595.rc440791322@nixpkgs.nixlore.dev>
-References: <90595@nixpkgs.nixlore.dev> <90595.rc440791322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequoia: 0.16.0 -> 0.17.0
+Date: Tue, 16 Jun 2020 13:27:08 +0000
+Message-ID: <90591.c644764515@nixpkgs.nixlore.dev>
+In-Reply-To: <90591@nixpkgs.nixlore.dev>
+References: <90591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595#discussion_r440841292
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90591#issuecomment-644764515
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -1,35 +1,28 @@
-> [...]
-> -    (fetchpatch {
-> -      url = "https://patch-diff.githubusercontent.com/raw/tpm2-software/tpm2-tss/pull/1585.patch";
-> -      sha256 = "0ak3l588ahzv3yx1gfa4sa6p74lsffxzkr23ppznm34wvlcci86n";
-> -    })
-> -  ];
-> -
->    nativeBuildInputs = [
->      doxygen perl pkgconfig
+It runs out of file handles, so it's #70646 again. What does that mean? I can't find a solution in that issue, but somehow the build succeeded later. In #80209 @bhipple says about the same problem
+> I'm guessing it'll build eventually?
 
-Done.
+So, just wait and rebuild?
