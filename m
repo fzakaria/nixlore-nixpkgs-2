@@ -1,48 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] pythonPackages.auth0-python: fix tests
-Date: Tue, 16 Jun 2020 20:05:21 +0000
-Message-ID: <90636.patch.625653c36d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] pythonPackages.avro: fix build
+Date: Tue, 16 Jun 2020 20:05:22 +0000
+Message-ID: <90636.patch.c3597a127ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <90636@nixpkgs.nixlore.dev>
 References: <90636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636/commits/625653c36d1d6a585feedfa19a8838b4e3a70d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636/commits/c3597a127ad55f5e2f59c5966716291aee791e55
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/auth0-python/default.nix          | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/python-modules/avro/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
-index e2fafb3aef75..fed673453d19 100644
---- a/pkgs/development/python-modules/auth0-python/default.nix
-+++ b/pkgs/development/python-modules/auth0-python/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , requests
- , mock
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
+index 48ccd891c857..58c3b46cdba4 100644
+--- a/pkgs/development/python-modules/avro/default.nix
++++ b/pkgs/development/python-modules/avro/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, pycodestyle, isort }:
  
  buildPythonPackage rec {
-@@ -20,6 +21,17 @@ buildPythonPackage rec {
+   pname = "avro";
+@@ -10,6 +10,9 @@ buildPythonPackage rec {
+     sha256 = "4487f0e91d0d44142bd08b3c6da57073b720c3effb02eeb4e2e822804964c56b";
+   };
  
-   checkInputs = [
-     mock
-+    pytestCheckHook
-+  ];
++  nativeBuildInputs = [ pycodestyle ];
++  propagatedBuildInputs = [ isort ];
 +
-+  pytestFlagsArray = [
-+    # jwt package is not available in nixpkgs
-+    "--ignore=auth0/v3/test/authentication/test_token_verifier.py"
-+  ];
-+
-+  # tries to ping websites (e.g. google.com)
-+  disabledTests = [
-+    "can_timeout"
-   ];
- 
-   meta = with lib; {
+   meta = with stdenv.lib; {
+     description = "A serialization and RPC framework";
+     homepage = "https://pypi.python.org/pypi/avro/";
