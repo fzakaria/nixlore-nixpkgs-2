@@ -1,15 +1,27 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
-Date: Tue, 16 Jun 2020 19:11:21 +0000
-Message-ID: <90624.c644959525@nixpkgs.nixlore.dev>
-In-Reply-To: <90624@nixpkgs.nixlore.dev>
-References: <90624@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2020 19:14:34 +0000
+Message-ID: <90624.rc441083941@nixpkgs.nixlore.dev>
+In-Reply-To: <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
+References: <90624@nixpkgs.nixlore.dev> <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#issuecomment-644959525
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441083941
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks for your help @IvarWithoutBones!
+> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    libXi
+> +    libGL
+> +    alsaLib
+> +    SDL2
+> +  ];
+> +
+> +  installPhase = ''
+> +      mkdir -p $out
+
+Indentation is wrong here, should be two spaces instead of 4.
