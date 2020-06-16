@@ -1,15 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-tools: 2018-10-03 -> 2020-05-28
-Date: Tue, 16 Jun 2020 17:26:22 +0000
-Message-ID: <90618.closed.1592328382@nixpkgs.nixlore.dev>
-In-Reply-To: <90618@nixpkgs.nixlore.dev>
-References: <90618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
+Date: Tue, 16 Jun 2020 17:36:34 +0000
+Message-ID: <90624.rc441026199@nixpkgs.nixlore.dev>
+In-Reply-To: <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
+References: <90624@nixpkgs.nixlore.dev> <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90618
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441026199
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    sha256 = "1dd4d91yjmp7xfjcjlam8l55r4963ypjgll97n4gjvl72m1fq856";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Photoelectronic microtonal/spectral musical instrument";
+> +    homepage = "https://warmplace.ru/soft/ans/";
+> +    license = licenses.free;
+> +    platforms = platforms.linux;
+
+This way it won't run on aarch64, which is currently causing ofborg to fail. (Also, later you add darwin support with the `startScript` thingy, shouldn't that be in here as well?)
+```suggestion
+    platforms = [ "x86_64-linux" "i686-linux" ]
+```
+In addition, `meta` is usually sorted to the bottom of the expression. I'm not quite sure if there's any strict rules on this, but it's probably better to keep it consistent.
