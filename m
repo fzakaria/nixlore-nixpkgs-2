@@ -1,36 +1,76 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] kmymoney: 5.0.8 -> 5.1.0
-Date: Tue, 16 Jun 2020 05:37:28 +0000
-Message-ID: <90579.patch.2892f69e13c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] i3pystatus: fix desktop notifications
+Date: Tue, 16 Jun 2020 05:37:29 +0000
+Message-ID: <90579.patch.5360dec935e2@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/2892f69e13c7a845cbbe677766bd55782c049d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/5360dec935e26d5b76eb53c42e4c45f6608f05e5
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/kmymoney/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../window-managers/i3/pystatus.nix           | 34 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
-index 6137a4dc1ad8..e15615f78a34 100644
---- a/pkgs/applications/office/kmymoney/default.nix
-+++ b/pkgs/applications/office/kmymoney/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kmymoney";
--  version = "5.0.8";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kmymoney/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "1h6l01a08f1xgk4dfpndl7rmgbp9npm58qi760jwl2gggprwwsxc";
-+    sha256 = "0l8kywq77yaf1bqgdqswrai9ws6a2l11drg0wgyi7f8js7qnif9d";
+diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+index 1a6d3d591e1d..beefdaf891c6 100644
+--- a/pkgs/applications/window-managers/i3/pystatus.nix
++++ b/pkgs/applications/window-managers/i3/pystatus.nix
+@@ -1,8 +1,13 @@
+-{ stdenv, fetchFromGitHub, libpulseaudio, python3Packages, extraLibs ? [] }:
+-
+-let
+-  ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${stdenv.lib.makeLibraryPath [ libpulseaudio ]}\"";
+-in python3Packages.buildPythonApplication rec {
++{ stdenv
++, fetchFromGitHub
++, libpulseaudio
++, libnotify
++, gobject-introspection
++, python3Packages
++, wrapGAppsHook
++, extraLibs ? [] }:
++
++python3Packages.buildPythonApplication rec {
+   # i3pystatus moved to rolling release:
+   # https://github.com/enkore/i3pystatus/issues/584
+   version = "unstable-2020-06-12";
+@@ -15,23 +20,26 @@ in python3Packages.buildPythonApplication rec {
+     sha256 = "18ygvkl92yr69kxsym57k1mc90asdxpz4b943i61qr0s4fc5n4mq";
    };
  
-   # Hidden dependency that wasn't included in CMakeLists.txt:
+-  propagatedBuildInputs = with python3Packages; [ keyring colour netifaces psutil basiciw ] ++
+-    [ libpulseaudio ] ++ extraLibs;
++  buildInputs = [ libpulseaudio libnotify gobject-introspection ];
++
++  propagatedBuildInputs = with python3Packages; [
++    keyring colour netifaces psutil basiciw pygobject3
++  ] ++ extraLibs;
+ 
+-  # LC_TIME != C results in locale.Error: unsupported locale setting
+   makeWrapperArgs = [
++    # LC_TIME != C results in locale.Error: unsupported locale setting
+     "--set" "LC_TIME" "C"
+-    ldWrapperSuffix
+-  ]; # libpulseaudio.so is loaded manually
++    "--suffix" "LD_LIBRARY_PATH" ":" "${stdenv.lib.makeLibraryPath [ libpulseaudio ]}"
++  ];
+ 
+-  postConfigure = ''
+-    makeWrapperArgs+=("--set" "GI_TYPELIB_PATH" "$GI_TYPELIB_PATH")
++  postPatch = ''
++    makeWrapperArgs+=(--set GI_TYPELIB_PATH "$GI_TYPELIB_PATH")
+   '';
+ 
+   postInstall = ''
+     makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
+       --prefix PYTHONPATH : "$PYTHONPATH" \
+-      ${ldWrapperSuffix}
++      ''${makeWrapperArgs[@]}
+   '';
+ 
+   # no tests in tarball
