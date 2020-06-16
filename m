@@ -1,27 +1,34 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
-Date: Tue, 16 Jun 2020 12:56:01 +0000
-Message-ID: <90595.rc440827239@nixpkgs.nixlore.dev>
-In-Reply-To: <90595.rc440792146@nixpkgs.nixlore.dev>
-References: <90595@nixpkgs.nixlore.dev> <90595.rc440792146@nixpkgs.nixlore.dev>
+Subject: buildRustCrate does not support features with spaces
+Date: Tue, 16 Jun 2020 12:57:41 +0000
+Message-ID: <90605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595#discussion_r440827239
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -1,35 +1,28 @@
-> [...]
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "tpm2-tss";
-> -  version = "2.3.2";
-> +  version = "2.4.1";
->  
->    src = fetchurl {
+**Describe the bug**
+If a crate provides a feature with a space and it is enabled, the feature is incorrectly passed to the `rustc` command. Moreover `CARGO_FEATURE_*` is not set correctly.
 
-Welp, as you told me `autoconf-archive` works like a charm. Fixing it.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add a feature with a space to: https://github.com/NixOS/nixpkgs/blob/cdc56bcc2bedb4f6aa025704bff2d80319082440/pkgs/build-support/rust/build-rust-crate/test/default.nix#L349
+2. `nix-build -A buildRustCrateTests`
+
+**Expected behavior**
+A successful build with the right features enabled.
+
+**Additional context**
+Background: https://github.com/NixOS/nixpkgs/pull/90193
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: buildRustCrateTests
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90605
