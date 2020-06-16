@@ -1,13 +1,13 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
-Date: Tue, 16 Jun 2020 18:15:25 +0000
-Message-ID: <90624.rc441048779@nixpkgs.nixlore.dev>
-In-Reply-To: <90624.rc441035114@nixpkgs.nixlore.dev>
-References: <90624@nixpkgs.nixlore.dev> <90624.rc441035114@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2020 18:17:55 +0000
+Message-ID: <90624.rc441050735@nixpkgs.nixlore.dev>
+In-Reply-To: <90624.rc441026199@nixpkgs.nixlore.dev>
+References: <90624@nixpkgs.nixlore.dev> <90624.rc441026199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441048779
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441050735
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +    url = "https://warmplace.ru/soft/ans/virtual_ans-${version}.zip";
 > +    sha256 = "1dd4d91yjmp7xfjcjlam8l55r4963ypjgll97n4gjvl72m1fq856";
 > +  };
 > +
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Photoelectronic microtonal/spectral musical instrument";
 > +    homepage = "https://warmplace.ru/soft/ans/";
 > +    license = licenses.free;
+> +    platforms = platforms.linux;
 
-So *unfree* means *open source*?
+> How about Darwin? In theory it runs there too, though I don't have the means of testing it myself.
 
-The license file states that it is freeware.
+Alright, guess it's fine to keep it disabled than.
