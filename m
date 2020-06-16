@@ -1,23 +1,32 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd-boot: update bootloader if needed
-Date: Tue, 16 Jun 2020 00:23:12 +0000
-Message-ID: <90386.rc440517133@nixpkgs.nixlore.dev>
-In-Reply-To: <90386.rc440493780@nixpkgs.nixlore.dev>
-References: <90386@nixpkgs.nixlore.dev> <90386.rc440493780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.invoke: don't recompile bytecode
+Date: Tue, 16 Jun 2020 00:40:02 +0000
+Message-ID: <90555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90386#discussion_r440517133
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90555
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -47,9 +47,9 @@ def write_loader_conf(profile, generation):
->          if "@timeout@" != "":
->              f.write("timeout @timeout@\n")
->          if profile:
-> -            f.write("default nixos-%s-generation-%d\n" % (profile, generation))
-> +            f.write("default nixos-%s-generation-%d.conf\n" % (profile, generation))
+###### Motivation for this change
+Has vendored code across many python interpreters, a given .py might not be compatible with the python interpreter version
 
-Done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90555
+base-commit: b76b344706145b0a49c01f32cb94c7bb941fe96b
