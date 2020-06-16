@@ -1,33 +1,48 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webdis: 0.1.9 -> 0.1.10
-Date: Tue, 16 Jun 2020 10:12:33 +0000
-Message-ID: <90594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webdis: 0.1.9 -> 0.1.10
+Date: Tue, 16 Jun 2020 10:12:34 +0000
+Message-ID: <90594.patch.35f3cb442b41@nixpkgs.nixlore.dev>
+In-Reply-To: <90594@nixpkgs.nixlore.dev>
+References: <90594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90594/commits/35f3cb442b41161eaac78d404e86d56b2774eb31
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@marsam Maybe you want to become maintainer of this package too?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90594
-base-commit: ac7a5f3685687351ba3085a0e5080ae1a75c1456
+ pkgs/development/tools/database/webdis/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
+index fd705c4fc1b0..96b39e42d101 100644
+--- a/pkgs/development/tools/database/webdis/default.nix
++++ b/pkgs/development/tools/database/webdis/default.nix
+@@ -2,23 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "webdis";
+-  version = "0.1.9";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "nicolasff";
+     repo = pname;
+     rev = version;
+-    sha256 = "1kglzbs1sw3w05i678qr3lv4pxia20k2a8s3pjhfcxdlnlcy23sk";
++    sha256 = "1hn4fq0asivfs56rw9ck1vc3g6h6fnwywh8v4zs2bkyn62fg9mcw";
+   };
+ 
+-  patches = [
+-    # Do not use DESTDIR. See: https://github.com/nicolasff/webdis/pull/172
+-    (fetchpatch {
+-      url = "https://github.com/nicolasff/webdis/commit/a44a2964a59f2e583f4945eeb65cd19235059270.patch";
+-      sha256 = "0i41p98gc201vpp5ppjc9gxdyb1bpimr0qrvibaf3iq3sy4jr1gb";
+-    })
+-  ];
+-
+   buildInputs = [ hiredis http-parser jansson libevent ];
+ 
+   makeFlags = [
