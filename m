@@ -1,64 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sheeldotme" <sheeldotme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-revise: 0.5.1 -> 0.6.0
-Date: Tue, 16 Jun 2020 04:45:55 +0000
-Message-ID: <90578.patch.bb70e10541ec@nixpkgs.nixlore.dev>
-In-Reply-To: <90578@nixpkgs.nixlore.dev>
-References: <90578@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] coc-nvim: add patch to hardcode node dependency
+Date: Tue, 16 Jun 2020 05:37:16 +0000
+Message-ID: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90578/commits/bb70e10541ecb85d4f908db362e3d34846b6302a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579
+X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/git-revise/default.nix     | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+###### Motivation for this change
+Patched to hard code the node path so the vim plugin can find the node binary from the nix store.
 
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-index b4de60775295..a6dd3ecb7c80 100644
---- a/pkgs/development/python-modules/git-revise/default.nix
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -1,30 +1,26 @@
- { lib
- , buildPythonPackage
--, fetchPypi
- , pythonOlder
--, tox
--, pytest
--, pylint
--, mypy
--, black
-+, git
-+, fetchFromGitHub
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "git-revise";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0l3xhg00106p7ysg4gl9dna2zcrax58mzmm0ajjaxw58jfn8wsf1";
-+  # Missing tests on PyPI
-+  src = fetchFromGitHub {
-+    owner = "mystor";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "03v791yhips9cxz9hr07rhsgxfhwyqq17rzi7ayjhwvy65s4hzs9";
-   };
- 
-   disabled = pythonOlder "3.6";
- 
--  checkInputs = [ tox pytest pylint mypy black ];
--
--  checkPhase = ''
--    tox
--  '';
-+  checkInputs = [ git pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "Efficiently update, split, and rearrange git commits";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90579
+base-commit: d028a64e1322ccc87aa7e0885ce060166888a321
