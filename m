@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-control-center: 3.36.2 -> 3.36.3
-Date: Tue, 16 Jun 2020 12:41:54 +0000
-Message-ID: <90546.merged.1592311314@nixpkgs.nixlore.dev>
-In-Reply-To: <90546@nixpkgs.nixlore.dev>
-References: <90546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: set CARGO_FEATURE_* when running the build script
+Date: Tue, 16 Jun 2020 12:58:31 +0000
+Message-ID: <90193.rc440828770@nixpkgs.nixlore.dev>
+In-Reply-To: <90193.rc440129905@nixpkgs.nixlore.dev>
+References: <90193@nixpkgs.nixlore.dev> <90193.rc440129905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90546
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90193#discussion_r440828770
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc56bcc2bedb4f6aa025704bff2d80319082440.
+> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+> @@ -161,14 +165,24 @@ in ''
+> [...]
+>       mkdir -p $OUT_DIR
+> -     target/build/${crateName}/build_script_build > target/build/${crateName}.opt
+> +
+> +     (
+> +       # Features should be set as environment variable for build scripts:
+> +       # https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-build-scripts
+> +       for feature in ${envFeatures}; do
+> +         export CARGO_FEATURE_$feature=1
+
+I have created an issue #90605 . I'll try to have a look at it one of the next few days.
