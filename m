@@ -1,33 +1,33 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searx: fix missing dependency version
-Date: Tue, 16 Jun 2020 00:19:45 +0000
-Message-ID: <90554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searx: fix missing dependency version
+Date: Tue, 16 Jun 2020 00:19:46 +0000
+Message-ID: <90554.patch.ac73a609605c@nixpkgs.nixlore.dev>
+In-Reply-To: <90554@nixpkgs.nixlore.dev>
+References: <90554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90554/commits/ac73a609605c1793ae7a1b7b2ff66d6fb1b246a6
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #90060
-
-Tested working with my own searx instance.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90554
-base-commit: 834272d0d6bcb80ad7ebc34d39a52677b3216392
+ pkgs/servers/web-apps/searx/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index d0ff13917969..bcfa8a410219 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -25,7 +25,8 @@ buildPythonApplication rec {
+       --replace 'pygments==2.1.3' 'pygments>=2.1,<3.0' \
+       --replace 'pyopenssl==19.0.0' 'pyopenssl' \
+       --replace 'python-dateutil==2.8.0' 'python-dateutil==2.8.*' \
+-      --replace 'pyyaml==5.1' 'pyyaml'
++      --replace 'pyyaml==5.1' 'pyyaml' \
++      --replace 'requests[socks]==2.22.0' 'requests[socks]'
+     substituteInPlace requirements-dev.txt \
+       --replace 'plone.testing==5.0.0' 'plone.testing' \
+       --replace 'pep8==1.7.0' 'pep8==1.7.*' \
