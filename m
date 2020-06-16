@@ -1,37 +1,59 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
-Date: Tue, 16 Jun 2020 11:04:11 +0000
-Message-ID: <90595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tpm2-tss: 2.3.2 -> 2.4.1
+Date: Tue, 16 Jun 2020 11:04:12 +0000
+Message-ID: <90595.patch.a6f9811de468@nixpkgs.nixlore.dev>
+In-Reply-To: <90595@nixpkgs.nixlore.dev>
+References: <90595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595/commits/a6f9811de4687202ac6890a12e33e3e6aed57a75
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update of the TPM2 software stack.
-Originally done as part of investigating the errors in #74665.
-
-This has been both tested to work with the latest version of the abrmd userspace resource manager (2.3.2) as well as the current nixpkgs master version of tpm-tools with the device TCTI.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@JohnAZoidberg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90595
-base-commit: 12af31b6acffcb47a9c9eb2181f801e808cd13e1
+ pkgs/development/libraries/tpm2-tss/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index b264c3bc6c6e..5a62c8e45ecd 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -1,32 +1,24 @@
+ { stdenv, lib, fetchurl, fetchpatch
+-, cmocka, doxygen, ibm-sw-tpm2, iproute, openssl, perl, pkgconfig, procps
++, cmocka, doxygen, ibm-sw-tpm2, iproute, openssl, perl, pkgconfig, procps, json_c, curl
+ , uthash, which
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tss";
+-  version = "2.3.2";
++  version = "2.4.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "19jg09sxy3aj4dc1yv32jjv0m62cnmhjlw02jbh4d4pk2439m4l2";
++    sha256 = "03g6l64nzkpadjyabmbhnhs8648iqb95fviinnpslggzp75azmsq";
+   };
+ 
+-  patches = [
+-    # Fix test failure. see https://github.com/tpm2-software/tpm2-tss/pull/1585
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/tpm2-software/tpm2-tss/pull/1585.patch";
+-      sha256 = "0ak3l588ahzv3yx1gfa4sa6p74lsffxzkr23ppznm34wvlcci86n";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     doxygen perl pkgconfig
+     # For unit tests and integration tests.
+     ibm-sw-tpm2 iproute procps which
+   ];
+   buildInputs = [
+-    openssl
++    openssl json_c curl
+     # For unit tests and integration tests.
+     cmocka uthash
+   ];
