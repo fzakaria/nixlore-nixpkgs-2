@@ -1,55 +1,33 @@
-From: "Philipp Riegger" <philipp@riegger.name>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.ms-vscode.Go: remove
-Date: Tue, 16 Jun 2020 15:18:19 +0000
-Message-ID: <90615.patch.1e20aa03e157@nixpkgs.nixlore.dev>
-In-Reply-To: <90615@nixpkgs.nixlore.dev>
-References: <90615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python-language-server: 3.8 fixes + deps
+Date: Tue, 16 Jun 2020 15:22:04 +0000
+Message-ID: <90616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90615/commits/1e20aa03e1577a279394f4cdbbb185d526e29e2a
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90616
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the README.md:
+###### Motivation for this change
 
-"This is the new home for the VS Code Go extension. We just migrated
-from Microsoft/vscode-go. Learn more about our move on the Go blog."
+I have not tested what these bumps have broken elsewhere.
 
-See also: https://blog.golang.org/vscode-go.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/misc/vscode-extensions/default.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
-
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 5b0a93914453..d523e334018c 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -153,18 +153,6 @@ let
-         };
-       };
- 
--      ms-vscode.Go = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "Go";
--          publisher = "ms-vscode";
--          version = "0.11.7";
--          sha256 = "1l6jjdfivw1pn9y4d4i7zf80ls1k1b0ap1d828ah57ad3bgmyqfi";
--        };
--        meta = {
--          license = stdenv.lib.licenses.mit;
--        };
--      };
--
-       ms-vscode.cpptools = callPackage ./cpptools {};
- 
-       ms-vscode-remote.remote-ssh = callPackage ./remote-ssh {};
-@@ -260,6 +248,7 @@ let
-     } // lib.optionalAttrs (config.allowAliases or true) (
-     with self; {
-       # aliases
-+      ms-vscode.Go = golang.Go;
-     }
-   );
- in
+GitHub: https://github.com/NixOS/nixpkgs/pull/90616
+base-commit: 4af4a49251792454c51bbd7d822d450d32b55aff
