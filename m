@@ -1,15 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli, boto3, botocore: bump to latest versions
-Date: Tue, 16 Jun 2020 18:54:47 +0000
-Message-ID: <90627.c644950758@nixpkgs.nixlore.dev>
-In-Reply-To: <90627@nixpkgs.nixlore.dev>
-References: <90627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simpy: add missing dependency
+Date: Tue, 16 Jun 2020 18:56:18 +0000
+Message-ID: <90598.rc441073985@nixpkgs.nixlore.dev>
+In-Reply-To: <90598.patch.9c99ba89de9c@nixpkgs.nixlore.dev>
+References: <90598@nixpkgs.nixlore.dev> <90598.patch.9c99ba89de9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627#issuecomment-644950758
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90598#discussion_r441073985
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh is this good to merge?
+> diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
+> @@ -9,10 +10,17 @@ buildPythonPackage rec {
+>      sha256 = "dd8c16ca3cff1574c99fe9f5ea4019c631c327f2bdc842e8b1a5c55f5e3e9d27";
+>    };
+>  
+> +  nativeBuildInputs = [ setuptools_scm setuptools ];
+
+provide as part of buildPythonPackage
+```suggestion
+  nativeBuildInputs = [ setuptools_scm ];
+```
