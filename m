@@ -1,15 +1,15 @@
-From: "tteggel" <tteggel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open-vm-tools fails to install due to missing gdk-pixbuf-xlib-2.0
-Date: Tue, 16 Jun 2020 16:25:30 +0000
-Message-ID: <90544.c644870130@nixpkgs.nixlore.dev>
-In-Reply-To: <90544@nixpkgs.nixlore.dev>
-References: <90544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flake8: fix dependencies
+Date: Tue, 16 Jun 2020 16:44:20 +0000
+Message-ID: <90366.merged.1592325860@nixpkgs.nixlore.dev>
+In-Reply-To: <90366@nixpkgs.nixlore.dev>
+References: <90366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90544#issuecomment-644870130
-X-GitHub-Login: tteggel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90366
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR: https://github.com/vmware/open-vm-tools/pull/438
+Merged into staging as b974026466f29a7ef80e6377b2f61800cfd7ec2a.
