@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli, boto3, botocore: bump to latest versions
-Date: Tue, 16 Jun 2020 18:59:47 +0000
-Message-ID: <90627.r431806463@nixpkgs.nixlore.dev>
-In-Reply-To: <90627@nixpkgs.nixlore.dev>
-References: <90627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
+Date: Tue, 16 Jun 2020 19:00:34 +0000
+Message-ID: <90624.rc441076366@nixpkgs.nixlore.dev>
+In-Reply-To: <90624.rc441026505@nixpkgs.nixlore.dev>
+References: <90624@nixpkgs.nixlore.dev> <90624.rc441026505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627#pullrequestreview-431806463
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441076366
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +, autoPatchelfHook
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "virtual-ans-${version}";
+> +  version = "3.0.2c";
+> +
+> +  src = fetchurl {
 
-I say this is good, any regressions can be dealt with on staging-next
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'm struggling to understand were `fetchzip` puts the output.
