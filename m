@@ -1,31 +1,33 @@
-From: "Leon Schuermann" <leon@is.currently.online>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tpm2-tss: remove libgcrypt from explicit build inputs
-Date: Tue, 16 Jun 2020 11:04:16 +0000
-Message-ID: <90595.patch.26e44ab10a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <90595@nixpkgs.nixlore.dev>
-References: <90595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] simpy: add missing dependencies
+Date: Tue, 16 Jun 2020 11:09:15 +0000
+Message-ID: <90596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595/commits/26e44ab10a3b1a1bb359577d24d598451488489e
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90596
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index f4d8b58a0da2..2421d3f88990 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook autoconf-archive pkg-config doxygen perl libgcrypt.dev
-+    autoreconfHook autoconf-archive pkg-config doxygen perl
-   ];
-   buildInputs = [ openssl json_c curl libgcrypt ];
-   checkInputs = [
+simpy didn't build because of missing dependencies. I'm still not to sure about the circumstances which caused the errors but my changes fixes them. I also made some smaller cosmetic changes to the file while I was at it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90596
+base-commit: 12af31b6acffcb47a9c9eb2181f801e808cd13e1
