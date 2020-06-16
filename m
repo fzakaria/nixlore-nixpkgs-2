@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
-Date: Tue, 16 Jun 2020 19:14:34 +0000
-Message-ID: <90624.rc441083941@nixpkgs.nixlore.dev>
-In-Reply-To: <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
-References: <90624@nixpkgs.nixlore.dev> <90624.patch.76dc375bb44e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli, boto3, botocore: bump to latest versions
+Date: Tue, 16 Jun 2020 19:15:05 +0000
+Message-ID: <90627.merged.1592334905@nixpkgs.nixlore.dev>
+In-Reply-To: <90627@nixpkgs.nixlore.dev>
+References: <90627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441083941
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    libXi
-> +    libGL
-> +    alsaLib
-> +    SDL2
-> +  ];
-> +
-> +  installPhase = ''
-> +      mkdir -p $out
-
-Indentation is wrong here, should be two spaces instead of 4.
+Merged into staging-next as 5815ecae38e7e1466639f6187dc7da03e64f2b7f.
