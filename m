@@ -1,40 +1,36 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] yosys: 2020.06.11 -> 2020.06.16
-Date: Tue, 16 Jun 2020 05:38:13 +0000
-Message-ID: <90579.patch.c2e1f9bc070e@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] man-pages: 5.06 -> 5.07
+Date: Tue, 16 Jun 2020 05:38:14 +0000
+Message-ID: <90579.patch.7f38e921156a@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/c2e1f9bc070e31d25b4ae8368b539b9f3b6da9c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/7f38e921156a0f72c05a0709be4832b5a43b89dc
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/compilers/yosys/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/documentation/man-pages/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 332824185616..09e51e4c6471 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
+index a9a64fb40299..5d58284cb663 100644
+--- a/pkgs/data/documentation/man-pages/default.nix
++++ b/pkgs/data/documentation/man-pages/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname   = "yosys";
--  version = "2020.06.11";
-+  version = "2020.06.16";
+   pname = "man-pages";
+-  version = "5.06";
++  version = "5.07";
  
-   src = fetchFromGitHub {
-     owner  = "YosysHQ";
-     repo   = "yosys";
--    rev    = "a1785e988b2b51dac32985dd6b0afdcedc6bda1d";
--    sha256 = "0987f5vm2zb0i02c3vlw21gihky2cfj5l9b78ddzhxfiv0qfkdfp";
-+    rev    = "39ba90a8b84d740b670a9f1df5148b824d441c63";
-+    sha256 = "1ncscbhyq4f07d28l32j37y5d84vyqxfx0fbzhb7nzfhplk8hh0s";
+   src = fetchurl {
+     url = "mirror://kernel/linux/docs/man-pages/${pname}-${version}.tar.xz";
+-    sha256 = "0l7ypgl36jswa077qvdh1rcsvnwr64vja6cc32bab86sm41akf3h";
++    sha256 = "13b3q7c67r0wkla4pdihl1qh09k67ms2z5jgzfqgpdqqy6mgziwd";
    };
  
-   enableParallelBuilding = true;
+   makeFlags = [ "MANDIR=$(out)/share/man" ];
