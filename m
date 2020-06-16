@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.45.0 -> 0.46.0
-Date: Tue, 16 Jun 2020 18:45:24 +0000
-Message-ID: <90589.merged.1592333124@nixpkgs.nixlore.dev>
-In-Reply-To: <90589@nixpkgs.nixlore.dev>
-References: <90589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtual-ans: init at 3.0.2c
+Date: Tue, 16 Jun 2020 18:47:12 +0000
+Message-ID: <90624.rc441069018@nixpkgs.nixlore.dev>
+In-Reply-To: <90624.rc441034362@nixpkgs.nixlore.dev>
+References: <90624@nixpkgs.nixlore.dev> <90624.rc441034362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90589
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90624#discussion_r441069018
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6d32d816cf0340a462d71d1daba2f7a80edc1b5.
+> diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  installPhase = let unzipdir = "virtual_ans3"; in ''
+> +      mkdir -p $out
+> +      cp -R ${unzipdir}/* $out/
+> +      ln -s $out/${startScript} $out/bin/virtual-ans
+> +  '';
+> +
+> +  startScript = if stdenv.isx86_32 then "START_LINUX_X86"
+
+Fair enough :+1:
