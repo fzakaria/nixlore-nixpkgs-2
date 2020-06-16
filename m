@@ -1,15 +1,31 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.4.5 -> 1.4.6
-Date: Tue, 16 Jun 2020 03:25:14 +0000
-Message-ID: <90563.merged.1592277914@nixpkgs.nixlore.dev>
-In-Reply-To: <90563@nixpkgs.nixlore.dev>
-References: <90563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-subtrac: 0.02 -> 0.03
+Date: Tue, 16 Jun 2020 03:26:58 +0000
+Message-ID: <90572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90572
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb8d2dcc8c9f2f2e3af3c8bf67f2a0395124bca3.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90572
+base-commit: 823d6c1b948b9a16220e78a072cc181c2287f794
