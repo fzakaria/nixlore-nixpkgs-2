@@ -1,31 +1,27 @@
-From: "Pierre Allix" <pierre.allix.work@gmail.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/attrsets: fix typo in the comment of mapAttrsRecursiveCond
-Date: Tue, 16 Jun 2020 11:53:42 +0000
-Message-ID: <90601.patch.106be3f6fea0@nixpkgs.nixlore.dev>
-In-Reply-To: <90601@nixpkgs.nixlore.dev>
-References: <90601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
+Date: Tue, 16 Jun 2020 11:54:19 +0000
+Message-ID: <90595.rc440792146@nixpkgs.nixlore.dev>
+In-Reply-To: <90595.patch.26e44ab10a3b@nixpkgs.nixlore.dev>
+References: <90595@nixpkgs.nixlore.dev> <90595.patch.26e44ab10a3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90601/commits/106be3f6fea049da299d1da85d012faea1c8e70e
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595#discussion_r440792146
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+> @@ -1,35 +1,28 @@
+> [...]
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tpm2-tss";
+> -  version = "2.3.2";
+> +  version = "2.4.1";
+>  
+>    src = fetchurl {
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 7d84c25de77a..82bea7af31fc 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -253,7 +253,7 @@ rec {
-   /* Like `mapAttrsRecursive', but it takes an additional predicate
-      function that tells it whether to recursive into an attribute
-      set.  If it returns false, `mapAttrsRecursiveCond' does not
--     recurse, but does apply the map function.  It is returns true, it
-+     recurse, but does apply the map function.  If it returns true, it
-      does recurse, and does not apply the map function.
- 
-      Type:
+It would also be nice here to use `fetchFromGitHub` to avoid manually building such a complex URL by hand.
