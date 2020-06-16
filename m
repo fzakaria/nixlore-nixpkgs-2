@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man-pages: 5.06 -> 5.07
-Date: Tue, 16 Jun 2020 16:46:43 +0000
-Message-ID: <90628.patch.7f38e921156a@nixpkgs.nixlore.dev>
-In-Reply-To: <90628@nixpkgs.nixlore.dev>
-References: <90628@nixpkgs.nixlore.dev>
+Subject: Re: consul VM tests are failing with lost consensus
+Date: Tue, 16 Jun 2020 16:54:59 +0000
+Message-ID: <90613.c644887828@nixpkgs.nixlore.dev>
+In-Reply-To: <90613@nixpkgs.nixlore.dev>
+References: <90613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90628/commits/7f38e921156a0f72c05a0709be4832b5a43b89dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90613#issuecomment-644887828
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/man-pages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> IMO we shouldn't even use `consul` attr, but always refer to concrete version, like `consul_0_9` or `consul_1_6`. Seamless major consul upgrade is fine in docs, but disaster in reality (happened twice to me).
 
-diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index a9a64fb40299..5d58284cb663 100644
---- a/pkgs/data/documentation/man-pages/default.nix
-+++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "man-pages";
--  version = "5.06";
-+  version = "5.07";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/docs/man-pages/${pname}-${version}.tar.xz";
--    sha256 = "0l7ypgl36jswa077qvdh1rcsvnwr64vja6cc32bab86sm41akf3h";
-+    sha256 = "13b3q7c67r0wkla4pdihl1qh09k67ms2z5jgzfqgpdqqy6mgziwd";
-   };
- 
-   makeFlags = [ "MANDIR=$(out)/share/man" ];
+@danbst Yes, the key thing is that Consul doesn't permit downgrades of its state in `/var`. I would thus also always recommend to upgrade non-point-releases separately from NixOS upgrades.
