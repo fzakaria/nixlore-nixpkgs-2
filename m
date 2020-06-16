@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobufc: 1.3.1 -> 1.3.3
-Date: Tue, 16 Jun 2020 16:20:26 +0000
-Message-ID: <90327.r431678137@nixpkgs.nixlore.dev>
-In-Reply-To: <90327@nixpkgs.nixlore.dev>
-References: <90327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flake8: fix dependencies
+Date: Tue, 16 Jun 2020 16:21:44 +0000
+Message-ID: <90366.c644868132@nixpkgs.nixlore.dev>
+In-Reply-To: <90366@nixpkgs.nixlore.dev>
+References: <90366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90327#pullrequestreview-431678137
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90366#issuecomment-644868132
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me (upstream Changelog too)
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@GrahamcOfBorg build python.pkgs.flake8 python3.pkgs.flake8
