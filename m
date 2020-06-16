@@ -1,33 +1,83 @@
-From: "dmrauh" <dmrauh@users.noreply.github.com>
+From: "Dominik Michael Rauh" <dmrauh@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] simpy: add missing dependencies
-Date: Tue, 16 Jun 2020 11:09:15 +0000
-Message-ID: <90596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gretl: init at 2020b
+Date: Tue, 16 Jun 2020 11:09:16 +0000
+Message-ID: <90596.patch.70036d8b2bd7@nixpkgs.nixlore.dev>
+In-Reply-To: <90596@nixpkgs.nixlore.dev>
+References: <90596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90596/commits/70036d8b2bd7402d5b6f018173fc928d2092b2d6
 X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-simpy didn't build because of missing dependencies. I'm still not to sure about the circumstances which caused the errors but my changes fixes them. I also made some smaller cosmetic changes to the file while I was at it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90596
-base-commit: 12af31b6acffcb47a9c9eb2181f801e808cd13e1
+ .../science/math/gretl/default.nix            | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/science/math/gretl/default.nix
+
+diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
+new file mode 100644
+index 000000000000..91b01c895d3f
+--- /dev/null
++++ b/pkgs/applications/science/math/gretl/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchurl, curl, fftw, gmp, gnuplot, gtk3, gtksourceview3, json-glib
++, lapack, libxml2, mpfr, openblas, pkg-config, readline }:
++
++stdenv.mkDerivation rec {
++  pname = "gretl";
++  version = "2020b";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
++    sha256 = "0mpb8gc0mcfql8lzwknpkf1sg7mj9ikzd8r1x5xniabd9mmdhplm";
++  };
++
++  buildInputs = [
++    curl
++    fftw
++    gmp
++    gnuplot
++    gtk3
++    gtksourceview3
++    json-glib
++    lapack
++    libxml2
++    mpfr
++    openblas
++    readline
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "A software package for econometric analysis";
++    longDescription = ''
++      gretl is a cross-platform software package for econometric analysis,
++      written in the C programming language.
++    '';
++    homepage = "http://gretl.sourceforge.net";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ dmrauh ];
++    platforms = with platforms; all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc405432704d..d5d39d8807d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -211,6 +211,8 @@ in
+ 
+   digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox { };
+ 
++  gretl = callPackage ../applications/science/math/gretl { };
++
+   grsync = callPackage ../applications/misc/grsync { };
+ 
+   dockerTools = callPackage ../build-support/docker { };
