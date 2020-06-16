@@ -1,36 +1,46 @@
-From: "dduan" <dduan@users.noreply.github.com>
+From: "Daniel Duan" <daniel@duan.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tre-command: 0.2.3 -> 0.3.1
-Date: Tue, 16 Jun 2020 04:32:42 +0000
-Message-ID: <90576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tre-command: 0.2.3 -> 0.3.1
+Date: Tue, 16 Jun 2020 04:32:43 +0000
+Message-ID: <90576.patch.72d867a12052@nixpkgs.nixlore.dev>
+In-Reply-To: <90576@nixpkgs.nixlore.dev>
+References: <90576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90576/commits/72d867a120523c9a2a72d524357a06652deed465
 X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-New `tre` release: https://github.com/dduan/tre/releases/tag/v0.3.1
-
 Also, change `pname` to match the actual desired name. Avoid name
 conflict with the other (older) package named `tre`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90576
-base-commit: be5d6461298834b8d433ea501cd477cb5c901116
+ pkgs/tools/system/tre-command/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/system/tre-command/default.nix b/pkgs/tools/system/tre-command/default.nix
+index bc0fa7ea988d..b420126a95e6 100644
+--- a/pkgs/tools/system/tre-command/default.nix
++++ b/pkgs/tools/system/tre-command/default.nix
+@@ -1,17 +1,17 @@
+ { rustPlatform, fetchFromGitHub, stdenv }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  pname = "tre";
+-  version = "0.2.3";
++  pname = "tre-command";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dduan";
+     repo = "tre";
+     rev = "v${version}";
+-    sha256 = "1fazw2wn738iknbv54gv7qll7d4q2gy9bq1s3f3cv21cdv6bqral";
++    sha256 = "1fm3fszy7fd0dgf5dwm35nb0ym0waw92iyx128lr2vlbyzln6ija";
+   };
+ 
+-  cargoSha256 = "16bvnwgjf3kj99d77j1pkldbasxfwy55sj9sv9vf2z6llfmzfabd";
++  cargoSha256 = "0sk4dn5rrqhkaxm76y1d7rsjsw6pdjdhb2xv7qqrlivfk6y5k31x";
+ 
+   meta = with stdenv.lib; {
+     description = "Tree command, improved";
