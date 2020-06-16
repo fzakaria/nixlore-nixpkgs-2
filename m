@@ -1,38 +1,57 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentx: 2.3.7 -> 2.3.9
-Date: Tue, 16 Jun 2020 22:01:09 +0000
-Message-ID: <90644.patch.56762ad60a44@nixpkgs.nixlore.dev>
-In-Reply-To: <90644@nixpkgs.nixlore.dev>
-References: <90644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: 3.0.10 -> 3.0.11
+Date: Tue, 16 Jun 2020 22:18:32 +0000
+Message-ID: <90642.c645040534@nixpkgs.nixlore.dev>
+In-Reply-To: <90642@nixpkgs.nixlore.dev>
+References: <90642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90644/commits/56762ad60a449abfa8c4b5faf46ec11e11889d13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90642#issuecomment-645040534
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opentx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`nixpkgs-review`
 
-diff --git a/pkgs/applications/misc/opentx/default.nix b/pkgs/applications/misc/opentx/default.nix
-index f20d5ccdc4ac..a117ecc06a9c 100644
---- a/pkgs/applications/misc/opentx/default.nix
-+++ b/pkgs/applications/misc/opentx/default.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "opentx";
--  version = "2.3.7";
-+  version = "2.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "opentx";
-     repo = "opentx";
-     rev = "release/${version}";
--    sha256 = "1wl3bk7s8h20dfys1hblzxc0br9zlwhcqlghgsbn81ki0xb6jmkf";
-+    sha256 = "0kh3jdy1pgvns8lrncf61ayaq0hmsv41j8xv4r4rf17zyvjl0qph";
-   };
- 
-   enableParallelBuilding = true;
+  2 packages failed to build:
+- obs-ndi
+
+- tribler
+
+  15 packages built:
+- elisa
+
+- libsForQt5.phonon-backend-vlc
+
+- libsForQt5.vlc
+
+- megaglest
+
+- minitube
+
+- netease-cloud-music
+
+- obs-linuxbrowser
+
+- obs-studio
+
+- obs-v4l2sink
+
+- obs-wlrobs
+
+- pympress
+
+- python27Packages.python-vlc
+
+- python37Packages.python-vlc
+
+- python38Packages.python-vlc
+
+- strawberry
+
+the failed builds fail to build on current master anyway
+
+closure size goes from `647271688` to `647297448`
+
+what's up with the backslashes in the links?
