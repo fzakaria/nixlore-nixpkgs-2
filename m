@@ -1,82 +1,68 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] riot-desktop: 1.6.4 -> 1.6.5
-Date: Tue, 16 Jun 2020 05:38:43 +0000
-Message-ID: <90579.patch.dcf36b65c3f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] melonDS: init at 0.8.3
+Date: Tue, 16 Jun 2020 05:38:44 +0000
+Message-ID: <90579.patch.13a14e2bfe4f@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/dcf36b65c3f9c2753bc51d4e45fce4f98b823c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/13a14e2bfe4ff3b7da222624ce5749218105e465
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/riot-desktop/releases/tag/v1.6.5
 ---
- .../instant-messengers/riot/riot-desktop-package.json     | 4 ++--
- .../instant-messengers/riot/riot-desktop-yarndeps.nix     | 8 ++++----
- .../networking/instant-messengers/riot/riot-desktop.nix   | 4 ++--
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/misc/emulators/melonDS/default.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-index acb63ff7454f..f9a5ebdbebe3 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "riot-desktop",
-   "productName": "Riot",
-   "main": "src/electron-main.js",
--  "version": "1.6.4",
-+  "version": "1.6.5",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "New Vector Ltd.",
-   "repository": {
-@@ -48,7 +48,7 @@
-     "find-npm-prefix": "^1.0.2",
-     "fs-extra": "^8.1.0",
-     "glob": "^7.1.6",
--    "matrix-js-sdk": "6.2.1",
-+    "matrix-js-sdk": "6.2.2",
-     "mkdirp": "^1.0.3",
-     "needle": "^2.3.2",
-     "node-pre-gyp": "^0.14.0",
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
-index e6573a508184..30e1c9464755 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
-@@ -3154,11 +3154,11 @@
-       };
-     }
-     {
--      name = "matrix_js_sdk___matrix_js_sdk_6.2.1.tgz";
-+      name = "matrix_js_sdk___matrix_js_sdk_6.2.2.tgz";
-       path = fetchurl {
--        name = "matrix_js_sdk___matrix_js_sdk_6.2.1.tgz";
--        url  = "https://registry.yarnpkg.com/matrix-js-sdk/-/matrix-js-sdk-6.2.1.tgz";
--        sha1 = "d5f76491a650c0a36fcdd078cff59f2da96edd7b";
-+        name = "matrix_js_sdk___matrix_js_sdk_6.2.2.tgz";
-+        url  = "https://registry.yarnpkg.com/matrix-js-sdk/-/matrix-js-sdk-6.2.2.tgz";
-+        sha1 = "103d951f61945217b110962f55ae43996756f615";
-       };
-     }
-     {
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-index 64652afd7e4d..acdf40e772ea 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/misc/emulators/melonDS/default.nix b/pkgs/misc/emulators/melonDS/default.nix
+index de8b5e03552d..94fbeba0e075 100644
+--- a/pkgs/misc/emulators/melonDS/default.nix
++++ b/pkgs/misc/emulators/melonDS/default.nix
+@@ -1,8 +1,13 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, SDL2, gtk3, curl, libpcap }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, SDL2, gtk3, libpcap, wrapGAppsHook }:
  
- let
-   executableName = "riot-desktop";
--  version = "1.6.4";
-+  version = "1.6.5";
+ stdenv.mkDerivation rec {
+   pname = "melonDS";
+   version = "0.8.3";
++  ## When updating to the release after 0.8.3,
++  ##  - Uncomment:
++  ##      cmakeFlags = [ "-UUNIX_PORTABLE" ];
++  ##  - Remove the postInstall, since cmake should then take care of installing icons, .desktop file, and romlist.bin
++  ##    (see https://github.com/Arisotura/melonDS/pull/546)
+ 
    src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-desktop";
-     rev = "v${version}";
--    sha256 = "05z7mggsp33m7ljl4ibk9r4dccglbsc2arp4i3dknq364zdga3m2";
-+    sha256 = "1snmfn98z63a8ahh5c7y7h00i8qsdq6wsnidmjjrkzcz3mchfq60";
+     owner = "Arisotura";
+@@ -12,18 +17,25 @@ stdenv.mkDerivation rec {
    };
-   electron = electron_7;
  
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ SDL2 gtk3 curl libpcap ];
++  nativeBuildInputs = [ cmake pkgconfig wrapGAppsHook ];
++  buildInputs = [ SDL2 gtk3 libpcap ];
+ 
+   postInstall = ''
+-    install -Dm644 romlist.bin "$out/share/melonDS/romlist.bin"
++    install -Dm644 -t $out/share/melonDS/ ../romlist.bin
++    install -Dm644 -t $out/share/applications/ ../flatpak/*.desktop
++
++    for i in ../icon/melon_*.png; do
++      d="''${i##*_}"
++      d="$out/share/icons/hicolor/''${d%.png}/apps"
++      install -D $i "$d/net.kuribo64.melonds.png"
++    done
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "http://melonds.kuribo64.net/";
+     description = "Work in progress Nintendo DS emulator";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ artemist ];
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ artemist benley ];
+     platforms = platforms.linux;
+   };
+ }
