@@ -1,68 +1,37 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] melonDS: init at 0.8.3
-Date: Tue, 16 Jun 2020 05:38:41 +0000
-Message-ID: <90579.patch.3b3afc429234@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] riot-web: 1.6.4 -> 1.6.5
+Date: Tue, 16 Jun 2020 05:38:42 +0000
+Message-ID: <90579.patch.59678c11527e@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/3b3afc42923435f936060145b61e5bf8cb5699ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/59678c11527e90426f9382d3beca0a89317f033f
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/vector-im/riot-web/releases/tag/v1.6.5
 ---
- pkgs/misc/emulators/melonDS/default.nix | 29 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/misc/emulators/melonDS/default.nix
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/melonDS/default.nix b/pkgs/misc/emulators/melonDS/default.nix
-new file mode 100644
-index 000000000000..de8b5e03552d
---- /dev/null
-+++ b/pkgs/misc/emulators/melonDS/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, SDL2, gtk3, curl, libpcap }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "melonDS";
-+  version = "0.8.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "Arisotura";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1lqmfwjpkdqfkns1aaxlp4yrg6i0r66mxfr4rrj7b5286k44hqwn";
-+  };
-+
-+  enableParallelBuilding = true;
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ SDL2 gtk3 curl libpcap ];
-+
-+  postInstall = ''
-+    install -Dm644 romlist.bin "$out/share/melonDS/romlist.bin"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://melonds.kuribo64.net/";
-+    description = "Work in progress Nintendo DS emulator";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ artemist ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8465c5060030..1862fa3dbd17 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20864,6 +20864,8 @@ in
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 942917a46757..c08d1dbe0332 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -12,11 +12,11 @@ let
  
-   meld = callPackage ../applications/version-management/meld { };
+ in stdenv.mkDerivation rec {
+   pname = "riot-web";
+-  version = "1.6.4";
++  version = "1.6.5";
  
-+  melonDS = callPackage ../misc/emulators/melonDS { };
-+
-   meme = callPackage ../applications/graphics/meme { };
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "0n99ivpfsz48zl0nibhkmli26sks2lpd2h0iph73f2w1p7zw1ln2";
++    sha256 = "0mx7ql76cbivc0d9gzix51bc1rdp9yg9vjx05mbf5r9sxrwmihz5";
+   };
  
-   mendeley = libsForQt5.callPackage ../applications/office/mendeley {
+   installPhase = ''
