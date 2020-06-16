@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli, boto3, botocore: bump to latest versions
-Date: Tue, 16 Jun 2020 17:14:35 +0000
-Message-ID: <90627.c644897744@nixpkgs.nixlore.dev>
-In-Reply-To: <90627@nixpkgs.nixlore.dev>
-References: <90627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.6.8 -> 1.6.10
+Date: Tue, 16 Jun 2020 17:15:17 +0000
+Message-ID: <90621.merged.1592327717@nixpkgs.nixlore.dev>
+In-Reply-To: <90621@nixpkgs.nixlore.dev>
+References: <90621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627#issuecomment-644897744
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90621
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, a slightly different change, but the same packages. Rebased and retargeted to `staging-next`, squashed and updated the commit messages. PTAL.
+Merged into master as 7c228b95924997a515326832b0372cedb34088bb.
