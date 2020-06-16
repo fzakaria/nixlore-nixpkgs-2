@@ -1,16 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: fix qttranslations path
-Date: Tue, 16 Jun 2020 08:06:12 +0000
-Message-ID: <90585.c644605119@nixpkgs.nixlore.dev>
-In-Reply-To: <90585@nixpkgs.nixlore.dev>
-References: <90585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-open: 2.0.0 -> 2.1.0
+Date: Tue, 16 Jun 2020 08:08:34 +0000
+Message-ID: <90557.r431259855@nixpkgs.nixlore.dev>
+In-Reply-To: <90557@nixpkgs.nixlore.dev>
+References: <90557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90585#issuecomment-644605119
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90557#pullrequestreview-431259855
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, builds and runs.
-I just tried the version without the fix (`/nix/store/q85idskz8qizkyxxrghcf66fy5nija0w-birdtray-1.8.1`) and `env LC_ALL=de birdtray` correctly works and shows translations too?
+Approved.
+
+Just tested it, all good
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
