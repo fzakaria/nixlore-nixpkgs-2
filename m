@@ -1,146 +1,164 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] ssb/patchwork-classic: remove
-Date: Tue, 16 Jun 2020 05:38:05 +0000
-Message-ID: <90579.patch.56f04cb368db@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] ssb-patchwork: move to ssb-patchwork dir
+Date: Tue, 16 Jun 2020 05:38:06 +0000
+Message-ID: <90579.patch.fe26b6241cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/56f04cb368db1d8609a135331856576030cb1c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/fe26b6241cc6f591130d9bb1e4b6cba7aaa942e8
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as deprecated by upstream, hasn't been updated in years.
+Since there's no other ssb package anymore (see previous commit),
+there's no need to group them together in a common subdirectory.
 ---
- .../ssb/patchwork-classic/default.nix         | 106 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 2 files changed, 108 deletions(-)
- delete mode 100644 pkgs/applications/networking/ssb/patchwork-classic/default.nix
+ .../networking/ssb-patchwork/default.nix      | 53 +++++++++++++++++++
+ .../networking/ssb/patchwork/default.nix      | 53 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/applications/networking/ssb-patchwork/default.nix
+ delete mode 100644 pkgs/applications/networking/ssb/patchwork/default.nix
 
-diff --git a/pkgs/applications/networking/ssb/patchwork-classic/default.nix b/pkgs/applications/networking/ssb/patchwork-classic/default.nix
+diff --git a/pkgs/applications/networking/ssb-patchwork/default.nix b/pkgs/applications/networking/ssb-patchwork/default.nix
+new file mode 100644
+index 000000000000..db33e7e6bb21
+--- /dev/null
++++ b/pkgs/applications/networking/ssb-patchwork/default.nix
+@@ -0,0 +1,53 @@
++{ appimageTools, symlinkJoin, lib, fetchurl, makeDesktopItem }:
++
++let
++  pname = "ssb-patchwork";
++  version = "3.17.7";
++  name = "Patchwork-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/ssbc/patchwork/releases/download/v${version}/${name}.AppImage";
++    sha256 = "1xj2aqy7daf4r3ypch6hkvk1s0jnx70qwh0p63c7rzm16vh8kb2f";
++  };
++
++  binary = appimageTools.wrapType2 {
++    name = pname;
++    inherit src;
++  };
++  # we only use this to extract the icon
++  appimage-contents = appimageTools.extractType2 {
++    inherit name src;
++  };
++
++  desktopItem = makeDesktopItem {
++    name = "ssb-patchwork";
++    exec = "${binary}/bin/ssb-patchwork";
++    icon = "ssb-patchwork.png";
++    comment = "Client for the decentralized social network Secure Scuttlebutt";
++    desktopName = "Patchwork";
++    genericName = "Patchwork";
++    categories = "Network;";
++  };
++
++in
++  symlinkJoin {
++    inherit name;
++    paths = [ binary ];
++
++    postBuild = ''
++      mkdir -p $out/share/pixmaps/ $out/share/applications
++      cp ${appimage-contents}/ssb-patchwork.png $out/share/pixmaps
++      cp ${desktopItem}/share/applications/* $out/share/applications/
++    '';
++
++  meta = with lib; {
++    description = "A decentralized messaging and sharing app built on top of Secure Scuttlebutt (SSB)";
++    longDescription = ''
++      sea-slang for gossip - a scuttlebutt is basically a watercooler on a ship.
++    '';
++    homepage = "https://www.scuttlebutt.nz/";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ asymmetric ninjatrappeur thedavidmeister ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
 deleted file mode 100644
-index 74a02f47c3bf..000000000000
---- a/pkgs/applications/networking/ssb/patchwork-classic/default.nix
+index db33e7e6bb21..000000000000
+--- a/pkgs/applications/networking/ssb/patchwork/default.nix
 +++ /dev/null
-@@ -1,106 +0,0 @@
--{ stdenv, fetchurl, lib, makeWrapper,
--  # build dependencies
--  alsaLib, atk, cairo, cups, dbus, expat, fontconfig,
--  freetype, gdk-pixbuf, glib, gnome2, nspr, nss, xorg,
--  glibc, systemd
--}:
+@@ -1,53 +0,0 @@
+-{ appimageTools, symlinkJoin, lib, fetchurl, makeDesktopItem }:
 -
--stdenv.mkDerivation {
--
--  version = "2.12.0";
--
--  pname = "patchwork-classic";
+-let
+-  pname = "ssb-patchwork";
+-  version = "3.17.7";
+-  name = "Patchwork-${version}";
 -
 -  src = fetchurl {
--    url    = "https://github.com/ssbc/patchwork-classic-electron/releases/download/v2.12.0/ssb-patchwork-electron_2.12.0_linux-amd64.deb";
--    sha256 = "1rvp07cgqwv7ac319p0qwpfxd7l8f53m1rlvvig7qf7q23fnmbsj";
+-    url = "https://github.com/ssbc/patchwork/releases/download/v${version}/${name}.AppImage";
+-    sha256 = "1xj2aqy7daf4r3ypch6hkvk1s0jnx70qwh0p63c7rzm16vh8kb2f";
 -  };
 -
--  sourceRoot = ".";
+-  binary = appimageTools.wrapType2 {
+-    name = pname;
+-    inherit src;
+-  };
+-  # we only use this to extract the icon
+-  appimage-contents = appimageTools.extractType2 {
+-    inherit name src;
+-  };
 -
--  unpackCmd = ''
--    ar p "$src" data.tar.xz | tar xJ
--  '';
+-  desktopItem = makeDesktopItem {
+-    name = "ssb-patchwork";
+-    exec = "${binary}/bin/ssb-patchwork";
+-    icon = "ssb-patchwork.png";
+-    comment = "Client for the decentralized social network Secure Scuttlebutt";
+-    desktopName = "Patchwork";
+-    genericName = "Patchwork";
+-    categories = "Network;";
+-  };
 -
--  dontBuild = true;
+-in
+-  symlinkJoin {
+-    inherit name;
+-    paths = [ binary ];
 -
--  nativeBuildInputs = [ makeWrapper ];
+-    postBuild = ''
+-      mkdir -p $out/share/pixmaps/ $out/share/applications
+-      cp ${appimage-contents}/ssb-patchwork.png $out/share/pixmaps
+-      cp ${desktopItem}/share/applications/* $out/share/applications/
+-    '';
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -R usr/share opt $out/
--
--    # fix the path in the desktop file
--    substituteInPlace \
--      $out/share/applications/ssb-patchwork-electron.desktop \
--      --replace /opt/ $out/opt/
--
--    # symlink the binary to bin/
--    ln -s $out/opt/ssb-patchwork-electron/ssb-patchwork-electron $out/bin/patchwork-classic
--  '';
--
--
--  preFixup = let
--    packages = [
--      alsaLib
--      atk
--      cairo
--      cups
--      dbus
--      expat
--      fontconfig
--      freetype
--      gdk-pixbuf
--      glib
--      gnome2.GConf
--      gnome2.gtk
--      gnome2.pango
--      nspr
--      nss
--      xorg.libX11
--      xorg.libXScrnSaver
--      xorg.libXcomposite
--      xorg.libXcursor
--      xorg.libXdamage
--      xorg.libXext
--      xorg.libXfixes
--      xorg.libXi
--      xorg.libXrandr
--      xorg.libXrender
--      xorg.libXtst
--      stdenv.cc.cc.lib
--      stdenv.cc.cc
--      glibc
--    ];
--    libPathNative = lib.makeLibraryPath packages;
--    libPath64 = lib.makeSearchPathOutput "lib" "lib64" packages;
--    libPath = "${libPathNative}:${libPath64}";
--  in ''
--    # patch executable
--    patchelf \
--      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath "${libPath}:$out/opt/ssb-patchwork-electron" \
--      $out/opt/ssb-patchwork-electron/ssb-patchwork-electron
--
--    # patch libnode
--    patchelf \
--      --set-rpath "${libPath}" \
--      $out/opt/ssb-patchwork-electron/libnode.so
--
--    # libffmpeg is for some reason  not executable
--    chmod a+x $out/opt/ssb-patchwork-electron/libffmpeg.so
--
--    # fix missing libudev
--    ln -s ${systemd.lib}/lib/libudev.so.1 $out/opt/ssb-patchwork-electron/libudev.so.1
--    wrapProgram $out/opt/ssb-patchwork-electron/ssb-patchwork-electron \
--      --prefix LD_LIBRARY_PATH : $out/opt/ssb-patchwork-electron
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Electron wrapper for Patchwork Classic: run as a desktop app outside the browser";
--    homepage    = "https://github.com/ssbc/patchwork-classic-electron";
--    license     = licenses.gpl3;
--    maintainers = with maintainers; [ mrVanDalo ];
--    platforms   = platforms.linux;
+-  meta = with lib; {
+-    description = "A decentralized messaging and sharing app built on top of Secure Scuttlebutt (SSB)";
+-    longDescription = ''
+-      sea-slang for gossip - a scuttlebutt is basically a watercooler on a ship.
+-    '';
+-    homepage = "https://www.scuttlebutt.nz/";
+-    license = licenses.agpl3;
+-    maintainers = with maintainers; [ asymmetric ninjatrappeur thedavidmeister ];
+-    platforms = [ "x86_64-linux" ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8465c5060030..2a1e00e590eb 100644
+index 2a1e00e590eb..cd9d7dbe5745 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5871,8 +5871,6 @@ in
+@@ -6840,7 +6840,7 @@ in
  
-   patchage = callPackage ../applications/audio/patchage { };
+   svgcleaner = callPackage ../tools/graphics/svgcleaner { };
  
--  patchwork-classic = callPackage ../applications/networking/ssb/patchwork-classic { };
--
-   pcapfix = callPackage ../tools/networking/pcapfix { };
+-  ssb-patchwork = callPackage ../applications/networking/ssb/patchwork { };
++  ssb-patchwork = callPackage ../applications/networking/ssb-patchwork { };
  
-   pbzip2 = callPackage ../tools/compression/pbzip2 { };
+   ssdeep = callPackage ../tools/security/ssdeep { };
+ 
+@@ -15768,7 +15768,7 @@ in
+ 
+   hiawatha = callPackage ../servers/http/hiawatha {};
+ 
+-  home-assistant = callPackage ../servers/home-assistant { 
++  home-assistant = callPackage ../servers/home-assistant {
+     python3 = python37;
+   };
+ 
