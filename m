@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 15 Jun 2020 13:49:56 +0000
-Message-ID: <90058.c644147070@nixpkgs.nixlore.dev>
-In-Reply-To: <90058@nixpkgs.nixlore.dev>
-References: <90058@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build `searx` anymore
+Date: Tue, 16 Jun 2020 01:15:39 +0000
+Message-ID: <90060.closed.1592270139@nixpkgs.nixlore.dev>
+In-Reply-To: <90060@nixpkgs.nixlore.dev>
+References: <90060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058#issuecomment-644147070
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90060
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, as announced on Discourse we switched to Python 3.8 as default so there will be quite some regressions.
+Closed.
