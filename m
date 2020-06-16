@@ -1,31 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-gone: 0.3.2 -> 0.3.6
-Date: Tue, 16 Jun 2020 02:15:55 +0000
-Message-ID: <90568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-gone: 0.3.2 -> 0.3.6
+Date: Tue, 16 Jun 2020 02:15:56 +0000
+Message-ID: <90568.patch.b288c361de1a@nixpkgs.nixlore.dev>
+In-Reply-To: <90568@nixpkgs.nixlore.dev>
+References: <90568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90568/commits/b288c361de1afcc79cc3032569742c259f62cc8c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90568
-base-commit: ffce9f2c8e06a7aa5ea95c29386d9b822ab59862
+ .../version-management/git-and-tools/git-gone/default.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-gone/default.nix b/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
+index 32350fa538db..46decaf3cc12 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-gone/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-gone";
+-  version = "0.3.2";
++  version = "0.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "lunaryorn";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0zc4cb1dg30np5yc4ymkr894qs2bk0r123i302md00niayk4njyd";
++    sha256 = "0wpmabd5lshsga3dhv1hix7i99f1f82rpl6kjmpi315whg11kki3";
+   };
+ 
+-  cargoSha256 = "1d892889ml7sqyxzmjipq5fvizb4abqhmmn450qm7yam9fn5q5wf";
++  cargoSha256 = "0ayqsrhy6hpi20gfryhnwl2c1na4nnmzxkp7him104cc07vsdllq";
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper installShellFiles ];
+ 
