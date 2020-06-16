@@ -1,54 +1,36 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: consul VM tests are failing with lost consensus
-Date: Tue, 16 Jun 2020 15:03:04 +0000
-Message-ID: <90613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] node-exporter: 1.0.0 -> 1.0.1
+Date: Tue, 16 Jun 2020 15:11:49 +0000
+Message-ID: <90614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90613
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90614
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [Consul VM test](https://github.com/NixOS/nixpkgs/blob/823d171956312ba2bdba0359f0448cd6d838cb75/nixos/tests/consul.nix#L101-L141) I wrote is failing  on `unstable` ([example](https://github.com/NixOS/nixpkgs/pull/90331/checks?check_run_id=769985233)):
+###### Motivation for this change
 
-```
-client2 # [ 3552.015709] consul[767]:     [...] error="rpc error making call: No cluster leader"
-building of '/nix/store/...-vm-test-run-consul.drv' timed out after 3600 seconds
-```
+https://github.com/prometheus/node_exporter/releases/tag/v1.0.1
 
-The problem is that when machines reboot in quick succession, consensus (and cluster leadership) is lost permanently, and 2-of-3 servers cannot continue to serve requests.
+###### Things done
 
-I have debugged it and found that it is already broken since #84402 (`consul: 1.6.2 -> 1.7.2`), but it was noticed only now.
-
-:red_circle: **This is why we should run the relevant tests for every PR and should show big red warning signs when they fail!**
-
-In any case, I have bisected the problem to be commit https://github.com/hashicorp/consul/commit/c47dbffe1c5464d8aa9794e58687d894f1e50df9, introduced between Consul `1.7.0-beta1` and `1.7.0-beta2`.
-
-I have filed an upstream bug: https://github.com/hashicorp/consul/issues/8118
-
-I also found a way to make the test pass:
-
-```diff
---- a/nixos/tests/consul.nix
-+++ b/nixos/tests/consul.nix
-@@ -129,7 +130,10 @@ in {
- 
-         # Wait for recovery.
-         for m in machines:
--            m.wait_until_succeeds("[ $(consul members | grep -o alive | wc -l) == 5 ]")
-+            m.wait_until_succeeds(
-+                "[ $(consul operator raft list-peers | grep true | wc -l) == 3 ]"
-+            )
-```
-
-But I don't think that's good, because I think this is a fundamental issue with Consul that affects operations (the 2-of-3 HA promise being broken), so I think it should be fundamentally fixed, and that the test is right.
-
-NixOS 20.03 still has Consul `1.6` so it does not suffer from this bug, but the next NixOS release will.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-CC @Mic92 @numkem @endocrimes @danbst @vdemeester @pradeepchhetri as previous consule package contributors.
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/90614)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90613
+GitHub: https://github.com/NixOS/nixpkgs/pull/90614
+base-commit: a74ee60feb1a6f9c59c0b1cc7e76389d36f19564
