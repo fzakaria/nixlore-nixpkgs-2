@@ -1,33 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python-language-server: 3.8 fixes + deps
-Date: Tue, 16 Jun 2020 15:22:04 +0000
-Message-ID: <90616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3.pkgs.pyls-black: mark as broken
+Date: Tue, 16 Jun 2020 15:22:05 +0000
+Message-ID: <90616.patch.2d0934775c90@nixpkgs.nixlore.dev>
+In-Reply-To: <90616@nixpkgs.nixlore.dev>
+References: <90616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90616/commits/2d0934775c9063f3563715b23954fe1787211da8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have not tested what these bumps have broken elsewhere.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90616
-base-commit: 4af4a49251792454c51bbd7d822d450d32b55aff
+ pkgs/development/python-modules/pyls-black/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyls-black/default.nix b/pkgs/development/python-modules/pyls-black/default.nix
+index d21002f91606..478b08b26471 100644
+--- a/pkgs/development/python-modules/pyls-black/default.nix
++++ b/pkgs/development/python-modules/pyls-black/default.nix
+@@ -27,6 +27,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/rupert/pyls-black";
+     description = "Black plugin for the Python Language Server";
+     license = licenses.mit;
++    # Not compatible with 0.33.1
++    # https://github.com/rupert/pyls-black/issues/24
++    broken = true; # since 2020-06-16
+     maintainers = [ maintainers.mic92 ];
+   };
+ }
