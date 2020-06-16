@@ -1,17 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.42.0 -> 1.48.0
-Date: Tue, 16 Jun 2020 11:47:37 +0000
-Message-ID: <90565.r431421701@nixpkgs.nixlore.dev>
-In-Reply-To: <90565@nixpkgs.nixlore.dev>
-References: <90565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tpm2-abrmd: 2.2.0 -> 2.3.2
+Date: Tue, 16 Jun 2020 11:47:58 +0000
+Message-ID: <90599.rc440788854@nixpkgs.nixlore.dev>
+In-Reply-To: <90599.patch.aaf8b2bba8ab@nixpkgs.nixlore.dev>
+References: <90599@nixpkgs.nixlore.dev> <90599.patch.aaf8b2bba8ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90565#pullrequestreview-431421701
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90599#discussion_r440788854
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/tpm2-abrmd/default.nix b/pkgs/tools/security/tpm2-abrmd/default.nix
+> @@ -1,24 +1,36 @@
+> [...]
+>    doCheck = false;
+>  
+> +  # Even though tpm2-tss is in the RUNPATH, starting from 2.3.0 abrmd
+> +  # seems to require the path to the device TCTI (used for accessing
+> +  # /dev/tpm0) in it's LD_LIBRARY_PATH
+> +  postFixup = ''
+> +    wrapProgram $out/bin/tpm2-abrmd \
+> +      --suffix LD_LIBRARY_PATH : "${
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+I'd just put this in one line with the 3 below. No need to split it up, right?
