@@ -1,36 +1,31 @@
-From: "Leon Schuermann" <leon@is.currently.online>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] tpm2-abrmd: apply Nix style suggestion
-Date: Tue, 16 Jun 2020 11:25:22 +0000
-Message-ID: <90599.patch.aaf8b2bba8ab@nixpkgs.nixlore.dev>
-In-Reply-To: <90599@nixpkgs.nixlore.dev>
-References: <90599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tpm2-tss: 2.3.2 -> 2.4.1
+Date: Tue, 16 Jun 2020 11:25:45 +0000
+Message-ID: <90595.r431407356@nixpkgs.nixlore.dev>
+In-Reply-To: <90595@nixpkgs.nixlore.dev>
+References: <90595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90599/commits/aaf8b2bba8abb62ca3fb64f59342a0f0708b6fae
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90595#pullrequestreview-431407356
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tpm2-abrmd/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/tpm2-abrmd/default.nix b/pkgs/tools/security/tpm2-abrmd/default.nix
-index d4a86e0ce665..67660ed031b2 100644
---- a/pkgs/tools/security/tpm2-abrmd/default.nix
-+++ b/pkgs/tools/security/tpm2-abrmd/default.nix
-@@ -34,10 +34,9 @@ stdenv.mkDerivation rec {
-   # seems to require the path to the device TCTI (used for accessing
-   # /dev/tpm0) in it's LD_LIBRARY_PATH
-   postFixup = ''
--    wrapProgram $out/bin/tpm2-abrmd \
--      --suffix LD_LIBRARY_PATH : "${
--        lib.makeLibraryPath [ tpm2-tss ]
--      }"
-+    wrapProgram $out/bin/tpm2-abrmd --suffix LD_LIBRARY_PATH : "${
-+      lib.makeLibraryPath [ tpm2-tss ]
-+    }"
-   '';
- 
-   meta = with lib; {
+Looks good on x64 NixOS:
+
+Result of `nixpkgs-review pr 90595` [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 package built:
+- discover
+  - fwupd
+  - gnome-firmware-updater
+  - gnome3.gnome-software
+  - tpm2-abrmd
+  - tpm2-pkcs11
+  - tpm2-tools
+  - tpm2-tss
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
