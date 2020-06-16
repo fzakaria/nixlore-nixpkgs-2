@@ -1,15 +1,19 @@
-From: "tteggel" <tteggel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open-vm-tools fails to install due to missing gdk-pixbuf-xlib-2.0
-Date: Tue, 16 Jun 2020 16:19:00 +0000
-Message-ID: <90544.c644866600@nixpkgs.nixlore.dev>
-In-Reply-To: <90544@nixpkgs.nixlore.dev>
-References: <90544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobufc: 1.3.1 -> 1.3.3
+Date: Tue, 16 Jun 2020 16:20:26 +0000
+Message-ID: <90327.r431678137@nixpkgs.nixlore.dev>
+In-Reply-To: <90327@nixpkgs.nixlore.dev>
+References: <90327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90544#issuecomment-644866600
-X-GitHub-Login: tteggel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90327#pullrequestreview-431678137
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a tentative fix here https://github.com/tteggel/nixpkgs/tree/fix-open-vm-tools-gdk-pixbuf-xlib
+Approved.
+
+Looks good to me (upstream Changelog too)
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
