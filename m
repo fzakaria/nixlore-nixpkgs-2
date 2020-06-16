@@ -1,32 +1,70 @@
-From: "tteggel" <tteggel@users.noreply.github.com>
+From: "Thom Leggett" <thom@bookcreator.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-vm-tools: fix build
-Date: Tue, 16 Jun 2020 16:31:23 +0000
-Message-ID: <90626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-vm-tools: fix build
+Date: Tue, 16 Jun 2020 16:31:24 +0000
+Message-ID: <90626.patch.94e7fdf439ad@nixpkgs.nixlore.dev>
+In-Reply-To: <90626@nixpkgs.nixlore.dev>
+References: <90626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90626/commits/94e7fdf439adb286670ce8b89d0b0e02d55d275f
 X-GitHub-Login: tteggel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+https://github.com/vmware/open-vm-tools/pull/438
+
 Fixes #90544
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90626
-base-commit: d1966f086021fdbd708da37be775e066d298b522
+ .../virtualization/open-vm-tools/default.nix         | 10 +++++++---
+ .../open-vm-tools/find_gdk_pixbuf_xlib.patch         | 12 ++++++++++++
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/open-vm-tools/find_gdk_pixbuf_xlib.patch
+
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index 84f74ef6dd03..46d91884fcd3 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook,
+   fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps,
+   libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst,
+-  pkgconfig, glib, gtk3, gtkmm3, iproute, dbus, systemd, which,
++  pkgconfig, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute, dbus, systemd, which,
+   withX ? true }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,9 +21,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper pkgconfig ];
+   buildInputs = [ fuse glib icu libdnet libmspack openssl pam procps xercesc ]
+-      ++ lib.optionals withX [ gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
++      ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
++
++  patches = [ 
++    ./recognize_nixos.patch 
++    ./find_gdk_pixbuf_xlib.patch #See https://github.com/vmware/open-vm-tools/pull/438
++  ];
+ 
+-  patches = [ ./recognize_nixos.patch ];
+   postPatch = ''
+      # Build bugfix for 10.1.0, stolen from Arch PKGBUILD
+      mkdir -p common-agent/etc/config
+diff --git a/pkgs/applications/virtualization/open-vm-tools/find_gdk_pixbuf_xlib.patch b/pkgs/applications/virtualization/open-vm-tools/find_gdk_pixbuf_xlib.patch
+new file mode 100644
+index 000000000000..6606c50e77d9
+--- /dev/null
++++ b/pkgs/applications/virtualization/open-vm-tools/find_gdk_pixbuf_xlib.patch
+@@ -0,0 +1,12 @@
++diff --git a/lib/appUtil/Makefile.am b/lib/appUtil/Makefile.am
++index a0d8e391..899cd4e9 100644
++--- a/lib/appUtil/Makefile.am
+++++ b/lib/appUtil/Makefile.am
++@@ -21,4 +21,6 @@ libAppUtil_la_SOURCES =
++ libAppUtil_la_SOURCES += appUtil.c
++ libAppUtil_la_SOURCES += appUtilX11.c
++ 
++-AM_CFLAGS = @GTK_CPPFLAGS@
+++AM_CFLAGS =
+++AM_CFLAGS += @GTK_CPPFLAGS@
+++AM_CFLAGS += @GDK_PIXBUF_XLIB2_CPPFLAGS@
