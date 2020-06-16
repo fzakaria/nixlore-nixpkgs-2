@@ -1,40 +1,31 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Pierre Allix" <pierre.allix.work@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] slack: 4.4.2 -> 4.4.3 (linux), 4.4.2 -> 4.6.0 (darwin)
-Date: Tue, 16 Jun 2020 05:37:43 +0000
-Message-ID: <90579.patch.8599272c1dce@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] lib/attrsets: fix typo in the comment of mapAttrsRecursiveCond
+Date: Tue, 16 Jun 2020 05:37:44 +0000
+Message-ID: <90579.patch.106be3f6fea0@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/8599272c1dcedf670bdd831ff7bb1fa37c5b8924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/106be3f6fea049da299d1da85d012faea1c8e70e
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/slack/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/attrsets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 9cf436ff18f3..ad831eb82a59 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -40,13 +40,13 @@ let
-   throwSystem = throw "Unsupported system: ${system}";
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 7d84c25de77a..82bea7af31fc 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -253,7 +253,7 @@ rec {
+   /* Like `mapAttrsRecursive', but it takes an additional predicate
+      function that tells it whether to recursive into an attribute
+      set.  If it returns false, `mapAttrsRecursiveCond' does not
+-     recurse, but does apply the map function.  It is returns true, it
++     recurse, but does apply the map function.  If it returns true, it
+      does recurse, and does not apply the map function.
  
-   sha256 = {
--    x86_64-darwin = "0z731q00bwljlcmbjwqphyys7skqms1vg87pyi4nsvjmc7kjx7qg";
--    x86_64-linux = "0wrs0i2bqv21ivy8s88khbww28b3gsw4abbbbjc76mqma9b0bajs";
-+    x86_64-darwin = "09daxnqxyccshkrmr7ysgjvgvgmlgd590ym68fz0l8n6ayfpkgw0";
-+    x86_64-linux = "00ihhsgxm441nsmav7pq4n4y9s7p2r4x5dqld160658xyqi836cq";
-   }.${system} or throwSystem;
- 
-   version = {
--    x86_64-darwin = "4.4.2";
--    x86_64-linux = "4.4.2";
-+    x86_64-darwin = "4.6.0";
-+    x86_64-linux = "4.4.3";
-   }.${system} or throwSystem;
- 
-   meta = with stdenv.lib; {
+      Type:
