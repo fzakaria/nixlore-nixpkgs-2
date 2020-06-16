@@ -1,37 +1,48 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] youtube-dl: 2020.06.06 -> 2020.06.16.1
-Date: Tue, 16 Jun 2020 05:37:34 +0000
-Message-ID: <90579.patch.1ab1a027d5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] webdis: 0.1.9 -> 0.1.10
+Date: Tue, 16 Jun 2020 05:37:35 +0000
+Message-ID: <90579.patch.35f3cb442b41@nixpkgs.nixlore.dev>
 In-Reply-To: <90579@nixpkgs.nixlore.dev>
 References: <90579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/1ab1a027d5ef7fd0478cdd5f726717192e0084c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90579/commits/35f3cb442b41161eaac78d404e86d56b2774eb31
 X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.06.16.1
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/database/webdis/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index dc2d3cf8a1e8..9e28e8785732 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.06.06";
-+  version = "2020.06.16.1";
+diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
+index fd705c4fc1b0..96b39e42d101 100644
+--- a/pkgs/development/tools/database/webdis/default.nix
++++ b/pkgs/development/tools/database/webdis/default.nix
+@@ -2,23 +2,15 @@
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1qrrr14glv0jv377n61paq55b6k58jpnwbz2sp5xfl4wnxy5hqny";
-+    sha256 = "1q0080cvxpfakgbzigbnl9adnga3jz1sqig2rsiq52rarqbc01px";
+ stdenv.mkDerivation rec {
+   pname = "webdis";
+-  version = "0.1.9";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "nicolasff";
+     repo = pname;
+     rev = version;
+-    sha256 = "1kglzbs1sw3w05i678qr3lv4pxia20k2a8s3pjhfcxdlnlcy23sk";
++    sha256 = "1hn4fq0asivfs56rw9ck1vc3g6h6fnwywh8v4zs2bkyn62fg9mcw";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+-  patches = [
+-    # Do not use DESTDIR. See: https://github.com/nicolasff/webdis/pull/172
+-    (fetchpatch {
+-      url = "https://github.com/nicolasff/webdis/commit/a44a2964a59f2e583f4945eeb65cd19235059270.patch";
+-      sha256 = "0i41p98gc201vpp5ppjc9gxdyb1bpimr0qrvibaf3iq3sy4jr1gb";
+-    })
+-  ];
+-
+   buildInputs = [ hiredis http-parser jansson libevent ];
+ 
+   makeFlags = [
