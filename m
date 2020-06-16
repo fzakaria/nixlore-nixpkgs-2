@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open-vm-tools fails to install due to missing gdk-pixbuf-xlib-2.0
-Date: Tue, 16 Jun 2020 18:48:47 +0000
-Message-ID: <90544.c644948060@nixpkgs.nixlore.dev>
-In-Reply-To: <90544@nixpkgs.nixlore.dev>
-References: <90544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backintime-common: 1.1.24 -> 1.2.1
+Date: Tue, 16 Jun 2020 19:08:30 +0000
+Message-ID: <90301.c644957110@nixpkgs.nixlore.dev>
+In-Reply-To: <90301@nixpkgs.nixlore.dev>
+References: <90301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90544#issuecomment-644948060
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90301#issuecomment-644957110
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+there's a related backintime{,-qt} package which also needs some love
