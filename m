@@ -1,34 +1,46 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmw: 0.45.0 -> 0.46.0
-Date: Tue, 16 Jun 2020 08:32:32 +0000
-Message-ID: <90589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmw: 0.45.0 -> 0.46.0
+Date: Tue, 16 Jun 2020 08:32:33 +0000
+Message-ID: <90589.patch.2b25656846e8@nixpkgs.nixlore.dev>
+In-Reply-To: <90589@nixpkgs.nixlore.dev>
+References: <90589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90589/commits/2b25656846e848500ddbcd040cc21e2a3559a260
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-openmw had an update with a lot of interesing new stuff.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested new function of openmw. also updated the osg fork of openmw. checked execution of tes3mp, but I didn't tested it on online server.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90589
-base-commit: f2592c0b946d09b6ab627bd9815ebfcc4e8d0f9c
+ pkgs/games/openmw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+index cae97dc42158..22f3ea8d6ad3 100644
+--- a/pkgs/games/openmw/default.nix
++++ b/pkgs/games/openmw/default.nix
+@@ -6,19 +6,19 @@ let
+     src = fetchFromGitHub {
+       owner = "OpenMW";
+       repo = "osg";
+-      rev = "2b4c8e37268e595b82da4b9aadd5507852569b87";
+-      sha256 = "0admnllxic6dcpic0h100927yw766ab55dix002vvdx36i6994jb";
++      rev = "1556cd7966ebc1c80b6626988d2b25fb43a744cf";
++      sha256 = "0d74hijzmj82nx3jkv5qmr3pkgvplra0b8fbjx1y3vmzxamb0axd";
+     };
+   });
+ in mkDerivationWith stdenv.mkDerivation rec {
+-  version = "0.45.0";
++  version = "0.46.0";
+   pname = "openmw";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenMW";
+     repo = "openmw";
+     rev = "${pname}-${version}";
+-    sha256 = "1r87zrsnza2v9brksh809zzqj6zhk5xj15qs8iq11v1bscm2a2j4";
++    sha256 = "0rm32zsmxvr6b0jjihfj543skhicbw5kg6shjx312clhlm035w2x";
+   };
+ 
+   enableParallelBuilding = true;
