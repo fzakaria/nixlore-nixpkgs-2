@@ -1,36 +1,41 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] boto3: 1.13.24 -> 1.14.3
-Date: Tue, 16 Jun 2020 16:32:05 +0000
-Message-ID: <90627.patch.19a01f3b5c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] awscli: 1.18.74 -> 1.18.80
+Date: Tue, 16 Jun 2020 16:32:06 +0000
+Message-ID: <90627.patch.aa1c7dc77e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <90627@nixpkgs.nixlore.dev>
 References: <90627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627/commits/19a01f3b5c60d9ad38a60a08fb1cc76352f49cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90627/commits/aa1c7dc77e6d30d92e46fbfed0eca91cb532b9b3
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 2c42bf75a5e3..53a2be0b8d1f 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 56cafb2cec21..02d25b07ab1a 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -19,15 +19,15 @@ let
  
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.13.24"; # N.B: if you change this, change botocore too
-+  version = "1.14.3"; # N.B: if you change this, change botocore too
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.18.74"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.18.80"; # N.B: if you change this, change botocore to a matching version too
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5df1f3f84587b4d812f6f178031119b80920822b459bbb70ad49f431128655dc";
-+    sha256 = "1qapj3hbbj116x7yca3m9ivl44iisrk0cppri9sk3b1mpv371a0v";
+-    sha256 = "1681945m9wxzqx4yv09zxskkbs2fd8rz1r3krjpwrpar3iiq1nmj";
++    sha256 = "0519rlc0m0888ag7s55lz516vsgif5pws6rzhmclbbw38g4wmb2k";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   postPatch = ''
+-    substituteInPlace setup.py --replace ",<0.16" ""
++    substituteInPlace setup.py --replace "docutils>=0.10,<0.16" "docutils>=0.10"
+   '';
+ 
+   # No tests included
