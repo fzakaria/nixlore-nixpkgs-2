@@ -1,38 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] pythonPackages.pytest-isort: fix tests
-Date: Tue, 16 Jun 2020 20:05:41 +0000
-Message-ID: <90636.patch.9b38751608be@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] python2Packages.traits: disable python2, abandoned
+Date: Tue, 16 Jun 2020 20:05:42 +0000
+Message-ID: <90636.patch.024a30e9f2c0@nixpkgs.nixlore.dev>
 In-Reply-To: <90636@nixpkgs.nixlore.dev>
 References: <90636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636/commits/9b38751608bed8d346850cfb74b1bd6ff89dd33e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90636/commits/024a30e9f2c0867b671edcb9346e2d6e8dea10d5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-isort/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/traits/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-isort/default.nix b/pkgs/development/python-modules/pytest-isort/default.nix
-index 4c380b312e5e..96f78426dbac 100644
---- a/pkgs/development/python-modules/pytest-isort/default.nix
-+++ b/pkgs/development/python-modules/pytest-isort/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, isort }:
-+{ lib, buildPythonPackage, fetchPypi, isPy27, mock, pytest, isort }:
- 
+diff --git a/pkgs/development/python-modules/traits/default.nix b/pkgs/development/python-modules/traits/default.nix
+index 2c343daf5504..36963987b38c 100644
+--- a/pkgs/development/python-modules/traits/default.nix
++++ b/pkgs/development/python-modules/traits/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, isPy27
+ , python
+ , pytest
+ , numpy
+@@ -9,6 +10,7 @@
  buildPythonPackage rec {
-   pname = "pytest-isort";
-@@ -11,7 +11,8 @@ buildPythonPackage rec {
+   pname = "traits";
+   version = "6.1.0";
++  disabled = isPy27; # setup.py no longer py3 compat
  
-   propagatedBuildInputs = [ isort ];
- 
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytest ]
-+    ++ lib.optionals isPy27 [ mock ];
- 
-   checkPhase = ''
-     py.test -vs --cache-clear
+   src = fetchPypi {
+     inherit pname version;
