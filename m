@@ -1,30 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbeans: 11.3 -> 12.0
-Date: Wed, 17 Jun 2020 15:45:44 +0000
-Message-ID: <89492.rc441646752@nixpkgs.nixlore.dev>
-In-Reply-To: <89492.patch.8899d9a36fc4@nixpkgs.nixlore.dev>
-References: <89492@nixpkgs.nixlore.dev> <89492.patch.8899d9a36fc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hikari: init at 2.0.2
+Date: Wed, 17 Jun 2020 16:02:55 +0000
+Message-ID: <89414.c645465689@nixpkgs.nixlore.dev>
+In-Reply-To: <89414@nixpkgs.nixlore.dev>
+References: <89414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89492#discussion_r441646752
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89414#issuecomment-645465689
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
-> @@ -1,9 +1,9 @@
->  { stdenv, fetchurl, makeWrapper, makeDesktopItem, which, unzip, libicns, imagemagick
-> -, jdk, perl, python
-> +, jdk11, perl, python
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think it would be nicer to keep `jdk` as an argument and use:
-
-```nix
-netbeans = callPackage ../applications/editors/netbeans {
-  jdk = jdk11;
-};
-```
-in `all-packages.nix`.
-
-This would make it easier and more predictable in case somebody wants to override the JDK.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/171
