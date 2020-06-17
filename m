@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devdocs-desktop: init at 0.7.1
-Date: Wed, 17 Jun 2020 10:31:10 +0000
-Message-ID: <90660.rc441447331@nixpkgs.nixlore.dev>
-In-Reply-To: <90660.rc441438453@nixpkgs.nixlore.dev>
-References: <90660@nixpkgs.nixlore.dev> <90660.rc441438453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
+Date: Wed, 17 Jun 2020 10:33:15 +0000
+Message-ID: <90663.c645293901@nixpkgs.nixlore.dev>
+In-Reply-To: <90663@nixpkgs.nixlore.dev>
+References: <90663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90660#discussion_r441447331
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663#issuecomment-645293901
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/devdocs-desktop/default.nix b/pkgs/applications/misc/devdocs-desktop/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A full-featured desktop app for DevDocs.io";
-> +    longDescription = ''
-> +      DevDocs.io combines multiple API documentations in a fast, organized, and searchable interface. This is an unofficial desktop app for it.
-> +    '';
-> +    homepage = "https://devdocs.egoist.sh";
-
-yes, egoist.sh works and seems to be just the blog.
+The use of a deterministic name is intentional so we can keep state across reboots. This is useful both for interactive use and in some tests to see whether state it kept correctly across reboots (e.g. uid assignments).
