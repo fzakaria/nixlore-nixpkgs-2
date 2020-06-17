@@ -1,33 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conmon: 2.0.17 -> 2.0.18
-Date: Wed, 17 Jun 2020 01:28:17 +0000
-Message-ID: <90653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conmon: 2.0.17 -> 2.0.18
+Date: Wed, 17 Jun 2020 01:28:18 +0000
+Message-ID: <90653.patch.0b420ecce442@nixpkgs.nixlore.dev>
+In-Reply-To: <90653@nixpkgs.nixlore.dev>
+References: <90653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90653/commits/0b420ecce44226ac8079a1fa07fe93bde40301db
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/conmon/compare/v2.0.17...v2.0.18
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90653
-base-commit: 78e324d2726127828a15f87a75b4d3199a8955ec
+ pkgs/applications/virtualization/conmon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
+index be6196855e2b..d5abb569e7b1 100644
+--- a/pkgs/applications/virtualization/conmon/default.nix
++++ b/pkgs/applications/virtualization/conmon/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "conmon";
+-  version = "2.0.17";
++  version = "2.0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "01bicv0qr4aiahkw9cp6igk3jv1fqkbxmsp80nfvq6rxx873v0q7";
++    sha256 = "0f32g048jamfhrds68vzirx8iqizr45wf2d4bfvdsk176amrj4k0";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
