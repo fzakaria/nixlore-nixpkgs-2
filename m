@@ -1,28 +1,21 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: replace use of tr with string split
-Date: Wed, 17 Jun 2020 16:02:48 +0000
-Message-ID: <90670.r432551136@nixpkgs.nixlore.dev>
-In-Reply-To: <90670@nixpkgs.nixlore.dev>
-References: <90670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbconvert: add missing dependency
+Date: Wed, 17 Jun 2020 16:06:49 +0000
+Message-ID: <90629.c645467785@nixpkgs.nixlore.dev>
+In-Reply-To: <90629@nixpkgs.nixlore.dev>
+References: <90629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90670#pullrequestreview-432551136
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90629#issuecomment-645467785
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Interesting though that somehow the dependency is passed through via other dependencies for Linux but not Darwin.
 
-Diff LGTM, builds and runs fine.
-
-However, I'd like to ask that you split your changes into two commits, `fish: replace tr with builtin string split` and `fish: prepend paths in fishPreInitHooks`, since they are two unrelated changes (I'm bad at doing this myself).
-
+Yeah, also interesting that `pkgs.python.bleach` seems to build fine on its own, but not as a dependency. The following is successful for me:
 ```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/90670
-1 package built:
-fish
+$ nix-env -f . -iA pkgs.python3Packages.bleach
 ```
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+EDIT: answered here: https://github.com/NixOS/nixpkgs/pull/90678#issuecomment-645510248
