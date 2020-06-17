@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devdocs-desktop: init at 0.7.1
-Date: Wed, 17 Jun 2020 17:52:19 +0000
-Message-ID: <90660.c645526399@nixpkgs.nixlore.dev>
-In-Reply-To: <90660@nixpkgs.nixlore.dev>
-References: <90660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 6.4.3 -> 6.4.4
+Date: Wed, 17 Jun 2020 18:02:21 +0000
+Message-ID: <90569.r432646252@nixpkgs.nixlore.dev>
+In-Reply-To: <90569@nixpkgs.nixlore.dev>
+References: <90569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90660#issuecomment-645526399
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90569#pullrequestreview-432646252
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dont have much experience with appimageTools packaging so I am hesitant to merge but it works well. I didn't know the tool and it will replace zeal for sure. By any change, do you know if it is possible to consult hackage (haskell website) with it (couldn't find the info)
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 90569 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- flyway
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
