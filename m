@@ -1,27 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 0.18.2 -> 0.19.0
-Date: Wed, 17 Jun 2020 11:53:09 +0000
-Message-ID: <90363.rc441487645@nixpkgs.nixlore.dev>
-In-Reply-To: <90363.rc439843280@nixpkgs.nixlore.dev>
-References: <90363@nixpkgs.nixlore.dev> <90363.rc439843280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: make nls support optional
+Date: Wed, 17 Jun 2020 11:55:08 +0000
+Message-ID: <90279.c645328785@nixpkgs.nixlore.dev>
+In-Reply-To: <90279@nixpkgs.nixlore.dev>
+References: <90279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90363#discussion_r441487645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90279#issuecomment-645328785
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-> @@ -2,19 +2,19 @@
-> [...]
-> +  version = "0.18.4";
->  
->    src = fetchFromGitHub {
->      owner = "lunaryorn";
->      repo = pname;
->      rev = "mdcat-${version}";
-> -    sha256 = "0rbfx7951ascgd16jx0d9vcr46ca1v040dc0kfcdfisr6s9ifygw";
-> +    hash = "sha256-ifNKRZqG+Sy1q0xeHhA+Vl8EYnSyM1WbRmVEnCZgfjk=";
-
-last I heard it is now fine
+do you need a git without nls ?
