@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.14.0 -> 1.15.1
-Date: Wed, 17 Jun 2020 16:38:24 +0000
-Message-ID: <90179.r432579722@nixpkgs.nixlore.dev>
-In-Reply-To: <90179@nixpkgs.nixlore.dev>
-References: <90179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: compile with QT_NO_DEBUG to avoid depending on qt*-dev
+Date: Wed, 17 Jun 2020 16:53:46 +0000
+Message-ID: <90277.c645494388@nixpkgs.nixlore.dev>
+In-Reply-To: <90277@nixpkgs.nixlore.dev>
+References: <90277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90179#pullrequestreview-432579722
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90277#issuecomment-645494388
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+now that's an impressive reduction :)
