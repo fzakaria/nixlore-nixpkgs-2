@@ -1,19 +1,19 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ejabberd: 20.03 -> 20.04
-Date: Wed, 17 Jun 2020 21:38:15 +0000
-Message-ID: <90462.c645638881@nixpkgs.nixlore.dev>
-In-Reply-To: <90462@nixpkgs.nixlore.dev>
-References: <90462@nixpkgs.nixlore.dev>
+Subject: Re: Qemu documentation is installed into `share/doc/index.html`, creating conflicts
+Date: Wed, 17 Jun 2020 21:42:10 +0000
+Message-ID: <90486.c645640490@nixpkgs.nixlore.dev>
+In-Reply-To: <90486@nixpkgs.nixlore.dev>
+References: <90486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90462#issuecomment-645638881
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90486#issuecomment-645640490
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, very interesting!
+Looks like an issue with our multiple-outputs hook. It is passing `--docdir=/nix/store/vzs935i92wfpspkfv04brs6hik4bbm6g-qemu-5.0.0/share/doc/`:
 
-First I just pushed `sleep(15)`, to see whether this actually makes the issue go away.
+https://github.com/NixOS/nixpkgs/blob/11c004fd6b2e3583284c2882c189cbdd13f35e5e/pkgs/build-support/setup-hooks/multiple-outputs.sh#L73
 
-Then regarding a more robust solution: I was under the impression that `wait_for_unit` waits till the unit is in "active" state. But apparently ejabberd creates the cookie file only after systemd believes the unit to be active... Perhaps the correct fix would actually amend the systemd unit to create a placeholder cookie file before starting up ejabberd?
+It is similar to the https://github.com/NixOS/nixpkgs/issues/82304.
