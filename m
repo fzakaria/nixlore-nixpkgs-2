@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaUtils: 1.2.2 -> 1.2.3
-Date: Wed, 17 Jun 2020 18:44:17 +0000
-Message-ID: <90477.r432676814@nixpkgs.nixlore.dev>
-In-Reply-To: <90477@nixpkgs.nixlore.dev>
-References: <90477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckbcomp: 1.194 -> 1.195
+Date: Wed, 17 Jun 2020 18:45:34 +0000
+Message-ID: <90487.r432678129@nixpkgs.nixlore.dev>
+In-Reply-To: <90487@nixpkgs.nixlore.dev>
+References: <90487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90477#pullrequestreview-432676814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90487#pullrequestreview-432678129
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 90477 [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-- MMA
-- alsaUtils
-- dwm-status
-- i3blocks-gaps
-- linuxband
-- mikutter
-- python37Packages.py3status
-- python38Packages.py3status
-- rakarrack
-- roon-server
-- solfege
+Result of nixpkgs-review pr 90487 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- calamares
+- ckbcomp
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
