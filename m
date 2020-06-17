@@ -1,33 +1,43 @@
-From: "tckmn" <tckmn@users.noreply.github.com>
+From: "Andy Tockman" <andy@tck.mn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: add enableAutoreload option
-Date: Wed, 17 Jun 2020 00:52:34 +0000
-Message-ID: <90652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: add enableAutoreload option
+Date: Wed, 17 Jun 2020 00:52:35 +0000
+Message-ID: <90652.patch.612b7f71a0af@nixpkgs.nixlore.dev>
+In-Reply-To: <90652@nixpkgs.nixlore.dev>
+References: <90652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90652/commits/612b7f71a0af7d665a289dfdbdfa6bcd50c2694b
 X-GitHub-Login: tckmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change enables the inotify-based auto-reload feature of feh, which causes images to be refreshed when the image file changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change enables the inotify-based auto-reload feature of feh, which
+causes images to be refreshed when the image file changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90652
-base-commit: cf810b54e097d8a561b28f46767feac5dd111bd9
+ pkgs/applications/graphics/feh/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index cecd2a3776d3..4782d9201480 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, makeWrapper
+ , xorg, imlib2, libjpeg, libpng
+-, curl, libexif, jpegexiforient, perlPackages }:
++, curl, libexif, jpegexiforient, perlPackages
++, enableAutoreload ? true }:
+ 
+ with stdenv.lib;
+ 
+@@ -21,7 +22,8 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=${placeholder "out"}" "exif=1"
+-  ] ++ optional stdenv.isDarwin "verscmp=0";
++  ] ++ optional stdenv.isDarwin "verscmp=0"
++    ++ optional enableAutoreload "inotify=1";
+ 
+   installTargets = [ "install" ];
+   postInstall = ''
