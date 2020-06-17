@@ -1,15 +1,29 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
-Date: Wed, 17 Jun 2020 10:21:25 +0000
-Message-ID: <90663.c645288527@nixpkgs.nixlore.dev>
-In-Reply-To: <90663@nixpkgs.nixlore.dev>
-References: <90663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devdocs-desktop: init at 0.7.1
+Date: Wed, 17 Jun 2020 10:28:26 +0000
+Message-ID: <90660.rc441445956@nixpkgs.nixlore.dev>
+In-Reply-To: <90660.rc441438453@nixpkgs.nixlore.dev>
+References: <90660@nixpkgs.nixlore.dev> <90660.rc441438453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663#issuecomment-645288527
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90660#discussion_r441445956
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No opinion on this matter, however if a change is going to be made the documentation in `nixos/doc/manual/development/running-nixos-tests-interactively.xml` should be updated accordingly. Also the Perl test driver in `nixos/lib/test-driver/Machine.pm`.
+> diff --git a/pkgs/applications/misc/devdocs-desktop/default.nix b/pkgs/applications/misc/devdocs-desktop/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A full-featured desktop app for DevDocs.io";
+> +    longDescription = ''
+> +      DevDocs.io combines multiple API documentations in a fast, organized, and searchable interface. This is an unofficial desktop app for it.
+> +    '';
+> +    homepage = "https://devdocs.egoist.sh";
+
+Yes, it seems as though this url is not working right now, but according to [the source repo](https://github.com/egoist/devdocs-desktop) it is the official homepage for the project.
+
+Do you think I should just put the github repo there?
