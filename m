@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amiri: 0.112 -> 0.113
-Date: Wed, 17 Jun 2020 18:35:43 +0000
-Message-ID: <90548.r432670626@nixpkgs.nixlore.dev>
-In-Reply-To: <90548@nixpkgs.nixlore.dev>
-References: <90548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geekbench: 5.1.1 -> 5.2.0
+Date: Wed, 17 Jun 2020 18:35:55 +0000
+Message-ID: <90552.r432670784@nixpkgs.nixlore.dev>
+In-Reply-To: <90552@nixpkgs.nixlore.dev>
+References: <90552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90548#pullrequestreview-432670626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90552#pullrequestreview-432670784
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 90548 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- amiri
+Result of nixpkgs-review pr 90552 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- geekbench
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
