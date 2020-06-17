@@ -1,16 +1,35 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequoia: 0.16.0 -> 0.17.0
-Date: Wed, 17 Jun 2020 12:19:27 +0000
-Message-ID: <90591.c645339670@nixpkgs.nixlore.dev>
-In-Reply-To: <90591@nixpkgs.nixlore.dev>
-References: <90591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg_utils: xdg-open: add $out to PATH
+Date: Wed, 17 Jun 2020 12:30:44 +0000
+Message-ID: <90672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90591#issuecomment-645339670
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90672
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I noticed (in the log posted in #70646 and the failed build here) that the failing tests are all for the `sequoia-store` package. I guess it's better to deactivate those specific tests than to slow them all down by limiting the number of jobs. 
-All tests are run by upstream CI anyway, I guess we can live without a couple ones that prove problematic for our environment. What do you think?
+Otherwise, xdg-open cannot call xdg-mime and this does not work:
+
+    "${pkgs.xdg_utils}/bin/xdg-open"
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90672
+base-commit: e76f83c266f7b03afe798cfcd9ff068ac369d5e4
