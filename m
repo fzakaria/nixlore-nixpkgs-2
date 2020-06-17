@@ -1,15 +1,15 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP]linux_testing_bcachefs : 5.3.2020.04.04 -> 5.6.2020.06.04
-Date: Wed, 17 Jun 2020 23:53:00 +0000
-Message-ID: <89855.closed.1592437980@nixpkgs.nixlore.dev>
-In-Reply-To: <89855@nixpkgs.nixlore.dev>
-References: <89855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/shell: added environment.shellFiles option
+Date: Wed, 17 Jun 2020 23:55:05 +0000
+Message-ID: <89943.c645686277@nixpkgs.nixlore.dev>
+In-Reply-To: <89943@nixpkgs.nixlore.dev>
+References: <89943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89943#issuecomment-645686277
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+While there are many packages that still need to be upgraded to this option,I still think this is a good start
