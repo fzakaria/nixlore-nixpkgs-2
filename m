@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] fwupd: add patch for CVE-2020-10759
-Date: Wed, 17 Jun 2020 16:33:19 +0000
-Message-ID: <90679.c645482282@nixpkgs.nixlore.dev>
-In-Reply-To: <90679@nixpkgs.nixlore.dev>
-References: <90679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flutter stable (1.12.13+hotfix.9 -> 1.17.3), beta (1.15.17 -> 1.19.0-4.1.pre) and dev (1.17.0-dev.5.0 -> 1.20.0-0.0.pre) update
+Date: Wed, 17 Jun 2020 16:43:25 +0000
+Message-ID: <90681.c645487854@nixpkgs.nixlore.dev>
+In-Reply-To: <90681@nixpkgs.nixlore.dev>
+References: <90681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90679#issuecomment-645482282
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90681#issuecomment-645487854
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+@babariviere Could you review?
