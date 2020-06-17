@@ -1,20 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: issue collection/overview of wxWidgets, wxGTK, wxPython (Phoenix), wxmac
-Date: Wed, 17 Jun 2020 03:19:13 +0000
-Message-ID: <90654.c645122758@nixpkgs.nixlore.dev>
-In-Reply-To: <90654@nixpkgs.nixlore.dev>
-References: <90654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.lwt2: remove at 2.7.1
+Date: Wed, 17 Jun 2020 05:33:07 +0000
+Message-ID: <90655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90654#issuecomment-645122758
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90655
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 4. `wxPython`, `wxPython30`, `wxPython_4_0`
->    What attribute should `wxPython-4.1.0` be?
->    @veprbl seemingly suggested the `_4_0` [here](https://github.com/NixOS/nixpkgs/pull/64047#discussion_r299567157)
+###### Motivation for this change
 
-This is based on a proposal: https://discourse.nixos.org/t/an-attrpath-format-policy-proposal/235
-It was not formally accepted, I believe. And there are some namespaces where it is not always followed (e.g. for `pythonPackages` the attribute name supposed to match pypi package name)
+This legacy version is no longer used in `nixpkgs`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90655
+base-commit: 78e324d2726127828a15f87a75b4d3199a8955ec
