@@ -1,33 +1,40 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel-buildtools: 3.2.0 -> 3.2.1
-Date: Wed, 17 Jun 2020 06:41:01 +0000
-Message-ID: <90658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel-buildtools: 3.2.0 -> 3.2.1
+Date: Wed, 17 Jun 2020 06:41:02 +0000
+Message-ID: <90658.patch.9434dbc08287@nixpkgs.nixlore.dev>
+In-Reply-To: <90658@nixpkgs.nixlore.dev>
+References: <90658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90658/commits/9434dbc082875c41484f6883e5c8ed3c8ab09c0a
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix release for bazelbuild.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90658
-base-commit: 0b671216bb3a170ba720b34c2640574999849d2e
+ .../tools/build-managers/bazel/buildtools/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
+index 0d2d1f318443..2f026c9d99c0 100644
+--- a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "bazel-buildtools";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   goPackagePath = "github.com/bazelbuild/buildtools";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "bazelbuild";
+     repo = "buildtools";
+     rev = version;
+-    sha256 = "0r3vc47w5vxgy5rzh75q0lng1c490ic1a1dcc0ih7dcl6i5p1p88";
++    sha256 = "1f2shjskcmn3xpgvb9skli5xaf942wgyg5ps7r905n1zc0gm8izn";
+   };
+ 
+   goDeps = ./deps.nix;
