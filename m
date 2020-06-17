@@ -1,15 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda: fix manual build -- blocks nixpkgs-unstable
-Date: Wed, 17 Jun 2020 21:07:43 +0000
-Message-ID: <90689.c645625462@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2020 21:08:20 +0000
+Message-ID: <90689.c645625723@nixpkgs.nixlore.dev>
 In-Reply-To: <90689@nixpkgs.nixlore.dev>
 References: <90689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90689#issuecomment-645625462
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90689#issuecomment-645625723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For longevity, we probably want a manual build on ofborg or something, yeah. I think this is something we wanted to do in the past, as well. I'll talk with the other ofborg peeps/do some experimenting and see if we can't do that.
+@cole-h thanks!
+
+> Does nix-build doc fail with current master
+
+It did. With this PR being merged, the nixpkgs manual builds fine for me.
+
+> if so is it possible that ofBorg could check against this?
+
+It should(tm) be possible, but I don't know ofborg's internals. Probably open an issue in NixOS/ofborg?
