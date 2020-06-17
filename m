@@ -1,16 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
-Date: Wed, 17 Jun 2020 09:32:13 +0000
-Message-ID: <90663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] test-driver.py: randomize VM tmp state dir name
+Date: Wed, 17 Jun 2020 09:32:14 +0000
+Message-ID: <90663.patch.91c5aa47a7dd@nixpkgs.nixlore.dev>
+In-Reply-To: <90663@nixpkgs.nixlore.dev>
+References: <90663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663/commits/91c5aa47a7dd05c880943df80ab15ad07be16ae9
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The NixOS test VMs state directory is currently hardcoded to
 /tmp/vm-state-$machineName.
 
@@ -23,30 +24,21 @@ We fix this problem by using a randomized and unique state dir name
 for each run. This should prevent any stray state across several runs
 while keeping the state of the previous ones for a potential post-run
 analysis.
-
-After a run:
-```
-~/Code/nixpkgs(nin-randomize-VM-state*) » ll -t /tmp | head -n 5                                                                                                
-total 1324
-drwx------ 2 ninjatrappeur users    4096 17 juin  11:29 nixos-test-vde-8qvseqbo-vde1.ctl
-drwx------ 3 ninjatrappeur users    4096 17 juin  11:28 vm-state-server-o7qiv1q7
-drwx------ 3 ninjatrappeur users    4096 17 juin  11:28 vm-state-client-gwl7rtaa
-drwx------ 2 ninjatrappeur users    4096 17 juin  11:27 nixos-test-vde-sq094o70-vde1.ctl
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90663
-base-commit: 745245a62a78ec3b13040b9fc947b3943ecc9838
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index e7b05968b079..27ad027a1d59 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -223,8 +223,8 @@ class Machine:
+             os.makedirs(path, mode=0o700, exist_ok=True)
+             return path
+ 
+-        self.state_dir = create_dir("vm-state-{}".format(self.name))
+         self.shared_dir = create_dir("shared-xchg")
++        self.state_dir = tempfile.mkdtemp(prefix="vm-state-{}-".format(self.name))
+ 
+         self.booted = False
+         self.connected = False
