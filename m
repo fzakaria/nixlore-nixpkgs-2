@@ -1,29 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: fix qttranslations path
-Date: Wed, 17 Jun 2020 07:39:46 +0000
-Message-ID: <90585.rc441344016@nixpkgs.nixlore.dev>
-In-Reply-To: <90585.patch.fd474c0e0c39@nixpkgs.nixlore.dev>
-References: <90585@nixpkgs.nixlore.dev> <90585.patch.fd474c0e0c39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: add CoreFoundation and Security frameworks for cgo on darwin
+Date: Wed, 17 Jun 2020 07:52:35 +0000
+Message-ID: <90592.c645214832@nixpkgs.nixlore.dev>
+In-Reply-To: <90592@nixpkgs.nixlore.dev>
+References: <90592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90585#discussion_r441344016
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90592#issuecomment-645214832
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/birdtray/fix-qttranslations-path.diff b/pkgs/applications/misc/birdtray/fix-qttranslations-path.diff
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/birdtrayapp.cpp
-> ++++ b/src/birdtrayapp.cpp
-> +@@ -130,7 +130,7 @@ bool BirdtrayApp::loadTranslations() {
-> +             [](QString path) { return path.append("/translations"); });
-> +     QLocale locale = QLocale::system();
-> +     bool success = loadTranslation(
-> +-            qtTranslator, locale, "qt", {QLibraryInfo::location(QLibraryInfo::TranslationsPath)});
-> ++            qtTranslator, locale, "qt", {QLatin1String("@qttranslations@/translations")});
+Yep, it works with nix-shell. Under the hood cgo uses $CC. I have somehow overlooked that those frameworks were already being propagated.
 
-This works, however I was wondering if there was a more general way for qt?
+But what I (and others) are running against is that you can't use the compiler directly outside of a nix-shell, since those NIX_LDFLAGS are not set. 
 
-cc @ttuegel @schmittlauch
+Another solution might be for nix-Darwin et al to add flags that are set through depsTargetTargetPropagated (and similar things) in the environment, so the user's shell picks them up. This would emulate being in a nix-shell at all times.
+
+I'd personally prefer the wrapper approach since it reduces the scope of where the flags get set.
