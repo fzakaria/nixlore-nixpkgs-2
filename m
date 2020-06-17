@@ -1,33 +1,17 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg_utils: xdg-open: add $out to PATH
-Date: Wed, 17 Jun 2020 12:30:45 +0000
-Message-ID: <90672.patch.4b5880f01563@nixpkgs.nixlore.dev>
-In-Reply-To: <90672@nixpkgs.nixlore.dev>
-References: <90672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
+Date: Wed, 17 Jun 2020 12:32:15 +0000
+Message-ID: <90663.c645345258@nixpkgs.nixlore.dev>
+In-Reply-To: <90663@nixpkgs.nixlore.dev>
+References: <90663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90672/commits/4b5880f01563b1303d60da83c703742b713059f5
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663#issuecomment-645345258
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, xdg-open cannot call xdg-mime and this does not work:
+Personally I would just add a warning like `using existing state directory /tmp/vm-state-bla`. That should alert interactive users that they're reusing an existing VM. IMHO that's better than silently filling up the disk with virtual machine images.
 
-    "${pkgs.xdg_utils}/bin/xdg-open"
----
- pkgs/tools/X11/xdg-utils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 64b205bada58..ccea6a2233cc 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-     xset()  { ${xset}/bin/xset      "$@"; }\
-     perl()  { PERL5LIB=${perlPath} ${perlPackages.perl}/bin/perl "$@"; }\
-     mimetype() { ${perlPackages.FileMimeInfo}/bin/mimetype "$@"; }\
-+    PATH=$PATH:'"$out"'/bin\
-     &#' -i "$out"/bin/*
- 
-     substituteInPlace $out/bin/xdg-open \
+BTW, since NixOS deployments should generally be congruent (i.e. not depend on the previous state of the system), if a test fails because the previous contents of the disk, then there might be an issue with the test or the service that it's testing.
