@@ -1,75 +1,56 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrgb: init at 0.2
-Date: Wed, 17 Jun 2020 21:39:25 +0000
-Message-ID: <90691.patch.9be4727b18c7@nixpkgs.nixlore.dev>
-In-Reply-To: <90691@nixpkgs.nixlore.dev>
-References: <90691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] citrix_workspace: add more features, refactor derivation
+Date: Wed, 17 Jun 2020 21:40:23 +0000
+Message-ID: <90692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90691/commits/9be4727b18c770ac23cf4e11b832ae3641df3cf9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90692
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/openrgb/default.nix | 36 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/openrgb/default.nix
 
-diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
-new file mode 100644
-index 000000000000..77f6513b0ca2
---- /dev/null
-+++ b/pkgs/applications/misc/openrgb/default.nix
-@@ -0,0 +1,36 @@
-+{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi }:
-+
-+mkDerivation rec {
-+  pname = "openrgb";
-+  version = "0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "CalcProgrammer1";
-+    repo = "OpenRGB";
-+    rev = "release_${version}";
-+    sha256 = "0b1mkp4ca4gdzk020kp6dkd3i9a13h4ikrn3417zscsvv5y9kv0s";
-+  };
-+
-+  nativeBuildInputs = [ qmake ];
-+  buildInputs = [ libusb1 hidapi ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp OpenRGB $out/bin
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/OpenRGB --help > /dev/null
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Open source RGB lighting control";
-+    homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
-+    maintainers = with maintainers; [ jonringer ];
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47c3a0b8914b..dd8f1054a251 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5692,6 +5692,8 @@ in
- 
-   openresolv = callPackage ../tools/networking/openresolv { };
- 
-+  openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
-+
-   opensc = callPackage ../tools/security/opensc {
-     inherit (darwin.apple_sdk.frameworks) Carbon PCSC;
-   };
+###### Motivation for this change
+
+In #89806 it has been reported that the final package is missing a lot
+of features like support for the self-service GUI and the
+config-management.
+
+While working on supporting those components in the Nix-package, I
+decided to refactor the package to simplify the entire setup.
+
+This patch changes the following things:
+
+* Binaries and libraries are patched using the `autoPatchelfHook` to
+  avoid having unneeded libraries linked (e.g. some programs use gtk2,
+  others use gtk3).
+
+* Moved source-declarations into their own file.
+
+* Wrapped `configmgr` and `selfservice` and added those to `$out/bin`.
+
+* Don't mention the old `citrix_receiver`-packages in the manual anymore
+  since those packages were removed in 19.09 and are EOLed anyways.
+
+Closes #89806
+
+cc @cebaa would you mind testing the `selfservice`-feature? I don't have a proper environment to test, unfortunately.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90692
+base-commit: d2754e07bb1813f58790fb703c6f6ba23915f4f0
