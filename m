@@ -1,15 +1,17 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flutter stable (1.12.13+hotfix.9 -> 1.17.3), beta (1.15.17 -> 1.19.0-4.1.pre) and dev (1.17.0-dev.5.0 -> 1.20.0-0.0.pre) update
-Date: Wed, 17 Jun 2020 17:25:13 +0000
-Message-ID: <90681.c645512562@nixpkgs.nixlore.dev>
-In-Reply-To: <90681@nixpkgs.nixlore.dev>
-References: <90681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: replace use of tr with string split
+Date: Wed, 17 Jun 2020 17:26:45 +0000
+Message-ID: <90670.r432618605@nixpkgs.nixlore.dev>
+In-Reply-To: <90670@nixpkgs.nixlore.dev>
+References: <90670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90681#issuecomment-645512562
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90670#pullrequestreview-432618605
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will review it ! Thank you for your contribution !
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
