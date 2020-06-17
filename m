@@ -1,15 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] GZDoom 4.3.3 -> 4.4.2
-Date: Wed, 17 Jun 2020 21:50:35 +0000
-Message-ID: <90690.c645644116@nixpkgs.nixlore.dev>
-In-Reply-To: <90690@nixpkgs.nixlore.dev>
-References: <90690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatfiles: init at 2020-06-16
+Date: Wed, 17 Jun 2020 21:51:21 +0000
+Message-ID: <90583.rc441854548@nixpkgs.nixlore.dev>
+In-Reply-To: <90583.rc440764311@nixpkgs.nixlore.dev>
+References: <90583@nixpkgs.nixlore.dev> <90583.rc440764311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90690#issuecomment-645644116
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90583#discussion_r441854548
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yeah. That's because `nix-prefetch-url` only hashes the resulting tarball, whereas `fetchFromGitHub` will extract it and then hash it. To get the proper hash, you should use `nix-prefetch-url --unpack https://github.com/coelckers/gzdoom/archive/g4.4.2.tar.gz` (`--unpack` is key).
+> diff --git a/pkgs/tools/misc/whatfiles/default.nix b/pkgs/tools/misc/whatfiles/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub, makeWrapper}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "whatfiles";
+> +  version = "2020-06-16";
+
+Please set `pname` to `whatfiles-unstable` and simply use the date as `version`. See also #68518.
