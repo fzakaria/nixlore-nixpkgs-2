@@ -1,36 +1,40 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alertmanager: 0.20.0 -> 0.21.0
-Date: Wed, 17 Jun 2020 18:38:59 +0000
-Message-ID: <90686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alertmanager: 0.20.0 -> 0.21.0
+Date: Wed, 17 Jun 2020 18:39:00 +0000
+Message-ID: <90686.patch.7449170e6bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <90686@nixpkgs.nixlore.dev>
+References: <90686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90686/commits/7449170e6bbcfa01c6e8bba8f55f2658a589b5bf
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/alertmanager/releases/tag/v0.21.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/90686)
+ pkgs/servers/monitoring/prometheus/alertmanager.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/90686
-base-commit: 2ea468a8d57a5e468b35f933a0318b60fcf448e5
+diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
+index 9402fa44eed2..1e0c152631f9 100644
+--- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
++++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "alertmanager";
+-  version = "0.20.0";
++  version = "0.21.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/prometheus/alertmanager";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "prometheus";
+     repo = "alertmanager";
+-    sha256 = "1bq6vbpy25k7apvs2ga3fbp1cbnv9j0y1g1khvz2qgz6a2zvhgg3";
++    sha256 = "0zrzyaqs73pz4rmj4xaj15x4n1542m0nb7jqm2j77k07j75r5w41";
+   };
+ 
+   buildFlagsArray = let t = "${goPackagePath}/vendor/github.com/prometheus/common/version"; in ''
