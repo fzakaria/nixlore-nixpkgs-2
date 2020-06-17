@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-redis-exporter: init at 1.7.0
-Date: Wed, 17 Jun 2020 16:46:35 +0000
-Message-ID: <90662.c645489685@nixpkgs.nixlore.dev>
-In-Reply-To: <90662@nixpkgs.nixlore.dev>
-References: <90662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: replace use of tr with string split
+Date: Wed, 17 Jun 2020 17:00:59 +0000
+Message-ID: <90670.c645498497@nixpkgs.nixlore.dev>
+In-Reply-To: <90670@nixpkgs.nixlore.dev>
+References: <90670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90662#issuecomment-645489685
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90670#issuecomment-645498497
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, yes, of course. Totally forgot about that. :) On it.
+You're right, I've split the commit in two
