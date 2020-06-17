@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hikari: init at 2.0.2
-Date: Wed, 17 Jun 2020 13:56:02 +0000
-Message-ID: <89414.c645389010@nixpkgs.nixlore.dev>
-In-Reply-To: <89414@nixpkgs.nixlore.dev>
-References: <89414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nixpkgs support for `dhall-to-nixpkgs`
+Date: Wed, 17 Jun 2020 13:57:23 +0000
+Message-ID: <89237.merged.1592402243@nixpkgs.nixlore.dev>
+In-Reply-To: <89237@nixpkgs.nixlore.dev>
+References: <89237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89414#issuecomment-645389010
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89237
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs fine :+1:
+Merged into master as 459cf94991754d391f7808bbc306f52653298ada.
