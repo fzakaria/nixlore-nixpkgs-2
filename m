@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: 3.0.10 -> 3.0.11
-Date: Wed, 17 Jun 2020 11:34:55 +0000
-Message-ID: <90642.c645320260@nixpkgs.nixlore.dev>
-In-Reply-To: <90642@nixpkgs.nixlore.dev>
-References: <90642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
+Date: Wed, 17 Jun 2020 11:35:46 +0000
+Message-ID: <90663.c645320623@nixpkgs.nixlore.dev>
+In-Reply-To: <90663@nixpkgs.nixlore.dev>
+References: <90663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90642#issuecomment-645320260
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663#issuecomment-645320623
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+I for one would appreciate a `--impure` (or similar named) flag to enable that feature. In most cases I don't want shared state but sometimes I need it. It should be opt-in. Most impure things are (moving towards) opt-in in the Nix world.
