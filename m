@@ -1,17 +1,32 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: add matrix team
-Date: Wed, 17 Jun 2020 21:47:42 +0000
-Message-ID: <90646.c645642958@nixpkgs.nixlore.dev>
-In-Reply-To: <90646@nixpkgs.nixlore.dev>
-References: <90646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whitebox-tools: 1.2.0 -> 1.3.0
+Date: Wed, 17 Jun 2020 21:50:14 +0000
+Message-ID: <90694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90646#issuecomment-645642958
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90694
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can leave me off.  I haven't contributed much lately.
+###### Motivation for this change
+* [Changelog](https://github.com/jblindsay/whitebox-tools/releases/tag/v1.3.0)
+* enable tests
 
-Thanks!
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90694
+base-commit: 977a349dc70f5108431e232e6ac4e10dab9bcd91
