@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonRecompileBytecodeHook regressions
-Date: Wed, 17 Jun 2020 16:54:39 +0000
-Message-ID: <90516.c645494879@nixpkgs.nixlore.dev>
-In-Reply-To: <90516@nixpkgs.nixlore.dev>
-References: <90516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix running rmlint --gui
+Date: Wed, 17 Jun 2020 16:54:58 +0000
+Message-ID: <90267.c645495061@nixpkgs.nixlore.dev>
+In-Reply-To: <90267@nixpkgs.nixlore.dev>
+References: <90267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90516#issuecomment-645494879
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90267#issuecomment-645495061
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe in a different `python-unstable` branch, we can apply the changes. There's already a lot going on in this current `staging-next`. I think the change is fine
+I pushed a new version, preventing the double wrapping as recommended in https://github.com/NixOS/nixpkgs/pull/90267#issuecomment-644727114.
