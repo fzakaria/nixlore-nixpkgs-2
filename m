@@ -1,23 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnupg: add pinentry to systemPackages
-Date: Wed, 17 Jun 2020 03:22:01 +0000
-Message-ID: <90214.rc441258150@nixpkgs.nixlore.dev>
-In-Reply-To: <90214.rc439875615@nixpkgs.nixlore.dev>
-References: <90214@nixpkgs.nixlore.dev> <90214.rc439875615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq=5F8=5F12:_init_at_8.12+=CE=B21?=
+Date: Wed, 17 Jun 2020 05:25:28 +0000
+Message-ID: <90227.rc441287824@nixpkgs.nixlore.dev>
+In-Reply-To: <90227.rc441110943@nixpkgs.nixlore.dev>
+References: <90227@nixpkgs.nixlore.dev> <90227.rc441110943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90214#discussion_r441258150
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90227#discussion_r441287824
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-> @@ -123,7 +123,7 @@ in
->  
->      services.dbus.packages = mkIf (cfg.agent.pinentryFlavor == "gnome3") [ pkgs.gcr ];
->  
-> -    environment.systemPackages = with pkgs; [ cfg.package ];
-> +    environment.systemPackages = with pkgs; [ cfg.package pinentry ];
+> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+> @@ -76,7 +76,7 @@ let
+>      };
+>      # versions of coq compatible with released mathcomp versions
+>      coq-versions     = {
+> -      "1.11.0"       = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" ];
+> +      "1.11.0"       = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" "8.12" ];
+>        "1.11+beta1"   = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" ];
 
-ah, interesting. I misread that line, though it was "${pkgs.pinentry}.${cfg.agent.pinentryFlavor}", as that's more common
+I don’t know and I didn’t check whether the β versions are compatible.
+
+Maybe Cyril has an opinion about this. (ping @CohenCyril)
