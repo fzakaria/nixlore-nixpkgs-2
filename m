@@ -1,17 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq=5F8=5F12:_init_at_8.12+=CE=B21?=
-Date: Wed, 17 Jun 2020 13:08:07 +0000
-Message-ID: <90227.r432381423@nixpkgs.nixlore.dev>
-In-Reply-To: <90227@nixpkgs.nixlore.dev>
-References: <90227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namecoin: nc0.19.1 -> nc0.20.0
+Date: Wed, 17 Jun 2020 13:31:27 +0000
+Message-ID: <90412.merged.1592400687@nixpkgs.nixlore.dev>
+In-Reply-To: <90412@nixpkgs.nixlore.dev>
+References: <90412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90227#pullrequestreview-432381423
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90412
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: CohenCyril <CohenCyril@users.noreply.github.com>
+Merged into master as dda2dd12835a7866c79254d9b9d14dbc57d1e475.
