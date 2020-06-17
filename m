@@ -1,45 +1,15 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json_c: add patch for CVE-2020-12762
-Date: Wed, 17 Jun 2020 20:10:19 +0000
-Message-ID: <90688.patch.d3e1b77ac3d3@nixpkgs.nixlore.dev>
-In-Reply-To: <90688@nixpkgs.nixlore.dev>
-References: <90688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/teams: add matrix team
+Date: Wed, 17 Jun 2020 20:31:43 +0000
+Message-ID: <90646.c645608404@nixpkgs.nixlore.dev>
+In-Reply-To: <90646@nixpkgs.nixlore.dev>
+References: <90646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90688/commits/d3e1b77ac3d3dcf7686108c489c1c2c615790232
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90646#issuecomment-645608404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-12762
----
- pkgs/development/libraries/json-c/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index 81ebc7baeb06..a3ddfe4c63c5 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoconf }:
-+{ stdenv, fetchurl, fetchpatch, autoconf }:
- 
- stdenv.mkDerivation rec {
-   name = "json-c-0.13.1";
-@@ -7,6 +7,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0ch1v18wk703bpbyzj7h1mkwvsw4rw4qdwvgykscypvqq10678ll";
-   };
- 
-+  patches = [
-+    # https://nvd.nist.gov/vuln/detail/CVE-2020-12762
-+    (fetchpatch {
-+      name = "CVE-2020-12762.patch";
-+      url = "https://github.com/json-c/json-c/commit/865b5a65199973bb63dff8e47a2f57e04fec9736.patch";
-+      sha256 = "1g5afk4khhm1sb70xrva1pyznshcw3ipzp1g5z60dpzxy303pp6h";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ autoconf ];  # for autoheader
+Detail I noticed: perhaps ping all those removed maintainers, unless you already have input from them?  Or always concatenate the team and them?
