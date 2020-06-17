@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonRecompileBytecodeHook regressions
-Date: Wed, 17 Jun 2020 12:56:25 +0000
-Message-ID: <90516.c645356526@nixpkgs.nixlore.dev>
-In-Reply-To: <90516@nixpkgs.nixlore.dev>
-References: <90516@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coq=5F8=5F12:_init_at_8.12+=CE=B21?=
+Date: Wed, 17 Jun 2020 13:07:28 +0000
+Message-ID: <90227.rc441530096@nixpkgs.nixlore.dev>
+In-Reply-To: <90227.rc441110943@nixpkgs.nixlore.dev>
+References: <90227@nixpkgs.nixlore.dev> <90227.rc441110943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90516#issuecomment-645356526
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90227#discussion_r441530096
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Effectively reverted this hook in b7aec77a7ba690dc9643a9989ad4e38b65fee4c6 because of too many regressions. The code is still there, its just turned off.
+> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+> @@ -76,7 +76,7 @@ let
+>      };
+>      # versions of coq compatible with released mathcomp versions
+>      coq-versions     = {
+> -      "1.11.0"       = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" ];
+> +      "1.11.0"       = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" "8.12" ];
+>        "1.11+beta1"   = flip elem [ "8.7" "8.8" "8.9" "8.10" "8.11" ];
+
+I approve of this change.
