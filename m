@@ -1,15 +1,17 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nixpkgs support for `dhall-to-nixpkgs`
-Date: Wed, 17 Jun 2020 14:26:07 +0000
-Message-ID: <89237.c645407597@nixpkgs.nixlore.dev>
-In-Reply-To: <89237@nixpkgs.nixlore.dev>
-References: <89237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbeans: 11.3 -> 12.0
+Date: Wed, 17 Jun 2020 15:43:10 +0000
+Message-ID: <89492.c645454398@nixpkgs.nixlore.dev>
+In-Reply-To: <89492@nixpkgs.nixlore.dev>
+References: <89492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89237#issuecomment-645407597
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89492#issuecomment-645454398
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch: Thank you! 🙂
+nix-review is happy, NetBeans also seems to run fine (though I don't have a Java project to test).
+
+Any particular reason to update the JDK dependency to 11?
