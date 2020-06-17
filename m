@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca: 3.36.2 -> 3.36.3
-Date: Wed, 17 Jun 2020 19:59:12 +0000
-Message-ID: <90092.merged.1592423952@nixpkgs.nixlore.dev>
-In-Reply-To: <90092@nixpkgs.nixlore.dev>
-References: <90092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
+Date: Wed, 17 Jun 2020 20:00:18 +0000
+Message-ID: <90143.c645592417@nixpkgs.nixlore.dev>
+In-Reply-To: <90143@nixpkgs.nixlore.dev>
+References: <90143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90092
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#issuecomment-645592417
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ffd9b1a86445bf86eed9d30c18ce85d47a103cf.
+`agdaPackages` is quite new, though `Agda` was definitely build by hydra before it's introduction
