@@ -1,35 +1,19 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia fails to build on unstable
-Date: Wed, 17 Jun 2020 17:01:59 +0000
-Message-ID: <90459.c645499013@nixpkgs.nixlore.dev>
-In-Reply-To: <90459@nixpkgs.nixlore.dev>
-References: <90459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix running rmlint --gui
+Date: Wed, 17 Jun 2020 17:36:54 +0000
+Message-ID: <90267.c645518655@nixpkgs.nixlore.dev>
+In-Reply-To: <90267@nixpkgs.nixlore.dev>
+References: <90267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459#issuecomment-645499013
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90267#issuecomment-645518655
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a quick fix from user-side (`configuration.nix`), you can do:
-```nix
-{ ... }: {
-  # ...
+I opened an issue at https://github.com/sahib/rmlint/issues/419 about moving the GUI into a separate binary.
 
-  nixpkgs = {
-    overlays = [
-      (self: super: {
-        linuxPackages_latest = super.linuxPackages_latest.extend (self: super: {
-          nvidia_x11 = super.nvidia_x11.overrideAttrs (attrs: {
-            patches = [
-              ./nvidia/conftest.patch
-            ];
-          });
-        });
-      })
-    ];
-  };
-}
-```
-edit: there's a better snippet a few posts below
+After some thinking, I'll also flip `withGui` to false for the time being.
+
+I could imagine people wanting to run this on headless systems, without pulling in all of GTK+.
