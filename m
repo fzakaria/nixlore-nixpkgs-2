@@ -1,24 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: Fix missing library
-Date: Wed, 17 Jun 2020 13:25:05 +0000
-Message-ID: <90609.rc441542071@nixpkgs.nixlore.dev>
-In-Reply-To: <90609.rc441324567@nixpkgs.nixlore.dev>
-References: <90609@nixpkgs.nixlore.dev> <90609.rc441324567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mypy: 0.770 -> 0.780
+Date: Wed, 17 Jun 2020 13:52:13 +0000
+Message-ID: <90675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90609#discussion_r441542071
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90675
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-> @@ -219,6 +222,10 @@ python3Packages.buildPythonApplication {
->        --replace {,${utillinux}/bin/}logger \
->        --replace {/usr,$out}/bin
->      remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/lib/*.so)
-> +  '' + stdenv.lib.optionalString withQt5 ''
-> +    for f in $out/bin/hp-*;do
-> +      wrapQtApp $f
+###### Motivation for this change
 
-Yeah, if someone wants to clean this up, I'd happily review a PR, but don't feel it a pressing enough issue to do it myself :-)
+A new version has been released upstream: https://mypy-lang.blogspot.com/2020/06/mypy-0780-released.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90675
+base-commit: 2ee84ca8e2adb0ef5b5ea52ad38fe0e107893d3e
