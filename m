@@ -1,34 +1,39 @@
-From: "Derpford" <Derpford@users.noreply.github.com>
+From: "Derpford" <cascott1994@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] GZDoom 4.3.3 -> 4.4.2
-Date: Wed, 17 Jun 2020 21:36:28 +0000
-Message-ID: <90690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Update to 4.4.2
+Date: Wed, 17 Jun 2020 21:36:29 +0000
+Message-ID: <90690.patch.2de8960b0136@nixpkgs.nixlore.dev>
+In-Reply-To: <90690@nixpkgs.nixlore.dev>
+References: <90690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90690/commits/2de8960b0136d309582d9eecbbef65d50fc6d285
 X-GitHub-Login: Derpford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.4.0 increased the ZScript version number, GZDoom 4.4.1 and 4.4.2 have some bugfixes. I was unable to test this at all because I can't figure out how to get home-manager to install GZDoom with a specified version attribute.
-
-###### Motivation for this change
-Keeping up with current release version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+4.4.0 increased the ZScript version number, GZDoom 4.4.1 and 4.4.2 have some bugfixes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90690
-base-commit: 11c004fd6b2e3583284c2882c189cbdd13f35e5e
+ pkgs/games/gzdoom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index e6f27eedbb9a..db487263680a 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gzdoom";
+-  version = "4.3.3";
++  version = "4.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "coelckers";
+     repo = "gzdoom";
+     rev = "g${version}";
+-    sha256 = "1c4vhnvvwy1rs8xm01kqd486h5xsiccwkf95fjx7912zr49yalks";
++    sha256 = "0x06069ywl3mndspyi4pq91myivpf3jkclwagbcvcd48zapfkvfh";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
