@@ -1,27 +1,32 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devdocs-desktop: init at 0.7.1
-Date: Wed, 17 Jun 2020 10:33:22 +0000
-Message-ID: <90660.rc441448442@nixpkgs.nixlore.dev>
-In-Reply-To: <90660.rc441438453@nixpkgs.nixlore.dev>
-References: <90660@nixpkgs.nixlore.dev> <90660.rc441438453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reuse: 0.11.0 -> 0.11.1
+Date: Wed, 17 Jun 2020 10:41:54 +0000
+Message-ID: <90666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90660#discussion_r441448442
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90666
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/devdocs-desktop/default.nix b/pkgs/applications/misc/devdocs-desktop/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A full-featured desktop app for DevDocs.io";
-> +    longDescription = ''
-> +      DevDocs.io combines multiple API documentations in a fast, organized, and searchable interface. This is an unofficial desktop app for it.
-> +    '';
-> +    homepage = "https://devdocs.egoist.sh";
+###### Motivation for this change
+https://github.com/fsfe/reuse-tool/releases/tag/v0.11.1
 
-Good catch, thanks!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90666
+base-commit: 52c906147c5bbf65fea3e56954241d69d02fda99
