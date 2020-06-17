@@ -1,15 +1,22 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cryptpad: allow config with attrset
-Date: Wed, 17 Jun 2020 18:37:16 +0000
-Message-ID: <89384.c645549585@nixpkgs.nixlore.dev>
-In-Reply-To: <89384@nixpkgs.nixlore.dev>
-References: <89384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabiwallet: 1.1.9.2 -> 1.1.11.1
+Date: Wed, 17 Jun 2020 18:53:56 +0000
+Message-ID: <89437.r432686010@nixpkgs.nixlore.dev>
+In-Reply-To: <89437@nixpkgs.nixlore.dev>
+References: <89437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89384#issuecomment-645549585
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89437#pullrequestreview-432686010
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We would have to do this as well for the default value of the `settings` option...
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 89437 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- wasabiwallet
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
