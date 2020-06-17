@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/manual: Document `boot.debug1mounts` and clarify what `exit` does with `shell_on_fail`
-Date: Wed, 17 Jun 2020 13:36:07 +0000
-Message-ID: <89365.merged.1592400967@nixpkgs.nixlore.dev>
-In-Reply-To: <89365@nixpkgs.nixlore.dev>
-References: <89365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hikari: init at 2.0.2
+Date: Wed, 17 Jun 2020 13:55:49 +0000
+Message-ID: <89414.r432427393@nixpkgs.nixlore.dev>
+In-Reply-To: <89414@nixpkgs.nixlore.dev>
+References: <89414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89365
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89414#pullrequestreview-432427393
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee84ca8e2adb0ef5b5ea52ad38fe0e107893d3e.
+Approved.
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
