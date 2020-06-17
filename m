@@ -1,32 +1,75 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrgb: init at 0.2
-Date: Wed, 17 Jun 2020 21:39:24 +0000
-Message-ID: <90691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrgb: init at 0.2
+Date: Wed, 17 Jun 2020 21:39:25 +0000
+Message-ID: <90691.patch.9be4727b18c7@nixpkgs.nixlore.dev>
+In-Reply-To: <90691@nixpkgs.nixlore.dev>
+References: <90691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90691/commits/9be4727b18c770ac23cf4e11b832ae3641df3cf9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the OpenRGB program for controlling RGB lights on a computer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90691
-base-commit: b713e97c304f3cdb567b62f90fd6c794da01bf47
+ pkgs/applications/misc/openrgb/default.nix | 36 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/openrgb/default.nix
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+new file mode 100644
+index 000000000000..77f6513b0ca2
+--- /dev/null
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -0,0 +1,36 @@
++{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi }:
++
++mkDerivation rec {
++  pname = "openrgb";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "CalcProgrammer1";
++    repo = "OpenRGB";
++    rev = "release_${version}";
++    sha256 = "0b1mkp4ca4gdzk020kp6dkd3i9a13h4ikrn3417zscsvv5y9kv0s";
++  };
++
++  nativeBuildInputs = [ qmake ];
++  buildInputs = [ libusb1 hidapi ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp OpenRGB $out/bin
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/OpenRGB --help > /dev/null
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Open source RGB lighting control";
++    homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
++    maintainers = with maintainers; [ jonringer ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47c3a0b8914b..dd8f1054a251 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5692,6 +5692,8 @@ in
+ 
+   openresolv = callPackage ../tools/networking/openresolv { };
+ 
++  openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
++
+   opensc = callPackage ../tools/security/opensc {
+     inherit (darwin.apple_sdk.frameworks) Carbon PCSC;
+   };
