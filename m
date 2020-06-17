@@ -1,39 +1,36 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reuse: 0.11.0 -> 0.11.1
-Date: Wed, 17 Jun 2020 10:41:55 +0000
-Message-ID: <90666.patch.26a4657442f5@nixpkgs.nixlore.dev>
-In-Reply-To: <90666@nixpkgs.nixlore.dev>
-References: <90666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjcat: 0.1.2 -> 0.1.3
+Date: Wed, 17 Jun 2020 10:42:19 +0000
+Message-ID: <90667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90666/commits/26a4657442f5e3464c5c25f15b8cd7df0cef7a53
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90667
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fsfe/reuse-tool/releases/tag/v0.11.1
----
- pkgs/tools/package-management/reuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/hughsie/libjcat/blob/0.1.3/NEWS
 
-diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
-index b51f0d061a9f..01a1bf4a9336 100644
---- a/pkgs/tools/package-management/reuse/default.nix
-+++ b/pkgs/tools/package-management/reuse/default.nix
-@@ -4,13 +4,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "reuse";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "fsfe";
-     repo = "reuse-tool";
-     rev = "v${version}";
--    sha256 = "08dzvrv28ylbq1bm16lakwzyqq530fcbrl71k33zyb84mvgszy97";
-+    sha256 = "0wkk107s0bpvbknapns0qdzf8csrzc2j6gliy6pa8z208fcfzyy3";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+* https://github.com/justinsteven/advisories/blob/master/2020_fwupd_dangling_s3_bucket_and_CVE-2020-10759_signature_verification_bypass.md
+* https://nvd.nist.gov/vuln/detail/CVE-2020-10759
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90667
+base-commit: 52c906147c5bbf65fea3e56954241d69d02fda99
