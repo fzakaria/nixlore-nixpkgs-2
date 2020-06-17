@@ -1,15 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flutter stable (1.12.13+hotfix.9 -> 1.17.3), beta (1.15.17 -> 1.19.0-4.1.pre) and dev (1.17.0-dev.5.0 -> 1.20.0-0.0.pre) update
-Date: Wed, 17 Jun 2020 16:43:25 +0000
-Message-ID: <90681.c645487854@nixpkgs.nixlore.dev>
-In-Reply-To: <90681@nixpkgs.nixlore.dev>
-References: <90681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus-redis-exporter: init at 1.7.0
+Date: Wed, 17 Jun 2020 16:46:35 +0000
+Message-ID: <90662.c645489685@nixpkgs.nixlore.dev>
+In-Reply-To: <90662@nixpkgs.nixlore.dev>
+References: <90662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90681#issuecomment-645487854
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90662#issuecomment-645489685
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@babariviere Could you review?
+Oh, yes, of course. Totally forgot about that. :) On it.
