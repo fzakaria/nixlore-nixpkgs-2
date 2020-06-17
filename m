@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] haskellPackages.geojson: unmark as broken
-Date: Wed, 17 Jun 2020 14:40:26 +0000
-Message-ID: <90677.c645416507@nixpkgs.nixlore.dev>
-In-Reply-To: <90677@nixpkgs.nixlore.dev>
-References: <90677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjcat: 0.1.2 -> 0.1.3
+Date: Wed, 17 Jun 2020 14:41:09 +0000
+Message-ID: <90667.c645416930@nixpkgs.nixlore.dev>
+In-Reply-To: <90667@nixpkgs.nixlore.dev>
+References: <90667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90677#issuecomment-645416507
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90667#issuecomment-645416930
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for mass ping -.- I wrongly chose `master` as the base first.
+Thanks.
+
+We probably also need to apply https://github.com/fwupd/fwupd/commit/21f2d12fccef63b8aaa99ec53278ce18250b0444.patch to 20.03.
