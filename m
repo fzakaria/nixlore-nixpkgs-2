@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: nc0.19.1 -> nc0.20.0
-Date: Wed, 17 Jun 2020 13:31:27 +0000
-Message-ID: <90412.merged.1592400687@nixpkgs.nixlore.dev>
-In-Reply-To: <90412@nixpkgs.nixlore.dev>
-References: <90412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.17 -> 1.19
+Date: Wed, 17 Jun 2020 13:50:13 +0000
+Message-ID: <90421.r432421626@nixpkgs.nixlore.dev>
+In-Reply-To: <90421@nixpkgs.nixlore.dev>
+References: <90421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90412
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90421#pullrequestreview-432421626
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dda2dd12835a7866c79254d9b9d14dbc57d1e475.
+Approved.
+
+Diff looks good, the program works
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
