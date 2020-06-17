@@ -1,16 +1,17 @@
-From: "Derpford" <Derpford@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] GZDoom 4.3.3 -> 4.4.2
-Date: Wed, 17 Jun 2020 21:47:14 +0000
-Message-ID: <90690.c645642764@nixpkgs.nixlore.dev>
-In-Reply-To: <90690@nixpkgs.nixlore.dev>
-References: <90690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/teams: add matrix team
+Date: Wed, 17 Jun 2020 21:47:42 +0000
+Message-ID: <90646.c645642958@nixpkgs.nixlore.dev>
+In-Reply-To: <90646@nixpkgs.nixlore.dev>
+References: <90646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90690#issuecomment-645642764
-X-GitHub-Login: Derpford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90646#issuecomment-645642958
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: that hash mismatch, I grabbed the hash by running nix-prefetch-url on this URL:
-`https://github.com/coelckers/gzdoom/archive/g4.4.2.tar.gz`
+You can leave me off.  I haven't contributed much lately.
+
+Thanks!
