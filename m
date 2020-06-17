@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-swagger: init at 0.24.0
-Date: Wed, 17 Jun 2020 17:24:01 +0000
-Message-ID: <90682.rc441706946@nixpkgs.nixlore.dev>
-In-Reply-To: <90682.patch.d6d8e7b6b9be@nixpkgs.nixlore.dev>
-References: <90682@nixpkgs.nixlore.dev> <90682.patch.d6d8e7b6b9be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flutter stable (1.12.13+hotfix.9 -> 1.17.3), beta (1.15.17 -> 1.19.0-4.1.pre) and dev (1.17.0-dev.5.0 -> 1.20.0-0.0.pre) update
+Date: Wed, 17 Jun 2020 17:25:13 +0000
+Message-ID: <90681.c645512562@nixpkgs.nixlore.dev>
+In-Reply-To: <90681@nixpkgs.nixlore.dev>
+References: <90681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90682#discussion_r441706946
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90681#issuecomment-645512562
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/go-swagger/default.nix b/pkgs/development/tools/go-swagger/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "051av25vnrcpvj9w6mqalwk7byw52m2dlh1m56y30xvm0ybbnayn";
-> +  };
-> +
-> +  vendorSha256 = "020z4izc8i4yhbbr8h2fn8bqbis9q9yfcrjnixd6rsiayw1brh4p";
-> +
-> +  subPackages = ["cmd/swagger"];
-
-```suggestion
-  subPackages = [ "cmd/swagger" ];
-```
+I will review it ! Thank you for your contribution !
