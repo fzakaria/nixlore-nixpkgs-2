@@ -1,24 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: 0.10.3 -> 0.10.4
-Date: Wed, 17 Jun 2020 22:54:06 +0000
-Message-ID: <90142.rc441876676@nixpkgs.nixlore.dev>
-In-Reply-To: <90142.rc438832704@nixpkgs.nixlore.dev>
-References: <90142@nixpkgs.nixlore.dev> <90142.rc438832704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-code: 3.4.0 -> 3.4.1
+Date: Wed, 17 Jun 2020 23:04:46 +0000
+Message-ID: <90524.merged.1592435086@nixpkgs.nixlore.dev>
+In-Reply-To: <90524@nixpkgs.nixlore.dev>
+References: <90524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90142#discussion_r441876676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90524
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix b/pkgs/os-specific/linux/pam_ssh_agent_auth/default.nix
-> @@ -1,31 +1,22 @@
-> -{ stdenv, fetchpatch, fetchurl, pam, openssl, perl }:
-> +{ stdenv, fetchpatch, fetchgit, pam, openssl, perl }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "pam_ssh_agent_auth-0.10.3";
-> +  name = "pam_ssh_agent_auth-git-master";
-
-Just a little correction, that the manual says to do like `2020-06-12` with dashes
+Merged into master as 58e6a3b9c8f6594ee682371b0dca27cffdda23d7.
