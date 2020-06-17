@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20200515 -> 20200529
-Date: Wed, 17 Jun 2020 19:31:46 +0000
-Message-ID: <90086.r432711806@nixpkgs.nixlore.dev>
-In-Reply-To: <90086@nixpkgs.nixlore.dev>
-References: <90086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysofa: 1.0 -> 1.1
+Date: Wed, 17 Jun 2020 19:38:25 +0000
+Message-ID: <90400.r432716244@nixpkgs.nixlore.dev>
+In-Reply-To: <90400@nixpkgs.nixlore.dev>
+References: <90400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90086#pullrequestreview-432711806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90400#pullrequestreview-432716244
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 90086 [1](https://github.com/Mic92/nixpkgs-review)  23 packages built:
-- deja-dup
-- dropbox-cli
-- empathy (gnome3.empathy)
-- gnome-photos (gnome3.gnome-photos)
-- gnome3.cheese
-- gnome3.file-roller
-- gnome3.gnome-books
-- gnome3.gnome-boxes
-- gnome3.gnome-contacts
-- gnome3.gnome-control-center (gnome3.gnome_control_center)
-- gnome3.gnome-documents
-- gnome3.gnome-terminal (gnome3.gnome_terminal)
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
-- gnome3.gnome-user-share
-- gnome3.nautilus
-- gnome3.nautilus-python
-- gnome3.totem
-- tracker-miners (gnome3.tracker-miners)
-- gnomeExtensions.gsconnect
-- libosinfo
-- osinfo-db
-- pantheon.extra-elementary-contracts
-- virt-manager
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/90400
+5 packages failed to build:
+meguca python27Packages.pytmx python37Packages.pytmx python37Packages.rl-coach python38Packages.pytmx
+
+25 packages built:
+ffmpeg-full handbrake hydron kdenlive libmysofa liquidsoap manim olive-editor printrun python27Packages.gym python27Packages.pydub python27Packages.pyglet python37Packages.baselines python37Packages.gym python37Packages.moderngl-window python37Packages.pydub python37Packages.pyglet python37Packages.roboschool python38Packages.gym python38Packages.moderngl-window python38Packages.pydub python38Packages.pyglet python38Packages.roboschool soundkonverter webcamoid
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
