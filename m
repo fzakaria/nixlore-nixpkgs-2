@@ -1,83 +1,52 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/prometheus-redis-exporter: init
-Date: Wed, 17 Jun 2020 09:26:33 +0000
-Message-ID: <90662.patch.344e64a4d970@nixpkgs.nixlore.dev>
-In-Reply-To: <90662@nixpkgs.nixlore.dev>
-References: <90662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
+Date: Wed, 17 Jun 2020 09:32:13 +0000
+Message-ID: <90663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90662/commits/344e64a4d970a180fc0bc1054cb5fd503dc1daa8
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../monitoring/prometheus/exporters/redis.nix | 19 +++++++++++++++++++
- nixos/tests/prometheus-exporters.nix          | 14 ++++++++++++++
- 3 files changed, 34 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/redis.nix
+###### Motivation for this change
+The NixOS test VMs state directory is currently hardcoded to
+/tmp/vm-state-$machineName.
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 0318acae50f7..29f402b212fe 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -39,6 +39,7 @@ let
-     "node"
-     "postfix"
-     "postgres"
-+    "redis"
-     "rspamd"
-     "snmp"
-     "surfboard"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/redis.nix b/nixos/modules/services/monitoring/prometheus/exporters/redis.nix
-new file mode 100644
-index 000000000000..befbcb21f766
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/redis.nix
-@@ -0,0 +1,19 @@
-+{ config, lib, pkgs, options }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.prometheus.exporters.redis;
-+in
-+{
-+  port = 9121;
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-redis-exporter}/bin/redis_exporter \
-+          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          ${concatStringsSep " \\\n  " cfg.extraFlags}
-+      '';
-+    };
-+  };
-+}
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 4dbd64312224..75c4ca12db24 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -475,6 +475,20 @@ let
-       '';
-     };
- 
-+    redis = {
-+      exporterConfig = {
-+        enable = true;
-+      };
-+      metricProvider.services.redis.enable = true;
-+      exporterTest = ''
-+        wait_for_unit("redis.service")
-+        wait_for_unit("prometheus-redis-exporter.service")
-+        wait_for_open_port(6379)
-+        wait_for_open_port(9121)
-+        wait_until_succeeds("curl -sSf localhost:9121/metrics | grep -q 'redis_up 1'")
-+      '';
-+    };
-+
-     rspamd = {
-       exporterConfig = {
-         enable = true;
+While this is perfectly fine when building the test from a sandboxed
+environment, we can run into some stray state problem across various
+runs when we use the test interactively. These stray state-induced
+errors can be pretty subtle to spot and debug.
+
+We fix this problem by using a randomized and unique state dir name
+for each run. This should prevent any stray state across several runs
+while keeping the state of the previous ones for a potential post-run
+analysis.
+
+After a run:
+```
+~/Code/nixpkgs(nin-randomize-VM-state*) » ll -t /tmp | head -n 5                                                                                                
+total 1324
+drwx------ 2 ninjatrappeur users    4096 17 juin  11:29 nixos-test-vde-8qvseqbo-vde1.ctl
+drwx------ 3 ninjatrappeur users    4096 17 juin  11:28 vm-state-server-o7qiv1q7
+drwx------ 3 ninjatrappeur users    4096 17 juin  11:28 vm-state-client-gwl7rtaa
+drwx------ 2 ninjatrappeur users    4096 17 juin  11:27 nixos-test-vde-sq094o70-vde1.ctl
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90663
+base-commit: 745245a62a78ec3b13040b9fc947b3943ecc9838
