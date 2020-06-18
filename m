@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] martin: init at 0.5.0
-Date: Thu, 18 Jun 2020 09:23:35 +0000
-Message-ID: <89629.c645896823@nixpkgs.nixlore.dev>
-In-Reply-To: <89629@nixpkgs.nixlore.dev>
-References: <89629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caster-soundboard: init at unstable-2019-9-28
+Date: Thu, 18 Jun 2020 09:29:45 +0000
+Message-ID: <89714.c645900250@nixpkgs.nixlore.dev>
+In-Reply-To: <89714@nixpkgs.nixlore.dev>
+References: <89714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629#issuecomment-645896823
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714#issuecomment-645900250
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> This is my first time submitting any PRs to nixpkgs. I'm sorry for getting a lot of the little formatting details slightly wrong. I'll try to do better in the future. All in all, I think these changes are acceptable, and should be made to the commits I've already done.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/197
+Cool, this means you'll supply the changes in the coming day/s?
