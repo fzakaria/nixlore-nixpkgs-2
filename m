@@ -1,27 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: libgcrypt-1.5.6: 8 advisories [7.5]
+Subject: Vulnerability roundup 85: libcgroup-0.41: 1 advisory [8.1]
 Date: Thu, 18 Jun 2020 11:55:34 +0000
-Message-ID: <90845@nixpkgs.nixlore.dev>
+Message-ID: <90846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90846
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libgcrypt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libgcrypt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libcgroup&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libcgroup+in%3Apath&type=Code)
 
-* [ ] [CVE-2017-0379](https://nvd.nist.gov/vuln/detail/CVE-2017-0379) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2018-6829](https://nvd.nist.gov/vuln/detail/CVE-2018-6829) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-7526](https://nvd.nist.gov/vuln/detail/CVE-2017-7526) CVSSv3=6.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2015-0837](https://nvd.nist.gov/vuln/detail/CVE-2015-0837) CVSSv3=5.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-9526](https://nvd.nist.gov/vuln/detail/CVE-2017-9526) CVSSv3=5.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2018-0495](https://nvd.nist.gov/vuln/detail/CVE-2018-0495) CVSSv3=4.7 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2014-3591](https://nvd.nist.gov/vuln/detail/CVE-2014-3591) CVSSv3=4.2 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2015-7511](https://nvd.nist.gov/vuln/detail/CVE-2015-7511) CVSSv3=2.0 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-14348](https://nvd.nist.gov/vuln/detail/CVE-2018-14348) CVSSv3=8.1 (nixos-20.03)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e. May contain false positives.
+
+Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90845
+GitHub: https://github.com/NixOS/nixpkgs/issues/90846
