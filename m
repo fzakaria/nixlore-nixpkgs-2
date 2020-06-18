@@ -1,63 +1,32 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] multipath-tools: support json_c-0.14
+Subject: [PATCH 4/4] nixos/wasabibackend: fixing description
 Date: Thu, 18 Jun 2020 12:21:19 +0000
-Message-ID: <90883.patch.542c8ff8938e@nixpkgs.nixlore.dev>
-In-Reply-To: <90883@nixpkgs.nixlore.dev>
-References: <90883@nixpkgs.nixlore.dev>
+Message-ID: <90884.patch.d07ba3e96281@nixpkgs.nixlore.dev>
+In-Reply-To: <90884@nixpkgs.nixlore.dev>
+References: <90884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883/commits/542c8ff8938e92e6c55050058fa0691499453ced
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884/commits/d07ba3e96281ef7713eb1f91b0ba8bc7b3886b8d
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: 1000101 <b1000101@pm.me>
 ---
- .../linux/multipath-tools/default.nix         |  5 +++++
- .../linux/multipath-tools/json-c-0.14.patch   | 21 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
+ nixos/modules/services/networking/wasabibackend.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
-index d60b4a9a549d..1c00ed9887df 100644
---- a/pkgs/os-specific/linux/multipath-tools/default.nix
-+++ b/pkgs/os-specific/linux/multipath-tools/default.nix
-@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1mgjylklh1cx8px8ffgl12kyc0ln3445vbabd2sy8chq31rpiiq8";
-   };
+diff --git a/nixos/modules/services/networking/wasabibackend.nix b/nixos/modules/services/networking/wasabibackend.nix
+index e7d2a2c186e1..6eacffe709b0 100644
+--- a/nixos/modules/services/networking/wasabibackend.nix
++++ b/nixos/modules/services/networking/wasabibackend.nix
+@@ -90,7 +90,7 @@ in {
+         passwordFile = mkOption {
+           type = types.nullOr types.path;
+           default = null;
+-          description = "File that contains the password the the RPC user.";
++          description = "File that contains the password of the RPC user.";
+         };
+       };
  
-+  patches = [
-+    # fix build with json-c 0.14 https://www.redhat.com/archives/dm-devel/2020-May/msg00261.html
-+    ./json-c-0.14.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace libmultipath/Makefile --replace /usr/include/libdevmapper.h ${lvm2}/include/libdevmapper.h
-     sed -i -re '
-diff --git a/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch b/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
-new file mode 100644
-index 000000000000..d5fee4248830
---- /dev/null
-+++ b/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
-@@ -0,0 +1,21 @@
-+diff --git a/libdmmp/libdmmp_private.h b/libdmmp/libdmmp_private.h
-+index ac85b63f..b1a6ddea 100644
-+--- a/libdmmp/libdmmp_private.h
-++++ b/libdmmp/libdmmp_private.h
-+@@ -30,6 +30,7 @@
-+ #include <stdint.h>
-+ #include <string.h>
-+ #include <assert.h>
-++#include <stdbool.h>
-+ #include <json.h>
-+ 
-+ #include "libdmmp/libdmmp.h"
-+@@ -82,7 +83,7 @@ static out_type func_name(struct dmmp_context *ctx, const char *var_name) { \
-+ do { \
-+ 	json_type j_type = json_type_null; \
-+ 	json_object *j_obj_tmp = NULL; \
-+-	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != TRUE) { \
-++	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != true) { \
-+ 		_error(ctx, "Invalid JSON output from multipathd IPC: " \
-+ 		       "key '%s' not found", key); \
-+ 		rc = DMMP_ERR_IPC_ERROR; \
