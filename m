@@ -1,29 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Konubinix" <Konubinix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package fork of tootle olifant
-Date: Thu, 18 Jun 2020 09:58:54 +0000
-Message-ID: <90723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tanka: init at 0.10.0
+Date: Thu, 18 Jun 2020 10:00:17 +0000
+Message-ID: <90724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90723
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90724
+X-GitHub-Login: Konubinix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-See tootle's project status https://github.com/bleakgrey/tootle/issues/171.
-The project is not dead, but it's moving away form elementary OS HIG
+I am very new to nix. I assumed a good way to start and learn was by contributing adding a new package.
 
-> However, I don't think that I will be contributing new features to Olifant because I'm moving from eOS as a target distro. I've rewritten core widgets to use Glade and utilize more GNOME-centered look and feel. cleac will have to either retrofit new features somehow or drop them altogether.
+###### Motivation for this change
 
-This project is maintaining the codebase that used the elementary OS HIG.
+I want to use tanka and it was not in nixpkgs.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/cleac/olifant
-* source URL: https://github.com/cleac/olifant
-* license: gpl3
-* platforms: linux
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions -> debian testing
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90723
+GitHub: https://github.com/NixOS/nixpkgs/pull/90724
+base-commit: b66b53e2e4646722097122698a4fc4650c64f118
