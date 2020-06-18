@@ -1,20 +1,42 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: brackets-1.9: 1 advisory [9.8]
+Subject: Vulnerability roundup 85: connect-1.105: 23 advisories [10]
 Date: Thu, 18 Jun 2020 11:26:46 +0000
-Message-ID: <90740@nixpkgs.nixlore.dev>
+Message-ID: <90741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90741
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=brackets&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=brackets+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=connect&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=connect+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-8255](https://nvd.nist.gov/vuln/detail/CVE-2019-8255) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11291](https://nvd.nist.gov/vuln/detail/CVE-2017-11291) CVSSv3=10.0 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-0949](https://nvd.nist.gov/vuln/detail/CVE-2016-0949) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-12804](https://nvd.nist.gov/vuln/detail/CVE-2018-12804) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-12805](https://nvd.nist.gov/vuln/detail/CVE-2018-12805) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-4923](https://nvd.nist.gov/vuln/detail/CVE-2018-4923) CVSSv3=9.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-0948](https://nvd.nist.gov/vuln/detail/CVE-2016-0948) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-4118](https://nvd.nist.gov/vuln/detail/CVE-2016-4118) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-9442](https://nvd.nist.gov/vuln/detail/CVE-2020-9442) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-3101](https://nvd.nist.gov/vuln/detail/CVE-2017-3101) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-4994](https://nvd.nist.gov/vuln/detail/CVE-2018-4994) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-7851](https://nvd.nist.gov/vuln/detail/CVE-2016-7851) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-3102](https://nvd.nist.gov/vuln/detail/CVE-2017-3102) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-3103](https://nvd.nist.gov/vuln/detail/CVE-2017-3103) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11287](https://nvd.nist.gov/vuln/detail/CVE-2017-11287) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11288](https://nvd.nist.gov/vuln/detail/CVE-2017-11288) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11289](https://nvd.nist.gov/vuln/detail/CVE-2017-11289) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11290](https://nvd.nist.gov/vuln/detail/CVE-2017-11290) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-4921](https://nvd.nist.gov/vuln/detail/CVE-2018-4921) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-3717](https://nvd.nist.gov/vuln/detail/CVE-2018-3717) CVSSv3=5.4 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-0950](https://nvd.nist.gov/vuln/detail/CVE-2016-0950) CVSSv3=5.3 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-19718](https://nvd.nist.gov/vuln/detail/CVE-2018-19718) CVSSv3=5.3 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2015-0343](https://nvd.nist.gov/vuln/detail/CVE-2015-0343) (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2015-0344](https://nvd.nist.gov/vuln/detail/CVE-2015-0344) (nixos-20.03, nixos-unstable)
 
 Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90740
+GitHub: https://github.com/NixOS/nixpkgs/issues/90741
