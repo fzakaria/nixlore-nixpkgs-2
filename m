@@ -1,15 +1,28 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.7.0 -> 0.7.1
-Date: Thu, 18 Jun 2020 21:13:58 +0000
-Message-ID: <90476.merged.1592514838@nixpkgs.nixlore.dev>
-In-Reply-To: <90476@nixpkgs.nixlore.dev>
-References: <90476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: 1.12 -> 1.16
+Date: Thu, 18 Jun 2020 21:41:15 +0000
+Message-ID: <90098.rc442518171@nixpkgs.nixlore.dev>
+In-Reply-To: <90098.patch.a9a0e6458b96@nixpkgs.nixlore.dev>
+References: <90098@nixpkgs.nixlore.dev> <90098.patch.a9a0e6458b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90476
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90098#discussion_r442518171
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46405e7952c4b41ca0ba9c670fe9a84e8a5b3554.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11285,9 +11285,8 @@ in
+>  
+>    assimp = callPackage ../development/libraries/assimp { };
+>  
+> -  asio = asio_1_12;
+>    asio_1_10 = callPackage ../development/libraries/asio/1.10.nix { };
+> -  asio_1_12 = callPackage ../development/libraries/asio/1.12.nix { };
+> +  asio = callPackage ../development/libraries/asio/1.16.nix { };
+
+Sorry for not requesting this earlier. Can we also do a file rename please.
+```suggestion
+  asio = callPackage ../development/libraries/asio/default.nix { };
+```
