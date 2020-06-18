@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 18.0.4 -> 18.0.6 [20.03]
-Date: Thu, 18 Jun 2020 22:17:11 +0000
-Message-ID: <90269.c646333031@nixpkgs.nixlore.dev>
-In-Reply-To: <90269@nixpkgs.nixlore.dev>
-References: <90269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix running rmlint --gui
+Date: Thu, 18 Jun 2020 22:19:34 +0000
+Message-ID: <90267.merged.1592518774@nixpkgs.nixlore.dev>
+In-Reply-To: <90267@nixpkgs.nixlore.dev>
+References: <90267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90269#issuecomment-646333031
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90267
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit in the commit message looks correct to me.
+Merged into master as 79e8ba79ad151cb1d292773a3a2a687fd304b7ee.
