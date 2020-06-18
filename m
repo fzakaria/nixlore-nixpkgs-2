@@ -1,33 +1,44 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/wasabibackend: init 1.1.11.1
-Date: Thu, 18 Jun 2020 12:21:15 +0000
-Message-ID: <90884@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] libu2f-host: support json_c-0.14
+Date: Thu, 18 Jun 2020 12:21:16 +0000
+Message-ID: <90883.patch.f85535f11630@nixpkgs.nixlore.dev>
+In-Reply-To: <90883@nixpkgs.nixlore.dev>
+References: <90883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883/commits/f85535f11630d5209841b2a7d9389b5e89e100ab
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding the backend service for wasabiwallet, a coinjoin thingy.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90884
-base-commit: b307674e0296f5178a9075f8835c2acd6826193d
+ pkgs/development/libraries/libu2f-host/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index f033aa9f610f..a9c62673115a 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, json_c, hidapi }:
++{ stdenv, fetchurl, fetchpatch, pkgconfig, json_c, hidapi }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libu2f-host";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0vrivl1dwql6nfi48z6dy56fwy2z13d7abgahgrs2mcmqng7hra2";
+   };
+ 
++  patches = [
++    # remove after updating to next release
++    (fetchpatch {
++      name = "json-c-0.14-support.patch";
++      url = "https://github.com/Yubico/libu2f-host/commit/840f01135d2892f45e71b9e90405de587991bd03.patch";
++      sha256 = "0xplx394ppsbsb4h4l8b9m4dv9shbl0zyck3y26vbm9i1g981ki7";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ json_c hidapi ];
+ 
