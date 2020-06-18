@@ -1,87 +1,37 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libexif: 0.6.21 -> 0.6.22
-Date: Thu, 18 Jun 2020 13:02:52 +0000
-Message-ID: <91009.patch.b6558a18e7ea@nixpkgs.nixlore.dev>
-In-Reply-To: <91009@nixpkgs.nixlore.dev>
-References: <91009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oauth2_proxy: 5.1.0 -> 5.1.1
+Date: Thu, 18 Jun 2020 13:07:10 +0000
+Message-ID: <91010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91009/commits/b6558a18e7ea10ddb8ee118b046bb4c64135c425
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91010
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- build from git
-- enable cross compilation
+###### Motivation for this change
 
-(cherry picked from commit e761cfe50ac6a9204af703e2bb91e89ba521db02)
+This update fixes CVE https://nvd.nist.gov/vuln/detail/CVE-2020-11053.
+
+In addition, switch to using `buildGoModule` as the project switched to go 1.14 and go modules.
+
+Fixes #90929.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../development/libraries/libexif/default.nix | 49 ++++++-------------
- 1 file changed, 14 insertions(+), 35 deletions(-)
-
-diff --git a/pkgs/development/libraries/libexif/default.nix b/pkgs/development/libraries/libexif/default.nix
-index cd35dc4c1db6..fd2ed39e34a4 100644
---- a/pkgs/development/libraries/libexif/default.nix
-+++ b/pkgs/development/libraries/libexif/default.nix
-@@ -1,45 +1,24 @@
--{ stdenv, fetchurl, fetchpatch, gettext }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, gettext }:
- 
- stdenv.mkDerivation rec {
--  name = "libexif-0.6.21";
-+  pname = "libexif";
-+  version = "0.6.22";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/libexif/${name}.tar.bz2";
--    sha256 = "06nlsibr3ylfwp28w8f5466l6drgrnydgxrm4jmxzrmk5svaxk8n";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "${pname}-${builtins.replaceStrings ["."] ["_"] version}-release";
-+    sha256 = "0mzndakdi816zcs13z7yzp7hj031p2dcyfq2p391r63d9z21jmy1";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2017-7544.patch";
--      url = "https://github.com/libexif/libexif/commit/c39acd1692023b26290778a02a9232c873f9d71a.patch";
--      sha256 = "0xgx6ly2i4q05shb61mfx6njwf1yp347jkznm0ka4m85i41xm6sd";
--    })
--    (fetchpatch {
--      name = "CVE-2018-20030-1.patch";
--      url = "https://github.com/libexif/libexif/commit/5d28011c40ec86cf52cffad541093d37c263898a.patch";
--      sha256 = "1wv8s962wmbn2m2xypgirf12g6msrbplpsmd5bh86irfwhkcppj3";
--    })
--    (fetchpatch {
--      name = "CVE-2018-20030-2.patch";
--      url = "https://github.com/libexif/libexif/commit/6aa11df549114ebda520dde4cdaea2f9357b2c89.patch";
--      sha256 = "01aqvz63glwq6wg0wr7ykqqghb4abgq77ghvhizbzadg1k4h7drx";
--      excludes = [ "NEWS" ];
--    })
--    (fetchpatch {
--      name = "CVE-2019-9278.patch";
--      url = "https://github.com/libexif/libexif/commit/75aa73267fdb1e0ebfbc00369e7312bac43d0566.patch";
--      sha256 = "10ikg33mips5zq9as7l9xqnyzbg1wwr4sw17517nzf4hafjpasrj";
--    })
--  ];
-+  nativeBuildInputs = [ autoreconfHook gettext ];
- 
--  buildInputs = [ gettext ];
--
--  meta = {
--    homepage = https://libexif.github.io/;
-+  meta = with stdenv.lib; {
-+    homepage = "https://libexif.github.io/";
-     description = "A library to read and manipulate EXIF data in digital photographs";
--    license = stdenv.lib.licenses.lgpl21;
--    platforms = stdenv.lib.platforms.unix;
--    maintainers = [ stdenv.lib.maintainers.erictapen ];
-+    license = licenses.lgpl21;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ erictapen ];
-   };
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/91010
+base-commit: 8828a1d8bc6824ed30f63aa9b7b441b2b0e100b8
