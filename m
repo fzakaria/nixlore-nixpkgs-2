@@ -1,27 +1,23 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wasabibackend: init 1.1.11.1
-Date: Thu, 18 Jun 2020 12:33:16 +0000
-Message-ID: <90884.rc442190803@nixpkgs.nixlore.dev>
-In-Reply-To: <90884.patch.d07ba3e96281@nixpkgs.nixlore.dev>
-References: <90884@nixpkgs.nixlore.dev> <90884.patch.d07ba3e96281@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 85: monero-0.15.0.1: 1 advisory [5.5]
+Date: Thu, 18 Jun 2020 12:33:59 +0000
+Message-ID: <90885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884#discussion_r442190803
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90885
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wasabibackend.nix b/nixos/modules/services/networking/wasabibackend.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +          description = "RPC user for the bitcoin endpoint.";
-> +        };
-> +
-> +        password = mkOption {
-> +          type = types.str;
-> +          default = "password";
-> +          description = "RPC password for the bitcoin endpoint. Warning: this is stored in cleartext in the Nix store! Use <literal>configFile</literal> if needed.";
-> +        };
+[search](https://search.nix.gsc.io/?q=monero&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=monero+in%3Apath&type=Code)
 
-Since you already use `preStart` can you declare `passwordFile` instead and then use e.g. `jq` to add the password to the generated config?
+* [ ] [CVE-2020-6861](https://nvd.nist.gov/vuln/detail/CVE-2020-6861) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+
+Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+
+Cc @ehmry
+Cc @rnhmjoj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90885
