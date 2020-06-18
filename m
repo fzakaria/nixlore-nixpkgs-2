@@ -1,34 +1,36 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix Nixops: update boto3, botocore and awscli
-Date: Thu, 18 Jun 2020 16:31:32 +0000
-Message-ID: <91047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.botocore: 1.16.6 -> 1.17.5
+Date: Thu, 18 Jun 2020 16:31:33 +0000
+Message-ID: <91047.patch.393db1ca7ceb@nixpkgs.nixlore.dev>
+In-Reply-To: <91047@nixpkgs.nixlore.dev>
+References: <91047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91047/commits/393db1ca7ceb5fc78eb4665bd77795f9041cac13
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`boto3` is currently broken because it is not compatible with `botocore`. Since `nixops` depends on `boto3`, it is also broken.
-`awscli` is updated to build with the new `botocore` version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91047
-base-commit: b713e97c304f3cdb567b62f90fd6c794da01bf47
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 9bf977f831dd..7a0277c0bce3 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.16.6"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.17.5"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b9c8e0aa07770b7b371d586db41eef46e70bfc4ab47f7a1ee1acd4e9c811c6c9";
++    sha256 = "0ylsmmk9vm1ni1l75ww7ka1kv4wvlnm8z09xb1cdg89a8xi3gz7w";
+   };
+ 
+   propagatedBuildInputs = [
