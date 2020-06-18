@@ -1,23 +1,26 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: kanboard-1.2.14: 1 advisory [4.3]
+Subject: Vulnerability roundup 85: lepton-1.2.1: 5 advisories [7.8]
 Date: Thu, 18 Jun 2020 11:55:33 +0000
-Message-ID: <90831@nixpkgs.nixlore.dev>
+Message-ID: <90832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90832
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=kanboard&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kanboard+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=lepton&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=lepton+in%3Apath&type=Code)
 
-* [x] [CVE-2019-1003020](https://nvd.nist.gov/vuln/detail/CVE-2019-1003020) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2018-20819](https://nvd.nist.gov/vuln/detail/CVE-2018-20819) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-7448](https://nvd.nist.gov/vuln/detail/CVE-2017-7448) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-8891](https://nvd.nist.gov/vuln/detail/CVE-2017-8891) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-12108](https://nvd.nist.gov/vuln/detail/CVE-2018-12108) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-20820](https://nvd.nist.gov/vuln/detail/CVE-2018-20820) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
 
-Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @fpletz
-Cc @lheckemann
+Cc @artemist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90831
+GitHub: https://github.com/NixOS/nixpkgs/issues/90832
