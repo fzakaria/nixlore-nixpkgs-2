@@ -1,73 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.1.507 -> 1.10.1.547
-Date: Thu, 18 Jun 2020 09:37:58 +0000
-Message-ID: <90720.patch.64b2789c4e3b@nixpkgs.nixlore.dev>
-In-Reply-To: <90720@nixpkgs.nixlore.dev>
-References: <90720@nixpkgs.nixlore.dev>
+Subject: Re: redis warns about transparent huge pages support in kernel
+Date: Thu, 18 Jun 2020 09:41:48 +0000
+Message-ID: <90602.c645906709@nixpkgs.nixlore.dev>
+In-Reply-To: <90602@nixpkgs.nixlore.dev>
+References: <90602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90720/commits/64b2789c4e3b27cb66c25d0e05d5516c8fbd17c0
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90602#issuecomment-645906709
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch no longer need, added upstream:
-https://clojure.atlassian.net/browse/TDEPS-150
----
- .../interpreters/clojure/TDEPS-150.patch      | 23 -------------------
- .../interpreters/clojure/default.nix          |  6 ++---
- 2 files changed, 2 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/interpreters/clojure/TDEPS-150.patch
-
-diff --git a/pkgs/development/interpreters/clojure/TDEPS-150.patch b/pkgs/development/interpreters/clojure/TDEPS-150.patch
-deleted file mode 100644
-index 611134e8e3fa..000000000000
---- a/pkgs/development/interpreters/clojure/TDEPS-150.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
----- a/clojure
--+++ b/clojure
--@@ -317,17 +317,17 @@ if "$stale" || "$pom"; then
--     tools_args+=("--threads" "$threads")
--   fi
--   if "$trace"; then
--     tools_args+=("--trace")
--   fi
-- fi
--
-- # If stale, run make-classpath to refresh cached classpath
---if [[ "$stale" = true && "$describe" = false ]]; then
--+if [[ "$stale" = true && "$describe" = false && -z "$force_cp" ]]; then
--   if "$verbose"; then
--     echo "Refreshing classpath"
--   fi
--
--   "$JAVA_CMD" -classpath "$tools_cp" clojure.main -m clojure.tools.deps.alpha.script.make-classpath2 --config-user "$config_user" --config-project "$config_project" --libs-file "$libs_file" --cp-file "$cp_file" --jvm-file "$jvm_file" --main-file "$main_file" "${tools_args[@]}"
-- fi
--
-- if "$describe"; then
----
--2.25.0
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index e8c3e7b098ab..91166d9bfd46 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,15 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.1.507";
-+  version = "1.10.1.547";
- 
-   src = fetchurl {
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "1k0jwa3481g3mkalwlb9gkcz9aq9zjpwmzckv823fr2d8djp41cc";
-+    sha256 = "06lg4z3q0fzxlbmx92g5qb0w3nw83dbwkzh3zjdy9ixrpm7b84i0";
-   };
- 
--  patches = [ ./TDEPS-150.patch ];
--
-   buildInputs = [ makeWrapper ];
- 
-   installPhase =
+I'm just running on a regular NixOS install which happens to be running on VMWare.
