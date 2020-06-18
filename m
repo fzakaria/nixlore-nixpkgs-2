@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fedora-coreos-config-transpiler: init at 0.6.0
-Date: Thu, 18 Jun 2020 21:00:19 +0000
-Message-ID: <91057.r433640842@nixpkgs.nixlore.dev>
-In-Reply-To: <91057@nixpkgs.nixlore.dev>
-References: <91057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontconfig: Move deprecated ultimate removals to relevant module
+Date: Thu, 18 Jun 2020 21:16:24 +0000
+Message-ID: <91065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91057#pullrequestreview-433640842
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91065
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A suggestion, and some style nitpicks (probably just copypasta from `pkgs/development/tools/container-linux-config-transpiler/default.nix`.
+###### Motivation for this change
+
+This was a mistake in https://github.com/NixOS/nixpkgs/pull/61570, this
+does not belong to prometheus
+
+Thanks for [bringing this to my attention](https://github.com/NixOS/nixpkgs/pull/61570#commitcomment-39998080), @WilliButz.
+
+###### Things done
+
+- [x] Made sure no syntax was messed up by evaluating a system with this change
+- [x] Made sure the removal warning triggers when using the relevant option
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91065
+base-commit: 46405e7952c4b41ca0ba9c670fe9a84e8a5b3554
