@@ -1,15 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] caster-soundboard: init at unstable-2019-9-28
-Date: Thu, 18 Jun 2020 00:30:55 +0000
-Message-ID: <89714.r432862255@nixpkgs.nixlore.dev>
-In-Reply-To: <89714@nixpkgs.nixlore.dev>
-References: <89714@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2020 00:31:17 +0000
+Message-ID: <89714.rc441904294@nixpkgs.nixlore.dev>
+In-Reply-To: <89714.rc441903574@nixpkgs.nixlore.dev>
+References: <89714@nixpkgs.nixlore.dev> <89714.rc441903574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714#pullrequestreview-432862255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714#discussion_r441904294
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/caster-soundboard/default.nix b/pkgs/applications/audio/caster-soundboard/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    qtmultimedia
+> +    gst_all_1.gst-plugins-base
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
+> +    gst_all_1.gst-plugins-ugly
+> +  ];
+
+Also `qtbase`
