@@ -1,21 +1,56 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "gustavderdrache" <gustavderdrache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consul VM tests are failing with lost consensus
-Date: Thu, 18 Jun 2020 01:30:40 +0000
-Message-ID: <90613.c645714503@nixpkgs.nixlore.dev>
-In-Reply-To: <90613@nixpkgs.nixlore.dev>
-References: <90613@nixpkgs.nixlore.dev>
+Subject: nginxModules: some modules fail to build
+Date: Thu, 18 Jun 2020 01:40:06 +0000
+Message-ID: <90702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90613#issuecomment-645714503
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90702
+X-GitHub-Login: gustavderdrache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has a great explanation and recommended fix: https://github.com/hashicorp/consul/issues/8118#issuecomment-645330040
+I'm opening this up as half bug report, half discussion. I was a little surprised to discover that this module wasn't available in the cache - are there other potential 404s or incompatibilities lurking in the Nginx modules?
 
-Test fix and more added tests in PR #90701.
+The `src` for `statsd` in nginx/modules.nix is broken: [github.com/apcera](https://github.com/apcera) no longer has any publicly-facing repositories.
 
-Key change: `autopilot.min_quorum = 3`.
+This can be easily verified with this `nix-build` invocation:
+```
+$ nix-build -E '{ pkgs ? import <nixpkgs> {} }: pkgs.nginx.override { modules = [ pkgs.nginxModules.statsd ]; }'
+these derivations will be built:
+  /nix/store/9ww8i4mzy2ym9bpkfq1qdwwgfipjkldy-source.drv
+  /nix/store/ix21g7pd433iwgxb3dkcbhwy7gvk8qsn-nginx-1.18.0.drv
+these paths will be fetched (0.99 MiB download, 0.99 MiB unpacked):
+  /nix/store/hxa3gqx34w019jgdjp756pdfwnlq5nry-nginx-1.18.0.tar.gz
+copying path '/nix/store/hxa3gqx34w019jgdjp756pdfwnlq5nry-nginx-1.18.0.tar.gz' from 'https://cache.nixos.org'...
+building '/nix/store/9ww8i4mzy2ym9bpkfq1qdwwgfipjkldy-source.drv'...
 
-**I recommend every Consul user to read that linked comment and the updated test** to understand the upstream-recommended rolling reboot/upgrade procedure.
+trying https://github.com/apcera/nginx-statsd/archive/b970e40467a624ba710c9a5106879a0554413d15.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download source from any mirror
+builder for '/nix/store/9ww8i4mzy2ym9bpkfq1qdwwgfipjkldy-source.drv' failed with exit code 1
+cannot build derivation '/nix/store/ix21g7pd433iwgxb3dkcbhwy7gvk8qsn-nginx-1.18.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ix21g7pd433iwgxb3dkcbhwy7gvk8qsn-nginx-1.18.0.drv' failed
+```
+**Metadata:**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.0-7648-generic, Pop!_OS, 19.10`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(gustavderdrache): `"nixpkgs-20.09pre229671.9d0c3ffe678"`
+ - nixpkgs: `/home/gustavderdrache/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90702
