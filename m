@@ -1,42 +1,27 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.somajo: 2.0.6 -> 2.1.0
-Date: Thu, 18 Jun 2020 05:56:10 +0000
-Message-ID: <90713.patch.465246bdfd9d@nixpkgs.nixlore.dev>
-In-Reply-To: <90713@nixpkgs.nixlore.dev>
-References: <90713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
+Date: Thu, 18 Jun 2020 05:56:16 +0000
+Message-ID: <90706.rc441984391@nixpkgs.nixlore.dev>
+In-Reply-To: <90706.rc441975107@nixpkgs.nixlore.dev>
+References: <90706@nixpkgs.nixlore.dev> <90706.rc441975107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90713/commits/465246bdfd9dee10ada2020d64e4f9b6e77657e7
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r441984391
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+> diff --git a/pkgs/development/libraries/libprom/default.nix b/pkgs/development/libraries/libprom/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/digitalocean/prometheus-client-c/";
+> +    description = "A Prometheus Client in C";
+> +    platforms = stdenv.lib.platforms.unix;
+> +    license = stdenv.lib.licenses.asl20;
+> +    maintainers = [ maintainers.cfsmp3 ];
 
-https://github.com/tsproisl/SoMaJo/releases/tag/v2.1.0
----
- pkgs/development/python-modules/somajo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/somajo/default.nix b/pkgs/development/python-modules/somajo/default.nix
-index 958c9ab82662..c9415999262a 100644
---- a/pkgs/development/python-modules/somajo/default.nix
-+++ b/pkgs/development/python-modules/somajo/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = "SoMaJo";
--  version = "2.0.6";
-+  version = "2.1.0";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "tsproisl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08nicj3nj6pi6djli26gf0kf3s2da9ysn1cpkyw7j88v8vav0p7s";
-+    sha256 = "17ybm5rgwc6jy3i1c8nm05j7fd418n6hp44zv0q77kzhd66am6pp";
-   };
- 
-   propagatedBuildInputs = [ regex ];
+Done.
