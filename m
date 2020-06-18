@@ -1,23 +1,21 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: libmp3splt-0.9.2: 2 advisories [5.5]
+Subject: Vulnerability roundup 85: libgit2-0.27.10: 2 advisories [9.8]
 Date: Thu, 18 Jun 2020 12:03:12 +0000
-Message-ID: <90854@nixpkgs.nixlore.dev>
+Message-ID: <90855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90855
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libmp3splt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libmp3splt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libgit2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libgit2+in%3Apath&type=Code)
 
-* [ ] [CVE-2017-5665](https://nvd.nist.gov/vuln/detail/CVE-2017-5665) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-15185](https://nvd.nist.gov/vuln/detail/CVE-2017-15185) CVSSv3=5.0 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-12278](https://nvd.nist.gov/vuln/detail/CVE-2020-12278) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2020-12279](https://nvd.nist.gov/vuln/detail/CVE-2020-12279) CVSSv3=9.8 (nixos-unstable)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
-
-Cc @bosu
+Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90854
+GitHub: https://github.com/NixOS/nixpkgs/issues/90855
