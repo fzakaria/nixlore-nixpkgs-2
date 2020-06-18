@@ -1,35 +1,38 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdenlive: fix core dump on file open
-Date: Thu, 18 Jun 2020 08:43:52 +0000
-Message-ID: <90719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdenlive: fix core dump on file open
+Date: Thu, 18 Jun 2020 08:43:53 +0000
+Message-ID: <90719.patch.29eaa928946b@nixpkgs.nixlore.dev>
+In-Reply-To: <90719@nixpkgs.nixlore.dev>
+References: <90719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90719/commits/29eaa928946bd31b8748c8d9d84c86accb5f460f
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Before this change trying to open a file would result in the following error:
-
-> GLib-GIO-ERROR **: 10:33:29.010: No GSettings schemas are installed on the system
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90719
-base-commit: aaf57769cf2a1e49ef5d908cb81aa060c69082f6
+ pkgs/applications/kde/kdenlive.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+index 95496f90e043..e011a5652c56 100644
+--- a/pkgs/applications/kde/kdenlive.nix
++++ b/pkgs/applications/kde/kdenlive.nix
+@@ -31,6 +31,7 @@
+ , rttr
+ , kpurpose
+ , kdeclarative
++, wrapGAppsHook
+ }:
+ 
+ mkDerivation {
+@@ -69,6 +70,7 @@ mkDerivation {
+     rttr
+     kpurpose
+     kdeclarative
++    wrapGAppsHook
+   ];
+   # Both MLT and FFMpeg paths must be set or Kdenlive will complain that it
+   # doesn't find them. See:
