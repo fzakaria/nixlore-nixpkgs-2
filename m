@@ -1,23 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: sssd-1.16.4: 2 advisories [5.5]
+Subject: Vulnerability roundup 85: synapse-0.2.99.4: 9 advisories [9.8]
 Date: Thu, 18 Jun 2020 13:02:35 +0000
-Message-ID: <91004@nixpkgs.nixlore.dev>
+Message-ID: <91005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91005
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=sssd&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sssd+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=synapse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=synapse+in%3Apath&type=Code)
 
-* [ ] [CVE-2018-16883](https://nvd.nist.gov/vuln/detail/CVE-2018-16883) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-3811](https://nvd.nist.gov/vuln/detail/CVE-2019-3811) CVSSv3=5.2 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-18835](https://nvd.nist.gov/vuln/detail/CVE-2019-18835) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-16515](https://nvd.nist.gov/vuln/detail/CVE-2018-16515) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11652](https://nvd.nist.gov/vuln/detail/CVE-2017-11652) CVSSv3=8.4 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-11653](https://nvd.nist.gov/vuln/detail/CVE-2017-11653) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-10657](https://nvd.nist.gov/vuln/detail/CVE-2018-10657) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-12291](https://nvd.nist.gov/vuln/detail/CVE-2018-12291) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-12423](https://nvd.nist.gov/vuln/detail/CVE-2018-12423) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-5885](https://nvd.nist.gov/vuln/detail/CVE-2019-5885) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-11842](https://nvd.nist.gov/vuln/detail/CVE-2019-11842) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
 
 Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @e-user
+Cc @2chilled
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91004
+GitHub: https://github.com/NixOS/nixpkgs/issues/91005
