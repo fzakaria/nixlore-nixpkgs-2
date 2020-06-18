@@ -1,15 +1,22 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: lepton-1.2.1: 5 advisories [7.8]
-Date: Thu, 18 Jun 2020 12:55:29 +0000
-Message-ID: <90832.c645998976@nixpkgs.nixlore.dev>
-In-Reply-To: <90832@nixpkgs.nixlore.dev>
-References: <90832@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 85: st-0.8.3: 1 advisory [6.1]
+Date: Thu, 18 Jun 2020 13:02:35 +0000
+Message-ID: <90979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90832#issuecomment-645998976
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90979
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #90977, that should have severity: security
+[search](https://search.nix.gsc.io/?q=st&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=st+in%3Apath&type=Code)
+
+* [ ] [CVE-2017-16224](https://nvd.nist.gov/vuln/detail/CVE-2017-16224) CVSSv3=6.1 (nixos-unstable)
+
+Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
+
+Cc @andsild
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90979
