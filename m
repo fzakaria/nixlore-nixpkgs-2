@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipgrab: 3.8.11 -> 3.8.12
-Date: Thu, 18 Jun 2020 15:58:45 +0000
-Message-ID: <90514.merged.1592495925@nixpkgs.nixlore.dev>
-In-Reply-To: <90514@nixpkgs.nixlore.dev>
-References: <90514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: 4.2.3 -> 4.3
+Date: Thu, 18 Jun 2020 16:59:39 +0000
+Message-ID: <90541.c646173987@nixpkgs.nixlore.dev>
+In-Reply-To: <90541@nixpkgs.nixlore.dev>
+References: <90541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90514
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90541#issuecomment-646173987
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a842c03d6ca6aa358a2067474c1d2590885aa6a0.
+@zowoq rav1e support would be cool :) I just drafted #91050 so we can add that support later (shouldn't delay this PR).
