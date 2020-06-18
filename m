@@ -1,84 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monero-gui: 0.15.0.4 -> 0.16.0.0
-Date: Thu, 18 Jun 2020 21:57:27 +0000
-Message-ID: <91067.patch.7c041738c8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <91067@nixpkgs.nixlore.dev>
-References: <91067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: allow str in systemd.services.<name>.path
+Date: Thu, 18 Jun 2020 22:05:19 +0000
+Message-ID: <91068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91067/commits/7c041738c8c12cf1823682073e5cde8f14e8505c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91068
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/monero-gui/default.nix             | 14 +++++++++-----
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 10 insertions(+), 6 deletions(-)
+Turns out, #75510 was too restrictive.
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index cfd3998ee368..a135d0b3a004 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -4,7 +4,7 @@
- , qtmultimedia, qtxmlpatterns
- , qtquickcontrols, qtquickcontrols2
- , monero, unbound, readline, boost, libunwind
--, libsodium, pcsclite, zeromq, cppzmq
-+, libsodium, pcsclite, zeromq, libgcrypt, libgpgerror
- , hidapi, libusb-compat-0_1, protobuf, randomx
- }:
- 
-@@ -12,13 +12,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.15.0.4";
-+  version = "0.16.0.0";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "12m5fgnxkr11q2arx1m5ccpxqm5ljcvm6l547dwqn297zs5jim4z";
-+    sha256 = "06vdrsj5y9k0zn32hspyxc7sw1kkyrvi3chzkdbnxk9jvyj8k4ld";
-   };
- 
-   nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
-@@ -27,9 +27,9 @@ stdenv.mkDerivation rec {
-     qtbase qtdeclarative qtgraphicaleffects
-     qtmultimedia qtquickcontrols qtquickcontrols2
-     qtxmlpatterns
--    monero unbound readline
-+    monero unbound readline libgcrypt libgpgerror
-     boost libunwind libsodium pcsclite zeromq
--    cppzmq hidapi libusb-compat-0_1 protobuf randomx
-+    hidapi libusb-compat-0_1 protobuf randomx
-   ];
- 
-   NIX_CFLAGS_COMPILE = [ "-Wno-error=format-security" ];
-@@ -52,6 +52,10 @@ stdenv.mkDerivation rec {
-   preBuild = ''
-     sed -i s#/opt/monero-wallet-gui##g Makefile
-     make -C src/zxcvbn-c
-+
-+    # use nixpkgs monero sources
-+    rmdir monero
-+    ln -s "${monero.src}" monero
-   '';
- 
-   desktopItem = makeDesktopItem {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca2189b3d466..ff5a273f2f31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23473,7 +23473,7 @@ in
-   };
- 
-   monero-gui = libsForQt5.callPackage ../applications/blockchains/monero-gui {
--    boost = boost16x;
-+    boost = boost17x;
-     protobuf = protobuf3_10;
-   };
- 
+We also need to allow str here, as some modules set this to
+"/run/wrappers" to bring `/run/wrappers/bin` into $PATH of a unit.
+
+###### Things done
+
+Ran the `ipfs` tests (an example of it), and the `systemd` test.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91068
+base-commit: 54f53575c2ea83f9d6872ff4be6ff31b33c2d710
