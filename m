@@ -1,17 +1,19 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] json-c: 0.13.1 -> 0.14
-Date: Thu, 18 Jun 2020 15:07:18 +0000
-Message-ID: <90883.c646081685@nixpkgs.nixlore.dev>
-In-Reply-To: <90883@nixpkgs.nixlore.dev>
-References: <90883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/buildbot-master: support reporters, migrate away from status
+Date: Thu, 18 Jun 2020 15:08:00 +0000
+Message-ID: <91043.c646082141@nixpkgs.nixlore.dev>
+In-Reply-To: <91043@nixpkgs.nixlore.dev>
+References: <91043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883#issuecomment-646081685
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91043#issuecomment-646082141
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build freeradius ttyd drm_info tpm2-tss opae libvmi libmypaint libubox libndctl liblognorm google-compute-engine-oslogin hubicfuse snapper yubikey-personalization zmap mpw syslogng rsyslog uqmi ntopng fastd netifd nfstrace solvespace mypaint sway ptask pianobar girara fwts bluez health-check multipath-tools shogun postgis kernelshark
+So, while this should go into the `services` key, it's [labelled in the docs as "Reporters"](http://docs.buildbot.net/current/manual/configuration/reporters.html), so IMHO we should keep calling the NixOS attribute `reporters`.
 
-rpm-ostree was broken already
+If upstream some day decides to put more than `Reporters` in `services`, we can still do this transparently, but if we call this `services` now I'd assume it'd become a mess.
+
+I gave this a spin, and Buildbot successfully picked up the reporter I defined in `services`, so LGTM.
