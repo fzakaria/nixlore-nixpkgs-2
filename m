@@ -1,13 +1,13 @@
-From: "cfsmp3" <cfsmp3@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
-Date: Thu, 18 Jun 2020 23:14:13 +0000
-Message-ID: <90706.rc442549363@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2020 23:14:28 +0000
+Message-ID: <90706.rc442549450@nixpkgs.nixlore.dev>
 In-Reply-To: <90706.rc442539851@nixpkgs.nixlore.dev>
 References: <90706@nixpkgs.nixlore.dev> <90706.rc442539851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r442549363
-X-GitHub-Login: cfsmp3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r442549450
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  stdenv = gccStdenv; # So it builds on Mac
 
-> On Linux, `stdenv` is `gccStdenv`. While it's possible, I don't see why Darwin wouldn't be the same.
-
-Darwing defaults to clang which for some reason doesn't compile this.
+Not sure about why clang doesn't work either, but I was the one who wrote this part, having tested on MacOS and found that the default clang stdenv on Darwin did not work.
