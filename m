@@ -1,21 +1,26 @@
-From: "Konubinix" <Konubinix@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: init at 0.10.0
-Date: Thu, 18 Jun 2020 12:45:43 +0000
-Message-ID: <90724.c645994133@nixpkgs.nixlore.dev>
-In-Reply-To: <90724@nixpkgs.nixlore.dev>
-References: <90724@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 85: postgresql-9.6.17: 2 advisories [8.8]
+Date: Thu, 18 Jun 2020 12:46:26 +0000
+Message-ID: <90946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90724#issuecomment-645994133
-X-GitHub-Login: Konubinix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90946
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback. I read the contributing guidelines and modified the commit accordingly :-).
+[search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code)
 
-It says the package must have a maintainer. Is not having a maintainer a no go for pushing tanka in nixpkgs?
+* [ ] [CVE-2018-1058](https://nvd.nist.gov/vuln/detail/CVE-2018-1058) CVSSv3=8.8 (nixos-20.03)
+* [ ] [CVE-2019-9193](https://nvd.nist.gov/vuln/detail/CVE-2019-9193) CVSSv3=7.2 (nixos-20.03)
 
-About the dependencies, I used the output of vgo2nix without thinking much. I understand your point and will fix the commit by adding only the explicit dependencies. I am not familiar with Go either but looking at the generated deps.nix in nixpkgs, it appears that they indeed don't include dependencies of dependencies.
+Scanned versions: nixos-20.03: a84b797b28e. May contain false positives.
 
-Thank you again for your time.
+Cc @danbst
+Cc @globin
+Cc @ocharles
+Cc @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90946
