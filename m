@@ -1,33 +1,44 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashcat: 5.1.0 -> 6.0.0
-Date: Thu, 18 Jun 2020 20:51:51 +0000
-Message-ID: <91063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashcat: 5.1.0 -> 6.0.0
+Date: Thu, 18 Jun 2020 20:51:52 +0000
+Message-ID: <91063.patch.afc6254d558d@nixpkgs.nixlore.dev>
+In-Reply-To: <91063@nixpkgs.nixlore.dev>
+References: <91063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91063/commits/afc6254d558dae6a930b48e1d7fd2450d70f82c1
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update: https://hashcat.net/forum/thread-9303.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91063
-base-commit: e1e044e70eba8c624b7eb1e54eab08c6ee4f55dd
+ pkgs/tools/security/hashcat/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
+index c1fd84b64527..2456f9ca18f2 100644
+--- a/pkgs/tools/security/hashcat/default.nix
++++ b/pkgs/tools/security/hashcat/default.nix
+@@ -1,12 +1,18 @@
+-{ stdenv, fetchurl, makeWrapper, opencl-headers, ocl-icd, xxHash }:
++{ stdenv
++, fetchurl
++, makeWrapper
++, opencl-headers
++, ocl-icd
++, xxHash
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname   = "hashcat";
+-  version = "5.1.0";
++  version = "6.0.0";
+ 
+   src = fetchurl {
+     url = "https://hashcat.net/files/hashcat-${version}.tar.gz";
+-    sha256 = "0f73y4cg8c7a6q7x34qvpfi4g3lw6j9bnn0a13g43aqyiskflfr8";
++    sha256 = "118jxk4xh55m1vhaz5h2j2385mp4p397m16g9hi4x2k0b8m0zrz8";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
