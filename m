@@ -1,33 +1,38 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awesomebump: 5.1 -> 5.1.1
-Date: Thu, 18 Jun 2020 13:54:44 +0000
-Message-ID: <91040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awesomebump: 5.1 -> 5.1.1
+Date: Thu, 18 Jun 2020 13:54:45 +0000
+Message-ID: <91040.patch.816386eda576@nixpkgs.nixlore.dev>
+In-Reply-To: <91040@nixpkgs.nixlore.dev>
+References: <91040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91040/commits/816386eda5767f1536d673bec19d59775f9f798f
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the software wasn't able to do 3d renderer (an important part of the software) on some driver/GPU, including mine. 5.1.1 solved this for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91040
-base-commit: f7214facbf5668e2957fd763041b6a4ef990a10b
+ pkgs/applications/graphics/awesomebump/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/awesomebump/default.nix b/pkgs/applications/graphics/awesomebump/default.nix
+index 4d79f10a9e10..33e1431acee8 100644
+--- a/pkgs/applications/graphics/awesomebump/default.nix
++++ b/pkgs/applications/graphics/awesomebump/default.nix
+@@ -2,12 +2,12 @@
+ 
+ 
+ let
+-  version = "5.1";
++  version = "5.1.1";
+ 
+   src = fetchgit {
+     url = "https://github.com/kmkolasinski/AwesomeBump.git";
+-    rev = "Winx32v${version}";
+-    sha256 = "1c8b9jki0v8kzkvsvyv7q1w3s7j40br6ph15hh2xi0a1mpwckq56";
++    rev = "Linuxv${version}";
++    sha256 = "0qm9sf6la40qc0872qcx09cfpgdpgmk1k89af2kkn7p2p5bdfrfc";
+     fetchSubmodules = true;
+   };
+ 
