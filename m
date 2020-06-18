@@ -1,10 +1,12 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cryptsetup: 2.1.0 -> 2.3.3
-Date: Thu, 18 Jun 2020 13:31:09 +0000
-Message-ID: <91017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cryptsetup: 2.1.0 -> 2.3.3
+Date: Thu, 18 Jun 2020 13:31:10 +0000
+Message-ID: <91017.patch.6053264d4fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <91017@nixpkgs.nixlore.dev>
+References: <91017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91017/commits/6053264d4fa59092ae6e627678cad969cd3f0cf2
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,28 +22,58 @@ Changes:
 - https://gitlab.com/cryptsetup/cryptsetup/-/blob/master/docs/v2.3.3-ReleaseNotes
 
 The python bindings were removed in 2.1.0.
-
-Successfully booted my 20.03 on LUKS-encrypted root using this package.
-
-###### Motivation for this change
-
-Release notes told me:
-> All users of cryptsetup 2.x should upgrade to this version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91017
-base-commit: 7e57c524a68a3fd65f88dc3a79d01e899b98d295
+ pkgs/os-specific/linux/cryptsetup/default.nix | 20 +++++++------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 06be9f3432e7..caa22b4df3ec 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -1,17 +1,15 @@
+ { stdenv, fetchurl, lvm2, json_c
+-, openssl, libuuid, pkgconfig, popt
+-, enablePython ? false, python2 ? null }:
+-
+-assert enablePython -> python2 != null;
++, openssl, libuuid, pkgconfig, popt }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "cryptsetup-2.1.0";
++  pname = "cryptsetup";
++  version = "2.3.3";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+   src = fetchurl {
+-    url = "mirror://kernel/linux/utils/cryptsetup/v2.1/${name}.tar.xz";
+-    sha256 = "15y8n547garz0x5kqv09gscdsrz0c0y1y6c5cp8pccwg3xsb5vm3";
++    url = "mirror://kernel/linux/utils/cryptsetup/v2.3/${pname}-${version}.tar.xz";
++    sha256 = "1pw2bq4nv2z3xyycckxkbp7dp9kkp2n6bspna3plryg277z4zjiv";
+   };
+ 
+   # Disable 4 test cases that fail in a sandbox
+@@ -19,9 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs tests
+-    ${stdenv.lib.optionalString enablePython ''
+-      patchShebangs ./python/pycryptsetup-test.py
+-    ''}
+ 
+     # O_DIRECT is filesystem dependent and fails in a sandbox (on tmpfs)
+     # and on several filesystem types (btrfs, zfs) without sandboxing.
+@@ -34,11 +29,10 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--enable-cryptsetup-reencrypt"
+     "--with-crypto_backend=openssl"
+-  ] ++ stdenv.lib.optional enablePython "--enable-python";
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ lvm2 json_c openssl libuuid popt ]
+-    ++ stdenv.lib.optional enablePython python2;
++  buildInputs = [ lvm2 json_c openssl libuuid popt ];
+ 
+   doCheck = true;
+ 
