@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: crashes when trying to open a file selection dialog
-Date: Thu, 18 Jun 2020 10:38:28 +0000
-Message-ID: <90645.c645935039@nixpkgs.nixlore.dev>
-In-Reply-To: <90645@nixpkgs.nixlore.dev>
-References: <90645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devdocs-desktop: init at 0.7.1
+Date: Thu, 18 Jun 2020 10:46:24 +0000
+Message-ID: <90660.merged.1592477184@nixpkgs.nixlore.dev>
+In-Reply-To: <90660@nixpkgs.nixlore.dev>
+References: <90660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90645#issuecomment-645935039
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90660
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current best practice is using `wrapGAppsHook` see https://nixos.org/nixpkgs/manual/#ssec-gnome-common-issues
+Merged into master as e4fd4b2a71bca8bf5d682399b238d192dd4ee6b7.
