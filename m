@@ -1,38 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: swftools-0.9.2: 17 advisories [8.8]
+Subject: Vulnerability roundup 85: suricata-5.0.1: 1 advisory [9.1]
 Date: Thu, 18 Jun 2020 13:02:35 +0000
-Message-ID: <90991@nixpkgs.nixlore.dev>
+Message-ID: <90992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90992
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=swftools&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=swftools+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=suricata&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=suricata+in%3Apath&type=Code)
 
-* [ ] [CVE-2017-8400](https://nvd.nist.gov/vuln/detail/CVE-2017-8400) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11096](https://nvd.nist.gov/vuln/detail/CVE-2017-11096) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11097](https://nvd.nist.gov/vuln/detail/CVE-2017-11097) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11098](https://nvd.nist.gov/vuln/detail/CVE-2017-11098) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11099](https://nvd.nist.gov/vuln/detail/CVE-2017-11099) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11100](https://nvd.nist.gov/vuln/detail/CVE-2017-11100) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-11101](https://nvd.nist.gov/vuln/detail/CVE-2017-11101) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-7698](https://nvd.nist.gov/vuln/detail/CVE-2017-7698) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16793](https://nvd.nist.gov/vuln/detail/CVE-2017-16793) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16796](https://nvd.nist.gov/vuln/detail/CVE-2017-16796) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16797](https://nvd.nist.gov/vuln/detail/CVE-2017-16797) CVSSv3=7.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-10976](https://nvd.nist.gov/vuln/detail/CVE-2017-10976) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-8401](https://nvd.nist.gov/vuln/detail/CVE-2017-8401) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16711](https://nvd.nist.gov/vuln/detail/CVE-2017-16711) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16794](https://nvd.nist.gov/vuln/detail/CVE-2017-16794) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16868](https://nvd.nist.gov/vuln/detail/CVE-2017-16868) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-16890](https://nvd.nist.gov/vuln/detail/CVE-2017-16890) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-18792](https://nvd.nist.gov/vuln/detail/CVE-2019-18792) CVSSv3=9.1 (nixos-20.03)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e. May contain false positives.
 
-Cc @k0ral
+Cc @magenbluten
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90991
+GitHub: https://github.com/NixOS/nixpkgs/issues/90992
