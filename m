@@ -1,31 +1,32 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauche: fix path to cert file
-Date: Thu, 18 Jun 2020 04:29:02 +0000
-Message-ID: <90708.patch.037915b97657@nixpkgs.nixlore.dev>
-In-Reply-To: <90708@nixpkgs.nixlore.dev>
-References: <90708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 4.3.1 -> 4.3.4
+Date: Thu, 18 Jun 2020 04:43:49 +0000
+Message-ID: <90709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90708/commits/037915b97657a4cb5d8fd08ad5210a30c86d94e7
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90709
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/gauche/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Noticed it was out of date
 
-diff --git a/pkgs/development/interpreters/gauche/default.nix b/pkgs/development/interpreters/gauche/default.nix
-index 26a30ef2cd3c..58653fae8908 100644
---- a/pkgs/development/interpreters/gauche/default.nix
-+++ b/pkgs/development/interpreters/gauche/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     "--with-iconv=${libiconv}"
-     "--with-dbm=gdbm"
-     "--with-zlib=${zlib}"
--    "--with-ca-bundle=$NIX_SSL_CERT_FILE"
-+    "--with-ca-bundle=${cacert}/etc/ssl/certs/ca-bundle.crt"
-     # TODO: Enable slib
-     #       Current slib in nixpkgs is specialized to Guile
-     # "--with-slib=${slibGuile}/lib/slib"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90709
+base-commit: d07451fb5cbc69da1ba0991b0760236ca315849e
