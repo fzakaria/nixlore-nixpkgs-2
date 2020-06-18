@@ -1,26 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: asterisk-13.24.1: 7 advisories [8.8]
+Subject: Vulnerability roundup 85: btor2tools-1.0.0-pre_9831f9909fb283752a3d6d60d43613173bd8af42: 1 advisory [5.5]
 Date: Thu, 18 Jun 2020 11:26:46 +0000
-Message-ID: <90738@nixpkgs.nixlore.dev>
+Message-ID: <90739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90739
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=asterisk&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=asterisk+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=btor2tools&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=btor2tools+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-18610](https://nvd.nist.gov/vuln/detail/CVE-2019-18610) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-17090](https://nvd.nist.gov/vuln/detail/CVE-2017-17090) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-15639](https://nvd.nist.gov/vuln/detail/CVE-2019-15639) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-18976](https://nvd.nist.gov/vuln/detail/CVE-2019-18976) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-12827](https://nvd.nist.gov/vuln/detail/CVE-2019-12827) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-18790](https://nvd.nist.gov/vuln/detail/CVE-2019-18790) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-13161](https://nvd.nist.gov/vuln/detail/CVE-2019-13161) CVSSv3=5.3 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-7559](https://nvd.nist.gov/vuln/detail/CVE-2019-7559) CVSSv3=5.5 (nixos-unstable)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90738
+GitHub: https://github.com/NixOS/nixpkgs/issues/90739
