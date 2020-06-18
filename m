@@ -1,21 +1,21 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: execute a single lego command
-Date: Thu, 18 Jun 2020 15:16:47 +0000
-Message-ID: <91042.c646088528@nixpkgs.nixlore.dev>
-In-Reply-To: <91042@nixpkgs.nixlore.dev>
-References: <91042@nixpkgs.nixlore.dev>
+Subject: Re: Characters from Zapf Dingbats in PDF are not rendered (poppler/fontconfig)
+Date: Thu, 18 Jun 2020 15:20:14 +0000
+Message-ID: <90705.c646091251@nixpkgs.nixlore.dev>
+In-Reply-To: <90705@nixpkgs.nixlore.dev>
+References: <90705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#issuecomment-646088528
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90705#issuecomment-646091251
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Overall this change looks great. Thank you very much!
+Right, so I'm running KDE, which sets the default fonts to Noto / Hack: https://github.com/NixOS/nixpkgs/blob/a5a52e8c73ed2bb52b5fcb0bc93a77769412e72e/nixos/modules/services/x11/desktop-managers/plasma5.nix#L322-L327
 
-I must say though that I am not a fan of my own work here.
+DejaVu is available, because x11 is enabled: https://github.com/NixOS/nixpkgs/blob/a5a52e8c73ed2bb52b5fcb0bc93a77769412e72e/nixos/modules/services/x11/xserver.nix#L811
 
-We are introducing new dependencies on `openssl` and `perl` to fix a little something that should logically be done in lego ([#216](https://github.com/go-acme/lego/issues/216), [#290](https://github.com/go-acme/lego/issues/290), [#693](https://github.com/go-acme/lego/issues/693)). 4 years and 3 issues later, that does not seem to be a priority for lego to fix this.
+But it isn't what fontconfig is choosing.
 
-@m1cr0man: you [introduced](https://github.com/NixOS/nixpkgs/commit/1e3607d331a650e958b48e0c6a9231e68dd023f8) the change to Lego. Was Lego the only choice for what we need in NixOS?
+Incidentally it seems Noto has the characters too, in "Noto Sans Symbols2", but FC isn't using that either.
