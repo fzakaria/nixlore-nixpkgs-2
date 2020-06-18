@@ -1,15 +1,17 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: 2.1.0 -> 2.3.3
-Date: Thu, 18 Jun 2020 14:05:54 +0000
-Message-ID: <91017.c646041575@nixpkgs.nixlore.dev>
-In-Reply-To: <91017@nixpkgs.nixlore.dev>
-References: <91017@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: transmission-2.94: 1 advisory [7.8]
+Date: Thu, 18 Jun 2020 14:07:50 +0000
+Message-ID: <91026.c646042771@nixpkgs.nixlore.dev>
+In-Reply-To: <91026@nixpkgs.nixlore.dev>
+References: <91026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91017#issuecomment-646041575
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91026#issuecomment-646042771
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added 2c23cba that removes cryptsetup as a dependency of blivet since it breaks evaluation and the blivet cryptsetup support hasn't worked since nixos-19.09. cc @aszlig
+- unstable nixpkgs is not affected (because 3.00 contains the fix)
+- backporting the update seems too intrusive: https://github.com/NixOS/nixpkgs/pull/88701#issuecomment-639983188
+- the upstream patch doesn't apply as-is: https://github.com/transmission/transmission/commit/2123adf8e5e
