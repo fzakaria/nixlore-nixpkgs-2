@@ -1,32 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: sqlite-3.27.2+replication3: 10 advisories [9.8]
+Subject: Vulnerability roundup 85: sssd-1.16.4: 2 advisories [5.5]
 Date: Thu, 18 Jun 2020 13:02:35 +0000
-Message-ID: <91003@nixpkgs.nixlore.dev>
+Message-ID: <91004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91004
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=sqlite&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sqlite+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=sssd&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sssd+in%3Apath&type=Code)
 
-* [ ] [CVE-2019-19646](https://nvd.nist.gov/vuln/detail/CVE-2019-19646) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-11656](https://nvd.nist.gov/vuln/detail/CVE-2020-11656) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-11655](https://nvd.nist.gov/vuln/detail/CVE-2020-11655) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-13630](https://nvd.nist.gov/vuln/detail/CVE-2020-13630) CVSSv3=7.0 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-16168](https://nvd.nist.gov/vuln/detail/CVE-2019-16168) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-19645](https://nvd.nist.gov/vuln/detail/CVE-2019-19645) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-13434](https://nvd.nist.gov/vuln/detail/CVE-2020-13434) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-13435](https://nvd.nist.gov/vuln/detail/CVE-2020-13435) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-13631](https://nvd.nist.gov/vuln/detail/CVE-2020-13631) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-13632](https://nvd.nist.gov/vuln/detail/CVE-2020-13632) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-16883](https://nvd.nist.gov/vuln/detail/CVE-2018-16883) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-3811](https://nvd.nist.gov/vuln/detail/CVE-2019-3811) CVSSv3=5.2 (nixos-20.03, nixos-unstable)
 
 Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @edolstra
-Cc @np
+Cc @e-user
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91003
+GitHub: https://github.com/NixOS/nixpkgs/issues/91004
