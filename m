@@ -1,22 +1,36 @@
-From: "tteggel" <tteggel@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: fix build
-Date: Thu, 18 Jun 2020 11:40:40 +0000
-Message-ID: <90626.rc442163264@nixpkgs.nixlore.dev>
-In-Reply-To: <90626.rc441905023@nixpkgs.nixlore.dev>
-References: <90626@nixpkgs.nixlore.dev> <90626.rc441905023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-basicauth: init at 0.2.0
+Date: Thu, 18 Jun 2020 11:41:28 +0000
+Message-ID: <90762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90626#discussion_r442163264
-X-GitHub-Login: tteggel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90762
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-> @@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
->      repo   = "open-vm-tools";
->      rev    = "stable-${version}";
->      sha256 = "0idh8dqwb1df2di689090k9x1iap35jk3wg8yb1g70byichmscqb";
-> +    name   = "${pname}-${version}-source";
+###### Motivation for this change
 
-My bad I put this in because I screwed up a fetch and needed to force my local env to redo it. Removed.
+I updated the locustio package but it required this one. Last release seems
+quite old so the tests fail because they haven't been updated to match modern
+flask. Hopefully the locust package will drop this dependency in future
+releases.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90762
+base-commit: 1357624fa9edff4add4c535c0606eb673f29966f
