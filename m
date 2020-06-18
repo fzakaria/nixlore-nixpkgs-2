@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fuse-overlayfs: 1.0.0 -> 1.1.0
-Date: Thu, 18 Jun 2020 10:11:05 +0000
-Message-ID: <90725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fuse-overlayfs: 1.0.0 -> 1.1.0
+Date: Thu, 18 Jun 2020 10:11:06 +0000
+Message-ID: <90725.patch.357f98353acc@nixpkgs.nixlore.dev>
+In-Reply-To: <90725@nixpkgs.nixlore.dev>
+References: <90725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90725/commits/357f98353acce36a15d2a281c530dab4caa12fd6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90725
-base-commit: 7dcb8dc239ae4c602cd941acdf2172265f081c6a
+ pkgs/tools/filesystems/fuse-overlayfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/fuse-overlayfs/default.nix b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
+index f21f19eb7251..46f6bb404ae9 100644
+--- a/pkgs/tools/filesystems/fuse-overlayfs/default.nix
++++ b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fuse-overlayfs";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0h1ay2l7zyiqplh8whanw68mcfri79lc03wjjrhqji5ddwznv6fa";
++    sha256 = "0dv62kyc8hvwb4gkhyxzwagp87nv0mr1612dz6q835is1vqav134";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
