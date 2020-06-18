@@ -1,54 +1,33 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] json_c: 0.13.1 -> 0.14
+Subject: [PATCH 0/4] nixos/wasabibackend: init 1.1.11.1
 Date: Thu, 18 Jun 2020 12:21:15 +0000
-Message-ID: <90883.patch.9e7f109ef7ea@nixpkgs.nixlore.dev>
-In-Reply-To: <90883@nixpkgs.nixlore.dev>
-References: <90883@nixpkgs.nixlore.dev>
+Message-ID: <90884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883/commits/9e7f109ef7ea0ebbfe271c2a2b10d06b35ce1acc
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/json-c/json-c/blob/json-c-0.14-20200419/ChangeLog
----
- pkgs/development/libraries/json-c/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index c7a9b3c4a125..164f7c44ba9d 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -1,24 +1,24 @@
--{ stdenv, fetchurl, fetchpatch, autoconf }:
-+{ stdenv, fetchurl, fetchpatch, cmake }:
- 
- stdenv.mkDerivation rec {
--  name = "json-c-0.13.1";
-+  name = "json-c-0.14";
-   src = fetchurl {
-     url    = "https://s3.amazonaws.com/json-c_releases/releases/${name}-nodoc.tar.gz";
--    sha256 = "0ch1v18wk703bpbyzj7h1mkwvsw4rw4qdwvgykscypvqq10678ll";
-+    sha256 = "1yia8417qljmczs9w3rn4c4i2p2iywq098pgrj11s81599j4x4cr";
-   };
- 
-   patches = [
-     # https://nvd.nist.gov/vuln/detail/CVE-2020-12762
-     (fetchpatch {
-       name = "CVE-2020-12762.patch";
--      url = "https://github.com/json-c/json-c/commit/865b5a65199973bb63dff8e47a2f57e04fec9736.patch";
--      sha256 = "1g5afk4khhm1sb70xrva1pyznshcw3ipzp1g5z60dpzxy303pp6h";
-+      url = "https://github.com/json-c/json-c/commit/5d6fa331418d49f1bd488553fd1cfa9ab023fabb.patch";
-+      sha256 = "0aar7kgbycqxnhh0lrr61adfbb903nbapalhs5i6h8anxwy1ylcm";
-     })
-   ];
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ autoconf ];  # for autoheader
-+  nativeBuildInputs = [ cmake ];
- 
-   meta = with stdenv.lib; {
-     description = "A JSON implementation in C";
+Adding the backend service for wasabiwallet, a coinjoin thingy.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90884
+base-commit: b307674e0296f5178a9075f8835c2acd6826193d
