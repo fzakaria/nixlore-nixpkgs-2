@@ -1,59 +1,33 @@
-From: "werner291" <werner291@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hash mismatch when installing Factorio from Master
-Date: Thu, 18 Jun 2020 20:13:28 +0000
-Message-ID: <91059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utahfs: init at 1.0
+Date: Thu, 18 Jun 2020 20:16:18 +0000
+Message-ID: <91060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91059
-X-GitHub-Login: werner291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91060
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When installing the "factorio" package, I get a hash mismatch after a suspiciously short download time.
+Fixes: #90338
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Things done
 
-Add the following lines to configuration.nix:
-```
-pkgsUnstable = import (fetchTarball https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz) { config.allowUnfree = true;};
-                            factorio = pkgs.factorio.override {
-                                  username = "CENSORED";
-                                  token = "CENSORED";
-                                  branch = "experimental";
-                            };
-```
-The, add `factorio` to the environment packages and apply `nixos-rebuild build`
-
-**Expected behavior**
-
-Factorio is installed without issues.
-
-**Screenshots**
-```
-trying https://factorio.com/get-download/0.17.79/alpha/linux64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   317    0   317    0     0    183      0 --:--:--  0:00:01 --:--:--   182
-100  9595    0  9595    0     0   3945      0 --:--:--  0:00:02 --:--:--  3945
-hash mismatch in fixed-output derivation '/nix/store/gs9khmgs32x2pdd9jgrbm57zigyk930k-factorio_alpha_x64-0.17.79.tar.xz':
-  wanted: sha256:1fg2wnia6anzya4m53jf2xqwwspvwskz3awdb3j0v3fzijps94wc
-  got:    sha256:1gxvmrs8p9zbwkac538ryxjnyq8h7x73nkxvw2d73ny7r4v7r1cn
-```
-**Notify maintainers**
-
-@Baughn @elitak @erictapen
-
-**Metadata**
- - host os: `Linux 4.19.116, NixOS, 19.09.2518.8260cd5bc65 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-19.09.2518.8260cd5bc65"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91059
+GitHub: https://github.com/NixOS/nixpkgs/pull/91060
+base-commit: b2aa673d5ac626c429417ef4cb4ff9c866ff74f4
