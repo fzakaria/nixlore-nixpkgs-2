@@ -1,20 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: readline-6.2: 1 advisory
+Subject: Vulnerability roundup 85: qemu-4.2.0: 8 advisories [6.7]
 Date: Thu, 18 Jun 2020 12:46:26 +0000
-Message-ID: <90957@nixpkgs.nixlore.dev>
+Message-ID: <90958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90958
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=readline&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=readline+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2014-2524](https://nvd.nist.gov/vuln/detail/CVE-2014-2524) (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-13754](https://nvd.nist.gov/vuln/detail/CVE-2020-13754) CVSSv3=6.7 (nixos-20.03)
+* [ ] [CVE-2020-13800](https://nvd.nist.gov/vuln/detail/CVE-2020-13800) CVSSv3=6.0 (nixos-20.03)
+* [ ] [CVE-2020-10702](https://nvd.nist.gov/vuln/detail/CVE-2020-10702) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-13253](https://nvd.nist.gov/vuln/detail/CVE-2020-13253) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-13791](https://nvd.nist.gov/vuln/detail/CVE-2020-13791) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-13361](https://nvd.nist.gov/vuln/detail/CVE-2020-13361) CVSSv3=3.9 (nixos-20.03)
+* [ ] [CVE-2020-13362](https://nvd.nist.gov/vuln/detail/CVE-2020-13362) CVSSv3=3.2 (nixos-20.03)
+* [ ] [CVE-2020-13659](https://nvd.nist.gov/vuln/detail/CVE-2020-13659) CVSSv3=2.5 (nixos-20.03)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e. May contain false positives.
+
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90957
+GitHub: https://github.com/NixOS/nixpkgs/issues/90958
