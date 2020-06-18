@@ -1,22 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: libmysofa-0.9.1: 1 advisory [8.8]
+Subject: Vulnerability roundup 85: matio-1.5.17: 6 advisories [8.2]
 Date: Thu, 18 Jun 2020 12:03:12 +0000
-Message-ID: <90871@nixpkgs.nixlore.dev>
+Message-ID: <90872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90872
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libmysofa&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libmysofa+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=matio&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=matio+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-6860](https://nvd.nist.gov/vuln/detail/CVE-2020-6860) CVSSv3=8.8 (nixos-20.03)
+* [ ] [CVE-2019-17533](https://nvd.nist.gov/vuln/detail/CVE-2019-17533) CVSSv3=8.2 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20017](https://nvd.nist.gov/vuln/detail/CVE-2019-20017) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20018](https://nvd.nist.gov/vuln/detail/CVE-2019-20018) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20019](https://nvd.nist.gov/vuln/detail/CVE-2019-20019) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20020](https://nvd.nist.gov/vuln/detail/CVE-2019-20020) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20052](https://nvd.nist.gov/vuln/detail/CVE-2019-20052) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
 
-Scanned versions: nixos-20.03: a84b797b28e. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @jfrankenau
+Cc @vbgl
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90871
+GitHub: https://github.com/NixOS/nixpkgs/issues/90872
