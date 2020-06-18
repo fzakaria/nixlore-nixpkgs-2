@@ -1,26 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: fix build
-Date: Thu, 18 Jun 2020 00:35:26 +0000
-Message-ID: <90626.rc441905378@nixpkgs.nixlore.dev>
-In-Reply-To: <90626.patch.94e7fdf439ad@nixpkgs.nixlore.dev>
-References: <90626@nixpkgs.nixlore.dev> <90626.patch.94e7fdf439ad@nixpkgs.nixlore.dev>
+Subject: package request: Zyn-Fusion
+Date: Thu, 18 Jun 2020 00:51:31 +0000
+Message-ID: <90698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90626#discussion_r441905378
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90698
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-> @@ -21,9 +22,9 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ autoreconfHook makeWrapper pkgconfig ];
->    buildInputs = [ fuse glib icu libdnet libmspack openssl pam procps xercesc ]
-> -      ++ lib.optionals withX [ gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
-> +      ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
->  
-> -  patches = [ ./recognize_nixos.patch ];
-> +  patches = [ ./recognize_nixos.patch ./find_gdk_pixbuf_xlib.patch ];
+**Project description**
+![image](https://user-images.githubusercontent.com/17091659/84965226-b1c91980-b0e4-11ea-975c-961ee40a45dd.png)
+Zyn-Fusion is the new GUI front-end for [zynaddsubfx](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/zynaddsubfx/default.nix).
 
-can reference your upstream patch https://github.com/vmware/open-vm-tools/pull/438 in a comment?
+I tried to modify zynaddsubfx to use the `.deb` package from kx.studio (which is said to have included zyn-fusion) with no avail.
+
+**Metadata**
+
+* homepage URL: https://zynaddsubfx.sourceforge.io/zyn-fusion.html
+* source URL: https://github.com/zynaddsubfx/zyn-fusion-build
+* license: [WTFPL](https://github.com/zynaddsubfx/zyn-fusion-build/blob/master/COPYING)
+* platforms: linux
+
+cc zynaddsubfx maintainers @cillianderoiste @nico202
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/90698
