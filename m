@@ -1,39 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: 1.14.9 -> 1.15.0
-Date: Thu, 18 Jun 2020 05:13:50 +0000
-Message-ID: <90711.patch.3ffecf817b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <90711@nixpkgs.nixlore.dev>
-References: <90711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
+Date: Thu, 18 Jun 2020 05:20:51 +0000
+Message-ID: <90706.rc441974199@nixpkgs.nixlore.dev>
+In-Reply-To: <90706.patch.ca4ca3c2f2f7@nixpkgs.nixlore.dev>
+References: <90706@nixpkgs.nixlore.dev> <90706.patch.ca4ca3c2f2f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90711/commits/3ffecf817b0e81712efee10dbd5bc419f63eb8ef
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r441974199
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/buildah/releases/tag/v1.15.0
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libprom/default.nix b/pkgs/development/libraries/libprom/default.nix
+> @@ -0,0 +1,39 @@
+> +{ gccStdenv
+> +, fetchFromGitHub
+> +, cmake
+> +}:
+> +let
+> +  stdenv = gccStdenv;
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index d033fe52e6c2..3b1e0aaa00f6 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.14.9";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    sha256 = "1vp59xp374wr7sbx89aikz4rv8fdg0a40v06saryxww9iqyvk8wp";
-+    sha256 = "0nhqw8s8m819mhb0kpji0if8ji9cmkcb821zab7h65azk0p8qh20";
-   };
- 
-   outputs = [ "out" "man" ];
+Why is this necessary? I tested with the default `stdenv`, and it built fine.
