@@ -1,27 +1,33 @@
-From: "cfsmp3" <cfsmp3@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
-Date: Thu, 18 Jun 2020 15:41:30 +0000
-Message-ID: <90706.rc442322184@nixpkgs.nixlore.dev>
-In-Reply-To: <90706.rc442093413@nixpkgs.nixlore.dev>
-References: <90706@nixpkgs.nixlore.dev> <90706.rc442093413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmw-tes3mp: fix build after #80624
+Date: Thu, 18 Jun 2020 15:42:17 +0000
+Message-ID: <91045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r442322184
-X-GitHub-Login: cfsmp3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91045
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libprom/fix-install-dir.patch b/pkgs/development/libraries/libprom/fix-install-dir.patch
-> @@ -0,0 +1,10 @@
-> [...]
-> ++++ prometheus-client-c-0.1.1.new/prom/CMakeLists.txt	2020-06-18 01:03:43.961228664 +0000
-> +@@ -137,4 +137,4 @@
-> + 
-> + include(CPack)
-> + install(TARGETS prom ARCHIVE)
-> +-install(DIRECTORY include/ DESTINATION /usr/include/)
-> +\ No newline at end of file
-> ++install(DIRECTORY include/ DESTINATION usr/include)
+###### Motivation for this change
 
-Done (the one without /usr ). I like the GNUInstallDirs option though, I'll update my PR to digitalocean.
+ fix build after #80624
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91045
+base-commit: b713e97c304f3cdb567b62f90fd6c794da01bf47
