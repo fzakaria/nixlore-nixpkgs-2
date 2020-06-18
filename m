@@ -1,15 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] json_c: add patch for CVE-2020-12762
-Date: Thu, 18 Jun 2020 10:09:07 +0000
-Message-ID: <90700.c645921469@nixpkgs.nixlore.dev>
-In-Reply-To: <90700@nixpkgs.nixlore.dev>
-References: <90700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-overlayfs: 1.0.0 -> 1.1.0
+Date: Thu, 18 Jun 2020 10:11:05 +0000
+Message-ID: <90725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90700#issuecomment-645921469
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90725
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat @FRidh
+https://github.com/containers/fuse-overlayfs/releases/tag/v1.1.0
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90725
+base-commit: 7dcb8dc239ae4c602cd941acdf2172265f081c6a
