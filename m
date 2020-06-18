@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy340 doesn't compile on nixos 20.03
-Date: Thu, 18 Jun 2020 21:37:46 +0000
-Message-ID: <91054.c646318852@nixpkgs.nixlore.dev>
-In-Reply-To: <91054@nixpkgs.nixlore.dev>
-References: <91054@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: zoom-1.1.5: 4 advisories [9.8]
+Date: Thu, 18 Jun 2020 21:42:03 +0000
+Message-ID: <91034.c646320532@nixpkgs.nixlore.dev>
+In-Reply-To: <91034@nixpkgs.nixlore.dev>
+References: <91034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91054#issuecomment-646318852
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91034#issuecomment-646320532
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @baracoder @eadwu
+np! worth having a quick trigger finger on security stuff :smile:
