@@ -1,20 +1,17 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 3.2.0 -> 3.2.1
-Date: Thu, 18 Jun 2020 13:10:36 +0000
-Message-ID: <90717.rc442213396@nixpkgs.nixlore.dev>
-In-Reply-To: <90717.rc442161188@nixpkgs.nixlore.dev>
-References: <90717@nixpkgs.nixlore.dev> <90717.rc442161188@nixpkgs.nixlore.dev>
+Subject: Re: bluez has a flaky test
+Date: Thu, 18 Jun 2020 13:11:35 +0000
+Message-ID: <91011.c646007425@nixpkgs.nixlore.dev>
+In-Reply-To: <91011@nixpkgs.nixlore.dev>
+References: <91011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90717#discussion_r442213396
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91011#issuecomment-646007425
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
->      '';
->      homepage = "https://github.com/koekeishiya/yabai";
+I should note that this happened on a nixpkgs rev from march, since it was a bisect: b5c1cb2e8a934980efa0c47e13da202f01b38f6b
 
-All good 👍 Easy to miss when GitHub collapses non-differing portions of the file :)
+bluez hasn't been updated since though and hydra indicates that some sort of failure (unclear what due to a restart) also happened on 2020-04-28.
