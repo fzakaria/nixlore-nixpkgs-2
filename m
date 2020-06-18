@@ -1,21 +1,27 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Characters from Zapf Dingbats in PDF are not rendered (poppler/fontconfig)
-Date: Thu, 18 Jun 2020 15:20:14 +0000
-Message-ID: <90705.c646091251@nixpkgs.nixlore.dev>
-In-Reply-To: <90705@nixpkgs.nixlore.dev>
-References: <90705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
+Date: Thu, 18 Jun 2020 15:34:58 +0000
+Message-ID: <90706.rc442317804@nixpkgs.nixlore.dev>
+In-Reply-To: <90706.rc442089406@nixpkgs.nixlore.dev>
+References: <90706@nixpkgs.nixlore.dev> <90706.rc442089406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90705#issuecomment-646091251
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r442317804
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, so I'm running KDE, which sets the default fonts to Noto / Hack: https://github.com/NixOS/nixpkgs/blob/a5a52e8c73ed2bb52b5fcb0bc93a77769412e72e/nixos/modules/services/x11/desktop-managers/plasma5.nix#L322-L327
+> diff --git a/pkgs/development/libraries/libprom/default.nix b/pkgs/development/libraries/libprom/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  doCheck = false;
+> +
+> +  patches = [
+> +     # Required so CMAKE_INSTALL_PREFIX is honored, otherwise it
+> +     # installs headers in /usr/include (absolute)
+> +    ./fix-install-dir.patch
 
-DejaVu is available, because x11 is enabled: https://github.com/NixOS/nixpkgs/blob/a5a52e8c73ed2bb52b5fcb0bc93a77769412e72e/nixos/modules/services/x11/xserver.nix#L811
-
-But it isn't what fontconfig is choosing.
-
-Incidentally it seems Noto has the characters too, in "Noto Sans Symbols2", but FC isn't using that either.
+@jtojnar https://github.com/digitalocean/prometheus-client-c/pull/20
