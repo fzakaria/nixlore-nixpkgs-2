@@ -1,50 +1,33 @@
 From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gauche: $NIX_SSL_CERT_FILE is passed as is
-Date: Thu, 18 Jun 2020 04:05:45 +0000
-Message-ID: <90707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gauche: fix path to cert file
+Date: Thu, 18 Jun 2020 04:29:01 +0000
+Message-ID: <90708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90708
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-It should be the path to ca-bundle.crt.
+Close #90707
 
-**To Reproduce**
-```
-$ nix-shell -p gauche --run gosh
-gosh> (begin (use rfc.http) (http-get "duck.com" "/?q=gauche")) 
-file '$NIX_SSL_CERT_FILE' does not exist
-*** ERROR: TLS handshake failed: -514
-Stack Trace:
-_______________________________________
-  0  (tls-connect tls (connect-socket))
-        at "/nix/store/z1a9p4m3r7da0xb0hx2l6x69rm787cfn-gauche-0.9.9/share/gauche-0.97/0.9.9/lib/rfc/http.scm":749
-  1  (start-connection conn)
-        at "/nix/store/z1a9p4m3r7da0xb0hx2l6x69rm787cfn-gauche-0.9.9/share/gauche-0.97/0.9.9/lib/rfc/http.scm":758
-  2  (with-connection conn (^ (i o) (request-response i o method u ...
-        at "/nix/store/z1a9p4m3r7da0xb0hx2l6x69rm787cfn-gauche-0.9.9/share/gauche-0.97/0.9.9/lib/rfc/http.scm":305
-  3  (eval expr env)
-        at "/nix/store/z1a9p4m3r7da0xb0hx2l6x69rm787cfn-gauche-0.9.9/share/gauche-0.97/0.9.9/lib/gauche/interactive.scm":269
-gosh> 
-```
+###### Things done
 
-**Expected behavior**
-No error happens.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.2, NixOS, 20.09pre229870.22c98819ccd (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre229870.22c98819ccd"`
- - channels(mnacamura): `"nixpkgs-20.09pre229671.9d0c3ffe678"`
- - nixpkgs: `/home/mnacamura/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90707
+GitHub: https://github.com/NixOS/nixpkgs/pull/90708
+base-commit: d07451fb5cbc69da1ba0991b0760236ca315849e
