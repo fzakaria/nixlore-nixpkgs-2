@@ -1,15 +1,20 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: rpl-1.5.7: 2 advisories [8.8]
-Date: Thu, 18 Jun 2020 13:08:28 +0000
-Message-ID: <90950.c646005643@nixpkgs.nixlore.dev>
-In-Reply-To: <90950@nixpkgs.nixlore.dev>
-References: <90950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 3.2.0 -> 3.2.1
+Date: Thu, 18 Jun 2020 13:09:08 +0000
+Message-ID: <90717.rc442212468@nixpkgs.nixlore.dev>
+In-Reply-To: <90717.rc442161188@nixpkgs.nixlore.dev>
+References: <90717@nixpkgs.nixlore.dev> <90717.rc442161188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90950#issuecomment-646005643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90717#discussion_r442212468
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these issues seem related to joomla while I am the maintainer of https://github.com/kcoyner/rpl . Similar name, different software ?
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = "https://github.com/koekeishiya/yabai";
+
+damn sry.
