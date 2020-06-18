@@ -1,15 +1,20 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: bolt-0.8: 2 advisories [6.1]
-Date: Thu, 18 Jun 2020 11:26:52 +0000
-Message-ID: <90760.c645956153@nixpkgs.nixlore.dev>
-In-Reply-To: <90760@nixpkgs.nixlore.dev>
-References: <90760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 3.2.0 -> 3.2.1
+Date: Thu, 18 Jun 2020 11:36:20 +0000
+Message-ID: <90717.rc442161188@nixpkgs.nixlore.dev>
+In-Reply-To: <90717.patch.85399ad5756f@nixpkgs.nixlore.dev>
+References: <90717@nixpkgs.nixlore.dev> <90717.patch.85399ad5756f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90760#issuecomment-645956153
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90717#discussion_r442161188
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #73619
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = "https://github.com/koekeishiya/yabai";
+
+could you add the description as well
