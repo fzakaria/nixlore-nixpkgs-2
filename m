@@ -1,36 +1,64 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.flask-basicauth: init at 0.2.0
-Date: Thu, 18 Jun 2020 11:41:28 +0000
-Message-ID: <90762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.flask-basicauth: init at 0.2.0
+Date: Thu, 18 Jun 2020 11:41:29 +0000
+Message-ID: <90762.patch.6e19aa1d0e16@nixpkgs.nixlore.dev>
+In-Reply-To: <90762@nixpkgs.nixlore.dev>
+References: <90762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90762/commits/6e19aa1d0e166c549881e2ddd8718b9ed44fa394
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I updated the locustio package but it required this one. Last release seems
-quite old so the tests fail because they haven't been updated to match modern
-flask. Hopefully the locust package will drop this dependency in future
-releases.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Required depencendy before updating the locustio package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/90762
-base-commit: 1357624fa9edff4add4c535c0606eb673f29966f
+ .../flask-basicauth/default.nix               | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-basicauth/default.nix
+
+diff --git a/pkgs/development/python-modules/flask-basicauth/default.nix b/pkgs/development/python-modules/flask-basicauth/default.nix
+new file mode 100644
+index 000000000000..42b4b7352385
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-basicauth/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi, flask }:
++
++buildPythonPackage rec {
++  pname = "Flask-BasicAuth";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-3169SJ3AkUwiRBnaBZ2ZHrcpiKAc3UuVbVKTLOfVAf8=";
++  };
++
++  propagatedBuildInputs = [ flask ];
++
++  # fails because use a deprecated flask style
++  doCheck = false;
++
++  meta = with lib; {
++    description = "HTTP basic access authentication for Flask.";
++    homepage = "https://github.com/jpvanhal/flask-basicauth://github.com/miguelgrinberg/Flask-HTTPAuth";
++    license = licenses.mit;
++    maintainers = with maintainers; [ teto ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b5bc5a54f7a6..1ee038e3ee64 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3749,6 +3749,8 @@ in {
+ 
+   flask-babelex = callPackage ../development/python-modules/flask-babelex { };
+ 
++  flask-basicauth = callPackage ../development/python-modules/flask-basicauth { };
++
+   flask-bcrypt = callPackage ../development/python-modules/flask-bcrypt { };
+ 
+   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
