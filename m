@@ -1,23 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: libtorrent-0.13.8: 1 advisory [7.5]
+Subject: Vulnerability roundup 85: libvirt-5.9.0: 5 advisories [8.1]
 Date: Thu, 18 Jun 2020 12:03:12 +0000
-Message-ID: <90861@nixpkgs.nixlore.dev>
+Message-ID: <90862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90862
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libtorrent&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtorrent+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libvirt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libvirt+in%3Apath&type=Code)
 
-* [ ] [CVE-2016-5301](https://nvd.nist.gov/vuln/detail/CVE-2016-5301) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [x] [CVE-2017-1000256](https://nvd.nist.gov/vuln/detail/CVE-2017-1000256) CVSSv3=8.1 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-10703](https://nvd.nist.gov/vuln/detail/CVE-2020-10703) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-12430](https://nvd.nist.gov/vuln/detail/CVE-2020-12430) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-20485](https://nvd.nist.gov/vuln/detail/CVE-2019-20485) CVSSv3=5.7 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-3886](https://nvd.nist.gov/vuln/detail/CVE-2019-3886) CVSSv3=5.4 (nixos-20.03, nixos-unstable)
 
 Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @codyopel
-Cc @ebzzry
+Cc @fpletz
+Cc @globin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90861
+GitHub: https://github.com/NixOS/nixpkgs/issues/90862
