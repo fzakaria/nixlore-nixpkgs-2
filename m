@@ -1,21 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: randomize VM tmp state dir name
-Date: Thu, 18 Jun 2020 15:04:11 +0000
-Message-ID: <90663.c646079401@nixpkgs.nixlore.dev>
-In-Reply-To: <90663@nixpkgs.nixlore.dev>
-References: <90663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] json-c: 0.13.1 -> 0.14
+Date: Thu, 18 Jun 2020 15:07:18 +0000
+Message-ID: <90883.c646081685@nixpkgs.nixlore.dev>
+In-Reply-To: <90883@nixpkgs.nixlore.dev>
+References: <90883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90663#issuecomment-646079401
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883#issuecomment-646081685
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implemented this solution there: https://github.com/NinjaTrappeur/nixpkgs/commit/052e4f5a906b37009df7ff344cc68ffb3e8db7a4
+@ofborg build freeradius ttyd drm_info tpm2-tss opae libvmi libmypaint libubox libndctl liblognorm google-compute-engine-oslogin hubicfuse snapper yubikey-personalization zmap mpw syslogng rsyslog uqmi ntopng fastd netifd nfstrace solvespace mypaint sway ptask pianobar girara fwts bluez health-check multipath-tools shogun postgis kernelshark
 
-@domenkozar good suggestion, I used this together with `-K` to reflect nix-build's behaviour.
-
-@mmilata good point regarding the doc. Updated. I also added a line to the release note about this behaviour's change.
-
-Could we re-open this PR to talk about these changes?
+rpm-ostree was broken already
