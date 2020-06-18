@@ -1,33 +1,39 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mudlet: 4.3 -> 4.9.1
-Date: Thu, 18 Jun 2020 17:13:48 +0000
-Message-ID: <91051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mudlet: 4.3 -> 4.9.1
+Date: Thu, 18 Jun 2020 17:13:49 +0000
+Message-ID: <91051.patch.9f2d920c35a5@nixpkgs.nixlore.dev>
+In-Reply-To: <91051@nixpkgs.nixlore.dev>
+References: <91051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91051/commits/9f2d920c35a5e00eae8db302dd16c64075af255d
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump mudlet version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91051
-base-commit: 6058a769fc1631ec72734cbec0a4eb68454556eb
+ pkgs/games/mudlet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
+index 75d16586a39f..b73af4515d3c 100644
+--- a/pkgs/games/mudlet/default.nix
++++ b/pkgs/games/mudlet/default.nix
+@@ -6,14 +6,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mudlet";
+-  version = "4.3";
++  version = "4.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Mudlet";
+     repo = "Mudlet";
+     rev = "Mudlet-${version}";
+     fetchSubmodules = true;
+-    sha256 = "0qqdmivfwf9jmv5yx90z1fj99nlhnq762lfw6bcxgv74y4l4b4c0";
++    sha256 = "0i022qcmlq4xwl2yh4xd5qdc0ag52605qmqqz6bim0h8f3dp8cx1";
+   };
+ 
+   nativeBuildInputs = [ cmake wrapQtAppsHook git qttools which ];
