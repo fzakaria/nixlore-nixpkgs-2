@@ -1,25 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: kitty-0.17.4: 1 advisory [9.8]
+Subject: Vulnerability roundup 85: libav-0.8.21: 16 advisories [9.8]
 Date: Thu, 18 Jun 2020 11:55:34 +0000
-Message-ID: <90838@nixpkgs.nixlore.dev>
+Message-ID: <90839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90839
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=kitty&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kitty+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libav&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libav+in%3Apath&type=Code)
 
-* [ ] [CVE-2016-2563](https://nvd.nist.gov/vuln/detail/CVE-2016-2563) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2017-9051](https://nvd.nist.gov/vuln/detail/CVE-2017-9051) CVSSv3=9.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-3062](https://nvd.nist.gov/vuln/detail/CVE-2016-3062) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-5684](https://nvd.nist.gov/vuln/detail/CVE-2018-5684) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2018-5766](https://nvd.nist.gov/vuln/detail/CVE-2018-5766) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-9719](https://nvd.nist.gov/vuln/detail/CVE-2019-9719) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2017-16803](https://nvd.nist.gov/vuln/detail/CVE-2017-16803) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2015-5479](https://nvd.nist.gov/vuln/detail/CVE-2015-5479) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-9717](https://nvd.nist.gov/vuln/detail/CVE-2019-9717) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2019-9720](https://nvd.nist.gov/vuln/detail/CVE-2019-9720) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-6832](https://nvd.nist.gov/vuln/detail/CVE-2016-6832) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-7393](https://nvd.nist.gov/vuln/detail/CVE-2016-7393) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-7424](https://nvd.nist.gov/vuln/detail/CVE-2016-7424) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-8675](https://nvd.nist.gov/vuln/detail/CVE-2016-8675) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2016-8676](https://nvd.nist.gov/vuln/detail/CVE-2016-8676) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2014-5271](https://nvd.nist.gov/vuln/detail/CVE-2014-5271) (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2015-3395](https://nvd.nist.gov/vuln/detail/CVE-2015-3395) (nixos-20.03, nixos-unstable)
 
-Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
-
-Cc @Luflosi
-Cc @ma27
-Cc @rvolosatovs
-Cc @tex
+Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90838
+GitHub: https://github.com/NixOS/nixpkgs/issues/90839
