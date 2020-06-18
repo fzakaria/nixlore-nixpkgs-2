@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kurento-media-server: Init at 6.13.0
-Date: Thu, 18 Jun 2020 07:00:39 +0000
-Message-ID: <89711.c645821286@nixpkgs.nixlore.dev>
-In-Reply-To: <89711@nixpkgs.nixlore.dev>
-References: <89711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: init at 0.5.0
+Date: Thu, 18 Jun 2020 09:23:35 +0000
+Message-ID: <89629.c645896823@nixpkgs.nixlore.dev>
+In-Reply-To: <89629@nixpkgs.nixlore.dev>
+References: <89629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89711#issuecomment-645821286
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629#issuecomment-645896823
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to have this merged you need to maintain this. (or find someone who does :P)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/197
