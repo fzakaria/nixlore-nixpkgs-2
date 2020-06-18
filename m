@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caster-soundboard: init at unstable-2019-9-28
-Date: Thu, 18 Jun 2020 00:31:17 +0000
-Message-ID: <89714.rc441904294@nixpkgs.nixlore.dev>
-In-Reply-To: <89714.rc441903574@nixpkgs.nixlore.dev>
-References: <89714@nixpkgs.nixlore.dev> <89714.rc441903574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
+Date: Thu, 18 Jun 2020 01:07:52 +0000
+Message-ID: <89572.c645707881@nixpkgs.nixlore.dev>
+In-Reply-To: <89572@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714#discussion_r441904294
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-645707881
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/caster-soundboard/default.nix b/pkgs/applications/audio/caster-soundboard/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    qtmultimedia
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gst-plugins-good
-> +    gst_all_1.gst-plugins-bad
-> +    gst_all_1.gst-plugins-ugly
-> +  ];
-
-Also `qtbase`
+@Ma27 sorry I've been crazy busy last week or so. I'm not sure when I'll find time to give this a careful review.
