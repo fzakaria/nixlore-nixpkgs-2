@@ -1,26 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: ntopng-2.0: 5 advisories [8.8]
-Date: Thu, 18 Jun 2020 12:41:05 +0000
-Message-ID: <90945@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: php-7.3.16: 1 advisory [5.3]
+Date: Thu, 18 Jun 2020 12:41:06 +0000
+Message-ID: <90921.c645991804@nixpkgs.nixlore.dev>
+In-Reply-To: <90921@nixpkgs.nixlore.dev>
+References: <90921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90921#issuecomment-645991804
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=ntopng&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ntopng+in%3Apath&type=Code)
-
-* [ ] [CVE-2017-5473](https://nvd.nist.gov/vuln/detail/CVE-2017-5473) CVSSv3=8.8 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-7458](https://nvd.nist.gov/vuln/detail/CVE-2017-7458) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-7459](https://nvd.nist.gov/vuln/detail/CVE-2017-7459) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2017-7416](https://nvd.nist.gov/vuln/detail/CVE-2017-7416) CVSSv3=6.1 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2015-8368](https://nvd.nist.gov/vuln/detail/CVE-2015-8368) (nixos-20.03, nixos-unstable)
-
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
-
-Cc @bjornfor
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/90945
+See also: #88380
