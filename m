@@ -1,53 +1,36 @@
-From: "cmacrae" <hi@cmacr.ae>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 3.2.0 -> 3.2.1
-Date: Thu, 18 Jun 2020 08:19:27 +0000
-Message-ID: <90717.patch.85399ad5756f@nixpkgs.nixlore.dev>
-In-Reply-To: <90717@nixpkgs.nixlore.dev>
-References: <90717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests/taskserver: fix gnutls invocation
+Date: Thu, 18 Jun 2020 08:20:29 +0000
+Message-ID: <90718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90717/commits/85399ad5756fb26984543dee5867f1926586be9b
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90718
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/yabai/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+test failed because gnutls-cli does not properly report connection
+errors any more, fixed by increasing the debug level for gnutls-cli
 
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 5d8c8f60aec6..448e6865e18b 100644
---- a/pkgs/os-specific/darwin/yabai/default.nix
-+++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchFromGitHub, Carbon, Cocoa, ScriptingBridge }:
-+{ stdenv, fetchFromGitHub, Carbon, Cocoa, ScriptingBridge, xxd }:
- 
- stdenv.mkDerivation rec {
-   pname = "yabai";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "koekeishiya";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1iq5p4k6klffglxfhmzc2jvlilwn0w97vb5v4b91spiyp39nqcfw";
-+    sha256 = "11rsi6z2z7ynfqs1xq3bvf187k5xnwm0d45a8ai9hrqdsf3f1j19";
-   };
- 
--  buildInputs = [ Carbon Cocoa ScriptingBridge ];
-+  buildInputs = [ Carbon Cocoa ScriptingBridge xxd ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/koekeishiya/yabai";
-     platforms = platforms.darwin;
--    maintainers = [ maintainers.cmacrae maintainers.shardy ];
-+    maintainers = with maintainers; [ cmacrae shardy ];
-     license = licenses.mit;
-   };
- }
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/84507
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/90718
+base-commit: 28d2854b20e18d0eb883f320b6ba81d1fdf45b1a
