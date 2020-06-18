@@ -1,28 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: more no-op exp cleanup
-Date: Thu, 18 Jun 2020 00:07:40 +0000
-Message-ID: <90368.rc441898487@nixpkgs.nixlore.dev>
-In-Reply-To: <90368.rc441517389@nixpkgs.nixlore.dev>
-References: <90368@nixpkgs.nixlore.dev> <90368.rc441517389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: add screen backend
+Date: Thu, 18 Jun 2020 00:24:36 +0000
+Message-ID: <90430.c645695894@nixpkgs.nixlore.dev>
+In-Reply-To: <90430@nixpkgs.nixlore.dev>
+References: <90430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90368#discussion_r441898487
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430#issuecomment-645695894
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -112,16 +112,10 @@ buildPythonApplication rec {
-> [...]
-> -  '';
-> +  # Anki does not use setup.py
-> +  dontBuild = true;
->  
->    postPatch = ''
-> -    # Remove unused starter. We'll create our own, minimalistic,
-> -    # starter.
-> -    # rm anki/anki
+The missing dependency is part of the package [newt](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/newt/default.nix).
 
-It was commented out back in 2018 and we seem to have been fine without it, so I'd say so:
-https://github.com/NixOS/nixpkgs/commit/a30e30432da95d6eae8713b57ca5708d892a3263
+The package includes a python library (a single python file `snack.py`) that is not available in the package output.
+ 
+I'm not sure how to make this library available to `byobu-config`.
