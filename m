@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/buildbot-master: support reporters, migrate away from status
-Date: Thu, 18 Jun 2020 19:15:47 +0000
-Message-ID: <91043.c646256128@nixpkgs.nixlore.dev>
-In-Reply-To: <91043@nixpkgs.nixlore.dev>
-References: <91043@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: grafana-6.7.4: 2 advisories [8.2]
+Date: Thu, 18 Jun 2020 19:17:56 +0000
+Message-ID: <90813.c646257144@nixpkgs.nixlore.dev>
+In-Reply-To: <90813@nixpkgs.nixlore.dev>
+References: <90813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91043#issuecomment-646256128
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90813#issuecomment-646257144
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is good enough for me, i trust you :)
+CVE-2020-13379 was fixed in 6.7.4, see https://grafana.com/blog/2020/06/03/grafana-6.7.4-and-7.0.2-released-with-important-security-fix/.
