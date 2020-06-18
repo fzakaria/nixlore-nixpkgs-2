@@ -1,24 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
-Date: Thu, 18 Jun 2020 06:06:27 +0000
-Message-ID: <90706.rc441987550@nixpkgs.nixlore.dev>
-In-Reply-To: <90706.rc441974199@nixpkgs.nixlore.dev>
-References: <90706@nixpkgs.nixlore.dev> <90706.rc441974199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.14.9 -> 1.15.0
+Date: Thu, 18 Jun 2020 06:09:55 +0000
+Message-ID: <90711.r432966273@nixpkgs.nixlore.dev>
+In-Reply-To: <90711@nixpkgs.nixlore.dev>
+References: <90711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#discussion_r441987550
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90711#pullrequestreview-432966273
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libprom/default.nix b/pkgs/development/libraries/libprom/default.nix
-> @@ -0,0 +1,39 @@
-> +{ gccStdenv
-> +, fetchFromGitHub
-> +, cmake
-> +}:
-> +let
-> +  stdenv = gccStdenv;
+Approved.
 
-Understood. Maybe add a comment for that as well, then, please :)
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
