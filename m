@@ -1,27 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
-Date: Thu, 18 Jun 2020 17:04:37 +0000
-Message-ID: <91046.rc442375084@nixpkgs.nixlore.dev>
-In-Reply-To: <91046.rc442361019@nixpkgs.nixlore.dev>
-References: <91046@nixpkgs.nixlore.dev> <91046.rc442361019@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: trousers-0.3.14: 1 advisory [7.8]
+Date: Thu, 18 Jun 2020 17:07:15 +0000
+Message-ID: <91028.c646180803@nixpkgs.nixlore.dev>
+In-Reply-To: <91028@nixpkgs.nixlore.dev>
+References: <91028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#discussion_r442375084
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91028#issuecomment-646180803
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-> @@ -33,12 +29,14 @@ starting VDE switch for network 1
-> [...]
->   </para>
-> 
->   <para>
-> -  The machine state is kept across VM restarts in
-> -  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
-> +  If you can keep the VMs states by using the <command>--keep-vm-state</command> flag.
-> +<screen>
-> +<prompt>$ </prompt>./result/bin/nixos-run-vms/ --keep-vm-state
-
-:+1:
+I believe the problem is just in some RPM upgrade scripts (which we obviously don't use): https://bugzilla.suse.com/show_bug.cgi?id=1157651
