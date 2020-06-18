@@ -1,15 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 4.3.1 -> 4.3.4
-Date: Thu, 18 Jun 2020 16:53:53 +0000
-Message-ID: <90709.c646168549@nixpkgs.nixlore.dev>
-In-Reply-To: <90709@nixpkgs.nixlore.dev>
-References: <90709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add cargo-c and a C-API for rav1e
+Date: Thu, 18 Jun 2020 16:54:08 +0000
+Message-ID: <91050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90709#issuecomment-646168549
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91050
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping maintainers @mogorman @makefu
+###### Motivation for this change
+
+After #90541 this should make it possible to enable AV1 encoding support via librav1e in FFmpeg.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91050
+base-commit: 5b3eac040b090f756885bb95733aca0ce98a3c80
