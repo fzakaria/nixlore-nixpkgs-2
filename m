@@ -1,32 +1,16 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-12_x: 12.18.0 -> 12.18.1
-Date: Thu, 18 Jun 2020 13:14:00 +0000
-Message-ID: <91014.patch.bb7b4cdfcb60@nixpkgs.nixlore.dev>
-In-Reply-To: <91014@nixpkgs.nixlore.dev>
-References: <91014@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: sympa-6.2.54: 2 advisories [7.8]
+Date: Thu, 18 Jun 2020 13:16:37 +0000
+Message-ID: <90995.c646010281@nixpkgs.nixlore.dev>
+In-Reply-To: <90995@nixpkgs.nixlore.dev>
+References: <90995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91014/commits/bb7b4cdfcb60d547d010114beb626311777cc3da
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90995#issuecomment-646010281
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v12.18.1
----
- pkgs/development/web/nodejs/v12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-index c28657c3bb1d..214292afbbe1 100644
---- a/pkgs/development/web/nodejs/v12.nix
-+++ b/pkgs/development/web/nodejs/v12.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "12.18.0";
--    sha256 = "0gxi0cxkiylxr4spm3vg6n9w3x82770xaazhax8pydkqlcv8cs6l";
-+    version = "12.18.1";
-+    sha256 = "0yjwd8yilm85wkginvhhchcikjsl8g3l3qagbg0l2y1hg8f0anfa";
-   }
+* CVE-2020-10936 fixed in #89801 (was probably a false positive since we don't have any setuid wrappers)
+* CVE-2018-1000671 appears to be [fixed in 6.2.38](https://github.com/sympa-community/sympa/pull/411/commits/03314a9baf7f7903283253829877afd0ae50e325) and therefore should not affect us
