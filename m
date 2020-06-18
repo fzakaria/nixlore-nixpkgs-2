@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: hiredis-0.14.0: 1 advisory [7.5]
-Date: Thu, 18 Jun 2020 12:03:21 +0000
-Message-ID: <90880.c645971883@nixpkgs.nixlore.dev>
-In-Reply-To: <90880@nixpkgs.nixlore.dev>
-References: <90880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] haskellPackages.geojson: unmark as broken
+Date: Thu, 18 Jun 2020 12:11:34 +0000
+Message-ID: <90677.c645976941@nixpkgs.nixlore.dev>
+In-Reply-To: <90677@nixpkgs.nixlore.dev>
+References: <90677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90880#issuecomment-645971883
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90677#issuecomment-645976941
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #90823
+@worldofpeace @Profpatsch I see your points here, especially the one about Hydra resource usage.
+
+Still I want to emphasize that by fixing the problem on my side (e.g. by `markUnbroken` in my own repo), it becomes less likely for me to contribute upstream. As a low volume contributor I'm often in the situation where I ask myself wether it's worth it to create a completely different patch when the problem is already fixed on my side.
