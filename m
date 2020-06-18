@@ -1,44 +1,55 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] yubikey-personalization: support json_c-0.14
-Date: Thu, 18 Jun 2020 12:21:20 +0000
-Message-ID: <90883.patch.9aadc464af0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] zmap: support json_c-0.14
+Date: Thu, 18 Jun 2020 12:21:21 +0000
+Message-ID: <90883.patch.b39c3a1a1772@nixpkgs.nixlore.dev>
 In-Reply-To: <90883@nixpkgs.nixlore.dev>
 References: <90883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883/commits/9aadc464af0ad768275265ad3d196d410e90f3e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883/commits/b39c3a1a1772e2f40057de9f158fa08bc009b596
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-personalization/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/tools/security/zmap/cmake-json-0.14-fix.patch | 13 +++++++++++++
+ pkgs/tools/security/zmap/default.nix               |  5 +++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
 
-diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
-index 5ef828762f64..69e3d5886537 100644
---- a/pkgs/tools/misc/yubikey-personalization/default.nix
-+++ b/pkgs/tools/misc/yubikey-personalization/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, libusb1, libyubikey, json_c }:
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, libusb1, libyubikey, json_c }:
- 
- stdenv.mkDerivation rec {
-   pname = "yubikey-personalization";
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "14wvlwqnwj0gllkpvfqiy8ns938bwvjsz8x1hmymmx32m074vj0f";
+diff --git a/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch b/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
+new file mode 100644
+index 000000000000..1c132948af6a
+--- /dev/null
++++ b/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 8bd825f..694d9b2 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -72,6 +72,8 @@ if(WITH_JSON)
++     endif()
++ 
++     add_definitions("-DJSON")
+++    # JSON_CFLAGS is a list, i.e. semicolon-separated, convert it to space-separated
+++    string(REPLACE ";" " " JSON_CFLAGS "${JSON_CFLAGS}")
++     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${JSON_CFLAGS}")
++ endif()
++ 
+diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
+index ef36b21641bc..e2350b67c7d7 100644
+--- a/pkgs/tools/security/zmap/default.nix
++++ b/pkgs/tools/security/zmap/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0yaahaiawkjk020hvsb8pndbrk8k10wxkfba1irp12a4sj6rywcs";
    };
  
 +  patches = [
-+    # remove after updating to next release
-+    (fetchpatch {
-+      name = "json-c-0.14-support.patch";
-+      url = "https://github.com/Yubico/yubikey-personalization/commit/0aa2e2cae2e1777863993a10c809bb50f4cde7f8.patch";
-+      sha256 = "1wnigf3hbq59i15kgxpq3pwrl1drpbj134x81mmv9xm1r44cjva8";
-+    })
++    # fix build with json-c 0.14 https://github.com/zmap/zmap/pull/609
++    ./cmake-json-0.14-fix.patch
 +  ];
 +
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libusb1 libyubikey json_c ];
+   cmakeFlags = [ "-DRESPECT_INSTALL_PREFIX_CONFIG=ON" ];
+   dontUseCmakeBuildDir = true;
  
