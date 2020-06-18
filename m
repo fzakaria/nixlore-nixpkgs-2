@@ -1,27 +1,24 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: libvirt-5.9.0: 5 advisories [8.1]
+Subject: Vulnerability roundup 85: libreoffice-6.3.5.2: 3 advisories [6.5]
 Date: Thu, 18 Jun 2020 12:03:12 +0000
-Message-ID: <90862@nixpkgs.nixlore.dev>
+Message-ID: <90863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90863
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libvirt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libvirt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libreoffice&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libreoffice+in%3Apath&type=Code)
 
-* [x] [CVE-2017-1000256](https://nvd.nist.gov/vuln/detail/CVE-2017-1000256) CVSSv3=8.1 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-10703](https://nvd.nist.gov/vuln/detail/CVE-2020-10703) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-12430](https://nvd.nist.gov/vuln/detail/CVE-2020-12430) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-20485](https://nvd.nist.gov/vuln/detail/CVE-2019-20485) CVSSv3=5.7 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2019-3886](https://nvd.nist.gov/vuln/detail/CVE-2019-3886) CVSSv3=5.4 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-12803](https://nvd.nist.gov/vuln/detail/CVE-2020-12803) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2020-12801](https://nvd.nist.gov/vuln/detail/CVE-2020-12801) CVSSv3=5.3 (nixos-unstable)
+* [ ] [CVE-2020-12802](https://nvd.nist.gov/vuln/detail/CVE-2020-12802) CVSSv3=5.3 (nixos-unstable)
 
-Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
 
-Cc @fpletz
-Cc @globin
+Cc @7c6f434c
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90862
+GitHub: https://github.com/NixOS/nixpkgs/issues/90863
