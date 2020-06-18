@@ -1,20 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 85: fuse-3.9.2: 1 advisory [6.5]
+Subject: Vulnerability roundup 85: emacs-25.3: 1 advisory [5.5]
 Date: Thu, 18 Jun 2020 11:50:47 +0000
-Message-ID: <90790@nixpkgs.nixlore.dev>
+Message-ID: <90791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90791
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=fuse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=fuse+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=emacs&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=emacs+in%3Apath&type=Code)
 
-* [x] [CVE-2019-14860](https://nvd.nist.gov/vuln/detail/CVE-2019-14860) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2017-1000383](https://nvd.nist.gov/vuln/detail/CVE-2017-1000383) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
 
-Scanned versions: nixos-unstable: 22c98819ccd. May contain false positives.
+Scanned versions: nixos-20.03: a84b797b28e; nixos-unstable: 22c98819ccd. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/90790
+GitHub: https://github.com/NixOS/nixpkgs/issues/90791
