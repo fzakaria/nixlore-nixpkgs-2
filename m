@@ -1,42 +1,36 @@
 From: "puzzlewolf" <mail@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sequoia: 0.16.0 -> 0.17.0
-Date: Thu, 18 Jun 2020 17:53:18 +0000
-Message-ID: <91056.patch.a8c4758e0577@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sequoia: exclude tests for 'sequoia-store'
+Date: Thu, 18 Jun 2020 17:53:19 +0000
+Message-ID: <91056.patch.3e90c5c59fd6@nixpkgs.nixlore.dev>
 In-Reply-To: <91056@nixpkgs.nixlore.dev>
 References: <91056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91056/commits/a8c4758e0577e4b55605d7c7fcba9406f1afcfb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91056/commits/3e90c5c59fd6bb3892ae53ae6bbfd3c3da8d1981
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests for 'sequoia-store' often error with 'Too many open filehandles'
+on ofBorg and Hydra. Exclude them until a better solution
+can be found.
 ---
- pkgs/tools/security/sequoia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/sequoia/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index e6081fbf472d..1eb941e852e8 100644
+index 1eb941e852e8..0700988adbde 100644
 --- a/pkgs/tools/security/sequoia/default.nix
 +++ b/pkgs/tools/security/sequoia/default.nix
-@@ -9,16 +9,16 @@ assert pythonSupport -> pythonPackages != null;
+@@ -56,6 +56,10 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia";
--  version = "0.16.0";
-+  version = "0.17.0";
+   LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
  
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0iwzi2ylrwz56s77cd4vcf89ig6ipy4w6kp2pfwqvd2d00x54dhk";
-+    sha256 = "1rf9q67qmjfkgy6r3mz1h9ibfmc04r4j8nzacqv2l75x4mwvf6xb";
-   };
- 
--  cargoSha256 = "0jsmvs6hr9mhapz3a74wpfgkjkq3w10014j3z30bm659mxqrknha";
-+  cargoSha256 = "074bbr7dfk8cqdarrjy4sm37f5jmv2l5gwwh3zcmy2wrfg7vi1h6";
- 
-   nativeBuildInputs = [
-     pkgconfig
++  # Please check if this is still needed when updating.
++  # Exlude tests for sequoia-store, they often error with 'Too many open files' Hydra.
++  CARGO_TEST_ARGS = " --all --exclude sequoia-store";
++
+   postPatch = ''
+     # otherwise, the check fails because we delete the `.git` in the unpack phase
+     substituteInPlace openpgp-ffi/Makefile \
