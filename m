@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.1.507 -> 1.10.1.547
-Date: Fri, 19 Jun 2020 18:17:00 +0000
-Message-ID: <90720.merged.1592590620@nixpkgs.nixlore.dev>
-In-Reply-To: <90720@nixpkgs.nixlore.dev>
-References: <90720@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: mpg321-0.3.2: 1 advisory [5.5]
+Date: Fri, 19 Jun 2020 18:58:58 +0000
+Message-ID: <90912.c646817836@nixpkgs.nixlore.dev>
+In-Reply-To: <90912@nixpkgs.nixlore.dev>
+References: <90912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90720
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90912#issuecomment-646817836
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad6c43fb333161779a5c3a2bf88e0adb727785a5.
+I believe the mpg321 package in release-20.03 and master are unaffected by this since it is already patched with Debian's `handle_illegal_bitrate_value.patch` which should resolve the issue, see https://security-tracker.debian.org/tracker/CVE-2019-14247.
