@@ -1,64 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python3Packages.segments: init at 2.1.3
-Date: Fri, 19 Jun 2020 07:41:49 +0000
-Message-ID: <91083.patch.9977067a9aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] speech_tools: use full version number
+Date: Fri, 19 Jun 2020 07:41:50 +0000
+Message-ID: <91083.patch.da13b6bfa399@nixpkgs.nixlore.dev>
 In-Reply-To: <91083@nixpkgs.nixlore.dev>
 References: <91083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/9977067a9abaa8e462c97a4826127b20c99c4a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/da13b6bfa399c235a8f25c1a0bec0e38ffed57bc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/segments/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/segments/default.nix
+ pkgs/development/libraries/speech-tools/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/segments/default.nix b/pkgs/development/python-modules/segments/default.nix
-new file mode 100644
-index 000000000000..e99235ff1239
---- /dev/null
-+++ b/pkgs/development/python-modules/segments/default.nix
-@@ -0,0 +1,25 @@
-+{ fetchPypi, buildPythonPackage, python3Packages, lib, isPy3k }:
-+
-+buildPythonPackage rec {
-+  pname = "segments";
-+  version = "2.1.3";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1bw5621aihgfz83623a22ihzs053m1m5wq5ivxa40i16i1gq897v";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    regex
-+    csvw
-+    clldutils
-+  ];
-+
-+  meta = with lib; {
-+    description = "Unicode Standard tokenization routines and orthography profile segmentation";
-+    homepage = "https://github.com/cldf/segments";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a13f62fc93a..fbd793f152fa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5788,6 +5788,8 @@ in {
+diff --git a/pkgs/development/libraries/speech-tools/default.nix b/pkgs/development/libraries/speech-tools/default.nix
+index 771ad033ed91..5ea0ec9f8aa7 100644
+--- a/pkgs/development/libraries/speech-tools/default.nix
++++ b/pkgs/development/libraries/speech-tools/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, alsaLib, ncurses }:
  
-   seabreeze = callPackage ../development/python-modules/seabreeze { };
+ stdenv.mkDerivation rec {
+-  name = "speech_tools-${version}.0";
+-  version = "2.5";
++  pname = "speech_tools";
++  # also update festival
++  version = "2.5.0";
  
-+  segments = callPackage ../development/python-modules/segments { };
-+
-   selenium = callPackage ../development/python-modules/selenium { };
+   src = fetchurl {
+-    url = "http://www.festvox.org/packed/festival/${version}/${name}-release.tar.gz";
++    url = "http://www.festvox.org/packed/festival/${stdenv.lib.versions.majorMinor version}/speech_tools-${version}-release.tar.gz";
+     sha256 = "1k2xh13miyv48gh06rgsq2vj25xwj7z6vwq9ilsn8i7ig3nrgzg4";
+   };
  
-   serpy = callPackage ../development/python-modules/serpy { };
