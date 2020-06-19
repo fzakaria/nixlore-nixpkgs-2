@@ -1,55 +1,44 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coredns: 1.6.9 -> 1.7.0
-Date: Fri, 19 Jun 2020 13:03:48 +0000
-Message-ID: <91101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coredns: 1.6.9 -> 1.7.0
+Date: Fri, 19 Jun 2020 13:03:49 +0000
+Message-ID: <91101.patch.6b9c728ef90f@nixpkgs.nixlore.dev>
+In-Reply-To: <91101@nixpkgs.nixlore.dev>
+References: <91101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101/commits/6b9c728ef90f24c9a03b759274246cbff0caf71c
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of CoreDNS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Built and tested on NixOS:
-```
-[matt@servnerr-3:~/src/nixpkgs]$ nix-build -A coredns                                                                                                                                                              
-these derivations will be built:                                                                         
-  /nix/store/6ffyv6xppzv3r28rg6qgnigv8y5sj2b8-coredns-1.7.0.drv                                                                                                                                                    
-building '/nix/store/6ffyv6xppzv3r28rg6qgnigv8y5sj2b8-coredns-1.7.0.drv'...                              
-unpacking sources                                                                                        
-unpacking source archive /nix/store/cyrz9xwapbydl1iih0p9wb6f7lyfvkqm-source 
-...
-shrinking RPATHs of ELF executables and libraries in /nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0
-shrinking /nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0/bin/coredns
-strip is /nix/store/bh3r88sv8wckwmfyhjxbqmxcha0hrm8h-binutils-2.31.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0/bin
-patching script interpreter paths in /nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0
-checking for references to /build/ in /nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0...
-/nix/store/dwrbgxy17b0nh3l4qk5lc7dz9a93r960-coredns-1.7.0
-
-[matt@servnerr-3:~/src/nixpkgs]$ ./result/bin/coredns -version
-CoreDNS-1.7.0
-linux/amd64, go1.14.4,
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91101
-base-commit: c87f619edd88c8f88134aaa821f1da73794b766f
+ pkgs/servers/dns/coredns/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+index 598f5bedc2bf..47b6c61dd39a 100644
+--- a/pkgs/servers/dns/coredns/default.nix
++++ b/pkgs/servers/dns/coredns/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "coredns";
+-  version = "1.6.9";
++  version = "1.7.0";
+ 
+   goPackagePath = "github.com/coredns/coredns";
+ 
+@@ -10,10 +10,10 @@ buildGoModule rec {
+     owner = "coredns";
+     repo = "coredns";
+     rev = "v${version}";
+-    sha256 = "18c02ss0sxxg8lkhdmyaac2x5alfxsizf6jqhck8bqkf6hiyv5hc";
++    sha256 = "1wayfr26gwgdl0sfrvskb4hkxfmxfy7idbrpw3z4r05fkr2886xj";
+   };
+ 
+-  vendorSha256 = "0ykhqsz4a7bkkxcg7w23jl3qs36law1f8l1b5r3i26qlamibqxl7";
++  vendorSha256 = "17znl3vkg73hnrfl697rw201nsd5sijgalnbkljk1b4m0a01zik1";
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://coredns.io";
