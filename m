@@ -1,27 +1,33 @@
-From: "snglth" <snglth@users.noreply.github.com>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utahfs: init at 1.0
-Date: Fri, 19 Jun 2020 15:51:03 +0000
-Message-ID: <91060.rc442917326@nixpkgs.nixlore.dev>
-In-Reply-To: <91060.rc442835308@nixpkgs.nixlore.dev>
-References: <91060@nixpkgs.nixlore.dev> <91060.rc442835308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rockbox-utility: 1.4.0 -> 1.4.1
+Date: Fri, 19 Jun 2020 15:52:43 +0000
+Message-ID: <91104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91060#discussion_r442917326
-X-GitHub-Login: snglth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91104
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/utahfs/default.nix b/pkgs/applications/networking/utahfs/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  goDeps = ./deps.nix;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/cloudflare/utahfs";
-> +    description =
-> +      "Encrypted storage system that provides a user-friendly FUSE drive backed by cloud storage";
-> +    license = licenses.bsd3;
-> +    maintainers = [ maintainers.snglth ];
+###### Motivation for this change
 
-It's really pointless if there is only one maintainer or whatever to be put into expression's lexical scope, IMHO.
+New release of rockbox-utility.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91104
+base-commit: a7d1e4004408cf23012de521328058072e11969f
