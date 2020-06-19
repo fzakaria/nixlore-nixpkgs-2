@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2020-03 -> 2020-06
-Date: Fri, 19 Jun 2020 18:46:11 +0000
-Message-ID: <91113.closed.1592592371@nixpkgs.nixlore.dev>
-In-Reply-To: <91113@nixpkgs.nixlore.dev>
-References: <91113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: 1.6.9 -> 1.7.0
+Date: Fri, 19 Jun 2020 18:54:53 +0000
+Message-ID: <91101.c646816330@nixpkgs.nixlore.dev>
+In-Reply-To: <91101@nixpkgs.nixlore.dev>
+References: <91101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91113
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101#issuecomment-646816330
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+/marvin opt-in
