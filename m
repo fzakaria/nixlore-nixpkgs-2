@@ -1,15 +1,17 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
-Date: Fri, 19 Jun 2020 09:22:31 +0000
-Message-ID: <91084.c646532528@nixpkgs.nixlore.dev>
-In-Reply-To: <91084@nixpkgs.nixlore.dev>
-References: <91084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fix python3.pkgs.eye3d/python3.pkgs.python-engineio
+Date: Fri, 19 Jun 2020 09:22:55 +0000
+Message-ID: <91087.r433927802@nixpkgs.nixlore.dev>
+In-Reply-To: <91087@nixpkgs.nixlore.dev>
+References: <91087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-646532528
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087#pullrequestreview-433927802
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there aren't really any user-facing changes are there? Which means there is no documentation that needs to be updated, unless there is documentation with implementation details.
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
