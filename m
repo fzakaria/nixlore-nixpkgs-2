@@ -1,27 +1,21 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "silviogutierrez" <silviogutierrez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add vend support to go-modules
-Date: Fri, 19 Jun 2020 00:29:19 +0000
-Message-ID: <89453.rc442570021@nixpkgs.nixlore.dev>
-In-Reply-To: <89453.rc439187089@nixpkgs.nixlore.dev>
-References: <89453@nixpkgs.nixlore.dev> <89453.rc439187089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Fri, 19 Jun 2020 02:39:13 +0000
+Message-ID: <89493.rc442600583@nixpkgs.nixlore.dev>
+In-Reply-To: <89493.rc442536058@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev> <89493.rc442536058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r442570021
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#discussion_r442600583
+X-GitHub-Login: silviogutierrez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = "vend";
-> +    rev = "49899829b1e4bcd22ee3ba2d12bc76863196cb03";
-> +    sha256 = "1c597wcc6avzpavad3m2dj5vzvqbwrrpb6z7wgff8dc341xr62cj";
-> +  };
+> diff --git a/pkgs/tools/networking/wait-for-it/default.nix b/pkgs/tools/networking/wait-for-it/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, lib, fetchFromGitHub }:
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/c00w/vend";
-> +    description = "A utility which vendors go code including c dependencies.";
+> +stdenv.mkDerivation rec {
 
-Done
+Thanks. Done. I guess I'm just wondering how did *you* originally find out about stdenvNoCC? Even with no docs. Would love to myself be able to contribute and let the next person just know this.
