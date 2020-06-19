@@ -1,57 +1,32 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python38Packages.boto3 broken due to miss-match of botocore version
-Date: Fri, 19 Jun 2020 07:30:34 +0000
-Message-ID: <91081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.apsw: 3.30.1-r1 -> 3.32.2-r1
+Date: Fri, 19 Jun 2020 07:32:20 +0000
+Message-ID: <91082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91081
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91082
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Currently the package `python38Packages.boto3` does not build. I believe this was due to the boto3 package being updated without the botocore package being updated to 1.16.23
+###### Motivation for this change
+Bump apsw to the latest version. Fixes its build error currently in master, allowing for packages that require it like `calibre` to build.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-build -A python38Packages.boto3
+###### Things done
 
-**Expected behavior**
-Package builds without issues.
-
-**Additional context**
-```
-/build/boto3-1.13.23/dist /build/boto3-1.13.23
-Processing ./boto3-1.13.23-py2.py3-none-any.whl
-Requirement already satisfied: jmespath<1.0.0,>=0.7.1 in /nix/store/0vk0gk32sfflvqkk02idsd1lv72j4vik-python3.8-jmespath-0.9.5/lib/python3.8/site-packages (from boto3==1.13.23) (0.9.5)
-Requirement already satisfied: s3transfer<0.4.0,>=0.3.0 in /nix/store/f055iykbyb45vgbrh177fm5ga4l32901-python3.8-s3transfer-0.3.3/lib/python3.8/site-packages (from boto3==1.13.23) (0.3.3)
-ERROR: Could not find a version that satisfies the requirement botocore<1.17.0,>=1.16.23 (from boto3==1.13.23) (from versions: none)
-ERROR: No matching distribution found for botocore<1.17.0,>=1.16.23 (from boto3==1.13.23)
-builder for '/nix/store/li6s8dl2sb90q2gwcz4vi63cgyzlyfn1-python3.8-boto3-1.13.23.drv' failed with exit code 1
-error: build of '/nix/store/li6s8dl2sb90q2gwcz4vi63cgyzlyfn1-python3.8-boto3-1.13.23.drv' failed
-```
-**Notify maintainers**
-@FRidh
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.2, NixOS, 20.09.20200615.22c9881 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20200521_00b562c`
- - channels(root): `"nixos-20.03.1950.48723f48ab9"`
- - channels(terje.larsen): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- python38Packages.boto3
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91081
+GitHub: https://github.com/NixOS/nixpkgs/pull/91082
+base-commit: 8e83855f5b4d4fa66dfce2ffe513d509a53c5fa8
