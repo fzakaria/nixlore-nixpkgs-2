@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: add checkPhase without --target which causes failing tests
-Date: Fri, 19 Jun 2020 20:01:41 +0000
-Message-ID: <90714.rc443021877@nixpkgs.nixlore.dev>
-In-Reply-To: <90714.patch.54bba2ee123c@nixpkgs.nixlore.dev>
-References: <90714@nixpkgs.nixlore.dev> <90714.patch.54bba2ee123c@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: jhead-3.03: 3 advisories [7.1]
+Date: Fri, 19 Jun 2020 20:06:57 +0000
+Message-ID: <90828.c646842137@nixpkgs.nixlore.dev>
+In-Reply-To: <90828@nixpkgs.nixlore.dev>
+References: <90828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90714#discussion_r443021877
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90828#issuecomment-646842137
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-> @@ -39,6 +39,13 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    '';
->  
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    echo "Running cargo test"
-> +    cargo test
-> +    runHook postCheck
-> +  '';
-
-It should be sufficient to use `checkType = "debug";`.
+CVE-2019-19035 should now be fixed in 20.03 (8b38149d616ca46cdd08d78316eea5eaa210043d) and unstable (7395b11cd4c2a16fa060e8b419113ca872d36c78). These commits _probably_ also fix CVE-2020-6625 but I haven't been able to confirm.
