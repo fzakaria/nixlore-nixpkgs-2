@@ -1,38 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.odoc:_1.5.0_=E2=86=92_1.5.1?=
-Date: Fri, 19 Jun 2020 08:36:48 +0000
-Message-ID: <91088.patch.85827f2e753a@nixpkgs.nixlore.dev>
-In-Reply-To: <91088@nixpkgs.nixlore.dev>
-References: <91088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
+Date: Fri, 19 Jun 2020 08:37:42 +0000
+Message-ID: <91084.rc442711603@nixpkgs.nixlore.dev>
+In-Reply-To: <91084.patch.fa8f2bf34f3f@nixpkgs.nixlore.dev>
+References: <91084@nixpkgs.nixlore.dev> <91084.patch.fa8f2bf34f3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91088/commits/85827f2e753a856c638a4afb09f52ba521d54fa6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#discussion_r442711603
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/odoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
+> @@ -0,0 +1,250 @@
+> [...]
+> +            tar.addfile(apply_filters(dir("/nix")))
+> +            tar.addfile(apply_filters(dir("/nix/store")))
+> +
+> +        for path in paths:
+> +            ti = tar.gettarinfo(os.path.join("/", path))
+> +            tar.addfile(apply_filters(append_root(ti)))
+> +
+> +            for root, dirs, files in os.walk(path, topdown=True):
 
-diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
-index 3e8ac82add4c..8dde7ba56ffb 100644
---- a/pkgs/development/ocaml-modules/odoc/default.nix
-+++ b/pkgs/development/ocaml-modules/odoc/default.nix
-@@ -4,13 +4,13 @@
- 
- buildDunePackage rec {
-   pname = "odoc";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml";
-     repo = pname;
-     rev = version;
--    sha256 = "14ilq2glcvda8mfhj27jqqwx3392q8ssp9bq9agz7k1k6ilp9dai";
-+    sha256 = "0z2nisg1vb5xlk41hqw8drvj90v52wli7zvnih6a844cg6xsvvj2";
-   };
- 
-   buildInputs = [ astring cmdliner cppo fpath result tyxml ];
+If `paths` were a list of [`pathlib.Path`](https://docs.python.org/3/library/pathlib.html) object, some of the path calculation and probing for whether it's a file, link etc. here should be a less cumbersome, shouldn't it?
