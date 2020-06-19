@@ -1,118 +1,90 @@
 From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/acme: Run postRun script as root
-Date: Fri, 19 Jun 2020 19:40:25 +0000
-Message-ID: <91121.patch.67a5d660cbba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/acme: Update docs, use assert more effectively
+Date: Fri, 19 Jun 2020 19:40:26 +0000
+Message-ID: <91121.patch.f57824c915e3@nixpkgs.nixlore.dev>
 In-Reply-To: <91121@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121/commits/67a5d660cbba42d4461cbc67296bb9e96fd9c74f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121/commits/f57824c915e350a488b109427351df2757424278
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/acme.nix | 24 +++++++++++++-----------
- nixos/tests/acme.nix            |  8 ++++++++
- 2 files changed, 21 insertions(+), 11 deletions(-)
+ nixos/doc/manual/release-notes/rl-2009.xml | 14 ++++++++++++++
+ nixos/modules/security/acme.xml            | 12 ++++++++++++
+ nixos/tests/acme.nix                       |  6 ++----
+ 3 files changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 51392f6ce885..e209c36cee45 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -168,7 +168,7 @@ let
-     selfsignService = {
-       description = "Generate self-signed certificate for ${cert}";
-       after = [ "acme-selfsigned-ca.service" "acme-fixperms.service" ];
--      wants = [ "acme-selfsigned-ca.service" "acme-fixperms.service" ];
-+      requires = [ "acme-selfsigned-ca.service" "acme-fixperms.service" ];
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 0b8651e8f426..a19d9bb00509 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -394,6 +394,20 @@ php.override {
  
-       path = with pkgs; [ minica ];
- 
-@@ -232,6 +232,15 @@ let
- 
-         # Only try loading the credentialsFile if the dns challenge is enabled
-         EnvironmentFile = mkIf useDns data.credentialsFile;
+      </para>
+    </listitem>
++   <listitem>
++    <para>
++     The ACME module has been overhauled for simplicity and maintainability.
++     Cert generation now implicitly uses the <literal>acme</literal>
++     user, and the <literal>security.acme.certs._name_.user</literal> option
++     has been removed. Instead, certificate access from other services is now
++     managed through group permissions. The module no longer runs lego
++     twice under certain conditions, and will correctly renew certificates if
++     their configuration is changed. Services which reload nginx and httpd after
++     certificate renewal are now properly configured too so you no longer have
++     to do this manually if you are using HTTPS enabled virtual hosts. A mechanism
++     for regenerating certs on demand has also been added and documented.
++    </para>
++   </listitem>
+    <listitem>
+      <para>
+       Gollum received a major update to version 5.x and you may have to change
+diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
+index 005eebd75c01..17e94bc12fb2 100644
+--- a/nixos/modules/security/acme.xml
++++ b/nixos/modules/security/acme.xml
+@@ -251,4 +251,16 @@ chmod 400 /var/lib/secrets/certs.secret
+    journalctl -fu acme-example.com.service</literal> and watching its log output.
+   </para>
+  </section>
++ <section xml:id="module-security-acme-regenerate">
++  <title>Regenerating certificates</title>
 +
-+        # Run as root (Prefixed with +)
-+        ExecStartPost = "+" + (pkgs.writeShellScript "acme-postrun" ''
-+          cd /var/lib/acme/${escapeShellArg cert}
-+          if [ -e renewed ]; then
-+            rm renewed
-+            ${data.postRun}
-+          fi
-+        '');
-       };
- 
-       # Working directory will be /tmp
-@@ -255,9 +264,8 @@ let
- 
-         # Copy all certs to the "real" certs directory
-         CERT='certificates/${keyName}.crt'
--        CERT_CHANGED=no
-         if [ -e "$CERT" ] && ! cmp -s "$CERT" out/fullchain.pem; then
--          CERT_CHANGED=yes
-+          touch out/renewed
-           echo Installing new certificate
-           cp -vp 'certificates/${keyName}.crt' out/fullchain.pem
-           cp -vp 'certificates/${keyName}.key' out/key.pem
-@@ -265,12 +273,6 @@ let
-           ln -sf fullchain.pem out/cert.pem
-           cat out/key.pem out/fullchain.pem > out/full.pem
-         fi
--
--        if [ "$CERT_CHANGED" = "yes" ]; then
--          cd out
--          set +euo pipefail
--          ${data.postRun}
--        fi
-       '';
-     };
-   };
-@@ -344,7 +346,7 @@ let
-         example = "cp full.pem backup.pem";
-         description = ''
-           Commands to run after new certificates go live. Note that
--          these commands run as the acme user and configured group.
-+          these commands run as the root user.
- 
-           Executed in the same directory with the new certificate.
-         '';
-@@ -648,7 +650,7 @@ in {
-       # Create some targets which can be depended on to be "active" after cert renewals
-       systemd.targets = mapAttrs' (cert: conf: nameValuePair "acme-finished-${cert}" {
-         wantedBy = [ "default.target" ];
--        wants = [ "acme-${cert}.service" "acme-selfsigned-${cert}.service" ];
-+        requires = [ "acme-${cert}.service" "acme-selfsigned-${cert}.service" ];
-         after = [ "acme-${cert}.service" "acme-selfsigned-${cert}.service" ];
-       }) certConfigs;
-     })
++  <para>
++   Should you need to regenerate a particular certificate in a hurry, such
++   as when a vulnerability is found in Let's Encrypt, there is now a convenient
++   mechanism for doing so. Running <literal>systemctl clean acme-example.com.service</literal>
++   will remove all certificate files for the given domain, allowing you to then
++   <literal>systemctl start acme-example.com.service</literal> to generate fresh
++   ones.
++  </para>
++ </section>
+ </chapter>
 diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 90ae06542c4c..223945907da9 100644
+index 223945907da9..1c83ad3c9d83 100644
 --- a/nixos/tests/acme.nix
 +++ b/nixos/tests/acme.nix
-@@ -79,8 +79,15 @@ in import ./make-test-python.nix ({ lib, ... }: {
+@@ -218,8 +218,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
  
-       # Cert config changes will not cause the nginx configuration to change.
-       # This tests that the reload service is correctly triggered.
-+      # It also tests that postRun is exec'd as root
-       specialisation.cert-change.configuration = { pkgs, ... }: {
-         security.acme.certs."a.example.test".keyType = "ec384";
-+        security.acme.certs."a.example.test".postRun = ''
-+          set -euo pipefail
-+          touch test
-+          chown root:root test
-+          echo testing > test
-+        '';
-       };
  
-       # Now adding an alias to ensure that the certs are updated
-@@ -283,6 +290,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
-           switch_to(webserver, "cert-change")
-           webserver.wait_for_unit("acme-finished-a.example.test.target")
-           check_connection_key_bits(client, "a.example.test", "384")
-+          webserver.succeed("grep testing /var/lib/acme/a.example.test/test")
+       def check_connection(node, domain, retries=3):
+-          if retries == 0:
+-              assert False
++          assert retries >= 0
  
-       with subtest("Can request certificate with HTTPS-01 when nginx startup is delayed"):
-           switch_to(webserver, "slow-startup")
+           result = node.succeed(
+               "openssl s_client -brief -verify 2 -CAfile /tmp/ca.crt"
+@@ -233,8 +232,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
+ 
+ 
+       def check_connection_key_bits(node, domain, bits, retries=3):
+-          if retries == 0:
+-              assert False
++          assert retries >= 0
+ 
+           result = node.succeed(
+               "openssl s_client -CAfile /tmp/ca.crt"
