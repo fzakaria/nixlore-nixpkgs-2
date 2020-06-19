@@ -1,16 +1,22 @@
-From: "janat08" <janat08@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rtl8818fu driver request
-Date: Fri, 19 Jun 2020 21:01:40 +0000
-Message-ID: <91124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcache-tools: Fix the cross compilation
+Date: Fri, 19 Jun 2020 21:14:36 +0000
+Message-ID: <91109.rc443046614@nixpkgs.nixlore.dev>
+In-Reply-To: <91109.rc443028134@nixpkgs.nixlore.dev>
+References: <91109@nixpkgs.nixlore.dev> <91109.rc443028134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91124
-X-GitHub-Login: janat08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91109#discussion_r443046614
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure where people get the source for them. Hopefully this will also support variety of arm64 architectures.
+> diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
+> @@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+>      sed -e "/INSTALL.*initramfs\/hook/d" \
+>          -e "/INSTALL.*initcpio\/install/d" \
+>          -e "/INSTALL.*dracut\/module-setup.sh/d" \
+> +        -e "s/pkg-config/${stdenv.cc.targetPrefix}pkg-config/" \
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91124
+Right, that worked too, thanks :)
