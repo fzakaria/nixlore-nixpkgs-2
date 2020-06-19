@@ -1,31 +1,35 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pwntools: 4.0.0b0 -> 4.1.0
-Date: Fri, 19 Jun 2020 12:07:56 +0000
-Message-ID: <91098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add arturcygan
+Date: Fri, 19 Jun 2020 12:07:57 +0000
+Message-ID: <91098.patch.44bce6f16cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <91098@nixpkgs.nixlore.dev>
+References: <91098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91098/commits/44bce6f16cd6ac3c497d316a8ceb345a072d67e0
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91098
-base-commit: 6580c59352f8c2cffcd64c5a78f5f3d0d920648f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 47ef2cc1f6ce..efedaafeef7a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -649,6 +649,12 @@
+     githubId = 3965744;
+     name = "Arthur Lee";
+   };
++  arturcygan = {
++    email = "arczicygan@gmail.com";
++    github = "arcz";
++    githubId = 4679721;
++    name = "Artur Cygan";
++  };
+   artuuge = {
+     email = "artuuge@gmail.com";
+     github = "artuuge";
