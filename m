@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] qemu: patch CVE-2020-1711
-Date: Fri, 19 Jun 2020 13:52:17 +0000
-Message-ID: <91093.c646648663@nixpkgs.nixlore.dev>
-In-Reply-To: <91093@nixpkgs.nixlore.dev>
-References: <91093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GCC cross compilation
+Date: Fri, 19 Jun 2020 14:12:32 +0000
+Message-ID: <91089.c646658597@nixpkgs.nixlore.dev>
+In-Reply-To: <91089@nixpkgs.nixlore.dev>
+References: <91089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91093#issuecomment-646648663
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91089#issuecomment-646658597
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong branch? Shouldn't this go to release-20.03?
+@angerman informs me this is mac -> linux cross compilation in particular.
