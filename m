@@ -1,15 +1,24 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coredns: 1.6.9 -> 1.7.0
-Date: Fri, 19 Jun 2020 18:54:53 +0000
-Message-ID: <91101.c646816330@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2020 18:54:54 +0000
+Message-ID: <91101.c646816338@nixpkgs.nixlore.dev>
 In-Reply-To: <91101@nixpkgs.nixlore.dev>
 References: <91101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101#issuecomment-646816330
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101#issuecomment-646816338
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. The stages are
+
+- `needs_review`, if the author considers this PR ready
+- `needs_work` if the PR in its current form is not ready yet. Maybe the reviewer requested changes, there is an ongoing discussion or you are waiting for upstream feedback.
+- `needs_merge` can be set by reviewers who do not have merge permission but *would merge this PR if they could*.
+
+Anybody can switch the current status with a comment of the form `/status <new_status_here>`.
+
+Feedback and contributions to this bot are [appreciated](https://github.com/timokau/marvin-mk2).
