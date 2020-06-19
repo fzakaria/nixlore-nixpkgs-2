@@ -1,15 +1,28 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcache-tools doesn't cross-compile
-Date: Fri, 19 Jun 2020 17:18:49 +0000
-Message-ID: <90726.c646766927@nixpkgs.nixlore.dev>
-In-Reply-To: <90726@nixpkgs.nixlore.dev>
-References: <90726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.1.507 -> 1.10.1.547
+Date: Fri, 19 Jun 2020 18:16:49 +0000
+Message-ID: <90720.r434264357@nixpkgs.nixlore.dev>
+In-Reply-To: <90720@nixpkgs.nixlore.dev>
+References: <90720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90726#issuecomment-646766927
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90720#pullrequestreview-434264357
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just opened #91109 which fixes the cross compilation. Not sure if it's the most elegant way to fix it though.
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 90720` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- clojure
+
+- lumo
+
+Tested Clojure through the REPL, seems to work as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
