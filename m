@@ -1,76 +1,85 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monero: 0.15.0.1 -> 0.16.0.0
-Date: Fri, 19 Jun 2020 00:57:00 +0000
-Message-ID: <91076.patch.0a29dda8f884@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monero-gui: 0.15.0.4 -> 0.16.0.0
+Date: Fri, 19 Jun 2020 00:57:01 +0000
+Message-ID: <91076.patch.7587e079449e@nixpkgs.nixlore.dev>
 In-Reply-To: <91076@nixpkgs.nixlore.dev>
 References: <91076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91076/commits/0a29dda8f884fc8e3e2c7ddbcf6c11a54a975273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91076/commits/7587e079449ea04761c4a196c28b5e977a30942d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a31103196e6c572412524db7b4bbfec7ee025e9a)
+(cherry picked from commit 7c041738c8c12cf1823682073e5cde8f14e8505c)
 ---
- pkgs/applications/blockchains/monero/default.nix | 9 +++++----
- pkgs/top-level/all-packages.nix                  | 1 +
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ .../blockchains/monero-gui/default.nix             | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix                    |  2 +-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
-index c942197006c4..c53344b33c97 100644
---- a/pkgs/applications/blockchains/monero/default.nix
-+++ b/pkgs/applications/blockchains/monero/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub
- , cmake, pkgconfig
--, boost, miniupnpc, openssl, unbound, cppzmq
-+, boost, miniupnpc, openssl, unbound
- , zeromq, pcsclite, readline, libsodium, hidapi
- , pythonProtobuf, randomx, rapidjson, libusb
- , CoreData, IOKit, PCSC
-@@ -10,13 +10,13 @@ assert stdenv.isDarwin -> IOKit != null;
+diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
+index 980e20d04b75..58ac14fb1fa7 100644
+--- a/pkgs/applications/blockchains/monero-gui/default.nix
++++ b/pkgs/applications/blockchains/monero-gui/default.nix
+@@ -4,7 +4,7 @@
+ , qtmultimedia, qtxmlpatterns
+ , qtquickcontrols, qtquickcontrols2
+ , monero, unbound, readline, boost, libunwind
+-, libsodium, pcsclite, zeromq, cppzmq
++, libsodium, pcsclite, zeromq, libgcrypt, libgpgerror
+ , hidapi, libusb, protobuf, randomx
+ }:
+ 
+@@ -12,13 +12,13 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "monero";
--  version = "0.15.0.1";
+   pname = "monero-gui";
+-  version = "0.15.0.4";
 +  version = "0.16.0.0";
  
    src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    sha256 = "0sypa235lf2bbib4b71xpaw39h9304slgsvnsz8wmy9fq1zx009m";
-+    sha256 = "0x74h5z0nxxxip97ibc854pqmrgd8r4d6w62m424f66i8gbzfskh";
-     fetchSubmodules = true;
+     owner  = "monero-project";
+     repo   = "monero-gui";
+     rev    = "v${version}";
+-    sha256 = "12m5fgnxkr11q2arx1m5ccpxqm5ljcvm6l547dwqn297zs5jim4z";
++    sha256 = "06vdrsj5y9k0zn32hspyxc7sw1kkyrvi3chzkdbnxk9jvyj8k4ld";
    };
  
-@@ -24,13 +24,14 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
+@@ -27,9 +27,9 @@ stdenv.mkDerivation rec {
+     qtbase qtdeclarative qtgraphicaleffects
+     qtmultimedia qtquickcontrols qtquickcontrols2
+     qtxmlpatterns
+-    monero unbound readline
++    monero unbound readline libgcrypt libgpgerror
+     boost libunwind libsodium pcsclite zeromq
+-    cppzmq hidapi libusb protobuf randomx
++    hidapi libusb protobuf randomx
+   ];
  
-   buildInputs = [
-     boost miniupnpc openssl unbound
--    cppzmq zeromq pcsclite readline
-+    zeromq pcsclite readline
-     libsodium hidapi randomx rapidjson
-     pythonProtobuf libusb
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
+   NIX_CFLAGS_COMPILE = [ "-Wno-error=format-security" ];
+@@ -52,6 +52,10 @@ stdenv.mkDerivation rec {
+   preBuild = ''
+     sed -i s#/opt/monero-wallet-gui##g Makefile
+     make -C src/zxcvbn-c
++
++    # use nixpkgs monero sources
++    rmdir monero
++    ln -s "${monero.src}" monero
+   '';
  
-   cmakeFlags = [
-     "-DCMAKE_BUILD_TYPE=Release"
-+    "-DUSE_DEVICE_TREZOR=ON"
-     "-DBUILD_GUI_DEPS=ON"
-     "-DReadline_ROOT_DIR=${readline.dev}"
-   ] ++ stdenv.lib.optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
+   desktopItem = makeDesktopItem {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8af372e35768..adf93b725561 100644
+index adf93b725561..b98376cf4f59 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22779,6 +22779,7 @@ in
+@@ -22784,7 +22784,7 @@ in
+   };
  
-   monero = callPackage ../applications/blockchains/monero {
-     inherit (darwin.apple_sdk.frameworks) CoreData IOKit PCSC;
+   monero-gui = libsForQt5.callPackage ../applications/blockchains/monero-gui {
+-    boost = boost16x;
 +    boost = boost17x;
-     pythonProtobuf = python3Packages.protobuf.override { protobuf = protobuf3_10; };
+     protobuf = protobuf3_10;
    };
  
