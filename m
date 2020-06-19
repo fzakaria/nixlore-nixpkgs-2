@@ -1,22 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcache-tools: Fix the cross compilation
-Date: Fri, 19 Jun 2020 21:14:36 +0000
-Message-ID: <91109.rc443046614@nixpkgs.nixlore.dev>
-In-Reply-To: <91109.rc443028134@nixpkgs.nixlore.dev>
-References: <91109@nixpkgs.nixlore.dev> <91109.rc443028134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.11.6 -> 1.12.0
+Date: Fri, 19 Jun 2020 21:16:57 +0000
+Message-ID: <91069.c646863537@nixpkgs.nixlore.dev>
+In-Reply-To: <91069@nixpkgs.nixlore.dev>
+References: <91069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91109#discussion_r443046614
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91069#issuecomment-646863537
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
-> @@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
->      sed -e "/INSTALL.*initramfs\/hook/d" \
->          -e "/INSTALL.*initcpio\/install/d" \
->          -e "/INSTALL.*dracut\/module-setup.sh/d" \
-> +        -e "s/pkg-config/${stdenv.cc.targetPrefix}pkg-config/" \
-
-Right, that worked too, thanks :)
+@Ma27  SGTM.
