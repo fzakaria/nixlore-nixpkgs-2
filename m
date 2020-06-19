@@ -1,32 +1,37 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlite: 3.32.2 -> 3.32.3
-Date: Fri, 19 Jun 2020 17:44:15 +0000
-Message-ID: <91112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlite: 3.32.2 -> 3.32.3
+Date: Fri, 19 Jun 2020 17:44:16 +0000
+Message-ID: <91112.patch.5693ae4ba98c@nixpkgs.nixlore.dev>
+In-Reply-To: <91112@nixpkgs.nixlore.dev>
+References: <91112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91112/commits/5693ae4ba98cfa7b9729597938b3b93f487c2c84
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release of sqlite, also updates sqlite-analyzer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91112
-base-commit: 1ce06d244855a032598ba7a2daecc5b4600cb587
+ pkgs/development/libraries/sqlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 35d3d062ab78..cd0042e722a6 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -10,12 +10,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite";
+-  version = "3.32.2";
++  version = "3.32.3";
+ 
+   # NB! Make sure to update analyzer.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "1130bcd70s2vlsq0d638pb5qrw9kwqvjswnp2dfypghx9hjz3gid";
++    sha256 = "0rlbaq177gcgk5dswd3akbhv2nvvzljrbhgy18hklbhw7h90f5d3";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
