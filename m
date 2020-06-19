@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: exim-4.93.0.4: 1 advisory [7.8]
-Date: Fri, 19 Jun 2020 13:41:40 +0000
-Message-ID: <90774.c646642971@nixpkgs.nixlore.dev>
-In-Reply-To: <90774@nixpkgs.nixlore.dev>
-References: <90774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] json-c: 0.13.1 -> 0.14
+Date: Fri, 19 Jun 2020 13:57:56 +0000
+Message-ID: <90883.c646651370@nixpkgs.nixlore.dev>
+In-Reply-To: <90883@nixpkgs.nixlore.dev>
+References: <90883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90774#issuecomment-646642971
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883#issuecomment-646651370
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to only affect OpenSUSE and their default config. Since we're not one of those distros that ship a complicated default config with exim, we actually specify **4** lines of config in the module, I'm quite sure we're not affected by this.
+Only cryptsetup remains on 0.13.1 now. Unfortunately the upstream commits do not apply cleanly to our version. Looking at the [difficulties Fedora had](https://bugzilla.redhat.com/show_bug.cgi?id=1824878) I'd suggest waiting for cryptsetup update to 2.3.3 (#91017) which is compatible with json-c-0.14.
