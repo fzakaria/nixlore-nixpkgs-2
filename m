@@ -1,59 +1,33 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] Add docs for dockerTools.streamLayeredImage
-Date: Fri, 19 Jun 2020 07:45:54 +0000
-Message-ID: <91084.patch.c9e6a02c8229@nixpkgs.nixlore.dev>
-In-Reply-To: <91084@nixpkgs.nixlore.dev>
-References: <91084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix docker tools nix symlinks
+Date: Fri, 19 Jun 2020 08:11:58 +0000
+Message-ID: <91085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084/commits/c9e6a02c822936b2d9156151031f40d6c2e5435d
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91085
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/images/dockertools.xml | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/doc/builders/images/dockertools.xml b/doc/builders/images/dockertools.xml
-index e7f37fdaaf00..126698d0a9ed 100644
---- a/doc/builders/images/dockertools.xml
-+++ b/doc/builders/images/dockertools.xml
-@@ -166,7 +166,7 @@ hello        latest   de2bf4786de6   About a minute ago   25.2MB
-   <title>buildLayeredImage</title>
- 
-   <para>
--   Create a Docker image with many of the store paths being on their own layer to improve sharing between images.
-+   Create a Docker image with many of the store paths being on their own layer to improve sharing between images. The image is realized into the Nix store as a gzipped tarball. Depending on the intended usage, many users might prefer to use <function>streamLayeredImage</function> instead, which this function uses internally.
-   </para>
- 
-   <variablelist>
-@@ -327,6 +327,27 @@ pkgs.dockerTools.buildLayeredImage {
-   </section>
-  </section>
- 
-+ <section xml:id="ssec-pkgs-dockerTools-streamLayeredImage">
-+  <title>streamLayeredImage</title>
-+
-+  <para>
-+   Builds a script which, when run, will stream an uncompressed tarball of a Docker image to stdout. The arguments to this function are as for <function>buildLayeredImage</function>. This method of constructing an image does not realize the image into the Nix store, so it saves on IO and disk/cache space, particularly with large images.
-+  </para>
-+
-+  <para>
-+    The image produced by running the output script can be piped directly into <command>docker load</command>, to load it into the local docker daemon:
-+    <screen><![CDATA[
-+$(nix-build) | docker load
-+    ]]></screen>
-+  </para>
-+  <para>
-+    Alternatively, the image be piped via <command>gzip</command> into <command>skopeo</command>, e.g. to copy it into a registry:
-+    <screen><![CDATA[
-+$(nix-build) | gzip --fast | skopeo copy docker-archive:/dev/stdin docker://some_docker_registry/myimage:tag
-+    ]]></screen>
-+  </para>
-+ </section>
-+
-  <section xml:id="ssec-pkgs-dockerTools-fetchFromRegistry">
-   <title>pullImage</title>
- 
+`tar` transforms were breaking the symlink targets in the `nix` package when packaged as a layered image.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91085
+base-commit: a1b8192dbf9e12d5aa086606d0393f8a14142f38
