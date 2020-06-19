@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-crypto*:_0.7.0_=E2=86=92_0?= =?utf-8?q?.8.0?=
-Date: Fri, 19 Jun 2020 19:49:56 +0000
-Message-ID: <91106.c646836139@nixpkgs.nixlore.dev>
-In-Reply-To: <91106@nixpkgs.nixlore.dev>
-References: <91106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jhead: 3.03 -> 3.04
+Date: Fri, 19 Jun 2020 20:02:40 +0000
+Message-ID: <91120.c646840729@nixpkgs.nixlore.dev>
+In-Reply-To: <91120@nixpkgs.nixlore.dev>
+References: <91120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91106#issuecomment-646836139
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91120#issuecomment-646840729
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  ocamlPackages.mirage-crypto-rng-mirage jackline
+Rebased to master in 7395b11cd4c2a16fa060e8b419113ca872d36c78.
