@@ -1,37 +1,33 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqitch-pg: 1.0.0 -> 1.1.0
-Date: Fri, 19 Jun 2020 10:10:06 +0000
-Message-ID: <91094.patch.3fb0b9148c56@nixpkgs.nixlore.dev>
-In-Reply-To: <91094@nixpkgs.nixlore.dev>
-References: <91094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: 3.2.0 -> 3.3.0
+Date: Fri, 19 Jun 2020 10:15:25 +0000
+Message-ID: <91095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91094/commits/3fb0b9148c566557b75cdab2741ef59ca6e2d9c4
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91095
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e212da337696..cfc2d91950a0 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -585,11 +585,11 @@ let
-   };
- 
-   AppSqitch = buildPerlModule {
--    version = "1.0.0";
-+    version = "1.1.0";
-     pname = "App-Sqitch";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.0.0.tar.gz";
--      sha256 = "f46466c1e9ad8bbabf6844fed4f6e534ea475731de61b775ad7c331db1ca9c5c";
-+      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.1.0.tar.gz";
-+      sha256 = "1ayiwg9kh3w0nbacbcln7h944z94vq5vnnd5diz86033bpbnq57f";
-     };
-     buildInputs = [ CaptureTiny TestDeep TestDir TestException TestFile TestFileContents TestMockModule TestNoWarnings TestWarn ];
-     propagatedBuildInputs = [ Clone ConfigGitLike DBI DateTime EncodeLocale HashMerge IOPager IPCRun3 IPCSystemSimple ListMoreUtils PathClass PerlIOutf8_strict StringFormatter StringShellQuote TemplateTiny Throwable TypeTiny URIdb libintl_perl ];
+[Bazel 3.3.0 release](https://blog.bazel.build/2020/06/17/bazel-3-3.html)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91095
+base-commit: 06469493de41e1cdb8bdd4b8f1e563d1e8dfd0aa
