@@ -1,15 +1,18 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/zfs-replication:_expected_"=C3=A2lz4c=C3=A2"_command_?= =?utf-8?q?missing?=
-Date: Fri, 19 Jun 2020 20:21:47 +0000
-Message-ID: <91122.c646846870@nixpkgs.nixlore.dev>
-In-Reply-To: <91122@nixpkgs.nixlore.dev>
-References: <91122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackbox-exporter: 0.16.0 -> 0.17.0
+Date: Fri, 19 Jun 2020 20:22:01 +0000
+Message-ID: <91115.c646846935@nixpkgs.nixlore.dev>
+In-Reply-To: <91115@nixpkgs.nixlore.dev>
+References: <91115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91122#issuecomment-646846870
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91115#issuecomment-646846935
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance this looks like the remote host doesn't have lz4 in its path when root logs in.  Can you confirm this by starting an SSH session to that host as root and doing a whereis lz4?
+Result of `nixpkgs-review pr 91115` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- prometheus-blackbox-exporter
