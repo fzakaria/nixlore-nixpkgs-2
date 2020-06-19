@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud19: init at 19.0.0
-Date: Fri, 19 Jun 2020 20:26:33 +0000
-Message-ID: <89427.c646848345@nixpkgs.nixlore.dev>
-In-Reply-To: <89427@nixpkgs.nixlore.dev>
-References: <89427@nixpkgs.nixlore.dev>
+Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
+Date: Fri, 19 Jun 2020 21:33:44 +0000
+Message-ID: <89528.c646868370@nixpkgs.nixlore.dev>
+In-Reply-To: <89528@nixpkgs.nixlore.dev>
+References: <89528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89427#issuecomment-646848345
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-646868370
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master to resolve the merge-conflict. Anything else tbd or is this mergeable now?
+@jsravn could you open a new issue with some more details, like logs etc.?
