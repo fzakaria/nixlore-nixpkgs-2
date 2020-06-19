@@ -1,64 +1,72 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] neomutt: 20200501 -> 20200619
-Date: Fri, 19 Jun 2020 17:25:48 +0000
-Message-ID: <91110.patch.499d18849f33@nixpkgs.nixlore.dev>
-In-Reply-To: <91110@nixpkgs.nixlore.dev>
-References: <91110@nixpkgs.nixlore.dev>
+Subject: check-meta.nix fails on Darwin
+Date: Fri, 19 Jun 2020 17:43:16 +0000
+Message-ID: <91111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91110/commits/499d18849f334ba5ded1ccffc9345c7d3d0a3c40
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91111
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neomutt/neomutt/releases/tag/20200619
----
- .../networking/mailreaders/neomutt/default.nix      | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index 340d4cb3939f..a03f559af8a4 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -5,14 +5,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "20200501";
-+  version = "20200619";
-   pname = "neomutt";
- 
-   src = fetchFromGitHub {
-     owner  = "neomutt";
-     repo   = "neomutt";
-     rev    = version;
--    sha256 = "1xrs2bagrcg489zp7g39l3rrpgz8n1ji9cbr21wrnasfbhqcsmnx";
-+    sha256 = "0dhdpd0wdk5bam0q7cvjy4f451ai0mapmyrar7r7m5dnn6lcwvfv";
-   };
- 
-   buildInputs = [
-@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
-       --replace /etc/mime.types ${mailcap}/etc/mime.types
-   '';
- 
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   configureFlags = [
-     "--enable-autocrypt"
-     "--gpgme"
-@@ -77,9 +81,10 @@ stdenv.mkDerivation rec {
-     cp -r ${fetchFromGitHub {
-       owner = "neomutt";
-       repo = "neomutt-test-files";
--      rev = "1ee274e9ae1330fb901eb7b8275b3079d7869222";
--      sha256 = "0dhilz4rr7616jh8jcvh50a3rr09in43nsv72mm6f3vfklcqincp";
-+      rev = "8629adab700a75c54e8e28bf05ad092503a98f75";
-+      sha256 = "1ci04nqkab9mh60zzm66sd6mhsr6lya8wp92njpbvafc86vvwdlr";
-     }} $(pwd)/test-files
-+    chmod -R +w test-files
-     (cd test-files && ./setup.sh)
- 
-     export NEOMUTT_TEST_DIR=$(pwd)/test-files
+nox init fails with error assertion (stdenv).isLinux failed.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install package nox
+2. Run `nox init`
+**Expected behavior**
+Sucessful completion of the command
+
+**Additional context**
+```
+nox init
+Warning: could not find a version indicator for /Users/lclaude/.nix-defexpr/channels_root
+Refreshing cache
+error: while evaluating 'assertValidity' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:252:20, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:299:18:
+while evaluating 'checkValidity' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:233:19, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:253:18:
+while evaluating anonymous function at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:41:56, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:236:13:
+while evaluating 'toList' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/lists.nix:283:12, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/stdenv/generic/check-meta.nix:42:71:
+while evaluating the attribute 'meta.license' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/os-specific/linux/bcc/default.nix:71:5:
+while evaluating the attribute 'linux' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:17169:3:
+while evaluating the attribute 'kernel' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:16991:12:
+while evaluating the attribute 'linux_5_4' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:16936:3:
+while evaluating 'callPackageWith' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:117:35, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:16936:15:
+while evaluating 'makeOverridable' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:67:24, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:121:8:
+while evaluating anonymous function at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/os-specific/linux/kernel/linux-5.4.nix:1:1, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:69:16:
+while evaluating 'buildLinux' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:17286:16, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/os-specific/linux/kernel/linux-5.4.nix:5:1:
+while evaluating 'callPackageWith' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:117:35, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/top-level/all-packages.nix:17286:23:
+while evaluating 'makeOverridable' at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:67:24, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:121:8:
+while evaluating anonymous function at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/lib/customisation.nix:69:16:
+assertion (stdenv).isLinux failed at /nix/store/3gd43sghpavkyvclwm9mz5bp7qz48f52-nixpkgs-20.09pre229671.9d0c3ffe678/nixpkgs/pkgs/os-specific/linux/kernel/generic.nix:56:1
+Error: An error occured while running nix (displayed above). Maybe the nixpkgs eval is broken.
+
+```
+**Notify maintainers**
+
+**Metadata**
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.5.0, macOS 10.15.5`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(lclaude): `"nixpkgs-20.09pre229671.9d0c3ffe678"`
+ - nixpkgs: `/Users/lclaude/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  nox
+# a list of nixos modules affected by the problem
+module:
+  stdenv/generic/check-meta.nix
+  os-specific/linux/kernel/generic.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91111
