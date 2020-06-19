@@ -1,21 +1,19 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] Unbreak zconfig and zodb
-Date: Fri, 19 Jun 2020 13:08:10 +0000
-Message-ID: <91099.c646626304@nixpkgs.nixlore.dev>
-In-Reply-To: <91099@nixpkgs.nixlore.dev>
-References: <91099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.18.1 -> 2.19.1
+Date: Fri, 19 Jun 2020 13:13:57 +0000
+Message-ID: <91100.r434066682@nixpkgs.nixlore.dev>
+In-Reply-To: <91100@nixpkgs.nixlore.dev>
+References: <91100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91099#issuecomment-646626304
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91100#pullrequestreview-434066682
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -A pythonPackages.zodb
-error: manuel-1.10.1 not supported for interpreter python2.7
-(use '--show-trace' to show detailed location information)
-```
+Approved.
 
-Okay, so I guess I should explicitly disable `zodb` too?
+LGTM
+
+Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
