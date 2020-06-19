@@ -1,19 +1,15 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.19.3.2852-219a9974e -> 1.19.4.2935-79e214ead
-Date: Fri, 19 Jun 2020 13:26:24 +0000
-Message-ID: <90656.r434075576@nixpkgs.nixlore.dev>
-In-Reply-To: <90656@nixpkgs.nixlore.dev>
-References: <90656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] json-c: 0.13.1 -> 0.14
+Date: Fri, 19 Jun 2020 13:29:38 +0000
+Message-ID: <90883.c646636405@nixpkgs.nixlore.dev>
+In-Reply-To: <90883@nixpkgs.nixlore.dev>
+References: <90883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90656#pullrequestreview-434075576
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883#issuecomment-646636405
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Nice, thanks for the clue. Looks like it's a bug in the upstream CMakefile.txt, opened a PR: zmap/zmap#609.
