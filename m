@@ -1,63 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] pythonPackages.torchfile: init at 0.1.0
-Date: Fri, 19 Jun 2020 07:41:53 +0000
-Message-ID: <91083.patch.b714a1b189e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] tensorboardX: init at 2.0
+Date: Fri, 19 Jun 2020 07:41:54 +0000
+Message-ID: <91083.patch.b2650d0d9c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <91083@nixpkgs.nixlore.dev>
 References: <91083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/b714a1b189e60ef210136107788c47e946c4113f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/b2650d0d9c7a6594f394c1d0aff50bb342282264
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchfile/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchfile/default.nix
+ .../python-modules/tensorboardx/default.nix   | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tensorboardx/default.nix
 
-diff --git a/pkgs/development/python-modules/torchfile/default.nix b/pkgs/development/python-modules/torchfile/default.nix
+diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
 new file mode 100644
-index 000000000000..352e129ea986
+index 000000000000..8d1eca158414
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchfile/default.nix
-@@ -0,0 +1,24 @@
-+{ fetchFromGitHub, buildPythonPackage, python3Packages, lib }:
++++ b/pkgs/development/python-modules/tensorboardx/default.nix
+@@ -0,0 +1,50 @@
++{ lib, pkgs
++, buildPythonPackage
++, fetchFromGitHub
++, crc32c
++, matplotlib
++, numpy
++, protobuf
++, pytest
++, pytorch
++, boto3
++, moto
++, visdom
++, wget
++}:
 +
 +buildPythonPackage rec {
-+  pname = "torchfile";
-+  version = "0.1.0";
++  pname = "tensorboardX";
++  version = "2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "bshillingford";
-+    repo = "python-${pname}";
-+    rev = version;
-+    sha256 = "0ffajg536jhm772k0kcm3m721rq6j6ldxfjz0hmad0x85dhcr7v2";
++    owner = "lanpa";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0qqalq0fhbx0wnd8wdwhyhkkv2brvj9qbk3373vk3wjxbribf5c7";
 +  };
 +
-+  checkInputs = with python3Packages; [
++  propagatedBuildInputs = [
++    crc32c
++    matplotlib
 +    numpy
++    protobuf
 +  ];
 +
-+  meta = with lib; {
-+    description = "Deserialize Lua torch-serialized objects from Python";
-+    homepage = "https://github.com/bshillingford/python-torchfile";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ hexa ];
++  checkInputs = [
++    pytest
++    pytorch
++    boto3
++    moto
++    visdom
++    wget
++  ];
++
++  doCheck = false;
++
++  meta = {
++    description = "tensorboard for pytorch (and chainer, mxnet, numpy, ...)";
++    homepage = "https://tensorboardx.readthedocs.io";
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c5547a7a4ee..fd689982a8b4 100644
+index fd689982a8b4..6c852e39bdb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6790,6 +6790,8 @@ in {
+@@ -6952,6 +6952,8 @@ in {
  
-   pypeg2 = callPackage ../development/python-modules/pypeg2 { };
+   tensorflow-tensorboard_2 = callPackage ../development/python-modules/tensorflow-tensorboard/2 { };
  
-+  torchfile = callPackage ../development/python-modules/torchfile { };
++  tensorboardx = callPackage ../development/python-modules/tensorboardx { };
 +
-   torchvision = callPackage ../development/python-modules/torchvision { };
+   tensorflow-bin = self.tensorflow-bin_1;
  
-   jenkinsapi = callPackage ../development/python-modules/jenkinsapi { };
+   tensorflow-bin_1 = callPackage ../development/python-modules/tensorflow/1/bin.nix {
