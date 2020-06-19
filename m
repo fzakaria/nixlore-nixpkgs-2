@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-exporters: expose tests in exporter definitions
-Date: Fri, 19 Jun 2020 20:10:27 +0000
-Message-ID: <90729.merged.1592597427@nixpkgs.nixlore.dev>
-In-Reply-To: <90729@nixpkgs.nixlore.dev>
-References: <90729@nixpkgs.nixlore.dev>
+Subject: Re: libgpg-error fails to cross-compile
+Date: Fri, 19 Jun 2020 20:17:34 +0000
+Message-ID: <91016.c646845538@nixpkgs.nixlore.dev>
+In-Reply-To: <91016@nixpkgs.nixlore.dev>
+References: <91016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90729
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91016#issuecomment-646845538
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649b039a4e4b22356d728bf9c399586a740d24bc.
+```
+683004d092e6c4b5dc68d40684e8ecf65c87c1fc is the first bad commit
+commit 683004d092e6c4b5dc68d40684e8ecf65c87c1fc
+Author: zowoq <59103226+zowoq@users.noreply.github.com>
+Date:   Sun May 31 00:29:33 2020 +1000
+
+    libgpgerror: 1.36 -> 1.38
+```
+bisect confirms that the problem did happen at a recent version update
