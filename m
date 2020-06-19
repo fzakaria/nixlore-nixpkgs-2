@@ -1,37 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3.pkgs.astral: add missing freezegun
-Date: Fri, 19 Jun 2020 08:15:55 +0000
-Message-ID: <91087.patch.407897c65a10@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3.pkgs.asynctest: disable tests on python3.8
+Date: Fri, 19 Jun 2020 08:15:56 +0000
+Message-ID: <91087.patch.25b91c2059b0@nixpkgs.nixlore.dev>
 In-Reply-To: <91087@nixpkgs.nixlore.dev>
 References: <91087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087/commits/407897c65a1010ddacab8df5d531ed0db0c3cb1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087/commits/25b91c2059b04268e70c5d73aac661f85bef48f6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astral/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asynctest/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/astral/default.nix b/pkgs/development/python-modules/astral/default.nix
-index 13c9932a1283..6c4afec6352e 100644
---- a/pkgs/development/python-modules/astral/default.nix
-+++ b/pkgs/development/python-modules/astral/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytz, requests, pytest }:
-+{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytz, requests, pytest, freezegun }:
+diff --git a/pkgs/development/python-modules/asynctest/default.nix b/pkgs/development/python-modules/asynctest/default.nix
+index d08f4137ba45..d36328d7225b 100644
+--- a/pkgs/development/python-modules/asynctest/default.nix
++++ b/pkgs/development/python-modules/asynctest/default.nix
+@@ -17,6 +17,9 @@ buildPythonPackage rec {
+       --replace "test_events_watched_outside_test_are_ignored" "xtest_events_watched_outside_test_are_ignored"
+   '';
  
- buildPythonPackage rec {
-   pname = "astral";
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-     sha256 = "e41d9967d5c48be421346552f0f4dedad43ff39a83574f5ff2ad32b6627b6fbe";
-   };
- 
--  propagatedBuildInputs = [ pytz requests ];
-+  propagatedBuildInputs = [ pytz requests freezegun ];
- 
-   checkInputs = [ pytest ];
++  # https://github.com/Martiusweb/asynctest/issues/132
++  doCheck = pythonOlder "3.8";
++
    checkPhase = ''
+     ${python.interpreter} -m unittest test
+   '';
