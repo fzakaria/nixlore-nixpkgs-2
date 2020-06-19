@@ -1,13 +1,13 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/acme: execute a single lego command
-Date: Fri, 19 Jun 2020 12:26:06 +0000
-Message-ID: <91042.rc442809990@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2020 12:28:20 +0000
+Message-ID: <91042.rc442811098@nixpkgs.nixlore.dev>
 In-Reply-To: <91042.rc442468949@nixpkgs.nixlore.dev>
 References: <91042@nixpkgs.nixlore.dev> <91042.rc442468949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#discussion_r442809990
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#discussion_r442811098
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +                        REQUESTED_DOMAINS="${requestedDomains}"
 > +                        EXISTING_DOMAINS="$(openssl x509 -text -in ${spath}/certificates/${keyName}.crt -noout | perl -l -0777 -ne '@names=/\bDNS:([^\s,]+)/g; print join(";", sort @names);')"
 
-What is best/recommended when applying these changes in this repo:
-
-- submit a new PR with a single clean commit
-- edit this same PR
+Edit the same pr, you can squash your commits and force push them.
