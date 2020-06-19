@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 19 Jun 2020 07:43:52 +0000
-Message-ID: <90447.c646491246@nixpkgs.nixlore.dev>
-In-Reply-To: <90447@nixpkgs.nixlore.dev>
-References: <90447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [20.03] golang backports
+Date: Fri, 19 Jun 2020 07:57:36 +0000
+Message-ID: <90217.r433878089@nixpkgs.nixlore.dev>
+In-Reply-To: <90217@nixpkgs.nixlore.dev>
+References: <90217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90447#issuecomment-646491246
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90217#pullrequestreview-433878089
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Half the packages are still building but there aren't any significant regressions I could see except for the expected Python 2 breakage.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
