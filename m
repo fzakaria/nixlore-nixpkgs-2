@@ -1,15 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: 5.1.0 -> 6.0.0
-Date: Fri, 19 Jun 2020 10:36:09 +0000
-Message-ID: <91063.merged.1592562969@nixpkgs.nixlore.dev>
-In-Reply-To: <91063@nixpkgs.nixlore.dev>
-References: <91063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fix python3.pkgs.eye3d/python3.pkgs.python-engineio
+Date: Fri, 19 Jun 2020 10:36:16 +0000
+Message-ID: <91087.c646565163@nixpkgs.nixlore.dev>
+In-Reply-To: <91087@nixpkgs.nixlore.dev>
+References: <91087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91063
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087#issuecomment-646565163
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09e64cf96baf7577effa343dcf12f33066235fbf.
+Still some broken packages but strictly better than before:
+
+```
+10 packages failed to build:
+ape home-assistant lexicon pantalaimon python38Packages.aioresponses python38Packages.sunpy python38Packages.zeep python38Packages.zha-quirks python38Packages.zigpy python38
+Packages.zigpy-deconz
+
+20 packages built:
+abcde appdaemon gdbgui gpodder python37Packages.astral python37Packages.eyeD3 python37Packages.flask-socketio python37Packages.hass-nabucasa python37Packages.pycognito pytho
+n37Packages.python-engineio python37Packages.python-socketio python38Packages.astral python38Packages.asynctest python38Packages.eyeD3 python38Packages.flask-socketio python
+38Packages.hass-nabucasa python38Packages.pycognito python38Packages.python-engineio python38Packages.python-socketio stig
+```
