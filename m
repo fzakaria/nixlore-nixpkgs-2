@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ksevelyar" <ksevelyar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving: 4.4.1 -> 4.5
-Date: Thu, 18 Jun 2020 21:30:03 +0000
-Message-ID: <90073.merged.1592515803@nixpkgs.nixlore.dev>
-In-Reply-To: <90073@nixpkgs.nixlore.dev>
-References: <90073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 19 Jun 2020 20:40:53 +0000
+Message-ID: <90058.c646852839@nixpkgs.nixlore.dev>
+In-Reply-To: <90058@nixpkgs.nixlore.dev>
+References: <90058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90073
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90058#issuecomment-646852839
+X-GitHub-Login: ksevelyar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b2d48ea0a97ad718414165a7a53bd627ed0c9e3.
+> Yes, as announced on Discourse we switched to Python 3.8 as default so there will be quite some regressions.
+
+Is it possible to override python to 3.7 globally? Both Cura and Octoprint broken now.
