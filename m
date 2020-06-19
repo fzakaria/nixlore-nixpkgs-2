@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.piqi:_0.6.14_=E2=86=92_0.6.15?=
-Date: Fri, 19 Jun 2020 08:06:07 +0000
-Message-ID: <90175.merged.1592553967@nixpkgs.nixlore.dev>
-In-Reply-To: <90175@nixpkgs.nixlore.dev>
-References: <90175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.17.2 -> 3.17.3
+Date: Fri, 19 Jun 2020 08:54:03 +0000
+Message-ID: <90503.merged.1592556843@nixpkgs.nixlore.dev>
+In-Reply-To: <90503@nixpkgs.nixlore.dev>
+References: <90503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90175
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90503
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b8192dbf9e12d5aa086606d0393f8a14142f38.
+Merged into staging as 97571118254adb18c692d11cbfd20a69abb66e8a.
