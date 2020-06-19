@@ -1,15 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sequoia: unbreak on darwin
-Date: Fri, 19 Jun 2020 12:13:53 +0000
-Message-ID: <91056.c646602922@nixpkgs.nixlore.dev>
-In-Reply-To: <91056@nixpkgs.nixlore.dev>
-References: <91056@nixpkgs.nixlore.dev>
+Subject: Re: nix 2.3.6 fails to build on darwin blocking nixpkgs-unstable
+Date: Fri, 19 Jun 2020 12:19:32 +0000
+Message-ID: <91091.c646605320@nixpkgs.nixlore.dev>
+In-Reply-To: <91091@nixpkgs.nixlore.dev>
+References: <91091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91056#issuecomment-646602922
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91091#issuecomment-646605320
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, there is no build attempt for darwin. Is there a way to make this work, or am I trying something I shouldn't?
+https://github.com/NixOS/nix/issues/3605
