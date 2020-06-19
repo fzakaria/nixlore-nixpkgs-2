@@ -1,117 +1,98 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] yq: 2.8.1 -> 2.10.0
-Date: Fri, 19 Jun 2020 07:41:58 +0000
-Message-ID: <91083.patch.6ad20ed2ddcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] tts: fix vocoder support
+Date: Fri, 19 Jun 2020 07:41:59 +0000
+Message-ID: <91083.patch.36e9d8e4c2f9@nixpkgs.nixlore.dev>
 In-Reply-To: <91083@nixpkgs.nixlore.dev>
 References: <91083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/6ad20ed2ddcb21930ef6ceb7e8367374ed92e55d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/36e9d8e4c2f9d9895bf4e88152bed10d2efb63b3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/yq/default.nix | 31 +++++++++++++++++++
- pkgs/development/tools/yq/default.nix         | 23 --------------
- pkgs/top-level/all-packages.nix               |  4 +--
- pkgs/top-level/python-packages.nix            |  2 ++
- 4 files changed, 34 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/yq/default.nix
- delete mode 100644 pkgs/development/tools/yq/default.nix
+ ...1-fix-pwgan-vocoder-with-pytorch-1.5.patch | 29 +++++++++++++++++++
+ .../python-modules/tts/default.nix            | 11 ++++++-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/tts/0001-fix-pwgan-vocoder-with-pytorch-1.5.patch
 
-diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
+diff --git a/pkgs/development/python-modules/tts/0001-fix-pwgan-vocoder-with-pytorch-1.5.patch b/pkgs/development/python-modules/tts/0001-fix-pwgan-vocoder-with-pytorch-1.5.patch
 new file mode 100644
-index 000000000000..a6fa4f2e3383
+index 000000000000..99c7f17d736e
 --- /dev/null
-+++ b/pkgs/development/python-modules/yq/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonApplication, fetchPypi
-+, pyyaml, xmltodict, jq
-+, argcomplete
-+}:
++++ b/pkgs/development/python-modules/tts/0001-fix-pwgan-vocoder-with-pytorch-1.5.patch
+@@ -0,0 +1,29 @@
++From 52fdb799f523ff9f87c44580ce6dd8ba23dfd0e7 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Sat, 13 Jun 2020 19:36:28 +0100
++Subject: [PATCH] fix pwgan vocoder with pytorch 1.5
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+buildPythonApplication rec {
-+  pname = "yq";
-+  version = "2.10.0";
++Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
++---
++ server/synthesizer.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+  propagatedBuildInputs = [
-+    argcomplete
-+    pyyaml
-+    xmltodict
-+    jq
-+  ];
++diff --git a/server/synthesizer.py b/server/synthesizer.py
++index 28cb393..2de64fa 100644
++--- a/server/synthesizer.py
+++++ b/server/synthesizer.py
++@@ -187,7 +187,7 @@ class Synthesizer(object):
++                 vocoder_input = torch.FloatTensor(postnet_output.T).unsqueeze(0)
++                 if self.use_cuda:
++                     vocoder_input.cuda()
++-                wav = self.pwgan.inference(vocoder_input, hop_size=self.ap.hop_length)
+++                wav = self.pwgan.inference(vocoder_input, hop_size=self.ap.hop_length).data.cpu().numpy()[0][0]
++             elif self.wavernn:
++                 vocoder_input = torch.FloatTensor(postnet_output.T).unsqueeze(0)
++                 if self.use_cuda:
++-- 
++2.26.2
 +
-+  # ValueError: underlying buffer has been detached
-+  doCheck = false;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ims5q3kfykbyxdfwc3lsrhbcnpgdl56p5rfhpp8vhzi503jrbxb";
-+  };
-+
-+  meta = with lib; {
-+    description = "Command-line YAML processor - jq wrapper for YAML documents.";
-+    homepage = "https://github.com/kislyuk/yq";
-+    license = [ licenses.asl20 ];
-+    maintainers = [ maintainers.womfoo ];
-+  };
-+}
-diff --git a/pkgs/development/tools/yq/default.nix b/pkgs/development/tools/yq/default.nix
-deleted file mode 100644
-index c15fad015990..000000000000
---- a/pkgs/development/tools/yq/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib, buildPythonApplication, fetchPypi, pyyaml, xmltodict, jq }:
--
--buildPythonApplication rec {
--  pname = "yq";
--  version = "2.8.1";
--
--  propagatedBuildInputs = [ pyyaml xmltodict jq ];
--
--  # ValueError: underlying buffer has been detached
--  doCheck = false;
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "042p3s011635rbjax9wvwjdrb1kyzw38a6qn59b0j0k7krz6rlr4";
--  };
--
--  meta = with lib; {
--    description = "Command-line YAML processor - jq wrapper for YAML documents.";
--    homepage = "https://github.com/kislyuk/yq";
--    license = [ licenses.asl20 ];
--    maintainers = [ maintainers.womfoo ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e2dd6ddabe1..2284f05c9894 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11191,9 +11191,7 @@ in
+diff --git a/pkgs/development/python-modules/tts/default.nix b/pkgs/development/python-modules/tts/default.nix
+index 9c85fa9a196d..a1746496dd15 100644
+--- a/pkgs/development/python-modules/tts/default.nix
++++ b/pkgs/development/python-modules/tts/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , phonemizer
+ , tensorboardx
+ , matplotlib
+@@ -13,7 +14,7 @@
+ , tqdm
+ , librosa
+ , unidecode
+-, fetchpatch
++, parallel-wavegan
+ }:
  
-   yodl = callPackage ../development/tools/misc/yodl { };
+ buildPythonPackage rec {
+@@ -38,6 +39,13 @@ buildPythonPackage rec {
+       url = "https://github.com/mozilla/TTS/commit/edf257a91363c4c58b6e1c9e1a9e7f3b0b37dd17.patch";
+       sha256 = "087hj13f9kf31i2nvwhkdx37y3qwgdxayzfpv0am5b3f5alsr6xb";
+     })
++    # allow to load vocoder from PYTHONPATH
++    # https://github.com/mozilla/TTS/pull/426
++    (fetchpatch {
++      url = "https://github.com/mozilla/TTS/commit/edf257a91363c4c58b6e1c9e1a9e7f3b0b37dd17.patch";
++      sha256 = "087hj13f9kf31i2nvwhkdx37y3qwgdxayzfpv0am5b3f5alsr6xb";
++    })
++    ./0001-fix-pwgan-vocoder-with-pytorch-1.5.patch
+   ];
  
--  yq = callPackage ../development/tools/yq {
--    inherit (python3Packages) buildPythonApplication fetchPypi pyyaml xmltodict;
--  };
-+  yq = python3.pkgs.toPythonApplication python3.pkgs.yq;
+   propagatedBuildInputs = [
+@@ -53,6 +61,7 @@ buildPythonPackage rec {
+     unidecode
+     phonemizer
+     tensorboardx
++    parallel-wavegan
+   ];
  
-   yq-go = callPackage ../development/tools/yq-go { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db4f771cb925..c16ce981785f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7126,6 +7126,8 @@ in {
- 
-   yarl = callPackage ../development/python-modules/yarl { };
- 
-+  yq = callPackage ../development/python-modules/yq { };
-+
-   solo-python = disabledIf (! pythonAtLeast "3.6") (callPackage ../development/python-modules/solo-python { });
- 
-   suseapi = callPackage ../development/python-modules/suseapi { };
+   preBuild = ''
