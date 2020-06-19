@@ -1,68 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python3Packages.clldutils: init at 3.5.1
-Date: Fri, 19 Jun 2020 07:41:48 +0000
-Message-ID: <91083.patch.8f1cd9ae068e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python3Packages.segments: init at 2.1.3
+Date: Fri, 19 Jun 2020 07:41:49 +0000
+Message-ID: <91083.patch.9977067a9aba@nixpkgs.nixlore.dev>
 In-Reply-To: <91083@nixpkgs.nixlore.dev>
 References: <91083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/8f1cd9ae068ec21085aec04be366e06edb04cfb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/9977067a9abaa8e462c97a4826127b20c99c4a1a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clldutils/default.nix      | 29 +++++++++++++++++++
+ .../python-modules/segments/default.nix       | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/clldutils/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/segments/default.nix
 
-diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
+diff --git a/pkgs/development/python-modules/segments/default.nix b/pkgs/development/python-modules/segments/default.nix
 new file mode 100644
-index 000000000000..a8699339c269
+index 000000000000..e99235ff1239
 --- /dev/null
-+++ b/pkgs/development/python-modules/clldutils/default.nix
-@@ -0,0 +1,29 @@
-+{ fetchFromGitHub, buildPythonPackage, python3Packages, lib, isPy3k }:
++++ b/pkgs/development/python-modules/segments/default.nix
+@@ -0,0 +1,25 @@
++{ fetchPypi, buildPythonPackage, python3Packages, lib, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "clldutils";
-+  version = "3.5.1";
++  pname = "segments";
++  version = "2.1.3";
 +  disabled = !isPy3k;
 +
-+  src = fetchFromGitHub {
-+    owner = "clld";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0sq4ii2faba8xgc88kc8mg0rlwnr8kfzsc49s1ki3nnqjdwzfnr6";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bw5621aihgfz83623a22ihzs053m1m5wq5ivxa40i16i1gq897v";
 +  };
 +
 +  propagatedBuildInputs = with python3Packages; [
-+    dateutil
-+    tabulate
-+    colorlog
-+    attrs
++    regex
 +    csvw
++    clldutils
 +  ];
 +
 +  meta = with lib; {
-+    description = "CSV on the Web";
-+    homepage = "https://github.com/cldf/csvw";
++    description = "Unicode Standard tokenization routines and orthography profile segmentation";
++    homepage = "https://github.com/cldf/segments";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9cacc352582..1a13f62fc93a 100644
+index 1a13f62fc93a..fbd793f152fa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -588,6 +588,8 @@ in {
+@@ -5788,6 +5788,8 @@ in {
  
-   clickclick = callPackage ../development/python-modules/clickclick { };
+   seabreeze = callPackage ../development/python-modules/seabreeze { };
  
-+  clldutils = callPackage ../development/python-modules/clldutils { };
++  segments = callPackage ../development/python-modules/segments { };
 +
-   clustershell = callPackage ../development/python-modules/clustershell { };
+   selenium = callPackage ../development/python-modules/selenium { };
  
-   cnvkit = callPackage ../development/python-modules/cnvkit { };
+   serpy = callPackage ../development/python-modules/serpy { };
