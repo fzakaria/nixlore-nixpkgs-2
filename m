@@ -1,19 +1,29 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
-Date: Fri, 19 Jun 2020 11:59:05 +0000
-Message-ID: <91046.c646596501@nixpkgs.nixlore.dev>
-In-Reply-To: <91046@nixpkgs.nixlore.dev>
-References: <91046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: execute a single lego command
+Date: Fri, 19 Jun 2020 12:26:06 +0000
+Message-ID: <91042.rc442809990@nixpkgs.nixlore.dev>
+In-Reply-To: <91042.rc442468949@nixpkgs.nixlore.dev>
+References: <91042@nixpkgs.nixlore.dev> <91042.rc442468949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-646596501
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#discussion_r442809990
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a fair point.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -332,11 +338,18 @@ in
+>                      ExecStart = pkgs.writeScript "acme-start" ''
+>                        #!${pkgs.runtimeShell} -e
+>                        test -L ${spath}/accounts -o -d ${spath}/accounts || ln -s ../accounts ${spath}/accounts
+> -                      ${pkgs.lego}/bin/lego ${renewOpts} || ${pkgs.lego}/bin/lego ${runOpts}
+> +                      LEGO_ARGS=(${runOpts})
+> +                      if [ -e ${spath}/certificates/${keyName}.crt ]; then
+> +                        REQUESTED_DOMAINS="${requestedDomains}"
+> +                        EXISTING_DOMAINS="$(openssl x509 -text -in ${spath}/certificates/${keyName}.crt -noout | perl -l -0777 -ne '@names=/\bDNS:([^\s,]+)/g; print join(";", sort @names);')"
 
-Just to be sure I understand what you're suggesting: you'd rather like
-to delete a potential VM state during the machine startup instead of
-cleaning that as soon as we shutdown the machine?
+What is best/recommended when applying these changes in this repo:
+
+- submit a new PR with a single clean commit
+- edit this same PR
