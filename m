@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgpg-error fails to cross-compile
-Date: Fri, 19 Jun 2020 11:11:30 +0000
-Message-ID: <91016.c646578650@nixpkgs.nixlore.dev>
-In-Reply-To: <91016@nixpkgs.nixlore.dev>
-References: <91016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
+Date: Fri, 19 Jun 2020 11:12:30 +0000
+Message-ID: <91046.c646579032@nixpkgs.nixlore.dev>
+In-Reply-To: <91046@nixpkgs.nixlore.dev>
+References: <91046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91016#issuecomment-646578650
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-646579032
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some fixes upstream since the release, trying them.
+One thing I do not like about the `keep` flag (with nix-build too) is that I need to make the choice before starting the VM. If I start a long running test I do not expect to fail and then it fails, I need to run it again.
+
+Not saying the current default is better, I was bitten by that too.
