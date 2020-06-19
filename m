@@ -1,15 +1,15 @@
-From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: 1.6.9 -> 1.7.0
-Date: Fri, 19 Jun 2020 20:38:49 +0000
-Message-ID: <91101.c646852228@nixpkgs.nixlore.dev>
-In-Reply-To: <91101@nixpkgs.nixlore.dev>
-References: <91101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackbox-exporter: 0.16.0 -> 0.17.0
+Date: Fri, 19 Jun 2020 20:47:58 +0000
+Message-ID: <91115.merged.1592599678@nixpkgs.nixlore.dev>
+In-Reply-To: <91115@nixpkgs.nixlore.dev>
+References: <91115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101#issuecomment-646852228
-X-GitHub-Login: DeltaEvo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91115
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merge
+Merged into master as a111712fe518d204c84845b38b6706e2477912e8.
