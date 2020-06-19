@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix 2.3.6 fails to build on darwin blocking nixpkgs-unstable
-Date: Fri, 19 Jun 2020 09:15:42 +0000
-Message-ID: <91091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fix python3.pkgs.eye3d/python3.pkgs.python-engineio
+Date: Fri, 19 Jun 2020 09:20:12 +0000
+Message-ID: <91087.c646531445@nixpkgs.nixlore.dev>
+In-Reply-To: <91087@nixpkgs.nixlore.dev>
+References: <91087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91091
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087#issuecomment-646531445
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Nix fails to build on darwin blocking nixpkgs-unstable.
-https://hydra.nixos.org/build/122542010
-
-**Notify maintainers**
-@NixOS/darwin-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91091
+@GrahamcOfBorg build python3.pkgs.eye3d python3.pkgs.python-engineio
