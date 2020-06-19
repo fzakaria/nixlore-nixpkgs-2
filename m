@@ -1,147 +1,106 @@
 From: "Utku Demir" <me@utdemir.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] Set mtime in even more places
-Date: Fri, 19 Jun 2020 07:45:44 +0000
-Message-ID: <91084.patch.a5a611cacbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] stream_layered_image.py: comments
+Date: Fri, 19 Jun 2020 07:45:45 +0000
+Message-ID: <91084.patch.4ab7baf6f61f@nixpkgs.nixlore.dev>
 In-Reply-To: <91084@nixpkgs.nixlore.dev>
 References: <91084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084/commits/a5a611cacbc11d267d394f2a7bde06c098ef65af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084/commits/4ab7baf6f61f2c89bbd4f3825546b48adcd031c4
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../docker/stream_layered_image.py            | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ .../docker/stream_layered_image.py            | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
 diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-index fd8c2428d918..f502e855e954 100644
+index f502e855e954..6687f49e1bc8 100644
 --- a/pkgs/build-support/docker/stream_layered_image.py
 +++ b/pkgs/build-support/docker/stream_layered_image.py
-@@ -12,7 +12,7 @@ from collections import namedtuple
- 
- 
- # Adds the given store paths to as a tar to the given writable stream.
--def archive_paths_to(obj, paths, created, add_nix, filter=None):
-+def archive_paths_to(obj, paths, mtime, add_nix, filter=None):
-     filter = filter if filter else lambda i: i
- 
-     # gettarinfo makes the paths relative, this makes them
-@@ -22,7 +22,7 @@ def archive_paths_to(obj, paths, created, add_nix, filter=None):
+@@ -1,3 +1,36 @@
++"""
++This script generates a Docker image from a set of store paths. Uses
++Docker Image Specification v1.2 as reference [1].
++
++It expects a JSON file with the following properties and writes the
++image as an uncompressed tarball to stdout:
++
++* "architecture", "config", "os", "created", "repo_tag" correspond to
++  the fields with the same name on the image spec [2].
++* "created" can be "now".
++* "created" is also used as mtime for files added to the image.
++* "store_layers" is a list of layers in ascending order, where each
++  layer is the list of store paths to include in that layer.
++
++The main challenge for this script to create the final image in a
++streaming fashion, without dumping any intermediate data to disk
++for performance.
++
++A docker image has each layer contents archived as separate tarballs,
++and they later all get enveloped into a single big tarball in a
++content addressed fashion. However, because how "tar" format works,
++we have to know about the name (which includes the checksum in our
++case) and the size of the tarball before we can start adding it to the
++outer tarball.  We achieve that by creating the layer tarballs twice;
++on the first iteration we calculate the file size and the checksum,
++and on the second one we actually stream the contents. 'add_layer_dir'
++function does all this.
++
++[1]: https://github.com/moby/moby/blob/master/image/spec/v1.2.md
++[2]: https://github.com/moby/moby/blob/4fb59c20a4fb54f944fe170d0ff1d00eb4a24d6f/image/spec/v1.2.md#image-json-field-descriptions
++"""  # noqa: E501
++
++
+ import io
+ import os
+ import re
+@@ -31,6 +64,9 @@ def archive_paths_to(obj, paths, mtime, add_nix, filter=None):
          return ti
  
-     def apply_filters(ti):
--        ti.mtime = int(created.timestamp())
-+        ti.mtime = mtime
-         return filter(ti)
- 
-     def dir(path):
-@@ -77,14 +77,14 @@ LayerInfo = namedtuple("LayerInfo", ["size", "checksum", "path", "paths"])
- 
- # Given a list of store paths 'paths', creates a layer add append it
- # to tarfile 'tar'. Returns some a 'LayerInfo' for the layer.
--def add_layer_dir(tar, paths, created, add_nix=True, filter=None):
-+def add_layer_dir(tar, paths, mtime, add_nix=True, filter=None):
+     with tarfile.open(fileobj=obj, mode="w|") as tar:
++        # To be consistent with the docker utilities, we need to have
++        # these directories first when building layer tarballs. But
++        # we don't need them on the customisation layer.
+         if add_nix:
+             tar.addfile(apply_filters(dir("/nix")))
+             tar.addfile(apply_filters(dir("/nix/store")))
+@@ -80,6 +116,7 @@ LayerInfo = namedtuple("LayerInfo", ["size", "checksum", "path", "paths"])
+ def add_layer_dir(tar, paths, mtime, add_nix=True, filter=None):
      assert all(i.startswith("/nix/store/") for i in paths)
  
++    # First, calculate the tarball checksum and the size.
      extract_checksum = ExtractChecksum()
      archive_paths_to(
          extract_checksum,
-         paths,
--        created=created,
-+        mtime=mtime,
-         add_nix=add_nix,
-         filter=filter
-     )
-@@ -93,6 +93,7 @@ def add_layer_dir(tar, paths, created, add_nix=True, filter=None):
-     path = f"{checksum}/layer.tar"
-     ti = tarfile.TarInfo(path)
+@@ -95,6 +132,7 @@ def add_layer_dir(tar, paths, mtime, add_nix=True, filter=None):
      ti.size = size
-+    ti.mtime = mtime
+     ti.mtime = mtime
  
++    # Then actually stream the contents to the outer tarball.
      read_fd, write_fd = os.pipe()
      with open(read_fd, "rb") as read, open(write_fd, "wb") as write:
-@@ -100,7 +101,7 @@ def add_layer_dir(tar, paths, created, add_nix=True, filter=None):
-             archive_paths_to(
-                 write,
-                 paths,
--                created=created,
-+                mtime=mtime,
-                 add_nix=add_nix,
+         def producer():
+@@ -106,12 +144,20 @@ def add_layer_dir(tar, paths, mtime, add_nix=True, filter=None):
                  filter=filter
              )
-@@ -111,25 +112,26 @@ def add_layer_dir(tar, paths, created, add_nix=True, filter=None):
+             write.close()
++
++        # Closing the write end of the fifo also closes the read end,
++        # so we don't need to wait until this thread is finished.
++        #
++        # Any exception from the thread will get printed by the default
++        # exception handler, and the 'addfile' call will fail since it
++        # won't be able to read required amount of bytes.
+         threading.Thread(target=producer).start()
+         tar.addfile(ti, read)
+ 
      return LayerInfo(size=size, checksum=checksum, path=path, paths=paths)
  
  
--def add_customisation_layer(tar, path, created):
-+def add_customisation_layer(tar, path, mtime):
++# Adds the contents of the store path to the root as a new layer.
+ def add_customisation_layer(tar, path, mtime):
      def filter(ti):
          ti.name = re.sub("^/nix/store/[^/]*", "", ti.name)
-         return ti
-     return add_layer_dir(
-         tar,
-         [path],
--        created=created,
-+        mtime=mtime,
-         add_nix=False,
-         filter=filter
-       )
- 
- 
- # Adds a file to the tarball with given path and contents.
--def add_bytes(tar, path, content):
-+def add_bytes(tar, path, content, mtime):
-     assert type(content) is bytes
- 
-     ti = tarfile.TarInfo(path)
-     ti.size = len(content)
-+    ti.mtime = mtime
-     tar.addfile(ti, io.BytesIO(content))
- 
- 
-@@ -143,6 +145,7 @@ created = (
-   if conf["created"] == "now"
-   else datetime.fromisoformat(conf["created"])
- )
-+mtime = int(created.timestamp())
- 
- with tarfile.open(mode="w|", fileobj=sys.stdout.buffer) as tar:
-     layers = []
-@@ -151,7 +154,7 @@ with tarfile.open(mode="w|", fileobj=sys.stdout.buffer) as tar:
-           "Creating layer", num,
-           "from paths:", store_layer,
-           file=sys.stderr)
--        info = add_layer_dir(tar, store_layer, created=created)
-+        info = add_layer_dir(tar, store_layer, mtime=mtime)
-         layers.append(info)
- 
-     print("Creating the customisation layer...", file=sys.stderr)
-@@ -159,7 +162,7 @@ with tarfile.open(mode="w|", fileobj=sys.stdout.buffer) as tar:
-       add_customisation_layer(
-         tar,
-         conf["customisation_layer"],
--        created=created
-+        mtime=mtime
-       )
-     )
- 
-@@ -186,7 +189,7 @@ with tarfile.open(mode="w|", fileobj=sys.stdout.buffer) as tar:
-     image_json = json.dumps(image_json, indent=4).encode("utf-8")
-     image_json_checksum = hashlib.sha256(image_json).hexdigest()
-     image_json_path = f"{image_json_checksum}.json"
--    add_bytes(tar, image_json_path, image_json)
-+    add_bytes(tar, image_json_path, image_json, mtime=mtime)
- 
-     manifest_json = [
-         {
-@@ -196,6 +199,6 @@ with tarfile.open(mode="w|", fileobj=sys.stdout.buffer) as tar:
-         }
-     ]
-     manifest_json = json.dumps(manifest_json, indent=4).encode("utf-8")
--    add_bytes(tar, "manifest.json", manifest_json)
-+    add_bytes(tar, "manifest.json", manifest_json, mtime=mtime)
- 
-     print("Done.", file=sys.stderr)
