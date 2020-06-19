@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: 1.6.9 -> 1.7.0
-Date: Fri, 19 Jun 2020 15:49:59 +0000
-Message-ID: <91101.c646707742@nixpkgs.nixlore.dev>
-In-Reply-To: <91101@nixpkgs.nixlore.dev>
-References: <91101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utahfs: init at 1.0
+Date: Fri, 19 Jun 2020 15:51:03 +0000
+Message-ID: <91060.rc442917326@nixpkgs.nixlore.dev>
+In-Reply-To: <91060.rc442835308@nixpkgs.nixlore.dev>
+References: <91060@nixpkgs.nixlore.dev> <91060.rc442835308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91101#issuecomment-646707742
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91060#discussion_r442917326
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/utahfs/default.nix b/pkgs/applications/networking/utahfs/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/cloudflare/utahfs";
+> +    description =
+> +      "Encrypted storage system that provides a user-friendly FUSE drive backed by cloud storage";
+> +    license = licenses.bsd3;
+> +    maintainers = [ maintainers.snglth ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/199
+It's really pointless if there is only one maintainer or whatever to be put into expression's lexical scope, IMHO.
