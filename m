@@ -1,26 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: execute a single lego command
-Date: Fri, 19 Jun 2020 12:59:19 +0000
-Message-ID: <91042.rc442825813@nixpkgs.nixlore.dev>
-In-Reply-To: <91042.rc442468949@nixpkgs.nixlore.dev>
-References: <91042@nixpkgs.nixlore.dev> <91042.rc442468949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add CF Checker and its cfunits dependency
+Date: Fri, 19 Jun 2020 13:17:54 +0000
+Message-ID: <90606.c646630880@nixpkgs.nixlore.dev>
+In-Reply-To: <90606@nixpkgs.nixlore.dev>
+References: <90606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#discussion_r442825813
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90606#issuecomment-646630880
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -332,11 +338,18 @@ in
->                      ExecStart = pkgs.writeScript "acme-start" ''
->                        #!${pkgs.runtimeShell} -e
->                        test -L ${spath}/accounts -o -d ${spath}/accounts || ln -s ../accounts ${spath}/accounts
-> -                      ${pkgs.lego}/bin/lego ${renewOpts} || ${pkgs.lego}/bin/lego ${runOpts}
-> +                      LEGO_ARGS=(${runOpts})
-> +                      if [ -e ${spath}/certificates/${keyName}.crt ]; then
-> +                        REQUESTED_DOMAINS="${requestedDomains}"
-> +                        EXISTING_DOMAINS="$(openssl x509 -text -in ${spath}/certificates/${keyName}.crt -noout | perl -l -0777 -ne '@names=/\bDNS:([^\s,]+)/g; print join(";", sort @names);')"
-
-done
+Rebased on current master. At some point that stray space got cleaned up so it's no longer part of the changes here.
