@@ -1,15 +1,15 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pwntools: 4.0.0b0 -> 4.1.0
-Date: Fri, 19 Jun 2020 12:10:03 +0000
-Message-ID: <91098.closed.1592568603@nixpkgs.nixlore.dev>
-In-Reply-To: <91098@nixpkgs.nixlore.dev>
-References: <91098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sequoia: unbreak on darwin
+Date: Fri, 19 Jun 2020 12:13:53 +0000
+Message-ID: <91056.c646602922@nixpkgs.nixlore.dev>
+In-Reply-To: <91056@nixpkgs.nixlore.dev>
+References: <91056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91098
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91056#issuecomment-646602922
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hmm, there is no build attempt for darwin. Is there a way to make this work, or am I trying something I shouldn't?
