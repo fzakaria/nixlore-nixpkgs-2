@@ -1,17 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix docker tools nix symlinks
-Date: Fri, 19 Jun 2020 09:06:55 +0000
-Message-ID: <91085.r433917299@nixpkgs.nixlore.dev>
-In-Reply-To: <91085@nixpkgs.nixlore.dev>
-References: <91085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defaultGemConfig.mathematical: fix cross compilation
+Date: Fri, 19 Jun 2020 09:10:50 +0000
+Message-ID: <91077.c646527093@nixpkgs.nixlore.dev>
+In-Reply-To: <91077@nixpkgs.nixlore.dev>
+References: <91077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91085#pullrequestreview-433917299
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91077#issuecomment-646527093
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nlewo <nlewo@users.noreply.github.com>
+I suggest also passing `strictDeps = true;` as that helps determining whether the deps are in the right place.
