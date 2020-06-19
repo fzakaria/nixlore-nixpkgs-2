@@ -1,56 +1,31 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iso-image: add 'serial console' boot entry
-Date: Fri, 19 Jun 2020 08:15:34 +0000
-Message-ID: <91086.patch.c07ca991eaa2@nixpkgs.nixlore.dev>
-In-Reply-To: <91086@nixpkgs.nixlore.dev>
-References: <91086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] fix python3.pkgs.eye3d/python3.pkgs.python-engineio
+Date: Fri, 19 Jun 2020 08:15:52 +0000
+Message-ID: <91087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91086/commits/c07ca991eaa27c4b56d31f77e4b2883365eda989
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91087
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit, installation over serial console would requiring
-manually having to modify the kernel modeline, as described in
-https://github.com/NixOS/nixpkgs/issues/58198 .
+###### Motivation for this change
 
-This is unnecessarily fiddly, so this commit adds a syslinux boot
-entry that has serial enabled.
+###### Things done
 
-GRUB already has a serial console entry:
-https://github.com/NixOS/nixpkgs/blob/2c07a0800a76be01a3c255f39e21877a9a389f84/nixos/modules/installer/cd-dvd/iso-image.nix#L311-L317
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Why 115200 bps? This is already used in other places, e.g. https://github.com/NixOS/nixpkgs/pull/58196
-
-I tested this change by building the image, booting the image, and
-observing the boot process over serial:
-
-    $ cd nixos/
-    $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
-    $ sudo cp /nix/store/arcl702c3z8xlndlvnfplq9yhixjvs9k-nixos-20.09pre-git-x86_64-linux.iso/iso/nixos-20.09pre-git-x86_64-linux.iso /dev/sdb
-
-    $ picocom -b 115200 /dev/ttyUSB0
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 1cd2252ecf24..84791f2f8f8d 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -143,6 +143,13 @@ let
-     LINUX /boot/${config.system.boot.loader.kernelFile}
-     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} loglevel=7
-     INITRD /boot/${config.system.boot.loader.initrdFile}
-+
-+    # A variant to boot with a serial console enabled
-+    LABEL boot-serial
-+    MENU LABEL NixOS ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (serial console=ttyS0,115200n8)
-+    LINUX /boot/${config.system.boot.loader.kernelFile}
-+    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} console=ttyS0,115200n8
-+    INITRD /boot/${config.system.boot.loader.initrdFile}
-   '';
- 
-   isolinuxMemtest86Entry = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/91087
+base-commit: a1b8192dbf9e12d5aa086606d0393f8a14142f38
