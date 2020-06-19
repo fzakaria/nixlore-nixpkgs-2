@@ -1,90 +1,148 @@
 From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/acme: Update docs, use assert more effectively
-Date: Fri, 19 Jun 2020 19:40:26 +0000
-Message-ID: <91121.patch.f57824c915e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/acme: More features and fixes
+Date: Fri, 19 Jun 2020 19:40:27 +0000
+Message-ID: <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
 In-Reply-To: <91121@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121/commits/f57824c915e350a488b109427351df2757424278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121/commits/34b5c5c1a408d105beb9b92b9ed5b1565135e75e
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Allow for key reuse when domains are the only thing that
+  were changed.
+- Fixed systemd service failure when preliminarySelfsigned
+  was set to false
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 14 ++++++++++++++
- nixos/modules/security/acme.xml            | 12 ++++++++++++
- nixos/tests/acme.nix                       |  6 ++----
- 3 files changed, 28 insertions(+), 4 deletions(-)
+ nixos/modules/security/acme.nix | 40 ++++++++++++++++++++-------------
+ nixos/tests/acme.nix            |  6 +++++
+ 2 files changed, 31 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 0b8651e8f426..a19d9bb00509 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -394,6 +394,20 @@ php.override {
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index e209c36cee45..8e67d4ff8716 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -77,6 +77,7 @@ let
+     acmeServer = if data.server != null then data.server else cfg.server;
+     useDns = data.dnsProvider != null;
+     destPath = "/var/lib/acme/${cert}";
++    selfsignedDeps = optionals (cfg.preliminarySelfsigned) [ "acme-selfsigned-${cert}.service" ];
  
-      </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The ACME module has been overhauled for simplicity and maintainability.
-+     Cert generation now implicitly uses the <literal>acme</literal>
-+     user, and the <literal>security.acme.certs._name_.user</literal> option
-+     has been removed. Instead, certificate access from other services is now
-+     managed through group permissions. The module no longer runs lego
-+     twice under certain conditions, and will correctly renew certificates if
-+     their configuration is changed. Services which reload nginx and httpd after
-+     certificate renewal are now properly configured too so you no longer have
-+     to do this manually if you are using HTTPS enabled virtual hosts. A mechanism
-+     for regenerating certs on demand has also been added and documented.
-+    </para>
-+   </listitem>
-    <listitem>
-      <para>
-       Gollum received a major update to version 5.x and you may have to change
-diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-index 005eebd75c01..17e94bc12fb2 100644
---- a/nixos/modules/security/acme.xml
-+++ b/nixos/modules/security/acme.xml
-@@ -251,4 +251,16 @@ chmod 400 /var/lib/secrets/certs.secret
-    journalctl -fu acme-example.com.service</literal> and watching its log output.
-   </para>
-  </section>
-+ <section xml:id="module-security-acme-regenerate">
-+  <title>Regenerating certificates</title>
+     # Minica and lego have a "feature" which replaces * with _. We need
+     # to make this substitution to reference the output files from both programs.
+@@ -92,19 +93,17 @@ let
+     );
+ 
+     # Create hashes for cert data directories based on configuration
++    # Flags are separated to avoid collisions
+     hashData = with builtins; ''
+-      ${data.domain} ${data.keyType}
+-      ${concatStringsSep " " (
+-        extraDomains
+-        ++ data.extraLegoFlags
+-        ++ data.extraLegoRunFlags
+-        ++ data.extraLegoRenewFlags
+-      )}
++      ${concatStringsSep " " data.extraLegoFlags} -
++      ${concatStringsSep " " data.extraLegoRunFlags} -
++      ${concatStringsSep " " data.extraLegoRenewFlags} -
+       ${toString acmeServer} ${toString data.dnsProvider}
+-      ${toString data.ocspMustStaple}
++      ${toString data.ocspMustStaple} ${data.keyType}
+     '';
+     mkHash = with builtins; val: substring 0 20 (hashString "sha256" val);
+     certDir = mkHash hashData;
++    domainHash = mkHash "${concatStringsSep " " extraDomains} ${data.domain}";
+     othersHash = mkHash "${toString acmeServer} ${data.keyType}";
+     accountDir = "/var/lib/acme/.lego/accounts/" + othersHash;
+ 
+@@ -134,12 +133,12 @@ let
+     );
+     renewOpts = escapeShellArgs (
+       commonOpts
+-      ++ [ "renew" "--reuse-key" "--days" (toString cfg.validMinDays) ]
++      ++ [ "renew" "--reuse-key" ]
+       ++ data.extraLegoRenewFlags
+     );
+ 
+   in {
+-    inherit accountDir;
++    inherit accountDir selfsignedDeps;
+ 
+     webroot = data.webroot;
+     group = data.group;
+@@ -208,8 +207,8 @@ let
+ 
+     renewService = {
+       description = "Renew ACME certificate for ${cert}";
+-      after = [ "network.target" "network-online.target" "acme-selfsigned-${cert}.service" "acme-fixperms.service" ];
+-      wants = [ "network-online.target" "acme-selfsigned-${cert}.service" "acme-fixperms.service" ];
++      after = [ "network.target" "network-online.target" "acme-fixperms.service" ] ++ selfsignedDeps;
++      wants = [ "network-online.target" "acme-fixperms.service" ] ++ selfsignedDeps;
+ 
+       # https://github.com/NixOS/nixpkgs/pull/81371#issuecomment-605526099
+       wantedBy = optionals (!config.boot.isContainer) [ "multi-user.target" ];
+@@ -247,15 +246,26 @@ let
+       script = ''
+         set -euo pipefail
+ 
++        echo '${domainHash}' > domainhash.txt
 +
-+  <para>
-+   Should you need to regenerate a particular certificate in a hurry, such
-+   as when a vulnerability is found in Let's Encrypt, there is now a convenient
-+   mechanism for doing so. Running <literal>systemctl clean acme-example.com.service</literal>
-+   will remove all certificate files for the given domain, allowing you to then
-+   <literal>systemctl start acme-example.com.service</literal> to generate fresh
-+   ones.
-+  </para>
-+ </section>
- </chapter>
+         # Check if we can renew
+         if [ -e 'certificates/${keyName}.key' -a -e 'certificates/${keyName}.crt' ]; then
+-          lego ${renewOpts}
++
++          # When domains are updated, there's no need to do a full
++          # Lego run, but it's likely renew won't work if days is too low.
++          if [ -e certificates/domainhash.txt ] && cmp -s domainhash.txt certificates/domainhash.txt; then
++            lego ${renewOpts} --days ${toString cfg.validMinDays}
++          else
++            # Any number > 90 works, but this one is over 9000 ;-)
++            lego ${renewOpts} --days 9001
++          fi
+ 
+         # Otherwise do a full run
+         else
+           lego ${runOpts}
+         fi
+ 
++        mv domainhash.txt certificates/
+         chmod 640 certificates/*
+         chmod -R 700 accounts/*
+ 
+@@ -650,8 +660,8 @@ in {
+       # Create some targets which can be depended on to be "active" after cert renewals
+       systemd.targets = mapAttrs' (cert: conf: nameValuePair "acme-finished-${cert}" {
+         wantedBy = [ "default.target" ];
+-        requires = [ "acme-${cert}.service" "acme-selfsigned-${cert}.service" ];
+-        after = [ "acme-${cert}.service" "acme-selfsigned-${cert}.service" ];
++        requires = [ "acme-${cert}.service" ] ++ conf.selfsignedDeps;
++        after = [ "acme-${cert}.service" ] ++ conf.selfsignedDeps;
+       }) certConfigs;
+     })
+   ];
 diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 223945907da9..1c83ad3c9d83 100644
+index 1c83ad3c9d83..64193ed8498c 100644
 --- a/nixos/tests/acme.nix
 +++ b/nixos/tests/acme.nix
-@@ -218,8 +218,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
+@@ -297,11 +297,17 @@ in import ./make-test-python.nix ({ lib, ... }: {
+           check_connection(client, "slow.example.com")
  
+       with subtest("Can request certificate for vhost + aliases (nginx)"):
++          # Check the key hash before and after adding an alias. It should not change.
++          # The previous test reverts the ed384 change
++          webserver.wait_for_unit("acme-finished-a.example.test.target")
++          keyhash_old = webserver.succeed("md5sum /var/lib/acme/a.example.test/key.pem")
+           switch_to(webserver, "nginx-aliases")
+           webserver.wait_for_unit("acme-finished-a.example.test.target")
+           check_issuer(webserver, "a.example.test", "pebble")
+           check_connection(client, "a.example.test")
+           check_connection(client, "b.example.test")
++          keyhash_new = webserver.succeed("md5sum /var/lib/acme/a.example.test/key.pem")
++          assert keyhash_old == keyhash_new
  
-       def check_connection(node, domain, retries=3):
--          if retries == 0:
--              assert False
-+          assert retries >= 0
- 
-           result = node.succeed(
-               "openssl s_client -brief -verify 2 -CAfile /tmp/ca.crt"
-@@ -233,8 +232,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
- 
- 
-       def check_connection_key_bits(node, domain, bits, retries=3):
--          if retries == 0:
--              assert False
-+          assert retries >= 0
- 
-           result = node.succeed(
-               "openssl s_client -CAfile /tmp/ca.crt"
+       with subtest("Can request certificates for vhost + aliases (apache-httpd)"):
+           switch_to(webserver, "httpd-aliases")
