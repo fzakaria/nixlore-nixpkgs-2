@@ -1,33 +1,63 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.yamale: Init at 2.2.0
-Date: Fri, 19 Jun 2020 21:23:41 +0000
-Message-ID: <91125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.yamale: Init at 2.2.0
+Date: Fri, 19 Jun 2020 21:23:42 +0000
+Message-ID: <91125.patch.41586d090b89@nixpkgs.nixlore.dev>
+In-Reply-To: <91125@nixpkgs.nixlore.dev>
+References: <91125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91125/commits/41586d090b899632faafe5f77f6c84c3b4d20016
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make Yamale available, so we can validate yaml files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-    0 -> 107458312
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91125
-base-commit: f5e6380b96a6b7b038edc0a6cdcd51c3651cee65
+ .../python-modules/yamale/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yamale/default.nix
+
+diff --git a/pkgs/development/python-modules/yamale/default.nix b/pkgs/development/python-modules/yamale/default.nix
+new file mode 100644
+index 000000000000..65ff3bf9c4fd
+--- /dev/null
++++ b/pkgs/development/python-modules/yamale/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pytest, pyyaml, }:
++
++buildPythonPackage rec {
++  version = "2.2.0";
++  pname = "yamale";
++
++  src = fetchFromGitHub {
++    owner = "23andMe";
++    repo = "Yamale";
++    rev = "${version}";
++    sha256 = "1xhxy3xk4bhy0fcnqif5cj0rf2sd1ifa1z077gp01r4j9vb65s0q";
++  };
++
++  propagatedBuildInputs = [ pyyaml ];
++
++  checkInputs = [ pytest ];
++
++  meta = with lib; {
++    description = "A schema and validator for YAML.";
++    homepage = "https://github.com/23andMe/Yamale";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chkno ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b772561929c..092c3556438f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6098,6 +6098,8 @@ in {
+ 
+   xxhash = callPackage ../development/python-modules/xxhash { };
+ 
++  yamale = callPackage ../development/python-modules/yamale { };
++
+   ydiff = callPackage ../development/python-modules/ydiff { };
+ 
+   yoda = toPythonModule (pkgs.yoda.override {
