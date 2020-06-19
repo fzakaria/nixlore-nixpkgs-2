@@ -1,438 +1,68 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tests for beets fail
-Date: Fri, 19 Jun 2020 23:03:28 +0000
-Message-ID: <91131@nixpkgs.nixlore.dev>
+Subject: python3.pkgs.aws-sam-cli not longer installs via nixpkgs unstable
+Date: Fri, 19 Jun 2020 23:19:04 +0000
+Message-ID: <91132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91131
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91132
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The tests are failing.
+I was attempting to update my Nix environment and I noticed `aws-sam-cli` was failing to build.
+It seems that one of its dependencies, `boto3` was failing to resolve. Seems that [a few days ago the version was bumped to a newer version](https://github.com/NixOS/nixpkgs/commit/19a01f3b5c60d9ad38a60a08fb1cc76352f49cee) without updating `botocore` as well as is noted in the comment next to the version.
+
+I can only assume this broke stuff, but I'm new to Nix and can only guess this is the issue.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. nix-build -A beet
+1. `nix-env --install python3.8-boto3`
 
 **Expected behavior**
-A clear and concise description of what you expected to happen.
+The package installs
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
+**Current Behavior**
+Fails to build with error:
 ```
-======================================================================
-ERROR: test_config_include_paths_false (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 45, in test_config_include_paths_false
-    response = self.client.get('/item/1')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/item/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_config_include_paths_true (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 37, in test_config_include_paths_true
-    response = self.client.get('/item/1')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/item/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_get_multiple_albums_by_id (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 129, in test_get_multiple_albums_by_id
-    response = self.client.get('/album/1,2')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/album/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_get_multiple_items_by_id (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 67, in test_get_multiple_items_by_id
-    response = self.client.get('/item/1,2')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/item/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_get_single_album_by_id (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 121, in test_get_single_album_by_id
-    response = self.client.get('/album/2')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/album/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_get_single_item_by_id (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 59, in test_get_single_item_by_id
-    response = self.client.get('/item/1')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/item/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-======================================================================
-ERROR: test_get_single_item_not_found (test.test_web.WebPluginTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test/test_web.py", line 76, in test_get_single_item_not_found
-    response = self.client.get('/item/3')
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1006, in get
-    return self.open(*args, **kw)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/testing.py", line 222, in open
-    return Client.open(
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 970, in open
-    response = self.run_wsgi_app(environ.copy(), buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 861, in run_wsgi_app
-    rv = run_wsgi_app(self.application, environ, buffered=buffered)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/test.py", line 1096, in run_wsgi_app
-    app_rv = app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2464, in __call__
-    return self.wsgi_app(environ, start_response)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2450, in wsgi_app
-    response = self.handle_exception(e)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 1867, in handle_exception
-    reraise(exc_type, exc_value, tb)
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/_compat.py", line 39, in reraise
-    raise value
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/app.py", line 2446, in wsgi_app
-    ctx.push()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 396, in push
-    self.match_request()
-  File "/nix/store/rcync2hhpzaw3zjg9lzx3pymhgxsrfbk-python3.8-Flask-1.1.2/lib/python3.8/site-packages/flask/ctx.py", line 350, in match_request
-    result = self.url_adapter.match(return_rule=True)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1873, in match
-    rv = rule.match(path, method)
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 902, in match
-    new_path = "|".join(self.build(result, False))
-  File "/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages/werkzeug/routing.py", line 1040, in build
-    return self._build(**values)
-  File "<werkzeug routing>", line 1, in <builder:'/item/<idlist:ids>'>
-  File "/build/source/beetsplug/web/__init__.py", line 172, in to_url
-    return ','.join(value)
-TypeError: sequence item 0: expected str instance, int found
--------------------- >> begin captured logging << --------------------
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: item_removed
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
-beets: DEBUG: Sending event: database_change
---------------------- >> end captured logging << ---------------------
-
-----------------------------------------------------------------------
-Ran 1901 tests in 71.021s
-
-FAILED (SKIP=29, errors=7)
-builder for '/nix/store/pqzxdk256178prmnzzj5hfvrihbzm7fi-beets-1.4.9.drv' failed with exit code 1
+Finished executing setuptoolsBuildPhase
+installing
+Executing pipInstallPhase
+/build/boto3-1.13.23/dist /build/boto3-1.13.23
+Processing ./boto3-1.13.23-py2.py3-none-any.whl
+Requirement already satisfied: jmespath<1.0.0,>=0.7.1 in /nix/store/0vk0gk32sfflvqkk02idsd1lv72j4vik-python3.8-jmespath-0.9.5/lib/python3.8/site-packages (from boto3==1.13.23) (0.9.5)
+Requirement already satisfied: s3transfer<0.4.0,>=0.3.0 in /nix/store/f055iykbyb45vgbrh177fm5ga4l32901-python3.8-s3transfer-0.3.3/lib/python3.8/site-packages (from boto3==1.13.23) (0.3.3)
+ERROR: Could not find a version that satisfies the requirement botocore<1.17.0,>=1.16.23 (from boto3==1.13.23) (from versions: none)
+ERROR: No matching distribution found for botocore<1.17.0,>=1.16.23 (from boto3==1.13.23)
+builder for '/nix/store/li6s8dl2sb90q2gwcz4vi63cgyzlyfn1-python3.8-boto3-1.13.23.drv' failed with exit code 1
+error: build of '/nix/store/li6s8dl2sb90q2gwcz4vi63cgyzlyfn1-python3.8-boto3-1.13.23.drv' failed
 ```
 **Notify maintainers**
-
-@aszlig @domenkozar @pjones
+@FRidh
+@copumpkin
+@NeQuissimus
+@OmnipotentEntity
+@thefloweringash
+@joelthompson
+@PsyanticY
+@flokli
 
 **Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-5460cc93c4e98091c4a24b915a64e8433a3efefe
-
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-7634-generic, Pop!_OS, 20.04 LTS`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(david): `"home-manager, nixpkgs-20.09pre230366.1357624fa9e"`
+ - nixpkgs: `/home/david/.nix-defexpr/channels/nixpkgs`
+```
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: beet
-# a list of nixos modules affected by the problem
-module:
+aws-sam-cli
+aws-sam-translator
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91131
+GitHub: https://github.com/NixOS/nixpkgs/issues/91132
