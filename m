@@ -1,40 +1,31 @@
 From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blackbox-exporter: 0.16.0 -> 0.17.0
-Date: Fri, 19 Jun 2020 19:06:17 +0000
-Message-ID: <91115.patch.75d7d42b5cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] blackbox-exporters: add Frostman to maintainers
+Date: Fri, 19 Jun 2020 19:06:18 +0000
+Message-ID: <91115.patch.6570e4a03f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <91115@nixpkgs.nixlore.dev>
 References: <91115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91115/commits/75d7d42b5cfb9a2575a8a8f2e70d6b0c86c67653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91115/commits/6570e4a03f1d32d306479aaefd26521a8df4871f
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-index b44ebd35e9a7..d7f7f5e4be01 100644
+index d7f7f5e4be01..9b38bca390cb 100644
 --- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
 +++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "blackbox_exporter";
--  version = "0.16.0";
-+  version = "0.17.0";
-   rev = version;
- 
-   goPackagePath = "github.com/prometheus/blackbox_exporter";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "prometheus";
-     repo = "blackbox_exporter";
--    sha256 = "1zbf3ljasv0r91rrmk3mj5nhimaf7xg3aih1ldz27rh5yww7gyzg";
-+    sha256 = "00ganz6wfwyb9avkp2fr4bwpzvfiffsmpgndl8zp80bk7m1b3mnz";
+@@ -21,7 +21,7 @@ buildGoPackage rec {
+     description = "Blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP";
+     homepage = "https://github.com/prometheus/blackbox_exporter";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ globin fpletz willibutz ];
++    maintainers = with maintainers; [ globin fpletz willibutz Frostman ];
+     platforms = platforms.unix;
    };
- 
-   # dns-lookup is performed for the tests
+ }
