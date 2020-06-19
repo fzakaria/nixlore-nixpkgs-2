@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.3 -> 4.9.1
-Date: Fri, 19 Jun 2020 06:11:37 +0000
-Message-ID: <91051.merged.1592547097@nixpkgs.nixlore.dev>
-In-Reply-To: <91051@nixpkgs.nixlore.dev>
-References: <91051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
+Date: Fri, 19 Jun 2020 06:11:54 +0000
+Message-ID: <91046.rc442649867@nixpkgs.nixlore.dev>
+In-Reply-To: <91046.patch.7e7aa529d949@nixpkgs.nixlore.dev>
+References: <91046@nixpkgs.nixlore.dev> <91046.patch.7e7aa529d949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91051
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#discussion_r442649867
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa29b37342d4d1b2d431f32c7cdda914941f5ab.
+> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
+> @@ -33,12 +29,14 @@ starting VDE switch for network 1
+> [...]
+> -  defined by test.
+> +  The script <command>nixos-run-vms</command> starts the virtual machines defined by test.
+>   </para>
+> 
+>   <para>
+> -  The machine state is kept across VM restarts in
+> -  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
+> +  If you can keep the VMs states by using the <command>--keep-vm-state</command> flag.
+
+"You can keep the..." minus the "If"
