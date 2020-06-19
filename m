@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium is missing pipewire / #enable-webrtc-pipewire-capturer flag
-Date: Fri, 19 Jun 2020 21:33:44 +0000
-Message-ID: <89528.c646868370@nixpkgs.nixlore.dev>
-In-Reply-To: <89528@nixpkgs.nixlore.dev>
-References: <89528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuptime: 4.1.0 -> 5.0.0
+Date: Fri, 19 Jun 2020 21:56:50 +0000
+Message-ID: <89235.c646874259@nixpkgs.nixlore.dev>
+In-Reply-To: <89235@nixpkgs.nixlore.dev>
+References: <89235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89528#issuecomment-646868370
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89235#issuecomment-646874259
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jsravn could you open a new issue with some more details, like logs etc.?
+/marvin opt-in
