@@ -1,48 +1,64 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] neomutt: Remove old fixes for failing tests
-Date: Fri, 19 Jun 2020 17:25:47 +0000
-Message-ID: <91110.patch.b58227a4c07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] neomutt: 20200501 -> 20200619
+Date: Fri, 19 Jun 2020 17:25:48 +0000
+Message-ID: <91110.patch.499d18849f33@nixpkgs.nixlore.dev>
 In-Reply-To: <91110@nixpkgs.nixlore.dev>
 References: <91110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91110/commits/b58227a4c07e6e39dd8e191b8a8cd6c8ef28ff49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91110/commits/499d18849f334ba5ded1ccffc9345c7d3d0a3c40
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes both rfc2047 tests workarounds and locale workarounds.
-Fixes #86896. See https://github.com/neomutt/neomutt/pull/2314 .
+https://github.com/neomutt/neomutt/releases/tag/20200619
 ---
- .../networking/mailreaders/neomutt/default.nix            | 8 --------
- 1 file changed, 8 deletions(-)
+ .../networking/mailreaders/neomutt/default.nix      | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index 0aa41e77e224..340d4cb3939f 100644
+index 340d4cb3939f..a03f559af8a4 100644
 --- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
 +++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -42,12 +42,6 @@ stdenv.mkDerivation rec {
-     # and use a far more comprehensive list than the one shipped with neomutt
-     substituteInPlace sendlib.c \
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20200501";
++  version = "20200619";
+   pname = "neomutt";
+ 
+   src = fetchFromGitHub {
+     owner  = "neomutt";
+     repo   = "neomutt";
+     rev    = version;
+-    sha256 = "1xrs2bagrcg489zp7g39l3rrpgz8n1ji9cbr21wrnasfbhqcsmnx";
++    sha256 = "0dhdpd0wdk5bam0q7cvjy4f451ai0mapmyrar7r7m5dnn6lcwvfv";
+   };
+ 
+   buildInputs = [
+@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
        --replace /etc/mime.types ${mailcap}/etc/mime.types
--
--    # The string conversion tests all fail with the first version of neomutt
--    # that has tests (20180223) as well as 20180716 so we disable them for now.
--    # I don't know if that is related to the tests or our build environment.
--    # Try again with a later release.
--    sed -i '/rfc2047/d' test/Makefile.autosetup test/main.c
    '';
  
++  preBuild = ''
++    export HOME=$(mktemp -d)
++  '';
++
    configureFlags = [
-@@ -89,10 +83,8 @@ stdenv.mkDerivation rec {
+     "--enable-autocrypt"
+     "--gpgme"
+@@ -77,9 +81,10 @@ stdenv.mkDerivation rec {
+     cp -r ${fetchFromGitHub {
+       owner = "neomutt";
+       repo = "neomutt-test-files";
+-      rev = "1ee274e9ae1330fb901eb7b8275b3079d7869222";
+-      sha256 = "0dhilz4rr7616jh8jcvh50a3rr09in43nsv72mm6f3vfklcqincp";
++      rev = "8629adab700a75c54e8e28bf05ad092503a98f75";
++      sha256 = "1ci04nqkab9mh60zzm66sd6mhsr6lya8wp92njpbvafc86vvwdlr";
+     }} $(pwd)/test-files
++    chmod -R +w test-files
      (cd test-files && ./setup.sh)
  
      export NEOMUTT_TEST_DIR=$(pwd)/test-files
--    export LC_ALL="en_US.UTF-8"
-   '';
- 
--  checkInputs = [ glibcLocales ];
-   checkTarget = "test";
-   postCheck = "unset NEOMUTT_TEST_DIR";
- 
