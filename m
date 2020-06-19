@@ -1,15 +1,15 @@
-From: "macalimlim" <macalimlim@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM background no longer can be set to a simple color, conflicting with the documentation
-Date: Fri, 19 Jun 2020 14:56:18 +0000
-Message-ID: <90558.c646682353@nixpkgs.nixlore.dev>
-In-Reply-To: <90558@nixpkgs.nixlore.dev>
-References: <90558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.19.3.2852-219a9974e -> 1.19.4.2935-79e214ead
+Date: Fri, 19 Jun 2020 15:04:45 +0000
+Message-ID: <90656.closed.1592579085@nixpkgs.nixlore.dev>
+In-Reply-To: <90656@nixpkgs.nixlore.dev>
+References: <90656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90558#issuecomment-646682353
-X-GitHub-Login: macalimlim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90656
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer having two separate configurations for setting the background image and the background color...
+Closed without merging.
