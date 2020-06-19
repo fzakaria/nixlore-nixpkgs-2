@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 0.18.2 -> 0.19.0
-Date: Fri, 19 Jun 2020 19:45:50 +0000
-Message-ID: <90363.merged.1592595950@nixpkgs.nixlore.dev>
-In-Reply-To: <90363@nixpkgs.nixlore.dev>
-References: <90363@nixpkgs.nixlore.dev>
+Subject: Re: nvidia fails to build on unstable
+Date: Fri, 19 Jun 2020 22:59:11 +0000
+Message-ID: <90459.c646889373@nixpkgs.nixlore.dev>
+In-Reply-To: <90459@nixpkgs.nixlore.dev>
+References: <90459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90363
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459#issuecomment-646889373
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619f370777e88b8ea038e9f7389f2fd2b9e31661.
+@Patryk27 That did not work for me (the patch doesn't seem to be applied). Is your config online?
