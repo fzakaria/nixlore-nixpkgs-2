@@ -1,17 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.11.6 -> 1.12.0
-Date: Fri, 19 Jun 2020 10:00:42 +0000
-Message-ID: <91069.r433953323@nixpkgs.nixlore.dev>
-In-Reply-To: <91069@nixpkgs.nixlore.dev>
-References: <91069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix docker tools nix symlinks
+Date: Fri, 19 Jun 2020 10:01:37 +0000
+Message-ID: <91085.c646550447@nixpkgs.nixlore.dev>
+In-Reply-To: <91085@nixpkgs.nixlore.dev>
+References: <91085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91069#pullrequestreview-433953323
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91085#issuecomment-646550447
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kolaente <kolaente@users.noreply.github.com>
+The same test does succeed on `aarch64-linux` and I had no issues running it locally multiple times while working on this. I'll assume it's unrelated to this change.
