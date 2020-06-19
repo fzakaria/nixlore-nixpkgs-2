@@ -1,50 +1,37 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Luabee" <Luabee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resilio: listen on [::1] by default
-Date: Fri, 19 Jun 2020 22:21:28 +0000
-Message-ID: <91128.patch.dbb5bdfa09eb@nixpkgs.nixlore.dev>
-In-Reply-To: <91128@nixpkgs.nixlore.dev>
-References: <91128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] displaylink: 5.2.14 -> 5.3.1
+Date: Fri, 19 Jun 2020 22:31:32 +0000
+Message-ID: <91129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91128/commits/dbb5bdfa09eb4ecfce1b06a2a7e647ca13fa16c2
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91129
+X-GitHub-Login: Luabee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml    | 5 +++++
- nixos/modules/services/networking/resilio.nix | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+##### Motivation for this change
+DisplayLink driver is failing to build on my device. Found this:
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 9bbbecc05692..864b4ab62264 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -490,6 +490,11 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-      <link xlink:href="https://github.com/NixOS/nixpkgs/issues/89205">#89205</link>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     In the <literal>resilio</literal> module, <xref linkend="opt-services.resilio.httpListenAddr"/> has been changed to listen to <literal>[::1]</literal> instead of <literal>0.0.0.0</literal>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index e74e03fc0b07..f90fa3163e3f 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -109,8 +109,8 @@ in
- 
-       httpListenAddr = mkOption {
-         type = types.str;
--        default = "0.0.0.0";
--        example = "1.2.3.4";
-+        default = "[::1]";
-+        example = "0.0.0.0";
-         description = ''
-           HTTP address to bind to.
-         '';
+>@Luc45 Just something I noticed in your combinations of tries, DisplayLink 5.2.14 does not work with evdi 1.7.0.  You need the latest DisplayLink drivers which is 5.3.1 if you are installing evdi 1.7.0.
+
+_Originally posted by @elguero in https://github.com/DisplayLink/evdi/issues/199#issuecomment-628134194_
+
+I don't know how to test this change. I'm trying to get it to build on my own device. How can I use my local nixpkgs over the nixos channel?
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91129
+base-commit: 5460cc93c4e98091c4a24b915a64e8433a3efefe
