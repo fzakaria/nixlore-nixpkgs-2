@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GCC cross compilation
-Date: Fri, 19 Jun 2020 14:12:32 +0000
-Message-ID: <91089.c646658597@nixpkgs.nixlore.dev>
-In-Reply-To: <91089@nixpkgs.nixlore.dev>
-References: <91089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20200201_a -> 20200601_b
+Date: Fri, 19 Jun 2020 14:40:39 +0000
+Message-ID: <91096.merged.1592577639@nixpkgs.nixlore.dev>
+In-Reply-To: <91096@nixpkgs.nixlore.dev>
+References: <91096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91089#issuecomment-646658597
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91096
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angerman informs me this is mac -> linux cross compilation in particular.
+Merged into master as b307674e0296f5178a9075f8835c2acd6826193d.
