@@ -1,44 +1,33 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resilio: fix group name in documentation
-Date: Fri, 19 Jun 2020 19:19:16 +0000
-Message-ID: <91116.patch.ad13beeebc09@nixpkgs.nixlore.dev>
-In-Reply-To: <91116@nixpkgs.nixlore.dev>
-References: <91116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoind-knots: init at 0.20.0
+Date: Fri, 19 Jun 2020 19:22:03 +0000
+Message-ID: <91117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91116/commits/ad13beeebc09d7e9987e5a6b7c7d4619170a9f75
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91117
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/resilio.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index e74e03fc0b07..004abc48219a 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -206,16 +206,16 @@ in
- 
-           If you would like to be able to modify the contents of this
-           directories, it is recommended that you make your user a
--          member of the <literal>resilio</literal> group.
-+          member of the <literal>rslsync</literal> group.
- 
-           Directories in this list should be in the
--          <literal>resilio</literal> group, and that group must have
-+          <literal>rslsync</literal> group, and that group must have
-           write access to the directory. It is also recommended that
-           <literal>chmod g+s</literal> is applied to the directory
-           so that any sub directories created will also belong to
--          the <literal>resilio</literal> group. Also,
--          <literal>setfacl -d -m group:resilio:rwx</literal> and
--          <literal>setfacl -m group:resilio:rwx</literal> should also
-+          the <literal>rslsync</literal> group. Also,
-+          <literal>setfacl -d -m group:rslsync:rwx</literal> and
-+          <literal>setfacl -m group:rslsync:rwx</literal> should also
-           be applied so that the sub directories are writable by
-           the group.
-         '';
+Adding bitcoin knots.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91117
+base-commit: 96c4c0cc35109999360b9150d9f05d0332222857
