@@ -1,27 +1,32 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
-Date: Fri, 19 Jun 2020 06:11:54 +0000
-Message-ID: <91046.rc442649867@nixpkgs.nixlore.dev>
-In-Reply-To: <91046.patch.7e7aa529d949@nixpkgs.nixlore.dev>
-References: <91046@nixpkgs.nixlore.dev> <91046.patch.7e7aa529d949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root5: 5.34.36 -> 5.34.38
+Date: Fri, 19 Jun 2020 06:14:10 +0000
+Message-ID: <91052.r433826419@nixpkgs.nixlore.dev>
+In-Reply-To: <91052@nixpkgs.nixlore.dev>
+References: <91052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#discussion_r442649867
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91052#pullrequestreview-433826419
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-> @@ -33,12 +29,14 @@ starting VDE switch for network 1
-> [...]
-> -  defined by test.
-> +  The script <command>nixos-run-vms</command> starts the virtual machines defined by test.
->   </para>
-> 
->   <para>
-> -  The machine state is kept across VM restarts in
-> -  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
-> +  If you can keep the VMs states by using the <command>--keep-vm-state</command> flag.
+Approved.
 
-"You can keep the..." minus the "If"
+LGTM
+
+Result of `nixpkgs-review pr 91052` [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+- apfelgrid
+
+- applgrid
+
+- root5
+
+- xfitter
+
+Not sure how to use root5, but running it seems to work ;).
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
