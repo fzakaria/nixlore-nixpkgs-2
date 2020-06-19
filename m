@@ -1,32 +1,47 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.utc: unbreak
-Date: Fri, 19 Jun 2020 15:30:17 +0000
-Message-ID: <91103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.utc: unbreak
+Date: Fri, 19 Jun 2020 15:30:18 +0000
+Message-ID: <91103.patch.2f139e40c6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <91103@nixpkgs.nixlore.dev>
+References: <91103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91103/commits/2f139e40c6c3abaa77937216600e2ae0431f2ce1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix simple version constraint issue preventing `utc` from building
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91103
-base-commit: 160faaa06167a6288d91026497b3f4d27e65d838
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix.yaml         | 1 -
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 789f1e8fd0d9..c4056f42d5b5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1557,4 +1557,11 @@ self: super: {
+     })
+   ]));
+ 
++  # add unreleased commit fixing version constraint as a patch
++  # Can be removed if https://github.com/lpeterse/haskell-utc/issues/8 is resolved
++  utc = appendPatch super.utc (pkgs.fetchpatch {
++    url = "https://github.com/lpeterse/haskell-utc/commit/e4502c08591e80d411129bb7c0414539f6302aaf.diff";
++    sha256 = "0v6kv1d4syjzgzc2s7a76c6k4vminlcq62n7jg3nn9xd00gwmmv7";
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 35ee3037d07d..f64489361fb2 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -10527,7 +10527,6 @@ broken-packages:
+   - usb-safe
+   - users-mysql-haskell
+   - users-persistent
+-  - utc
+   - utf8-prelude
+   - utf8-validator
+   - UTFTConverter
