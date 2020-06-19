@@ -1,38 +1,101 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] speech_tools: use full version number
-Date: Fri, 19 Jun 2020 07:41:50 +0000
-Message-ID: <91083.patch.da13b6bfa399@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] festival: init at 2.5.0
+Date: Fri, 19 Jun 2020 07:41:51 +0000
+Message-ID: <91083.patch.a1cc396214f0@nixpkgs.nixlore.dev>
 In-Reply-To: <91083@nixpkgs.nixlore.dev>
 References: <91083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/da13b6bfa399c235a8f25c1a0bec0e38ffed57bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91083/commits/a1cc396214f0d69e75ad42791ec5f6768cd7fa3d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/speech-tools/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/festival/default.nix | 62 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/audio/festival/default.nix
 
-diff --git a/pkgs/development/libraries/speech-tools/default.nix b/pkgs/development/libraries/speech-tools/default.nix
-index 771ad033ed91..5ea0ec9f8aa7 100644
---- a/pkgs/development/libraries/speech-tools/default.nix
-+++ b/pkgs/development/libraries/speech-tools/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, alsaLib, ncurses }:
+diff --git a/pkgs/applications/audio/festival/default.nix b/pkgs/applications/audio/festival/default.nix
+new file mode 100644
+index 000000000000..eba820cc4a2c
+--- /dev/null
++++ b/pkgs/applications/audio/festival/default.nix
+@@ -0,0 +1,62 @@
++{ stdenv
++, fetchurl
++, speech-tools
++, autoreconfHook
++, alsaLib
++, ncurses
++}:
++
++stdenv.mkDerivation rec {
++  pname = "festival";
++  inherit (speech-tools) version;
++
++  srcs =  [
++    (fetchurl {
++      url = "http://festvox.org/packed/festival/${stdenv.lib.versions.majorMinor version}/festival-${version}-release.tar.gz";
++      sha256 = "1d5415nckiv19adxisxfm1l1xxfyw88g87ckkmcr0lhjdd10g42c";
++    })
++    (speech-tools.src)
++  ];
++
++  sourceRoot = "festival";
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    alsaLib
++    ncurses
++  ];
++
++  postPatch = ''
++    find .. -type f | xargs sed -i -e 's!/bin/rm!rm!;s!/usr/bin/printf!printf!'
++    patchShebangs config
++  '';
++
++  preConfigure = ''
++    pushd ../speech_tools
++    autoreconf -fi
++    ./configure
++    make all
++    popd
++  '';
++
++  installPhase = ''
++    mkdir -p "$out"/{bin,lib}
++    for d in bin lib; do
++      for i in ./$d/*; do
++        test "$(basename "$i")" = "Makefile" ||
++          cp -r "$(readlink -f $i)" "$out/$d"
++      done
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Framework for building speech synthesis systems";
++    homepage = "http://www.cstr.ed.ac.uk/projects/festival/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mic92 ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65ab2e5c0b8f..b75e8117abb6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1816,6 +1816,8 @@ in
  
- stdenv.mkDerivation rec {
--  name = "speech_tools-${version}.0";
--  version = "2.5";
-+  pname = "speech_tools";
-+  # also update festival
-+  version = "2.5.0";
+   fdroidserver = python3Packages.callPackage ../development/tools/fdroidserver { };
  
-   src = fetchurl {
--    url = "http://www.festvox.org/packed/festival/${version}/${name}-release.tar.gz";
-+    url = "http://www.festvox.org/packed/festival/${stdenv.lib.versions.majorMinor version}/speech_tools-${version}-release.tar.gz";
-     sha256 = "1k2xh13miyv48gh06rgsq2vj25xwj7z6vwq9ilsn8i7ig3nrgzg4";
-   };
++  festival = callPackage ../applications/audio/festival { };
++
+   filebench = callPackage ../tools/misc/filebench { };
  
+   fileshare = callPackage ../servers/fileshare {};
