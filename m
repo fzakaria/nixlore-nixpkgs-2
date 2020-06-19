@@ -1,29 +1,27 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [haskell-updates] Fix reflex, reflex-dom and dependencies.
-Date: Fri, 19 Jun 2020 09:56:32 +0000
-Message-ID: <90260.rc442746683@nixpkgs.nixlore.dev>
-In-Reply-To: <90260.rc442603251@nixpkgs.nixlore.dev>
-References: <90260@nixpkgs.nixlore.dev> <90260.rc442603251@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2020 09:58:21 +0000
+Message-ID: <90260.rc442747628@nixpkgs.nixlore.dev>
+In-Reply-To: <90260.rc442602142@nixpkgs.nixlore.dev>
+References: <90260@nixpkgs.nixlore.dev> <90260.rc442602142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90260#discussion_r442746683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90260#discussion_r442747628
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -69835,6 +69835,22 @@ self: {
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1490,4 +1489,41 @@ self: super: {
 > [...]
-> +       version = "0.3.1.0";
-> +       sha256 = "1ng5hl3f4zyihz0p96kqrhr0kihcnnlbs3ridfdr16aaqm5by82z";
-> +       libraryHaskellDepends = [
-> +         base constraints-extras containers dependent-sum
-> +       ];
-> +       description = "Dependent finite maps (partial dependent products)";
-> +       license = "unknown";
-> +       hydraPlatforms = stdenv.lib.platforms.none;
+> +    dependent-map = super.dependent-map_0_3_1_0;
+> +  }) (drv: {
+> +    postPatch = (drv.postPatch or "") + ''
+> +      substituteInPlace reflex.cabal --replace "haskell-src-exts >=1.16 && <1.23" "haskell-src-exts -any"
+> +      substituteInPlace reflex.cabal --replace "these >=1 && <1.1" "these -any"
+> +      substituteInPlace reflex.cabal --replace "dependent-sum >=0.6 && <0.7" "dependent-sum -any"
+> +    '';
+> +  })));
 
-Oh, huh. I didn‘t notice this.
-
-Which upstream do you mean?
+Is fetchpatch on an upstream PR in general preferable to e.g. jailbreaking?
