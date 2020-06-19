@@ -1,15 +1,15 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "meh" <meh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.7.1 -> 0.7.3
-Date: Fri, 19 Jun 2020 22:05:47 +0000
-Message-ID: <89644.c646876359@nixpkgs.nixlore.dev>
-In-Reply-To: <89644@nixpkgs.nixlore.dev>
-References: <89644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Fri, 19 Jun 2020 23:14:52 +0000
+Message-ID: <89723.c646893062@nixpkgs.nixlore.dev>
+In-Reply-To: <89723@nixpkgs.nixlore.dev>
+References: <89723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89644#issuecomment-646876359
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89723#issuecomment-646893062
+X-GitHub-Login: meh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested it locally, works fine!
+This seems to have broken `cheroot`, the tests now fail.
