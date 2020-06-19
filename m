@@ -1,81 +1,39 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "simonchatts" <simonchatts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoind-knots: init at 0.20.0
-Date: Fri, 19 Jun 2020 19:22:04 +0000
-Message-ID: <91117.patch.ca2ed565634d@nixpkgs.nixlore.dev>
-In-Reply-To: <91117@nixpkgs.nixlore.dev>
-References: <91117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python: aiohttp/psutil/uvloop Darwin fixes
+Date: Fri, 19 Jun 2020 19:26:05 +0000
+Message-ID: <91118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91117/commits/ca2ed565634d5c6ef2e6cc5aebaaf500ec5f28c5
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91118
+X-GitHub-Login: simonchatts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/bitcoin-knots.nix             | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/blockchains/bitcoin-knots.nix
+Three minor fixes for Python packages on Darwin.
 
-diff --git a/pkgs/applications/blockchains/bitcoin-knots.nix b/pkgs/applications/blockchains/bitcoin-knots.nix
-new file mode 100644
-index 000000000000..384ac880fe14
---- /dev/null
-+++ b/pkgs/applications/blockchains/bitcoin-knots.nix
-@@ -0,0 +1,41 @@
-+{ stdenv
-+, fetchFromGitHub
-+, pkgconfig
-+, autoreconfHook
-+, db5
-+, openssl
-+, boost
-+, zlib
-+, miniupnpc
-+, libevent
-+, protobuf
-+, utillinux
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bitcoind-knots";
-+  version = "0.20.0";
-+  versionDate = "20200614";
-+
-+  src = fetchFromGitHub {
-+    owner = "bitcoinknots";
-+    repo = "bitcoin";
-+    rev = "v${version}.knots${versionDate}";
-+    sha256 = "0c8k1154kcwz6q2803wx0zigvqaij1fi5akgfqlj3yl57jjw48jj";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  buildInputs = [ openssl db5 openssl utillinux
-+                  protobuf boost zlib miniupnpc libevent ];
-+
-+  configureFlags = [ "--with-incompatible-bdb"
-+                     "--with-boost-libdir=${boost.out}/lib" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "An enhanced Bitcoin node software";
-+    homepage = "https://bitcoinknots.org/";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.mmahut ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4a2e72fe4fb..c394051a7f1d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23409,6 +23409,9 @@ in
- 
-   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
-   bitcoind = callPackage ../applications/blockchains/bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
-+
-+  bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots.nix { miniupnpc = miniupnpc_2; };
-+
-   clightning = callPackage ../applications/blockchains/clightning.nix { };
- 
-   bitcoin-abc  = libsForQt5.callPackage ../applications/blockchains/bitcoin-abc.nix { boost = boost165; withGui = true; };
+`aiohttp` and `uvloop` just need tests disabling; I've tested the resulting packages still work, at least for my use case.
+
+The issue with `psutil` was correctly diagnosed in #82524, but that hit a stumble with the boolean logic, so this fixes that.
+
+The test disablement in `uvloop` is slightly unusual, but that's because the way the tests are run is already slightly unusual, and so `disabledTests` didn't work.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91118
+base-commit: 96c4c0cc35109999360b9150d9f05d0332222857
