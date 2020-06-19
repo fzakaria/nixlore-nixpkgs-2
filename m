@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: 0.11.0 -> 0.11.1
-Date: Fri, 19 Jun 2020 16:48:33 +0000
-Message-ID: <90666.c646746616@nixpkgs.nixlore.dev>
-In-Reply-To: <90666@nixpkgs.nixlore.dev>
-References: <90666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wasabibackend: init 1.1.11.1
+Date: Fri, 19 Jun 2020 16:49:25 +0000
+Message-ID: <90884.r434217229@nixpkgs.nixlore.dev>
+In-Reply-To: <90884@nixpkgs.nixlore.dev>
+References: <90884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90666#issuecomment-646746616
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884#pullrequestreview-434217229
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks ❤️.
+Approved.
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
