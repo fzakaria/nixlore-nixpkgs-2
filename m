@@ -1,35 +1,34 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add mdlayher GPG key
-Date: Fri, 19 Jun 2020 16:09:06 +0000
-Message-ID: <91105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add mdlayher GPG key
+Date: Fri, 19 Jun 2020 16:09:07 +0000
+Message-ID: <91105.patch.f6268291f955@nixpkgs.nixlore.dev>
+In-Reply-To: <91105@nixpkgs.nixlore.dev>
+References: <91105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91105/commits/f6268291f9559566031f3dbfc7102ce7bc6c2989
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matt Layher <mdlayher@gmail.com>
-
-###### Motivation for this change
-
-Add GPG key metadata that I'm using to sign my git commits.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91105
-base-commit: eca6581a34563f167a9e44d6ccdb549d2850b636
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 47ef2cc1f6ce..04993dc1f374 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5008,6 +5008,10 @@
+     github = "mdlayher";
+     githubId = 1926905;
+     name = "Matt Layher";
++    keys = [{
++      longkeyid = "rsa2048/0x77BFE531397EDE94";
++      fingerprint = "D709 03C8 0BE9 ACDC 14F0  3BFB 77BF E531 397E DE94";
++    }];
+   };
+   meditans = {
+     email = "meditans@gmail.com";
