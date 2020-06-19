@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "macalimlim" <macalimlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wasabibackend: init 1.1.11.1
-Date: Fri, 19 Jun 2020 14:44:56 +0000
-Message-ID: <90884.c646676836@nixpkgs.nixlore.dev>
-In-Reply-To: <90884@nixpkgs.nixlore.dev>
-References: <90884@nixpkgs.nixlore.dev>
+Subject: Re: LightDM background no longer can be set to a simple color, conflicting with the documentation
+Date: Fri, 19 Jun 2020 14:56:18 +0000
+Message-ID: <90558.c646682353@nixpkgs.nixlore.dev>
+In-Reply-To: <90558@nixpkgs.nixlore.dev>
+References: <90558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90884#issuecomment-646676836
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90558#issuecomment-646682353
+X-GitHub-Login: macalimlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test wasabibackend
+I would prefer having two separate configurations for setting the background image and the background color...
