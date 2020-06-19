@@ -1,15 +1,19 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sequoia: unbreak on darwin
-Date: Fri, 19 Jun 2020 14:47:11 +0000
-Message-ID: <91056.c646677963@nixpkgs.nixlore.dev>
-In-Reply-To: <91056@nixpkgs.nixlore.dev>
-References: <91056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode: 2.6 -> 2.7
+Date: Fri, 19 Jun 2020 15:04:54 +0000
+Message-ID: <91097.r434149282@nixpkgs.nixlore.dev>
+In-Reply-To: <91097@nixpkgs.nixlore.dev>
+References: <91097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91056#issuecomment-646677963
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91097#pullrequestreview-434149282
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I see you are a trusted user for ofBorg. Could you please trigger a build on darwin?
+I saw that the upstream project also has man pages, perhaps this version bump is a good excuse/occasion to add them as well using the `installManPage` command provided by the `installShellFiles` hook?
+
+Since upstream also has a changelog for this version, it would be nice to add it to the commit message as well:
+
+https://github.com/garabik/unicode/releases/tag/v2.7
