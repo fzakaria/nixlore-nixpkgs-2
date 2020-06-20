@@ -1,66 +1,34 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jduan" <jduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] hardware.deviceTree: add name
-Date: Sat, 20 Jun 2020 21:34:34 +0000
-Message-ID: <91195.patch.387f3b58d2cf@nixpkgs.nixlore.dev>
-In-Reply-To: <91195@nixpkgs.nixlore.dev>
-References: <91195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fastmod: init at 0.4.0
+Date: Sat, 20 Jun 2020 21:37:23 +0000
+Message-ID: <91196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195/commits/387f3b58d2cfe131700a3c40541665c1dfde1bbb
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91196
+X-GitHub-Login: jduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be used to explicitly specify a specific dtb file, relative to
-the dtb base.
+###### Motivation for this change
 
-Update the generic-extlinux-compatible module to make use of this option.
+This adds a package for https://github.com/facebookincubator/fastmod, a CLI tool for refactoring code.
+
+###### Things done
+I ran `nix-build -A fastmod default.nix` and tested the binary built. It worked as expected.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/hardware/device-tree.nix                | 11 +++++++++++
- .../loader/generic-extlinux-compatible/default.nix    |  3 ++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-index 6ae638f17cc9..b3f1dda98c89 100644
---- a/nixos/modules/hardware/device-tree.nix
-+++ b/nixos/modules/hardware/device-tree.nix
-@@ -27,6 +27,17 @@ in {
-           '';
-         };
- 
-+        name = mkOption {
-+          default = null;
-+          example = "some-dtb.dtb";
-+          type = types.nullOr types.str;
-+          description = ''
-+            The name of an explicit dtb to be loaded, relative to the dtb base.
-+            Useful in extlinux scenarios if the bootloader doesn't pick the
-+            right .dtb file from FDTDIR.
-+          '';
-+        };
-+
-         overlays = mkOption {
-           default = [];
-           example = literalExample
-diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-index 5ddf96f57909..416f8aeb1d38 100644
---- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-+++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-@@ -4,6 +4,7 @@ with lib;
- 
- let
-   blCfg = config.boot.loader;
-+  dtCfg = config.hardware.deviceTree;
-   cfg = blCfg.generic-extlinux-compatible;
- 
-   timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
-@@ -53,7 +54,7 @@ in
-   };
- 
-   config = let
--    builderArgs = "-g ${toString cfg.configurationLimit} -t ${timeoutStr}";
-+    builderArgs = "-g ${toString cfg.configurationLimit} -t ${timeoutStr}" + lib.optionalString (dtCfg.name != null) " -n ${dtCfg.name}";
-   in
-     mkIf cfg.enable {
-       system.build.installBootLoader = "${builder} ${builderArgs} -c";
+GitHub: https://github.com/NixOS/nixpkgs/pull/91196
+base-commit: 44d75efd7fdd135e4d03b03398599e103c19dbac
