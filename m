@@ -1,42 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.NetDBus: fix cross compilation
-Date: Sat, 20 Jun 2020 00:06:50 +0000
-Message-ID: <91134.patch.993ca7678ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <91134@nixpkgs.nixlore.dev>
-References: <91134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipfs: 0.5.1 -> 0.6.0
+Date: Sat, 20 Jun 2020 00:22:52 +0000
+Message-ID: <91135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91134/commits/993ca7678ccbadbbc46b7a94e494bb694599b8d2
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91135
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make Makefile.PL read the location to the `pkgconfig` binary from the
-`PKG_CONFIG` environment variable.
----
- pkgs/top-level/perl-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/ipfs/go-ipfs/releases/tag/v0.6.0
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e212da337696..b3e44398f6a6 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13707,9 +13707,16 @@ let
-       url = "mirror://cpan/authors/id/D/DA/DANBERR/Net-DBus-1.2.0.tar.gz";
-       sha256 = "e7a1ac9ef4a1235b3fdbd5888f86c347182306467bd79abc9b0756a64b441cbc";
-     };
--    nativeBuildInputs = [ pkgs.buildPackages.pkgconfig ];
-+    nativeBuildInputs = [ buildPackages.pkgconfig ];
-     buildInputs = [ pkgs.dbus TestPod TestPodCoverage ];
-     propagatedBuildInputs = [ XMLTwig ];
-+
-+    # https://gitlab.com/berrange/perl-net-dbus/-/merge_requests/19
-+    patches = (fetchpatch {
-+      url = "https://gitlab.com/berrange/perl-net-dbus/-/commit/6bac8f188fb06e5e5edd27aee672d66b7c28caa4.patch";
-+      sha256 = "19nf4xn9xhyd0sd2az9iliqldjj0k6ah2dmkyqyvq4rp2d9k5jgb";
-+    });
-+
-     meta = {
-       homepage = "http://www.freedesktop.org/wiki/Software/dbus";
-       description = "Extension for the DBus bindings";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91135
+base-commit: be707e4cc5c8911ddd8dda582d3fb88ec8559866
