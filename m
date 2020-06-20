@@ -1,83 +1,71 @@
-From: "Alberto Berti" <alberto@metapensiero.it>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Link X1 6th gen to the README (#69)
-Date: Sat, 20 Jun 2020 11:11:44 +0000
-Message-ID: <91160.patch.56b7d7254f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] apple/macbook-pro/11-5: init
+Date: Sat, 20 Jun 2020 11:11:45 +0000
+Message-ID: <91160.patch.93d292b8306e@nixpkgs.nixlore.dev>
 In-Reply-To: <91160@nixpkgs.nixlore.dev>
 References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/56b7d7254f6acb00112f25f9c38a2ff02f1f46c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/93d292b8306e09a0273eb09eeee957f316b72be8
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.org | 57 +++++++++++++++++++++++++++---------------------------
- 1 file changed, 29 insertions(+), 28 deletions(-)
+ README.org                         |  1 +
+ apple/macbook-pro/11-5/README.wiki |  8 ++++++++
+ apple/macbook-pro/11-5/default.nix | 17 +++++++++++++++++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 apple/macbook-pro/11-5/README.wiki
+ create mode 100644 apple/macbook-pro/11-5/default.nix
 
 diff --git a/README.org b/README.org
-index 435241c63af6..ce0dcb0b4886 100644
+index ce0dcb0b4886..1ed22eeb5cd4 100644
 --- a/README.org
 +++ b/README.org
-@@ -15,31 +15,32 @@ should look like:
- 
- ** Profiles
- 
--|---------------------------+--------------------------------------------|
--| Model                     | Path                                       |
--|---------------------------+--------------------------------------------|
--| [[file:acer/aspire/4810t][Acer Aspire 4810T]]         | ~<nixos-hardware/acer/aspire/4810t>~       |
--| Airis N990                | ~<nixos-hardware/airis/n990>~              |
--| Apple MacBook Air 4,X     | ~<nixos-hardware/apple/macbook-air/4>~     |
--| Apple MacBook Air 6,X     | ~<nixos-hardware/apple/macbook-air/6>~     |
--| [[file:apple/macbook-pro/10-1][Apple MacBook Pro 10,1]]    | ~<nixos-hardware/apple/macbook-pro/10-1>~  |
--| Apple MacBook Pro 12,1    | ~<nixos-hardware/apple/macbook-pro/12-1>~  |
--| [[file:dell/xps/15-9550][Dell XPS 15 9550]]          | ~<nixos-hardware/dell/xps/15-9550>~        |
--| [[file:inversepath/usbarmory][Inverse Path USB armory]]   | ~<nixos-hardware/inversepath/usbarmory>~   |
--| Lenovo IdeaPad Z510       | ~<nixos-hardware/lenovo/ideapad/z510>~     |
--| Lenovo ThinkPad T410      | ~<nixos-hardware/lenovo/thinkpad/t410>~    |
--| Lenovo ThinkPad T440p     | ~<nixos-hardware/lenovo/thinkpad/t440p>~   |
--| Lenovo ThinkPad T460s     | ~<nixos-hardware/lenovo/thinkpad/t460s>~   |
--| Lenovo ThinkPad X140e     | ~<nixos-hardware/lenovo/thinkpad/x140e>~   |
--| Lenovo ThinkPad X220      | ~<nixos-hardware/lenovo/thinkpad/x220>~    |
--| Lenovo ThinkPad X230      | ~<nixos-hardware/lenovo/thinkpad/x230>~    |
--| Lenovo ThinkPad X250      | ~<nixos-hardware/lenovo/thinkpad/x250>~    |
--| Lenovo ThinkPad X270      | ~<nixos-hardware/lenovo/thinkpad/x270>~    |
--| [[file:microsoft/surface-pro/3][Microsoft Surface Pro 3]]   | ~<nixos-hardware/microsoft/surface-pro/3>~ |
--| PC Engines APU            | ~<nixos-hardware/pcengines/apu>~           |
--| [[file:raspberry-pi/2][Raspberry Pi 2]]            | ~<nixos-hardware/raspberry-pi/2>~          |
--| [[file:samsung/np900x3c][Samsung Series 9 NP900X3C]] | ~<nixos-hardware/samsung/np900x3c>~        |
--| [[file:purism/librem/13v3][Purism Librem 13v3]] | ~<nixos-hardware/purism/librem/13v3>~ |
--| Supermicro A1SRi-2758F    | ~<nixos-hardware/supermicro/a1sri-2758f>~  |
--| Supermicro X10SLL-F       | ~<nixos-hardware/supermicro/x10sll-f>~     |
--|---------------------------+--------------------------------------------|
-+|-----------------------------+-----------------------------------------------|
-+| Model                       | Path                                          |
-+|-----------------------------+-----------------------------------------------|
-+| [[file:acer/aspire/4810t][Acer Aspire 4810T]]           | ~<nixos-hardware/acer/aspire/4810t>~          |
-+| Airis N990                  | ~<nixos-hardware/airis/n990>~                 |
-+| Apple MacBook Air 4,X       | ~<nixos-hardware/apple/macbook-air/4>~        |
-+| Apple MacBook Air 6,X       | ~<nixos-hardware/apple/macbook-air/6>~        |
-+| [[file:apple/macbook-pro/10-1][Apple MacBook Pro 10,1]]      | ~<nixos-hardware/apple/macbook-pro/10-1>~     |
-+| Apple MacBook Pro 12,1      | ~<nixos-hardware/apple/macbook-pro/12-1>~     |
-+| [[file:dell/xps/15-9550][Dell XPS 15 9550]]            | ~<nixos-hardware/dell/xps/15-9550>~           |
-+| [[file:inversepath/usbarmory][Inverse Path USB armory]]     | ~<nixos-hardware/inversepath/usbarmory>~      |
-+| Lenovo IdeaPad Z510         | ~<nixos-hardware/lenovo/ideapad/z510>~        |
-+| Lenovo ThinkPad T410        | ~<nixos-hardware/lenovo/thinkpad/t410>~       |
-+| Lenovo ThinkPad T440p       | ~<nixos-hardware/lenovo/thinkpad/t440p>~      |
-+| Lenovo ThinkPad T460s       | ~<nixos-hardware/lenovo/thinkpad/t460s>~      |
-+| Lenovo ThinkPad X140e       | ~<nixos-hardware/lenovo/thinkpad/x140e>~      |
-+| Lenovo ThinkPad X220        | ~<nixos-hardware/lenovo/thinkpad/x220>~       |
-+| Lenovo ThinkPad X230        | ~<nixos-hardware/lenovo/thinkpad/x230>~       |
-+| Lenovo ThinkPad X250        | ~<nixos-hardware/lenovo/thinkpad/x250>~       |
-+| Lenovo ThinkPad X270        | ~<nixos-hardware/lenovo/thinkpad/x270>~       |
-+| [[file:lenovo/thinkpad/x1/6th-gen][Lenovo ThinkPad X1 6th gen.]] | ~<nixos-hardware/lenovo/thinkpad/x1/6th-gen>~ |
-+| [[file:microsoft/surface-pro/3][Microsoft Surface Pro 3]]     | ~<nixos-hardware/microsoft/surface-pro/3>~    |
-+| PC Engines APU              | ~<nixos-hardware/pcengines/apu>~              |
-+| [[file:raspberry-pi/2][Raspberry Pi 2]]              | ~<nixos-hardware/raspberry-pi/2>~             |
-+| [[file:samsung/np900x3c][Samsung Series 9 NP900X3C]]   | ~<nixos-hardware/samsung/np900x3c>~           |
-+| [[file:purism/librem/13v3][Purism Librem 13v3]]          | ~<nixos-hardware/purism/librem/13v3>~         |
-+| Supermicro A1SRi-2758F      | ~<nixos-hardware/supermicro/a1sri-2758f>~     |
-+| Supermicro X10SLL-F         | ~<nixos-hardware/supermicro/x10sll-f>~        |
-+|-----------------------------+-----------------------------------------------|
+@@ -23,6 +23,7 @@ should look like:
+ | Apple MacBook Air 4,X       | ~<nixos-hardware/apple/macbook-air/4>~        |
+ | Apple MacBook Air 6,X       | ~<nixos-hardware/apple/macbook-air/6>~        |
+ | [[file:apple/macbook-pro/10-1][Apple MacBook Pro 10,1]]      | ~<nixos-hardware/apple/macbook-pro/10-1>~     |
++| [[file:apple/macbook-pro/11-5][Apple MacBook Pro 11,5]]      | ~<nixos-hardware/apple/macbook-pro/11-5>~     |
+ | Apple MacBook Pro 12,1      | ~<nixos-hardware/apple/macbook-pro/12-1>~     |
+ | [[file:dell/xps/15-9550][Dell XPS 15 9550]]            | ~<nixos-hardware/dell/xps/15-9550>~           |
+ | [[file:inversepath/usbarmory][Inverse Path USB armory]]     | ~<nixos-hardware/inversepath/usbarmory>~      |
+diff --git a/apple/macbook-pro/11-5/README.wiki b/apple/macbook-pro/11-5/README.wiki
+new file mode 100644
+index 000000000000..6e1e8a82d053
+--- /dev/null
++++ b/apple/macbook-pro/11-5/README.wiki
+@@ -0,0 +1,8 @@
++= Apple MacBook Pro 11,5 =
++
++This configuration will '''not''' work with MacBook Pro 11,2 or 11,3 models.
++
++The [https://support.apple.com/kb/SP719 MacBookPro11,4 and MacBookPro11,5] models ship with a discrete ATI graphics card (whereas MacBookPro11,2 and MacBookPro11,3 ship with NVidia cards). This is alongside the usual integrated Intel GPU.
++
++You may wish to look into dynamic switching between integrated and discrete graphics, but this config doesn't attempt it.
++
+diff --git a/apple/macbook-pro/11-5/default.nix b/apple/macbook-pro/11-5/default.nix
+new file mode 100644
+index 000000000000..b5c36a67f5dd
+--- /dev/null
++++ b/apple/macbook-pro/11-5/default.nix
+@@ -0,0 +1,17 @@
++{ lib, pkgs, ... }:
++
++{
++  imports = [
++    ../.
++    ../../../common/pc/laptop/ssd
++    <nixpkgs/nixos/modules/hardware/network/broadcom-43xx.nix>
++  ];
++
++  boot.loader.systemd-boot.enable = true;
++  boot.loader.efi.canTouchEfiVariables = true;
++
++  # Apparently this is currently only supported by ati_unfree drivers, not ati
++  hardware.opengl.driSupport32Bit = false;
++
++  services.xserver.videoDrivers = [ "ati" ];
++}
