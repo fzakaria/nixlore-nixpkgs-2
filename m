@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcache-tools: Fix the cross compilation
-Date: Sat, 20 Jun 2020 14:17:33 +0000
-Message-ID: <91109.c647001547@nixpkgs.nixlore.dev>
-In-Reply-To: <91109@nixpkgs.nixlore.dev>
-References: <91109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware: adjust readme to the new location
+Date: Sat, 20 Jun 2020 14:31:02 +0000
+Message-ID: <91166.c647003038@nixpkgs.nixlore.dev>
+In-Reply-To: <91166@nixpkgs.nixlore.dev>
+References: <91166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91109#issuecomment-647001547
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91166#issuecomment-647003038
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Submitted a PR upstream: https://github.com/g2p/bcache-tools/pull/33
+Maybe move to https://github.com/NixOS/nixpkgs/pull/91167?
