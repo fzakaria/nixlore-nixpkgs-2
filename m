@@ -1,80 +1,58 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.extension-helpers: init at 0.1
-Date: Sat, 20 Jun 2020 16:53:17 +0000
-Message-ID: <91180.patch.610640e948c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.reproject: 0.6 -> 0.7.1, fix build
+Date: Sat, 20 Jun 2020 16:53:18 +0000
+Message-ID: <91180.patch.79caab737f97@nixpkgs.nixlore.dev>
 In-Reply-To: <91180@nixpkgs.nixlore.dev>
 References: <91180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91180/commits/610640e948c224215f315be60add68a135a65be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91180/commits/79caab737f97383342796010252698f3543742c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extension-helpers/default.nix             | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/extension-helpers/default.nix
+ .../python-modules/reproject/default.nix           | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
-new file mode 100644
-index 000000000000..0c23a69a89cd
---- /dev/null
-+++ b/pkgs/development/python-modules/extension-helpers/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy27
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
+index 43fd7fe67de9..ccc76734461e 100644
+--- a/pkgs/development/python-modules/reproject/default.nix
++++ b/pkgs/development/python-modules/reproject/default.nix
+@@ -6,30 +6,26 @@
+ , astropy
+ , astropy-healpix
+ , astropy-helpers
++, extension-helpers
+ , scipy
+ , pytest
+ , pytest-astropy
 +, setuptools_scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "extension-helpers";
-+  version = "0.1";
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10iqjzmya2h4sk765dlm1pbqypwlqyh8rw59a5m9i63d3klnz2mc";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools_scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # avoid importing local module
-+  preCheck = ''
-+    cd extension_helpers
-+  '';
-+
-+  # assumes setup.py is in pwd
-+  disabledTests = [ "compiler_module" ];
-+
-+  meta = with lib; {
-+    description = "Helpers to assist with building packages with compiled C/Cython extensions";
-+    homepage = "https://github.com/astropy/extension-helpers";
-+    license = licenses.bsd3;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f3675f05743a..24dfbe497144 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6012,6 +6012,8 @@ in {
+ , cython
+ }:
  
-   extras = callPackage ../development/python-modules/extras { };
+ buildPythonPackage rec {
+   pname = "reproject";
+-  version = "0.6";
++  version = "0.7.1";
  
-+  extension-helpers = callPackage ../development/python-modules/extension-helpers { };
-+
-   texttable = callPackage ../development/python-modules/texttable { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "484fde86d70d972d703038f138d7c2966ddf51171a6e79bd84e82ea270e27af3";
++    sha256 = "1jsc3ad518vyys5987fr1achq8qvnz8rm80zp5an9qxlwr4zmh4m";
+   };
  
-   textwrap3 =  callPackage ../development/python-modules/textwrap3 { };
+   propagatedBuildInputs = [ numpy astropy astropy-healpix astropy-helpers scipy ];
+ 
+-  nativeBuildInputs = [ astropy-helpers cython ];
+-
+-  # Fix tests
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/astropy/reproject/pull/218/commits/4661e075137424813ed77f1ebcbc251fee1b8467.patch";
+-    sha256 = "13g3h824pqn2lgypzg1b87vkd44y7m302lhw3kh4rfww1dkzhm9v";
+-  }) ];
++  nativeBuildInputs = [ astropy-helpers cython extension-helpers setuptools_scm ];
+ 
+   # Disable automatic update of the astropy-helper module
+   postPatch = ''
