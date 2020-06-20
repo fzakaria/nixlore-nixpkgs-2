@@ -1,70 +1,66 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] extlinux-conf-builder.sh: allow a custom FDT to be specified
-Date: Sat, 20 Jun 2020 21:34:33 +0000
-Message-ID: <91195.patch.bd8137aef1a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] hardware.deviceTree: add name
+Date: Sat, 20 Jun 2020 21:34:34 +0000
+Message-ID: <91195.patch.387f3b58d2cf@nixpkgs.nixlore.dev>
 In-Reply-To: <91195@nixpkgs.nixlore.dev>
 References: <91195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195/commits/bd8137aef1a5716e315fdcd8987b22062ffe8eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195/commits/387f3b58d2cfe131700a3c40541665c1dfde1bbb
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some bootloaders might not properly detect the model.
-If the specific model is known by configuration, provide a way to
-explicitly point to a specific dtb in the extlinux.conf.
----
- .../extlinux-conf-builder.sh                    | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+This can be used to explicitly specify a specific dtb file, relative to
+the dtb base.
 
-diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-index 0092ee92b62f..854684b87fac 100644
---- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-+++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-@@ -6,7 +6,7 @@ export PATH=/empty
- for i in @path@; do PATH=$PATH:$i/bin; done
+Update the generic-extlinux-compatible module to make use of this option.
+---
+ nixos/modules/hardware/device-tree.nix                | 11 +++++++++++
+ .../loader/generic-extlinux-compatible/default.nix    |  3 ++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+index 6ae638f17cc9..b3f1dda98c89 100644
+--- a/nixos/modules/hardware/device-tree.nix
++++ b/nixos/modules/hardware/device-tree.nix
+@@ -27,6 +27,17 @@ in {
+           '';
+         };
  
- usage() {
--    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>]" >&2
-+    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>] [-n <dtbName>]" >&2
-     exit 1
- }
++        name = mkOption {
++          default = null;
++          example = "some-dtb.dtb";
++          type = types.nullOr types.str;
++          description = ''
++            The name of an explicit dtb to be loaded, relative to the dtb base.
++            Useful in extlinux scenarios if the bootloader doesn't pick the
++            right .dtb file from FDTDIR.
++          '';
++        };
++
+         overlays = mkOption {
+           default = [];
+           example = literalExample
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+index 5ddf96f57909..416f8aeb1d38 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+@@ -4,6 +4,7 @@ with lib;
  
-@@ -15,7 +15,7 @@ default=                # Default configuration
- target=/boot            # Target directory
- numGenerations=0        # Number of other generations to include in the menu
+ let
+   blCfg = config.boot.loader;
++  dtCfg = config.hardware.deviceTree;
+   cfg = blCfg.generic-extlinux-compatible;
  
--while getopts "t:c:d:g:" opt; do
-+while getopts "t:c:d:g:n:" opt; do
-     case "$opt" in
-         t) # U-Boot interprets '0' as infinite and negative as instant boot
-             if [ "$OPTARG" -lt 0 ]; then
-@@ -29,6 +29,7 @@ while getopts "t:c:d:g:" opt; do
-         c) default="$OPTARG" ;;
-         d) target="$OPTARG" ;;
-         g) numGenerations="$OPTARG" ;;
-+        n) dtbName="$OPTARG" ;;
-         \?) usage ;;
-     esac
- done
-@@ -96,7 +97,17 @@ addEntry() {
-     echo "  LINUX ../nixos/$(basename $kernel)"
-     echo "  INITRD ../nixos/$(basename $initrd)"
-     if [ -d "$dtbDir" ]; then
--        echo "  FDTDIR ../nixos/$(basename $dtbs)"
-+        # if a dtbName was specified explicitly, use that, else use FDTDIR
-+        if [ -n "$dtbName" ]; then
-+            echo "  FDT ../nixos/$(basename $dtbs)/${dtbName}"
-+        else
-+            echo "  FDTDIR ../nixos/$(basename $dtbs)"
-+        fi
-+    else
-+        if [ -n "$dtbName" ]; then
-+            echo "Explicitly requested dtbName $dtbName, but there's no FDTDIR - bailing out." >&2
-+            exit 1
-+        fi
-     fi
-     echo "  APPEND systemConfig=$path init=$path/init $extraParams"
- }
+   timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
+@@ -53,7 +54,7 @@ in
+   };
+ 
+   config = let
+-    builderArgs = "-g ${toString cfg.configurationLimit} -t ${timeoutStr}";
++    builderArgs = "-g ${toString cfg.configurationLimit} -t ${timeoutStr}" + lib.optionalString (dtCfg.name != null) " -n ${dtCfg.name}";
+   in
+     mkIf cfg.enable {
+       system.build.installBootLoader = "${builder} ${builderArgs} -c";
