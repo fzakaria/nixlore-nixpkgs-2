@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf: increase the page size alignment on Aarch64 to support 64K pages
-Date: Sat, 20 Jun 2020 01:01:22 +0000
-Message-ID: <89317.c646911272@nixpkgs.nixlore.dev>
-In-Reply-To: <89317@nixpkgs.nixlore.dev>
-References: <89317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Sat, 20 Jun 2020 01:02:00 +0000
+Message-ID: <89453.c646911359@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89317#issuecomment-646911272
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-646911359
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made an attempt at a patchelf fix in https://github.com/NixOS/patchelf/pull/216
+@Mic92  - I think nothing else is outstanding here.
