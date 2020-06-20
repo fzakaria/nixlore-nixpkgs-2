@@ -1,31 +1,33 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] efibootmgr: Fix the cross compilation
-Date: Sat, 20 Jun 2020 10:31:11 +0000
-Message-ID: <91156.patch.5afd967d702b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openldap: Fix the cross compilation
+Date: Sat, 20 Jun 2020 10:31:12 +0000
+Message-ID: <91156.patch.bf965338df18@nixpkgs.nixlore.dev>
 In-Reply-To: <91156@nixpkgs.nixlore.dev>
 References: <91156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91156/commits/5afd967d702b4ba38b9ed61c9fa77b9441cf956d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91156/commits/bf965338df18335c1894855566badd0a4ecbccfa
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/efibootmgr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/openldap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/efibootmgr/default.nix b/pkgs/tools/system/efibootmgr/default.nix
-index 3323ac248974..dd898de0fc26 100644
---- a/pkgs/tools/system/efibootmgr/default.nix
-+++ b/pkgs/tools/system/efibootmgr/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   # We have no LTO here since commit 22284b07.
-   postPatch = if stdenv.isi686 then "sed '/^CFLAGS/s/-flto//' -i Make.defaults" else null;
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index a4274f064e56..56955b88ee4c 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
  
--  makeFlags = [ "EFIDIR=nixos" ];
-+  makeFlags = [ "EFIDIR=nixos" "PKG_CONFIG=${stdenv.cc.targetPrefix}pkg-config" ];
+   postBuild = ''
+-    make $makeFlags -C contrib/slapd-modules/passwd/sha2
+-    make $makeFlags -C contrib/slapd-modules/passwd/pbkdf2
++    make $makeFlags CC=$CC -C contrib/slapd-modules/passwd/sha2
++    make $makeFlags CC=$CC -C contrib/slapd-modules/passwd/pbkdf2
+   '';
  
-   installFlags = [ "prefix=$(out)" ];
- 
+   doCheck = false; # needs a running LDAP server
