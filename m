@@ -1,31 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: 0.111.0 -> 0.111.4
-Date: Sat, 20 Jun 2020 10:07:02 +0000
-Message-ID: <91154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/home-assistant: make service reloadable
+Date: Sat, 20 Jun 2020 10:07:03 +0000
+Message-ID: <91154.patch.26e9a3498b44@nixpkgs.nixlore.dev>
+In-Reply-To: <91154@nixpkgs.nixlore.dev>
+References: <91154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91154/commits/26e9a3498b44afa5604dfe698607b59fde104d3f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This allows quick reloads using the following trick:
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+$(nix-build --show-trace --no-out-link \
+  -E '(with import <nixpkgs/nixos> {};
+       pkgs.writeScript "update-hass-config"
+       config.systemd.services.home-assistant.preStart)')
+systemctl reload home-assistant
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91154
-base-commit: ab844b28e3aaef29b36ff4c08254c795e0b157e6
+ nixos/modules/services/misc/home-assistant.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index 8ce2437841b0..0477254e7c18 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -240,6 +240,7 @@ in {
+       '');
+       serviceConfig = {
+         ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         User = "hass";
+         Group = "hass";
+         Restart = "on-failure";
