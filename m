@@ -1,37 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa.drivers: build with patchelf 0.9, as a quick hack
-Date: Sat, 20 Jun 2020 10:37:14 +0000
-Message-ID: <91157.patch.a52ec5663724@nixpkgs.nixlore.dev>
-In-Reply-To: <91157@nixpkgs.nixlore.dev>
-References: <91157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] ansible: v2.9.9 -> v2.9.10
+Date: Sat, 20 Jun 2020 10:37:15 +0000
+Message-ID: <91158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91157/commits/a52ec5663724a9bd37436f71a6894a7d01699804
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 565468714128..80a75d15b2bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13799,7 +13799,13 @@ in
-     llvmPackages = llvmPackages_9;
-     inherit (darwin.apple_sdk.frameworks) OpenGL;
-     inherit (darwin.apple_sdk.libs) Xplugin;
--  };
-+  }
-+    # Temporary fix for .drivers that avoids causing lots of rebuilds; see #91145
-+     // { drivers = (mesa.overrideAttrs (a: {
-+            nativeBuildInputs = [ patchelf_0_9 ] ++ a.nativeBuildInputs or [];
-+          })).drivers;
-+        }
-+    ;
- 
-   mesa_glu =  callPackage ../development/libraries/mesa-glu {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+###### Motivation for this change
+
+New upstream release.
+
+https://github.com/ansible/ansible/blob/stable-2.9/changelogs/CHANGELOG-v2.9.rst#v2-9-10
+
+(cherry picked from commit 11e5ca3caac59de44674056e90f6c5d7dbdcb795)
+
+Backport of #91107
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91158
+base-commit: a4a203e995ad85b1ac662d6926bbb6b40422a899
