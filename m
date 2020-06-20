@@ -1,34 +1,35 @@
-From: "jduan" <jduan@users.noreply.github.com>
+From: "Jingjing Duan" <duanjingjing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fastmod: init at 0.4.0
-Date: Sat, 20 Jun 2020 21:37:23 +0000
-Message-ID: <91196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jduan
+Date: Sat, 20 Jun 2020 21:37:24 +0000
+Message-ID: <91196.patch.d9c5a0a13e18@nixpkgs.nixlore.dev>
+In-Reply-To: <91196@nixpkgs.nixlore.dev>
+References: <91196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91196/commits/d9c5a0a13e18ef2fa84339449caf77465b5787af
 X-GitHub-Login: jduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a package for https://github.com/facebookincubator/fastmod, a CLI tool for refactoring code.
-
-###### Things done
-I ran `nix-build -A fastmod default.nix` and tested the binary built. It worked as expected.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91196
-base-commit: 44d75efd7fdd135e4d03b03398599e103c19dbac
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4d895d057927..549168cfae08 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3536,6 +3536,12 @@
+     githubId = 117874;
+     name = "Jeroen de Haas";
+   };
++  jduan = {
++    name = "Jingjing Duan";
++    email = "duanjingjing@gmail.com";
++    github = "jduan";
++    githubId = 452450;
++  };
+   jefdaj = {
+     email = "jefdaj@gmail.com";
+     github = "jefdaj";
