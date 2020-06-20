@@ -1,29 +1,27 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud19: init at 19.0.0
-Date: Sat, 20 Jun 2020 09:04:45 +0000
-Message-ID: <89427.rc443115256@nixpkgs.nixlore.dev>
-In-Reply-To: <89427.patch.f326e5a35e82@nixpkgs.nixlore.dev>
-References: <89427@nixpkgs.nixlore.dev> <89427.patch.f326e5a35e82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuptime: 4.1.0 -> 5.0.0
+Date: Sat, 20 Jun 2020 10:35:24 +0000
+Message-ID: <89235.rc443120663@nixpkgs.nixlore.dev>
+In-Reply-To: <89235.rc443060702@nixpkgs.nixlore.dev>
+References: <89235@nixpkgs.nixlore.dev> <89235.rc443060702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89427#discussion_r443115256
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89235#discussion_r443120663
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -360,6 +370,8 @@ in {
->        };
+> diff --git a/pkgs/tools/system/tuptime/default.nix b/pkgs/tools/system/tuptime/default.nix
+> @@ -20,9 +20,14 @@ stdenv.mkDerivation rec {
+> [...]
+>      cp src/man/tuptime.1 $out/share/man/man1/
 >  
->        systemd.services = {
-> +        phpfpm-nextcloud.restartTriggers = [ cfg.package ];
+> -    # upstream only ships this, there are more scripts there...
+> -    mkdir -p $out/usr/share/doc/tuptime/contrib
+> -    cp misc/scripts/uptimed-to-tuptime.py $out/usr/share/doc/tuptime/contrib/
+> +    install -Dm 0755 $src/misc/scripts/db-tuptime-migrate-4.0-to-5.0.sh $out/share/tuptime/db-tuptime-migrate-4.0-to-5.0.sh
+> +
+> +    # no _tuptime group is created by the nixos module, only change the user
 
-What about providing a bit of context?
-
-```suggestion
-        # When upgrading the Nextcloud package, Nextcloud can report errors such as 
-        # "The files of the app [all apps in /var/lib/nextcloud/apps] were not replaced correctly"
-        # Restarting phpfpm on Nextcloud package update fix these issues (but this is a workaround).
-        phpfpm-nextcloud.restartTriggers = [ cfg.package ];
-```
+Sounds good, I think creating a group has no negative consequences and seems more maintainable than the patch :+1:
