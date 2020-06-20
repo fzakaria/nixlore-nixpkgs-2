@@ -1,17 +1,20 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] flashplayer: 32.0.0.363 -> 32.0.0.387 [Critical security fixes]
-Date: Sat, 20 Jun 2020 04:25:45 +0000
-Message-ID: <91140.r434401943@nixpkgs.nixlore.dev>
-In-Reply-To: <91140@nixpkgs.nixlore.dev>
-References: <91140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.18.1 -> 1.18.2
+Date: Sat, 20 Jun 2020 04:32:29 +0000
+Message-ID: <91137.c646939754@nixpkgs.nixlore.dev>
+In-Reply-To: <91137@nixpkgs.nixlore.dev>
+References: <91137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91140#pullrequestreview-434401943
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91137#issuecomment-646939754
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 91137` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+  2 packages built:
+- cri-o
+
+- cri-o-unwrapped
