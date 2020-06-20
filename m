@@ -1,49 +1,36 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3.pkgs.influxdb: fix build
-Date: Sat, 20 Jun 2020 10:07:04 +0000
-Message-ID: <91154.patch.d690aa8ecd82@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3.pkgs.pyicloud: fix build
+Date: Sat, 20 Jun 2020 10:07:05 +0000
+Message-ID: <91154.patch.6c1aea69c616@nixpkgs.nixlore.dev>
 In-Reply-To: <91154@nixpkgs.nixlore.dev>
 References: <91154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91154/commits/d690aa8ecd82c4c0dfa8f4c5a51f4f787084cdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91154/commits/6c1aea69c616b5c2c060c0f6a03cc0282dc17081
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/influxdb/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyicloud/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb/default.nix b/pkgs/development/python-modules/influxdb/default.nix
-index 0cc32dbc874d..650235b29401 100644
---- a/pkgs/development/python-modules/influxdb/default.nix
-+++ b/pkgs/development/python-modules/influxdb/default.nix
-@@ -5,6 +5,8 @@
- , dateutil
- , pytz
- , six
-+, msgpack
-+, fetchpatch
- }:
+diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
+index 2725aca5a826..6e808a010585 100644
+--- a/pkgs/development/python-modules/pyicloud/default.nix
++++ b/pkgs/development/python-modules/pyicloud/default.nix
+@@ -38,9 +38,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -16,9 +18,16 @@ buildPythonPackage rec {
-     sha256 = "9bcaafd57ac152b9824ab12ed19f204206ef5df8af68404770554c5b55b475f6";
-   };
+   postPatch = ''
+     sed -i \
+-      -e 's!click>=6.0,<7.0!click!' \
+-      -e 's!keyring>=8.0,<9.0!keyring!' \
+-      -e 's!keyrings.alt>=1.0,<2.0!keyrings.alt!' \
++      -e 's!click>=.*!click!' \
++      -e 's!keyring>=.*!keyring!' \
++      -e 's!keyrings.alt>=.*!keyrings.alt!' \
++      -e 's!tzlocal==.*!tzlocal!' \
+       requirements.txt
+   '';
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/influxdata/influxdb-python/commit/cc41e290f690c4eb67f75c98fa9f027bdb6eb16b.patch";
-+      sha256 = "1fb9qrq1kp24pixjwvzhdy67z3h0wnj92aj0jw0a25fd0rdxdvg4";
-+    })
-+  ];
-+
-   # ImportError: No module named tests
-   doCheck = false;
--  propagatedBuildInputs = [ requests dateutil pytz six ];
-+  propagatedBuildInputs = [ requests dateutil pytz six msgpack ];
- 
-   meta = with stdenv.lib; {
-     description = "Python client for InfluxDB";
