@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/resilio: listen on [::1] by default
-Date: Sat, 20 Jun 2020 18:43:05 +0000
-Message-ID: <91128.merged.1592678585@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2020 18:48:58 +0000
+Message-ID: <91128.c647032539@nixpkgs.nixlore.dev>
 In-Reply-To: <91128@nixpkgs.nixlore.dev>
 References: <91128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91128
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91128#issuecomment-647032539
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eef920a8d89903874cfd185a480a8d38d0ab5f8.
+Thanks!
