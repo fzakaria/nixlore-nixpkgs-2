@@ -1,15 +1,17 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia fails to build on unstable
-Date: Fri, 19 Jun 2020 22:59:11 +0000
-Message-ID: <90459.c646889373@nixpkgs.nixlore.dev>
-In-Reply-To: <90459@nixpkgs.nixlore.dev>
-References: <90459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
+Date: Sat, 20 Jun 2020 00:11:32 +0000
+Message-ID: <90115.r434385283@nixpkgs.nixlore.dev>
+In-Reply-To: <90115@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459#issuecomment-646889373
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#pullrequestreview-434385283
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 That did not work for me (the patch doesn't seem to be applied). Is your config online?
+Approved.
+
+Reviewed-by: nlewo <nlewo@users.noreply.github.com>
