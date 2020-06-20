@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improper use of meson features in upstream package phoc
-Date: Sat, 20 Jun 2020 17:53:23 +0000
-Message-ID: <91181.c647026769@nixpkgs.nixlore.dev>
-In-Reply-To: <91181@nixpkgs.nixlore.dev>
-References: <91181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.utc: unbreak
+Date: Sat, 20 Jun 2020 18:01:21 +0000
+Message-ID: <91103.c647027608@nixpkgs.nixlore.dev>
+In-Reply-To: <91103@nixpkgs.nixlore.dev>
+References: <91103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91181#issuecomment-647026769
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91103#issuecomment-647027608
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had a similar issue with GIMP: https://gitlab.gnome.org/GNOME/gimp/-/merge_requests/208
+Builds for me, thanks for fixing this up!
