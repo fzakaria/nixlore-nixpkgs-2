@@ -1,65 +1,44 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beets: add flask with enableZero
-Date: Sat, 20 Jun 2020 19:55:26 +0000
-Message-ID: <91187.patch.ddb81f7a4246@nixpkgs.nixlore.dev>
-In-Reply-To: <91187@nixpkgs.nixlore.dev>
-References: <91187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/hostapd: Disable insecure TKIP, enable 802.11n/ac, usability
+Date: Sat, 20 Jun 2020 19:56:24 +0000
+Message-ID: <91188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91187/commits/ddb81f7a4246904066b16b316b63eec1c67f40cf
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91188
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 662dba65be42..3f8644c5fbfd 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -26,6 +26,7 @@
- , enableSubsonicupdate ? true
- , enableThumbnails     ? true
- , enableWeb            ? true
-+, enableZero           ? true
- 
- # External plugins
- , enableAlternatives   ? false
-@@ -50,6 +51,7 @@ assert enableReplaygain  -> bs1770gain                    != null;
- assert enableSonosUpdate -> pythonPackages.soco           != null;
- assert enableThumbnails  -> pythonPackages.pyxdg          != null;
- assert enableWeb         -> pythonPackages.flask          != null;
-+assert enableZero        -> pythonPackages.flask          != null;
- 
- with stdenv.lib;
- 
-@@ -77,6 +79,7 @@ let
-     subsonicupdate = enableSubsonicupdate;
-     thumbnails = enableThumbnails;
-     web = enableWeb;
-+    zero = enableZero;
-   };
- 
-   pluginsWithoutDeps = [
-@@ -85,7 +88,7 @@ let
-     "hook" "ihate" "importadded" "importfeeds" "info" "inline" "ipfs" "lyrics"
-     "mbcollection" "mbsubmit" "mbsync" "metasync" "missing" "permissions" "play"
-     "plexupdate" "random" "rewrite" "scrub" "smartplaylist" "spotify" "the"
--    "types" "zero"
-+    "types"
-   ];
- 
-   enabledOptionalPlugins = attrNames (filterAttrs (_: id) optionalPlugins);
-@@ -154,7 +157,8 @@ in pythonPackages.buildPythonApplication rec {
-     ++ optional enableMpd           pythonPackages.mpd2
-     ++ optional enableSonosUpdate   pythonPackages.soco
-     ++ optional enableThumbnails    pythonPackages.pyxdg
--    ++ optional enableWeb           pythonPackages.flask
-+    ++ optional (enableWeb
-+              || enableZero)        pythonPackages.flask
-     ++ optional enableAlternatives  plugins.alternatives
-     ++ optional enableCopyArtifacts plugins.copyartifacts;
- 
+- cfg.interface needs to be specified, so give an error that says so. Leaving the option blank leads to a confusing error about systemd unit dependencies:
+```
+Jun 19 20:47:57 samwise systemd[1]: Dependency failed for hostapd wireless AP.
+Jun 19 20:47:57 samwise systemd[1]: hostapd.service: Job hostapd.service/start failed with result 'dependency'.
+```
+- Secure default (no TKIP). It's possible that setting wpa=2 disables TKIP anyway, but on my machine I could not get 802.11n to work without setting rsn_pairwise=CCMP.
+N.B. rsn_pairwise takes its default from wpa_pairwise.
+- I don't see any reason not to enable PHY n/ac by default, as hostapd will still provide backwards-compatible service (I actually tested this with an old 802.11g adapter).
+
+In summary, it's now much easier to set up a fast and secure AP. Note that `iwlwifi`'s 5Ghz support on Intel radio chips is mostly nonexistent.
+
+###### Things done
+
+Tested against nixos-unstable 9480bae337095fd24f61380bce3174fdfe926a00; 802.11n works at 80Mbit as expected.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91188
+base-commit: d8d4f25cd2ba0af3a7d35ebce9e05d1eb58b03f4
