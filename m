@@ -1,34 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim_configurable: fix error of gvim when guiSupport is disabled
-Date: Sat, 20 Jun 2020 09:06:09 +0000
-Message-ID: <91150.patch.ffeb13fbd00a@nixpkgs.nixlore.dev>
-In-Reply-To: <91150@nixpkgs.nixlore.dev>
-References: <91150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim_configurable: improve luajit support
+Date: Sat, 20 Jun 2020 09:08:16 +0000
+Message-ID: <91151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91150/commits/ffeb13fbd00a8201068edb6c179a85c3e3fd06cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91151
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if `guiSupport` is either `gtk3` or `gtk2`, then gvim shouldn't be
-patchelf'ed.
----
- pkgs/applications/editors/vim/configurable.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index 83c8533f5cdf..7dd861ed03cf 100644
---- a/pkgs/applications/editors/vim/configurable.nix
-+++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -156,8 +156,7 @@ in stdenv.mkDerivation rec {
-   '' + stdenv.lib.optionalString stdenv.isLinux ''
-     patchelf --set-rpath \
-       "$(patchelf --print-rpath $out/bin/vim):${stdenv.lib.makeLibraryPath buildInputs}" \
--      "$out"/bin/{vim,gvim}
--
-+      "$out"/bin/vim ${stdenv.lib.optionalString (guiSupport == "gtk2" || guiSupport == "gtk3") "$out/bin/gvim"}
-     ln -sfn '${nixosRuntimepath}' "$out"/share/vim/vimrc
-   '' + stdenv.lib.optionalString wrapPythonDrv ''
-     wrapProgram "$out/bin/vim" --prefix PATH : "${python}/bin"
+Without this configure flag, Vim uses LuaJIT's Lua which is OK, but it won't use it's JIT features.
+
+While testing this change with the following overlay:
+```nix
+self: super: {
+  vim_configurable = super.vim_configurable.override {
+    lua = self.luajit;
+    python = self.python3;
+  };
+}
+```
+BTW I encountered an unrelated issue at the build:
+```
+make[1]: Leaving directory '/build/source/src'
+patchelf: getting info about '/nix/store/sjfqj8zhj0qrp01w53j35raj822ry8la-vim_configurable-8.2.0701/bin/gvim': No such file or directory
+```
+When I also added `guiSupport = "false"` to the overlay. I don't know why I never had that error when I disabled GUI support before, but I fixed it at https://github.com/NixOS/nixpkgs/pull/91150 .
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91151
+base-commit: e0ece5aebe886d11c9e14f054e0af3cec3a60636
