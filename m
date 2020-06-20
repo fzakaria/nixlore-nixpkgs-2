@@ -1,18 +1,33 @@
-From: "masipcat" <masipcat@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improper use of meson features in upstream package phoc
-Date: Sat, 20 Jun 2020 17:07:54 +0000
-Message-ID: <91181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: Init at 1.8.8
+Date: Sat, 20 Jun 2020 17:09:00 +0000
+Message-ID: <91182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91181
-X-GitHub-Login: masipcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91182
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need to report this upstream as improper use of meson features. Either they should switch to a boolean, or use the opposite (like `system-wlroots`) so that `-Dauto_features=enabled` works as excepted. https://mesonbuild.com/Build-options.html#features
+##### Motivation for this change
 
-_Originally posted by @jtojnar in https://github.com/NixOS/nixpkgs/pull/88767#discussion_r433545052
+Just a new application: pCloud.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91181
+GitHub: https://github.com/NixOS/nixpkgs/pull/91182
+base-commit: 878bfaa6bf44a5a71d05dfccfdebb90ac42c8c65
