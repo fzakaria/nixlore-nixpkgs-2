@@ -1,25 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycryptodome: Fix the cross compilation
-Date: Sat, 20 Jun 2020 15:24:00 +0000
-Message-ID: <91161.rc443138833@nixpkgs.nixlore.dev>
-In-Reply-To: <91161.rc443126195@nixpkgs.nixlore.dev>
-References: <91161@nixpkgs.nixlore.dev> <91161.rc443126195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alda: init at 1.4.2
+Date: Sat, 20 Jun 2020 15:26:38 +0000
+Message-ID: <91176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91161#discussion_r443138833
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91176
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-> @@ -9,6 +9,10 @@ buildPythonPackage rec {
->      sha256 = "f1add21b6d179179b3c177c33d18a2186a09cc0d3af41ff5ed3f377360b869f2";
->    };
->  
-> +  preBuild = ''
-> +    export LDSHARED="$CC -shared" # Fix cross compilation, defaults to gcc instead of $CC
+#### Motivation for this change
+Add Alda programming language
 
-https://stackoverflow.com/questions/5986256/python-distutils-gcc-path
-and
-https://stackoverflow.com/questions/5967065/python-distutils-not-using-correct-version-of-gcc/5968410#5968410
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91176
+base-commit: 40178ea3a2fc68205e921c7708b0a08a99a395c1
