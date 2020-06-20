@@ -1,38 +1,49 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] CODEWONERS: init
-Date: Sat, 20 Jun 2020 11:10:47 +0000
-Message-ID: <91160.patch.571bea15a4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] add Travis CI to the repo
+Date: Sat, 20 Jun 2020 11:10:48 +0000
+Message-ID: <91160.patch.83890749b29b@nixpkgs.nixlore.dev>
 In-Reply-To: <91160@nixpkgs.nixlore.dev>
 References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/571bea15a4fbc8a89990a3dfe0156c21713505ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/83890749b29b56bf294ba5f088b3c179e269e7a1
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- CODEOWNERS                       | 1 +
- lenovo/thinkpad/x250/default.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
- create mode 100644 CODEOWNERS
+ .travis.yml        | 3 +++
+ tests/eval-test.sh | 9 +++++----
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+ create mode 100644 .travis.yml
 
-diff --git a/CODEOWNERS b/CODEOWNERS
+diff --git a/.travis.yml b/.travis.yml
 new file mode 100644
-index 000000000000..436b94766fc5
+index 000000000000..3471081b2121
 --- /dev/null
-+++ b/CODEOWNERS
-@@ -0,0 +1 @@
-+lenovo/thinkpad/x250 @Mic92
-diff --git a/lenovo/thinkpad/x250/default.nix b/lenovo/thinkpad/x250/default.nix
-index 36a1a8e6036c..c88fa787e1c4 100644
---- a/lenovo/thinkpad/x250/default.nix
-+++ b/lenovo/thinkpad/x250/default.nix
-@@ -10,6 +10,4 @@
-   # However it requires to set a different `sensor` for this hardware, since there is no /proc/acpi/ibm/thermal
-   # Regulation also works fine without thinkfan daemon though.
-   services.thinkfan.enable = lib.mkOverride 900 false;
--
--  # maintainers: Mic92
- }
++++ b/.travis.yml
+@@ -0,0 +1,3 @@
++language: nix
++sudo: true # needed by the nix install
++script: ./tests/eval-test.sh
+diff --git a/tests/eval-test.sh b/tests/eval-test.sh
+index 00970b775636..5be91033b3ff 100755
+--- a/tests/eval-test.sh
++++ b/tests/eval-test.sh
+@@ -7,10 +7,11 @@ find=(find . -name default.nix)
+ for profile in `${find[@]}`; do
+     echo evaluating $profile >&2
+ 
+-    nixos-rebuild \
+-	-I nixos-config=tests/eval-test.nix \
+-	-I nixos-hardware-profile=$profile \
+-	dry-build
++    nix-build '<nixpkgs/nixos>' \
++        -I nixos-config=tests/eval-test.nix \
++        -I nixos-hardware-profile=$profile \
++        -A system \
++        --dry-run
+ 
+     if [ $? -ne 0 ]; then
+ 	exit 1
