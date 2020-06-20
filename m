@@ -1,59 +1,78 @@
 From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] apple/macbook-pro/11-5: Change README to markdown
-Date: Sat, 20 Jun 2020 11:11:47 +0000
-Message-ID: <91160.patch.e31b17512822@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] apple/macbookpro/11-5: Prevent intermittent xhci wakeup after suspend
+Date: Sat, 20 Jun 2020 11:11:48 +0000
+Message-ID: <91160.patch.694fd85397db@nixpkgs.nixlore.dev>
 In-Reply-To: <91160@nixpkgs.nixlore.dev>
 References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/e31b17512822fb7be589ee3701621413a36b1c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/694fd85397db316fdf18b7cf23bcbbdee2e84a67
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.wiki is just plain distracting to edit, markdown allows me to quickly write
-up accompanying docs.
 ---
- apple/macbook-pro/11-5/README.md   | 12 ++++++++++++
- apple/macbook-pro/11-5/README.wiki | 12 ------------
- 2 files changed, 12 insertions(+), 12 deletions(-)
- create mode 100644 apple/macbook-pro/11-5/README.md
- delete mode 100644 apple/macbook-pro/11-5/README.wiki
+ apple/macbook-pro/11-5/README.md   | 20 ++++++++++++++++++++
+ apple/macbook-pro/11-5/default.nix | 15 ++++++++++++++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/apple/macbook-pro/11-5/README.md b/apple/macbook-pro/11-5/README.md
-new file mode 100644
-index 000000000000..49ddc4ad8ad5
---- /dev/null
+index 49ddc4ad8ad5..17e5ef1d36e0 100644
+--- a/apple/macbook-pro/11-5/README.md
 +++ b/apple/macbook-pro/11-5/README.md
-@@ -0,0 +1,12 @@
-+# Apple MacBook Pro 11,5
+@@ -2,6 +2,26 @@
+ 
+ This configuration will **not** work with MacBook Pro 11,2 or 11,3 models.
+ 
++## Notable features
 +
-+This configuration will **not** work with MacBook Pro 11,2 or 11,3 models.
++* Prevent intermittent USB 3.0 controller wakeup signal when the lid is closed. Without this fix your laptop may get very hot and drain the battery after waking up in your laptop bag.
 +
-+The [MacBookPro11,4 and MacBookPro11,5](https://support.apple.com/kb/SP719) models ship with a discrete ATI graphics card (whereas MacBookPro11,2 and MacBookPro11,3 ship with NVidia cards). This is alongside the usual integrated Intel GPU.
++  You can see for yourself which devices are allowed to wake up your laptop using the command:
 +
-+You may wish to look into dynamic switching between integrated and discrete graphics, but this config doesn't attempt it.
++  ```shell
++  cat /proc/acpi/wakeup
++  ```
 +
-+## Additional resources
++  This fix works for Linux kernel 3.13 and above.
 +
-+* Arch linux wiki: [MacBookPro11,x](https://wiki.archlinux.org/index.php/MacBookPro11,x)
-+* Kernel patches: [MacBookPro11,x](https://bugzilla.kernel.org/buglist.cgi?quicksearch=macbookpro11)
-diff --git a/apple/macbook-pro/11-5/README.wiki b/apple/macbook-pro/11-5/README.wiki
-deleted file mode 100644
-index a5070ea860bf..000000000000
---- a/apple/macbook-pro/11-5/README.wiki
-+++ /dev/null
-@@ -1,12 +0,0 @@
--= Apple MacBook Pro 11,5 =
--
--This configuration will '''not''' work with MacBook Pro 11,2 or 11,3 models.
--
--The [https://support.apple.com/kb/SP719 MacBookPro11,4 and MacBookPro11,5] models ship with a discrete ATI graphics card (whereas MacBookPro11,2 and MacBookPro11,3 ship with NVidia cards). This is alongside the usual integrated Intel GPU.
--
--You may wish to look into dynamic switching between integrated and discrete graphics, but this config doesn't attempt it.
--
--== Additional resources ==
--
--* Arch linux wiki: [https://wiki.archlinux.org/index.php/MacBookPro11,x MacBookPro11,x]
--* Kernel patches: [https://bugzilla.kernel.org/buglist.cgi?quicksearch=macbookpro11 MacBookPro11,x]
++  Sources:
++
++  * [Fix unwanted laptop resume after lid is closed](https://medium.com/@laurynas.karvelis_95228/install-arch-linux-on-macbook-pro-11-2-retina-install-guide-for-year-2017-2034ceed4cb2#66ba)
++  * [Arch wiki: MacBookPro11,x Suspend](https://wiki.archlinux.org/index.php/MacBookPro11,x#Suspend)
++  * [simonvandel/dotfiles (nix config)](https://github.com/simonvandel/dotfiles/blob/f254a4a607257faee295ce798ed215273c342850/nixos/vandel-macair/configuration.nix#L45)
++
++## Graphics
++
+ The [MacBookPro11,4 and MacBookPro11,5](https://support.apple.com/kb/SP719) models ship with a discrete ATI graphics card (whereas MacBookPro11,2 and MacBookPro11,3 ship with NVidia cards). This is alongside the usual integrated Intel GPU.
+ 
+ You may wish to look into dynamic switching between integrated and discrete graphics, but this config doesn't attempt it.
+diff --git a/apple/macbook-pro/11-5/default.nix b/apple/macbook-pro/11-5/default.nix
+index b5c36a67f5dd..28ce18c2eccb 100644
+--- a/apple/macbook-pro/11-5/default.nix
++++ b/apple/macbook-pro/11-5/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, pkgs, ... }:
++{ lib, config, pkgs, ... }:
++
++let
++
++  kernelPackages = config.boot.kernelPackages;
++
++in
+ 
+ {
+   imports = [
+@@ -14,4 +20,11 @@
+   hardware.opengl.driSupport32Bit = false;
+ 
+   services.xserver.videoDrivers = [ "ati" ];
++
++  services.udev.extraRules =
++    # Disable XHC1 wakeup signal to avoid resume getting triggered some time
++    # after suspend. Reboot required for this to take effect.
++    lib.optionalString
++      (lib.versionAtLeast kernelPackages.kernel.version "3.13")
++      ''SUBSYSTEM=="pci", KERNEL=="0000:00:14.0", ATTR{power/wakeup}="disabled"'';
+ }
