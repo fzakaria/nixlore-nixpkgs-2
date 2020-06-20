@@ -1,69 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia fails to build on unstable
-Date: Sat, 20 Jun 2020 16:59:35 +0000
-Message-ID: <90459.c647020662@nixpkgs.nixlore.dev>
-In-Reply-To: <90459@nixpkgs.nixlore.dev>
-References: <90459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betaflight-configurator: 10.6.0 -> 10.7.0
+Date: Sat, 20 Jun 2020 19:13:26 +0000
+Message-ID: <90311.r434448151@nixpkgs.nixlore.dev>
+In-Reply-To: <90311@nixpkgs.nixlore.dev>
+References: <90311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459#issuecomment-647020662
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90311#pullrequestreview-434448151
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are the sections of the `configuration.nix` where `nvidia` is mentioned on my system.
+Approved.
 
-``` nix
-{ config, pkgs, ... }:
+I tested it and updated the firmware of my quad with it, no problems.
+This should also be backported as this new version is necessary when updating to latest firmware.
 
-let
-
-  myNvidia = {
-    # NVIDIA Optimus Prime: prime render offload
-    # Https://nixos.wiki/wiki/Nvidia
-    # https://github.com/NixOS/nixpkgs/pull/66601
-    hardware.nvidia.prime.sync.enable = true;
-    #hardware.nvidia.prime.offload.enable = true;
-    hardware.nvidia.prime.intelBusId = "PCI:0:2:0";
-    hardware.nvidia.prime.nvidiaBusId = "PCI:1:0:0";
-    #hardware.nvidia.modesetting.enable = true; ###! ??? prevent tearing
-
-    services.xserver.videoDrivers = [ "nvidia" ];
-
-    services.xserver.displayManager.sddm.setupScript = ''
-      # workaround for using NVIDIA Optimus without Bumblebee
-      xrandr --setprovideroutputsource modesetting NVIDIA-0
-      xrandr --auto
-    '';
-
-    nixpkgs.overlays = [
-      (self: super: {
-        linuxPackages_latest = super.linuxPackages_latest.extend (self: super: {
-          nvidia_x11 = super.nvidia_x11.overrideAttrs (attrs: {
-            patches = [
-              (pkgs.fetchpatch {
-                name = "nvidia-kernel-5.7.patch";
-                url = "https://gitlab.com/snippets/1965550/raw";
-                sha256 = "03iwxhkajk65phc0h5j7v4gr4fjj6mhxdn04pa57am5qax8i2g9w";
-              })
-            ];
-          });
-        });
-      })
-    ];
-  };
-
-  # ...
-
-in
-
-{
-  imports = [
-    myNvidia
-    # ...
-  ];
-  
-  # ...
-}
-```
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
