@@ -1,189 +1,128 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] radicale3: init at 3.0.3
-Date: Sat, 20 Jun 2020 13:27:21 +0000
-Message-ID: <91168.patch.45bf7757c0a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/radicale: use radicale3
+Date: Sat, 20 Jun 2020 13:27:22 +0000
+Message-ID: <91168.patch.d77fb3729dba@nixpkgs.nixlore.dev>
 In-Reply-To: <91168@nixpkgs.nixlore.dev>
 References: <91168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91168/commits/45bf7757c0a3f810ce23e8346028bdfd2bb11c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91168/commits/d77fb3729dbad2a38e36d3b5726813866f43b545
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/radicale/2.x.nix     | 46 +++++++++++++++++++++++++++++++
- pkgs/servers/radicale/3.x.nix     | 38 +++++++++++++++++++++++++
- pkgs/servers/radicale/default.nix | 46 -------------------------------
- pkgs/top-level/all-packages.nix   |  5 ++--
- 4 files changed, 87 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/servers/radicale/2.x.nix
- create mode 100644 pkgs/servers/radicale/3.x.nix
- delete mode 100644 pkgs/servers/radicale/default.nix
+ nixos/doc/manual/release-notes/rl-2009.xml    | 10 +++++++
+ .../modules/services/networking/radicale.nix  | 11 +++++---
+ nixos/tests/radicale.nix                      | 28 +++++++++++++++----
+ 3 files changed, 40 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/radicale/2.x.nix b/pkgs/servers/radicale/2.x.nix
-new file mode 100644
-index 000000000000..8d36717ec69b
---- /dev/null
-+++ b/pkgs/servers/radicale/2.x.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchFromGitHub, python3 }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "Radicale";
-+  version = "2.1.12";
-+
-+  # No tests in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "Kozea";
-+    repo = "Radicale";
-+    rev = version;
-+    sha256 = "14f9ql0fiwapaa4xaslwgk1ah9fzxxan2p1p2rxb4a5iqph1z0cl";
-+  };
-+
-+  # We only want functional tests
-+  postPatch = ''
-+    sed -i "s/pytest-cov\|pytest-flake8\|pytest-isort//g" setup.py
-+    sed -i "/^addopts/d" setup.cfg
-+  '';
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    vobject
-+    python-dateutil
-+    passlib
-+    setuptools
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestrunner
-+    pytest
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://www.radicale.org/2.x.nix";
-+    description = "CalDAV CardDAV server";
-+    longDescription = ''
-+      The Radicale Project is a complete CalDAV (calendar) and CardDAV
-+      (contact) server solution. Calendars and address books are available for
-+      both local and remote access, possibly limited through authentication
-+      policies. They can be viewed and edited by calendar and contact clients
-+      on mobile phones or computers.
-+    '';
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ edwtjo pSub aneeshusa infinisil ];
-+  };
-+}
-diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
-new file mode 100644
-index 000000000000..7b42bd3be34f
---- /dev/null
-+++ b/pkgs/servers/radicale/3.x.nix
-@@ -0,0 +1,38 @@
-+{ lib, python3, fetchFromGitHub }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "radicale";
-+  version = "3.0.3";
-+
-+  # No tests in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "Kozea";
-+    repo = "Radicale";
-+    rev = version;
-+    sha256 = "170mqxlnfzx15img4wb71axq9cnxwllk5cabsv8i008q7wyjqp0n";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    defusedxml
-+    passlib
-+    vobject
-+    python-dateutil
-+    setuptools
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestrunner
-+    pytest
-+    pytestcov
-+    pytest-flake8
-+    pytest-isort
-+    waitress
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://www.radicale.org/3.0.html";
-+    description = "CalDAV and CardDAV server";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
-deleted file mode 100644
-index 8d36717ec69b..000000000000
---- a/pkgs/servers/radicale/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{ stdenv, fetchFromGitHub, python3 }:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "Radicale";
--  version = "2.1.12";
--
--  # No tests in PyPI tarball
--  src = fetchFromGitHub {
--    owner = "Kozea";
--    repo = "Radicale";
--    rev = version;
--    sha256 = "14f9ql0fiwapaa4xaslwgk1ah9fzxxan2p1p2rxb4a5iqph1z0cl";
--  };
--
--  # We only want functional tests
--  postPatch = ''
--    sed -i "s/pytest-cov\|pytest-flake8\|pytest-isort//g" setup.py
--    sed -i "/^addopts/d" setup.cfg
--  '';
--
--  propagatedBuildInputs = with python3.pkgs; [
--    vobject
--    python-dateutil
--    passlib
--    setuptools
--  ];
--
--  checkInputs = with python3.pkgs; [
--    pytestrunner
--    pytest
--  ];
--
--  meta = with stdenv.lib; {
--    homepage = "https://www.radicale.org/2.x.nix";
--    description = "CalDAV CardDAV server";
--    longDescription = ''
--      The Radicale Project is a complete CalDAV (calendar) and CardDAV
--      (contact) server solution. Calendars and address books are available for
--      both local and remote access, possibly limited through authentication
--      policies. They can be viewed and edited by calendar and contact clients
--      on mobile phones or computers.
--    '';
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ edwtjo pSub aneeshusa infinisil ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d380d480e3a..0dce5ceb1397 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16302,9 +16302,10 @@ in
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index a0a0b2cb40e4..d830d5eff035 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -495,6 +495,16 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+      In the <literal>resilio</literal> module, <xref linkend="opt-services.resilio.httpListenAddr"/> has been changed to listen to <literal>[::1]</literal> instead of <literal>0.0.0.0</literal>.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     Radicale's default package has changed from 2.x to 3.x. An upgrade
++     checklist can be found
++     <link xlink:href="https://github.com/Kozea/Radicale/blob/3.0.x/NEWS.md#upgrade-checklist">here</link>.
++     You can use the newer version in the NixOS service by setting the
++     <literal>package</literal> to <literal>radicale3</literal>, which is done
++     automatically if <literal>stateVersion</literal> is 20.09 or higher.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-   radicale1 = callPackage ../servers/radicale/1.x.nix { };
--  radicale2 = callPackage ../servers/radicale { };
-+  radicale2 = callPackage ../servers/radicale/2.x.nix { };
-+  radicale3 = callPackage ../servers/radicale/3.x.nix { };
+diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+index 30bf22586f86..5af035fd59e0 100644
+--- a/nixos/modules/services/networking/radicale.nix
++++ b/nixos/modules/services/networking/radicale.nix
+@@ -8,8 +8,10 @@ let
  
--  radicale = radicale2;
-+  radicale = radicale3;
+   confFile = pkgs.writeText "radicale.conf" cfg.config;
  
-   rake = callPackage ../development/tools/build-managers/rake { };
+-  # This enables us to default to version 2 while still not breaking configurations of people with version 1
+-  defaultPackage = if versionAtLeast config.system.stateVersion "17.09" then {
++  defaultPackage = if versionAtLeast config.system.stateVersion "20.09" then {
++    pkg = pkgs.radicale3;
++    text = "pkgs.radicale3";
++  } else if versionAtLeast config.system.stateVersion "17.09" then {
+     pkg = pkgs.radicale2;
+     text = "pkgs.radicale2";
+   } else {
+@@ -35,8 +37,9 @@ in
+       defaultText = defaultPackage.text;
+       description = ''
+         Radicale package to use. This defaults to version 1.x if
+-        <literal>system.stateVersion &lt; 17.09</literal> and version 2.x
+-        otherwise.
++        <literal>system.stateVersion &lt; 17.09</literal>, version 2.x if
++        <literal>17.09 ≤ system.stateVersion &lt; 20.09</literal>, and
++        version 3.x otherwise.
+       '';
+     };
  
+diff --git a/nixos/tests/radicale.nix b/nixos/tests/radicale.nix
+index c81e78a8f994..1d3679c82a20 100644
+--- a/nixos/tests/radicale.nix
++++ b/nixos/tests/radicale.nix
+@@ -14,9 +14,6 @@ let
+ 
+         [storage]
+         filesystem_folder = /tmp/collections
+-
+-        [logging]
+-        debug = True
+       '';
+     };
+     # WARNING: DON'T DO THIS IN PRODUCTION!
+@@ -49,13 +46,18 @@ in
+         services.radicale.extraArgs = [
+           "--export-storage" "/tmp/collections-new"
+         ];
++        system.stateVersion = "17.03";
+       };
+       radicale2_verify = lib.recursiveUpdate radicale2 {
+-        services.radicale.extraArgs = [ "--verify-storage" ];
++        services.radicale.extraArgs = [ "--debug" "--verify-storage" ];
++        system.stateVersion = "17.09";
+       };
+       radicale2 = lib.recursiveUpdate (common args) {
+         system.stateVersion = "17.09";
+       };
++      radicale3 = lib.recursiveUpdate (common args) {
++        system.stateVersion = "20.09";
++      };
+     };
+ 
+     # This tests whether the web interface is accessible to an authenticated user
+@@ -117,6 +119,22 @@ in
+               retcode == 0 and "VCALENDAR" in output
+           ), "Could not read calendar from Radicale 2"
+ 
+-      radicale.succeed("curl --fail http://${user}:${password}@localhost:${port}/.web/")
++          radicale.succeed("curl --fail http://${user}:${password}@localhost:${port}/.web/")
++
++      with subtest("Check Radicale 3 functionality"):
++          radicale.succeed(
++              "${switchToConfig "radicale3"} >&2"
++          )
++          radicale.wait_for_unit("radicale.service")
++          radicale.wait_for_open_port(${port})
++
++          (retcode, output) = radicale.execute(
++              "curl --fail http://${user}:${password}@localhost:${port}/someuser/calendar.ics/"
++          )
++          assert (
++              retcode == 0 and "VCALENDAR" in output
++          ), "Could not read calendar from Radicale 3"
++
++          radicale.succeed("curl --fail http://${user}:${password}@localhost:${port}/.web/")
+     '';
+ })
