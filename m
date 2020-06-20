@@ -1,15 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Merge pull request #68 from rehno-lindeque/apple/macbookpro/11-5/init
-Date: Sat, 20 Jun 2020 11:11:50 +0000
-Message-ID: <91160.patch.9af7afffeb76@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] intel: videoDrivers: intel -> modesetting (#57)
+Date: Sat, 20 Jun 2020 11:11:51 +0000
+Message-ID: <91160.patch.d534770be7f6@nixpkgs.nixlore.dev>
 In-Reply-To: <91160@nixpkgs.nixlore.dev>
 References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/9af7afffeb767fc86e44bd54d5d43b3db1785996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160/commits/d534770be7f699b3332ef09bd043745a38d115ad
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9af7afffeb767fc86e44bd54d5d43b3db1785996 is a merge and has no patch of its own.]
+---
+ common/cpu/intel/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/common/cpu/intel/default.nix b/common/cpu/intel/default.nix
+index 84997f18f02f..78c824e70e9d 100644
+--- a/common/cpu/intel/default.nix
++++ b/common/cpu/intel/default.nix
+@@ -2,8 +2,7 @@
+ 
+ {
+   hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
+-  services.xserver.videoDrivers = [ "intel" ];
+-
++  
+   hardware.opengl.extraPackages = with pkgs; [
+     vaapiIntel
+     vaapiVdpau
