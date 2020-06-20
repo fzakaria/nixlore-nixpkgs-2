@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.7.1 -> 0.7.3
-Date: Fri, 19 Jun 2020 23:45:25 +0000
-Message-ID: <89644.merged.1592610325@nixpkgs.nixlore.dev>
-In-Reply-To: <89644@nixpkgs.nixlore.dev>
-References: <89644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
+Date: Sat, 20 Jun 2020 08:09:57 +0000
+Message-ID: <89572.r434412129@nixpkgs.nixlore.dev>
+In-Reply-To: <89572@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89644
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#pullrequestreview-434412129
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be707e4cc5c8911ddd8dda582d3fb88ec8559866.
+Changes requested.
+
+This suffers of the same problem reported in #86402.
+Try building the manual and looking at the "Options" section of unbound.
+
+You should add a description to the types with 
+```
+// { description = "some useful description"; } 
+```
