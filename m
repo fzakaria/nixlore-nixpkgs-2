@@ -1,24 +1,32 @@
-From: "cireu" <cireu@users.noreply.github.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: config.services.xserver.desktopManager.xfce lacks an option to exclude some packages.
-Date: Sat, 20 Jun 2020 13:31:42 +0000
-Message-ID: <91169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-kafka: 2.4.0 -> 2.4.1/2.5.0
+Date: Sat, 20 Jun 2020 13:33:41 +0000
+Message-ID: <91170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91169
-X-GitHub-Login: cireu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91170
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`config.services.xserver.desktopManager.xfce` lacks an option to exclude some packages.
+###### Motivation for this change
 
-**Expected behavior**
-xfce service should provide an option like `environment.gnome.excludePackages` in GNOME3 service.
+Update kafka versions
 
-**Notify maintainers**
-
-@worldofpeace
+###### Things done
+- [ x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ x] other Linux distributions
+- [ x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91169
+GitHub: https://github.com/NixOS/nixpkgs/pull/91170
+base-commit: 847ddfc8674ad2267b525762bc8749bd082ac2f1
