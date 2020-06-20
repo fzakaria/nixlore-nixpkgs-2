@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add occ internal option
-Date: Sat, 20 Jun 2020 17:33:59 +0000
-Message-ID: <91149.c647024816@nixpkgs.nixlore.dev>
-In-Reply-To: <91149@nixpkgs.nixlore.dev>
-References: <91149@nixpkgs.nixlore.dev>
+Subject: Re: Improper use of meson features in upstream package phoc
+Date: Sat, 20 Jun 2020 17:53:23 +0000
+Message-ID: <91181.c647026769@nixpkgs.nixlore.dev>
+In-Reply-To: <91181@nixpkgs.nixlore.dev>
+References: <91181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91149#issuecomment-647024816
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91181#issuecomment-647026769
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Ported to stable as 6a99d5d6485bf29f948bef0127b1a2904e1d7589.
+We had a similar issue with GIMP: https://gitlab.gnome.org/GNOME/gimp/-/merge_requests/208
