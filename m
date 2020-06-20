@@ -1,33 +1,37 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: disable flaky test
-Date: Sat, 20 Jun 2020 06:50:25 +0000
-Message-ID: <91147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: disable flaky test
+Date: Sat, 20 Jun 2020 06:50:26 +0000
+Message-ID: <91147.patch.036559e9bd06@nixpkgs.nixlore.dev>
+In-Reply-To: <91147@nixpkgs.nixlore.dev>
+References: <91147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91147/commits/036559e9bd06d31430bc0f6306b9d520ca87cee2
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Resolves #91011.
-
-Please let me know if there's a better way to skip an autotools test (or if I can easily create a patch file that overwrites the file regardless of contents)!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91147
-base-commit: 90cd27e4a03f5a47f01445dee33af5abfda7f657
+ pkgs/os-specific/linux/bluez/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 401ab39bca36..879202d15500 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -48,6 +48,13 @@ in stdenv.mkDerivation rec {
+     substituteInPlace tools/hid2hci.rules \
+       --replace /sbin/udevadm ${systemd}/bin/udevadm \
+       --replace "hid2hci " "$out/lib/udev/hid2hci "
++
++    # https://github.com/NixOS/nixpkgs/issues/91011
++    # This test is flaky. Automake seemingly only allows specifying either:
++    # * a whitelist of tests to run, or
++    # * a list of tests which must fail
++    # This *sometimes* fails, so we overwrite the test with a file that just causes the test to be marked as skipped:
++    echo 'int main() { return 77; }' > unit/test-midi.c
+   '';
+ 
+   configureFlags = [
