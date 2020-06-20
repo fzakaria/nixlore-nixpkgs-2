@@ -1,18 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cebaa" <cebaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sloccount: fix locale warnings when running with non-default locale
-Date: Sat, 20 Jun 2020 08:53:36 +0000
-Message-ID: <89891.c646965003@nixpkgs.nixlore.dev>
-In-Reply-To: <89891@nixpkgs.nixlore.dev>
-References: <89891@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace issues
+Date: Sat, 20 Jun 2020 19:54:29 +0000
+Message-ID: <89806.c647038932@nixpkgs.nixlore.dev>
+In-Reply-To: <89806@nixpkgs.nixlore.dev>
+References: <89806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89891#issuecomment-646965003
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-647038932
+X-GitHub-Login: cebaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds worth looking into why the default isn't enough.
-> LOCALE_ARCHIVE /run/current-system/sw/lib/locale/locale-archive
+@Ma27 Sure, should I follow [NixOS / Making patches](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) docs to do that? I.e. something along the lines of:
 
-The full archive is over 200MB, which is why we don't use it by default.
+```
+$ git clone https://github.com/Ma27/nixpkgs --branch citrix-workspace --single-branch /tmp/nixpkgs
+$ sudo nixos-rebuild test -I nixpkgs=/tmp/nixpkgs --fast
+```
