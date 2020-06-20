@@ -1,75 +1,115 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/generic-extlinux-compatible: introduce boot.loader.generic-extlinux-compatible.populateCmd
-Date: Sat, 20 Jun 2020 21:34:31 +0000
-Message-ID: <91195.patch.54129e72b461@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/sd-image-*: use boot.loader.generic-extlinux-compatible.populateCmd
+Date: Sat, 20 Jun 2020 21:34:32 +0000
+Message-ID: <91195.patch.afa627730e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <91195@nixpkgs.nixlore.dev>
 References: <91195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195/commits/54129e72b4610b80843d86537c15e1ebc06628c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195/commits/afa627730e6ce0e9743b6ce107cb84a4d6870152
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option exposes the builder command used to populate an image,
-honoring all options except the -c <path-to-default-configuration>
-argument.
-
-Useful to have for sdImage.populateRootCommands.
-
-Special care needs to be taken w.r.t cross - the populate command runs
-on the host platform, the activation script on the build platform (so
-the builders differ)
+While getting rid of the separate extlinux-conf-builder import, this now
+also honors boot.loader.timeout in the initial sd card image if
+specified.
 ---
- .../generic-extlinux-compatible/default.nix   | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ nixos/modules/installer/cd-dvd/sd-image-aarch64.nix       | 8 +-------
+ .../installer/cd-dvd/sd-image-armv7l-multiplatform.nix    | 8 +-------
+ nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix   | 8 +-------
+ nixos/modules/installer/cd-dvd/sd-image.nix               | 2 +-
+ 4 files changed, 4 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-index af39c7bb6841..5ddf96f57909 100644
---- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-+++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-@@ -8,7 +8,10 @@ let
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+index 2d34406a0320..bef6cd2fb5a2 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+@@ -2,12 +2,6 @@
+ # nix-build nixos -I nixos-config=nixos/modules/installer/cd-dvd/sd-image-aarch64.nix -A config.system.build.sdImage
+ { config, lib, pkgs, ... }:
  
-   timeoutStr = if blCfg.timeout == null then "-1" else toString blCfg.timeout;
- 
-+  # The builder used to write during system activation
-   builder = import ./extlinux-conf-builder.nix { inherit pkgs; };
-+  # The builder exposed in populateCmd, which runs on the build architecture
-+  populateBuilder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
- in
+-let
+-  extlinux-conf-builder =
+-    import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
+-      pkgs = pkgs.buildPackages;
+-    };
+-in
  {
-   options = {
-@@ -34,11 +37,28 @@ in
-           Maximum number of configurations in the boot menu.
-         '';
-       };
-+
-+      populateCmd = mkOption {
-+        type = types.str;
-+        readOnly = true;
-+        description = ''
-+          Contains the builder command used to populate an image,
-+          honoring all options except the -c <path-to-default-configuration>
-+          argument.
-+          Useful to have for sdImage.populateRootCommands
-+        '';
-+      };
-+
-     };
+   imports = [
+     ../../profiles/base.nix
+@@ -56,7 +50,7 @@ in
+       '';
+     populateRootCommands = ''
+       mkdir -p ./files/boot
+-      ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
++      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
+     '';
    };
  
--  config = mkIf cfg.enable {
--    system.build.installBootLoader = "${builder} -g ${toString cfg.configurationLimit} -t ${timeoutStr} -c";
--    system.boot.loader.id = "generic-extlinux-compatible";
--  };
-+  config = let
-+    builderArgs = "-g ${toString cfg.configurationLimit} -t ${timeoutStr}";
-+  in
-+    mkIf cfg.enable {
-+      system.build.installBootLoader = "${builder} ${builderArgs} -c";
-+      system.boot.loader.id = "generic-extlinux-compatible";
-+
-+      boot.loader.generic-extlinux-compatible.populateCmd = "${populateBuilder} ${builderArgs}";
-+    };
- }
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+index 651d1a36dc11..d2ba611532e0 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+@@ -2,12 +2,6 @@
+ # nix-build nixos -I nixos-config=nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix -A config.system.build.sdImage
+ { config, lib, pkgs, ... }:
+ 
+-let
+-  extlinux-conf-builder =
+-    import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
+-      pkgs = pkgs.buildPackages;
+-    };
+-in
+ {
+   imports = [
+     ../../profiles/base.nix
+@@ -53,7 +47,7 @@ in
+       '';
+     populateRootCommands = ''
+       mkdir -p ./files/boot
+-      ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
++      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
+     '';
+   };
+ 
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+index ba4127eaa0e8..40a01f961771 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+@@ -2,12 +2,6 @@
+ # nix-build nixos -I nixos-config=nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix -A config.system.build.sdImage
+ { config, lib, pkgs, ... }:
+ 
+-let
+-  extlinux-conf-builder =
+-    import ../../system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix {
+-      pkgs = pkgs.buildPackages;
+-    };
+-in
+ {
+   imports = [
+     ../../profiles/base.nix
+@@ -42,7 +36,7 @@ in
+       '';
+     populateRootCommands = ''
+       mkdir -p ./files/boot
+-      ${extlinux-conf-builder} -t 3 -c ${config.system.build.toplevel} -d ./files/boot
++      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
+     '';
+   };
+ 
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index c15befa59e26..ddad1116c94a 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -99,7 +99,7 @@ in
+     };
+ 
+     populateRootCommands = mkOption {
+-      example = literalExample "''\${extlinux-conf-builder} -t 3 -c \${config.system.build.toplevel} -d ./files/boot''";
++      example = literalExample "''\${config.boot.loader.generic-extlinux-compatible.populateCmd} -c \${config.system.build.toplevel} -d ./files/boot''";
+       description = ''
+         Shell commands to populate the ./files directory.
+         All files in that directory are copied to the
