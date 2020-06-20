@@ -1,115 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/{podman,containers}: libpod.conf -> containers.conf
-Date: Sat, 20 Jun 2020 00:32:57 +0000
-Message-ID: <91138.patch.e89446656d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <91138@nixpkgs.nixlore.dev>
-References: <91138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetDBus: fix cross compilation
+Date: Sat, 20 Jun 2020 00:37:56 +0000
+Message-ID: <91134.c646907633@nixpkgs.nixlore.dev>
+In-Reply-To: <91134@nixpkgs.nixlore.dev>
+References: <91134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91138/commits/e89446656d1edf9fac9e2e3552980e97e86155a5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91134#issuecomment-646907633
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/containers.nix | 25 ++++++++++++++++++
- nixos/modules/virtualisation/podman.nix     | 28 +++------------------
- 2 files changed, 29 insertions(+), 24 deletions(-)
+Note that the change was sent upstream:
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 7d184575640b..105f0f2710ec 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -34,6 +34,25 @@ in
-         '';
-       };
- 
-+    containersConf = mkOption {
-+      default = {};
-+      description = "containers.conf configuration";
-+      type = types.submodule {
-+        options = {
-+
-+          extraConfig = mkOption {
-+            type = types.lines;
-+            default = "";
-+            description = ''
-+              Extra configuration that should be put in the containers.conf
-+              configuration file
-+            '';
-+
-+          };
-+        };
-+      };
-+    };
-+
-     registries = {
-       search = mkOption {
-         type = types.listOf types.str;
-@@ -93,6 +112,12 @@ in
- 
-   config = lib.mkIf cfg.enable {
- 
-+    environment.etc."containers/containers.conf".text = ''
-+      [network]
-+      cni_plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
-+
-+    '' + cfg.containersConf.extraConfig;
-+
-     environment.etc."containers/registries.conf".source = toTOML "registries.conf" {
-       registries = lib.mapAttrs (n: v: { registries = v; }) cfg.registries;
-     };
-diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-index 652850bf5006..e0e2f04e24c1 100644
---- a/nixos/modules/virtualisation/podman.nix
-+++ b/nixos/modules/virtualisation/podman.nix
-@@ -28,6 +28,10 @@ let
- 
- in
- {
-+  imports = [
-+    (lib.mkRenamedOptionModule [ "virtualisation" "podman" "libpod" ] [ "virtualisation" "containers" "containersConf" ])
-+  ];
-+
-   meta = {
-     maintainers = lib.teams.podman.members;
-   };
-@@ -67,25 +71,6 @@ in
-       '';
-     };
- 
--    libpod = mkOption {
--      default = {};
--      description = "Libpod configuration";
--      type = types.submodule {
--        options = {
--
--          extraConfig = mkOption {
--            type = types.lines;
--            default = "";
--            description = ''
--              Extra configuration that should be put in the libpod.conf
--              configuration file
--            '';
--
--          };
--        };
--      };
--    };
--
-     package = lib.mkOption {
-       type = types.package;
-       default = podmanPackage;
-@@ -103,11 +88,6 @@ in
-     environment.systemPackages = [ cfg.package ]
-       ++ lib.optional cfg.dockerCompat dockerCompat;
- 
--    environment.etc."containers/libpod.conf".text = ''
--      cni_plugin_dir = ["${pkgs.cni-plugins}/bin/"]
--
--    '' + cfg.libpod.extraConfig;
--
-     environment.etc."cni/net.d/87-podman-bridge.conflist".source = copyFile "${pkgs.podman-unwrapped.src}/cni/87-podman-bridge.conflist";
- 
-     # Enable common /etc/containers configuration
+ * https://gitlab.com/berrange/perl-net-dbus/-/merge_requests/19
