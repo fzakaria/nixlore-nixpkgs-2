@@ -1,61 +1,28 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dotnet core debugging
-Date: Sat, 20 Jun 2020 16:18:39 +0000
-Message-ID: <91179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add buoto/gotests-vim as vim plugins
+Date: Sat, 20 Jun 2020 16:19:31 +0000
+Message-ID: <91163.r434438596@nixpkgs.nixlore.dev>
+In-Reply-To: <91163@nixpkgs.nixlore.dev>
+References: <91163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91179
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91163#pullrequestreview-434438596
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm trying to get `dotnet core` working with debugging from vscode.
-`dotnet run` works fine. But attaching a debugger from vscode breaks. And I'm really not sure from where the error comes. Its just that nothing happens. When I go for "attach" it just stops the debugger immediatly after selecting the process. And `launch` fails in a similar way
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install `dotnet-sdk_3`, `omnisharp-roslyn` and `vscode`
-2. run `dotnet new console -o testdotnetcore && cd testdotnetcore`
-3. open `code` in that folder, install the `C#` extension
-4. create a `omnisharp.json` with the following content:
- ```
-{
-    "MsBuild": {
-        "UseLegacySdkResolver": true
-    }
-}
+LGTM
+
 ```
-5. now press `Ctrl+Shift+P` and run `Restart Omnisharp`
-6. it will ask to generate a `launch.json` and `tasks.json`. Say OK.
-7. Set a breakpoint
-8. Press `F5` and select the `Launch (console)` profile
-9. It does not hit the breakpoint but only builds the project and then stops
+https://github.com/NixOS/nixpkgs/pull/91163
+1 package failed to build:
+vimPlugins.YouCompleteMe
 
-**Expected behavior**
-I clearly expected it to run the project, attach a debugger and hit the breakpoint.
-
-**Additional context**
-I'm not sure if this is related but `omnisharp` fails to load the project without `UseLegacySdkResolver: true`. I'm not sure why this fixes the problem but I dont think this is related.
-
-Looking at the launch configuration:
+43 packages built:
+vimPlugins.ale vimPlugins.calendar-vim vimPlugins.coc-fzf vimPlugins.coc-nvim vimPlugins.conjure vimPlugins.csv-vim vimPlugins.defx-nvim vimPlugins.deol-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-jedi vimPlugins.deoplete-khard vimPlugins.deoplete-nvim vimPlugins.ghcid vimPlugins.gotests-vim vimPlugins.iosvkem vimPlugins.lh-brackets vimPlugins.lightline-vim vimPlugins.neosnippet-vim vimPlugins.nord-vim vimPlugins.nvim-lsp vimPlugins.papercolor-theme vimPlugins.quick-scope vimPlugins.splitjoin-vim vimPlugins.tcomment_vim vimPlugins.traces-vim vimPlugins.vim-SyntaxRange vimPlugins.vim-airline vimPlugins.vim-cursorword vimPlugins.vim-devicons vimPlugins.vim-ghost vimPlugins.vim-gitgutter vimPlugins.vim-go vimPlugins.vim-hybrid-material vimPlugins.vim-jsdoc vimPlugins.vim-lsc vimPlugins.vim-markdown vimPlugins.vim-polyglot vimPlugins.vim-racer vimPlugins.vim-visual-multi vimPlugins.vim-which-key vimPlugins.vista-vim vimPlugins.yats-vim vimPlugins.zig-vim
 ```
-{
-            "name": ".NET Core Launch (console)",
-            "type": "coreclr",
-            "request": "launch",
-            "preLaunchTask": "build",
-            // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/bin/Debug/netcoreapp3.1/testdotnetcore.dll",
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
-            "console": "internalConsole",
-            "stopAtEntry": false
-}
 
-What seems to launch something seems to be the `"type": "coreclr",` part. But I cant figure out if this is part of `omnisharp-roslyn` or `dotnet-sdk`. And vscode shows no kind of errors at all.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91179
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
