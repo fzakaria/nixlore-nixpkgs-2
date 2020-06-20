@@ -1,42 +1,41 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "Jacek Generowicz" <jacg@my-post-office.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: manual: add missing steps to NIXOS_LUSTRATE instructions
-Date: Sat, 20 Jun 2020 11:55:50 +0000
-Message-ID: <91164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP: manual: add missing steps to NIXOS_LUSTRATE instructions
+Date: Sat, 20 Jun 2020 11:55:51 +0000
+Message-ID: <91164.patch.cb4ee4836b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <91164@nixpkgs.nixlore.dev>
+References: <91164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91164/commits/cb4ee4836b9f14fa5665a2c1bf6d19e7cf8bb640
 X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Crucial steps missing from the manual. See #49520.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-My knowledge of this area is very superficial, but I have verified that without the steps outlined in #49520 the lustration process fails (leading to an unbootable system dropping into grub rescue), and that with these steps lustration succeeds.
-
-I have therefore added the aforementioned steps to the manual.
-
-I would welcome help from someone more knowledgeable in this area to:
-
-+ Add commentary to the steps
-+ Check whether a more optimal sequence of steps can be found.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91164
-base-commit: 3eea039a964ecefbc657498b3829dfa19727f069
+ .../installation/installing-from-other-distro.xml    | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/installation/installing-from-other-distro.xml b/nixos/doc/manual/installation/installing-from-other-distro.xml
+index 45d68f8787f1..e2b3b3a8ba2f 100644
+--- a/nixos/doc/manual/installation/installing-from-other-distro.xml
++++ b/nixos/doc/manual/installation/installing-from-other-distro.xml
+@@ -311,10 +311,14 @@ nixpkgs https://nixos.org/channels/nixpkgs-unstable</screen>
+      happens.
+     </para>
+    </warning>
+-<screen>
+-<prompt>$ </prompt>sudo mv -v /boot /boot.bak &amp;&amp;
+-sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
+-</screen>
++   <screen>
++    <prompt>$ </prompt>sudo mv -v /boot /boot.bak
++    <prompt>$ </prompt>sudo mkdir /boot/
++    <prompt>$ </prompt>sudo umount /boot.bak/efi
++    <prompt>$ </prompt>sudo mount /dev/nvme0n1p1 /boot
++    <prompt>$ </prompt>sudo mv /boot/EFI /boot.bak/efi/
++    <prompt>$ </prompt>sudo NIXOS_INSTALL_BOOTLOADER=1 /nix/var/nix/profiles/system/bin/switch-to-configuration boot
++   </screen>
+    <para>
+     Cross your fingers, reboot, hopefully you should get a NixOS prompt!
+    </para>
