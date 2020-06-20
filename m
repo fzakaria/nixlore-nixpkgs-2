@@ -1,15 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetDBus: fix cross compilation
-Date: Sat, 20 Jun 2020 00:30:51 +0000
-Message-ID: <91134.c646906537@nixpkgs.nixlore.dev>
-In-Reply-To: <91134@nixpkgs.nixlore.dev>
-References: <91134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 1.0.0 -> 1.1.0
+Date: Sat, 20 Jun 2020 00:32:29 +0000
+Message-ID: <91136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91134#issuecomment-646906537
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91136
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's another build failure before that (in libgpg-error, see #91016), but after a revert of 683004d092e6c4b5dc68d40684e8ecf65c87c1fc, `perlPackages.NetDBus` actually compiles for cross.
+https://github.com/containers/skopeo/releases/tag/v1.1.0
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91136
+base-commit: be707e4cc5c8911ddd8dda582d3fb88ec8559866
