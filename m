@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud19: init at 19.0.0
-Date: Sat, 20 Jun 2020 16:38:11 +0000
-Message-ID: <89427.c647018163@nixpkgs.nixlore.dev>
-In-Reply-To: <89427@nixpkgs.nixlore.dev>
-References: <89427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openresty: disable perl module by default
+Date: Sat, 20 Jun 2020 18:45:41 +0000
+Message-ID: <89344.c647032217@nixpkgs.nixlore.dev>
+In-Reply-To: <89344@nixpkgs.nixlore.dev>
+References: <89344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89427#issuecomment-647018163
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89344#issuecomment-647032217
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported the addition of `nextcloud19` as cdd1ecea80de3dc813fc86c6827af2c9a6bb50e7 to stable as documented in https://nixos.org/nixos/manual/index.html#module-services-nextcloud-maintainer-info
-
-The module changes are targeted for 20.09 only.
+Thanks!
