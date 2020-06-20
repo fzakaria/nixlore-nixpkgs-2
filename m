@@ -1,41 +1,56 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: fix build on darwin
-Date: Sat, 20 Jun 2020 23:02:53 +0000
-Message-ID: <91198.patch.cb11ab3bf648@nixpkgs.nixlore.dev>
-In-Reply-To: <91198@nixpkgs.nixlore.dev>
-References: <91198@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild: Git not found; cannot figure out revision
+Date: Sat, 20 Jun 2020 23:08:00 +0000
+Message-ID: <91199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91198/commits/cb11ab3bf6485c31a89673ba0fb26f4a5350f2cc
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91199
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/alacritty/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 6bd35bd51eb3..a1f45fc7ed17 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -90,8 +90,6 @@ rustPlatform.buildRustPackage rec {
-       --replace xdg-open ${xdg_utils}/bin/xdg-open
-   '';
- 
--  postBuild = lib.optionalString stdenv.isDarwin "make app";
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -100,7 +98,8 @@ rustPlatform.buildRustPackage rec {
-   '' + (
-     if stdenv.isDarwin then ''
-       mkdir $out/Applications
--      cp -r $releaseDir/osx/Alacritty.app $out/Applications/Alacritty.app
-+      cp -r extra/osx/Alacritty.app $out/Applications
-+      ln -s $out/bin $out/Applications/Alacritty.app/Contents/MacOS
-     '' else ''
-       install -D extra/linux/Alacritty.desktop -t $out/share/applications/
-       install -D extra/logo/compat/alacritty-term.svg $out/share/icons/hicolor/scalable/apps/Alacritty.svg
+nixos-rebuild tries to use git, but it is not a dependency
+
+```
+building '/nix/store/0jlghfnbhn57dlnlys0ywsbgaywqcrx9-nixos-rebuild.drv'...
+building Nix...
+warning: Git not found; cannot figure out revision of /home/davidak/nixpkgs
+building the system configuration...
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. git clone nixpkgs
+2. remove git
+3. `nixos-rebuild switch -I nixpkgs=~/nixpkgs/`
+
+**Expected behavior**
+nixos-rebuild should be pure and not depend on manually installed dependencies
+
+**Additional context**
+building from master, not a problem for users of channels
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.46, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre230335.9480bae3370"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+;)
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91199
