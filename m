@@ -1,15 +1,24 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa.drivers: build with patchelf 0.9, as a quick hack
-Date: Sat, 20 Jun 2020 11:37:41 +0000
-Message-ID: <91157.c646983738@nixpkgs.nixlore.dev>
-In-Reply-To: <91157@nixpkgs.nixlore.dev>
-References: <91157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Merge nixos-hardware into nixpkgs under `/nixos/hardware`
+Date: Sat, 20 Jun 2020 11:38:51 +0000
+Message-ID: <91160.rc443124311@nixpkgs.nixlore.dev>
+In-Reply-To: <91160@nixpkgs.nixlore.dev>
+References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91157#issuecomment-646983738
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160#discussion_r443124311
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this fixes #91145 on my system.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -55,6 +55,15 @@
+>  # NixOS integration test driver
+>  /nixos/lib/test-driver  @tfc
+>  
+> +# NixOS hardware descriptions
+> +/nixos/hardware/beagleboard/pocketbeagle @yegortimoshenko
+> +/nixos/hardware/dell/xps/13-9370 @moredread
+
+cc @Moredread
