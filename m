@@ -1,63 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python3Packages.pytest-astropy: add missing deps, fix build
-Date: Sat, 20 Jun 2020 16:53:15 +0000
-Message-ID: <91180.patch.596b09e3d89e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python2Packages.pytest-doctestplus: disable python2, abandoned upstream
+Date: Sat, 20 Jun 2020 16:53:16 +0000
+Message-ID: <91180.patch.bdbfd089f826@nixpkgs.nixlore.dev>
 In-Reply-To: <91180@nixpkgs.nixlore.dev>
 References: <91180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91180/commits/596b09e3d89eced65d215c8a63b5187e624293fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91180/commits/bdbfd089f826e25880690521426194e1b0e0913f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-astropy/default.nix       | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pytest-doctestplus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
-index 3e03460ec2d5..ae3bc04d0b4c 100644
---- a/pkgs/development/python-modules/pytest-astropy/default.nix
-+++ b/pkgs/development/python-modules/pytest-astropy/default.nix
-@@ -1,11 +1,15 @@
+diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+index 36e0402dba28..421cca339844 100644
+--- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
++++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchPypi
-+, hypothesis
++, isPy27
+ , six
  , pytest
-+, pytest-astropy-header
- , pytest-doctestplus
-+, pytest-filter-subpackage
- , pytest-remotedata
- , pytest-openfiles
- , pytest-arraydiff
-+, setuptools_scm
- }:
- 
+ , numpy
+@@ -9,6 +10,7 @@
  buildPythonPackage rec {
-@@ -17,16 +21,23 @@ buildPythonPackage rec {
-     sha256 = "619800eb2cbf64548fbea25268efe7c6f6ae206cb4825f34abd36f27bcf946a2";
-   };
+   pname = "pytest-doctestplus";
+   version = "0.7.0";
++  disabled = isPy27; # abandoned upstream
  
-+  nativeBuildInputs = [
-+    setuptools_scm
-+  ];
-+
-   propagatedBuildInputs = [
-+    hypothesis
-     pytest
-+    pytest-astropy-header
-     pytest-doctestplus
-+    pytest-filter-subpackage
-     pytest-remotedata
-     pytest-openfiles
-     pytest-arraydiff
-   ];
- 
-   # pytest-astropy is a meta package and has no tests
--  doCheck = false;
-+  checkPhase = ":";
- 
-   meta = with lib; {
-     description = "Meta-package containing dependencies for testing";
+   src = fetchPypi {
+     inherit pname version;
