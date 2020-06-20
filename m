@@ -1,39 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ansible: v2.9.9 -> v2.9.10
-Date: Sat, 20 Jun 2020 10:37:16 +0000
-Message-ID: <91158.patch.cf49d48dfec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ansible: add myself as maintainer
+Date: Sat, 20 Jun 2020 10:37:17 +0000
+Message-ID: <91158.patch.fe295ed80482@nixpkgs.nixlore.dev>
 In-Reply-To: <91158@nixpkgs.nixlore.dev>
 References: <91158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91158/commits/cf49d48dfec5b1698c960a071cf2d3bb0e045aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91158/commits/fe295ed804821552e813bcae652fe198b57c1e10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11e5ca3caac59de44674056e90f6c5d7dbdcb795)
+(cherry picked from commit 9f98f41854c1e8acb9365058cdd7db404cc475e0)
 ---
- pkgs/development/python-modules/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ansible/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index e0bf4162de62..de2c152314d4 100644
+index de2c152314d4..acc474f93ed0 100644
 --- a/pkgs/development/python-modules/ansible/default.nix
 +++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.9.9";
-+  version = "2.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
-     rev = "v${version}";
--    sha256 = "06a9iq7w2cm0hsxaw5irsja8w44gffiw09ly27jxklpa8gv57rml";
-+    sha256 = "1979522k57gafvq9vx3lbc3zah7jq3kiy98ji9x5bmxyddmgr9ch";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+     homepage = http://www.ansible.com;
+     description = "Radically simple IT automation";
+     license = [ licenses.gpl3 ] ;
+-    maintainers = with maintainers; [ joamaki costrouc ];
++    maintainers = with maintainers; [ joamaki costrouc hexa ];
+     platforms = platforms.linux ++ platforms.darwin;
    };
- 
-   prePatch = ''
+ }
