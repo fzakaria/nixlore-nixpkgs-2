@@ -1,39 +1,34 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o: 1.18.1 -> 1.18.2
-Date: Sat, 20 Jun 2020 00:32:33 +0000
-Message-ID: <91137.patch.841ab711ab29@nixpkgs.nixlore.dev>
-In-Reply-To: <91137@nixpkgs.nixlore.dev>
-References: <91137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] podman: 1.9.3 -> 2.0.1
+Date: Sat, 20 Jun 2020 00:32:54 +0000
+Message-ID: <91138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91137/commits/841ab711ab291c8700064c396be0dc62afcc6c99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91138
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cri-o/cri-o/releases/tag/v1.18.2
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/containers/libpod/releases/tag/v2.0.0
+https://github.com/containers/libpod/releases/tag/v2.0.1
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 95f8580cb397..5421bedf2927 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.18.1";
-+  version = "1.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    sha256 = "1fd7ix329kqimysqfh8yl29c0hwrddlirq9bnz95mrllhsgn8kw2";
-+    sha256 = "0p6gprbs54v3n09fjpyfxnzxs680ms8924wdim4q9qw52wc6sbdz";
-   };
-   vendorSha256 = null;
-   outputs = [ "out" "man" ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91138
+base-commit: 8c74f97c15d09cac2012a17e680dcf8086f0ee5e
