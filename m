@@ -1,54 +1,37 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] patchelf_0_9: bring this version back
-Date: Sat, 20 Jun 2020 10:37:13 +0000
-Message-ID: <91157.patch.e3ef6f60ab50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mesa.drivers: build with patchelf 0.9, as a quick hack
+Date: Sat, 20 Jun 2020 10:37:14 +0000
+Message-ID: <91157.patch.a52ec5663724@nixpkgs.nixlore.dev>
 In-Reply-To: <91157@nixpkgs.nixlore.dev>
 References: <91157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91157/commits/e3ef6f60ab50121386fec5a4a27150117cc3fa8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91157/commits/a52ec5663724a9bd37436f71a6894a7d01699804
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/patchelf/0.9.nix | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/misc/patchelf/0.9.nix
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/patchelf/0.9.nix b/pkgs/development/tools/misc/patchelf/0.9.nix
-new file mode 100644
-index 000000000000..c64d722ca711
---- /dev/null
-+++ b/pkgs/development/tools/misc/patchelf/0.9.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, fetchurl, patchelf }:
-+
-+stdenv.mkDerivation rec {
-+  name = "patchelf-0.9";
-+
-+  src = fetchurl {
-+    url = "https://nixos.org/releases/patchelf/${name}/${name}.tar.bz2";
-+    sha256 = "a0f65c1ba148890e9f2f7823f4bedf7ecad5417772f64f994004f59a39014f83";
-+  };
-+
-+  setupHook = [ ./setup-hook.sh ];
-+
-+  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
-+
-+  inherit (patchelf) meta;
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca857afc5eea..565468714128 100644
+index 565468714128..80a75d15b2bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10817,6 +10817,7 @@ in
-   parse-cli-bin = callPackage ../development/tools/parse-cli-bin { };
+@@ -13799,7 +13799,13 @@ in
+     llvmPackages = llvmPackages_9;
+     inherit (darwin.apple_sdk.frameworks) OpenGL;
+     inherit (darwin.apple_sdk.libs) Xplugin;
+-  };
++  }
++    # Temporary fix for .drivers that avoids causing lots of rebuilds; see #91145
++     // { drivers = (mesa.overrideAttrs (a: {
++            nativeBuildInputs = [ patchelf_0_9 ] ++ a.nativeBuildInputs or [];
++          })).drivers;
++        }
++    ;
  
-   patchelf = callPackage ../development/tools/misc/patchelf { };
-+  patchelf_0_9 = callPackage ../development/tools/misc/patchelf/0.9.nix { };
- 
-   patchelfUnstable = lowPrio (callPackage ../development/tools/misc/patchelf/unstable.nix { });
- 
+   mesa_glu =  callPackage ../development/libraries/mesa-glu {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
