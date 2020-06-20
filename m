@@ -1,15 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuptime: 4.1.0 -> 5.0.0
-Date: Fri, 19 Jun 2020 23:42:33 +0000
-Message-ID: <89235.c646899092@nixpkgs.nixlore.dev>
-In-Reply-To: <89235@nixpkgs.nixlore.dev>
-References: <89235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: increase the page size alignment on Aarch64 to support 64K pages
+Date: Sat, 20 Jun 2020 01:01:22 +0000
+Message-ID: <89317.c646911272@nixpkgs.nixlore.dev>
+In-Reply-To: <89317@nixpkgs.nixlore.dev>
+References: <89317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89235#issuecomment-646899092
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89317#issuecomment-646911272
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_review
+I've made an attempt at a patchelf fix in https://github.com/NixOS/patchelf/pull/216
