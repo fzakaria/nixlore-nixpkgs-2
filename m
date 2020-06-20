@@ -1,71 +1,31 @@
-From: "edef" <edef@edef.eu>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gerrit: allow configuring replication declaratively
-Date: Sat, 20 Jun 2020 23:30:35 +0000
-Message-ID: <91200.patch.fd43251415c2@nixpkgs.nixlore.dev>
-In-Reply-To: <91200@nixpkgs.nixlore.dev>
-References: <91200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tornado: 5.1 -> 6.0.4
+Date: Sat, 20 Jun 2020 23:39:17 +0000
+Message-ID: <91201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91200/commits/fd43251415c2f46cb9fabc28cbc12b55d6c223ab
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91201
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/gerrit.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
-index b184c0754d45..657b1a4fc5ba 100644
---- a/nixos/modules/services/web-apps/gerrit.nix
-+++ b/nixos/modules/services/web-apps/gerrit.nix
-@@ -17,6 +17,10 @@ let
-     lib.generators.toGitINI cfg.settings
-   );
- 
-+  replicationConfig = pkgs.writeText "replication.conf" (
-+    lib.generators.toGitINI cfg.replicationSettings
-+  );
-+
-   # Wrap the gerrit java with all the java options so it can be called
-   # like a normal CLI app
-   gerrit-cli = pkgs.writeShellScriptBin "gerrit" ''
-@@ -106,6 +110,15 @@ in
-         '';
-       };
- 
-+      replicationSettings = mkOption {
-+        type = gitIniType;
-+        default = {};
-+        description = ''
-+          Replication configuration. This will be generated to the
-+          <literal>etc/replication.config</literal> file.
-+        '';
-+      };
-+
-       plugins = mkOption {
-         type = types.listOf types.package;
-         default = [];
-@@ -138,6 +151,13 @@ in
- 
-   config = mkIf cfg.enable {
- 
-+    assertions = [
-+      {
-+        assertion = cfg.replicationSettings != {} -> elem "replication" cfg.builtinPlugins;
-+        message = "Gerrit replicationSettings require enabling the replication plugin";
-+      }
-+    ];
-+
-     services.gerrit.settings = {
-       cache.directory = "/var/cache/gerrit";
-       container.heapLimit = cfg.jvmHeapLimit;
-@@ -194,6 +214,7 @@ in
- 
-         # copy the config, keep it mutable because Gerrit
-         ln -sfv ${gerritConfig} etc/gerrit.config
-+        ln -sfv ${replicationConfig} etc/replication.config
- 
-         # install the plugins
-         rm -rf plugins
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91201
+base-commit: 60f0e62b3c397ea34413f78b2a4cb4c7fe60dfd7
