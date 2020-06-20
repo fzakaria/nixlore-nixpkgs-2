@@ -1,32 +1,25 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.vim-language-server: init at 2.1.0
-Date: Sat, 20 Jun 2020 02:46:55 +0000
-Message-ID: <91142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.vim-language-server: init at 2.1.0
+Date: Sat, 20 Jun 2020 02:46:56 +0000
+Message-ID: <91142.patch.8d4cc5603b88@nixpkgs.nixlore.dev>
+In-Reply-To: <91142@nixpkgs.nixlore.dev>
+References: <91142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91142/commits/8d4cc5603b889652d4224fa6cafcf8aaa48a3cfc
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add vim-language-server, a LSP-compliant server for Vimscript
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91142
-base-commit: 3d96a42d2aad4b010ef69f3f94053a9eb62d2352
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 3830 ++++++++---------
+ 2 files changed, 1742 insertions(+), 2089 deletions(-)
+
+[nixlore: this patch is 348306 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8d4cc5603b889652d4224fa6cafcf8aaa48a3cfc.patch
