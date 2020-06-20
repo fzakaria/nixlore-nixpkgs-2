@@ -1,22 +1,35 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.utc: unbreak
-Date: Sat, 20 Jun 2020 02:34:34 +0000
-Message-ID: <91103.c646923949@nixpkgs.nixlore.dev>
-In-Reply-To: <91103@nixpkgs.nixlore.dev>
-References: <91103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grab-site: 2.1.16 -> 2.1.19
+Date: Sat, 20 Jun 2020 02:39:29 +0000
+Message-ID: <91141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91103#issuecomment-646923949
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91141
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Thanks for this PR.
+###### Motivation for this change
 
-Could you do a couple things:
+This fixes the build (namedlist tests fail on Python 3.8) and bumps grab-site to 2.1.19.
 
-- Rebase your commit onto the head of the `haskell-updates` branch.  (It looks like an unfortunate timing that right after you sent this, the `haskell-updates` branch was updated).
-- Create an issue on the upstream repo asking for a new release to hackage (and put that link right into the nix code below the comment you've already added).
+###### Things done
 
-Once you do these two things, I'll be happy to merge this in.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I tested `grab-site`, `gs-server`, and `gs-dump-urls` manually.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91141
+base-commit: be707e4cc5c8911ddd8dda582d3fb88ec8559866
