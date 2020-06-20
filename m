@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] extlinux-conf-builder: expose and use base builder command, allow a custom FDT to be specified
-Date: Sat, 20 Jun 2020 23:08:24 +0000
-Message-ID: <91195.rc443166464@nixpkgs.nixlore.dev>
-In-Reply-To: <91195.rc443164974@nixpkgs.nixlore.dev>
-References: <91195@nixpkgs.nixlore.dev> <91195.rc443164974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: fix build on darwin
+Date: Sat, 20 Jun 2020 23:12:37 +0000
+Message-ID: <91198.c647055706@nixpkgs.nixlore.dev>
+In-Reply-To: <91198@nixpkgs.nixlore.dev>
+References: <91198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195#discussion_r443166464
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91198#issuecomment-647055706
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-> @@ -96,7 +97,12 @@ addEntry() {
-> [...]
->      if [ -d "$dtbDir" ]; then
-> -        echo "  FDTDIR ../nixos/$(basename $dtbs)"
-> +        # if a dtbName was specified explicitly, use that, else use FDTDIR
-> +        if [ -n "$dtbName" ]; then
-> +            echo "  FDT ../nixos/$(basename $dtbs)/${dtbName}.dtb"
-> +        else
-> +            echo "  FDTDIR ../nixos/$(basename $dtbs)"
-> +        fi
-
-I added the new else branch as described.
+@ofborg build alacritty
