@@ -1,34 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: v2.9.9 -> v2.9.10
-Date: Sat, 20 Jun 2020 22:51:48 +0000
-Message-ID: <91107.r434458171@nixpkgs.nixlore.dev>
-In-Reply-To: <91107@nixpkgs.nixlore.dev>
-References: <91107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] extlinux-conf-builder: expose and use base builder command, allow a custom FDT to be specified
+Date: Sat, 20 Jun 2020 22:59:51 +0000
+Message-ID: <91195.rc443166063@nixpkgs.nixlore.dev>
+In-Reply-To: <91195.rc443164906@nixpkgs.nixlore.dev>
+References: <91195@nixpkgs.nixlore.dev> <91195.rc443164906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91107#pullrequestreview-434458171
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195#discussion_r443166063
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -6,7 +6,7 @@ export PATH=/empty
+>  for i in @path@; do PATH=$PATH:$i/bin; done
+> 
+>  usage() {
+> -    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>]" >&2
+> +    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>] [-d <dtbName>]" >&2
 
-LGTM
-
-Result of nixpkgs-review pr 91107 [1](https://github.com/Mic92/nixpkgs-review)  13 packages built:
-- ansible (ansible_2_9 ,python38Packages.ansible)
-- ansible-lint (python38Packages.ansible-lint)
-- kargo
-- python27Packages.ansible
-- python27Packages.pytest-ansible
-- python37Packages.ansible
-- python37Packages.ansible-kernel
-- python37Packages.ansible-lint
-- python37Packages.ansible-runner
-- python37Packages.pytest-ansible
-- python38Packages.ansible-kernel
-- python38Packages.ansible-runner
-- python38Packages.pytest-ansible
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+woops, fixed!
