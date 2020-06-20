@@ -1,29 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] extlinux-conf-builder: expose and use base builder command, allow a custom FDT to be specified
-Date: Sat, 20 Jun 2020 23:01:25 +0000
-Message-ID: <91195.rc443166159@nixpkgs.nixlore.dev>
-In-Reply-To: <91195.rc443164974@nixpkgs.nixlore.dev>
-References: <91195@nixpkgs.nixlore.dev> <91195.rc443164974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: fix build on darwin
+Date: Sat, 20 Jun 2020 23:02:52 +0000
+Message-ID: <91198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195#discussion_r443166159
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91198
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-> @@ -96,7 +97,12 @@ addEntry() {
-> [...]
->      if [ -d "$dtbDir" ]; then
-> -        echo "  FDTDIR ../nixos/$(basename $dtbs)"
-> +        # if a dtbName was specified explicitly, use that, else use FDTDIR
-> +        if [ -n "$dtbName" ]; then
-> +            echo "  FDT ../nixos/$(basename $dtbs)/${dtbName}.dtb"
-> +        else
-> +            echo "  FDTDIR ../nixos/$(basename $dtbs)"
-> +        fi
+###### Motivation for this change
+See: https://hydra.nixos.org/build/122547742
 
-well, it also doesn't check for the fdt to be really present, and even with a specific fdt specified, still copies all of them.
+###### Things done
 
-Not sure how much logic we actually want to add in here…
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91198
+base-commit: 60f0e62b3c397ea34413f78b2a4cb4c7fe60dfd7
