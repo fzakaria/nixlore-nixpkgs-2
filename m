@@ -1,34 +1,72 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylibgen: remove, upstream unmaintained
-Date: Sat, 20 Jun 2020 17:18:05 +0000
-Message-ID: <91183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pylibgen: remove, upstream unmaintained
+Date: Sat, 20 Jun 2020 17:18:06 +0000
+Message-ID: <91183.patch.2b4f85712a30@nixpkgs.nixlore.dev>
+In-Reply-To: <91183@nixpkgs.nixlore.dev>
+References: <91183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91183/commits/2b4f85712a30bfd4573a1c3f3e9d9f0068dfcb63
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-package no longer builds, was going to fix then realized upstream has ended support for the package. https://github.com/joshuarli/pylibgen
-
-also, @nico202 stated [here](https://github.com/NixOS/nixpkgs/pull/66242#issuecomment-519181606) that they are no longer active in nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91183
-base-commit: c9462630bdd7635b66fcd3781dc72906b37d81bf
+ .../python-modules/pylibgen/default.nix       | 33 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pylibgen/default.nix
+
+diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
+deleted file mode 100644
+index 9dc6689e9000..000000000000
+--- a/pkgs/development/python-modules/pylibgen/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, pythonOlder
+-, requests
+-, pytest
+-, pre-commit
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pylibgen";
+-  version = "2.0.2";
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "joshuarli";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1a9vhkgnkiwkicr2s287254mrkpnw9jq5r63q820dp3h74ba4kl1";
+-  };
+-
+-  propagatedBuildInputs = [ requests ];
+-
+-  checkInputs = [ pytest pre-commit ];
+-
+-  # literally every tests does a network call
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Python interface to Library Genesis";
+-    homepage = "https://pypi.org/project/pylibgen/";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.nico202 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0ecba8ceb468..7b54ed711e2c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5484,7 +5484,7 @@ in {
+ 
+   pylibacl = callPackage ../development/python-modules/pylibacl { };
+ 
+-  pylibgen = callPackage ../development/python-modules/pylibgen { };
++  pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+ 
+   pyliblo = callPackage ../development/python-modules/pyliblo { };
+ 
