@@ -1,24 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3ipc-autotiling: init at d521cd6
-Date: Sun, 21 Jun 2020 20:55:39 +0000
-Message-ID: <91244.rc443256012@nixpkgs.nixlore.dev>
-In-Reply-To: <91244.patch.d7f9dbfa5197@nixpkgs.nixlore.dev>
-References: <91244@nixpkgs.nixlore.dev> <91244.patch.d7f9dbfa5197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-bsv: init at 2019-07-11
+Date: Sun, 21 Jun 2020 20:57:11 +0000
+Message-ID: <91253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91244#discussion_r443256012
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/i3ipc-autotiling.nix b/pkgs/applications/window-managers/i3/i3ipc-autotiling.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, python3Packages }:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "i3ipc-autotiling";
-> +  version = "d521cd6d26d0b3aadbd283fe4165235b5df386f2";
+This provides syntax highlighting, autoindent, completions and more for
+Bluespec (.bsv) files.
 
-the nixpkgs manual says you should use the date as version if upstream does not tag versions.
-See https://nixos.org/nixpkgs/manual/#sec-package-naming
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91253
+base-commit: 44d75efd7fdd135e4d03b03398599e103c19dbac
