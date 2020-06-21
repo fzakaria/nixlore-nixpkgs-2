@@ -1,54 +1,70 @@
 From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] vimPlugins.oceanic-next: init at 2019-04-10
-Date: Sun, 21 Jun 2020 15:14:00 +0000
-Message-ID: <91235.patch.b9931ffe47e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] vimPlugins.onedark-vim: init at 2020-05-01
+Date: Sun, 21 Jun 2020 15:14:01 +0000
+Message-ID: <91235.patch.b87ff37047d6@nixpkgs.nixlore.dev>
 In-Reply-To: <91235@nixpkgs.nixlore.dev>
 References: <91235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91235/commits/b9931ffe47e5444e379228a0d2708c9e2cd187d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91235/commits/b87ff37047d6b5a3ceaaa3f269daef9e5d0cd9b8
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 18 +++++++++++++++---
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index beca7097c82b..516ef033a7b1 100644
+index 516ef033a7b1..9e2120d9da36 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2639,6 +2639,18 @@ let
-     meta.homepage = "https://github.com/neovim/nvimdev.nvim/";
+@@ -2651,6 +2651,18 @@ let
+     meta.homepage = "https://github.com/mhartington/oceanic-next/";
    };
  
-+  oceanic-next = buildVimPluginFrom2Nix {
-+    pname = "oceanic-next";
-+    version = "2019-04-10";
++  onedark-vim = buildVimPluginFrom2Nix {
++    pname = "onedark-vim";
++    version = "2020-05-01";
 +    src = fetchFromGitHub {
-+      owner = "mhartington";
-+      repo = "oceanic-next";
-+      rev = "08158eec24cd154afd1623686aeb336fad580be7";
-+      sha256 = "1s2h9mnhl54ww7zpdllwlxz93d5i7l7rx3s9mr8w6sv8azcak3v8";
++      owner = "joshdick";
++      repo = "onedark.vim";
++      rev = "4bd965e29811e29e1c1b0819f3a63671d3e6ef28";
++      sha256 = "168zim0ifkg441iwwpxdb93fq4ap2ps0rnrad5lqycpgwr0v0bg2";
 +    };
-+    meta.homepage = "https://github.com/mhartington/oceanic-next/";
++    meta.homepage = "https://github.com/joshdick/onedark.vim/";
 +  };
 +
    onehalf = buildVimPluginFrom2Nix {
      pname = "onehalf";
      version = "2020-06-11";
+@@ -6904,12 +6916,12 @@ let
+ 
+   vista-vim = buildVimPluginFrom2Nix {
+     pname = "vista-vim";
+-    version = "2020-06-19";
++    version = "2020-06-21";
+     src = fetchFromGitHub {
+       owner = "liuchengxu";
+       repo = "vista.vim";
+-      rev = "4465a93001fe2f7800569f63257446114d347a5b";
+-      sha256 = "1vhi7zqywk15yzigky9nhsgjcjn9qvnpfgdw8173bsxh260bf33k";
++      rev = "0b5ece152b56e424b6df6ca9545517007ceb840f";
++      sha256 = "1dr98fibcpq6c1adsb4bnbbgg6gpk9brfy3kkrbl49jqf2120zww";
+     };
+     meta.homepage = "https://github.com/liuchengxu/vista.vim/";
+   };
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index ed5984d1b803..887bc4df83df 100644
+index 887bc4df83df..b16785243452 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -284,6 +284,7 @@ megaannum/self
- mengelbrecht/lightline-bufferline
- mfukar/robotframework-vim
- mg979/vim-visual-multi
-+mhartington/oceanic-next
- mhinz/vim-crates
- mhinz/vim-grepper
- mhinz/vim-janah
+@@ -177,6 +177,7 @@ jonbri/vim-colorstepper
+ jonsmithers/vim-html-template-literals
+ joonty/vim-xdebug
+ josa42/coc-go
++joshdick/onedark.vim
+ jpalardy/vim-slime
+ jparise/vim-graphql
+ jparise/vim-phabricator
