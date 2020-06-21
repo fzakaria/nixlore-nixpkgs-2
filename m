@@ -1,66 +1,19 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: 3.31 -> 3.32
-Date: Sun, 21 Jun 2020 17:59:34 +0000
-Message-ID: <91245.patch.e5ce599d006d@nixpkgs.nixlore.dev>
-In-Reply-To: <91245@nixpkgs.nixlore.dev>
-References: <91245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-ext4-fs: increase fudge factor from 1.03 to 1.10
+Date: Sun, 21 Jun 2020 18:03:36 +0000
+Message-ID: <91214.c647161259@nixpkgs.nixlore.dev>
+In-Reply-To: <91214@nixpkgs.nixlore.dev>
+References: <91214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91245/commits/e5ce599d006d7542f34cb0263091e05487b68d44
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91214#issuecomment-647161259
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libreswan/libreswan/releases/tag/v3.32
+I’ve noticed this too. The smaller the system is, the larger fudge factor you need.
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-1763
-(cherry picked from commit d0cb57b10c25c966878217cac8d29eab472f3e22)
----
- pkgs/tools/networking/libreswan/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+I wish we could get rid of the fudge factor altogether. I think it might be better as a constant reserved space instead of a multiplier.
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 71fdcc947d3a..3e7719c40d41 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -5,9 +5,6 @@
-   }:
- 
- let
--  optional = stdenv.lib.optional;
--  version = "3.31";
--  name = "libreswan-${version}";
-   binPath = stdenv.lib.makeBinPath [
-     bash iproute iptables procps coreutils gnused gawk nss.tools which python
-   ];
-@@ -16,13 +13,13 @@ in
- assert docs -> xmlto != null;
- assert stdenv.isLinux -> libselinux != null;
- 
--stdenv.mkDerivation {
--  inherit name;
--  inherit version;
-+stdenv.mkDerivation rec {
-+  pname = "libreswan";
-+  version = "3.32";
- 
-   src = fetchurl {
--    url = "https://download.libreswan.org/${name}.tar.gz";
--    sha256 = "1wxqsv11nqgfj5and5xzfgh6ayqvl47midcghd5ryynh60mp7naa";
-+    url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
-+    sha256 = "0bj3g6qwd3ir3gk6hdl9npy3k44shf56vcgjahn30qpmx3z5fsr3";
-   };
- 
-   # These flags were added to compile v3.18. Try to lift them when updating.
-@@ -37,8 +34,8 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ makeWrapper pkgconfig ];
-   buildInputs = [ bash iproute iptables systemd coreutils gnused gawk gmp unbound bison flex pam libevent
-                   libcap_ng curl nspr nss python ldns ]
--                ++ optional docs xmlto
--                ++ optional stdenv.isLinux libselinux;
-+                ++ stdenv.lib.optional docs xmlto
-+                ++ stdenv.lib.optional stdenv.isLinux libselinux;
- 
-   prePatch = ''
-     # Correct bash path
+/cc @samueldr
