@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-homed support
-Date: Sun, 21 Jun 2020 17:18:46 +0000
-Message-ID: <91243.c647156379@nixpkgs.nixlore.dev>
-In-Reply-To: <91243@nixpkgs.nixlore.dev>
-References: <91243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Missing vim plugins
+Date: Sun, 21 Jun 2020 17:30:32 +0000
+Message-ID: <91235.c647157707@nixpkgs.nixlore.dev>
+In-Reply-To: <91235@nixpkgs.nixlore.dev>
+References: <91235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91243#issuecomment-647156379
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91235#issuecomment-647157707
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-632660084
+Thanks, fixed
