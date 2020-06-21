@@ -1,40 +1,52 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tracy: add capture and update binaries
-Date: Sun, 21 Jun 2020 13:55:19 +0000
-Message-ID: <91229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tracy: 0.6.3 -> 0.7
+Date: Sun, 21 Jun 2020 13:55:20 +0000
+Message-ID: <91229.patch.28d42496f8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <91229@nixpkgs.nixlore.dev>
+References: <91229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91229/commits/28d42496f8e90723f56425cf04b1fec28663f08d
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-These are used to capture the trace without using the GUI tool and
-update the saved trace files from older to newer versions. `update` also
-allows to re-compress the trace files for whatever reason one might want
-to do it.
-
-Based on top of #91228
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @mpickering @cpcloud
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91229
-base-commit: 681b4034bdd90f55213e55ba2cc3eed41f94bf33
+ pkgs/development/tools/tracy/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
+index d446511298fa..93a5554c371d 100644
+--- a/pkgs/development/tools/tracy/default.nix
++++ b/pkgs/development/tools/tracy/default.nix
+@@ -1,23 +1,23 @@
+-{ stdenv, lib, darwin, fetchFromGitHub, tbb, gtk2, glfw, pkgconfig, freetype, Carbon, AppKit }:
++{ stdenv, lib, darwin, fetchFromGitHub, tbb, gtk2, glfw, pkgconfig, freetype, Carbon, AppKit, capstone }:
+ 
+ stdenv.mkDerivation rec {
+-  name    = "tracy-${version}";
+-  version = "0.6.3";
++  name = "tracy-${version}";
++  version = "0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfpld";
+     repo = "tracy";
+     rev = "v${version}";
+-    sha256 = "0pgq8h5gq141zq1k4cgj6cp74kh4zqbp7h4wh29q4grjb04yy06i";
++    sha256 = "07cmz2w7iv10f9i9q3fhg80s6riy9bxnk9xvc3q4lw47mc150skp";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  buildInputs = [ glfw ]
++  buildInputs = [ glfw capstone ]
+     ++ lib.optionals stdenv.isDarwin [ Carbon AppKit freetype ]
+     ++ lib.optionals stdenv.isLinux [ gtk2 tbb ];
+ 
+-  NIX_CFLAGS_COMPILE = []
++  NIX_CFLAGS_COMPILE = [ ]
+     ++ lib.optional stdenv.isLinux "-ltbb"
+     ++ lib.optional stdenv.cc.isClang "-faligned-allocation";
+ 
