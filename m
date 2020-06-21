@@ -1,27 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetry: fix build and update from 1.0.5 -> 1.0.9
-Date: Sun, 21 Jun 2020 15:08:59 +0000
-Message-ID: <91222.rc443228815@nixpkgs.nixlore.dev>
-In-Reply-To: <91222.patch.61ff2f763ee9@nixpkgs.nixlore.dev>
-References: <91222@nixpkgs.nixlore.dev> <91222.patch.61ff2f763ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.reflex-dom and deps: Fix patch urls
+Date: Sun, 21 Jun 2020 15:09:04 +0000
+Message-ID: <91233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91222#discussion_r443228815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91233
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-> @@ -30,22 +30,34 @@
-> [...]
-> +    version = "20.0.1";
-> +    src= fetchPypi {
-> +      inherit (old) pname;
-> +      inherit version;
-> +      sha256 = "138dbl7931i3gxm1fvvw5b7x5nnrbyg5h9ayvh5x6s8215zzlfwn";
-> +    };
-> +  });
-> +
+The previously used PR specific urls do cease to exist after a force
+push to the PR branch.
 
-this is highly discouraged please try to remove
+Also manually enable hydra builds for reflex-dom-core until upstream
+provides a better fix.
+
+###### Motivation for this change
+
+I made a mistake in my last PR. Didn‘t know that github behaves this way.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91233
+base-commit: ffbf8ba912e21b5fc5e139d23fd15bb273800030
