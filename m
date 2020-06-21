@@ -1,32 +1,65 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "chessai" <chessai1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poica: init at 0.2.0
-Date: Sun, 21 Jun 2020 04:02:54 +0000
-Message-ID: <91211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poica: init at 0.2.0
+Date: Sun, 21 Jun 2020 04:02:55 +0000
+Message-ID: <91211.patch.9e609056031c@nixpkgs.nixlore.dev>
+In-Reply-To: <91211@nixpkgs.nixlore.dev>
+References: <91211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91211/commits/9e609056031c60c8d59d7f3edbacf87f0f41c776
 X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add poica, a header-only C library for ADTs with pattern matching and type introspection
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91211
-base-commit: e2e76d54f817bccd8b68f58b8a6c00d179453820
+ pkgs/development/libraries/poica/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/poica/default.nix
+
+diff --git a/pkgs/development/libraries/poica/default.nix b/pkgs/development/libraries/poica/default.nix
+new file mode 100644
+index 000000000000..8b9b52c9a228
+--- /dev/null
++++ b/pkgs/development/libraries/poica/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "poica";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "Hirrolot";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1ghc946g8idygp1ski5ii9b5bgrgrbjfrsk35ngx7gyav794acmi";
++  };
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r include/ $out
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/Hirrolot/poica";
++    description = "ADTs with pattern matching and type introspection for pure C";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ chessai ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e31c42261e72..2cc9c685a83c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6057,6 +6057,8 @@ in
+ 
+   poedit = callPackage ../tools/text/poedit { };
+ 
++  poica = callPackage ../development/libraries/poica { };
++
+   polipo = callPackage ../servers/polipo { };
+ 
+   polkit_gnome = callPackage ../tools/security/polkit-gnome { };
