@@ -1,51 +1,58 @@
-From: "Max Wittig" <max.wittig@siemens.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 13.0.1 -> 13.1.0
-Date: Sun, 21 Jun 2020 16:25:27 +0000
-Message-ID: <91239.patch.c20ce9560e32@nixpkgs.nixlore.dev>
-In-Reply-To: <91239@nixpkgs.nixlore.dev>
-References: <91239@nixpkgs.nixlore.dev>
+Subject: Strange prometheus assertion about "the alertmanagerURL option has been removed"
+Date: Sun, 21 Jun 2020 16:41:20 +0000
+Message-ID: <91240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91239/commits/c20ce9560e32148b6423aad0bc62d747eed6225f
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91240
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
+```
+Failed assertions:
+- The option definition `services.prometheus.alertmanagerURL' in `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/monitoring/prometheus/default.nix' no longer has any effect; please remove it.
+Due to incompatibility, the alertmanagerURL option has been removed,
+please use 'services.prometheus2.alertmanagers' instead.
+```
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 9cacf76dbbf9..b788e70a4de2 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "13.0.1";
-+  version = "13.1.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
--    sha256 = "1hrdi9fvni21lrc7lx8bjxdiqyf02cihl7pxlvcji0j1lmxyz721";
-+    sha256 = "1x44vbfcmk95rjkhmfizfdmr1blyj7x1a84hdynrgcyg69m6zikn";
-   };
- 
-   docker_arm = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
--    sha256 = "0k41k6brmdh9rz6k4kis0wabgvrfl1vm63w36h2kk2vnwxg27s91";
-+    sha256 = "08n3nrpwhb3d3znid2bibg54qxdw5z6r4j5fp8vjh33h45q47q0k";
-   };
- in
- buildGoPackage rec {
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "155f1lvvx1rq50xjfl4ligxnya9js2rkzp45vwwfdwrvy0qlx8sf";
-+    sha256 = "0mbcpz1i0jmx5y67cvjwaizbj6jxdqml5m4m42dx96jqk0bv8g55";
-   };
- 
-   patches = [ ./fix-shell-path.patch ];
+I get the above error (which seems to be defined here: https://github.com/NixOS/nixpkgs/blob/838822a2e52d8b217711b7e573c5e347139f02e7/nixos/modules/services/monitoring/prometheus/alertmanager.nix#L36), so I assumed oh no the promotheus service I defined is now deprecated... However if i change it over to `prometheus2` I then get an notice of:
+
+```
+trace: warning: The option `services.prometheus2' defined in `/etc/nixos/services-XenonKiloCranberry.nix' has been renamed to `services.prometheus'.
+```
+
+So possibly the first assertion is now incorrect?
+
+(use '--show-trace' to show detailed location information)
+
+**To Reproduce (the initial case)**
+```
+  services.prometheus = {
+    enable = true;
+    alertmanagerURL = [ "http://localhost:9093" ];
+  };
+```
+
+
+**Expected behavior**
+Not return a misleading notice.
+
+
+**Metadata**
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.105, NixOS, 20.03.2133.8946799e079 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2133.8946799e079, unstable-20.09pre228453.dcb64ea42e6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91240
