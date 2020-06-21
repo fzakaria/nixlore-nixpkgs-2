@@ -1,33 +1,33 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] eff: compatibility with JSoO 3.6.0
-Date: Sun, 21 Jun 2020 05:45:41 +0000
-Message-ID: <91212.patch.1e483898a974@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] why3: compatibility with JSoO 3.6.0
+Date: Sun, 21 Jun 2020 05:45:42 +0000
+Message-ID: <91212.patch.7f113121e573@nixpkgs.nixlore.dev>
 In-Reply-To: <91212@nixpkgs.nixlore.dev>
 References: <91212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91212/commits/1e483898a974a58239576da05a8d914b991e7d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91212/commits/7f113121e57378ebc194bd0ac8973e92b5681c2c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/eff/default.nix | 4 ++++
+ pkgs/applications/science/logic/why3/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/interpreters/eff/default.nix b/pkgs/development/interpreters/eff/default.nix
-index c848ebc60479..cfd3bbbda4c3 100644
---- a/pkgs/development/interpreters/eff/default.nix
-+++ b/pkgs/development/interpreters/eff/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation {
-     sha256 = "1fslfj5d7fhj3f7kh558b8mk5wllwyq4rnhfkyd96fpy144sdcka";
-   };
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 51cb2a456c19..cd44dadcedce 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -38,6 +38,10 @@ stdenv.mkDerivation {
+     })
+   ];
  
 +  postPatch = ''
-+    substituteInPlace setup.ml --replace js_of_ocaml.ocamlbuild js_of_ocaml-ocamlbuild
++    substituteInPlace Makefile.in --replace js_of_ocaml.ppx js_of_ocaml-ppx
 +  '';
 +
-   buildInputs = [ which ] ++ (with ocamlPackages; [
-     ocaml findlib ocamlbuild menhir js_of_ocaml js_of_ocaml-ocamlbuild
-   ]);
+   configureFlags = [ "--enable-verbose-make" ];
+ 
+   installTargets = [ "install" "install-lib" ];
