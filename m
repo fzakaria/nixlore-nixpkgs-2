@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.0.1 -> 13.1.0
-Date: Sun, 21 Jun 2020 22:41:48 +0000
-Message-ID: <91239.merged.1592779308@nixpkgs.nixlore.dev>
-In-Reply-To: <91239@nixpkgs.nixlore.dev>
-References: <91239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_0.12.1_=E2=86=92_0.12.2?=
+Date: Sun, 21 Jun 2020 22:41:55 +0000
+Message-ID: <91258.c647190967@nixpkgs.nixlore.dev>
+In-Reply-To: <91258@nixpkgs.nixlore.dev>
+References: <91258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91239
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91258#issuecomment-647190967
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42ab6da6a8ae1318d5e3a5f3a2bc3dcd7196f07c.
+@GrahamcOfBorg build jackline ocamlPackages.irmin-unix
