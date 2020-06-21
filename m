@@ -1,69 +1,35 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] linux: do not depend on systemd indirectly
-Date: Sun, 21 Jun 2020 12:17:22 +0000
-Message-ID: <91225.patch.70cc0e067d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux/hardened-patches/5.6: 5.6.10.a -> 5.6.11.a
+Date: Sun, 21 Jun 2020 12:17:23 +0000
+Message-ID: <91225.patch.c6ee3b0fda05@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/70cc0e067d18b7cad47cb2c13571eb50dfe03e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/c6ee3b0fda05e175f662d446139b41851d5b2b83
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utillinux depends on systemd because:
-
-* uuidd supports socket activation
-* lslogins can show recent journal entries
-* fstrim comes with a service file (and we use this in NixOS)
-* logger can write journal entries
-(See https://www.openembedded.org/pipermail/openembedded-core/2015-February/102069.html)
-
-systemd doesn't depend on utillinux but on utillinuxMinimal which is a
-version of utillinux without these features to avoid cyclic
-dependencies.
-
-With this change, the linux kernel (of which i don't fully understand
-why it would depend on util-linux in the first place, but this was added in
-https://github.com/NixOS/nixpkgs/pull/32137/files without too much
-explanation) depends on the minimal version of util-linux too.
-
-This makes it that every time we change build flags in systemd
-the linux kernel doesn't have to wastefully rebuild.
-
-(cherry picked from commit d103dc49986ed4c7a242a832d4f74a85062e2395)
+(cherry picked from commit 603741e7514726356e653661f0a89acf0abf4670)
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/hardened-patches.json | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 0538511c528c..abebb027f453 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -1,6 +1,6 @@
- { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
- , libelf, cpio
--, utillinux
-+, utillinuxMinimal
- , writeTextFile
- }:
- 
-@@ -281,7 +281,7 @@ let
- in
- 
- assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
--assert stdenv.lib.versionAtLeast version "4.15" -> utillinux != null;
-+assert stdenv.lib.versionAtLeast version "4.15" -> utillinuxMinimal != null;
- stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
-   pname = "linux";
-   inherit version;
-@@ -292,7 +292,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
-   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
-       ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
-       ++ optional  (stdenv.lib.versionAtLeast version "4.14") libelf
--      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinux
-+      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinuxMinimal
-       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
-       ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
-       ;
+diff --git a/pkgs/os-specific/linux/kernel/hardened-patches.json b/pkgs/os-specific/linux/kernel/hardened-patches.json
+index d2f6f4b3e83e..97968dd8abaa 100644
+--- a/pkgs/os-specific/linux/kernel/hardened-patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened-patches.json
+@@ -20,8 +20,8 @@
+         "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.5.19.a/linux-hardened-5.5.19.a.patch"
+     },
+     "5.6": {
+-        "name": "linux-hardened-5.6.10.a.patch",
+-        "sha256": "0jmyk7pl9ddbyhskzadd1z9svhm18v8gdv6kgb0ca6dbhf6ggsgy",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.6.10.a/linux-hardened-5.6.10.a.patch"
++        "name": "linux-hardened-5.6.11.a.patch",
++        "sha256": "1b6cwffb2b21h9xh2acm9q9j55cay87zbv9jjayv69znry4mzsx3",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.6.11.a/linux-hardened-5.6.11.a.patch"
+     }
+ }
