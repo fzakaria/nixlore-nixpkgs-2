@@ -1,36 +1,35 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] linux: Enable `CONFIG_NET_DROP_MONITOR` by default.
-Date: Sun, 21 Jun 2020 12:16:33 +0000
-Message-ID: <91225.patch.e7d81ab7e324@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] linux: explicitly enable SYSVIPC
+Date: Sun, 21 Jun 2020 12:16:34 +0000
+Message-ID: <91225.patch.678e884a8fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/e7d81ab7e3248d5e5747b5c3b49ad6c32cc87dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/678e884a8fc16c8444a90a7adb14ce0ab8d1a262
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for subscribing to dropped packets (e.g. via `dropwatch`).
+The linux-hardened patch set removes this default, probably because of
+its original focus on Android kernel hardening.
 
-(cherry picked from commit f16ae2da3ee4463150adec4b072ac7ca352f17ec)
+(cherry picked from commit 3d01e802bd56c78965b784a3fbb4db0d424e2c64)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b272a07a812d..6774cf5d55a1 100644
+index 6774cf5d55a1..088ec4ebf44d 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -178,6 +178,10 @@ let
-       NF_TABLES_BRIDGE            = mkMerge [ (whenBetween "4.19" "5.3" yes)
-                                               (whenAtLeast "5.3" module) ];
+@@ -634,6 +634,8 @@ let
+       MODULE_COMPRESS_XZ = yes;
+       KERNEL_XZ          = yes;
  
-+      # needed for `dropwatch`
-+      # Builtin-only since https://github.com/torvalds/linux/commit/f4b6bcc7002f0e3a3428bac33cf1945abff95450
-+      NET_DROP_MONITOR = yes;
++      SYSVIPC            = yes;  # System-V IPC
 +
-       # needed for ss
-       INET_DIAG         = yes;
-       INET_TCP_DIAG     = module;
+       UNIX               = yes;  # Unix domain sockets.
+ 
+       MD                 = yes;     # Device mapper (RAID, LVM, etc.)
