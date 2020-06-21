@@ -1,15 +1,37 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: refer to nixos-hardware
-Date: Sun, 21 Jun 2020 16:20:06 +0000
-Message-ID: <91216.r434514544@nixpkgs.nixlore.dev>
-In-Reply-To: <91216@nixpkgs.nixlore.dev>
-References: <91216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.0.1 -> 13.1.0
+Date: Sun, 21 Jun 2020 16:25:26 +0000
+Message-ID: <91239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91216#pullrequestreview-434514544
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91239
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+Bump to latest version
+
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.1.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bachp @zimbatm @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91239
+base-commit: 838822a2e52d8b217711b7e573c5e347139f02e7
