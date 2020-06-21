@@ -1,29 +1,24 @@
-From: "jduan" <jduan@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastmod: init at 0.4.0
-Date: Sun, 21 Jun 2020 20:30:43 +0000
-Message-ID: <91196.rc443254242@nixpkgs.nixlore.dev>
-In-Reply-To: <91196.rc443246405@nixpkgs.nixlore.dev>
-References: <91196@nixpkgs.nixlore.dev> <91196.rc443246405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3ipc-autotiling: init at d521cd6
+Date: Sun, 21 Jun 2020 20:52:32 +0000
+Message-ID: <91244.rc443255802@nixpkgs.nixlore.dev>
+In-Reply-To: <91244.patch.d7f9dbfa5197@nixpkgs.nixlore.dev>
+References: <91244@nixpkgs.nixlore.dev> <91244.patch.d7f9dbfa5197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91196#discussion_r443254242
-X-GitHub-Login: jduan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91244#discussion_r443255802
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/fastmod/default.nix b/pkgs/tools/text/fastmod/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "facebookincubator";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0089a17h0wgan3fs6x1la35lzjs1pib7p81wqkh3zcwvx8ffa8z8";
-> +  };
+> diff --git a/pkgs/applications/window-managers/i3/i3ipc-autotiling.nix b/pkgs/applications/window-managers/i3/i3ipc-autotiling.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, python3Packages }:
 > +
-> +  cargoSha256 = "0i5i9hsqynb7c1wv63p7y9k7yfl7iz67favrml97gy8l0dzi0666";
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "i3ipc-autotiling";
+> +  version = "d521cd6d26d0b3aadbd283fe4165235b5df386f2";
+> +  src = fetchTarball {
 
-Sorry, I should've tried "nix-build" after making those changes. I've accepted your suggestion and squashed the changes again. PTAL.
-
-PS: nix-build worked for me locally.
+please use fetchFromGitHub instead.
