@@ -1,17 +1,19 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CherryPy fails to build
-Date: Sun, 21 Jun 2020 12:41:33 +0000
-Message-ID: <91220.c647123048@nixpkgs.nixlore.dev>
-In-Reply-To: <91220@nixpkgs.nixlore.dev>
-References: <91220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.17.4 -> 0.18.0
+Date: Sun, 21 Jun 2020 12:42:03 +0000
+Message-ID: <91189.r434498217@nixpkgs.nixlore.dev>
+In-Reply-To: <91189@nixpkgs.nixlore.dev>
+References: <91189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91220#issuecomment-647123048
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91189#pullrequestreview-434498217
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On our end, we can workaround the failure by disabling the two `[abstract]` tests.
+Approved.
 
-Any objections from other maintainers?
+passed nixpkgs-review and binary worked fine. Maintainers can squash. Thanks for making kitty easier to maintain.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
