@@ -1,19 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
-Date: Sun, 21 Jun 2020 08:30:05 +0000
-Message-ID: <91046.c647097234@nixpkgs.nixlore.dev>
-In-Reply-To: <91046@nixpkgs.nixlore.dev>
-References: <91046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faad2: 2.8.8 -> 2.9.2
+Date: Sun, 21 Jun 2020 09:49:23 +0000
+Message-ID: <90669.r434486568@nixpkgs.nixlore.dev>
+In-Reply-To: <90669@nixpkgs.nixlore.dev>
+References: <90669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-647097234
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90669#pullrequestreview-434486568
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the script to remove the state on startup instead of doing that during the test teardown.
+Approved.
 
-@danielfullmer you're absolutely right. I took care of doing that during the test startup and not during the machine startup.
-
-I updated the doc accordingly to this behaviors change.
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
