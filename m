@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: Allow setting the transient hostname via DHCP
-Date: Sun, 21 Jun 2020 15:02:57 +0000
-Message-ID: <91232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: Allow setting the transient hostname via DHCP
+Date: Sun, 21 Jun 2020 15:02:58 +0000
+Message-ID: <91232.patch.483dbe92370e@nixpkgs.nixlore.dev>
+In-Reply-To: <91232@nixpkgs.nixlore.dev>
+References: <91232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91232/commits/483dbe92370ef6c4a1d6f96a3973bbca4b8ae3f7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,91 +29,45 @@ Fix #74847.
 
 Note: It's possible to restrict access to the org.freedesktop.hostname1
 interface using Polkit rules.
-
-###### Motivation for this change
-
-Examples
-<pre>
-[root@quorra:/var/nixpkgs-test]# hostnamectl --pretty
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --static
-quorra
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient
-quorra
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient set-hostname nixos
-Could not set property: Changing system settings via systemd is not supported on NixOS.
-
-[root@quorra:/var/nixpkgs-test]# # With this PR:
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient set-hostname nixos
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --pretty
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --static
-quorra
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient
-nixos
-
-[root@quorra:/var/nixpkgs-test]# cat /etc/hostname
-quorra
-
-[root@quorra:/var/nixpkgs-test]# sysctl kernel.hostname
-kernel.hostname = quorra
-
-[root@quorra:/var/nixpkgs-test]# # With an empty hostname (networking.hostName):
-
-[root@quorra:/var/nixpkgs-test]# cat /etc/hostname
-cat: /etc/hostname: No such file or directory
-
-[root@quorra:/var/nixpkgs-test]# sysctl kernel.hostname
-kernel.hostname = quorra
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --pretty
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --static
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient
-quorra
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient set-hostname test
-
-[root@quorra:/var/nixpkgs-test]# cat /etc/hostname
-cat: /etc/hostname: No such file or directory
-
-[root@quorra:/var/nixpkgs-test]# sysctl kernel.hostname
-kernel.hostname = test
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --pretty
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --static
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --transient
-test
-
-[root@quorra:/var/nixpkgs-test]# hostname
-test
-
-[root@quorra:/var/nixpkgs-test]# hostnamectl --static set-hostname test
-Could not set property: Changing system settings via systemd is not supported on NixOS.
-</pre>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91232
-base-commit: 4be4ae71aa6e02194db8538fa11f6f439c89f8b9
+ nixos/tests/systemd.nix                                |  5 +++++
+ ...ed-localed-timedated-disable-methods-that-cha.patch | 10 ----------
+ 2 files changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+index ca2e36a443e9..24949c4a9f66 100644
+--- a/nixos/tests/systemd.nix
++++ b/nixos/tests/systemd.nix
+@@ -97,6 +97,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+             re.search(r"^Filesystem state: *clean$", extinfo, re.MULTILINE) is not None
+         ), ("File system was not cleanly unmounted: " + extinfo)
+ 
++    # Regression test for https://github.com/NixOS/nixpkgs/pull/91232
++    with subtest("setting transient hostnames works"):
++        machine.succeed("hostnamectl set-hostname --transient machine-transient")
++        machine.fail("hostnamectl set-hostname machine-all")
++
+     with subtest("systemd-shutdown works"):
+         machine.shutdown()
+         machine.wait_for_unit("multi-user.target")
+diff --git a/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch b/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
+index 70fc147232b7..cef3280aba81 100644
+--- a/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
++++ b/pkgs/os-specific/linux/systemd/0007-hostnamed-localed-timedated-disable-methods-that-cha.patch
+@@ -14,16 +14,6 @@ diff --git a/src/hostname/hostnamed.c b/src/hostname/hostnamed.c
+ index 21f6471495..8c5af7619f 100644
+ --- a/src/hostname/hostnamed.c
+ +++ b/src/hostname/hostnamed.c
+-@@ -422,6 +422,9 @@ static int method_set_hostname(sd_bus_message *m, void *userdata, sd_bus_error *
+-         if (r < 0)
+-                 return r;
+- 
+-+        return sd_bus_error_setf(error, SD_BUS_ERROR_NOT_SUPPORTED,
+-+            "Changing system settings via systemd is not supported on NixOS.");
+-+
+-         if (isempty(name))
+-                 name = c->data[PROP_STATIC_HOSTNAME];
+- 
+ @@ -478,6 +481,9 @@ static int method_set_static_hostname(sd_bus_message *m, void *userdata, sd_bus_
+          if (r < 0)
+                  return r;
