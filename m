@@ -1,31 +1,239 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
-Date: Sun, 21 Jun 2020 21:22:58 +0000
-Message-ID: <91254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
+Date: Sun, 21 Jun 2020 21:22:59 +0000
+Message-ID: <91254.patch.3fbc8ee27308@nixpkgs.nixlore.dev>
+In-Reply-To: <91254@nixpkgs.nixlore.dev>
+References: <91254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254/commits/3fbc8ee273086dce176c2c0e58d9d8aeebd0ee37
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91254
-base-commit: 379fa1afa958d7dd8a62a82714c671b4df757178
+ pkgs/applications/audio/pianoteq/default.nix | 200 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   2 +
+ 2 files changed, 202 insertions(+)
+ create mode 100644 pkgs/applications/audio/pianoteq/default.nix
+
+diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+new file mode 100644
+index 000000000000..842c43fc55bb
+--- /dev/null
++++ b/pkgs/applications/audio/pianoteq/default.nix
+@@ -0,0 +1,200 @@
++{ lib, stdenv, curl, gnugrep, jq, xorg, alsa-lib, freetype, p7zip, autoPatchelfHook, writeShellScript, zlib, libjack2, makeWrapper }:
++let
++  versionForFile = v: builtins.replaceStrings ["."] [""] v;
++
++  mkPianoteq = { name, src, version, archdir, ... }:
++    stdenv.mkDerivation rec {
++      inherit src version;
++
++      pname = "pianoteq-${name}";
++
++      unpackPhase = ''
++        ${p7zip}/bin/7z x $src
++      '';
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        makeWrapper
++      ];
++
++      buildInputs = [
++        stdenv.cc.cc.lib
++        xorg.libX11      # libX11.so.6
++        xorg.libXext     # libXext.so.6
++        alsa-lib          # libasound.so.2
++        freetype         # libfreetype.so.6
++      ];
++
++      installPhase = ''
++        mkdir -p $out/bin
++        mv -t $out/bin Pianoteq*/${archdir}/*
++        for f in $out/bin/Pianoteq*; do
++          if [ -x "$f" ] && [ -f "$f" ]; then
++            wrapProgram "$f" --prefix LD_LIBRARY_PATH : ${
++              lib.makeLibraryPath (buildInputs ++ [
++                xorg.libXcursor
++                xorg.libXinerama
++                xorg.libXrandr
++                libjack2
++                zlib
++              ])
++            }
++          fi
++        done
++      '';
++
++      meta = with lib; {
++        homepage = "https://www.modartt.com/pianoteq";
++        description = "Software synthesizer that features real-time MIDI-control of digital physically modeled pianos and related instruments";
++        license = licenses.unfree;
++        platforms = [ "x86_64-linux" ]; # TODO extract binary according to each platform?
++        maintainers = [ maintainers.mausch ];
++      };
++    };
++
++  fetchWithCurlScript = { name, sha256, script, impureEnvVars ? [] }:
++    stdenv.mkDerivation {
++      inherit name;
++      builder = writeShellScript "builder.sh" ''
++        source $stdenv/setup
++
++        curlVersion=$(${curl}/bin/curl -V | head -1 | cut -d' ' -f2)
++
++        # Curl flags to handle redirects, not use EPSV, handle cookies for
++        # servers to need them during redirects, and work on SSL without a
++        # certificate (this isn't a security problem because we check the
++        # cryptographic hash of the output anyway).
++        curl=(
++            ${curl}/bin/curl
++            --location
++            --max-redirs 20
++            --retry 3
++            --disable-epsv
++            --cookie-jar cookies
++            --insecure
++            --user-agent "curl/$curlVersion Nixpkgs/${lib.trivial.release}"
++            $NIX_CURL_FLAGS
++        )
++
++        ${script}
++
++      '';
++      nativeBuildInputs = [ curl ];
++      outputHashAlgo = "sha256";
++      outputHash = sha256;
++
++      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ impureEnvVars ++ [
++        # This variable allows the user to pass additional options to curl
++        "NIX_CURL_FLAGS"
++      ];
++    };
++
++  fetchPianoteqTrial = { name, sha256 }:
++    fetchWithCurlScript {
++      inherit name sha256;
++      script = ''
++          "''${curl[@]}" --silent --request POST \
++            --cookie cookies \
++            --header "modartt-json: request" \
++            --header "origin: https://www.modartt.com" \
++            --header "content-type: application/json; charset=UTF-8" \
++            --header "accept: application/json, text/javascript, */*" \
++            --data-raw '{"file": "${name}", "get": "url"}' \
++            https://www.modartt.com/json/download -o /dev/null
++          json=$(
++            "''${curl[@]}" --silent --request POST \
++            --cookie cookies \
++            --header "modartt-json: request" \
++            --header "origin: https://www.modartt.com" \
++            --header "content-type: application/json; charset=UTF-8" \
++            --header "accept: application/json, text/javascript, */*" \
++            --data-raw '{"file": "${name}", "get": "url"}' \
++            https://www.modartt.com/json/download
++          )
++          url=$(echo $json | ${jq}/bin/jq -r .url)
++          "''${curl[@]}" --progress-bar --cookie cookies -o $out "$url"
++      '';
++    };
++
++  fetchPianoteqWithLogin = { name, sha256 }:
++    fetchWithCurlScript {
++      inherit name sha256;
++
++      impureEnvVars = [ "NIX_MODARTT_USERNAME" "NIX_MODARTT_PASSWORD" ];
++
++      script = ''
++        if [ -z "''${NIX_MODARTT_USERNAME}" -o -z "''${NIX_MODARTT_PASSWORD}" ]; then
++          echo "Error: Downloading a personal Pianoteq instance requires the nix building process (nix-daemon in multi user mode) to have the NIX_MODARTT_USERNAME and NIX_MODARTT_PASSWORD env vars set." >&2
++          exit 1
++        fi
++
++        "''${curl[@]}" -s -o /dev/null "https://www.modartt.com/user_area"
++
++        ${jq}/bin/jq -n "{connect: 1, login: \"''${NIX_MODARTT_USERNAME}\", password: \"''${NIX_MODARTT_PASSWORD}\"}" > login.json
++
++        "''${curl[@]}" --silent --request POST \
++          --cookie cookies \
++          --referer "https://www.modartt.com/user_area" \
++          --header "modartt-json: request" \
++          --header "origin: https://www.modartt.com" \
++          --header "content-type: application/json; charset=UTF-8" \
++          --header "accept: application/json, text/javascript, */*" \
++          --data @login.json \
++          https://www.modartt.com/json/session
++
++        json=$(
++          "''${curl[@]}" --silent --request POST \
++          --cookie cookies \
++          --header "modartt-json: request" \
++          --header "origin: https://www.modartt.com" \
++          --header "content-type: application/json; charset=UTF-8" \
++          --header "accept: application/json, text/javascript, */*" \
++          --data-raw '{"file": "${name}", "get": "url"}' \
++          https://www.modartt.com/json/download
++        )
++        url=$(echo $json | ${jq}/bin/jq -r .url)
++
++        "''${curl[@]}" --progress-bar --cookie cookies -o $out "$url"
++      '';
++    };
++
++in {
++  # TODO currently can't install more than one because `lame` clashes
++  stage-trial = mkPianoteq rec {
++    name = "stage-trial";
++    version = "7.3.0";
++    archdir = "x86-64bit";
++    src = fetchPianoteqTrial {
++      name = "pianoteq_stage_linux_trial_v${versionForFile version}.7z";
++      sha256 = "12zbr54ng7cb4ngl1qrf5h0gs8c42d6d3j08492xr14m9x9y132k";
++    };
++  };
++  standard-trial = mkPianoteq rec {
++    name = "standard-trial";
++    version = "7.3.0";
++    archdir = "x86-64bit";
++    src = fetchPianoteqTrial {
++      name = "pianoteq_linux_trial_v${versionForFile version}.7z";
++      sha256 = "04sh45hm3y3y6kfj3p32fi6p95r9fc6xf4r5i74laylms4f6gr6d";
++    };
++  };
++  stage-6 = mkPianoteq rec {
++    name = "stage-6";
++    version = "6.7.3";
++    archdir = "amd64";
++    src = fetchPianoteqWithLogin {
++      name = "pianoteq_stage_linux_v${versionForFile version}.7z";
++      sha256 = "0jy0hkdynhwv0zhrqkby0hdphgmcc09wxmy74rhg9afm1pzl91jy";
++    };
++  };
++  stage-7 = mkPianoteq rec {
++    name = "stage-7";
++    version = "7.3.0";
++    archdir = "x86-64bit";
++    src = fetchPianoteqWithLogin {
++      name = "pianoteq_stage_linux_v${versionForFile version}.7z";
++      sha256 = "05w7sv9v38r6ljz9xai816w5z2qqwx88hcfjm241fvgbs54125hx";
++    };
++  };
++  # TODO other paid binaries, I don't own that so I don't know their hash.
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5253b0f1398c..7d38e736513c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26163,6 +26163,8 @@ in
+ 
+   pianobooster = qt5.callPackage ../applications/audio/pianobooster { };
+ 
++  pianoteq = callPackage ../applications/audio/pianoteq { };
++
+   picard = callPackage ../applications/audio/picard { };
+ 
+   picocom = callPackage ../tools/misc/picocom {
