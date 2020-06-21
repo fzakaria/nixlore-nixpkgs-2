@@ -1,47 +1,37 @@
-From: "cebaa" <cebaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: citrix_workspace issues
-Date: Sun, 21 Jun 2020 21:18:13 +0000
-Message-ID: <89806.c647182931@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2020 21:56:26 +0000
+Message-ID: <89806.c647186851@nixpkgs.nixlore.dev>
 In-Reply-To: <89806@nixpkgs.nixlore.dev>
 References: <89806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-647182931
-X-GitHub-Login: cebaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-647186851
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was there any output from the tool?
+> I've managed to connect in using util/storebrowse, so at least there's a workable solution - maybe worth including this into bin as well.
 
-Whenever I start it (without `gdb`), I just get this:
+:+1:
 
-```
-(.selfservice-wrapped:16314): GLib-CRITICAL **: 16:11:17.634: g_variant_new_string: assertion 'g_utf8_validate (string, -1, NULL)' failed
-```
+> Looking at the gdb stacktrace, it looks like it's failing while trying to launch a WebKit browser. Not sure if there's anything else that WebKit requires on top of everything else.
 
-The GUI is displayed, but it just displays "Citrix Receiver" and the spinner that spins forever after printing that in the console.
+This happened while you were *just* starting `./result/bin/selfservice`?
 
-> Have you tried e.g. removing ~/.ICAClient temporarily?
+----
 
-Removing it did not help.
+Can you remove `~/.ICAClient` again and check if any daemons (like the AuthDaemon) are running (`ps aux | grep citrix`)? If that's the case, please kill those processes first and then run `./result/bin/selfservice` again.
 
-> And, from which dir
+Plesae note that this only works if this autodiscovery of your Netscaler Gateway is enabled (IIRC, may be wrong though).
 
-Tried from these:
+To test the selfservice you should(tm) be able to do something like this:
 
 ```
-/
-/tmp
-/home/cebaa
-/nix/store/pnf3ympk8ypfvz992hjpxvjfyzpbbsgw-citrix-workspace-20.04.0.21/bin
-/nix/store/pnf3ympk8ypfvz992hjpxvjfyzpbbsgw-citrix-workspace-20.04.0.21/opt/citrix-icaclient
+$ # download receiverconfig (in the Netscaler Gateway you can click on the top-right menu and then hit "Activate"
+$ ./result/opt/citrix-icaclient/util/storebrowse -C ~/Downloads/receiverconfig.cr
+$ # now there should be a new "store"
+$ ./result/bin/selfservice
+$ # the selfservice should start up now and ask for your credentials.
 ```
-
-Same outcome.
-
-> and as which user did you run it?
-
-Using my normal user (`users.users.cebaa` in `/etc/nixos/configuration.nix`).
-
-Looking at the `gdb` stacktrace, it looks like it's failing while trying to launch a WebKit browser. Not sure if there's anything else that WebKit requires on top of everything else.
