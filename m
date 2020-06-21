@@ -1,19 +1,46 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: ensure that we only apply touchpad options to touchpads
-Date: Sun, 21 Jun 2020 02:06:26 +0000
-Message-ID: <90635.c647068232@nixpkgs.nixlore.dev>
-In-Reply-To: <90635@nixpkgs.nixlore.dev>
-References: <90635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.3.3 -> 19.3.5
+Date: Sun, 21 Jun 2020 06:55:43 +0000
+Message-ID: <90559.c647087447@nixpkgs.nixlore.dev>
+In-Reply-To: <90559@nixpkgs.nixlore.dev>
+References: <90559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90635#issuecomment-647068232
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90559#issuecomment-647087447
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it only applies to trackpads then it wouldn't be generic enough for libinput (and wouldn't be changeable), which covers all input devices. This may have also introduced some unintended breakages since the original mapped to all input devices and it doesn't seem like Xorg just crashes from an invalid configuration from libinput.
+Here's how I'd switch drivers in NixOS config:
+```nix
+{
+  imports = [ # you'd typically add this part next to your other imports
+    
+    (let mkDrivers = pkgs: (pkgs.mesa.overrideAttrs (a_: rec {
+          branch = "19.3";
+          version = "${branch}.5";
+          src = pkgs.fetchurl {
+            urls = [
+              "ftp://ftp.freedesktop.org/pub/mesa/mesa-${version}.tar.xz"
+              "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+              "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+              "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+            ];
+            sha256 = "1dn6975sj25kx6a6x5054ql27lqlshkp5m8cg8nwhwdranq9b600";
+          };
+        })).drivers;
+      in { pkgs, ... }: {
+        hardware.opengl = {
+          package = mkDrivers pkgs;
+          package32 = mkDrivers pkgs.pkgsi686Linux;
+        };
+      }
+    )
 
-But yeah, I think this should've just been settled through an override, which should be possible (I'm pretty sure) with a config file like `99-custom-rules.conf` in `xorg.conf.d`. Or if it isn't, then we should probably allow all the options to be `null` so that we don't set any defaults for the overrides.
+  ];
+}
+```
+_This should only rebuild one or two mesas, nothing else &ndash; depending on whether you use 32-bit OpenGL._
 
-For the particular issue of the custom `InputClass` not overriding, it might just be that it was overrided by the libinput configuration because it appears before it. Something like `xserver.config = mkAfter ""` might work (untested).
+EDIT: when you `nixos-rebuild switch`, systemd will immediately switch the symlinks, but I expect most applications will need to get restarted to use the different OpenGL.
