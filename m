@@ -1,87 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.PyRMVtransport: init at v0.2.9
-Date: Sun, 21 Jun 2020 14:29:16 +0000
-Message-ID: <91230.patch.551ae8cb3096@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: regenerate component-packages.nix (PyRMVtransport)
+Date: Sun, 21 Jun 2020 14:29:17 +0000
+Message-ID: <91230.patch.3201d6f254be@nixpkgs.nixlore.dev>
 In-Reply-To: <91230@nixpkgs.nixlore.dev>
 References: <91230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91230/commits/551ae8cb309648e0d7c27a3ac089b9d9255f4806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91230/commits/3201d6f254beed5bc133a7b320058f703ba4f0e2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/PyRMVtransport/default.nix | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/PyRMVtransport/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/PyRMVtransport/default.nix b/pkgs/development/python-modules/PyRMVtransport/default.nix
-new file mode 100644
-index 000000000000..1624a5fda2a6
---- /dev/null
-+++ b/pkgs/development/python-modules/PyRMVtransport/default.nix
-@@ -0,0 +1,48 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, flit
-+, lxml, aiohttp
-+, pytest, pytestcov, pytest-asyncio, pytest-mock, pytest-aiohttp, aresponses
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "PyRMVtransport";
-+  version = "0.2.9";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "cgtobi";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1h3d0yxzrfi47zil5gr086v0780q768z8v5psvcikqw852f93vxb";
-+  };
-+
-+  nativeBuildInputs = [
-+    flit
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    lxml
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+    pytestcov
-+    pytest-asyncio
-+    pytest-mock
-+    pytest-aiohttp
-+    aresponses
-+  ];
-+  checkPhase = ''
-+    pytest --cov=RMVtransport tests
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/cgtobi/PyRMVtransport";
-+    description = "Get transport information from opendata.rmv.de";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8af621610ce4..d3944b057a30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1287,6 +1287,8 @@ in {
- 
-   pyres = callPackage ../development/python-modules/pyres { };
- 
-+  PyRMVtransport = callPackage ../development/python-modules/PyRMVtransport { };
-+
-   pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix {
-     inherit (pkgs) pkgconfig;
-   };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 275843cf66d9..02bada50023f 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -657,7 +657,7 @@
+     "rfxtrx" = ps: with ps; [ ]; # missing inputs: pyRFXtrx
+     "ring" = ps: with ps; [ ha-ffmpeg]; # missing inputs: ring_doorbell
+     "ripple" = ps: with ps; [ ]; # missing inputs: python-ripple-api
+-    "rmvtransport" = ps: with ps; [ ]; # missing inputs: PyRMVtransport
++    "rmvtransport" = ps: with ps; [ PyRMVtransport];
+     "rocketchat" = ps: with ps; [ ]; # missing inputs: rocketchat-API
+     "roku" = ps: with ps; [ ]; # missing inputs: rokuecp
+     "roomba" = ps: with ps; [ ]; # missing inputs: roombapy
