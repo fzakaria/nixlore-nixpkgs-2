@@ -1,19 +1,21 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
-Date: Sat, 20 Jun 2020 16:53:51 +0000
-Message-ID: <91046.c647020027@nixpkgs.nixlore.dev>
-In-Reply-To: <91046@nixpkgs.nixlore.dev>
-References: <91046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: ensure that we only apply touchpad options to touchpads
+Date: Sun, 21 Jun 2020 00:41:32 +0000
+Message-ID: <90635.c647062369@nixpkgs.nixlore.dev>
+In-Reply-To: <90635@nixpkgs.nixlore.dev>
+References: <90635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-647020027
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90635#issuecomment-647062369
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a fair point. Just to be sure I understand what you're suggesting: you'd rather like to delete a potential VM state during the machine startup instead of cleaning that as soon as we shutdown the machine?
+This breaks the application of the libinput configuration for touchpads (at least for me). It doesn't break libinput since that is handled separately by another configuration file I believe. So the touchpad would still work but any custom options wouldn't be applied (basically rendering the module useless).
 
-That would be my personal preference.  Keep in mind that machine startup/shutdown does not always correspond exactly with script invocation/cleanup.  We can have additional `machine.shutdown()` and `machine.startup()` calls inside the `testScript`, and I'd definitely still like to retain state between reboots that take place _inside the script_.
+I believe this was a configuration error on the part of the user. The `ScrollMethod` can be configured with `services.xserver.libinput.scrollMethod` and there are other ways as well to override the configuration (`xorg.conf.d` or figure out the order of application for the rules in the generated `xserver.conf`) which probably should've been tested as well beforehand.
 
-The current PR does this properly by removing state in `clean_up()` set with `atexit.register`. If you switched to removing VM state during startup, you'd need to be sure it only happens during the first VM startup in the script.
+Anyway, the proper way of identifying only touchpads would probably be `MatchIsTouchpad`, I'm not sure where `MatchTag` came from or how the tag is actually set (first few results from google didn't pull anything up).
+
+Source: My libinput settings weren't applied and thus broke my tap-to-click, button layout, etc.
