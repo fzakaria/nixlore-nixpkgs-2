@@ -1,38 +1,48 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] linux config: enable SND CA0132 DSP loading
-Date: Sun, 21 Jun 2020 12:16:29 +0000
-Message-ID: <91225.patch.b416bffdace9@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] linux config: Set TCP_CONG_CUBIC=yes to restore the default
+Date: Sun, 21 Jun 2020 12:16:30 +0000
+Message-ID: <91225.patch.90ed4d0ec553@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/b416bffdace9cd1bc527852c5605c940f7c265f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/90ed4d0ec5530a73a8673744acadf0299be48661
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we select everything as a module, snd_hda_codec_ca0132 is built as
-well. DSP loading is not enabled by default, but without it the
-soundcard produces timeouts within ALSA and does not emit sound.
-Explicitly enable the firmware loading to ensure Soundblaster
-Z/Zx/ZxR/Recon devices can be used with NixOS.
-The patch to enable this by default in the kernel is staged for 5.8.
+This will switch the default TCP congestion control algorithm from
+new Reno to CUBIC. CUBIC is the default since Linux kernel 2.6.19
+(see 597811ec167fa) and most (all?) distributions keep this default
+(e.g. Debian and Ubuntu). On NixOS the default was still new Reno
+because generate-config.pl changes TCP_CONG_CUBIC from y to m (since we
+try to build everything as a module by default).
 
-(cherry picked from commit 62cdbd678cf2870267f230a412a8f44c6839dfe9)
+To check the active and available algorithms:
+$ sysctl net.ipv4.tcp_congestion_control
+net.ipv4.tcp_congestion_control = cubic
+$ sysctl net.ipv4.tcp_available_congestion_control
+net.ipv4.tcp_available_congestion_control = cubic reno
+
+Note: E.g. x86_64_defconfig sets TCP_CONG_CUBIC=y indirectly via
+CONFIG_TCP_CONG_ADVANCED=y (but CUBIC is also the default if set to no,
+see net/ipv4/Kconfig).
+
+(cherry picked from commit 60f4345e37d6b4c02ab8ca8fa104ae8a32ccf856)
 ---
  pkgs/os-specific/linux/kernel/common-config.nix | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 9cd563196973..65bb430912f8 100644
+index 65bb430912f8..b272a07a812d 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -244,6 +244,7 @@ let
-       SND_HDA_RECONFIG    = yes; # Support reconfiguration of jack functions
-       # Support configuring jack functions via fw mechanism at boot
-       SND_HDA_PATCH_LOADER = yes;
-+      SND_HDA_CODEC_CA0132_DSP = whenOlder "5.8" yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
-       SND_OSSEMUL         = yes;
-       SND_USB_CAIAQ_INPUT = yes;
-       # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
+@@ -122,6 +122,7 @@ let
+       XDP_SOCKETS        = whenAtLeast "4.19" yes;
+       XDP_SOCKETS_DIAG   = whenAtLeast "4.19" yes;
+       WAN                = yes;
++      TCP_CONG_CUBIC     = yes; # This is the default congestion control algorithm since 2.6.19
+       # Required by systemd per-cgroup firewalling
+       CGROUP_BPF                  = option yes;
+       CGROUP_NET_PRIO             = yes; # Required by systemd
