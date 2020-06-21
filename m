@@ -1,41 +1,67 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/users-groups: add assertion for ":" in hashes
-Date: Sun, 21 Jun 2020 15:56:54 +0000
-Message-ID: <91238.patch.99899e2e4648@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/users-groups: handle password hashes with special meaning
+Date: Sun, 21 Jun 2020 15:56:55 +0000
+Message-ID: <91238.patch.c37347af7eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <91238@nixpkgs.nixlore.dev>
 References: <91238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238/commits/99899e2e464845da34638ab35125943e8445bce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238/commits/c37347af7eaa0177e3a374dd94158ff546f20fdb
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/users-groups.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ nixos/modules/config/users-groups.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index e06514bd9344..cca87d8b4a5c 100644
+index cca87d8b4a5c..12d9be94663b 100644
 --- a/nixos/modules/config/users-groups.nix
 +++ b/nixos/modules/config/users-groups.nix
-@@ -606,7 +606,17 @@ in {
-           Neither the root account nor any wheel user has a password or SSH authorized key.
-           You must set one to prevent being locked out of your system.'';
-       }
--    ];
-+    ] ++ flip mapAttrsToList cfg.users (name: user:
-+      {
-+        assertion = (user.hashedPassword != null)
-+                    -> (builtins.match ".*:.*" user.hashedPassword == null);
-+        message = ''
-+          The password hash of user "${name}" contains a ":" character.
-+          This is invalid and would break the login system because the fields
-+          of /etc/shadow (file where hashes are stored) are colon-separated.
-+          Please check the value of option `users.users."${name}".hashedPassword`.'';
-+      }
-+    );
+@@ -6,6 +6,16 @@ let
+   ids = config.ids;
+   cfg = config.users;
  
-     warnings =
-       builtins.filter (x: x != null) (
++  # Check whether a password hash will allow login.
++  allowsLogin = hash:
++    hash == "" # login without password
++    || !(lib.elem hash
++      [ null   # password login disabled
++        "!"    # password login disabled
++        "!!"   # a variant of "!"
++        "*"    # password unset
++      ]);
++
+   passwordDescription = ''
+     The options <option>hashedPassword</option>,
+     <option>password</option> and <option>passwordFile</option>
+@@ -596,7 +606,7 @@ in {
+              || cfg.group == "wheel"
+              || elem "wheel" cfg.extraGroups)
+             &&
+-            (cfg.hashedPassword != null
++            (allowsLogin cfg.hashedPassword
+              || cfg.password != null
+              || cfg.passwordFile != null
+              || cfg.openssh.authorizedKeys.keys != []
+@@ -639,15 +649,13 @@ in {
+           content = "${base64}${sep}${base64}";
+           mcf = "^${sep}${scheme}${sep}${content}$";
+         in
+-        if (user.hashedPassword != null   # login disabled
++        if (allowsLogin user.hashedPassword
+             && user.hashedPassword != ""  # login without password
+             && builtins.match mcf user.hashedPassword == null)
+-        then
+-        ''
++        then ''
+           The password hash of user "${name}" may be invalid. You must set a
+           valid hash or the user will be locked out of their account. Please
+-          check the value of option `users.users."${name}".hashedPassword`.
+-        ''
++          check the value of option `users.users."${name}".hashedPassword`.''
+         else null
+       ));
+ 
