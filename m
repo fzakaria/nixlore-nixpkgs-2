@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/make-ext4-fs: increase fudge factor from 1.03 to 1.10
-Date: Sun, 21 Jun 2020 18:03:36 +0000
-Message-ID: <91214.c647161259@nixpkgs.nixlore.dev>
-In-Reply-To: <91214@nixpkgs.nixlore.dev>
-References: <91214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: also collect after_dependencies
+Date: Sun, 21 Jun 2020 18:04:48 +0000
+Message-ID: <91234.merged.1592762688@nixpkgs.nixlore.dev>
+In-Reply-To: <91234@nixpkgs.nixlore.dev>
+References: <91234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91214#issuecomment-647161259
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91234
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve noticed this too. The smaller the system is, the larger fudge factor you need.
-
-I wish we could get rid of the fudge factor altogether. I think it might be better as a constant reserved space instead of a multiplier.
-
-/cc @samueldr
+Merged into master as 681b4034bdd90f55213e55ba2cc3eed41f94bf33.
