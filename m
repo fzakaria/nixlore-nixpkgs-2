@@ -1,36 +1,31 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.mautrix: 0.5.4 -> 0.5.7
-Date: Sun, 21 Jun 2020 18:47:04 +0000
-Message-ID: <91248.patch.8c3ec36de03b@nixpkgs.nixlore.dev>
-In-Reply-To: <91248@nixpkgs.nixlore.dev>
-References: <91248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: init at 3.12.8
+Date: Sun, 21 Jun 2020 18:50:48 +0000
+Message-ID: <91123.c647166475@nixpkgs.nixlore.dev>
+In-Reply-To: <91123@nixpkgs.nixlore.dev>
+References: <91123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91248/commits/8c3ec36de03b674fed3d252a5e9b613038b20994
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#issuecomment-647166475
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 362e34157676..01cabdd9b32d 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.5.4";
-+  version = "0.5.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0csvk3y0y2r9gnfqj91fiqprgp8dxiv4n80b6myraab5s7zn1mvv";
-+    sha256 = "0czymj9k9faky4dyrbxpr8rfrsb28xz9c0p66dcxvchk3m3ac49k";
-   };
- 
-   propagatedBuildInputs = [
+I had a request to move a file upon launch but otherwise it launched. I had tried the game on smartphone (impressive IMO) but it's ugly on the computer.
+```
+.cache/nixpkgs-review/pr-91123 via ❄️  env (IMPURE) took 106ms 
+(ins)➜ results/unciv/bin/unciv 
+Packing textures - 4ms
+mv: replace '/nix/store/yc96jxqx1fdrx51shs8pkrnvcdkr398d-hm_mimeapps.list', overriding mode 0444 (r--r--r--)? n
+Loading game basics - 84ms
+Loading translation file for English - 26ms
+Loading percent complete of languages - 0ms
+Loading translation file for English - 6ms
+RNG seeded with 1592749152701
+Natural Wonders for this game: [Krakatoa]
+RNG seeded with 1592749158251
+Natural Wonders for this game: [Rock of Gibraltar, Grand Mesa]
+    Thread Autosave still running in UncivGame.dispose().
+    Thread Thread-22 still running in UncivGame.dispose().
+```
