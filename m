@@ -1,36 +1,48 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openimagedenoise: 1.1.0 -> 1.2.1
-Date: Sun, 21 Jun 2020 15:42:24 +0000
-Message-ID: <91236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openimagedenoise: 1.1.0 -> 1.2.1
+Date: Sun, 21 Jun 2020 15:42:25 +0000
+Message-ID: <91236.patch.87c11dd9531f@nixpkgs.nixlore.dev>
+In-Reply-To: <91236@nixpkgs.nixlore.dev>
+References: <91236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91236/commits/87c11dd9531f2d28506f3cec2642cd4b73ecbed7
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/OpenImageDenoise/oidn/releases/tag/v1.2.1
-
-###### Things done
-
-Practically no testing, particularly not Blender.
-Fetching with git-lfs was not fun at all, so fetchzip it is.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91236
-base-commit: 7daa00707d30cc74d153c6a5134721be1955c1ca
+ .../libraries/openimagedenoise/default.nix       | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/openimagedenoise/default.nix b/pkgs/development/libraries/openimagedenoise/default.nix
+index 5cecc33564e4..a7098fe93052 100644
+--- a/pkgs/development/libraries/openimagedenoise/default.nix
++++ b/pkgs/development/libraries/openimagedenoise/default.nix
+@@ -1,18 +1,16 @@
+-{ stdenv, fetchFromGitHub, cmake, tbb, python }:
++{ stdenv, fetchzip, cmake, tbb, python, ispc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openimagedenoise";
+-  version = "1.1.0";
++  version = "1.2.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "OpenImageDenoise";
+-    repo = "oidn";
+-    rev = "v${version}";
+-    sha256 = "032s7vablqnmrcc4xf2c94kwj0kbcd64bram10g0yc42fg0a3r9m";
+-    fetchSubmodules = true;
++  # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
++  src = fetchzip {
++    url = "https://github.com/OpenImageDenoise/oidn/releases/download/v${version}/oidn-${version}.src.tar.gz";
++    sha256 = "1f8s69ixv7nsdap9hc2njli2x75zmlrfq8cy79772gz83kph8s25";
+   };
+ 
+-  nativeBuildInputs = [ cmake python ];
++  nativeBuildInputs = [ cmake python ispc ];
+   buildInputs = [ tbb ];
+ 
+   meta = with stdenv.lib; {
