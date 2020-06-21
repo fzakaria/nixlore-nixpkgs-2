@@ -1,40 +1,36 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] linux_testing_bcachefs: 5.3.2020.03.25 -> 5.3.2020.04.04
-Date: Sun, 21 Jun 2020 12:16:32 +0000
-Message-ID: <91225.patch.39a2dc62b07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] linux: Enable `CONFIG_NET_DROP_MONITOR` by default.
+Date: Sun, 21 Jun 2020 12:16:33 +0000
+Message-ID: <91225.patch.e7d81ab7e324@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/39a2dc62b07d7395c277137a6005fae408aae947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/e7d81ab7e3248d5e5747b5c3b49ad6c32cc87dd0
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04a5e5ab7c77361a9891fcc3bc0e32748b43d05f)
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Needed for subscribing to dropped packets (e.g. via `dropwatch`).
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 8d3e182c17e2..456913c5e6d1 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
+(cherry picked from commit f16ae2da3ee4463150adec4b072ac7ca352f17ec)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index b272a07a812d..6774cf5d55a1 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -178,6 +178,10 @@ let
+       NF_TABLES_BRIDGE            = mkMerge [ (whenBetween "4.19" "5.3" yes)
+                                               (whenAtLeast "5.3" module) ];
  
- buildLinux (args // {
--  version = "5.3.2020.03.25";
-+  version = "5.3.2020.04.04";
-   modDirVersion = "5.3.0";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "96b991466ac851ea3c7adbd2e30184837573e2a0";
--    sha256 = "1x6h2p8j8n727jywyc24k81i169xj645pb5wav3hvn57qja1z3b3";
-+    rev = "a27d7265e75f6d65c2b972ce4ac27abfc153c230";
-+    sha256 = "0wnjl4xs7073d5ipcsplv5qpcxb7zpfqd5gqvh3mhqc5j3qn816x";
-   };
- 
-   extraConfig = "BCACHEFS_FS m";
++      # needed for `dropwatch`
++      # Builtin-only since https://github.com/torvalds/linux/commit/f4b6bcc7002f0e3a3428bac33cf1945abff95450
++      NET_DROP_MONITOR = yes;
++
+       # needed for ss
+       INET_DIAG         = yes;
+       INET_TCP_DIAG     = module;
