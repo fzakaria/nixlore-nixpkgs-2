@@ -1,15 +1,25 @@
-From: "jobojeha" <jobojeha@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utf8cpp: init at 3.1.1
-Date: Sun, 21 Jun 2020 12:29:59 +0000
-Message-ID: <89276.c647121821@nixpkgs.nixlore.dev>
-In-Reply-To: <89276@nixpkgs.nixlore.dev>
-References: <89276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
+Date: Sun, 21 Jun 2020 15:17:41 +0000
+Message-ID: <89444.rc443229613@nixpkgs.nixlore.dev>
+In-Reply-To: <89444.patch.45d5dc2aa928@nixpkgs.nixlore.dev>
+References: <89444@nixpkgs.nixlore.dev> <89444.patch.45d5dc2aa928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89276#issuecomment-647121821
-X-GitHub-Login: jobojeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#discussion_r443229613
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk Oh yes thats perfect. Thanks for your proposed changes! 😄  I pushed them now. I originally disabled tests because I looked into the build instructions over in the Arch PKGBUILD and with enabled tests it wasn't recognized by paraview as a dependency at first. I forgot about the doChecks, so I guess thats why.
+> diff --git a/pkgs/servers/pinnwand/default.nix b/pkgs/servers/pinnwand/default.nix
+> @@ -14,11 +14,14 @@ let
+>    };
+>  in with python.pkgs; buildPythonApplication rec {
+>    pname = "pinnwand";
+> -  version = "1.1.2";
+> +  version = "v1.1.3";
+
+```suggestion
+  version = "1.1.3";
+```
