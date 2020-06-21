@@ -1,12 +1,12 @@
 From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] vimPlugins.semantic-highlight-vim: init at 2019-09-01
-Date: Sun, 21 Jun 2020 15:13:59 +0000
-Message-ID: <91235.patch.ed19f15ea4d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] vimPlugins.oceanic-next: init at 2019-04-10
+Date: Sun, 21 Jun 2020 15:14:00 +0000
+Message-ID: <91235.patch.b9931ffe47e5@nixpkgs.nixlore.dev>
 In-Reply-To: <91235@nixpkgs.nixlore.dev>
 References: <91235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91235/commits/ed19f15ea4d200c2eda6c8b5dbed7747d0aa7349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91235/commits/b9931ffe47e5444e379228a0d2708c9e2cd187d4
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3e42e239541c..beca7097c82b 100644
+index beca7097c82b..516ef033a7b1 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3023,6 +3023,18 @@ let
-     meta.homepage = "https://github.com/megaannum/self/";
+@@ -2639,6 +2639,18 @@ let
+     meta.homepage = "https://github.com/neovim/nvimdev.nvim/";
    };
  
-+  semantic-highlight-vim = buildVimPluginFrom2Nix {
-+    pname = "semantic-highlight-vim";
-+    version = "2019-09-01";
++  oceanic-next = buildVimPluginFrom2Nix {
++    pname = "oceanic-next";
++    version = "2019-04-10";
 +    src = fetchFromGitHub {
-+      owner = "jaxbot";
-+      repo = "semantic-highlight.vim";
-+      rev = "7cf0aabbd0f9cb531b0045ac2148dff1131616de";
-+      sha256 = "16dnqrdpxf6322az1rn67ay2a4clqz410xn6zqzr1w2y6x4yly1a";
++      owner = "mhartington";
++      repo = "oceanic-next";
++      rev = "08158eec24cd154afd1623686aeb336fad580be7";
++      sha256 = "1s2h9mnhl54ww7zpdllwlxz93d5i7l7rx3s9mr8w6sv8azcak3v8";
 +    };
-+    meta.homepage = "https://github.com/jaxbot/semantic-highlight.vim/";
++    meta.homepage = "https://github.com/mhartington/oceanic-next/";
 +  };
 +
-   semshi = buildVimPluginFrom2Nix {
-     pname = "semshi";
-     version = "2019-12-01";
+   onehalf = buildVimPluginFrom2Nix {
+     pname = "onehalf";
+     version = "2020-06-11";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index bd251cfc67c8..ed5984d1b803 100644
+index ed5984d1b803..887bc4df83df 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -156,6 +156,7 @@ itchyny/vim-gitbranch
- ivanov/vim-ipython
- jacoborus/tender.vim
- jaredgorski/SpaceCamp
-+jaxbot/semantic-highlight.vim
- JazzCore/ctrlp-cmatcher
- jceb/vim-hier
- jceb/vim-orgmode
+@@ -284,6 +284,7 @@ megaannum/self
+ mengelbrecht/lightline-bufferline
+ mfukar/robotframework-vim
+ mg979/vim-visual-multi
++mhartington/oceanic-next
+ mhinz/vim-crates
+ mhinz/vim-grepper
+ mhinz/vim-janah
