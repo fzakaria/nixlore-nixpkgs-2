@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] extlinux-conf-builder: expose and use base builder command, allow a custom FDT to be specified
-Date: Sun, 21 Jun 2020 11:53:20 +0000
-Message-ID: <91195.c647117865@nixpkgs.nixlore.dev>
-In-Reply-To: <91195@nixpkgs.nixlore.dev>
-References: <91195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3: improve cross-compilation of extension modules, fixes #91171
+Date: Sun, 21 Jun 2020 11:58:54 +0000
+Message-ID: <91178.c647118440@nixpkgs.nixlore.dev>
+In-Reply-To: <91178@nixpkgs.nixlore.dev>
+References: <91178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91195#issuecomment-647117865
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91178#issuecomment-647118440
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now also works - I successfully switched configurations and built cross sd images with this module. PTAL.
+Doesn't mean we need to enforce that shortcoming when we can avoid it.
