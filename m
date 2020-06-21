@@ -1,36 +1,35 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] linux/hardened-patches/4.19: 4.19.119.a -> 4.19.120.a
-Date: Sun, 21 Jun 2020 12:17:19 +0000
-Message-ID: <91225.patch.032aaa749474@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] linux/hardened-patches/4.14: 4.14.177.a -> 4.14.178.a
+Date: Sun, 21 Jun 2020 12:17:20 +0000
+Message-ID: <91225.patch.c61460ed1197@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/032aaa74947474a166d352e02ab3e1628d05ad7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/c61460ed11975b655fa0c77055d4bda9739f7fa8
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4df77514e74735ca0261d235a178742577d181bf)
+(cherry picked from commit d51998798fb92bdb475210b8a41f805cced58082)
 ---
  pkgs/os-specific/linux/kernel/hardened-patches.json | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/hardened-patches.json b/pkgs/os-specific/linux/kernel/hardened-patches.json
-index 427a6dae2f7f..623ce291710e 100644
+index 623ce291710e..d2f6f4b3e83e 100644
 --- a/pkgs/os-specific/linux/kernel/hardened-patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened-patches.json
-@@ -5,9 +5,9 @@
-         "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.177.a/linux-hardened-4.14.177.a.patch"
+@@ -1,8 +1,8 @@
+ {
+     "4.14": {
+-        "name": "linux-hardened-4.14.177.a.patch",
+-        "sha256": "0wiapq4nj16m5ywnz0k7k0fr5hpw2gjy68mjlk6x866rf8vhndrq",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.177.a/linux-hardened-4.14.177.a.patch"
++        "name": "linux-hardened-4.14.178.a.patch",
++        "sha256": "1klwymsd19y2sifbny5ikgry9rx9q2cbb13h1xqy42573add6q8c",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.178.a/linux-hardened-4.14.178.a.patch"
      },
      "4.19": {
--        "name": "linux-hardened-4.19.119.a.patch",
--        "sha256": "1arm4833lkgsd27fhgrxbdxisvn20fsk6250x5yh6c8svjr759jx",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.119.a/linux-hardened-4.19.119.a.patch"
-+        "name": "linux-hardened-4.19.120.a.patch",
-+        "sha256": "14l30127nd8d2q72k51alwmh8h57fyam0q6sggdljh16qlqilirl",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.120.a/linux-hardened-4.19.120.a.patch"
-     },
-     "5.4": {
-         "name": "linux-hardened-5.4.38.a.patch",
+         "name": "linux-hardened-4.19.120.a.patch",
