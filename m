@@ -1,41 +1,69 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] linux: 5.7-rc3 -> 5.7-rc4
-Date: Sun, 21 Jun 2020 12:17:21 +0000
-Message-ID: <91225.patch.7ca39d9d9127@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] linux: do not depend on systemd indirectly
+Date: Sun, 21 Jun 2020 12:17:22 +0000
+Message-ID: <91225.patch.70cc0e067d18@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/7ca39d9d91276be62354842914cfccd4e1427847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/70cc0e067d18b7cad47cb2c13571eb50dfe03e02
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6456e528e60dcd5f30d127ee4e043a991c7d49a)
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+utillinux depends on systemd because:
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 05617f869174..8b5f1e58d142 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+* uuidd supports socket activation
+* lslogins can show recent journal entries
+* fstrim comes with a service file (and we use this in NixOS)
+* logger can write journal entries
+(See https://www.openembedded.org/pipermail/openembedded-core/2015-February/102069.html)
+
+systemd doesn't depend on utillinux but on utillinuxMinimal which is a
+version of utillinux without these features to avoid cyclic
+dependencies.
+
+With this change, the linux kernel (of which i don't fully understand
+why it would depend on util-linux in the first place, but this was added in
+https://github.com/NixOS/nixpkgs/pull/32137/files without too much
+explanation) depends on the minimal version of util-linux too.
+
+This makes it that every time we change build flags in systemd
+the linux kernel doesn't have to wastefully rebuild.
+
+(cherry picked from commit d103dc49986ed4c7a242a832d4f74a85062e2395)
+---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 0538511c528c..abebb027f453 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,6 +1,6 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio
+-, utillinux
++, utillinuxMinimal
+ , writeTextFile
+ }:
  
- buildLinux (args // rec {
--  version = "5.7-rc3";
-+  version = "5.7-rc4";
-   extraMeta.branch = "5.7";
+@@ -281,7 +281,7 @@ let
+ in
  
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "0gq4bdzz2px85l3fa9dq3jh3lp4c9kgph4njq6yxf9g3h0ifq7c6";
-+    sha256 = "1mnknjiax24iaj9n5k0s55vp6fvmb40s931qxj24v5p1lc5fznvb";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+ assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
+-assert stdenv.lib.versionAtLeast version "4.15" -> utillinux != null;
++assert stdenv.lib.versionAtLeast version "4.15" -> utillinuxMinimal != null;
+ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
+   pname = "linux";
+   inherit version;
+@@ -292,7 +292,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+       ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
+       ++ optional  (stdenv.lib.versionAtLeast version "4.14") libelf
+-      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinux
++      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinuxMinimal
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
+       ;
