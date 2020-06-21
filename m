@@ -1,33 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: refer to nixos-hardware
-Date: Sun, 21 Jun 2020 08:22:43 +0000
-Message-ID: <91216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: refer to nixos-hardware
+Date: Sun, 21 Jun 2020 08:22:44 +0000
+Message-ID: <91216.patch.e943489f24b0@nixpkgs.nixlore.dev>
+In-Reply-To: <91216@nixpkgs.nixlore.dev>
+References: <91216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91216/commits/e943489f24b0111f3d5150e8efe33ff7eb5b42da
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/rfcs/pull/70
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91216
-base-commit: 8e46011b18fc27173604fffc2c0929467f27ebdb
+ nixos/modules/installer/tools/nixos-generate-config.pl | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 422c405054d5..157dc28e0a83 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -628,6 +628,7 @@ EOF
+         write_file($fn, <<EOF);
+ @configuration@
+ EOF
++        print STDERR "For more hardware-specific settings, see https://github.com/NixOS/nixos-hardware"
+     } else {
+         print STDERR "warning: not overwriting existing $fn\n";
+     }
