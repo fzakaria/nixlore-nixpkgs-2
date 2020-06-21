@@ -1,38 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] linux_*_hardened: don't set SLAB_FREELIST_{RANDOM,HARDENED}
-Date: Sun, 21 Jun 2020 12:16:47 +0000
-Message-ID: <91225.patch.15a2b4a41fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] linux_*_hardened: don't set PANIC_ON_OOPS
+Date: Sun, 21 Jun 2020 12:16:48 +0000
+Message-ID: <91225.patch.b1f11de7f569@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/15a2b4a41fc12b55bbbabf43dd3c28495a0683f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/b1f11de7f569787220ff799dc448d0082abcfcac
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstreamed in anthraxx/linux-hardened@786126f177aba14110394be49b404beba061292f,
-anthraxx/linux-hardened@44822ebeb7c3ede030c58cc64fc1c8e8489c9063.
+Upstreamed in anthraxx/linux-hardened@366e0216f15b7007c1f8b7ca86df681cbc22b50a.
 
-(cherry picked from commit 0d5f1697b78a5d8dc7d0f2a25e71ecca4021b257)
+(cherry picked from commit ed89b5b3f121920b811cfe1e705947fcd7cdb110)
 ---
- pkgs/os-specific/linux/kernel/hardened-config.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened-config.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
-index f718235c625a..20911714b90e 100644
+index 20911714b90e..63ed2219f48e 100644
 --- a/pkgs/os-specific/linux/kernel/hardened-config.nix
 +++ b/pkgs/os-specific/linux/kernel/hardened-config.nix
-@@ -46,11 +46,6 @@ assert (versionAtLeast version "4.9");
+@@ -61,7 +61,6 @@ assert (versionAtLeast version "4.9");
+   SECURITY_SAFESETID = whenAtLeast "5.1" yes;
  
-   REFCOUNT_FULL = whenAtLeast "4.13" yes;
+   # Reboot devices immediately if kernel experiences an Oops.
+-  PANIC_ON_OOPS = yes;
+   PANIC_TIMEOUT = freeform "-1";
  
--  # Randomize allocator freelists.
--  SLAB_FREELIST_RANDOM = yes;
--
--  SLAB_FREELIST_HARDENED = whenAtLeast "4.14" yes;
--
-   # Randomize page allocator when page_alloc.shuffle=1
-   SHUFFLE_PAGE_ALLOCATOR = whenAtLeast "5.2" yes;
- 
+   GCC_PLUGINS = yes; # Enable gcc plugin options
