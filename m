@@ -1,36 +1,41 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] linux/hardened-patches/4.19: 4.19.118.a -> 4.19.119.a
-Date: Sun, 21 Jun 2020 12:17:14 +0000
-Message-ID: <91225.patch.03e4b555d073@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] linux: 5.7-rc2 -> 5.7-rc3
+Date: Sun, 21 Jun 2020 12:17:15 +0000
+Message-ID: <91225.patch.ea280be9c552@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/03e4b555d073932c70412aa16836221670d4bc17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/ea280be9c5526539f1d840c88dddf91a859e3399
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fa90ed9e2166f6184f64aed53fedabc9a21bd7f)
+(cherry picked from commit 61b97c17d659b345f4c45fb12376b348dd531d8b)
 ---
- pkgs/os-specific/linux/kernel/hardened-patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened-patches.json b/pkgs/os-specific/linux/kernel/hardened-patches.json
-index 0dad39022147..aa0650138cce 100644
---- a/pkgs/os-specific/linux/kernel/hardened-patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened-patches.json
-@@ -5,9 +5,9 @@
-         "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.177.a/linux-hardened-4.14.177.a.patch"
-     },
-     "4.19": {
--        "name": "linux-hardened-4.19.118.a.patch",
--        "sha256": "120lnn9j9zsx1kcq4frcjmj2vj39x0g1yxrrx9nax2yjrzp4wfdw",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.118.a/linux-hardened-4.19.118.a.patch"
-+        "name": "linux-hardened-4.19.119.a.patch",
-+        "sha256": "1arm4833lkgsd27fhgrxbdxisvn20fsk6250x5yh6c8svjr759jx",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.119.a/linux-hardened-4.19.119.a.patch"
-     },
-     "5.4": {
-         "name": "linux-hardened-5.4.36.a.patch",
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 9e2ccaeae2b2..05617f869174 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.7-rc2";
++  version = "5.7-rc3";
+   extraMeta.branch = "5.7";
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "06h7lrif84gyzblrdgg4cirsr2v69sdbymwkk89nr3gc87hnjlvs";
++    sha256 = "0gq4bdzz2px85l3fa9dq3jh3lp4c9kgph4njq6yxf9g3h0ifq7c6";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
