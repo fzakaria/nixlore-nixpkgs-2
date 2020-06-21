@@ -1,48 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] linux config: Set TCP_CONG_CUBIC=yes to restore the default
-Date: Sun, 21 Jun 2020 12:16:30 +0000
-Message-ID: <91225.patch.90ed4d0ec553@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] linux_testing_bcachefs: 5.2.2019.10.12 -> 5.3.2020.03.25
+Date: Sun, 21 Jun 2020 12:16:31 +0000
+Message-ID: <91225.patch.bee7ff676a88@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/90ed4d0ec5530a73a8673744acadf0299be48661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/bee7ff676a883a4f597c89153efaace1111fc1e7
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will switch the default TCP congestion control algorithm from
-new Reno to CUBIC. CUBIC is the default since Linux kernel 2.6.19
-(see 597811ec167fa) and most (all?) distributions keep this default
-(e.g. Debian and Ubuntu). On NixOS the default was still new Reno
-because generate-config.pl changes TCP_CONG_CUBIC from y to m (since we
-try to build everything as a module by default).
-
-To check the active and available algorithms:
-$ sysctl net.ipv4.tcp_congestion_control
-net.ipv4.tcp_congestion_control = cubic
-$ sysctl net.ipv4.tcp_available_congestion_control
-net.ipv4.tcp_available_congestion_control = cubic reno
-
-Note: E.g. x86_64_defconfig sets TCP_CONG_CUBIC=y indirectly via
-CONFIG_TCP_CONG_ADVANCED=y (but CUBIC is also the default if set to no,
-see net/ipv4/Kconfig).
-
-(cherry picked from commit 60f4345e37d6b4c02ab8ca8fa104ae8a32ccf856)
+(cherry picked from commit 00e7a675f77a11c7a42c7b94fc95feb645f317c3)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 65bb430912f8..b272a07a812d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -122,6 +122,7 @@ let
-       XDP_SOCKETS        = whenAtLeast "4.19" yes;
-       XDP_SOCKETS_DIAG   = whenAtLeast "4.19" yes;
-       WAN                = yes;
-+      TCP_CONG_CUBIC     = yes; # This is the default congestion control algorithm since 2.6.19
-       # Required by systemd per-cgroup firewalling
-       CGROUP_BPF                  = option yes;
-       CGROUP_NET_PRIO             = yes; # Required by systemd
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index f4b9e5b8da63..8d3e182c17e2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // {
+-  version = "5.2.2019.10.12";
+-  modDirVersion = "5.2.0";
++  version = "5.3.2020.03.25";
++  modDirVersion = "5.3.0";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "de906c3e2eddad291d46bd0e7c81c68eaadcd08a";
+-    sha256 = "1ahabp8pd9slf4lchkbyfkagg9vhic0cw3kwvwryzaxxxjmf2hkk";
++    rev = "96b991466ac851ea3c7adbd2e30184837573e2a0";
++    sha256 = "1x6h2p8j8n727jywyc24k81i169xj645pb5wav3hvn57qja1z3b3";
+   };
+ 
+   extraConfig = "BCACHEFS_FS m";
