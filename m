@@ -1,32 +1,41 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/users-groups: do not check validity of empty hashes
-Date: Sun, 21 Jun 2020 15:56:53 +0000
-Message-ID: <91238.patch.751c2ed6e4af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/users-groups: add assertion for ":" in hashes
+Date: Sun, 21 Jun 2020 15:56:54 +0000
+Message-ID: <91238.patch.99899e2e4648@nixpkgs.nixlore.dev>
 In-Reply-To: <91238@nixpkgs.nixlore.dev>
 References: <91238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238/commits/751c2ed6e4af9e525fe57b7c0f0ee8a611eab9fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238/commits/99899e2e464845da34638ab35125943e8445bce0
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/users-groups.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/config/users-groups.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index c2b8b6b31638..e06514bd9344 100644
+index e06514bd9344..cca87d8b4a5c 100644
 --- a/nixos/modules/config/users-groups.nix
 +++ b/nixos/modules/config/users-groups.nix
-@@ -629,7 +629,8 @@ in {
-           content = "${base64}${sep}${base64}";
-           mcf = "^${sep}${scheme}${sep}${content}$";
-         in
--        if (user.hashedPassword != null
-+        if (user.hashedPassword != null   # login disabled
-+            && user.hashedPassword != ""  # login without password
-             && builtins.match mcf user.hashedPassword == null)
-         then
-         ''
+@@ -606,7 +606,17 @@ in {
+           Neither the root account nor any wheel user has a password or SSH authorized key.
+           You must set one to prevent being locked out of your system.'';
+       }
+-    ];
++    ] ++ flip mapAttrsToList cfg.users (name: user:
++      {
++        assertion = (user.hashedPassword != null)
++                    -> (builtins.match ".*:.*" user.hashedPassword == null);
++        message = ''
++          The password hash of user "${name}" contains a ":" character.
++          This is invalid and would break the login system because the fields
++          of /etc/shadow (file where hashes are stored) are colon-separated.
++          Please check the value of option `users.users."${name}".hashedPassword`.'';
++      }
++    );
+ 
+     warnings =
+       builtins.filter (x: x != null) (
