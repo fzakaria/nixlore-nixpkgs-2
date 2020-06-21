@@ -1,31 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: init at 3.12.8
-Date: Sun, 21 Jun 2020 18:50:48 +0000
-Message-ID: <91123.c647166475@nixpkgs.nixlore.dev>
-In-Reply-To: <91123@nixpkgs.nixlore.dev>
-References: <91123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmod: init at 0.4.0
+Date: Sun, 21 Jun 2020 18:51:05 +0000
+Message-ID: <91196.rc443246405@nixpkgs.nixlore.dev>
+In-Reply-To: <91196.patch.5f48a53f6912@nixpkgs.nixlore.dev>
+References: <91196@nixpkgs.nixlore.dev> <91196.patch.5f48a53f6912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#issuecomment-647166475
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91196#discussion_r443246405
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a request to move a file upon launch but otherwise it launched. I had tried the game on smartphone (impressive IMO) but it's ugly on the computer.
-```
-.cache/nixpkgs-review/pr-91123 via ❄️  env (IMPURE) took 106ms 
-(ins)➜ results/unciv/bin/unciv 
-Packing textures - 4ms
-mv: replace '/nix/store/yc96jxqx1fdrx51shs8pkrnvcdkr398d-hm_mimeapps.list', overriding mode 0444 (r--r--r--)? n
-Loading game basics - 84ms
-Loading translation file for English - 26ms
-Loading percent complete of languages - 0ms
-Loading translation file for English - 6ms
-RNG seeded with 1592749152701
-Natural Wonders for this game: [Krakatoa]
-RNG seeded with 1592749158251
-Natural Wonders for this game: [Rock of Gibraltar, Grand Mesa]
-    Thread Autosave still running in UncivGame.dispose().
-    Thread Thread-22 still running in UncivGame.dispose().
+> diff --git a/pkgs/tools/text/fastmod/default.nix b/pkgs/tools/text/fastmod/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "facebookincubator";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0089a17h0wgan3fs6x1la35lzjs1pib7p81wqkh3zcwvx8ffa8z8";
+> +  };
+> +
+> +  cargoSha256 = "0i5i9hsqynb7c1wv63p7y9k7yfl7iz67favrml97gy8l0dzi0666";
+
+Thanks for making all the changes and fixing up the git history. It seems that the `cargoSha256` hash is still wrong, leading to the ofborg failure (I get the same error on my machine). With the following change it should be fine:
+
+```suggestion
+  cargoSha256 = "02nkxjwfiljndmi0pv98chfsw9vmjzgmp5r14mchpayp4943qk9m";
 ```
