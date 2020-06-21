@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] thunderbird: cleanups
-Date: Sun, 21 Jun 2020 10:25:23 +0000
-Message-ID: <91194.merged.1592735123@nixpkgs.nixlore.dev>
-In-Reply-To: <91194@nixpkgs.nixlore.dev>
-References: <91194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alda: init at 1.4.2
+Date: Sun, 21 Jun 2020 10:44:33 +0000
+Message-ID: <91176.rc443206505@nixpkgs.nixlore.dev>
+In-Reply-To: <91176.patch.3d093cbbea2d@nixpkgs.nixlore.dev>
+References: <91176@nixpkgs.nixlore.dev> <91176.patch.3d093cbbea2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91194
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91176#discussion_r443206505
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b86087644627436323510fb486b63c0f62ee432.
+> diff --git a/pkgs/development/interpreters/alda/default.nix b/pkgs/development/interpreters/alda/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchurl, jre }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "alda";
+> +  version = "1.4.2";
+> +
+> +  src = fetchurl {
+
+Please use `fetchFromGitHub` here.
