@@ -1,38 +1,73 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.gi-gtk-declarative: fix build by disabling tests
-Date: Sun, 21 Jun 2020 15:49:15 +0000
-Message-ID: <91237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.gi-gtk-declarative: fix build by disabling tests
+Date: Sun, 21 Jun 2020 15:49:16 +0000
+Message-ID: <91237.patch.186d01eff3e9@nixpkgs.nixlore.dev>
+In-Reply-To: <91237@nixpkgs.nixlore.dev>
+References: <91237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91237/commits/186d01eff3e9816f1b50d22c962c896329d16919
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 gi-gtk-declarative requires an X11 display in its test suite.
 X11 display is not available inside nix build sandbox, which makes tests fail.
 
 Solution: disable tests for gi-gtk-declarative.
-
-I'm not sure if manually changing `hackage-packages.nix` is acceptable in this case. If it isn't, I can regenerate it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91237
-base-commit: 286f0c07046390653242f04fc7e8f1a4b5be5ac2
+ .../haskell-modules/configuration-hackage2nix.yaml            | 2 --
+ pkgs/development/haskell-modules/configuration-nix.nix        | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 3 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f64489361fb2..9c9e83b50e07 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5270,8 +5270,6 @@ broken-packages:
+   - gi-gsk
+   - gi-gstpbutils
+   - gi-gsttag
+-  - gi-gtk-declarative
+-  - gi-gtk-declarative-app-simple
+   - gi-gtkosxapplication
+   - gi-handy
+   - gi-poppler
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 9f1bdb147934..8d5a18c22a29 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -442,6 +442,9 @@ self: super: builtins.intersectAttrs super {
+                             [ pkgs.darwin.apple_sdk.frameworks.OpenCL ];
+   });
+ 
++  # requires an X11 display in test suite
++  gi-gtk-declarative = dontCheck super.gi-gtk-declarative;
++
+   # depends on 'hie' executable
+   lsp-test = dontCheck super.lsp-test;
+ 
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 97c569d32c75..8118ee21e137 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -99083,8 +99083,6 @@ self: {
+        ];
+        description = "Declarative GTK+ programming in Haskell";
+        license = stdenv.lib.licenses.mpl20;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "gi-gtk-declarative-app-simple" = callPackage
+@@ -99103,8 +99101,6 @@ self: {
+        ];
+        description = "Declarative GTK+ programming in Haskell in the style of Pux";
+        license = stdenv.lib.licenses.mpl20;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "gi-gtk-hs" = callPackage
