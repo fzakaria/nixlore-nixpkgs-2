@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.17.4 -> 0.18.0
-Date: Sun, 21 Jun 2020 14:59:33 +0000
-Message-ID: <91189.c647139350@nixpkgs.nixlore.dev>
-In-Reply-To: <91189@nixpkgs.nixlore.dev>
-References: <91189@nixpkgs.nixlore.dev>
+Subject: Re: Some Mesa drivers break with patchelf 0.11
+Date: Sun, 21 Jun 2020 15:00:37 +0000
+Message-ID: <91145.c647139486@nixpkgs.nixlore.dev>
+In-Reply-To: <91145@nixpkgs.nixlore.dev>
+References: <91145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91189#issuecomment-647139350
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91145#issuecomment-647139486
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging ❤️.
+This was only a problem for Iris for me. Reverting back to using i915 was fine (Coffee Lake).
