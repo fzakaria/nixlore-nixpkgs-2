@@ -1,46 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 19.3.3 -> 19.3.5
-Date: Sun, 21 Jun 2020 06:55:43 +0000
-Message-ID: <90559.c647087447@nixpkgs.nixlore.dev>
-In-Reply-To: <90559@nixpkgs.nixlore.dev>
-References: <90559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
+Date: Sun, 21 Jun 2020 07:35:01 +0000
+Message-ID: <91046.rc443191423@nixpkgs.nixlore.dev>
+In-Reply-To: <91046.rc443020339@nixpkgs.nixlore.dev>
+References: <91046@nixpkgs.nixlore.dev> <91046.rc443020339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90559#issuecomment-647087447
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#discussion_r443191423
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's how I'd switch drivers in NixOS config:
-```nix
-{
-  imports = [ # you'd typically add this part next to your other imports
-    
-    (let mkDrivers = pkgs: (pkgs.mesa.overrideAttrs (a_: rec {
-          branch = "19.3";
-          version = "${branch}.5";
-          src = pkgs.fetchurl {
-            urls = [
-              "ftp://ftp.freedesktop.org/pub/mesa/mesa-${version}.tar.xz"
-              "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-              "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-              "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-            ];
-            sha256 = "1dn6975sj25kx6a6x5054ql27lqlshkp5m8cg8nwhwdranq9b600";
-          };
-        })).drivers;
-      in { pkgs, ... }: {
-        hardware.opengl = {
-          package = mkDrivers pkgs;
-          package32 = mkDrivers pkgs.pkgsi686Linux;
-        };
-      }
-    )
+> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
+> @@ -38,7 +38,11 @@ starting VDE switch for network 1
+> [...]
+> -  The machine state is kept across VM restarts in
+> -  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
+> +  You can keep the VMs states by using the <command>--keep-vm-state</command> flag.
+> +<screen>
+> +<prompt>$ </prompt>./result/bin/nixos-run-vms --keep-vm-state
+> +</screen>
+> +  The machine state will then be stored in the
+> +  <filename>/tmp/vm-state-</filename><varname>machinename</varname> directory.
 
-  ];
-}
+:+1:
+
+For the record, this part was already there, I did not edit it.
+
+Also:
 ```
-_This should only rebuild one or two mesas, nothing else &ndash; depending on whether you use 32-bit OpenGL._
+~/Code/nixpkgs/nixos/doc(nin-delete-vm-state*) » ag "\/tmp"                                                                                                                                                                   
+manual/release-notes/rl-1412.xml
+406:     run <command>rm -rf /tmp/.vbox*</command>. The line <literal>imports = [
+manual/release-notes/rl-1909.xml
+228:     directory instead of <filename class="directory">/tmp</filename>. So
+manual/release-notes/rl-2009.xml
+102:        - allow MySQL to read from /home and /tmp directories when using <literal>LOAD DATA INFILE</literal>
+manual/release-notes/rl-2003.xml
+504:      If you rely on <literal>/tmp</literal> being shared with other services, explicitly override this by
+manual/development/running-nixos-tests-interactively.xml
+21:<prompt>&gt;</prompt> machine.succeed("touch /tmp/foo")
+46:  <filename>/tmp/vm-state-</filename><varname>machinename</varname> directory.
+manual/development/building-parts.xml
+108:    /run/systemd/system/tmp-httpd.service
 
-EDIT: when you `nixos-rebuild switch`, systemd will immediately switch the symlinks, but I expect most applications will need to get restarted to use the different OpenGL.
+~/Code/nixpkgs/nixos/doc(nin-delete-vm-state*) » ag "\$TMPDIR"
+< 0 match>                                                                                                                                                     
+```
+You might want to edit this tree-wide. (in another PR)
