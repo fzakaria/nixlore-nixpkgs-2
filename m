@@ -1,72 +1,31 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] kernel: fix errors in configuration
-Date: Sun, 21 Jun 2020 12:17:46 +0000
-Message-ID: <91225.patch.6d997cc4fb57@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] fixup! kernel: fix errors in configuration
+Date: Sun, 21 Jun 2020 12:17:47 +0000
+Message-ID: <91225.patch.86038746e69a@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/6d997cc4fb57ba0278405a4b36d0ff74be3ef5fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/86038746e69ac4d9342351b3fa8398357cb07f6b
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the fix in kernel configuration merging, some kernel configuration items
-marked as mandatory now correctly trigger an error when unused (while they
-previously were unused).
-
-(cherry picked from commit 121b17e1ac3fa41d82c827a9a9cfa505a0730871)
+(cherry picked from commit bc6b37e9678f3a095211764b8d4f8c12d8ea7d4e)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index c715c7baf787..f414361c2981 100644
+index f414361c2981..d239455ad344 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -42,7 +42,7 @@ let
-       TIMER_STATS               = whenOlder "4.11" yes;
-       DEBUG_NX_TEST             = whenOlder "4.11" no;
-       DEBUG_STACK_USAGE         = no;
--      DEBUG_STACKOVERFLOW       = mkIf (!features.grsecurity) no;
-+      DEBUG_STACKOVERFLOW       = mkIf (!features.grsecurity) (option no);
-       RCU_TORTURE_TEST          = no;
-       SCHEDSTATS                = no;
-       DETECT_HUNG_TASK          = yes;
-@@ -184,7 +184,7 @@ let
+@@ -184,7 +184,6 @@ let
  
        # needed for ss
        INET_DIAG         = yes;
--      INET_TCP_DIAG     = module;
-+      INET_TCP_DIAG     = option module;
+-      INET_TCP_DIAG     = option module;
        INET_UDP_DIAG     = module;
        INET_RAW_DIAG     = whenAtLeast "4.14" module;
        INET_DIAG_DESTROY = whenAtLeast "4.9" yes;
-@@ -365,7 +365,7 @@ let
-       CIFS_STATS        = whenOlder "4.19" yes;
-       CIFS_WEAK_PW_HASH = yes;
-       CIFS_UPCALL       = yes;
--      CIFS_ACL          = yes;
-+      CIFS_ACL          = option yes;
-       CIFS_DFS_UPCALL   = yes;
-       CIFS_SMB2         = whenOlder "4.13" yes;
- 
-@@ -396,7 +396,7 @@ let
-       DEBUG_SET_MODULE_RONX            = { optional = true; tristate = whenOlder "4.11" "y"; };
-       RANDOMIZE_BASE                   = option yes;
-       STRICT_DEVMEM                    = option yes; # Filter access to /dev/mem
--      SECURITY_SELINUX_BOOTPARAM_VALUE = freeform "0"; # Disable SELinux by default
-+      SECURITY_SELINUX_BOOTPARAM_VALUE = option (freeform "0"); # Disable SELinux by default
-       # Prevent processes from ptracing non-children processes
-       SECURITY_YAMA                    = option yes;
-       DEVKMEM                          = mkIf (!features.grsecurity) no; # Disable /dev/kmem
-@@ -709,7 +709,7 @@ let
-       KEXEC_JUMP      = option yes;
- 
-       # Windows Logical Disk Manager (Dynamic Disk) support
--      LDM_PARTITION         = yes;
-+      LDM_PARTITION         = option yes;
-       LOGIRUMBLEPAD2_FF     = yes; # Logitech Rumblepad 2 force feedback
-       LOGO                  = no; # not needed
-       MEDIA_ATTACH          = yes;
