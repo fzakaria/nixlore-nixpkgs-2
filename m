@@ -1,41 +1,207 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] linux: 5.7-rc4 -> 5.7-rc6
-Date: Sun, 21 Jun 2020 12:17:44 +0000
-Message-ID: <91225.patch.16956e90223e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] kernel: fix config generation
+Date: Sun, 21 Jun 2020 12:17:45 +0000
+Message-ID: <91225.patch.ef495a929851@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/16956e90223ec098165bdc42f1d85f0dc055cb17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/ef495a9298516f0c73c8ec61c5c87b17e15d2548
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b5a3127b36234133e5c6ca6ea20ddb945b6d07c)
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Addresses https://github.com/NixOS/nixpkgs/issues/71803:
+Kernel options are not merged as described, especially the "optional"
+aspects. The error silences legitimate warnings.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 8b5f1e58d142..f2f0fac3b7dd 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+(cherry picked from commit b9a4e6953d0234cde64ac0cc55136adb3e92794b)
+---
+ lib/kernel.nix                              |  8 +-
+ nixos/modules/system/boot/kernel_config.nix |  5 +-
+ pkgs/os-specific/linux/kernel/generic.nix   |  3 -
+ pkgs/test/kernel.nix                        | 90 +++++++++++++--------
+ 4 files changed, 65 insertions(+), 41 deletions(-)
+
+diff --git a/lib/kernel.nix b/lib/kernel.nix
+index 8045a228d05e..ffcbc268b76c 100644
+--- a/lib/kernel.nix
++++ b/lib/kernel.nix
+@@ -8,10 +8,10 @@ with lib;
+   option = x:
+       x // { optional = true; };
  
- buildLinux (args // rec {
--  version = "5.7-rc4";
-+  version = "5.7-rc6";
-   extraMeta.branch = "5.7";
+-  yes      = { tristate    = "y"; };
+-  no       = { tristate    = "n"; };
+-  module   = { tristate    = "m"; };
+-  freeform = x: { freeform = x; };
++  yes      = { tristate    = "y"; optional = false; };
++  no       = { tristate    = "n"; optional = false; };
++  module   = { tristate    = "m"; optional = false; };
++  freeform = x: { freeform = x; optional = false; };
  
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
+   /*
+     Common patterns/legacy used in common-config/hardened/config.nix
+diff --git a/nixos/modules/system/boot/kernel_config.nix b/nixos/modules/system/boot/kernel_config.nix
+index a316782dfc57..85bd420e3044 100644
+--- a/nixos/modules/system/boot/kernel_config.nix
++++ b/nixos/modules/system/boot/kernel_config.nix
+@@ -22,7 +22,7 @@ let
  
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "1mnknjiax24iaj9n5k0s55vp6fvmb40s931qxj24v5p1lc5fznvb";
-+    sha256 = "0g04zwdxks7pa5q6shl5xl2rml1w95rxq7sqkkadj11mpk2k89w4";
-   };
+   mergeFalseByDefault = locs: defs:
+     if defs == [] then abort "This case should never happen."
+-    else if any (x: x == false) defs then false
++    else if any (x: x == false) (getValues defs) then false
+     else true;
  
-   # Should the testing kernels ever be built on Hydra?
+   kernelItem = types.submodule {
+@@ -55,6 +55,7 @@ let
+         default = false;
+         description = ''
+           Wether option should generate a failure when unused.
++          Upon merging values, mandatory wins over optional.
+         '';
+       };
+     };
+@@ -121,7 +122,7 @@ in
+       type = types.attrsOf kernelItem;
+       example = literalExample '' with lib.kernel; {
+         "9P_NET" = yes;
+-        USB = optional yes;
++        USB = option yes;
+         MMC_BLOCK_MINORS = freeform "32";
+       }'';
+       description = ''
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index e6e1bd842363..a9d0cf451688 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -158,11 +158,8 @@ let
+         ;
+       }).config;
+ 
+-      #
+       structuredConfig = moduleStructuredConfig.settings;
+     };
+-
+-
+   }; # end of configfile derivation
+ 
+   kernel = (callPackage ./manual-config.nix {}) {
+diff --git a/pkgs/test/kernel.nix b/pkgs/test/kernel.nix
+index 86f1b8d8e9ac..a4da10030332 100644
+--- a/pkgs/test/kernel.nix
++++ b/pkgs/test/kernel.nix
+@@ -1,53 +1,79 @@
++# to run these tests:
++# nix-instantiate --eval --strict . -A tests.kernel-config
++#
++# make sure to use NON EXISTING kernel settings else they may conflict with
++# common-config.nix
+ { lib, pkgs }:
+ 
+-with lib.kernel;
+-with lib.asserts;
+-with lib.modules;
++with lib;
++with kernel;
+ 
+-# To test nixos/modules/system/boot/kernel_config.nix;
+ let
+-  # copied from release-lib.nix
+-  assertTrue = bool:
+-    if bool
+-    then pkgs.runCommand "evaluated-to-true" {} "touch $out"
+-    else pkgs.runCommand "evaluated-to-false" {} "false";
+-
+   lts_kernel = pkgs.linuxPackages.kernel;
+ 
+-  kernelTestConfig = structuredConfig: (lts_kernel.override {
+-    structuredExtraConfig = structuredConfig;
+-  }).configfile.structuredConfig;
++  # to see the result once the module transformed the lose structured config
++  getConfig = structuredConfig:
++    (lts_kernel.override {
++      structuredExtraConfig = structuredConfig;
++    }).configfile.structuredConfig;
+ 
+   mandatoryVsOptionalConfig = mkMerge [
+-    { USB_DEBUG = option yes;}
+-    { USB_DEBUG = yes;}
++    { NIXOS_FAKE_USB_DEBUG = yes;}
++    { NIXOS_FAKE_USB_DEBUG = option yes; }
+   ];
+ 
+   freeformConfig = mkMerge [
+-    { MMC_BLOCK_MINORS = freeform "32"; } # same as default, won't trigger any error
+-    { MMC_BLOCK_MINORS = freeform "64"; } # will trigger an error but the message is not great:
++    { NIXOS_FAKE_MMC_BLOCK_MINORS = freeform "32"; } # same as default, won't trigger any error
++    { NIXOS_FAKE_MMC_BLOCK_MINORS = freeform "64"; } # will trigger an error but the message is not great:
+   ];
+ 
+   yesWinsOverNoConfig = mkMerge [
+-    # default for "8139TOO_PIO" is no
+-    { "8139TOO_PIO"  = yes; } # yes wins over no by default
+-    { "8139TOO_PIO"  = no; }
++    # default for "NIXOS_TEST_BOOLEAN" is no
++    { "NIXOS_TEST_BOOLEAN"  = yes; } # yes wins over no by default
++    { "NIXOS_TEST_BOOLEAN"  = no; }
++  ];
++
++  optionalNoWins = mkMerge [
++    { NIXOS_FAKE_USB_DEBUG = option yes;}
++    { NIXOS_FAKE_USB_DEBUG = yes;}
++  ];
++
++  allOptionalRemainOptional = mkMerge [
++    { NIXOS_FAKE_USB_DEBUG = option yes;}
++    { NIXOS_FAKE_USB_DEBUG = option yes;}
+   ];
++
+ in
+-{
++runTests {
++  testEasy = {
++    expr = (getConfig { NIXOS_FAKE_USB_DEBUG = yes;}).NIXOS_FAKE_USB_DEBUG;
++    expected = { tristate = "y"; optional = false; freeform = null; };
++  };
++
+   # mandatory flag should win over optional
+-  mandatoryCheck = (kernelTestConfig mandatoryVsOptionalConfig);
++  testMandatoryCheck = {
++    expr = (getConfig mandatoryVsOptionalConfig).NIXOS_FAKE_USB_DEBUG.optional;
++    expected = false;
++  };
++
++  testYesWinsOverNo = {
++    expr = (getConfig yesWinsOverNoConfig)."NIXOS_TEST_BOOLEAN".tristate;
++    expected = "y";
++  };
++
++  testAllOptionalRemainOptional = {
++    expr = (getConfig allOptionalRemainOptional)."NIXOS_FAKE_USB_DEBUG".optional;
++    expected = true;
++  };
+ 
+   # check that freeform options are unique
+   # Should trigger
+-  # > The option `settings.MMC_BLOCK_MINORS.freeform' has conflicting definitions, in `<unknown-file>' and `<unknown-file>'
+-  freeformCheck = let
+-    res = builtins.tryEval ( (kernelTestConfig freeformConfig).MMC_BLOCK_MINORS.freeform);
+-  in
+-    assertTrue (res.success == false);
+-
+-  yesVsNoCheck = let
+-    res = kernelTestConfig yesWinsOverNoConfig;
+-  in
+-    assertTrue (res."8139TOO_PIO".tristate == "y");
++  # > The option `settings.NIXOS_FAKE_MMC_BLOCK_MINORS.freeform' has conflicting definitions, in `<unknown-file>' and `<unknown-file>'
++  testTreeform = let
++    res = builtins.tryEval ( (getConfig freeformConfig).NIXOS_FAKE_MMC_BLOCK_MINORS.freeform);
++  in {
++    expr = res.success;
++    expected = false;
++  };
++
+ }
