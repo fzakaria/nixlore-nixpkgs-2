@@ -1,15 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetry: fix build and update from 1.0.5 -> 1.0.9
-Date: Sun, 21 Jun 2020 15:41:19 +0000
-Message-ID: <91222.c647144305@nixpkgs.nixlore.dev>
-In-Reply-To: <91222@nixpkgs.nixlore.dev>
-References: <91222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openimagedenoise: 1.1.0 -> 1.2.1
+Date: Sun, 21 Jun 2020 15:42:24 +0000
+Message-ID: <91236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91222#issuecomment-647144305
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91236
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, thanks for the recommendation and your work on the tests. I squashed them into the poetry commit.
+###### Motivation for this change
+
+https://github.com/OpenImageDenoise/oidn/releases/tag/v1.2.1
+
+###### Things done
+
+Practically no testing, particularly not Blender.
+Fetching with git-lfs was not fun at all, so fetchzip it is.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91236
+base-commit: 7daa00707d30cc74d153c6a5134721be1955c1ca
