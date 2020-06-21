@@ -1,37 +1,41 @@
-From: "Puck Meerburg" <puck@puck.moe>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] linux: Enable fbcon deferred takeover when possible
-Date: Sun, 21 Jun 2020 12:17:43 +0000
-Message-ID: <91225.patch.00b1c8a8e546@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] linux: 5.7-rc4 -> 5.7-rc6
+Date: Sun, 21 Jun 2020 12:17:44 +0000
+Message-ID: <91225.patch.16956e90223e@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/00b1c8a8e5460d97d52004308166941d84a0d1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/16956e90223ec098165bdc42f1d85f0dc055cb17
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This config value ensures that when booting through e.g. UEFI, the
-existing framebuffer contents stay put until the first character is
-printed. As the default NixOS stage-1 immediately outputs a welcome
-message on init, this does not impact it, but it will allow for a cleaner boot when
-configured as such.
-
-(cherry picked from commit 2b5d59cbdc86731f0f4c85a9c21e1498e61e8bd5)
+(cherry picked from commit 8b5a3127b36234133e5c6ca6ea20ddb945b6d07c)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 636d174b1551..c715c7baf787 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -219,6 +219,7 @@ let
-       FB_3DFX_ACCEL       = yes;
-       FB_VESA             = yes;
-       FRAMEBUFFER_CONSOLE = yes;
-+      FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER = whenAtLeast "4.19" yes;
-       FRAMEBUFFER_CONSOLE_ROTATION = yes;
-       FB_GEODE            = mkIf (stdenv.hostPlatform.system == "i686-linux") yes;
-     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 8b5f1e58d142..f2f0fac3b7dd 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.7-rc4";
++  version = "5.7-rc6";
+   extraMeta.branch = "5.7";
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "1mnknjiax24iaj9n5k0s55vp6fvmb40s931qxj24v5p1lc5fznvb";
++    sha256 = "0g04zwdxks7pa5q6shl5xl2rml1w95rxq7sqkkadj11mpk2k89w4";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
