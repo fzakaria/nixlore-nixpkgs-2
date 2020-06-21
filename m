@@ -1,75 +1,34 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pkuseg: init at 0.0.25
-Date: Sun, 21 Jun 2020 09:51:42 +0000
-Message-ID: <91217.patch.b310084d1a77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] licenses: add LGPL For Linguistic Resources
+Date: Sun, 21 Jun 2020 09:51:43 +0000
+Message-ID: <91217.patch.071523c70d61@nixpkgs.nixlore.dev>
 In-Reply-To: <91217@nixpkgs.nixlore.dev>
 References: <91217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91217/commits/b310084d1a77490779b1caf3d1f9ae8a5880f09e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91217/commits/071523c70d61d5e406f0b3690ce5c8862139471d
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pkuseg/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pkuseg/default.nix
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pkuseg/default.nix b/pkgs/development/python-modules/pkuseg/default.nix
-new file mode 100644
-index 000000000000..3b1c2bd5bce4
---- /dev/null
-+++ b/pkgs/development/python-modules/pkuseg/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, cython
-+, numpy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pkuseg";
-+  version = "0.0.25";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "148yp0l7h8cflxag62pc1iwj5b5liyljnaxwfjaiqwl96vwjn0fx";
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index b799a6ae8a43..0dc3b10bc5ca 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -462,6 +462,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "GNU Lesser General Public License v3.0 or later";
+   };
+ 
++  lgpllr = spdx {
++    spdxId = "LGPLLR";
++    fullName = "Lesser General Public License For Linguistic Resources";
 +  };
 +
-+  # Does not seem to have actual tests, but unittest discover
-+  # recognizes some non-tests as tests and fails.
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ cython ];
-+
-+  propagatedBuildInputs = [ numpy ];
-+
-+  pythonImportsCheck = [ "pkuseg" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Toolkit for multi-domain Chinese word segmentation";
-+    homepage = "https://github.com/lancopku/pkuseg-python";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ danieldk ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f33a76f4d63..2a815702ac18 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7288,6 +7288,8 @@ in {
- 
-   murmurhash = callPackage ../development/python-modules/murmurhash { };
- 
-+  pkuseg = callPackage ../development/python-modules/pkuseg { };
-+
-   plac = callPackage ../development/python-modules/plac { };
- 
-   preshed = callPackage ../development/python-modules/preshed { };
+   libpng = spdx {
+     spdxId = "Libpng";
+     fullName = "libpng License";
