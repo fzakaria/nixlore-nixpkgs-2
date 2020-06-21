@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix some pitfalls from the Raspberry Pi 4 specific sd image
-Date: Sat, 20 Jun 2020 21:02:52 +0000
-Message-ID: <90119.merged.1592686972@nixpkgs.nixlore.dev>
-In-Reply-To: <90119@nixpkgs.nixlore.dev>
-References: <90119@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coquelicot:_3.0.3_=E2=86=92_3.1.0?=
+Date: Sun, 21 Jun 2020 08:05:16 +0000
+Message-ID: <90291.merged.1592726716@nixpkgs.nixlore.dev>
+In-Reply-To: <90291@nixpkgs.nixlore.dev>
+References: <90291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90119
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90291
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f203b8b2779a054f64093c73632681638f66ea04.
+Merged into master as a4de542abea148a147134bd87bce74ba9902831f.
