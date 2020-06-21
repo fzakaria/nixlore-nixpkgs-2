@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.11.6 -> 1.12.0
-Date: Sun, 21 Jun 2020 23:16:27 +0000
-Message-ID: <91069.merged.1592781387@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2020 23:17:26 +0000
+Message-ID: <91069.c647194300@nixpkgs.nixlore.dev>
 In-Reply-To: <91069@nixpkgs.nixlore.dev>
 References: <91069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91069
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91069#issuecomment-647194300
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9e94d1d038820887e4a720792ec6c4dfc190a67.
+Thanks! Will update gitea on release-20.03 to 1.11.8 tomorrow :)
