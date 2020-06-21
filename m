@@ -1,75 +1,50 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] lib.kernel: scoped whenXXX helpers
-Date: Sun, 21 Jun 2020 12:16:26 +0000
-Message-ID: <91225.patch.eac54e9ca814@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] linuxPackages_{,_latest,_testing}_hardened: enable 32-bit emulation
+Date: Sun, 21 Jun 2020 12:16:27 +0000
+Message-ID: <91225.patch.fbf44a437453@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/eac54e9ca81406bbded7394c61339add0f6e1258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/fbf44a437453c1d17073f88b4a71f07a527e9a06
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whenAtLeast/whenBetween are made available in lib/kernel.nix but are now
-scoped under whenXXX.
+Per discussion in #81943.
 
-(cherry picked from commit a4fe469d39bdb9a91f9f6c8bbbac15fd836b66ce)
+Resolves #79798.
+
+(cherry picked from commit b628400f5e70c361cc74e6a5c1d041f6a2189e5f)
 ---
- lib/kernel.nix                                    | 10 ++++++++++
- pkgs/os-specific/linux/kernel/common-config.nix   |  6 +-----
- pkgs/os-specific/linux/kernel/hardened-config.nix |  2 ++
- 3 files changed, 13 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened-config.nix | 3 +--
+ pkgs/top-level/all-packages.nix                   | 1 -
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/lib/kernel.nix b/lib/kernel.nix
-index bfadf148be25..2ce19f8cb68c 100644
---- a/lib/kernel.nix
-+++ b/lib/kernel.nix
-@@ -13,4 +13,14 @@ with lib;
-   module   = { tristate    = "m"; };
-   freeform = x: { freeform = x; };
- 
-+  /*
-+    Common patterns/legacy used in common-config/hardened-config.nix
-+   */
-+  whenHelpers = version: {
-+    whenAtLeast = ver: mkIf (versionAtLeast version ver);
-+    whenOlder   = ver: mkIf (versionOlder version ver);
-+    # range is (inclusive, exclusive)
-+    whenBetween = verLow: verHigh: mkIf (versionAtLeast version verLow && versionOlder version verHigh);
-+  };
-+
- }
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 94a56a85840e..9cd563196973 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -17,13 +17,9 @@
- 
- with stdenv.lib;
- with stdenv.lib.kernel;
-+with (stdenv.lib.kernel.whenHelpers version);
- 
- let
--  # Common patterns/legacy
--  whenAtLeast = ver: mkIf (versionAtLeast version ver);
--  whenOlder   = ver: mkIf (versionOlder version ver);
--  # range is (inclusive, exclusive)
--  whenBetween = verLow: verHigh: mkIf (versionAtLeast version verLow && versionOlder version verHigh);
- 
- 
-   # configuration items have to be part of a subattrs
 diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
-index b72994d6dd6e..b28ce770f7a9 100644
+index b28ce770f7a9..3010d87a178a 100644
 --- a/pkgs/os-specific/linux/kernel/hardened-config.nix
 +++ b/pkgs/os-specific/linux/kernel/hardened-config.nix
-@@ -12,6 +12,8 @@
- 
- with stdenv.lib;
- with stdenv.lib.kernel;
-+with (stdenv.lib.kernel.whenHelpers version);
-+
- assert (versionAtLeast version "4.9");
- 
+@@ -19,8 +19,7 @@ assert (versionAtLeast version "4.9");
  optionalAttrs (stdenv.hostPlatform.platform.kernelArch == "x86_64") {
+   DEFAULT_MMAP_MIN_ADDR = freeform "65536";  # Prevent allocation of first 64K of memory
+ 
+-  # Reduce attack surface by disabling various emulations
+-  IA32_EMULATION     = no;
++  # Reduce attack surface by disabling X32
+   X86_X32            = no;
+   # Note: this config depends on EXPERT y and so will not take effect, hence
+   # it is left "optional" for now.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 484aea325865..72465af78ea3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16805,7 +16805,6 @@ in
+ 
+   # Hardened linux
+   hardenedLinuxPackagesFor = kernel: linuxPackagesFor (kernel.override {
+-    features.ia32Emulation = false;
+     structuredExtraConfig = import ../os-specific/linux/kernel/hardened-config.nix {
+       inherit stdenv;
+       inherit (kernel) version;
