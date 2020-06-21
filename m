@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tornado: 5.1 -> 6.0.4
-Date: Sun, 21 Jun 2020 01:49:15 +0000
-Message-ID: <91201.r434463869@nixpkgs.nixlore.dev>
-In-Reply-To: <91201@nixpkgs.nixlore.dev>
-References: <91201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: fix build on darwin
+Date: Sun, 21 Jun 2020 02:35:00 +0000
+Message-ID: <91198.merged.1592706900@nixpkgs.nixlore.dev>
+In-Reply-To: <91198@nixpkgs.nixlore.dev>
+References: <91198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91201#pullrequestreview-434463869
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91198
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for a more graceful upgrade, maybe we would introduce `tornado_6` first, and slowly convert the packages over to that.
-
-This would also cause 0 rebuilds
+Merged into master as 1ca783cdff5af259d9d24aa6bf4b3be308f0dafc.
