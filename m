@@ -1,21 +1,24 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "pwetzel" <pwetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libinput: ensure that we only apply touchpad options to touchpads
-Date: Sun, 21 Jun 2020 00:41:32 +0000
-Message-ID: <90635.c647062369@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2020 01:29:18 +0000
+Message-ID: <90635.c647065843@nixpkgs.nixlore.dev>
 In-Reply-To: <90635@nixpkgs.nixlore.dev>
 References: <90635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90635#issuecomment-647062369
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90635#issuecomment-647065843
+X-GitHub-Login: pwetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the application of the libinput configuration for touchpads (at least for me). It doesn't break libinput since that is handled separately by another configuration file I believe. So the touchpad would still work but any custom options wouldn't be applied (basically rendering the module useless).
+I screwed up. I thought I saw good news in the X log and scrolling worked and I didn't push it any further. Sorry. I confirm that this breaks touchpad function like tap-to-click.
 
-I believe this was a configuration error on the part of the user. The `ScrollMethod` can be configured with `services.xserver.libinput.scrollMethod` and there are other ways as well to override the configuration (`xorg.conf.d` or figure out the order of application for the rules in the generated `xserver.conf`) which probably should've been tested as well beforehand.
+The approach in the PR seems like it should have worked. MatchTag is described here[1], and my laptop has a log entry like this:
+`xserver-wrapper[854]: (II) event5  - Elan Touchpad: is tagged by udev as: Touchpad`
 
-Anyway, the proper way of identifying only touchpads would probably be `MatchIsTouchpad`, I'm not sure where `MatchTag` came from or how the tag is actually set (first few results from google didn't pull anything up).
+I just tried lowercase `touchpad` as the tag, still didn't work. I tried `MatchIsTouchpad "on"` as suggested above and that did work.
 
-Source: My libinput settings weren't applied and thus broke my tap-to-click, button layout, etc.
+@eadwu, I think you're suggesting there's a better way to go about solving this problem? It seems like good UX to have the default libinput snippet (very much targeted at trackpads) only apply to trackpads. This was obviously the wrong way to do it, but an implementation with `MatchIsTouchpad` might be?
+
+[1] https://fedoraproject.org/wiki/Input_device_configuration#InputClasses
