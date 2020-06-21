@@ -1,15 +1,33 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_0.12.1_=E2=86=92_0.12.2?=
-Date: Sun, 21 Jun 2020 22:41:55 +0000
-Message-ID: <91258.c647190967@nixpkgs.nixlore.dev>
-In-Reply-To: <91258@nixpkgs.nixlore.dev>
-References: <91258@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.dns(-client):_4.6.0_=E2=86=92_4.6.1?=
+Date: Sun, 21 Jun 2020 22:48:31 +0000
+Message-ID: <91259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91258#issuecomment-647190967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91259
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackline ocamlPackages.irmin-unix
+###### Motivation for this change
+
+<https://github.com/mirage/ocaml-dns/releases/tag/v4.6.1>
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91259
+base-commit: 42ab6da6a8ae1318d5e3a5f3a2bc3dcd7196f07c
