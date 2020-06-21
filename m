@@ -1,42 +1,75 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.spacy_models: add more models
-Date: Sun, 21 Jun 2020 09:51:41 +0000
-Message-ID: <91217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pkuseg: init at 0.0.25
+Date: Sun, 21 Jun 2020 09:51:42 +0000
+Message-ID: <91217.patch.b310084d1a77@nixpkgs.nixlore.dev>
+In-Reply-To: <91217@nixpkgs.nixlore.dev>
+References: <91217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91217/commits/b310084d1a77490779b1caf3d1f9ae8a5880f09e
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the following models:
-
-da_core_news_lg, da_core_news_md, da_core_news_sm, de_core_news_lg, el_core_news_lg, es_core_news_lg, fr_core_news_lg, it_core_news_lg, it_core_news_md, lt_core_news_lg, lt_core_news_md, nb_core_news_lg, nb_core_news_md, nl_core_news_lg, nl_core_news_md, pl_core_news_lg, pl_core_news_md, pl_core_news_sm, pt_core_news_lg, pt_core_news_md, ro_core_news_sm, ro_core_news_md, ro_core_news_lg, zh_core_web_lg, zh_core_web_md, zh_core_web_sm
-
-I also checked the licenses and fixed them where necessary.
-
-Some extra notes:
-
-* I had to add a derivation for `pkuseg`, which is used by the `zh` models. Unfortunately, it seems to be proprietary due to the included data.
-* I haven't included the Japanese models yet. These require `sudachipy`, however, that is its own can of worms to package, since it likes it sets symlinks in its Python path during runtime to switch dictionaries. Maybe later...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91217
-base-commit: ab844b28e3aaef29b36ff4c08254c795e0b157e6
+ .../python-modules/pkuseg/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pkuseg/default.nix
+
+diff --git a/pkgs/development/python-modules/pkuseg/default.nix b/pkgs/development/python-modules/pkuseg/default.nix
+new file mode 100644
+index 000000000000..3b1c2bd5bce4
+--- /dev/null
++++ b/pkgs/development/python-modules/pkuseg/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, cython
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "pkuseg";
++  version = "0.0.25";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "148yp0l7h8cflxag62pc1iwj5b5liyljnaxwfjaiqwl96vwjn0fx";
++  };
++
++  # Does not seem to have actual tests, but unittest discover
++  # recognizes some non-tests as tests and fails.
++  doCheck = false;
++
++  nativeBuildInputs = [ cython ];
++
++  propagatedBuildInputs = [ numpy ];
++
++  pythonImportsCheck = [ "pkuseg" ];
++
++  meta = with stdenv.lib; {
++    description = "Toolkit for multi-domain Chinese word segmentation";
++    homepage = "https://github.com/lancopku/pkuseg-python";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ danieldk ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1f33a76f4d63..2a815702ac18 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7288,6 +7288,8 @@ in {
+ 
+   murmurhash = callPackage ../development/python-modules/murmurhash { };
+ 
++  pkuseg = callPackage ../development/python-modules/pkuseg { };
++
+   plac = callPackage ../development/python-modules/plac { };
+ 
+   preshed = callPackage ../development/python-modules/preshed { };
