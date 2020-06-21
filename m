@@ -1,39 +1,35 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] linux-hardened: Fix kernel version detection
-Date: Sun, 21 Jun 2020 12:17:38 +0000
-Message-ID: <91225.patch.cb408b9944bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] linux-rpi: use bcm2709 on arm32 rpi3
+Date: Sun, 21 Jun 2020 12:17:39 +0000
+Message-ID: <91225.patch.d8de855cf402@nixpkgs.nixlore.dev>
 In-Reply-To: <91225@nixpkgs.nixlore.dev>
 References: <91225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/cb408b9944bc3c8624042b7cbb758b0df12f2106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91225/commits/d8de855cf40206fc24e9f866be92c480453a7fc1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c9b897241f20b38a35fb84e70b6a93df80d7175)
----
- pkgs/os-specific/linux/kernel/hardened/update.py | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+“bcmrpi3_defconfig” isn’t provided for arm32, so we need to use
+bcm2709_config. When on arm64, we can still use bcmrpi3_defconfig
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-index 3958c85fe206..d6443d2e7511 100755
---- a/pkgs/os-specific/linux/kernel/hardened/update.py
-+++ b/pkgs/os-specific/linux/kernel/hardened/update.py
-@@ -184,11 +184,10 @@ for filename in os.listdir(NIXPKGS_KERNEL_PATH):
-             with import {NIXPKGS_PATH} {{}};
-             (callPackage {NIXPKGS_KERNEL_PATH / filename} {{}}).version
-         """
--        kernel_version = parse_version(
--            run(
--                "nix", "eval", "--impure", "--raw", "--expr", nix_version_expr,
--            ).stdout
--        )
-+        kernel_version_json = run(
-+            "nix-instantiate", "--eval", "--json", "--expr", nix_version_expr,
-+        ).stdout
-+        kernel_version = parse_version(json.loads(kernel_version_json))
-         if kernel_version < MIN_KERNEL_VERSION:
-             continue
-         kernel_key = major_kernel_version_key(kernel_version)
+(cherry picked from commit c78ad0f7f8a4526774636759535181bf6c6562d5)
+---
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 6f5f2524276b..31a2cc2aa157 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -18,7 +18,7 @@ lib.overrideDerivation (buildLinux (args // {
+   defconfig = {
+     "1" = "bcmrpi_defconfig";
+     "2" = "bcm2709_defconfig";
+-    "3" = "bcmrpi3_defconfig";
++    "3" = if stdenv.hostPlatform.isAarch64 then "bcmrpi3_defconfig" else "bcm2709_defconfig";
+     "4" = "bcm2711_defconfig";
+   }.${toString rpiVersion};
+ 
