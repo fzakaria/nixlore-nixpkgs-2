@@ -1,31 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zziplib: fix build on darwin
-Date: Sun, 21 Jun 2020 16:55:05 +0000
-Message-ID: <91241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zziplib: fix build on darwin
+Date: Sun, 21 Jun 2020 16:55:06 +0000
+Message-ID: <91241.patch.109439b4341b@nixpkgs.nixlore.dev>
+In-Reply-To: <91241@nixpkgs.nixlore.dev>
+References: <91241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91241/commits/109439b4341b2587f81b07d90d2f5a22711a8700
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91241
-base-commit: 9993d6cefc0f1add8d68e3d13c8884b1e8921bf5
+ pkgs/development/libraries/zziplib/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/zziplib/default.nix b/pkgs/development/libraries/zziplib/default.nix
+index 670a911cb6eb..88dd4ed9aea5 100644
+--- a/pkgs/development/libraries/zziplib/default.nix
++++ b/pkgs/development/libraries/zziplib/default.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
+   doCheck = false;
+   checkTarget = "check";
+ 
++  postInstall =
++    if stdenv.isDarwin
++    then "ln -s $out/lib/libzzip-0.dylib $out/lib/libzzip.dylib"
++    else null;
++
+   meta = with stdenv.lib; {
+     description = "Library to extract data from files archived in a zip file";
+ 
