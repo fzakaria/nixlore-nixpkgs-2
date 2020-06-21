@@ -1,53 +1,38 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmux broken on macOS
-Date: Sun, 21 Jun 2020 21:51:39 +0000
-Message-ID: <91185.c647186378@nixpkgs.nixlore.dev>
-In-Reply-To: <91185@nixpkgs.nixlore.dev>
-References: <91185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seeks: remove, upstream unmaintained
+Date: Sun, 21 Jun 2020 21:59:05 +0000
+Message-ID: <91256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91185#issuecomment-647186378
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91256
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The file you mentioned is a nixos module, that's no relevant for other platforms, including non nixos linux distributions.
+###### Motivation for this change
 
-You're absolutely right. Sorry about that, I'm new to the project and missed that fact in the path.
+* Remove `seeks` package.
+* Upstream is dead since 2014.
+* Package is broken since 2018.
+* Project homepage domain is for sale.
 
+He's dead, Jim.
 
+###### Things done
 
-> > There seems to be a significant number of maintainers for this package based on what I've seen in GitHub. Sorry for notifying you all, I have no idea who would have been the best person to notify.
-> 
-> I don't know what you're talking about, there are only two maintainers:
-> 
-> ```
-> maintainers = with stdenv.lib.maintainers; [ thammers fpletz ];
-> ```
-> 
-> (taken from pkgs/tools/misc/tmux/default.nix)
-> 
-> Also what @LnL7 said. I propose to close this, as this is not an issue with the module.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Ah, I must have missed that - thanks for pointing that out for me.
-
-> I think I remember this error, it comes from home-manager https://github.com/rycee/home-manager/blob/1f174f668109765183f96b43d56ee24ab02c1c05/modules/programs/tmux.nix#L306.
-> You can set `secureSocket = false` as a workaround:
-> 
-> ```nix
-> tmux = {
->   enable = true;
->   secureSocket = false;
-> };
-> ```
-> 
-> Closing since it doesn't belong to nixpkgs
-
-I see what you mean, still getting used to Nix, so I appreciate the response. Thanks!
-
-> In other words please open this issue in either home-manager or darwin-nix depending what module you are using, thanks!
-
-Appreciate you all taking the time to set me off in the right direction. Apologies if I've derailed you all from your current work.
-
-And thank you for putting your effort into this project - I'm absolutely loving it, despite going through the ol' learning curve 😅
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91256
+base-commit: f72a67f7d8a1bcca82d3961c73c7f44f264e3548
