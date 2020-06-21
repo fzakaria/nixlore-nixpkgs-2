@@ -1,64 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.crashtest: init at 0.3.0
-Date: Sun, 21 Jun 2020 11:39:39 +0000
-Message-ID: <91222.patch.5bbb44f50c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.clikit: 0.6.1 -> 0.6.2
+Date: Sun, 21 Jun 2020 11:39:40 +0000
+Message-ID: <91222.patch.d737a099d3b5@nixpkgs.nixlore.dev>
 In-Reply-To: <91222@nixpkgs.nixlore.dev>
 References: <91222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91222/commits/5bbb44f50c4cc802003af34155f6b3f5ae8bfae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91222/commits/d737a099d3b54ea028ec6f2889e6086d6efdd7bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fix the build by adding the crashtest dependency.
 ---
- .../python-modules/crashtest/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/crashtest/default.nix
+ pkgs/development/python-modules/clikit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crashtest/default.nix b/pkgs/development/python-modules/crashtest/default.nix
-new file mode 100644
-index 000000000000..e4c7fb839f91
---- /dev/null
-+++ b/pkgs/development/python-modules/crashtest/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi, isPy27, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "crashtest";
-+  version = "0.3.0";
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "056zzbznl3xfnbblfci8lvcam3h7k7va68vi6asrm4q0ck4nrh79";
-+  };
-+
-+  # has tests, but only on GitHub, however the pyproject build fails for me
-+  pythonImportsCheck = [
-+    "crashtest.frame"
-+    "crashtest.inspector"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/sdispater/crashtest";
-+    description = "Manage Python errors with ease";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f33a76f4d63..37783cbbea54 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2030,6 +2030,8 @@ in {
+diff --git a/pkgs/development/python-modules/clikit/default.nix b/pkgs/development/python-modules/clikit/default.nix
+index 7bab3a93e551..da2958067238 100644
+--- a/pkgs/development/python-modules/clikit/default.nix
++++ b/pkgs/development/python-modules/clikit/default.nix
+@@ -1,18 +1,18 @@
+ { lib, buildPythonPackage, fetchPypi
+ , isPy27
+-, pylev, pastel, typing, enum34 }:
++, pylev, pastel, typing, enum34, crashtest }:
  
-   cornice = callPackage ../development/python-modules/cornice { };
+ buildPythonPackage rec {
+   pname = "clikit";
+-  version = "0.6.1";
++  version = "0.6.2";
  
-+  crashtest = callPackage ../development/python-modules/crashtest { };
-+
-   cram = callPackage ../development/python-modules/cram { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0603e3c19fa106f5df5f224826c92e57221f48ec969e42744173e0458d359354";
++    sha256 = "0ngdkmb73gkp5y00q7r9k1cdlfn0wyzws2wrqlshc4hlkbdyabj4";
+   };
  
-   crc16 = callPackage ../development/python-modules/crc16 { };
+   propagatedBuildInputs = [
+-    pylev pastel
++    crashtest pylev pastel
+   ] ++ lib.optionals isPy27 [ typing enum34 ];
+ 
+   # The Pypi tarball doesn't include tests, and the GitHub source isn't
