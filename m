@@ -1,34 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging: 5.10 -> 5.11
-Date: Mon, 22 Jun 2020 11:16:11 +0000
-Message-ID: <91266.c647452254@nixpkgs.nixlore.dev>
-In-Reply-To: <91266@nixpkgs.nixlore.dev>
-References: <91266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seeks: remove, upstream unmaintained
+Date: Mon, 22 Jun 2020 11:28:15 +0000
+Message-ID: <91256.rc443492727@nixpkgs.nixlore.dev>
+In-Reply-To: <91256.patch.2e0542ebacb2@nixpkgs.nixlore.dev>
+References: <91256@nixpkgs.nixlore.dev> <91256.patch.2e0542ebacb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91266#issuecomment-647452254
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91256#discussion_r443492727
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91266` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -61,6 +61,8 @@ with lib;
+>        to handle FIDO security tokens, so this isn't necessary anymore.
+>      '')
+>  
+> +    (mkRemovedOptionModule [ "services" "seeks" ] "The seeks module has been removed")
 
-  9 packages built:
-- lutris
-
-- lutris-free
-
-- lutris-unwrapped
-
-- pipelight
-
-- wine-staging
-
-- winePackages.staging
-
-- winePackages.unstable
-
-- wineWowPackages.staging
-
-- wineWowPackages.unstable
+this is going to read redundantly to the end user https://github.com/NixOS/nixpkgs/blob/master/lib/modules.nix#L644, this should be a replacement instruction. Which should be that there is none.
+(btw, I doubt anyone is using this is any kind of production because how abandoned it is, but for the sake of practice we should still do it)
