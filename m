@@ -1,57 +1,41 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tokei: 11.2.1 -> 12.0.3
-Date: Mon, 22 Jun 2020 17:51:44 +0000
-Message-ID: <91298.patch.35223c6cdf83@nixpkgs.nixlore.dev>
-In-Reply-To: <91298@nixpkgs.nixlore.dev>
-References: <91298@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] Haskell: configuration-common: override updates
+Date: Mon, 22 Jun 2020 18:18:23 +0000
+Message-ID: <91299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91298/commits/35223c6cdf83af86f471056d78384cb6b2e6c6c3
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91299
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XAMPPRocky/tokei/releases/tag/v12.0.0
+###### Motivation for this change
 
-https://github.com/XAMPPRocky/tokei/compare/v12.0.0...v12.0.3
+Reports and PRs are merging and closing, often overrides await a release.
+
+  * `xmobar`: update patch description
+  * `statistics`: free from overriding
+  * `rib`: update override description
+  * `binary-instances`: update override description
+  * `nixfmt`: update override description
+  * `pantry`: rm upstreamed patch
+  * `hnix`: rm generateOptparseApplicativeCompletion, since according binary not found
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-Breaking Changes
-
-    The JSON Output and format of `Languages` has changed.
-
-    The JSON feature has been removed and is now included by default.
-
-    `Stats` has been split into `Report` and `CodeStats` to better
-    represent the separation between analysing a file versus a blob of
-    code.
----
- pkgs/development/tools/misc/tokei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
-index dee4c910fb80..a7df25445dc6 100644
---- a/pkgs/development/tools/misc/tokei/default.nix
-+++ b/pkgs/development/tools/misc/tokei/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tokei";
--  version = "11.2.1";
-+  version = "12.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "XAMPPRocky";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bdq66si9vvvyf5nia8ww77imp0f8jas0yfcvq1rialwm9922dfl";
-+    sha256 = "1imfjgjrsqxwrz7n574xpsh6xp44sb3dkccgg7xpn5playilmbgp";
-   };
- 
--  cargoSha256 = "17666wh4sfzhgxngymd02892mqpkr8jm6a4w95wwsc9iinzbygrm";
-+  cargoSha256 = "0350q3jb0b3jmpcfx9jhjfpfb64v2f3h5z59n9ixr0lml0y0idkq";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
-     libiconv darwin.apple_sdk.frameworks.Security
+GitHub: https://github.com/NixOS/nixpkgs/pull/91299
+base-commit: 48faedc336be05f258c33f31313fcbedc0ca43c8
