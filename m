@@ -1,18 +1,23 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.hcloud: 1.7.0 -> 1.8.1
-Date: Mon, 22 Jun 2020 12:53:51 +0000
-Message-ID: <90480.r434892992@nixpkgs.nixlore.dev>
-In-Reply-To: <90480@nixpkgs.nixlore.dev>
-References: <90480@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2020 12:54:03 +0000
+Message-ID: <90480.rc443536530@nixpkgs.nixlore.dev>
+In-Reply-To: <90480.patch.038e044c8392@nixpkgs.nixlore.dev>
+References: <90480@nixpkgs.nixlore.dev> <90480.patch.038e044c8392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90480#pullrequestreview-434892992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90480#discussion_r443536530
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+> @@ -12,11 +12,11 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "hcloud";
+> -  version = "1.6.3";
+> +  version = "1.7.1";
 
-Please rebase this against master, we're already on 1.7.0 since
- 5fd8445141112907c44777ef51f6b9c7ed5d6228.
+Also 1.8.0 is out since 3 hours: https://github.com/hetznercloud/hcloud-python/releases/tag/v1.8.0.
