@@ -1,31 +1,70 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] rzmq: use default zeromq
-Date: Mon, 22 Jun 2020 13:50:18 +0000
-Message-ID: <91288.patch.c7b3e54dff2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] jzmq: remove
+Date: Mon, 22 Jun 2020 13:50:19 +0000
+Message-ID: <91288.patch.0006326d35ed@nixpkgs.nixlore.dev>
 In-Reply-To: <91288@nixpkgs.nixlore.dev>
 References: <91288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91288/commits/c7b3e54dff2aa32c6db9b1d14db1c039b5b1a233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91288/commits/0006326d35ed4774d7936aea721ce1a5c8f0b775
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package does not support zeromq 4.x and is unmaintained.
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/java/jzmq/default.nix           | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/libraries/java/jzmq/default.nix
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index da42a5dd8200..acbe30da9c3b 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -334,7 +334,7 @@ let
-     rtiff = [ pkgs.libtiff.dev ];
-     runjags = [ pkgs.jags ];
-     RVowpalWabbit = [ pkgs.zlib.dev pkgs.boost ];
--    rzmq = [ pkgs.zeromq3 ];
-+    rzmq = [ pkgs.zeromq ];
-     SAVE = [ pkgs.zlib pkgs.bzip2 pkgs.icu pkgs.lzma pkgs.pcre ];
-     sdcTable = [ pkgs.gmp pkgs.glpk ];
-     seewave = [ pkgs.fftw.dev pkgs.libsndfile.dev ];
+diff --git a/pkgs/development/libraries/java/jzmq/default.nix b/pkgs/development/libraries/java/jzmq/default.nix
+deleted file mode 100644
+index 5bc0f15b205d..000000000000
+--- a/pkgs/development/libraries/java/jzmq/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, zeromq3, jdk }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "jzmq";
+-  version = "3.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "zeromq";
+-    repo = "jzmq";
+-    rev = "v${version}";
+-    sha256 = "1wlzs604mgmqmrgpk4pljx2nrlxzdfi3r8k59qlm90fx8qkqkc63";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ zeromq3 jdk ];
+-
+-  preConfigure = ''
+-    ${if stdenv.hostPlatform.system == "x86_64-darwin" then
+-      '' sed -i -e 's~/Headers~/include~' -e 's~_JNI_INC_SUBDIRS=\".*\"~_JNI_INC_SUBDIRS=\"darwin\"~' configure
+-      '' else ""}
+-  '';
+-
+-  meta = {
+-    homepage = "http://www.zeromq.org";
+-    description = "Java bindings for ZeroMQ";
+-    platforms = stdenv.lib.platforms.unix;
+-    license = stdenv.lib.licenses.lgpl3;
+-    maintainers = [ stdenv.lib.maintainers.vizanto ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 14a494a164f5..ed52afafaeff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15402,8 +15402,6 @@ in
+ 
+   junixsocket = callPackage ../development/libraries/java/junixsocket { };
+ 
+-  jzmq = callPackage ../development/libraries/java/jzmq { };
+-
+   lombok = callPackage ../development/libraries/java/lombok { };
+ 
+   lucene = callPackage ../development/libraries/java/lucene { };
