@@ -1,16 +1,20 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] rib: update override description
-Date: Mon, 22 Jun 2020 18:18:35 +0000
-Message-ID: <91299.patch.f1511690e2f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] binary-instances: update override description
+Date: Mon, 22 Jun 2020 18:18:36 +0000
+Message-ID: <91299.patch.d06d880819a9@nixpkgs.nixlore.dev>
 In-Reply-To: <91299@nixpkgs.nixlore.dev>
 References: <91299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91299/commits/f1511690e2f2188f274a4eef53aab4b7a929a850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91299/commits/d06d880819a907939558cb2bade130804713978c
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Previously mentioned issue closed as duplicate of an older one.
+
+Issue waits upon QuickCheck release that includes a patch.
 
 M  pkgs/development/haskell-modules/configuration-common.nix
 ---
@@ -18,15 +22,15 @@ M  pkgs/development/haskell-modules/configuration-common.nix
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 23b3c82fc19f..6ebcc5c7de9e 100644
+index 6ebcc5c7de9e..77b400940797 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1474,7 +1474,7 @@ self: super: {
+@@ -1393,7 +1393,7 @@ self: super: {
+   # https://github.com/serokell/nixfmt/pull/62
+   nixfmt = doJailbreak super.nixfmt;
  
-   # Requested version bump on upstream https://github.com/obsidiansystems/constraints-extras/issues/32
-   constraints-extras = doJailbreak super.constraints-extras;
--  # Requested version bump on upstream https://github.com/srid/rib/issues/160
-+  # 2020-06-22: NOTE: > 0.10.0.0 => rm dhall override.
-   rib = doJailbreak (super.rib.override {
-     dhall = self.dhall_1_30_0;
-   });
+-  # https://github.com/phadej/binary-orphans/issues/45
++  # 2020-06-22: NOTE: QuickCheck upstreamed https://github.com/phadej/binary-instances/issues/7
+   binary-instances = dontCheck super.binary-instances;
+ 
+   # Disabling the test suite lets the build succeed on older CPUs
