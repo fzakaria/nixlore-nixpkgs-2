@@ -1,36 +1,71 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.qscintilla-qt5: Do not copy pyqt5 tree
-Date: Mon, 22 Jun 2020 10:23:59 +0000
-Message-ID: <91278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.qscintilla-qt5: Do not copy pyqt5 tree
+Date: Mon, 22 Jun 2020 10:24:00 +0000
+Message-ID: <91278.patch.b10b50d4336f@nixpkgs.nixlore.dev>
+In-Reply-To: <91278@nixpkgs.nixlore.dev>
+References: <91278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91278/commits/b10b50d4336f68877222a75a1a786a3e1b8692af
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 This commit ensures the entire PyQt5 tree is not included inside
 qscintilla as pointed out by
 https://github.com/NixOS/nixpkgs/issues/73975#issuecomment-639178216
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91278
-base-commit: f72a67f7d8a1bcca82d3961c73c7f44f264e3548
+ .../python-modules/qscintilla-qt5/default.nix        | 12 ++++++------
+ pkgs/top-level/python-packages.nix                   |  1 -
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+index 4d63cb5f4548..2ee9c82f08db 100644
+--- a/pkgs/development/python-modules/qscintilla-qt5/default.nix
++++ b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , pythonPackages
+ , qscintilla
+-, lndir
+ , qtbase
+ }:
+ with pythonPackages;
+@@ -11,8 +10,9 @@ buildPythonPackage {
+   src = qscintilla.src;
+   format = "other";
+ 
+-  nativeBuildInputs = [ lndir sip qtbase ];
+-  buildInputs = [ qscintilla pyqt5 ];
++  nativeBuildInputs = [ sip qtbase ];
++  buildInputs = [ qscintilla ];
++  propagatedBuildInputs = [ pyqt5 ];
+ 
+   postPatch = ''
+     substituteInPlace Python/configure.py \
+@@ -22,9 +22,9 @@ buildPythonPackage {
+   '';
+ 
+   preConfigure = ''
+-    mkdir -p $out
+-    lndir ${pyqt5} $out
+-    rm -rf "$out/nix-support"
++    # configure.py will look for this folder
++    mkdir -p $out/share/sip/PyQt5
++
+     cd Python
+     substituteInPlace configure.py \
+       --replace "qmake = {'CONFIG': 'qscintilla2'}" "qmake = {'CONFIG': 'qscintilla2', 'QT': 'widgets printsupport'}"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4d4a3ad052bf..1268c43a525a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5637,7 +5637,6 @@ in {
+ 
+   qscintilla-qt5 = pkgs.libsForQt5.callPackage ../development/python-modules/qscintilla-qt5 {
+     pythonPackages = self;
+-    lndir = pkgs.xorg.lndir;
+   };
+ 
+   qscintilla = self.qscintilla-qt4;
