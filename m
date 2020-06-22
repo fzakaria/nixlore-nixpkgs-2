@@ -1,22 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: refer to nixos-hardware
-Date: Mon, 22 Jun 2020 08:42:08 +0000
-Message-ID: <91216.rc443404432@nixpkgs.nixlore.dev>
-In-Reply-To: <91216.patch.e943489f24b0@nixpkgs.nixlore.dev>
-References: <91216@nixpkgs.nixlore.dev> <91216.patch.e943489f24b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.gi-gtk-declarative: fix build by disabling tests
+Date: Mon, 22 Jun 2020 08:48:57 +0000
+Message-ID: <91237.c647378512@nixpkgs.nixlore.dev>
+In-Reply-To: <91237@nixpkgs.nixlore.dev>
+References: <91237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91216#discussion_r443404432
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91237#issuecomment-647378512
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -628,6 +628,7 @@ sub generateNetworkingDhcpConfig {
->          write_file($fn, <<EOF);
->  @configuration@
->  EOF
-> +        print STDERR "For more hardware-specific settings check out https://github.com/NixOS/nixos-hardware"
+@balsoft Yeah, I think I saw that you have the commit bit now, so you should be able to merge in stuff yourself now.
 
-=> `For more hardware-specific settings, see https://github.com/NixOS/nixos-hardware.`
+Although, I would prefer that you wait for a review from someone else before merging the next three or four PRs, just to make sure that everything is okay.
+
+After you feel comfortable that no one will need to ask for changes on your PRs, then definitely feel free just merging stuff in.
