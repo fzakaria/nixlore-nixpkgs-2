@@ -1,154 +1,27 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cgminer: moving to pkgs/applications/blockchains
-Date: Mon, 22 Jun 2020 15:39:59 +0000
-Message-ID: <91294.patch.703bd0a60936@nixpkgs.nixlore.dev>
-In-Reply-To: <91294@nixpkgs.nixlore.dev>
-References: <91294@nixpkgs.nixlore.dev>
+Subject: Re: Clang fails to build a shared library with atomics on linux
+Date: Mon, 22 Jun 2020 15:40:41 +0000
+Message-ID: <91285.c647604001@nixpkgs.nixlore.dev>
+In-Reply-To: <91285@nixpkgs.nixlore.dev>
+References: <91285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91294/commits/703bd0a609363cabc44b931e37b2fa4ee1492a15
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285#issuecomment-647604001
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/cgminer/default.nix           | 49 +++++++++++++++++++
- pkgs/applications/misc/cgminer/default.nix    | 49 -------------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 51 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/applications/blockchains/cgminer/default.nix
- delete mode 100644 pkgs/applications/misc/cgminer/default.nix
+> libatomic shouldn't be needed if your hardware has native.
 
-diff --git a/pkgs/applications/blockchains/cgminer/default.nix b/pkgs/applications/blockchains/cgminer/default.nix
-new file mode 100644
-index 000000000000..966303ec5a65
---- /dev/null
-+++ b/pkgs/applications/blockchains/cgminer/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv
-+, fetchFromGitHub
-+, pkgconfig
-+, libtool
-+, autoconf
-+, automake
-+, curl
-+, ncurses
-+, ocl-icd
-+, opencl-headers
-+, libusb1
-+, xorg
-+, jansson }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cgminer";
-+  version = "4.11.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ckolivas";
-+    repo = "cgminer";
-+    rev = "v${version}";
-+    sha256 = "0l1ms3nxnjzh4mpiadikvngcr9k3jnjqy3yna207za0va0c28dj5";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ autoconf automake libtool curl ncurses ocl-icd opencl-headers
-+    xorg.libX11 xorg.libXext xorg.libXinerama jansson libusb1 ];
-+
-+  configureScript = "./autogen.sh";
-+  configureFlags = [ "--enable-scrypt"
-+                     "--enable-opencl"
-+                     "--enable-bitforce"
-+                     "--enable-icarus"
-+                     "--enable-modminer"
-+                     "--enable-ztex"
-+                     "--enable-avalon"
-+                     "--enable-klondike"
-+                     "--enable-keccak"
-+                     "--enable-bflsc"];
-+
-+  meta = with stdenv.lib; {
-+    description = "CPU/GPU miner in c for bitcoin";
-+    homepage = "https://github.com/ckolivas/cgminer";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ offline mmahut ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/applications/misc/cgminer/default.nix b/pkgs/applications/misc/cgminer/default.nix
-deleted file mode 100644
-index 966303ec5a65..000000000000
---- a/pkgs/applications/misc/cgminer/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ stdenv
--, fetchFromGitHub
--, pkgconfig
--, libtool
--, autoconf
--, automake
--, curl
--, ncurses
--, ocl-icd
--, opencl-headers
--, libusb1
--, xorg
--, jansson }:
--
--stdenv.mkDerivation rec {
--  pname = "cgminer";
--  version = "4.11.1";
--
--  src = fetchFromGitHub {
--    owner = "ckolivas";
--    repo = "cgminer";
--    rev = "v${version}";
--    sha256 = "0l1ms3nxnjzh4mpiadikvngcr9k3jnjqy3yna207za0va0c28dj5";
--  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ autoconf automake libtool curl ncurses ocl-icd opencl-headers
--    xorg.libX11 xorg.libXext xorg.libXinerama jansson libusb1 ];
--
--  configureScript = "./autogen.sh";
--  configureFlags = [ "--enable-scrypt"
--                     "--enable-opencl"
--                     "--enable-bitforce"
--                     "--enable-icarus"
--                     "--enable-modminer"
--                     "--enable-ztex"
--                     "--enable-avalon"
--                     "--enable-klondike"
--                     "--enable-keccak"
--                     "--enable-bflsc"];
--
--  meta = with stdenv.lib; {
--    description = "CPU/GPU miner in c for bitcoin";
--    homepage = "https://github.com/ckolivas/cgminer";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ offline mmahut ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14a494a164f5..4362c2051dde 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19054,8 +19054,6 @@ in
-     inherit (python3Packages) python wrapPython pygments markdown;
-   };
- 
--  cgminer = callPackage ../applications/misc/cgminer { };
--
-   chirp = callPackage ../applications/radio/chirp { };
- 
-   browsh = callPackage ../applications/networking/browsers/browsh { };
-@@ -23432,6 +23430,8 @@ in
- 
-   bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots.nix { miniupnpc = miniupnpc_2; };
- 
-+  cgminer = callPackage ../applications/blockchains/cgminer { };
-+
-   clightning = callPackage ../applications/blockchains/clightning.nix { };
- 
-   bitcoin-abc  = libsForQt5.callPackage ../applications/blockchains/bitcoin-abc.nix { boost = boost165; withGui = true; };
+As far as I know, that changed with GCC7, which came with an announcement that libatomic would be used in all cases. My own testing with GCC9 revealed that this seems not to be the case any more though, the code above does not use a call to the library, but replacing `int` with `__int128_t` makes it do so.
+
+For clang, it  always calls into libatomic. Just build the objects instead of the `.so` and look at the output of `nm`.
+
+> But when you do (on armv6l), 
+
+I have amd64, so both 8 byte and 16 byte operations should be supported by the hardware.
+
+> I'm not sure if you can just use GCC's libatomic, since the compiler is different.
+
+The interface and abi are compatible. The code can be made to work by adding `-L/nix/store/aghiaaz22a0h4b91vx8d1z1xhz9paikf-gcc-9.3.0-lib/lib`
