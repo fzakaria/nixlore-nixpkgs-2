@@ -1,33 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] aliases: add zeromq3 packages
-Date: Mon, 22 Jun 2020 13:50:21 +0000
-Message-ID: <91288.patch.7d209950ca10@nixpkgs.nixlore.dev>
-In-Reply-To: <91288@nixpkgs.nixlore.dev>
-References: <91288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add section on Intel DDX drivers
+Date: Mon, 22 Jun 2020 14:03:54 +0000
+Message-ID: <91261.rc443581479@nixpkgs.nixlore.dev>
+In-Reply-To: <91261.rc443527022@nixpkgs.nixlore.dev>
+References: <91261@nixpkgs.nixlore.dev> <91261.rc443527022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91288/commits/7d209950ca10f5731eb38589f90be4ee4e7f9224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443581479
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
+> @@ -96,6 +96,44 @@
+>    The options are named identically for all other display managers.
+>    </para>
+>   </simplesect>
+> + <simplesect xml:id="sec-x11--graphics-cards-intel">
+> +  <title>Intel graphics drivers</title>
+> +  <para>
+> +   There are two choices for Intel graphics driver in X.org:
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 64392f49a52e..2b2977cd5c82 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -683,6 +683,10 @@ mapAliases ({
- 
-   # added 2019-09-06
-   zeroc_ice = pkgs.zeroc-ice;
-+
-+  # added 2020-06-22
-+  zeromq3 = throw "zeromq3 has been deprecated by zeromq4.";
-+  jzmq = throw "jzmq has been removed from nixpkgs, as it was unmaintained";
- } // (with ocaml-ng; { # added 2016-09-14
-   ocaml_4_00_1 = ocamlPackages_4_00_1.ocaml;
-   ocaml_4_01_0 = ocamlPackages_4_01_0.ocaml;
+This is actually correct, but should capitalized: [Intel Graphics](https://en.wikipedia.org/wiki/Intel_HD_and_Iris_Graphics) is a trademark.
