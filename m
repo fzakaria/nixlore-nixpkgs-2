@@ -1,25 +1,31 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonFull: add BlueZ support
-Date: Mon, 22 Jun 2020 15:37:55 +0000
-Message-ID: <91281.rc443650067@nixpkgs.nixlore.dev>
-In-Reply-To: <91281.rc443501818@nixpkgs.nixlore.dev>
-References: <91281@nixpkgs.nixlore.dev> <91281.rc443501818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cgminer: 3.7.2 -> 4.11.1
+Date: Mon, 22 Jun 2020 15:39:57 +0000
+Message-ID: <91294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91281#discussion_r443650067
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91294
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -40,6 +41,10 @@ assert x11Support -> tcl != null
->                    && tk != null
->                    && xorgproto != null
->                    && libX11 != null;
-> +
-> +assert bluezSupport -> sourceVersion.major == "3"
+###### Motivation for this change
 
-Oh.. you're totally right; thank. I removed the redundant check.
+###### Things done
 
-Would you like to take another look at the proposed changes?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91294
+base-commit: 31fa8b5cb9dce96d7c3dc2ca3cbbb610cd3500b1
