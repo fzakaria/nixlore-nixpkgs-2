@@ -1,27 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
-Date: Mon, 22 Jun 2020 21:48:03 +0000
-Message-ID: <91238.rc443845037@nixpkgs.nixlore.dev>
-In-Reply-To: <91238.rc443719747@nixpkgs.nixlore.dev>
-References: <91238@nixpkgs.nixlore.dev> <91238.rc443719747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.hnix: Disable completion to fix build
+Date: Mon, 22 Jun 2020 21:48:45 +0000
+Message-ID: <91251.rc443845328@nixpkgs.nixlore.dev>
+In-Reply-To: <91251.rc443278381@nixpkgs.nixlore.dev>
+References: <91251@nixpkgs.nixlore.dev> <91251.rc443278381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#discussion_r443845037
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91251#discussion_r443845328
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -406,6 +414,12 @@ in {
-> [...]
->      (mkAliasOptionModule [ "users" "extraUsers" ] [ "users" "users" ])
->      (mkAliasOptionModule [ "users" "extraGroups" ] [ "users" "groups" ])
-> +    (mkChangedOptionModule
-> +      [ "security" "initialRootPassword" ]
-> +      [ "users" "users" "root" "initialHashedPassword" ]
-> +      (cfg: if cfg.security.initialHashedPassword == "!"
-> +            then null
-> +            else cfg.security.initialHashedPassword))
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -220,9 +220,7 @@ self: super: {
+>    digit = doJailbreak super.digit;
+>  
+>    # 2020-06-05: HACK: does not passes own build suite - `dontCheck`
+> -  hnix = generateOptparseApplicativeCompletion "hnix" (
+> -    dontCheck super.hnix
+> -    );
 
-Yes, it is. Also this option has been hidden since 2014, so the impact should be small.
+Do not worry about it, team would always remember to keep `hnix` properly in Nixpkgs, since it is directly related project.
