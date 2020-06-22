@@ -1,32 +1,34 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/haskell/haskell-language-server/update.sh
-Date: Mon, 22 Jun 2020 10:42:18 +0000
-Message-ID: <91279.patch.2998bc1f7796@nixpkgs.nixlore.dev>
-In-Reply-To: <91279@nixpkgs.nixlore.dev>
-References: <91279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moodle: 3.8.2 -> 3.8.3 [20.03 backport]
+Date: Mon, 22 Jun 2020 10:50:02 +0000
+Message-ID: <91280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279/commits/2998bc1f779637fa03d259de2e0f573786b67e1b
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91280
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/haskell/haskell-language-server/update.sh          | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/88595 backport
+resolves https://github.com/NixOS/nixpkgs/issues/90908
+https://docs.moodle.org/dev/Moodle_3.8.3_release_notes
 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-index de1d62d7ed7c..498859843c4d 100755
---- a/pkgs/development/tools/haskell/haskell-language-server/update.sh
-+++ b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-@@ -50,7 +50,4 @@ echo "Running cabal2nix and outputting to ${hls_derivation_file}..."
- 
- cabal2nix --revision "$hls_new_version" "https://github.com/haskell/haskell-language-server.git" > "$hls_derivation_file"
- 
--# TODO: This should ideally also automatically update the docsSearchVersion
--# from pkgs/development/haskell/configuration-nix.nix.
--
--echo "Finished."
-\ No newline at end of file
-+echo "Finished."
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91280
+base-commit: 9c42eb70cfdb2e59c001a4cdae0b2c9875dd44c3
