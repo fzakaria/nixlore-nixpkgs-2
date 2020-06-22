@@ -1,24 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] root5: fix CVE-2017-1000203
-Date: Mon, 22 Jun 2020 12:35:46 +0000
-Message-ID: <91053.c647490226@nixpkgs.nixlore.dev>
-In-Reply-To: <91053@nixpkgs.nixlore.dev>
-References: <91053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] chromedriver: 81.0.4044.69 -> 83.0.4103.39
+Date: Mon, 22 Jun 2020 15:44:28 +0000
+Message-ID: <91012.c647606091@nixpkgs.nixlore.dev>
+In-Reply-To: <91012@nixpkgs.nixlore.dev>
+References: <91012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91053#issuecomment-647490226
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91012#issuecomment-647606091
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91053` [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 
+> Maybe it's time to add a comment to the chromium package that the chromedriver version should be kept in sync.
 
-  4 packages built:
-- apfelgrid
+There was some discussion of this and other solutions in [this thread on discourse](https://discourse.nixos.org/t/how-to-best-keep-webdrivers-in-sync-with-browsers/6716).
 
-- applgrid
-
-- root5
-
-- xfitter
+I definitely think something is needed, but not sure if that is in scope for getting this backported.
