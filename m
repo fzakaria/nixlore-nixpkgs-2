@@ -1,36 +1,23 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecad: use python 3.7
-Date: Mon, 22 Jun 2020 14:20:29 +0000
-Message-ID: <91290.patch.f67b81ecbd88@nixpkgs.nixlore.dev>
-In-Reply-To: <91290@nixpkgs.nixlore.dev>
-References: <91290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonFull: add BlueZ support
+Date: Mon, 22 Jun 2020 14:25:13 +0000
+Message-ID: <91281.rc443597122@nixpkgs.nixlore.dev>
+In-Reply-To: <91281.rc443501818@nixpkgs.nixlore.dev>
+References: <91281@nixpkgs.nixlore.dev> <91281.rc443501818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91290/commits/f67b81ecbd883b663257b3eb8b4e142bada8af51
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91281#discussion_r443597122
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PySide2 5.12 is broken under Python 3.8.
----
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -40,6 +41,10 @@ assert x11Support -> tcl != null
+>                    && tk != null
+>                    && xorgproto != null
+>                    && libX11 != null;
+> +
+> +assert bluezSupport -> sourceVersion.major == "3"
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba020635053b..e3844d822845 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19860,7 +19860,11 @@ in
- 
-   fractal = callPackage ../applications/networking/instant-messengers/fractal { };
- 
--  freecad = qt5.callPackage ../applications/graphics/freecad { mpi = openmpi; };
-+  freecad = qt5.callPackage ../applications/graphics/freecad {
-+    mpi = openmpi;
-+    # pyside2 5.12 is broken under python 3.8
-+    python3Packages = python37Packages;
-+  };
- 
-   freemind = callPackage ../applications/misc/freemind { };
- 
+I understand, but this expression is never called for Python 2. Python 2 has its own expression, thus there is no need to check major version.
