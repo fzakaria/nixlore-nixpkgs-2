@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-eyes-plugin: 4.5.0 -> 4.5.1
-Date: Mon, 22 Jun 2020 14:18:19 +0000
-Message-ID: <91289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-eyes-plugin: 4.5.0 -> 4.5.1
+Date: Mon, 22 Jun 2020 14:18:20 +0000
+Message-ID: <91289.patch.6247f1028028@nixpkgs.nixlore.dev>
+In-Reply-To: <91289@nixpkgs.nixlore.dev>
+References: <91289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91289/commits/6247f102802813d0c4fa89eb2cefde14292b9970
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.5.1](https://gitlab.xfce.org/panel-plugins/xfce4-eyes-plugin/-/tags/xfce4-eyes-plugin-4.5.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91289
-base-commit: 70c2c306184a78496436320570d50c632ed8db14
+ pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin.nix
+index 220e25068582..d8f612d1a81b 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname  = "xfce4-eyes-plugin";
+-  version = "4.5.0";
++  version = "4.5.1";
+ 
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "17gj6fbvvrdzvz61czmia8hqynllsnmhk61fs4aml443cc1h1bpx";
++    sha256 = "1iaszzkagl1mb0cdafrvlfjnjklhhs9y90517par34sjiqbq1dsd";
+   };
+ 
+   nativeBuildInputs = [
