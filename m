@@ -1,16 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: swftools-0.9.2: 17 advisories [8.8]
-Date: Mon, 22 Jun 2020 21:42:34 +0000
-Message-ID: <90991.c647784198@nixpkgs.nixlore.dev>
-In-Reply-To: <90991@nixpkgs.nixlore.dev>
-References: <90991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprom: init at 0.1.1
+Date: Mon, 22 Jun 2020 21:42:48 +0000
+Message-ID: <90706.c647784301@nixpkgs.nixlore.dev>
+In-Reply-To: <90706@nixpkgs.nixlore.dev>
+References: <90706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90991#issuecomment-647784198
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90706#issuecomment-647784301
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I cannot *just* remove `swftools` as it is a dependency of `infoqscraper` ([nixpkgs ref](https://github.com/NixOS/nixpkgs/blob/01d4e2fe332420684803170597d1b88e9f826303/pkgs/development/python-modules/infoqscraper/default.nix#L24), [upstream ref](https://github.com/cykl/infoqscraper/wiki/Setting-up)).
-Cc @edwtjo .
+Disk appears full on the machine running checks, hence the failure.
