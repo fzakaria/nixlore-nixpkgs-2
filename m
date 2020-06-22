@@ -1,17 +1,21 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: nomad-0.10.2: 3 advisories [9.8]
-Date: Mon, 22 Jun 2020 10:31:48 +0000
-Message-ID: <90932.c647432014@nixpkgs.nixlore.dev>
-In-Reply-To: <90932@nixpkgs.nixlore.dev>
-References: <90932@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: zeromq-3.2.5: 1 advisory
+Date: Mon, 22 Jun 2020 10:40:41 +0000
+Message-ID: <91032.c647435954@nixpkgs.nixlore.dev>
+In-Reply-To: <91032@nixpkgs.nixlore.dev>
+References: <91032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90932#issuecomment-647432014
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91032#issuecomment-647435954
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep - these are all valid nomad bugs that could affect users of the Nomad package on NixOS - Nix TOT now has newer versions of Nomad than these releases.
+According to this comment https://github.com/zeromq/zeromq4-x/commit/b6e3e0f601e2c1ec1f3aac880ed6a3fe63043e51#commitcomment-11520547, `zeromq3` should not be affected. Nontheless, this is a very old version and there are only two packages depends on it: 
+ - rzmq (apparently supports 4.x but is broken since 2016)
+ - jzmq (support 3.x and looks unmaintained)
 
-Is there anything that needs to be done WRT this? (backporting fixed versions of Nomad maybe?)
+jzmq is only needed by apache stom but the dependecy as since been dropped: see https://issues.apache.org/jira/browse/STORM-1?jql=text%20~%20%22jzmq%22.
+
+@edwtjo @vizanto can you update apache storm so we can get rid of jzmq?
