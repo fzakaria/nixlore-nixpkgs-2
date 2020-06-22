@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] stdenv: fix backward multiple outputs conditional
-Date: Mon, 22 Jun 2020 09:42:36 +0000
-Message-ID: <91277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stdenv: fix backward multiple outputs conditional
+Date: Mon, 22 Jun 2020 09:42:37 +0000
+Message-ID: <91277.patch.986279025a90@nixpkgs.nixlore.dev>
+In-Reply-To: <91277@nixpkgs.nixlore.dev>
+References: <91277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91277/commits/986279025a90a30d657f9eb4515dcb068f6914d0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,8 +28,21 @@ detected package name has never actually been used for installing
 documentation, because it would always be overridden.  So this patch
 will actually enable that for the first time, four years later.
 
-_We should probably consider, seeing as we’ve been getting by without it for four years, do we want the configure detection at all? I think we probably do, but it’s worth thinking about._
-
+Fixes: https://github.com/NixOS/nixpkgs/issues/90486
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91277
-base-commit: 6f72f0b0df954e904d9fd1ef8a69fa3cc60059a9
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 2e95495c96fd..bfa47e3b20e1 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -61,7 +61,7 @@ _multioutConfig() {
+             local shareDocName="$(sed -n "s/^PACKAGE_TARNAME='\(.*\)'$/\1/p" < "$confScript")"
+         fi
+                                     # PACKAGE_TARNAME sometimes contains garbage.
+-        if [ -n "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-]'; then
++        if [ -z "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-]'; then
+             shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
+         fi
+     fi
