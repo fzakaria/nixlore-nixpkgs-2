@@ -1,27 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang fails to build a shared library with atomics on linux
-Date: Mon, 22 Jun 2020 15:40:41 +0000
-Message-ID: <91285.c647604001@nixpkgs.nixlore.dev>
-In-Reply-To: <91285@nixpkgs.nixlore.dev>
-References: <91285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add section on Intel DDX drivers
+Date: Mon, 22 Jun 2020 15:41:44 +0000
+Message-ID: <91261.rc443652602@nixpkgs.nixlore.dev>
+In-Reply-To: <91261.rc443527608@nixpkgs.nixlore.dev>
+References: <91261@nixpkgs.nixlore.dev> <91261.rc443527608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285#issuecomment-647604001
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443652602
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> libatomic shouldn't be needed if your hardware has native.
+> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
+> @@ -96,6 +96,44 @@
+> [...]
+> +   <literal>intel</literal> (provided by the package <package>xf86-video-intel</package>)
+> +   and <literal>modesetting</literal> (included in the <package>xorg-server</package> itself).
+> +   The default is <literal>modesetting</literal>.
+> +  </para>
+> +  <para>
+> +   The first driver is specific to Intel GPUs but is not recommended by most distribution:
+> +   it lacks several modern features (Glamor, 2D graphics acceleration via OpenGL, is not
+> +   possible with the latest DRI 3). The package was also last updated in 2015.
 
-As far as I know, that changed with GCC7, which came with an announcement that libatomic would be used in all cases. My own testing with GCC9 revealed that this seems not to be the case any more though, the code above does not use a call to the library, but replacing `int` with `__int128_t` makes it do so.
-
-For clang, it  always calls into libatomic. Just build the objects instead of the `.so` and look at the output of `nm`.
-
-> But when you do (on armv6l), 
-
-I have amd64, so both 8 byte and 16 byte operations should be supported by the hardware.
-
-> I'm not sure if you can just use GCC's libatomic, since the compiler is different.
-
-The interface and abi are compatible. The code can be made to work by adding `-L/nix/store/aghiaaz22a0h4b91vx8d1z1xhz9paikf-gcc-9.3.0-lib/lib`
+Then we shouldn't try to document what's undocumented - let's just state it's quite old and might not be up to date in terms of features, compared to the `modesetting` one :+1:
