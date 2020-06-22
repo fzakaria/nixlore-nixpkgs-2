@@ -1,59 +1,37 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rust Nightly is missing a library
-Date: Mon, 22 Jun 2020 19:27:43 +0000
-Message-ID: <91314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.jsaddle-warp: Fix build
+Date: Mon, 22 Jun 2020 19:42:48 +0000
+Message-ID: <91315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91314
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91315
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-As of rust nightly 2020-06-22, Rust nightly cannot find libz.so.1
-This issue is not present in Rust nightly 2020-06-21.
+Fixing build:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-nix-shell -p rustup
-rustup update nightly
-rustup run nightly rustc
-```
-```
-/home/jade/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/rustc: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
-```
+* Disabling tests
+* Bumping version constraint (reported to upstream)
+* Marked unbroken
 
-**Expected behavior**
-rustc works
+###### Things done
 
-
-**Additional context**
-This also happens with rust nightly from https://github.com/mozilla/nixpkgs-mozilla
-
-
-**Notify maintainers**
-@Mic92
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.46, NixOS, 20.03.2262.2b417708c28 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2262.2b417708c28, nixpkgs-unstable-20.09pre221694.342eaba9ebb"`
- - channels(jade): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91314
+GitHub: https://github.com/NixOS/nixpkgs/pull/91315
+base-commit: dbcd55844106241cf2d6aa0bc6ccb1613d1a5ed4
