@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bitwig-studio3: 3.1.3 -> 3.2.2
-Date: Mon, 22 Jun 2020 05:12:00 +0000
-Message-ID: <90461.c647281531@nixpkgs.nixlore.dev>
-In-Reply-To: <90461@nixpkgs.nixlore.dev>
-References: <90461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fast-downward: 2019-05-13 -> 19.12, build on darwin, fix runtime issues
+Date: Mon, 22 Jun 2020 10:16:07 +0000
+Message-ID: <90281.c647424247@nixpkgs.nixlore.dev>
+In-Reply-To: <90281@nixpkgs.nixlore.dev>
+References: <90281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90461#issuecomment-647281531
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90281#issuecomment-647424247
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tasmo can you update with 3.2.2 and I'll merge
+I actually had no idea we had this in `nixpkgs`! At work we have our own derivation to build this.
