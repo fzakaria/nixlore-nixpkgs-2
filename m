@@ -1,19 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [20.03] Backport linux latest and testing
-Date: Mon, 22 Jun 2020 12:33:35 +0000
-Message-ID: <91226.r434877737@nixpkgs.nixlore.dev>
-In-Reply-To: <91226@nixpkgs.nixlore.dev>
-References: <91226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pip: allow setting reproducible temporary directory via NIX_PIP_INSTALL_TMPDIR
+Date: Mon, 22 Jun 2020 12:36:01 +0000
+Message-ID: <91272.c647490386@nixpkgs.nixlore.dev>
+In-Reply-To: <91272@nixpkgs.nixlore.dev>
+References: <91272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91226#pullrequestreview-434877737
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91272#issuecomment-647490386
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe following is a better place
 
-I think it's also possible to find precedent for `linuxPackages_latest` major updates on stable releases.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Yeah, less code to maintain, i like it.
+I'll check it now.
