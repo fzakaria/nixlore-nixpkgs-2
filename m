@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustup tries to update itself and fails with error: Read-only file system
-Date: Mon, 22 Jun 2020 21:46:10 +0000
-Message-ID: <91191.c647785493@nixpkgs.nixlore.dev>
-In-Reply-To: <91191@nixpkgs.nixlore.dev>
-References: <91191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
+Date: Mon, 22 Jun 2020 21:48:03 +0000
+Message-ID: <91238.rc443845037@nixpkgs.nixlore.dev>
+In-Reply-To: <91238.rc443719747@nixpkgs.nixlore.dev>
+References: <91238@nixpkgs.nixlore.dev> <91238.rc443719747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91191#issuecomment-647785493
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#discussion_r443845037
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also report this issue upstream?
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -406,6 +414,12 @@ in {
+> [...]
+>      (mkAliasOptionModule [ "users" "extraUsers" ] [ "users" "users" ])
+>      (mkAliasOptionModule [ "users" "extraGroups" ] [ "users" "groups" ])
+> +    (mkChangedOptionModule
+> +      [ "security" "initialRootPassword" ]
+> +      [ "users" "users" "root" "initialHashedPassword" ]
+> +      (cfg: if cfg.security.initialHashedPassword == "!"
+> +            then null
+> +            else cfg.security.initialHashedPassword))
+
+Yes, it is. Also this option has been hidden since 2014, so the impact should be small.
