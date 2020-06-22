@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 19.3.3 -> 19.3.5
-Date: Mon, 22 Jun 2020 12:13:41 +0000
-Message-ID: <90559.merged.1592828021@nixpkgs.nixlore.dev>
-In-Reply-To: <90559@nixpkgs.nixlore.dev>
-References: <90559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] chromedriver: 81.0.4044.69 -> 83.0.4103.39
+Date: Mon, 22 Jun 2020 12:30:48 +0000
+Message-ID: <91012.c647487270@nixpkgs.nixlore.dev>
+In-Reply-To: <91012@nixpkgs.nixlore.dev>
+References: <91012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91012#issuecomment-647487270
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.03 as 4e3c943810566bc7e5059b8012314546e49e9742.
+Maybe it's time to add a comment to the chromium package that the chromedriver version should be kept in sync.
