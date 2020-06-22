@@ -1,24 +1,21 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.hnix: Disable completion to fix build
-Date: Mon, 22 Jun 2020 21:01:18 +0000
-Message-ID: <91251.rc443823857@nixpkgs.nixlore.dev>
-In-Reply-To: <91251.rc443278381@nixpkgs.nixlore.dev>
-References: <91251@nixpkgs.nixlore.dev> <91251.rc443278381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Mon, 22 Jun 2020 21:12:44 +0000
+Message-ID: <91279.c647771970@nixpkgs.nixlore.dev>
+In-Reply-To: <91279@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91251#discussion_r443823857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-647771970
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -220,9 +220,7 @@ self: super: {
->    digit = doJailbreak super.digit;
->  
->    # 2020-06-05: HACK: does not passes own build suite - `dontCheck`
-> -  hnix = generateOptparseApplicativeCompletion "hnix" (
-> -    dontCheck super.hnix
-> -    );
+Hey @GuillaumeDesforges,
 
-I have done it this way anyway, because I couldn‘t think of anything better.
+cool that you are working on this.
+
+I am a bit apprehensive about deploying a software for which the developers intentionally decided not to do a release yet. Especially since we might expected additional maintenance overhead. But that‘s not on me to decide. I‘d actually love to test hls, so why not.^^
+
+I will just give you a bit of feedback inline. I hope that‘s okay even if this is still WIP. Feel free to ignore.
