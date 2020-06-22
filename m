@@ -1,25 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add section on Intel DDX drivers
-Date: Mon, 22 Jun 2020 14:03:54 +0000
-Message-ID: <91261.rc443581479@nixpkgs.nixlore.dev>
-In-Reply-To: <91261.rc443527022@nixpkgs.nixlore.dev>
-References: <91261@nixpkgs.nixlore.dev> <91261.rc443527022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-eyes-plugin: 4.5.0 -> 4.5.1
+Date: Mon, 22 Jun 2020 14:18:19 +0000
+Message-ID: <91289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443581479
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91289
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
-> @@ -96,6 +96,44 @@
->    The options are named identically for all other display managers.
->    </para>
->   </simplesect>
-> + <simplesect xml:id="sec-x11--graphics-cards-intel">
-> +  <title>Intel graphics drivers</title>
-> +  <para>
-> +   There are two choices for Intel graphics driver in X.org:
+###### Motivation for this change
 
-This is actually correct, but should capitalized: [Intel Graphics](https://en.wikipedia.org/wiki/Intel_HD_and_Iris_Graphics) is a trademark.
+Update to version [4.5.1](https://gitlab.xfce.org/panel-plugins/xfce4-eyes-plugin/-/tags/xfce4-eyes-plugin-4.5.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91289
+base-commit: 70c2c306184a78496436320570d50c632ed8db14
