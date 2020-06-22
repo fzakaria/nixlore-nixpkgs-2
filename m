@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: add section on Intel DDX drivers
-Date: Mon, 22 Jun 2020 12:40:54 +0000
-Message-ID: <91261.rc443529012@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2020 12:46:03 +0000
+Message-ID: <91261.rc443531887@nixpkgs.nixlore.dev>
 In-Reply-To: <91261.patch.1b17b3b915fc@nixpkgs.nixlore.dev>
 References: <91261@nixpkgs.nixlore.dev> <91261.patch.1b17b3b915fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443529012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443531887
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
 > @@ -96,6 +96,44 @@
 > [...]
-> +   and <literal>modesetting</literal> (included in the <package>xorg-server</package> itself).
-> +   The default is <literal>modesetting</literal>.
+> +   The second is a generic driver which uses the kernel
+> +   <link xlink:href="https://en.wikipedia.org/wiki/Mode_setting">mode setting</link>
+> +   (KMS) mechanism. This driver supports Glamor and is more actively maintained but may
+> +   perform worse in some cases (like in old chipsets).
 > +  </para>
 > +  <para>
-> +   The first driver is specific to Intel GPUs but is not recommended by most distribution:
-> +   it lacks several modern features (Glamor, 2D graphics acceleration via OpenGL, is not
-> +   possible with the latest DRI 3). The package was also last updated in 2015.
-> +   The second is a generic driver which uses the kernel
+> +   The results vary depending on the hardware, so you may have to try both drivers.
+> +   You can set the driver as follows:
 
-```suggestion
-   The second is a generic driver which uses the kernel
-```
-
-We should probably flip the two paragraphs - Start with the recommended driver, list the alternative second.
-
-I'd personally also not number them ( "The first…The second"), but just call them by name.
+This paragraph suggests how to use something else than the default, so it should probably be moved between the one explaining the default (`modesetting`) and specific alternatives (`intel`). You might just want to name the option that needs to be set to use something else, but not use not-yet-explained drivers (and put the specific example on how to use `intel` below the paragraph using it).
