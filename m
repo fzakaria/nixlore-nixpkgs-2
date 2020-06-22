@@ -1,83 +1,33 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clang fails to build a shared library with atomics on linux
-Date: Mon, 22 Jun 2020 13:36:22 +0000
-Message-ID: <91285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: python3.pkgs.jax: init
+Date: Mon, 22 Jun 2020 13:40:44 +0000
+Message-ID: <91286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91286
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Clang or `cc-wrapper` adds a directory with static (non-relocatable) gcc libs to the linker path (`${gcc-unwrapped}/lib64`). When trying to build a shared object, the linker errors with:
-```
-/nix/store/ivmds12g88jbjf8famgwkj36a4rrfcy6-binutils-2.31.1/bin/ld: /nix/store/7rnys4pl8v7sb72ljbhzr3wjfly339rg-gcc-9.3.0/lib64/gcc/x86_64-unknown-linux-gnu/9.3.0/../../../../lib64/libatomic.a(glfree.o): relocation R_X86_64_32S against `.rodata' can not be used when making a shared object; recompile with -fPIC
-```
-The same code builds correctly if the linker is called though gcc, because that uses the `lib` output of `gcc-unwrapped`. Looking at the `cc-ldflags` file of the wrapped, it adds `${gcc-unwrapped.lib}/x86_64-unknown-linux-gnu/lib`, which does not exist on my system. Maybe it should for consistency with cross-compiling toolchains?
+###### Motivation for this change
 
-I actually expected clang to link to `compiler-rt` for atomic support, but I discovered that these functions are disabled by default in LLVM's CMake scaffold.
+Because its so fun to package something that uses Bazel!
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `shell.nix`:
-``` nix
-{ pkgs ? import <nixpkgs> { }, useClang ? false }:
-let
-  inherit (pkgs) lib;
-  llvmPkgs = pkgs.llvmPackages_10;
-  stdenv = if useClang then llvmPkgs.stdenv else pkgs.stdenv;
-  mkShell = pkgs.mkShell.override { inherit stdenv; };
-in
-mkShell {
-  name = "stdenv-" + (if useClang then "clang" else "gcc");
-  hardeningDisable = [ "fortify" ];
-}
-```
-`src.cxx`:
-``` cpp
-#include <atomic>
-#include <cstdint>
+###### Things done
 
-int main()
-{
-  auto x = std::atomic<int>{};
-  return !std::atomic_is_lock_free(&x);
-}
-```
-2.  Build it with gcc:
-```
-nix-shell --arg useClang false --run "c++ -std=c++17 -shared -o lib.so src.cxx -fpic -latomic -v"
-```
-3. Build it with clang:
-```
-nix-shell --arg useClang true --run "c++ -std=c++17 -shared -o lib.so src.cxx -fpic -latomic -v"
-```
-**Expected behavior**
-It links to `libatomic.so` like gcc does.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.46, NixOS, 20.09.git.9c77f653c45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre229574.0a146054bdf"`
- - channels(tobim): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91285
+GitHub: https://github.com/NixOS/nixpkgs/pull/91286
+base-commit: d0ebf2d443102525c7467afdea5eddf3564328e6
