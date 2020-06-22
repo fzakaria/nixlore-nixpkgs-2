@@ -1,51 +1,83 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micro: install man page
-Date: Mon, 22 Jun 2020 13:14:22 +0000
-Message-ID: <91284.patch.bc03b771fd21@nixpkgs.nixlore.dev>
-In-Reply-To: <91284@nixpkgs.nixlore.dev>
-References: <91284@nixpkgs.nixlore.dev>
+Subject: Clang fails to build a shared library with atomics on linux
+Date: Mon, 22 Jun 2020 13:36:22 +0000
+Message-ID: <91285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91284/commits/bc03b771fd2152f339ea9773e5e303032430c658
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/micro/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+**Describe the bug**
+Clang or `cc-wrapper` adds a directory with static (non-relocatable) gcc libs to the linker path (`${gcc-unwrapped}/lib64`). When trying to build a shared object, the linker errors with:
+```
+/nix/store/ivmds12g88jbjf8famgwkj36a4rrfcy6-binutils-2.31.1/bin/ld: /nix/store/7rnys4pl8v7sb72ljbhzr3wjfly339rg-gcc-9.3.0/lib64/gcc/x86_64-unknown-linux-gnu/9.3.0/../../../../lib64/libatomic.a(glfree.o): relocation R_X86_64_32S against `.rodata' can not be used when making a shared object; recompile with -fPIC
+```
+The same code builds correctly if the linker is called though gcc, because that uses the `lib` output of `gcc-unwrapped`. Looking at the `cc-ldflags` file of the wrapped, it adds `${gcc-unwrapped.lib}/x86_64-unknown-linux-gnu/lib`, which does not exist on my system. Maybe it should for consistency with cross-compiling toolchains?
 
-diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
-index 438dec91d47d..4a8c176f5753 100644
---- a/pkgs/applications/editors/micro/default.nix
-+++ b/pkgs/applications/editors/micro/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
- 
--buildGoPackage  rec {
-+buildGoPackage rec {
-   pname = "micro";
-   version = "2.0.5";
- 
-@@ -14,6 +14,8 @@ buildGoPackage  rec {
-     fetchSubmodules = true;
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   subPackages = [ "cmd/micro" ];
- 
-   buildFlagsArray = let t = "${goPackagePath}/internal/util"; in ''
-@@ -24,6 +26,10 @@ buildGoPackage  rec {
- 
-   goDeps = ./deps.nix;
- 
-+  postInstall = ''
-+    installManPage $src/assets/packaging/micro.1
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = "https://micro-editor.github.io";
-     description = "Modern and intuitive terminal-based text editor";
+I actually expected clang to link to `compiler-rt` for atomic support, but I discovered that these functions are disabled by default in LLVM's CMake scaffold.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `shell.nix`:
+``` nix
+{ pkgs ? import <nixpkgs> { }, useClang ? false }:
+let
+  inherit (pkgs) lib;
+  llvmPkgs = pkgs.llvmPackages_10;
+  stdenv = if useClang then llvmPkgs.stdenv else pkgs.stdenv;
+  mkShell = pkgs.mkShell.override { inherit stdenv; };
+in
+mkShell {
+  name = "stdenv-" + (if useClang then "clang" else "gcc");
+  hardeningDisable = [ "fortify" ];
+}
+```
+`src.cxx`:
+``` cpp
+#include <atomic>
+#include <cstdint>
+
+int main()
+{
+  auto x = std::atomic<int>{};
+  return !std::atomic_is_lock_free(&x);
+}
+```
+2.  Build it with gcc:
+```
+nix-shell --arg useClang false --run "c++ -std=c++17 -shared -o lib.so src.cxx -fpic -latomic -v"
+```
+3. Build it with clang:
+```
+nix-shell --arg useClang true --run "c++ -std=c++17 -shared -o lib.so src.cxx -fpic -latomic -v"
+```
+**Expected behavior**
+It links to `libatomic.so` like gcc does.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.46, NixOS, 20.09.git.9c77f653c45 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre229574.0a146054bdf"`
+ - channels(tobim): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91285
