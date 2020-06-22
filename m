@@ -1,33 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micro: install man page
-Date: Mon, 22 Jun 2020 13:14:21 +0000
-Message-ID: <91284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micro: install man page
+Date: Mon, 22 Jun 2020 13:14:22 +0000
+Message-ID: <91284.patch.bc03b771fd21@nixpkgs.nixlore.dev>
+In-Reply-To: <91284@nixpkgs.nixlore.dev>
+References: <91284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91284/commits/bc03b771fd2152f339ea9773e5e303032430c658
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Install the man page.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91284
-base-commit: 2aaef877e3d74ee315724b0625ffa51aeb395157
+ pkgs/applications/editors/micro/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
+index 438dec91d47d..4a8c176f5753 100644
+--- a/pkgs/applications/editors/micro/default.nix
++++ b/pkgs/applications/editors/micro/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
+ 
+-buildGoPackage  rec {
++buildGoPackage rec {
+   pname = "micro";
+   version = "2.0.5";
+ 
+@@ -14,6 +14,8 @@ buildGoPackage  rec {
+     fetchSubmodules = true;
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   subPackages = [ "cmd/micro" ];
+ 
+   buildFlagsArray = let t = "${goPackagePath}/internal/util"; in ''
+@@ -24,6 +26,10 @@ buildGoPackage  rec {
+ 
+   goDeps = ./deps.nix;
+ 
++  postInstall = ''
++    installManPage $src/assets/packaging/micro.1
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://micro-editor.github.io";
+     description = "Modern and intuitive terminal-based text editor";
