@@ -1,29 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add section on Intel DDX drivers
-Date: Mon, 22 Jun 2020 06:18:43 +0000
-Message-ID: <91261.rc443337666@nixpkgs.nixlore.dev>
-In-Reply-To: <91261.patch.1b17b3b915fc@nixpkgs.nixlore.dev>
-References: <91261@nixpkgs.nixlore.dev> <91261.patch.1b17b3b915fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
+Date: Mon, 22 Jun 2020 06:33:31 +0000
+Message-ID: <91084.c647315161@nixpkgs.nixlore.dev>
+In-Reply-To: <91084@nixpkgs.nixlore.dev>
+References: <91084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91261#discussion_r443337666
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-647315161
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
-> @@ -96,6 +96,44 @@
-> [...]
-> +  <para>
-> +   The first driver is specific to Intel GPUs but is not recommended by most distribution:
-> +   it lacks several modern features (Glamor, 2D graphics acceleration via OpenGL, is not
-> +   possible with the latest DRI 3). The package was also last updated in 2015.
-> +   The second is a generic driver which uses the kernel
-> +   <link xlink:href="https://en.wikipedia.org/wiki/Mode_setting">mode setting</link>
-> +   (KMS) mechanism. This driver supports Glamor and is more actively maintained but may
-> +   performe worse in some cases (like in old chipsets).
+Thank you for the suggestions @gilligan and @flokli. We updated the PR accordingly (and also did a rebase from master).
 
-```suggestion
-   perform worse in some cases (like in old chipsets).
-```
+Let us know if there is anything else we should do to get this in a mergeable state, or if there is any other suggestions or clarifications I can make.
