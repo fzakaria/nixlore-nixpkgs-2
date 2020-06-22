@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: init at 0.34.4
-Date: Mon, 22 Jun 2020 20:58:18 +0000
-Message-ID: <91287.merged.1592859498@nixpkgs.nixlore.dev>
-In-Reply-To: <91287@nixpkgs.nixlore.dev>
-References: <91287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.hnix: Disable completion to fix build
+Date: Mon, 22 Jun 2020 21:01:18 +0000
+Message-ID: <91251.rc443823857@nixpkgs.nixlore.dev>
+In-Reply-To: <91251.rc443278381@nixpkgs.nixlore.dev>
+References: <91251@nixpkgs.nixlore.dev> <91251.rc443278381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91287
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91251#discussion_r443823857
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea3107b14e37efb6ef7d30d983bbd4a519019da.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -220,9 +220,7 @@ self: super: {
+>    digit = doJailbreak super.digit;
+>  
+>    # 2020-06-05: HACK: does not passes own build suite - `dontCheck`
+> -  hnix = generateOptparseApplicativeCompletion "hnix" (
+> -    dontCheck super.hnix
+> -    );
+
+I have done it this way anyway, because I couldn‘t think of anything better.
