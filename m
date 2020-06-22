@@ -1,36 +1,59 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network-manager-applet: 1.16.0 -> 1.18.0
-Date: Mon, 22 Jun 2020 19:24:28 +0000
-Message-ID: <91313.patch.7130ea45ceac@nixpkgs.nixlore.dev>
-In-Reply-To: <91313@nixpkgs.nixlore.dev>
-References: <91313@nixpkgs.nixlore.dev>
+Subject: Rust Nightly is missing a library
+Date: Mon, 22 Jun 2020 19:27:43 +0000
+Message-ID: <91314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91313/commits/7130ea45ceac03406689ffc9ccd7ee5db3fd9d14
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91314
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/applet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/networking/network-manager/applet/default.nix b/pkgs/tools/networking/network-manager/applet/default.nix
-index 109c4c8cce15..9f92fcfa1ab3 100644
---- a/pkgs/tools/networking/network-manager/applet/default.nix
-+++ b/pkgs/tools/networking/network-manager/applet/default.nix
-@@ -26,11 +26,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "network-manager-applet";
--  version = "1.16.0";
-+  version = "1.18.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1rf3nm0hjcy9f8ajb4vmvwy503w8yj8d4daxkcb7w7i7b92qmyfn";
-+    sha256 = "12xiy8g8qk18jvxvn78mvq03zvzp06bww49na765jjw0rq541fyx";
-   };
- 
-   mesonFlags = [
+As of rust nightly 2020-06-22, Rust nightly cannot find libz.so.1
+This issue is not present in Rust nightly 2020-06-21.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+```
+nix-shell -p rustup
+rustup update nightly
+rustup run nightly rustc
+```
+```
+/home/jade/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/rustc: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
+```
+
+**Expected behavior**
+rustc works
+
+
+**Additional context**
+This also happens with rust nightly from https://github.com/mozilla/nixpkgs-mozilla
+
+
+**Notify maintainers**
+@Mic92
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.46, NixOS, 20.03.2262.2b417708c28 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2262.2b417708c28, nixpkgs-unstable-20.09pre221694.342eaba9ebb"`
+ - channels(jade): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91314
