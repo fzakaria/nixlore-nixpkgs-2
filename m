@@ -1,34 +1,33 @@
-From: "Victor Nawothnig" <Victor.Nawothnig@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Support virtio_scsi devices on nixos-generate-config
-Date: Mon, 22 Jun 2020 19:46:06 +0000
-Message-ID: <91316.patch.0e714915b6d4@nixpkgs.nixlore.dev>
-In-Reply-To: <91316@nixpkgs.nixlore.dev>
-References: <91316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.mido: init at 1.2.9
+Date: Mon, 22 Jun 2020 20:18:10 +0000
+Message-ID: <91317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91316/commits/0e714915b6d4e77ca750fd03ad947d86a6014386
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91317
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nixos-generate-config.pl | 5 +++++
- 1 file changed, 5 insertions(+)
+##### Motivation for this change
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 422c405054d5..943156b98bf5 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -183,6 +183,11 @@ sub pciCheck {
-         push @imports, "(modulesPath + \"/hardware/network/broadcom-43xx.nix\")";
-     }
- 
-+    # In case this is a virtio scsi device, we need to explicitly make this available.
-+    if ($vendor eq "0x1af4" && $device eq "0x1004") {
-+        push @initrdAvailableKernelModules, "virtio_scsi";
-+    }
-+
-     # Can't rely on $module here, since the module may not be loaded
-     # due to missing firmware.  Ideally we would check modules.pcimap
-     # here.
+I got a request for packaging the mido from @piegamesde.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91317
+base-commit: 6ed1d55850b4361350a3b8ccb4fec7d818b1741c
