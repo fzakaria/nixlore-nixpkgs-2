@@ -1,19 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/hostapd: Disable insecure TKIP, enable 802.11n/ac, usability
-Date: Mon, 22 Jun 2020 10:40:13 +0000
-Message-ID: <91188.c647435753@nixpkgs.nixlore.dev>
-In-Reply-To: <91188@nixpkgs.nixlore.dev>
-References: <91188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Mon, 22 Jun 2020 10:42:16 +0000
+Message-ID: <91279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91188#issuecomment-647435753
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gloaming if you feel confident that you write a `settings` option that covers every possibility in `hostapd.conf` then you can simply remove the `extraConfig` option with `mkRemovedOptionModule`. If you aren't confident that your `settings` can cover every edge case (yet) then taking the approach of keeping `extraConfig` around for a release, marking it as deprecated, will allow using to report any configuration they can't produce with `settings` but could with `extraConfig`.
+###### Motivation for this change
+Add haskell-language-server to nixpkgs
+https://github.com/haskell/haskell-language-server
 
-See https://github.com/NixOS/nixpkgs/pull/73872 for a nice example of deprecating. At this point @filalex77 might consider making a simple PR removing the `services.hardware.bluetooth.extraConfig` as their original change was over a release ago and I haven't heard any reported issues over it.
+###### Things done (after WIP)
 
-To directly answer your question, though, the above mentioned RFC is currently the main discussion point around introducing `settings` options and will eventually introduce official process/documentation in the NixOS manual.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91279
+base-commit: 9b0a1bfcdd9fa089cc1a0fd60649e8a38a774bea
