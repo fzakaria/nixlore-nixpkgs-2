@@ -1,34 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetry: fix build and update from 1.0.5 -> 1.0.9
-Date: Mon, 22 Jun 2020 04:59:04 +0000
-Message-ID: <91222.r434603638@nixpkgs.nixlore.dev>
-In-Reply-To: <91222@nixpkgs.nixlore.dev>
-References: <91222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seeks: remove, upstream unmaintained
+Date: Mon, 22 Jun 2020 05:01:45 +0000
+Message-ID: <91256.rc443317956@nixpkgs.nixlore.dev>
+In-Reply-To: <91256.patch.2e0542ebacb2@nixpkgs.nixlore.dev>
+References: <91256@nixpkgs.nixlore.dev> <91256.patch.2e0542ebacb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91222#pullrequestreview-434603638
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91256#discussion_r443317956
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -713,7 +713,6 @@
+>    ./services/networking/rxe.nix
+>    ./services/networking/sabnzbd.nix
+>    ./services/networking/searx.nix
+> -  ./services/networking/seeks.nix
 
-LGTM
-
-Result of nixpkgs-review pr 91222 [1](https://github.com/Mic92/nixpkgs-review)  13 packages built:
-- cmake-language-server
-- python37Packages.aria2p
-- python37Packages.cleo
-- python37Packages.clikit
-- python37Packages.crashtest
-- python37Packages.poetry
-- python37Packages.xdg
-- python38Packages.aria2p
-- python38Packages.cleo
-- python38Packages.clikit
-- python38Packages.crashtest
-- python38Packages.poetry
-- python38Packages.xdg
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You need to use `mkRemovedOptionModule` `nixos/modules/rename.nix`
