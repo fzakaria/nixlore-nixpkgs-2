@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoPatchelfHook: add autoPatchelfIgnoreMissing
-Date: Mon, 22 Jun 2020 08:41:36 +0000
-Message-ID: <89718.merged.1592815296@nixpkgs.nixlore.dev>
-In-Reply-To: <89718@nixpkgs.nixlore.dev>
-References: <89718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnd: 0.10.0 -> 0.10.3, enable same features as upstream
+Date: Mon, 22 Jun 2020 11:29:58 +0000
+Message-ID: <89668.c647458504@nixpkgs.nixlore.dev>
+In-Reply-To: <89668@nixpkgs.nixlore.dev>
+References: <89668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89718
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89668#issuecomment-647458504
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c8c09b7dda6061bb11c6f893c0be04db83461765.
+@nixbitcoin sure, can bump it to 0.10.2 when it's released, in a couple of days probably.
