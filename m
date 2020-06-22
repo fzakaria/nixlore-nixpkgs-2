@@ -1,15 +1,16 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] root5: fix CVE-2017-1000203
-Date: Mon, 22 Jun 2020 20:37:25 +0000
-Message-ID: <91053.merged.1592858245@nixpkgs.nixlore.dev>
-In-Reply-To: <91053@nixpkgs.nixlore.dev>
-References: <91053@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: swftools-0.9.2: 17 advisories [8.8]
+Date: Mon, 22 Jun 2020 21:42:34 +0000
+Message-ID: <90991.c647784198@nixpkgs.nixlore.dev>
+In-Reply-To: <90991@nixpkgs.nixlore.dev>
+References: <90991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91053
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90991#issuecomment-647784198
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 0e22213ac35771094672721d2da03c4e49039875.
+Actually, I cannot *just* remove `swftools` as it is a dependency of `infoqscraper` ([nixpkgs ref](https://github.com/NixOS/nixpkgs/blob/01d4e2fe332420684803170597d1b88e9f826303/pkgs/development/python-modules/infoqscraper/default.nix#L24), [upstream ref](https://github.com/cykl/infoqscraper/wiki/Setting-up)).
+Cc @edwtjo .
