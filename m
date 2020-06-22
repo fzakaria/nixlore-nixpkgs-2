@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] systemd: apply patch for CVE-2020-13776
-Date: Mon, 22 Jun 2020 10:54:20 +0000
-Message-ID: <91048.c647442320@nixpkgs.nixlore.dev>
-In-Reply-To: <91048@nixpkgs.nixlore.dev>
-References: <91048@nixpkgs.nixlore.dev>
+Subject: Re: redis warns about transparent huge pages support in kernel
+Date: Mon, 22 Jun 2020 11:05:28 +0000
+Message-ID: <90602.c647447307@nixpkgs.nixlore.dev>
+In-Reply-To: <90602@nixpkgs.nixlore.dev>
+References: <90602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91048#issuecomment-647442320
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90602#issuecomment-647447307
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixos-release-managers, @vcunat, can you take care of piping this through the staging process?
+Strange... when I add `vmOverCommit = true;` to the test I don't see the warning :thinking:
