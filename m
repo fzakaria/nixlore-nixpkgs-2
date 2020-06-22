@@ -1,30 +1,35 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config generates incorrect config for Synology VMs
-Date: Mon, 22 Jun 2020 18:23:13 +0000
-Message-ID: <91300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.diceware: expose as library
+Date: Mon, 22 Jun 2020 18:28:30 +0000
+Message-ID: <91301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91300
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91301
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixos-generate-config on a Synology powered VM incurs two bugs:
+##### Motivation for this change
 
-~~1) If a SCSI device is used (as it is the default) in Synology, the script fails to detect virtio_scsi as being required. This leads to udev being stuck during boot, waiting for the devices to appear.~~
+The diceware package can also be used as a library from within python, so let's make this happen!
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/91316
+###### Things done
 
-2) It incorrectly sets `virtualisation.hypervGuest.enable = true;`, which adds kernel modules that are not loadable outside a hypervGuest. It should set `services.qemuGuest.enable = true;` instead. This leads to kernel error messages due to unloadable kernel modules, and not loading the right guest tools.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-At least 2) is due to systemd-detect-virt incorrectly detecting "microsoft". That's a bug that needs to be fixed upstream, either we should document it somewhere or try to detect it in nixos-generate-config ourselves. 
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Get a Synology Disk Station
-2. Setup VM using default SCSI devices
-3. Follow nixos installation instructions.
+cc @scaredmushroom
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91300
+GitHub: https://github.com/NixOS/nixpkgs/pull/91301
+base-commit: ab3870259455e92663f72c6a8ca0f23368675634
