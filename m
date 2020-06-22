@@ -1,49 +1,95 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.tempora: fix tests
-Date: Mon, 22 Jun 2020 22:51:12 +0000
-Message-ID: <91322.patch.1b3cfd0ec84f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.cheroot: fix tests, cleanup expr
+Date: Mon, 22 Jun 2020 22:51:13 +0000
+Message-ID: <91322.patch.d0a87e749cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <91322@nixpkgs.nixlore.dev>
 References: <91322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91322/commits/1b3cfd0ec84fc1c8db1af6f33988db5255c01981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91322/commits/d0a87e749cfa3d8d274dff42320c5c8787badbed
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tempora/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/cheroot/default.nix        | 53 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index d1f40f349f4f..9b54953d28ce 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -1,5 +1,6 @@
- { lib, buildPythonPackage, fetchPypi
- , setuptools_scm, pytest, freezegun, backports_unittest-mock
-+, pytest-black, pytestcov, pytest-flake8
- , six, pytz, jaraco_functools }:
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+index 269e59b9c184..1ea6b87fa00a 100644
+--- a/pkgs/development/python-modules/cheroot/default.nix
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -1,10 +1,19 @@
+-{ stdenv, fetchPypi, buildPythonPackage, pythonAtLeast, isPy3k
+-, more-itertools, six, setuptools_scm, setuptools-scm-git-archive
+-, pytest, pytestcov, portend, pytest-testmon, pytest-mock
+-, backports_unittest-mock, pyopenssl, requests, trustme, requests-unixsocket
+-, backports_functools_lru_cache }:
+-
+-let inherit (stdenv) lib; in
++{ lib, stdenv, fetchPypi, buildPythonPackage, isPy3k
++, jaraco_text
++, more-itertools
++, portend
++, pyopenssl
++, pytestCheckHook
++, pytestcov
++, pytest-mock
++, pytest-testmon
++, requests
++, requests-unixsocket
++, setuptools_scm
++, setuptools-scm-git-archive
++, six
++, trustme
++}:
  
  buildPythonPackage rec {
-@@ -11,15 +12,15 @@ buildPythonPackage rec {
-     sha256 = "e370d822cf48f5356aab0734ea45807250f5120e291c76712a1d766b49ae34f8";
-   };
+   pname = "cheroot";
+@@ -19,21 +28,39 @@ buildPythonPackage rec {
  
--  buildInputs = [ setuptools_scm ];
-+  nativeBuildInputs = [ setuptools_scm ];
+   nativeBuildInputs = [ setuptools_scm setuptools-scm-git-archive ];
  
-   propagatedBuildInputs = [ six pytz jaraco_functools ];
+-  propagatedBuildInputs = [ more-itertools six backports_functools_lru_cache ];
++  propagatedBuildInputs = [ more-itertools six ];
  
--  checkInputs = [ pytest freezegun backports_unittest-mock ];
-+  checkInputs = [ pytest pytest-flake8 pytest-black pytestcov freezegun backports_unittest-mock ];
+-  checkInputs = [ pytest pytestcov portend backports_unittest-mock pytest-mock pytest-testmon pyopenssl requests trustme requests-unixsocket ];
++  checkInputs = [
++    jaraco_text
++    portend
++    pyopenssl
++    pytestCheckHook
++    pytestcov
++    pytest-mock
++    pytest-testmon
++    requests
++    requests-unixsocket
++    trustme
++  ];
  
-+  # missing pytest-freezegun package
-   checkPhase = ''
--    substituteInPlace pytest.ini --replace "--flake8" ""
--    pytest
-+    pytest -k 'not get_nearest_year_for_day'
+   # Disable doctest plugin because times out
+   # Disable xdist (-n arg) because it's incompatible with testmon
+   # Deselect test_bind_addr_unix on darwin because times out
+   # Deselect test_http_over_https_error on darwin because builtin cert fails
+   # Disable warnings-as-errors because of deprecation warnings from socks on python 3.7
+-  checkPhase = ''
+-    substituteInPlace pytest.ini --replace "--doctest-modules" "" --replace "-n auto" ""
+-    ${lib.optionalString (pythonAtLeast "3.7") "sed -i '/warnings/,+2d' pytest.ini"}
+-    pytest -k 'not tls' ${lib.optionalString stdenv.isDarwin "--deselect=cheroot/test/test_ssl.py::test_http_over_https_error --deselect=cheroot/test/test_server.py::test_bind_addr_unix"}
++  # adds many other pytest utilities which aren't necessary like linting
++  preCheck = ''
++    rm pytest.ini
    '';
  
-   meta = with lib; {
++  disabledTests= [
++    "tls" # touches network
++    "peercreds_unix_sock" # test urls no longer allowed
++  ] ++ lib.optionals stdenv.isDarwin [
++    "http_over_https_error"
++    "bind_addr_unix"
++  ];
++
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
