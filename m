@@ -1,21 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/hostapd: Disable insecure TKIP, enable 802.11n/ac, usability
-Date: Mon, 22 Jun 2020 10:02:47 +0000
-Message-ID: <91188.c647417366@nixpkgs.nixlore.dev>
-In-Reply-To: <91188@nixpkgs.nixlore.dev>
-References: <91188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 2.1.0 -> 2.2.0
+Date: Mon, 22 Jun 2020 10:04:27 +0000
+Message-ID: <91275.r434780803@nixpkgs.nixlore.dev>
+In-Reply-To: <91275@nixpkgs.nixlore.dev>
+References: <91275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91188#issuecomment-647417366
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91275#pullrequestreview-434780803
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I realise now that there's also the question of whether hostapd will tolerate these settings if the AP hardware doesn't support them. I haven't (yet) tested this.
+Changes requested.
 
-Yep, that is the corner case I'm most worried about here. I currently imagine it checks for the capability and dies. I'd be happy to be proven wrong though.
+Fails for me with the following error:
 
-> If we're going to change the option structure, we should probably also consider the question of whether we should just provide a better interface, e.g. a `phy` option `[a, b, g, n, ac]` and set `hw_mode` depending on `channel`. That way we do not require the user to understand `hostapd.conf`.
+```
+hash mismatch in fixed-output derivation '/nix/store/70364i54rpmylw1rgayrc6ibh27ysp8g-49e71d252f54871a6bc49cb1cba103d385a543b8.patch':
+  wanted: sha256:12dh3mkwvpg57m2hsf7nnnjy4852m38x45p13dcw9i2si8qbczqp
+  got:    sha256:13b2faf50gimj7f17dlx4gmd8ph8ipgihpzfqbvmfjlbf1v95fsj
+cannot build derivation '/nix/store/ganw841lbxzr3wsx4b071a7jw8jhdmda-httpie-2.2.0.drv': 1 dependencies couldn't be built
+[0 built (1 failed), 23 copied (7.0 MiB), 1.4 MiB DL]
+error: build of '/nix/store/ganw841lbxzr3wsx4b071a7jw8jhdmda-httpie-2.2.0.drv' failed
+```
 
-Indeed, thats an important undertaking for getting real hostapd usage under way. It was already started here: https://github.com/NixOS/nixpkgs/pull/49171
+Please note that the hashes from `nix-prefetch-url` are not equivalent to the hashes for `fetchpatch`.
