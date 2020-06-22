@@ -1,35 +1,127 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.diceware: expose as library
-Date: Mon, 22 Jun 2020 18:28:30 +0000
-Message-ID: <91301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.diceware: expose as library
+Date: Mon, 22 Jun 2020 18:28:31 +0000
+Message-ID: <91301.patch.700833bf97dc@nixpkgs.nixlore.dev>
+In-Reply-To: <91301@nixpkgs.nixlore.dev>
+References: <91301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91301/commits/700833bf97dc2f6ff19da2ffb46bf20fe59f7d1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-The diceware package can also be used as a library from within python, so let's make this happen!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @scaredmushroom
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91301
-base-commit: ab3870259455e92663f72c6a8ca0f23368675634
+ .../python-modules/diceware/default.nix       | 33 +++++++++++++++++++
+ pkgs/tools/security/diceware/default.nix      | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 4 files changed, 36 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/python-modules/diceware/default.nix
+ delete mode 100644 pkgs/tools/security/diceware/default.nix
+
+diff --git a/pkgs/development/python-modules/diceware/default.nix b/pkgs/development/python-modules/diceware/default.nix
+new file mode 100644
+index 000000000000..8e35eabfb0d7
+--- /dev/null
++++ b/pkgs/development/python-modules/diceware/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonPackage, fetchPypi
++, pytestrunner
++, setuptools
++, coverage, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "diceware";
++  version = "0.9.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0klb0ysybzlh2wihvir82hgq62v0jjmlcqklwajyms7c0p529yby";
++  };
++
++  nativeBuildInputs = [ pytestrunner ];
++
++  propagatedBuildInputs = [ setuptools ];
++
++  checkInputs = [ coverage pytest ];
++
++  # see https://github.com/ulif/diceware/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733
++  checkPhase = ''
++    py.test -m 'not packaging'
++  '';
++
++  meta = with lib; {
++    description = "Generates passphrases by concatenating words randomly picked from wordlists";
++    homepage = "https://github.com/ulif/diceware";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ asymmetric ];
++  };
++}
+diff --git a/pkgs/tools/security/diceware/default.nix b/pkgs/tools/security/diceware/default.nix
+deleted file mode 100644
+index f32d63cfc10d..000000000000
+--- a/pkgs/tools/security/diceware/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, python3Packages
+-}:
+-
+-with python3Packages;
+-
+-buildPythonApplication rec {
+-  pname = "diceware";
+-  version = "0.9.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0klb0ysybzlh2wihvir82hgq62v0jjmlcqklwajyms7c0p529yby";
+-  };
+-
+-  nativeBuildInputs = [ pytestrunner ];
+-
+-  propagatedBuildInputs = [ setuptools ];
+-
+-  checkInputs = [ coverage pytest ];
+-
+-  # see https://github.com/ulif/diceware/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733
+-  checkPhase = ''
+-    py.test -m 'not packaging'
+-  '';
+-
+-  meta = with lib; {
+-    description = "Generates passphrases by concatenating words randomly picked from wordlists";
+-    homepage = "https://github.com/ulif/diceware";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ asymmetric ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff31fa43dbcc..30c81e06d093 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26779,7 +26779,7 @@ in
+ 
+   simplehttp2server = callPackage ../servers/simplehttp2server { };
+ 
+-  diceware = callPackage ../tools/security/diceware { };
++  diceware = with python3Packages; toPythonApplication diceware;
+ 
+   xml2rfc = with python3Packages; toPythonApplication xml2rfc;
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 95c3fabc059d..56becb6b559d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -645,6 +645,8 @@ in {
+ 
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
+ 
++  diceware = callPackage ../development/python-modules/diceware { };
++
+   dictionaries = callPackage ../development/python-modules/dictionaries { };
+ 
+   diff_cover = callPackage ../development/python-modules/diff_cover { };
