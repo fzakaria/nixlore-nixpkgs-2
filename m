@@ -1,17 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: init at 0.34.4
-Date: Mon, 22 Jun 2020 16:25:04 +0000
-Message-ID: <91287.r435085873@nixpkgs.nixlore.dev>
-In-Reply-To: <91287@nixpkgs.nixlore.dev>
-References: <91287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/onlykey: fix typo
+Date: Mon, 22 Jun 2020 16:28:01 +0000
+Message-ID: <91296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91287#pullrequestreview-435085873
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91296
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Correct an issue which prevents this option being used.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91296
+base-commit: 7587132c0af7eb7fe5380d20a049c965a5d80d29
