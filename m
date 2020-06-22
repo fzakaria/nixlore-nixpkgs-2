@@ -1,40 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 3.10.4 -> 3.10.7
-Date: Mon, 22 Jun 2020 12:48:59 +0000
-Message-ID: <91283.patch.3bdefc880275@nixpkgs.nixlore.dev>
-In-Reply-To: <91283@nixpkgs.nixlore.dev>
-References: <91283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: 2.0.3 -> 2.0.5
+Date: Mon, 22 Jun 2020 13:03:08 +0000
+Message-ID: <91108.r434900379@nixpkgs.nixlore.dev>
+In-Reply-To: <91108@nixpkgs.nixlore.dev>
+References: <91108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91283/commits/3bdefc8802755057c473fa2a64e6d352b1e64bab
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91108#pullrequestreview-434900379
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 2e11f22f517b..72e84620252f 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -10,7 +10,7 @@ let
-     [ qscintilla-qt5 gdal jinja2 numpy psycopg2
-       chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip owslib six ];
- in mkDerivation rec {
--  version = "3.10.4";
-+  version = "3.10.7";
-   pname = "qgis";
-   name = "${pname}-unwrapped-${version}";
- 
-@@ -18,7 +18,7 @@ in mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "0d1rsgjgnnq6jgms5bgppz8lkh4518nf90fk0qvxajdfi9j4jn12";
-+    sha256 = "0z593n5g3zwhlzhs0z7nlpblz6z2rl3y7y3j1wf1rdx76i8p3qgf";
-   };
- 
-   passthru = {
+LGTM
+
+Result of `nixpkgs-review pr 91108` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- micro
+```
+$ results/micro/bin/micro -version
+Version: 2.0.5
+Commit hash: v2.0.5
+Compiled on Unknown
+```
+(I got the full vi treatment: how do I exit this? ;))
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
