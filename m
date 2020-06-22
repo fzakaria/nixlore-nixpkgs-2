@@ -1,15 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.0.0 -> 4.1.0
-Date: Mon, 22 Jun 2020 11:25:48 +0000
-Message-ID: <89898.c647456651@nixpkgs.nixlore.dev>
-In-Reply-To: <89898@nixpkgs.nixlore.dev>
-References: <89898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.libobjc: 1.9 -> 2.0
+Date: Mon, 22 Jun 2020 19:24:44 +0000
+Message-ID: <90017.r435209691@nixpkgs.nixlore.dev>
+In-Reply-To: <90017@nixpkgs.nixlore.dev>
+References: <90017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89898#issuecomment-647456651
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90017#pullrequestreview-435209691
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:shrug:
+Changes requested.
+
+Don't merge until above issues are addressed.
