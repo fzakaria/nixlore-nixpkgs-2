@@ -1,17 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak dsniff by partially reverting a commit to libpcap
-Date: Mon, 22 Jun 2020 01:32:19 +0000
-Message-ID: <91221.r434557263@nixpkgs.nixlore.dev>
-In-Reply-To: <91221@nixpkgs.nixlore.dev>
-References: <91221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: install man pages
+Date: Mon, 22 Jun 2020 01:33:21 +0000
+Message-ID: <91114.merged.1592789601@nixpkgs.nixlore.dev>
+In-Reply-To: <91114@nixpkgs.nixlore.dev>
+References: <91114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91221#pullrequestreview-434557263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91114
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Merged into master as 74c8e34ece8cd995050d70245b5fe06ab736aa3c.
