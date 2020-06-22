@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rust Nightly is missing a library
-Date: Mon, 22 Jun 2020 22:09:58 +0000
-Message-ID: <91314.c647794292@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2020 22:15:48 +0000
+Message-ID: <91314.c647796379@nixpkgs.nixlore.dev>
 In-Reply-To: <91314@nixpkgs.nixlore.dev>
 References: <91314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91314#issuecomment-647794292
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91314#issuecomment-647796379
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is where we add `patchelf`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+I'm working on a patch for this. This is definitely the issue, just need to find the right way to extend the RPATH. I have something replacing it with a path containing zlib, but that overwrites the existing `$ORIGIN/../lib`, which breaks it. I would like to verify what is setting `$ORIGIN/../lib` there but hardcoding it should provide an early fix
