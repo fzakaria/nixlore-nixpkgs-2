@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
-Date: Tue, 23 Jun 2020 19:24:59 +0000
-Message-ID: <91347.c648370007@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2020 19:35:23 +0000
+Message-ID: <91347.c648375022@nixpkgs.nixlore.dev>
 In-Reply-To: <91347@nixpkgs.nixlore.dev>
 References: <91347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648370007
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648375022
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I don't quite understand is why CC_FOR_TARGET is set for a non-cross compile build?
+Please see https://github.com/NixOS/nixpkgs/issues/56348 for the unexpected behavior it causes. It should be using clang/gcc from the PATH by default.
+
+CC_FOR_TARGET is not set for a non-cross compile build, which means it uses CC to set the default C compiler. This means it sets the default C compiler to the one used during build, which is unexpected. This is what CC_FOR_TARGET is for.
