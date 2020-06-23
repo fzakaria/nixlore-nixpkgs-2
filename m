@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 3.10.4 -> 3.10.7
-Date: Tue, 23 Jun 2020 18:47:15 +0000
-Message-ID: <91283.merged.1592938035@nixpkgs.nixlore.dev>
-In-Reply-To: <91283@nixpkgs.nixlore.dev>
-References: <91283@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build environment with texlive.scheme-infraonly
+Date: Tue, 23 Jun 2020 18:58:15 +0000
+Message-ID: <91263.closed.1592938695@nixpkgs.nixlore.dev>
+In-Reply-To: <91263@nixpkgs.nixlore.dev>
+References: <91263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91283
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91263
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad2f8ca27de4f14269c033cca0be75601c523d5c.
+Closed.
