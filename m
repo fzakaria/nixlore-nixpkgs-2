@@ -1,71 +1,161 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "aciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] firefox-bin: remove GConf dependency
-Date: Tue, 23 Jun 2020 15:50:58 +0000
-Message-ID: <91366.patch.4f801b587ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] Experimenting
+Date: Tue, 23 Jun 2020 15:50:59 +0000
+Message-ID: <91366.patch.024729f27c50@nixpkgs.nixlore.dev>
 In-Reply-To: <91366@nixpkgs.nixlore.dev>
 References: <91366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366/commits/4f801b587ca221406382ce8ec4a7b43608be48cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366/commits/024729f27c50dd88bfe3619da7360999a7e0bdc2
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is only optionally dlopened by crash reporter to try to get system proxy settings
-but no system stores proxy in GConf these days so it is completely useless.
+First working commit
 
-https://github.com/mozilla/gecko-dev/blob/97c590ed5532a7b382b5b8500c109de8f1d831e3/toolkit/crashreporter/client/crashreporter_gtk_common.cpp#L121-L122
+Ops, was forgotting the module list
+
+Proof of concept, not working, code provided only to ask for help
+
+last
 ---
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 --
- pkgs/top-level/all-packages.nix                               | 3 ---
- 2 files changed, 5 deletions(-)
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/misc/navidrome.nix | 116 ++++++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+ create mode 100644 nixos/modules/services/misc/navidrome.nix
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 6cf778c56a98..cb442f673598 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -8,7 +8,6 @@
- , dbus
- , fontconfig
- , freetype
--, gconf
- , gdk-pixbuf
- , glib
- , glibc
-@@ -101,7 +100,6 @@ stdenv.mkDerivation {
-       dbus
-       fontconfig
-       freetype
--      gconf
-       gdk-pixbuf
-       glib
-       glibc
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4710e6452a9a..d122dce62820 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19793,7 +19793,6 @@ in
-   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
-     channel = "release";
-     generated = import ../applications/networking/browsers/firefox-bin/release_sources.nix;
--    gconf = pkgs.gnome2.GConf;
-   };
- 
-   firefox-bin = wrapFirefox firefox-bin-unwrapped {
-@@ -19805,7 +19804,6 @@ in
-   firefox-beta-bin-unwrapped = firefox-bin-unwrapped.override {
-     channel = "beta";
-     generated = import ../applications/networking/browsers/firefox-bin/beta_sources.nix;
--    gconf = pkgs.gnome2.GConf;
-   };
- 
-   firefox-beta-bin = res.wrapFirefox firefox-beta-bin-unwrapped {
-@@ -19817,7 +19815,6 @@ in
-   firefox-devedition-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
-     channel = "devedition";
-     generated = import ../applications/networking/browsers/firefox-bin/devedition_sources.nix;
--    gconf = pkgs.gnome2.GConf;
-   };
- 
-   firefox-devedition-bin = res.wrapFirefox firefox-devedition-bin-unwrapped {
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0dba92f60c7e..da5e3e4a662d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -472,6 +472,7 @@
+   ./services/misc/mesos-slave.nix
+   ./services/misc/metabase.nix
+   ./services/misc/mwlib.nix
++  ./services/misc/navidrome.nix
+   ./services/misc/nix-daemon.nix
+   ./services/misc/nix-gc.nix
+   ./services/misc/nix-optimise.nix
+diff --git a/nixos/modules/services/misc/navidrome.nix b/nixos/modules/services/misc/navidrome.nix
+new file mode 100644
+index 000000000000..8d1e6019ebdf
+--- /dev/null
++++ b/nixos/modules/services/misc/navidrome.nix
+@@ -0,0 +1,116 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.navidrome;
++  configFile = "/etc/navidrome/settings.json";
++  dataFolder = "/var/lib/navidrome";
++in {
++  options = {
++
++    services.navidrome = {
++      enable = mkEnableOption "Enable Navidrome music server and streamer";
++
++      settings = lib.mkOption {
++        type = types.attrs;
++        default = {};
++        example = {
++          LogLevel = "INFO";
++          BaseURL = "/music";
++          ScanInterval = "10s";
++          TranscodingCacheSize = "15MB";
++          MusicFolder = "/Media/Music";
++        };
++        description = ''
++        Configuration for Navidrome, see <link xlink:href="https://www.navidrome.org/docs/usage/configuration-options/"/> for supported values.
++      '';
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "navidrome";
++        description = "User account under which Navidrome runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "navidrome";
++        description = "Group account under which Navidrome runs.";
++      };
++
++      musicFolderPermissions = mkOption {
++        type = types.str;
++        default = "775";
++        description = ''
++        The permissions to set for the music folder.
++        They will be applied on every service start.
++        '';
++      };
++
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    systemd.tmpfiles.rules = [
++      "d '${cfg.settings.MusicFolder}' '${cfg.musicFolderPermissions}' '${cfg.user}' '${cfg.group}' - -"
++    ];
++
++    environment.etc."navidrome/settings.json".text = builtins.toJSON (cfg.settings // {
++      # These settings are always overwritten by NixOS i.e. they are not settable
++      DataFolder = dataFolder;
++      ConfigFile = configFile;
++    } // (if (attrsets.hasAttrByPath ["Port"] cfg.settings)
++          then {Port = builtins.toString cfg.settings.Port;}
++          else {})); 
++    
++    systemd.services.navidrome = {
++      description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
++      after = [ "remote-fs.target" "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      environment = {
++        ND_CONFIGFILE = configFile;
++      };
++      serviceConfig = {
++        ExecStart = "${pkgs.navidrome}/bin/navidrome";
++        WorkingDirectory = dataFolder;
++        TimeoutStopSec = "20";
++        KillMode = "process";
++        Restart = "on-failure";
++        User = cfg.user;
++        Group = cfg.group;
++        DevicePolicy = "closed";
++        NoNewPrivileges= " yes";
++        PrivateTmp = "yes";
++        PrivateUsers = "yes";
++        ProtectControlGroups = "yes";
++        ProtectKernelModules = "yes";
++        ProtectKernelTunables = "yes";
++        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
++        RestrictNamespaces = "yes";
++        RestrictRealtime = "yes";
++        SystemCallFilter = "~@clock @debug @module @mount @obsolete @privileged @reboot @setuid @swap";
++        ReadWritePaths = dataFolder;
++      };
++    };
++
++    users.users = optionalAttrs (cfg.user == "navidrome") ({
++      navidrome = {
++        description = "Navidrome service user";
++        name = cfg.user;
++        group = cfg.group;
++        home = dataFolder;
++        createHome = true;
++        isSystemUser = true;
++      };
++    });
++
++    users.groups = optionalAttrs (cfg.group == "navidrome") ({
++      navidrome = {
++        name = "navidrome";
++      };
++    });
++    
++  };
++}
