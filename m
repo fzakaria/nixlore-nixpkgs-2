@@ -1,31 +1,37 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] sourcehut: update-6
-Date: Tue, 23 Jun 2020 01:15:19 +0000
-Message-ID: <91324@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] srht: 0.59.13 -> 0.64.0
+Date: Tue, 23 Jun 2020 01:15:20 +0000
+Message-ID: <91324.patch.e414da67fc1d@nixpkgs.nixlore.dev>
+In-Reply-To: <91324@nixpkgs.nixlore.dev>
+References: <91324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91324/commits/e414da67fc1d5f2caa59fe62e990007c36ddcd9f
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91324
-base-commit: 486c97472e00f1c1b0827a0c890080b5b219fa68
+ pkgs/applications/version-management/sourcehut/core.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+index 0023eb407b3a..a95d7a19e045 100644
+--- a/pkgs/applications/version-management/sourcehut/core.nix
++++ b/pkgs/applications/version-management/sourcehut/core.nix
+@@ -7,12 +7,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "srht";
+-  version = "0.59.13";
++  version = "0.64.0";
+ 
+   src = fetchgit {
+     url = "https://git.sr.ht/~sircmpwn/core.sr.ht";
+     rev = version;
+-    sha256 = "1rgndpr0w25mxg0d8x54lay82d0p01aygallsgr1lw5zs4r3ldz6";
++    sha256 = "ubCbDh60zg88LXupWAo2EnqhE5jt0F0L9ikTBebusYQ=";
+   };
+ 
+   node_modules = fetchNodeModules {
