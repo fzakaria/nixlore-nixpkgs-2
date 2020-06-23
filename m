@@ -1,17 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokei: 11.2.1 -> 12.0.3
-Date: Tue, 23 Jun 2020 02:36:11 +0000
-Message-ID: <91298.c647870633@nixpkgs.nixlore.dev>
-In-Reply-To: <91298@nixpkgs.nixlore.dev>
-References: <91298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: init at 0.1.1
+Date: Tue, 23 Jun 2020 02:36:57 +0000
+Message-ID: <91323.c647870858@nixpkgs.nixlore.dev>
+In-Reply-To: <91323@nixpkgs.nixlore.dev>
+References: <91323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91298#issuecomment-647870633
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91323#issuecomment-647870858
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the build right now, I also note that `cargo build` is run with a number of env vars set but `cargo test` isn't. That seems like a potential issue.
+> Maybe we should delete it so it has to choose ones from the package – of course the proper solution is [linking against a target obtained by `find_package`](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/) but not sure if you are up for that.
 
-I'm rather surprised the PR didn't centralize the construction of the build command to ensure that `cargo test` is run identically to `cargo build` (modulo `checkType`).
+If you mean by sending digitalocean a PR to improve their CMakelist, probably not at least immediately. It's just too big a detour from my current to-do.
