@@ -1,17 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: add hexa as maintainers
-Date: Tue, 23 Jun 2020 08:44:42 +0000
-Message-ID: <91340.r435569833@nixpkgs.nixlore.dev>
-In-Reply-To: <91340@nixpkgs.nixlore.dev>
-References: <91340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: init at 0.8.0
+Date: Tue, 23 Jun 2020 08:55:02 +0000
+Message-ID: <91342.c648006820@nixpkgs.nixlore.dev>
+In-Reply-To: <91342@nixpkgs.nixlore.dev>
+References: <91342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91340#pullrequestreview-435569833
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91342#issuecomment-648006820
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.tokenizers
