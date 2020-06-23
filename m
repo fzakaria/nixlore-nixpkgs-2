@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
-Date: Tue, 23 Jun 2020 19:59:34 +0000
-Message-ID: <91213.c648386583@nixpkgs.nixlore.dev>
-In-Reply-To: <91213@nixpkgs.nixlore.dev>
-References: <91213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [20.03] Backport linux latest and testing
+Date: Tue, 23 Jun 2020 21:11:52 +0000
+Message-ID: <91226.merged.1592946712@nixpkgs.nixlore.dev>
+In-Reply-To: <91226@nixpkgs.nixlore.dev>
+References: <91226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#issuecomment-648386583
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91226
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->correct, but that changes hopefully in the future
-
-Maybe even faster than expected https://github.com/NixOS/nixpkgs/pull/91353
+Merged into release-20.03 as b154eba40a7bb36cfc61d98d42ddcc771c7ce935.
