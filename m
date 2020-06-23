@@ -1,15 +1,15 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: require vendorSha256 to be set in packages
-Date: Tue, 23 Jun 2020 01:07:22 +0000
-Message-ID: <89454.c647846136@nixpkgs.nixlore.dev>
-In-Reply-To: <89454@nixpkgs.nixlore.dev>
-References: <89454@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs has (SRI?) hashes that the Nix version in use on travis-ci (2.0.4) can't handle
+Date: Tue, 23 Jun 2020 19:14:49 +0000
+Message-ID: <89275.c648365114@nixpkgs.nixlore.dev>
+In-Reply-To: <89275@nixpkgs.nixlore.dev>
+References: <89275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89454#issuecomment-647846136
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89275#issuecomment-648365114
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing the manual is only built from stable?
+Just in case anyone who lands here or subscribed needs to know: Nix support is working on Travis again, and the default version is updated to 2.3.6, as of about an hour ago.
