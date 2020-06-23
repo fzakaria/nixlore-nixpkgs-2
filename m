@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] hackagePackages.hnix: Disable completion to fix build
-Date: Tue, 23 Jun 2020 00:58:48 +0000
-Message-ID: <91251.merged.1592873928@nixpkgs.nixlore.dev>
-In-Reply-To: <91251@nixpkgs.nixlore.dev>
-References: <91251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: fix backward multiple outputs conditional
+Date: Tue, 23 Jun 2020 01:00:41 +0000
+Message-ID: <91277.c647844134@nixpkgs.nixlore.dev>
+In-Reply-To: <91277@nixpkgs.nixlore.dev>
+References: <91277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91251
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91277#issuecomment-647844134
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as a0fe5228eb57a4d02708f0670dd116976fdd026a.
+Wow! Yeah let's give this a shot.
