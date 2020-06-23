@@ -1,15 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: enable build on darwin
-Date: Tue, 23 Jun 2020 20:11:52 +0000
-Message-ID: <90463.merged.1592943112@nixpkgs.nixlore.dev>
-In-Reply-To: <90463@nixpkgs.nixlore.dev>
-References: <90463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
+Date: Tue, 23 Jun 2020 20:25:58 +0000
+Message-ID: <90115.c648398845@nixpkgs.nixlore.dev>
+In-Reply-To: <90115@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90463
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#issuecomment-648398845
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70084e80a0c3db7ad95d1f978efe73af44fc3cbb.
+@asbachb you still need to push it ;)
+Could you prepare a PR for nixos-mailserver as well?
