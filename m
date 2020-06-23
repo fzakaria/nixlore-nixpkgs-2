@@ -1,31 +1,67 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bschaffl: init at 0.3
-Date: Tue, 23 Jun 2020 08:36:28 +0000
-Message-ID: <91341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bschaffl: init at 0.2
+Date: Tue, 23 Jun 2020 08:36:29 +0000
+Message-ID: <91341.patch.9abeba213c18@nixpkgs.nixlore.dev>
+In-Reply-To: <91341@nixpkgs.nixlore.dev>
+References: <91341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91341/commits/9abeba213c18466cf1d2e88e122491461564b579
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91341
-base-commit: e087c629a4f8f7c2f4ece449a0e6e9a99577088b
+ pkgs/applications/audio/bschaffl/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/audio/bschaffl/default.nix
+
+diff --git a/pkgs/applications/audio/bschaffl/default.nix b/pkgs/applications/audio/bschaffl/default.nix
+new file mode 100644
+index 000000000000..b70ad3b55ec8
+--- /dev/null
++++ b/pkgs/applications/audio/bschaffl/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, xorg, cairo, lv2, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "BSchaffl";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "sjaehn";
++    repo = pname;
++    rev = version;
++    sha256 = "1q6x9aml6dbbxddh06d5xvzbdvkcz7dkwv14a81rc91niwl0c07r";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    xorg.libX11 cairo lv2
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/sjaehn/BSchaffl";
++    description = "Pattern-controlled MIDI amp & time stretch (experimental)";
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a9abfc0c7cc..baade1a1a6c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19416,6 +19416,8 @@ in
+ 
+   bjumblr = callPackage ../applications/audio/bjumblr { };
+ 
++  bschaffl = callPackage ../applications/audio/bschaffl { };
++
+   bsequencer = callPackage ../applications/audio/bsequencer { };
+ 
+   bslizr = callPackage ../applications/audio/bslizr { };
