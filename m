@@ -1,20 +1,15 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 4.7.0 -> 4.8.0
-Date: Mon, 22 Jun 2020 22:56:14 +0000
-Message-ID: <91274.r435328674@nixpkgs.nixlore.dev>
-In-Reply-To: <91274@nixpkgs.nixlore.dev>
-References: <91274@nixpkgs.nixlore.dev>
+Subject: Re: CherryPy fails to build
+Date: Tue, 23 Jun 2020 00:17:56 +0000
+Message-ID: <91220.c647832855@nixpkgs.nixlore.dev>
+In-Reply-To: <91220@nixpkgs.nixlore.dev>
+References: <91220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91274#pullrequestreview-435328674
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91220#issuecomment-647832855
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and executed successfully on NixOS.
-LGTM
-
-Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
+Main issue is that the "http" base library no longer allows control characters in the url. I just disabled the tests in my PR, but upstream should probably change/remove the tests to react to the base libraries changing behavior.
