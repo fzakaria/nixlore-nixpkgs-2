@@ -1,84 +1,33 @@
-From: "Henri Menke" <henrimenke@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shadowsocks service: support plugins
-Date: Tue, 23 Jun 2020 22:43:49 +0000
-Message-ID: <91382.patch.071e1039be10@nixpkgs.nixlore.dev>
-In-Reply-To: <91382@nixpkgs.nixlore.dev>
-References: <91382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.stan: Fix build
+Date: Tue, 23 Jun 2020 22:54:33 +0000
+Message-ID: <91383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91382/commits/071e1039be1018f37ca16eebca0c26a1f07c06c0
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91383
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/shadowsocks.nix       | 34 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-index af12db590f00..0b9b55cd600a 100644
---- a/nixos/modules/services/networking/shadowsocks.nix
-+++ b/nixos/modules/services/networking/shadowsocks.nix
-@@ -11,8 +11,13 @@ let
-     method = cfg.encryptionMethod;
-     mode = cfg.mode;
-     user = "nobody";
--    fast_open = true;
--  } // optionalAttrs (cfg.password != null) { password = cfg.password; };
-+    fast_open = cfg.fastOpen;
-+  } // optionalAttrs (cfg.plugin != null) {
-+    plugin = cfg.plugin;
-+    plugin_opts = cfg.pluginOpts;
-+  } // optionalAttrs (cfg.password != null) {
-+    password = cfg.password;
-+  };
- 
-   configFile = pkgs.writeText "shadowsocks.json" (builtins.toJSON opts);
- 
-@@ -74,6 +79,14 @@ in
-         '';
-       };
- 
-+      fastOpen = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          use TCP fast-open
-+        '';
-+      };
-+
-       encryptionMethod = mkOption {
-         type = types.str;
-         default = "chacha20-ietf-poly1305";
-@@ -82,6 +95,21 @@ in
-         '';
-       };
- 
-+      plugin = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          SIP003 plugin for shadowsocks
-+        '';
-+      };
-+
-+      pluginOpts = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = ''
-+          Options for plugin
-+        '';
-+      };
-     };
- 
-   };
-@@ -99,7 +127,7 @@ in
-       description = "shadowsocks-libev Daemon";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.shadowsocks-libev ] ++ optional (cfg.passwordFile != null) pkgs.jq;
-+      path = [ pkgs.shadowsocks-libev cfg.plugin ] ++ optional (cfg.passwordFile != null) pkgs.jq;
-       serviceConfig.PrivateTmp = true;
-       script = ''
-         ${optionalString (cfg.passwordFile != null) ''
+The stan build failure was causing an evaluation error.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91383
+base-commit: aea0a9c7a23a5f118db0827c90af4e1b2a9c82ff
