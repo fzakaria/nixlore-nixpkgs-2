@@ -1,50 +1,31 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] sourcehut.gitsrht: include api module
+Subject: [PATCH 0/1] epubcheck: 4.2.2 -> 4.2.3
 Date: Tue, 23 Jun 2020 01:15:35 +0000
-Message-ID: <91324.patch.686b4e2b0f51@nixpkgs.nixlore.dev>
-In-Reply-To: <91324@nixpkgs.nixlore.dev>
-References: <91324@nixpkgs.nixlore.dev>
+Message-ID: <91325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91324/commits/686b4e2b0f513e4cc0ab4a38231686eb3770b72b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91325
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/sourcehut/git.nix             | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index 281186f50dcb..985edf33be9a 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -41,9 +41,18 @@ let
- 
-     doCheck = false;
-   };
-+
-+  buildAPI = src: buildGoModule {
-+    inherit src version;
-+    pname = "gitsrht-api";
-+
-+    vendorSha256 = "1drrs3wrvhw8lp0877zkbx8gnbxly3fsqynww9vplajkx62z5m3a";
-+
-+    doCheck = false;
-+  };
- in buildPythonPackage rec {
--  inherit version;
-   pname = "gitsrht";
-+  inherit version;
- 
-   src = fetchgit {
-     url = "https://git.sr.ht/~sircmpwn/git.sr.ht";
-@@ -70,6 +79,7 @@ in buildPythonPackage rec {
-     cp ${buildDispatcher "${src}/gitsrht-dispatch"}/bin/gitsrht-dispatch $out/bin/gitsrht-dispatch
-     cp ${buildKeys "${src}/gitsrht-keys"}/bin/gitsrht-keys $out/bin/gitsrht-keys
-     cp ${buildUpdateHook "${src}/gitsrht-update-hook"}/bin/gitsrht-update-hook $out/bin/gitsrht-update-hook
-+    cp ${buildAPI "${src}/api"}/bin/api $out/bin/gitsrht-api
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91325
+base-commit: fd1c513acaecb97e299e331969881e59706709a1
