@@ -1,36 +1,72 @@
-From: "Tristan Ross" <rosscomputerguy@protonmail.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_git: 24.0.0-unstable-2026-11-29 -> 24.0.0-unstable-2026-12-06
-Date: Mon, 14 Dec 2026 01:13:42 +0000
-Message-ID: <602149.patch.e365d7f6849b@nixpkgs.nixlore.dev>
-In-Reply-To: <602149@nixpkgs.nixlore.dev>
-References: <602149@nixpkgs.nixlore.dev>
+Subject: linuxPackages_latest.anbox fails to build (kallsyms_lookup_name)
+Date: Tue, 23 Jun 2020 16:54:29 +0000
+Message-ID: <91367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602149/commits/e365d7f6849b9ec6c15346976509383ebdcf099e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91367
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc000c2d8d18d2f48bffa65fe6022eb790020629)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+```
+builder for '/nix/store/2p2dfib5hhv3na6h063lv8aj0c56g8v2-anbox-modules-2019-11-15-5.7.4.drv' failed with exit code 1; last 10 log lines:
+    CC [M]  /build/source/ashmem/ashmem.o
+    LD [M]  /build/source/ashmem/ashmem_linux.o
+    MODPOST 1 modules
+  ERROR: modpost: "kallsyms_lookup_name" [/build/source/ashmem/ashmem_linux.ko] undefined!
+  make[3]: *** [/nix/store/2j2iisz4aj9wik6iii3d6sbrkx0i9d8x-linux-5.7.4-dev/lib/modules/5.7.4/source/scripts/Makefile.modpost:94: __modpost] Error 1
+  make[2]: *** [/nix/store/2j2iisz4aj9wik6iii3d6sbrkx0i9d8x-linux-5.7.4-dev/lib/modules/5.7.4/source/Makefile:1642: modules] Error 2
+  make[1]: *** [/nix/store/2j2iisz4aj9wik6iii3d6sbrkx0i9d8x-linux-5.7.4-dev/lib/modules/5.7.4/source/Makefile:180: sub-make] Error 2
+  make[1]: Leaving directory '/nix/store/2j2iisz4aj9wik6iii3d6sbrkx0i9d8x-linux-5.7.4-dev/lib/modules/5.7.4/build'
+  make: *** [Makefile:12: all] Error 2
+```
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 095415072e05..54e1c6faacb8 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -29,9 +29,9 @@ let
-     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
-     "23.1.6".officialRelease.sha256 = "sha256-zhZdCo2xbt9G9wKTsLsjDZcdA+zn+fi9ygd0hkNe3Rc=";
-     "24.0.0-git".gitRelease = {
--      rev = "f7fe6f1a86f3ad5e773a22e301b844ac08938c83";
--      rev-version = "24.0.0-unstable-2026-11-29";
--      sha256 = "sha256-wF2fY6PCgLBEQZt4gjGhtvc2X6nQR77TOIPdpgUwDf0=";
-+      rev = "50f5877f083e1a37a3a9f584f6b8ddeb769698c6";
-+      rev-version = "24.0.0-unstable-2026-12-06";
-+      sha256 = "sha256-nFBc0ApEfYWFSjVahuBZns72+cbn5emfhGMp4wO0DOQ=";
-     };
-   }
-   // llvmVersions;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use anbox-modules
+2. Build
+3. Observe failure
+
+**Expected behavior**
+Build success
+
+**Screenshots**
+N/A
+
+**Additional context**
+Relevant issue and workaround: https://github.com/anbox/anbox-modules/issues/49#issuecomment-643728906
+It may suffice to enable the following config options:
+```
+CONFIG_ASHMEM=y
+CONFIG_ANDROID=y
+CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDERFS=y
+CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"
+```
+
+**Notify maintainers**
+@bendlas (last relevant modify)
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.15, NixOS, 20.09.20200622.2eb501d (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200604_f85606c`
+ - channels(root): `""`
+ - channels(bao): `""`
+ - nixpkgs: `/nix/store/bl6was30xc5scvk197hgbbp80igapjkw-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: linuxPackages_latest.anbox
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91367
