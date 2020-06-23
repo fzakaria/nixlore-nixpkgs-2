@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/taskserver: fix gnutls invocation
-Date: Tue, 23 Jun 2020 10:06:01 +0000
-Message-ID: <90718.c648043666@nixpkgs.nixlore.dev>
-In-Reply-To: <90718@nixpkgs.nixlore.dev>
-References: <90718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: add CoreFoundation and Security frameworks for cgo on darwin
+Date: Tue, 23 Jun 2020 10:58:33 +0000
+Message-ID: <90592.c648070866@nixpkgs.nixlore.dev>
+In-Reply-To: <90592@nixpkgs.nixlore.dev>
+References: <90592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90718#issuecomment-648043666
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90592#issuecomment-648070866
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wamserma: Merged, thanks for the fix :-)
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/91347
