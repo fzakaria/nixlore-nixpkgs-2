@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-font: make build reproducible by using `gzip -n`
-Date: Tue, 23 Jun 2020 09:57:49 +0000
-Message-ID: <91224.merged.1592906269@nixpkgs.nixlore.dev>
-In-Reply-To: <91224@nixpkgs.nixlore.dev>
-References: <91224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 4.7.0 -> 4.8.0
+Date: Tue, 23 Jun 2020 10:43:36 +0000
+Message-ID: <91274.c648062634@nixpkgs.nixlore.dev>
+In-Reply-To: <91274@nixpkgs.nixlore.dev>
+References: <91274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91224
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91274#issuecomment-648062634
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8e31f57c76ab6541c11ecb88e4f74a65c82d14.
+@danieldk Thanks for pointing out, I forgot about it! Will address in the next update :)
