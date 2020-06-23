@@ -1,13 +1,13 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sublime-merge: askpass bug fix
-Date: Tue, 23 Jun 2020 15:42:59 +0000
-Message-ID: <90685.rc444323200@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2020 16:04:53 +0000
+Message-ID: <90685.rc444338440@nixpkgs.nixlore.dev>
 In-Reply-To: <90685.rc443127401@nixpkgs.nixlore.dev>
 References: <90685@nixpkgs.nixlore.dev> <90685.rc443127401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90685#discussion_r444323200
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90685#discussion_r444338440
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      rm ssh-askpass-sublime
 > +      echo -e "#!${stdenv.shell}\nexec -a /ssh-askpass-sublime $out/.sublime_merge-wrapped" > ssh-askpass-sublime
 
-Hi @danieldk, thanks for the suggestion. I wasn't aware that makeWrapper had a --argv0 argument, that is useful. The generated ssh-askpass-sublime script is not quite the same as the manually created version as it also causes some other unnecessary command-line arguments to be passed as well due to it adding "$@", but from my testing this doesn't seem to interfere with it working properly so I've updated the branch with this change.
+Awesome, thanks a lot! I was trying to nix-review this PR, but it seems that the hashes incorrect?
+
+```
+hash mismatch in fixed-output derivation '/nix/store/w9n393mak5rgsqzm85j46r0c7rwrcpgy-sublime_merge_build_2011_x64.tar.xz':
+  wanted: sha256:0r5qqappaiicc4srk08az2vx42m7b6a75yn2ji5pv4w4085hlrzp
+  got:    sha256:0hi9glnvkv46hdzp70dglrc3pj9zlrmcfn4bm6r86hiiragibm89
+```
+
+It seems that the same hash is used for the dev and non-dev version?
