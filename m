@@ -1,121 +1,87 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_ocamlPackages.conduit{,-lwt,-lwt-unix}:_1.4.0_?= =?utf-8?q?=E2=86=92_2.2.2?=
-Date: Tue, 23 Jun 2020 11:19:50 +0000
-Message-ID: <91350.patch.ce689d667280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_ocamlPackages.cohttp{,-lwt,-lwt-unix}:_2.1.3_?= =?utf-8?q?=E2=86=92_2.5.1?=
+Date: Tue, 23 Jun 2020 11:19:51 +0000
+Message-ID: <91350.patch.8e368f787ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <91350@nixpkgs.nixlore.dev>
 References: <91350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350/commits/ce689d667280e52ee17381b4ca448e8f8037dd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350/commits/8e368f787ee94861617aa2e562446257403be4da
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/conduit/default.nix         | 22 +++++++++----------
- .../ocaml-modules/conduit/lwt-unix.nix        | 20 ++++++++++-------
- .../development/ocaml-modules/conduit/lwt.nix | 14 ++++++------
- 3 files changed, 30 insertions(+), 26 deletions(-)
+ .../ocaml-modules/cohttp/default.nix          | 20 +++++++++----------
+ .../ocaml-modules/cohttp/lwt-unix.nix         |  2 ++
+ pkgs/development/ocaml-modules/cohttp/lwt.nix |  2 ++
+ 3 files changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
-index 22538b87f6af..7fbeefb39260 100644
---- a/pkgs/development/ocaml-modules/conduit/default.nix
-+++ b/pkgs/development/ocaml-modules/conduit/default.nix
-@@ -1,26 +1,26 @@
--{ stdenv, fetchFromGitHub, buildDunePackage
--, ppx_sexp_conv, sexplib
--, astring, ipaddr, macaddr, uri,
-+{ stdenv, fetchurl, buildDunePackage
-+, ppx_sexp_conv, sexplib, astring, uri, logs
-+, ipaddr, ipaddr-sexp
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+index 22a4e6371a9c..386afe33d7bc 100644
+--- a/pkgs/development/ocaml-modules/cohttp/default.nix
++++ b/pkgs/development/ocaml-modules/cohttp/default.nix
+@@ -1,27 +1,25 @@
+-{ lib, fetchFromGitHub, buildDunePackage
+-, ppx_fields_conv, ppx_sexp_conv
++{ lib, fetchurl, buildDunePackage
++, ppx_fields_conv, ppx_sexp_conv, stdlib-shims
+ , base64, fieldslib, jsonm, re, stringext, uri-sexp
  }:
  
  buildDunePackage rec {
-   pname = "conduit";
--  version = "1.4.0";
-+  version = "2.2.2";
+-  pname = "cohttp";
+-	version = "2.1.3";
++	pname = "cohttp";
++	version = "2.5.1";
  
--  src = fetchFromGitHub {
--    owner = "mirage";
--    repo = "ocaml-conduit";
--    rev = "v${version}";
--    sha256 = "1qzamqcmf9ywz04bkwrv17mz9j6zq2w9h1xmnjvp11pnwrs2xq8l";
-+  minimumOCamlVersion = "4.07";
-+
-+  src = fetchurl {
-+    url = "https://github.com/mirage/ocaml-conduit/releases/download/v2.2.2/conduit-v2.2.2.tbz";
-+    sha256 = "1zb83w2pq9c8xrappfxa6y5q93772f5dj22x78camsm77a2c2z55";
-   };
+-	src = fetchFromGitHub {
+-		owner = "mirage";
+-		repo = "ocaml-cohttp";
+-		rev = "v${version}";
+-		sha256 = "16k4ldmz6ljryhr139adlma130frb5wh13qswkrwc5gxx6d2wh8d";
++	src = fetchurl {
++		url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-v${version}.tbz";
++		sha256 = "0im91mi3nxzqfd7fs5r0zg5gsparfnf5zaz13mpw247hkd3y3396";
+ 	};
  
-   buildInputs = [ ppx_sexp_conv ];
--  propagatedBuildInputs = [ astring ipaddr macaddr sexplib uri ];
-+  propagatedBuildInputs = [ astring ipaddr ipaddr-sexp sexplib uri ];
+ 	buildInputs = [ jsonm ppx_fields_conv ppx_sexp_conv ];
  
-   meta = {
-     description = "Network connection library for TCP and SSL";
-     license = stdenv.lib.licenses.isc;
-     maintainers = with stdenv.lib.maintainers; [ alexfmpe vbgl ];
--    inherit (src.meta) homepage;
-+    homepage = "https://github.com/mirage/ocaml-conduit";
-   };
+-	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp ];
++	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp stdlib-shims ];
+ 
+ 	meta = {
+ 		description = "HTTP(S) library for Lwt, Async and Mirage";
+ 		license = lib.licenses.isc;
+ 		maintainers = [ lib.maintainers.vbgl ];
+-		inherit (src.meta) homepage;
++		homepage = "https://github.com/mirage/ocaml-cohttp";
+ 	};
  }
-diff --git a/pkgs/development/ocaml-modules/conduit/lwt-unix.nix b/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
-index 51fb369e66fe..b3c7e7fa86f9 100644
---- a/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
-+++ b/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
-@@ -1,16 +1,20 @@
--{ stdenv, buildDunePackage, conduit-lwt
--, logs, ppx_sexp_conv, lwt_ssl
-+{ stdenv, buildDunePackage
-+, conduit-lwt, ppx_sexp_conv, ocaml_lwt, uri, ipaddr, ipaddr-sexp
-+, lwt_ssl, tls
- }:
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
+index 588ba6711cb4..3a99ed9536f0 100644
+--- a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
++++ b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
+@@ -11,6 +11,8 @@ buildDunePackage {
+ 	pname = "cohttp-lwt-unix";
+ 	inherit (cohttp-lwt) version src meta;
  
--if !stdenv.lib.versionAtLeast conduit-lwt.version "1.0"
--then conduit-lwt
--else
--
- buildDunePackage {
- 	pname = "conduit-lwt-unix";
--	inherit (conduit-lwt) version src meta;
-+	inherit (conduit-lwt) version src minimumOCamlVersion;
-+
 +	useDune2 = true;
- 
- 	buildInputs = [ ppx_sexp_conv ];
- 
--	propagatedBuildInputs = [ conduit-lwt logs lwt_ssl ];
-+	propagatedBuildInputs =
-+		[ conduit-lwt ocaml_lwt uri ipaddr ipaddr-sexp tls lwt_ssl ];
 +
-+	meta = conduit-lwt.meta // {
-+		description = "A network connection establishment library for Lwt_unix";
-+	};
- }
-diff --git a/pkgs/development/ocaml-modules/conduit/lwt.nix b/pkgs/development/ocaml-modules/conduit/lwt.nix
-index 2eb225d88b6e..9bcd98e06a49 100644
---- a/pkgs/development/ocaml-modules/conduit/lwt.nix
-+++ b/pkgs/development/ocaml-modules/conduit/lwt.nix
-@@ -1,14 +1,14 @@
--{ stdenv, buildDunePackage, ppx_sexp_conv, conduit, ocaml_lwt }:
--
--if !stdenv.lib.versionAtLeast conduit.version "1.0"
--then conduit
--else
-+{ stdenv, buildDunePackage, ppx_sexp_conv, conduit, ocaml_lwt, sexplib }:
+ 	buildInputs = [ cmdliner ppx_sexp_conv ];
+ 
+ 	propagatedBuildInputs = [ cohttp-lwt conduit-lwt-unix fmt magic-mime ];
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+index 748b970477ee..1f261be62022 100644
+--- a/pkgs/development/ocaml-modules/cohttp/lwt.nix
++++ b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+@@ -2,6 +2,8 @@
+ 
+ if !stdenv.lib.versionAtLeast cohttp.version "0.99"
+ then cohttp
++else if !stdenv.lib.versionAtLeast ppx_sexp_conv.version "0.13"
++then throw "cohttp-lwt is not available for ppx_sexp_conv version ${ppx_sexp_conv.version}"
+ else
  
  buildDunePackage {
- 	pname = "conduit-lwt";
--	inherit (conduit) version src meta;
-+	inherit (conduit) version src minimumOCamlVersion;
- 
- 	buildInputs = [ ppx_sexp_conv ];
- 
--	propagatedBuildInputs = [ conduit ocaml_lwt ];
-+	propagatedBuildInputs = [ conduit ocaml_lwt sexplib ];
-+
-+	meta = conduit.meta // {
-+		description = "A network connection establishment library for Lwt";
-+	};
- }
