@@ -1,32 +1,31 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ZFS: Set IFS=$'\t' for the read command in stage 2 load-key
-Date: Tue, 23 Jun 2020 10:30:33 +0000
-Message-ID: <91344.patch.e2f1594695c3@nixpkgs.nixlore.dev>
-In-Reply-To: <91344@nixpkgs.nixlore.dev>
-References: <91344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k4dirstat: init at 3.2.1
+Date: Tue, 23 Jun 2020 10:34:44 +0000
+Message-ID: <91345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91344/commits/e2f1594695c3795c09f40ed7556af2bbc49b8fdc
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91345
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Graham Christensen <graham@grahamc.com>
----
- nixos/modules/tasks/filesystems/zfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 0d2f624a4559..cb8947fd9865 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -520,7 +520,7 @@ in
-               poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
-               if poolImported "${pool}"; then
-                 ${optionalString cfgZfs.requestEncryptionCredentials ''
--                  ${packages.zfsUser}/sbin/zfs list -rHo name,keylocation ${pool} | while read ds kl; do
-+                  ${packages.zfsUser}/sbin/zfs list -rHo name,keylocation ${pool} | while IFS=$'\t' read ds kl; do
-                     (case "$kl" in
-                       none )
-                         ;;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91345
+base-commit: c00bf081d9e7003d2a9a878aa96bdbab8c9b21b6
