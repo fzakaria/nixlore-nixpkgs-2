@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epubcheck: 4.2.2 -> 4.2.3
-Date: Tue, 23 Jun 2020 12:12:18 +0000
-Message-ID: <91325.merged.1592914338@nixpkgs.nixlore.dev>
-In-Reply-To: <91325@nixpkgs.nixlore.dev>
-References: <91325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.{ipaddr,macaddr}:_3.1.0_=E2=86=92?= =?utf-8?q?_5.0.0_and_update_all_affected_packages_(tuntap,_conduit,_cohtt?= =?utf-8?q?p,_=E2=80=A6)?=
+Date: Tue, 23 Jun 2020 12:13:31 +0000
+Message-ID: <91350.c648106068@nixpkgs.nixlore.dev>
+In-Reply-To: <91350@nixpkgs.nixlore.dev>
+References: <91350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91325
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350#issuecomment-648106068
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d18c4549479d276b8cd6871764105f23c8963b57.
+`cohttp-lwt-unix` now requires dune 2 to build, unfortunately now every package which (indirectly?!) depends on that package willl also require dune 2. I tried to fix every instance of that, lmk if I missed one.
