@@ -1,36 +1,31 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epubcheck: 4.2.2 -> 4.2.3
-Date: Tue, 23 Jun 2020 01:15:36 +0000
-Message-ID: <91325.patch.c61b5aa9682c@nixpkgs.nixlore.dev>
-In-Reply-To: <91325@nixpkgs.nixlore.dev>
-References: <91325@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] sourcehut.buildsrht: check buildGoModule
+Date: Tue, 23 Jun 2020 01:15:37 +0000
+Message-ID: <91324.patch.8788531f7003@nixpkgs.nixlore.dev>
+In-Reply-To: <91324@nixpkgs.nixlore.dev>
+References: <91324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91325/commits/c61b5aa9682ca929cce776cbe1685a8ccce45dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91324/commits/8788531f7003d7455bf86f48fac2c603c5307f1a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/epubcheck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/builds.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/tools/text/epubcheck/default.nix b/pkgs/tools/text/epubcheck/default.nix
-index 914fe0067355..fe8330e9eb47 100644
---- a/pkgs/tools/text/epubcheck/default.nix
-+++ b/pkgs/tools/text/epubcheck/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
+index 29fcbc5100de..76103eba8af5 100644
+--- a/pkgs/applications/version-management/sourcehut/builds.nix
++++ b/pkgs/applications/version-management/sourcehut/builds.nix
+@@ -11,8 +11,6 @@ let
+     pname = "builds-sr-ht-worker";
  
- stdenv.mkDerivation rec {
-   pname = "epubcheck";
--  version = "4.2.2";
-+  version = "4.2.3";
- 
-   src = fetchzip {
-     url = "https://github.com/w3c/epubcheck/releases/download/v${version}/epubcheck-${version}.zip";
--    sha256 = "0vz7k6i6y60ml20pbw2p9iqy6kxw4ziqszg6hbgz102x1jk8788d";
-+    sha256 = "0pqvqjc7vzvygddl8x4y0nqiwca883rh8lfqx0ml1a9gdhq0r5k4";
+     vendorSha256 = "1sbcjp93gb0c4p7dd1gjhmhwr1pygxvrrzp954j2fvxvi38w6571";
+-
+-    doCheck = false;
    };
- 
-   nativeBuildInputs = [ makeWrapper ];
+ in buildPythonPackage rec {
+   inherit version;
