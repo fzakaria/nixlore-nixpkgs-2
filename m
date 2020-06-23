@@ -1,87 +1,144 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_ocamlPackages.cohttp{,-lwt,-lwt-unix}:_2.1.3_?= =?utf-8?q?=E2=86=92_2.5.1?=
-Date: Tue, 23 Jun 2020 11:19:51 +0000
-Message-ID: <91350.patch.8e368f787ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ocamlPackages: use dune 2 if pkg (indirectly) depends on cohttp-lwt-unix
+Date: Tue, 23 Jun 2020 11:19:52 +0000
+Message-ID: <91350.patch.999f5a4a5293@nixpkgs.nixlore.dev>
 In-Reply-To: <91350@nixpkgs.nixlore.dev>
 References: <91350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350/commits/8e368f787ee94861617aa2e562446257403be4da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350/commits/999f5a4a5293e1d8748714eb93629acc4360c6c2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dune refuses to build a package if one of its dependencies uses dune 2.
 ---
- .../ocaml-modules/cohttp/default.nix          | 20 +++++++++----------
- .../ocaml-modules/cohttp/lwt-unix.nix         |  2 ++
- pkgs/development/ocaml-modules/cohttp/lwt.nix |  2 ++
- 3 files changed, 13 insertions(+), 11 deletions(-)
+ pkgs/development/ocaml-modules/curly/default.nix    | 2 ++
+ pkgs/development/ocaml-modules/git-unix/default.nix | 2 ++
+ pkgs/development/ocaml-modules/graphql/cohttp.nix   | 2 ++
+ pkgs/development/ocaml-modules/irmin/git.nix        | 2 ++
+ pkgs/development/ocaml-modules/irmin/graphql.nix    | 2 ++
+ pkgs/development/ocaml-modules/irmin/http.nix       | 2 ++
+ pkgs/development/ocaml-modules/irmin/ppx.nix        | 2 ++
+ pkgs/development/ocaml-modules/irmin/unix.nix       | 2 ++
+ pkgs/development/ocaml-modules/opium/default.nix    | 2 ++
+ 9 files changed, 18 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index 22a4e6371a9c..386afe33d7bc 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -1,27 +1,25 @@
--{ lib, fetchFromGitHub, buildDunePackage
--, ppx_fields_conv, ppx_sexp_conv
-+{ lib, fetchurl, buildDunePackage
-+, ppx_fields_conv, ppx_sexp_conv, stdlib-shims
- , base64, fieldslib, jsonm, re, stringext, uri-sexp
- }:
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+index 1d455582b3b3..a17ea72140ff 100644
+--- a/pkgs/development/ocaml-modules/curly/default.nix
++++ b/pkgs/development/ocaml-modules/curly/default.nix
+@@ -7,6 +7,8 @@ buildDunePackage rec {
  
- buildDunePackage rec {
--  pname = "cohttp";
--	version = "2.1.3";
-+	pname = "cohttp";
-+	version = "2.5.1";
+   minimumOCamlVersion = "4.02";
  
--	src = fetchFromGitHub {
--		owner = "mirage";
--		repo = "ocaml-cohttp";
--		rev = "v${version}";
--		sha256 = "16k4ldmz6ljryhr139adlma130frb5wh13qswkrwc5gxx6d2wh8d";
-+	src = fetchurl {
-+		url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-v${version}.tbz";
-+		sha256 = "0im91mi3nxzqfd7fs5r0zg5gsparfnf5zaz13mpw247hkd3y3396";
- 	};
- 
- 	buildInputs = [ jsonm ppx_fields_conv ppx_sexp_conv ];
- 
--	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp ];
-+	propagatedBuildInputs = [ base64 fieldslib re stringext uri-sexp stdlib-shims ];
- 
- 	meta = {
- 		description = "HTTP(S) library for Lwt, Async and Mirage";
- 		license = lib.licenses.isc;
- 		maintainers = [ lib.maintainers.vbgl ];
--		inherit (src.meta) homepage;
-+		homepage = "https://github.com/mirage/ocaml-cohttp";
- 	};
- }
-diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
-index 588ba6711cb4..3a99ed9536f0 100644
---- a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
-@@ -11,6 +11,8 @@ buildDunePackage {
- 	pname = "cohttp-lwt-unix";
- 	inherit (cohttp-lwt) version src meta;
++  useDune2 = true;
++
+   src = fetchFromGitHub {
+     owner  = "rgrinberg";
+     repo   = pname;
+diff --git a/pkgs/development/ocaml-modules/git-unix/default.nix b/pkgs/development/ocaml-modules/git-unix/default.nix
+index 50e6f1d3bce9..072d7fdb5cb9 100644
+--- a/pkgs/development/ocaml-modules/git-unix/default.nix
++++ b/pkgs/development/ocaml-modules/git-unix/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage {
+ 	pname = "git-unix";
+ 	inherit (git-http) version src;
  
 +	useDune2 = true;
 +
- 	buildInputs = [ cmdliner ppx_sexp_conv ];
+ 	buildInputs = [ cmdliner mtime ];
+ 	propagatedBuildInputs = [ cohttp-lwt-unix git-http tls ];
  
- 	propagatedBuildInputs = [ cohttp-lwt conduit-lwt-unix fmt magic-mime ];
-diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
-index 748b970477ee..1f261be62022 100644
---- a/pkgs/development/ocaml-modules/cohttp/lwt.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/lwt.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/ocaml-modules/graphql/cohttp.nix b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+index c6e85da77f36..09f4757041af 100644
+--- a/pkgs/development/ocaml-modules/graphql/cohttp.nix
++++ b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+@@ -8,6 +8,8 @@ buildDunePackage rec {
  
- if !stdenv.lib.versionAtLeast cohttp.version "0.99"
- then cohttp
-+else if !stdenv.lib.versionAtLeast ppx_sexp_conv.version "0.13"
-+then throw "cohttp-lwt is not available for ppx_sexp_conv version ${ppx_sexp_conv.version}"
- else
+   inherit (graphql) version src;
  
- buildDunePackage {
++  useDune2 = true;
++
+   nativeBuildInputs = [ ocaml-crunch ];
+   propagatedBuildInputs = [ astring cohttp digestif graphql ocplib-endian ];
+ 
+diff --git a/pkgs/development/ocaml-modules/irmin/git.nix b/pkgs/development/ocaml-modules/irmin/git.nix
+index bb28042a1f66..b222bc53e3a2 100644
+--- a/pkgs/development/ocaml-modules/irmin/git.nix
++++ b/pkgs/development/ocaml-modules/irmin/git.nix
+@@ -6,6 +6,8 @@ buildDunePackage rec {
+ 
+   inherit (irmin) version src;
+ 
++  useDune2 = true;
++
+   propagatedBuildInputs = [ git irmin ];
+ 
+   checkInputs = lib.optionals doCheck [ git-unix irmin-mem irmin-test ];
+diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
+index abcdc3d58dd2..41355fc3986e 100644
+--- a/pkgs/development/ocaml-modules/irmin/graphql.nix
++++ b/pkgs/development/ocaml-modules/irmin/graphql.nix
+@@ -6,6 +6,8 @@ buildDunePackage rec {
+ 
+   inherit (irmin) version src;
+ 
++  useDune2 = true;
++
+   propagatedBuildInputs = [ cohttp-lwt graphql-cohttp graphql-lwt irmin ];
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/irmin/http.nix b/pkgs/development/ocaml-modules/irmin/http.nix
+index c8db6d563c9d..24e9f52aa086 100644
+--- a/pkgs/development/ocaml-modules/irmin/http.nix
++++ b/pkgs/development/ocaml-modules/irmin/http.nix
+@@ -8,6 +8,8 @@ buildDunePackage rec {
+ 
+   inherit (irmin) version src;
+ 
++  useDune2 = true;
++
+   propagatedBuildInputs = [ cohttp-lwt irmin webmachine ];
+ 
+   checkInputs = lib.optionals doCheck [ checkseum git-unix irmin-git irmin-mem irmin-test ];
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+index c28532b49a9e..5366a04456d3 100644
+--- a/pkgs/development/ocaml-modules/irmin/ppx.nix
++++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
+@@ -5,6 +5,8 @@ buildDunePackage {
+ 
+   inherit (irmin) version src minimumOCamlVersion;
+ 
++  useDune2 = true;
++
+   buildInputs = [ ocaml-syntax-shims ];
+   propagatedBuildInputs = [ ppxlib ];
+ 
+diff --git a/pkgs/development/ocaml-modules/irmin/unix.nix b/pkgs/development/ocaml-modules/irmin/unix.nix
+index 5793678bfcfd..7a09eaabd3ec 100644
+--- a/pkgs/development/ocaml-modules/irmin/unix.nix
++++ b/pkgs/development/ocaml-modules/irmin/unix.nix
+@@ -10,6 +10,8 @@ buildDunePackage rec {
+ 
+   inherit (irmin) version src;
+ 
++  useDune2 = true;
++
+   propagatedBuildInputs = [ checkseum cmdliner git-unix yaml
+     irmin irmin-fs irmin-git irmin-graphql irmin-http irmin-mem irmin-pack irmin-watcher
+   ];
+diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
+index cbd3a14541f5..2681cc609d00 100644
+--- a/pkgs/development/ocaml-modules/opium/default.nix
++++ b/pkgs/development/ocaml-modules/opium/default.nix
+@@ -17,6 +17,8 @@ buildDunePackage {
+ 	pname = "opium";
+ 	inherit (opium_kernel) version src meta minimumOCamlVersion;
+ 
++  useDune2 = true;
++
+   doCheck = true;
+ 
+ 	buildInputs = [
