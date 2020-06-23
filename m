@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime-merge: askpass bug fix
-Date: Tue, 23 Jun 2020 16:06:54 +0000
-Message-ID: <90685.rc444339765@nixpkgs.nixlore.dev>
-In-Reply-To: <90685.rc443127401@nixpkgs.nixlore.dev>
-References: <90685@nixpkgs.nixlore.dev> <90685.rc443127401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
+Date: Tue, 23 Jun 2020 17:15:42 +0000
+Message-ID: <91046.c648298791@nixpkgs.nixlore.dev>
+In-Reply-To: <91046@nixpkgs.nixlore.dev>
+References: <91046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90685#discussion_r444339765
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-648298791
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-> @@ -53,6 +53,16 @@ in let
-> [...]
-> +      # We need to replace the ssh-askpass-sublime executable because the default one
-> +      # will not function properly, in order to work it needs to pass an argv[0] to
-> +      # the sublime_merge binary, and the built-in version will will try to call the
-> +      # sublime_merge wrapper script which cannot pass through the original argv[0] to
-> +      # the sublime_merge binary. Thankfully the ssh-askpass-sublime functionality is
-> +      # very simple and can be replaced with a simple bash script.
-> +      rm ssh-askpass-sublime
-> +      echo -e "#!${stdenv.shell}\nexec -a /ssh-askpass-sublime $out/.sublime_merge-wrapped" > ssh-askpass-sublime
-
-Could you add another commit to this PR that fixes the hash(es)?
+@Ma27 @flokli @nlewo @jtojnar  What's the next step here?
