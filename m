@@ -1,25 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix does not fetch packages from the binary cache
-Date: Tue, 23 Jun 2020 10:24:00 +0000
-Message-ID: <91338.c648052555@nixpkgs.nixlore.dev>
-In-Reply-To: <91338@nixpkgs.nixlore.dev>
-References: <91338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 11.2.1 -> 12.0.3
+Date: Tue, 23 Jun 2020 10:28:58 +0000
+Message-ID: <91298.c648055098@nixpkgs.nixlore.dev>
+In-Reply-To: <91298@nixpkgs.nixlore.dev>
+References: <91298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91338#issuecomment-648052555
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91298#issuecomment-648055098
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebooted my machines and it seems that nix is downloading binaries again :tada: werid.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.2, NixOS, 20.09pre229574.0a146054bdf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre230335.9480bae3370"`
- - channels(josephtheengineer): `"nixos-19.09pre186326.62cb4f72282"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+(Temporary?) workaround would be to do `checkType = "debug";`. Unfortunately, some Rust packages assume the `debug`-environment for tests. We should probably file an upstream issue though.
 
-![Screenshot](https://i.imgur.com/79oVCU4.png)
+> I'm rather surprised the PR didn't centralize the construction of the build command to ensure that cargo test is run identically to cargo build (modulo checkType).
+
+In case this was about my changes to `rustPlatform`: can you explain to me what you mean (and what you'd expect to have)? I'm afraid I don't really understand what you mean here, sorry!
