@@ -1,73 +1,38 @@
-From: "Sam Parkinson" <sam@sam.today>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulsar: init at 2.6.0
-Date: Tue, 23 Jun 2020 11:03:55 +0000
-Message-ID: <91348.patch.46cae93273d1@nixpkgs.nixlore.dev>
-In-Reply-To: <91348@nixpkgs.nixlore.dev>
-References: <91348@nixpkgs.nixlore.dev>
+Subject: Steam crashes immediately after startup
+Date: Tue, 23 Jun 2020 11:19:00 +0000
+Message-ID: <91349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91348/commits/46cae93273d165774967792f46d2a71ac9f6d57b
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91349
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pulsar/default.nix | 34 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/pulsar/default.nix
+I'm using a current version of NixOS `master` @ 740fa4dc5b326f98a5e7cc5d0b590e9803287889. I've installed `Steam` and tried to run it, but I get an immediate crash:
 
-diff --git a/pkgs/servers/pulsar/default.nix b/pkgs/servers/pulsar/default.nix
-new file mode 100644
-index 000000000000..2cdac8160cb8
---- /dev/null
-+++ b/pkgs/servers/pulsar/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, jre, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pulsar";
-+  version = "2.6.0";
-+
-+  src = fetchurl {
-+    url = "mirror://apache/pulsar/${pname}-${version}/apache-${pname}-${version}-bin.tar.gz";
-+    sha256 = "0979nvv018brgyc3mn71sbm7yxxbid112lv85y5b8xh58vj96psv";
-+  };
-+
-+  buildInputs = [ makeWrapper jre ];
-+
-+  phases = ["unpackPhase" "installPhase"];
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -R bin instances lib conf $out
-+    patchShebangs $out/bin
-+    for i in $out/bin/*; do
-+      if [ -f $i ]; then
-+        wrapProgram $i --set JAVA_HOME "${jre}"
-+      fi
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://pulsar.apache.org";
-+    description = "An open-source distributed pub-sub messaging system, part of the Apache Software Foundation";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ samdroid-apps ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d380d480e3a..1367db4e3cfd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16498,6 +16498,8 @@ in
- 
-   zookeeper_mt = callPackage ../development/libraries/zookeeper_mt { };
- 
-+  pulsar = callPackage ../servers/pulsar { };
-+
-   xqilla = callPackage ../development/tools/xqilla { };
- 
-   xquartz = callPackage ../servers/x11/xquartz { };
+~~~
+~ $ steam
+** (process:23130): ERROR **: 11:16:15.235: bind_mount: mount(source, target, NULL, MS_BIND | MS_REC, NULL): No such device
+zsh: trace trap (core dumped)  steam
+~~~
+
+The relevant bit of the strace output is:
+
+~~~
+mkdir("/tmp/chrootenv1IKXM0", 0755)     = 0
+clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7fcf9d97d0d0) = 23751
+wait4(23751, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGTRAP && WCOREDUMP(s)}], 0, NULL) = 23751
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_DUMPED, si_pid=23751, si_uid=1000, si_status=SIGTRAP, si_utime=0, si_stime=0} ---
+rmdir("/tmp/chrootenv1IKXM0")           = 0
+getpid()                                = 23749
+kill(23749, SIGTRAP)                    = 0
+--- SIGTRAP {si_signo=SIGTRAP, si_code=SI_USER, si_pid=23749, si_uid=1000} ---
++++ killed by SIGTRAP (core dumped) +++
+~~~
+
+I have installed the 32-bit versions of the OpenGL libraries etc. and I've even had Steam running at some point, but now it's stopped working for no apparent reason. Rebooting the machine didn't help either.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91349
