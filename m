@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searx: fix werkzeug.contrib import
-Date: Tue, 23 Jun 2020 13:13:04 +0000
-Message-ID: <91356.r435766750@nixpkgs.nixlore.dev>
-In-Reply-To: <91356@nixpkgs.nixlore.dev>
-References: <91356@nixpkgs.nixlore.dev>
+Subject: Re: aerc / notmuch: broken build - 4 tests failed.
+Date: Tue, 23 Jun 2020 13:15:40 +0000
+Message-ID: <91326.c648139134@nixpkgs.nixlore.dev>
+In-Reply-To: <91326@nixpkgs.nixlore.dev>
+References: <91326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91356#pullrequestreview-435766750
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91326#issuecomment-648139134
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is the verbatim upstream patch you could also use `fetchpatch` and have it grab https://github.com/asciimoo/searx/commit/ab1b1ac358089d446d409026ee2a51cead2179fd.patch.
-
-Otherwise LGTM.
+What is your exact nixpkgs tree? Testing 0a146054bdf, 9480bae3370, and 62cb4f72282 gives me different derivation hashes, none of which seem to fail to build on my end.
