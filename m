@@ -1,25 +1,28 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: (g)feeds
-Date: Tue, 23 Jun 2020 18:09:32 +0000
-Message-ID: <91370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.2.0 -> 0.2.1
+Date: Tue, 23 Jun 2020 18:25:05 +0000
+Message-ID: <91346.r436045187@nixpkgs.nixlore.dev>
+In-Reply-To: <91346@nixpkgs.nixlore.dev>
+References: <91346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91370
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91346#pullrequestreview-436045187
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-An RSS/Atom feed reader for GNOME.
+LGTM, thanks for contributing to nixpkgs!
 
-**Metadata**
+esult of `nixpkgs-review pr 91346` [1](https://github.com/Mic92/nixpkgs-review)
 
-* homepage URL: https://gitlab.gnome.org/World/gfeeds
-* source URL: https://gitlab.gnome.org/World/gfeeds
-* license: GPL v3
-* platforms: linux, possibly others?
+  1 package built:
+- cue
+```
+$ results/cue/bin/cue version
+cue version 0.2.1 linux/amd64
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91370
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
