@@ -1,61 +1,59 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos-generate-config: move binary to main.rs
-Date: Tue, 23 Jun 2020 12:18:18 +0000
-Message-ID: <91353.patch.c53b19a92edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos-generate-config: don't show binary name multiple times
+Date: Tue, 23 Jun 2020 12:18:19 +0000
+Message-ID: <91353.patch.5de9191b49f0@nixpkgs.nixlore.dev>
 In-Reply-To: <91353@nixpkgs.nixlore.dev>
 References: <91353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353/commits/c53b19a92edd5d4305c760d1de98c4991f0b750d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353/commits/5de9191b49f0ffa91425d4bebc9fda6abdd33ea8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see us needing any additional binaries for this, so a folder
-dedicated to a single binary seems weird.
+Because we print the binary name and the relevant error when e.g.
+`show_help()` or `parse_options()` errors out, we don't need to add the
+binary name to the error message until we're ready to print it.
 ---
- .../installer/tools/nixos-generate-config/Cargo.toml      | 2 +-
- .../installer/tools/nixos-generate-config/src/bin/main.rs | 8 --------
- .../installer/tools/nixos-generate-config/src/main.rs     | 7 +++++++
- 3 files changed, 8 insertions(+), 9 deletions(-)
- delete mode 100644 nixos/modules/installer/tools/nixos-generate-config/src/bin/main.rs
- create mode 100644 nixos/modules/installer/tools/nixos-generate-config/src/main.rs
+ .../installer/tools/nixos-generate-config/src/lib.rs  | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config/Cargo.toml b/nixos/modules/installer/tools/nixos-generate-config/Cargo.toml
-index 8f6a52aeaee2..79f3728abcd9 100644
---- a/nixos/modules/installer/tools/nixos-generate-config/Cargo.toml
-+++ b/nixos/modules/installer/tools/nixos-generate-config/Cargo.toml
-@@ -8,4 +8,4 @@ simple-error = "0.2"
+diff --git a/nixos/modules/installer/tools/nixos-generate-config/src/lib.rs b/nixos/modules/installer/tools/nixos-generate-config/src/lib.rs
+index d7e854a69bc4..12cbf03f18b7 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config/src/lib.rs
++++ b/nixos/modules/installer/tools/nixos-generate-config/src/lib.rs
+@@ -82,20 +82,19 @@ fn parse_options(args: &[String]) -> Result<Options> {
+     }
+ }
  
- [[bin]]
- name = "nixos-generate-config"
--path = "src/bin/main.rs"
-+path = "src/main.rs"
-diff --git a/nixos/modules/installer/tools/nixos-generate-config/src/bin/main.rs b/nixos/modules/installer/tools/nixos-generate-config/src/bin/main.rs
-deleted file mode 100644
-index 64e8cea2d9b9..000000000000
---- a/nixos/modules/installer/tools/nixos-generate-config/src/bin/main.rs
-+++ /dev/null
-@@ -1,8 +0,0 @@
--use nixos_generate_config::run_app;
--use std::env;
--use std::process::exit;
--
--pub fn main() {
--    let args: Vec<_> = env::args().collect();
--    exit(run_app(&args))
--}
-diff --git a/nixos/modules/installer/tools/nixos-generate-config/src/main.rs b/nixos/modules/installer/tools/nixos-generate-config/src/main.rs
-new file mode 100644
-index 000000000000..f20f9125f857
---- /dev/null
-+++ b/nixos/modules/installer/tools/nixos-generate-config/src/main.rs
-@@ -0,0 +1,7 @@
-+use nixos_generate_config::run_app;
-+
-+pub fn main() {
-+    let args: Vec<String> = std::env::args().collect();
-+
-+    std::process::exit(run_app(&args))
-+}
+-fn show_help(app_name: &str) -> Result<()> {
++fn show_help() -> Result<()> {
+     let status = try_with!(
+         Command::new(MAN_EXECUTABLE)
+             .arg("nixos-generate-config")
+             .env("MANPATH", NIXOS_MANPAGES)
+             .status(),
+-        "{}: failed to open man page",
+-        app_name
++        "failed to open man page"
+     );
+ 
+     match status.code() {
+         Some(0) => Ok(()),
+-        Some(code) => bail!("{}: man exited with {}", app_name, code),
+-        None => bail!("{}: man was killed by signal", app_name),
++        Some(code) => bail!("man exited with {}", code),
++        None => bail!("man was killed by signal"),
+     }
+ }
+ 
+@@ -113,7 +112,7 @@ pub fn run_app(args: &[String]) -> i32 {
+     };
+ 
+     if opts.show_help {
+-        if let Err(err) = show_help(app_name) {
++        if let Err(err) = show_help() {
+             writeln!(io::stderr(), "{}: {}", app_name, err)
+                 .expect("Failed to write error to stderr");
+ 
