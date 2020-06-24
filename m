@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
-Date: Wed, 24 Jun 2020 11:44:04 +0000
-Message-ID: <91213.rc444834615@nixpkgs.nixlore.dev>
-In-Reply-To: <91213.patch.75b01e7bd0e1@nixpkgs.nixlore.dev>
-References: <91213@nixpkgs.nixlore.dev> <91213.patch.75b01e7bd0e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspy: init at 7.0-rc2
+Date: Wed, 24 Jun 2020 11:48:10 +0000
+Message-ID: <91255.rc444836734@nixpkgs.nixlore.dev>
+In-Reply-To: <91255.rc443264367@nixpkgs.nixlore.dev>
+References: <91255@nixpkgs.nixlore.dev> <91255.rc443264367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#discussion_r444834615
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91255#discussion_r444836734
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -657,6 +657,11 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
->       since Nextcloud doesn't support upgrades across multiple major versions.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +      The packages perl, rsync and strace where removed from systemPackages. If you need them, install them again with <literal>environment.systemPackages = with pkgs; [ perl rsync strace ];</literal> in your <literal>configuration.nix</literal>.
+> diff --git a/pkgs/development/tools/ilspy/default.nix b/pkgs/development/tools/ilspy/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ] ++ libs;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/icsharpcode/AvaloniaILSpy/releases/download/v${version}/ILSpy-linux-x64-Release.zip";
+> +    sha256 = "1p1fkdkpbcqj2q4n7y241lzx98w33vmh4n2gahw7lbrrg1p7rxxa";
+> +  };
+> +
+> +  installPhase = ''
 
-```suggestion
-      The packages <package>perl</package>, <package>rsync</package> and <package>strace</package> where removed from <option>systemPackages</option>. If you need them, install them again with <code><xref linkend="opt-environment.systemPackages"/> = with pkgs; [ perl rsync strace ];</code> in your <filename>configuration.nix</filename>.
-```
-Compare [```](https://tdg.docbook.org/tdg/5.1/code.html#element.db.code.6)  and [`<literal>`](https://tdg.docbook.org/tdg/5.1/literal.html#element.db.literal.6).
+For `nixpkgs` generally build from source, since it is then linked correctly (avoids the `LD_LIBRARY_PATH` environment variable) and we can support platforms as they are added to NixOS. Additionally we can catch more NixOS-related issues of the package while building which often only show themselves when running in the case of prebuilt packages.
+
+Overall the resulting packages are also cleaner and more transparent as to what is going on.
+
+I understand it is more work and it often can be kind of tricky to get more obscure build systems to work with nix. If you don't want to rework it for NixOS, you can still use `callPackage` from your `configuration.nix` to use it on your system or [override your nixpkgs](https://nixos.org/nixpkgs/manual/#chap-overrides).
