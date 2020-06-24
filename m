@@ -1,15 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl530Packages.PerconaToolkit doesn't exec (Exec format error)
-Date: Wed, 24 Jun 2020 16:46:03 +0000
-Message-ID: <91419.c648935877@nixpkgs.nixlore.dev>
-In-Reply-To: <91419@nixpkgs.nixlore.dev>
-References: <91419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.rdf4h: dontCheck
+Date: Wed, 24 Jun 2020 16:51:36 +0000
+Message-ID: <91420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91419#issuecomment-648935877
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91420
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, i don't know how to fix it.
+###### Motivation for this change
+Unbreak rdf4h by skipping tests until https://github.com/robstewart57/rdf4h/issues/39 is resolved.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/86345
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91420
+base-commit: 40242053d3c3f467bdf7538db9b094f94678a0ce
