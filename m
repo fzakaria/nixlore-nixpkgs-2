@@ -1,84 +1,35 @@
-From: "krtab" <krtab@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Theano package not working once installed
-Date: Wed, 24 Jun 2020 18:51:07 +0000
-Message-ID: <91431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/smartd: add option for notifiction email sender
+Date: Wed, 24 Jun 2020 18:58:05 +0000
+Message-ID: <91432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91431
-X-GitHub-Login: krtab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91432
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Theano installation is not working:
-```bash
-nix-shell -p 'python3.withPackages(ps: with ps; [ Theano ])' --run "python -c 'import theano'"
-```
-returns
-```
-You can find the C code in this temporary file: /run/user/1000/theano_compilation_error_fvjx9y_e
-Traceback (most recent call last):
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/gof/lazylinker_c.py", line 81, in <module>
-    actual_version, force_compile, _need_reload))
-ImportError: Version check of the existing lazylinker compiled file. Looking for version 0.211, but found None. Extra debug information: force_compile=False, _need_reload=True
+###### Motivation for this change
 
-During handling of the above exception, another exception occurred:
+I have a dedicated robots@domain.tld email I want to use when automatically reporting errors to myself. The current configuration of `services.smartd` requires one to send an email from root@domain.tld if `services.smartd.notifictions.mail.sender` is configured for msmtp.
 
-Traceback (most recent call last):
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/gof/lazylinker_c.py", line 105, in <module>
-    actual_version, force_compile, _need_reload))
-ImportError: Version check of the existing lazylinker compiled file. Looking for version 0.211, but found None. Extra debug information: force_compile=False, _need_reload=True
+This new option allows the sender in the email's `From` field to be configured, and uses `root` as default, mirroring present behavior.
 
-During handling of the above exception, another exception occurred:
+###### Things done
 
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/__init__.py", line 110, in <module>
-    from theano.compile import (
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/compile/__init__.py", line 12, in <module>
-    from theano.compile.mode import *
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/compile/mode.py", line 11, in <module>
-    import theano.gof.vm
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/gof/vm.py", line 674, in <module>
-    from . import lazylinker_c
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/gof/lazylinker_c.py", line 140, in <module>
-    preargs=args)
-  File "/nix/store/pf0dk0bjk0sgmwsskyqh57g79y3jrrbn-python3-3.7.6-env/lib/python3.7/site-packages/theano/gof/cmodule.py", line 2396, in compile_str
-    (status, compile_stderr.replace('\n', '. ')))
-Exception: Compilation failed (return status=1): impure path `/run/user/1000/ccX90FGJ.o' used in link. collect2: error: ld returned 1 exit status. 
-```
-**To Reproduce**
-Run
-```bash
-nix-shell -p 'python3.withPackages(ps: with ps; [ Theano ])' --run "python -c 'import theano'"
-```
-**Expected behavior**
-The module should be loaded
-
-**Notify maintainers**
-@bcdarwin
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.4-arch1-1, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(arthur): `""`
- - channels(root): `"nixpkgs-20.03.2310.fb6c3a6831c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-Related issues:
- - #73051
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91431
+GitHub: https://github.com/NixOS/nixpkgs/pull/91432
+base-commit: db5bbef31fa05b9634fa6ea9a5afbea463da88ea
