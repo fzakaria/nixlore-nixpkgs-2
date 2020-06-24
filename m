@@ -1,17 +1,26 @@
 From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
-Date: Wed, 24 Jun 2020 08:59:37 +0000
-Message-ID: <91347.c648692990@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2020 09:04:27 +0000
+Message-ID: <91347.c648695430@nixpkgs.nixlore.dev>
 In-Reply-To: <91347@nixpkgs.nixlore.dev>
 References: <91347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648692990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648695430
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit after this change it will behave like the standard go release, in that it will look in your PATH for `clang` on mac, and `gcc` on Linux.
+@zowoq I think that might break cross-compiling in some cases. The Go build process needs a compiler during the set-up. There's three 'systems' in the build:
 
-#90592 is a bit of a hack because it always provides the frameworks instead of counting on the environment to do so. That change wasn't needed for nix-shell, but it did provide extra arguments to the compiler when they weren't needed (because Nix's shell hooks pass those on).
+1. The System that builds the compiler.
+2. The Host that the compiler will be used on.
+3. The Target that the Host's compiler compiles for.
+
+CC is for the System to build the Host compiler. CC_FOR_TARGET is for the Host compiler to build for Target.
+
+Hope that makes it clearer.
+
+
+I guess alternatively we could remove that part for non-cross compilation, if that's what you mean.
