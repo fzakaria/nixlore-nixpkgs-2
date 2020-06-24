@@ -1,17 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaxg: Removed unstable from name
-Date: Wed, 24 Jun 2020 17:30:39 +0000
-Message-ID: <91406.c648959646@nixpkgs.nixlore.dev>
-In-Reply-To: <91406@nixpkgs.nixlore.dev>
-References: <91406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WiiUse: Init at 0.15.5
+Date: Wed, 24 Jun 2020 17:38:28 +0000
+Message-ID: <91425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91406#issuecomment-648959646
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91425
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-env` without `-A` is not really recommended since it needs to scan the whole nixpkgs for package with matching name. We really need to remove it from docs. I would suggest adding `alias npkge=nix-env -f '<nixpkgs>'` or `alias npkge=nix-env -f channel:nixpkgs-unstable` and then using `npkge -iA yaxg` if you find the fully qualified command too long.
+###### Motivation for this change
+I need this library, SuperTuxKart needs it too.
 
-Yeah, where to put `unstable` in the name is point of contention since the name splitting is not a very good design, see the discussion in https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-630326316.
+###### Things done
+Packaged WiiUse at 0.15.5.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91425
+base-commit: 0eaec4dee272d9dc67cee9599a41fcac1039845a
