@@ -1,25 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tinycss2: fix failing tests
-Date: Wed, 24 Jun 2020 06:14:05 +0000
-Message-ID: <91364.rc444666504@nixpkgs.nixlore.dev>
-In-Reply-To: <91364.rc444559598@nixpkgs.nixlore.dev>
-References: <91364@nixpkgs.nixlore.dev> <91364.rc444559598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
+Date: Wed, 24 Jun 2020 06:18:38 +0000
+Message-ID: <91347.rc444668144@nixpkgs.nixlore.dev>
+In-Reply-To: <91347.rc444452656@nixpkgs.nixlore.dev>
+References: <91347@nixpkgs.nixlore.dev> <91347.rc444452656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91364#discussion_r444666504
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#discussion_r444668144
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-> @@ -12,7 +12,14 @@ buildPythonPackage rec {
->      sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
->    };
->  
-> -  patches = [ ./remove-redundant-dependency.patch ];
-> +  patches = [
-> +    ./remove-redundant-dependency.patch
-> +    # remove this patch on next version bump
+> diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
+> @@ -156,16 +156,18 @@ stdenv.mkDerivation rec {
+> [...]
+>    # to be different from CC/CXX
+> +  # We explicitely set it to the default case because we set CC further down.
+> +  # The default values can be found in src/cmd/dist/build.go in the go source.
+>    CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
+>        "${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}cc"
+>      else
+> -      null;
+> +      if stdenv.isDarwin then "clang" else "gcc";
 
-Fixed!
+I'm going off the Go default found here: https://github.com/golang/go/blob/9f33108dfa22946622a8a78b5cd3f64cd3e455dd/src/cmd/dist/build.go#L206-L209
