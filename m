@@ -1,39 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wordpress: add passthru.tests
-Date: Wed, 24 Jun 2020 14:50:24 +0000
-Message-ID: <91411.patch.f422d6582dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <91411@nixpkgs.nixlore.dev>
-References: <91411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: 3.12.0 -> 3.12.3
+Date: Wed, 24 Jun 2020 14:53:59 +0000
+Message-ID: <91412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91411/commits/f422d6582dc46fcc6b1a3290ce44288596e418d2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91412
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 4ad5b8a216b8..e1a14ca59d4a 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
-     cp -r . $out/share/wordpress
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) wordpress;
-+  };
-+
-   meta = with stdenv.lib; {
-     homepage = "https://wordpress.org";
-     description = "WordPress is open source software you can use to create a beautiful website, blog, or app";
+Version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91412
+base-commit: 0512c8f313b12e88cd41f65e460314abcb7366c6
