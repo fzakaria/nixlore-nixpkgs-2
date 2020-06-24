@@ -1,16 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sox: Add WavPack support
-Date: Wed, 24 Jun 2020 19:12:29 +0000
-Message-ID: <90172.c649013114@nixpkgs.nixlore.dev>
-In-Reply-To: <90172@nixpkgs.nixlore.dev>
-References: <90172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.srvlookup: init at 2.0.0
+Date: Wed, 24 Jun 2020 21:08:17 +0000
+Message-ID: <90087.r437007836@nixpkgs.nixlore.dev>
+In-Reply-To: <90087@nixpkgs.nixlore.dev>
+References: <90087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90172#issuecomment-649013114
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90087#pullrequestreview-437007836
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+LGTM
+
+Result of nixpkgs-review pr 90087 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- python27Packages.srvlookup
+- python37Packages.srvlookup
+- python38Packages.srvlookup
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
