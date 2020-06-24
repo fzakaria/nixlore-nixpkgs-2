@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.srvlookup: init at 2.0.0
-Date: Wed, 24 Jun 2020 21:08:17 +0000
-Message-ID: <90087.r437007836@nixpkgs.nixlore.dev>
-In-Reply-To: <90087@nixpkgs.nixlore.dev>
-References: <90087@nixpkgs.nixlore.dev>
+Subject: Re: tintin failing to build on darwin
+Date: Wed, 24 Jun 2020 23:44:39 +0000
+Message-ID: <90273.c649131159@nixpkgs.nixlore.dev>
+In-Reply-To: <90273@nixpkgs.nixlore.dev>
+References: <90273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90087#pullrequestreview-437007836
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90273#issuecomment-649131159
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Many thanks to @alyssais for spotting the obvious, here; it looks like this is about the apple sdk still being at 10.12, while these symbols were introduced in 10.13. 
 
-LGTM
-
-Result of nixpkgs-review pr 90087 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.srvlookup
-- python37Packages.srvlookup
-- python38Packages.srvlookup
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There was an attempt to update in https://github.com/NixOS/nixpkgs/pull/73744 spurred by the 10.12 URL changing but called off once a new source was found for 10.12
