@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.03] curl: 7.68.0 -> 7.70.0; apply patches for CVE-2020-8169 and CVE-2020-8177
-Date: Wed, 24 Jun 2020 15:16:19 +0000
-Message-ID: <91408.rc444972235@nixpkgs.nixlore.dev>
-In-Reply-To: <91408.rc444967422@nixpkgs.nixlore.dev>
-References: <91408@nixpkgs.nixlore.dev> <91408.rc444967422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.12 -> 1.14.13
+Date: Wed, 24 Jun 2020 15:17:42 +0000
+Message-ID: <91321.c648885433@nixpkgs.nixlore.dev>
+In-Reply-To: <91321@nixpkgs.nixlore.dev>
+References: <91321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408#discussion_r444972235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91321#issuecomment-648885433
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -119,8 +135,8 @@ stdenv.mkDerivation rec {
->    meta = with stdenv.lib; {
->      description = "A command line tool for transferring files with URL syntax";
->      homepage    = https://curl.haxx.se/;
-> -    maintainers = with maintainers; [ lovek323 ];
+Builds and runs on 20.03. I tested the tutorial.
 
-Yep, came from the cherry-pick.
+`nixpkgs-review pr 91321` shows no errors.
