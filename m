@@ -1,32 +1,30 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hsimport: unbreak
-Date: Wed, 24 Jun 2020 02:18:10 +0000
-Message-ID: <91388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hsimport: unbreak
+Date: Wed, 24 Jun 2020 02:18:11 +0000
+Message-ID: <91388.patch.2c69af8304b5@nixpkgs.nixlore.dev>
+In-Reply-To: <91388@nixpkgs.nixlore.dev>
+References: <91388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91388/commits/2c69af8304b52ee93d52dac9155b259f0c29ec84
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Marking hsimport unbroken after bumping dependency upper bound in upstream https://github.com/fendor/hsimport/pull/33.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91388
-base-commit: 15197ad89872e3073884f9cadf1fa55f0224b26f
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index cdb5795de4bb..b69a136dbea0 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6372,7 +6372,6 @@ broken-packages:
+   - hsI2C
+   - hsignal
+   - hSimpleDB
+-  - hsimport
+   - HsJudy
+   - hskeleton
+   - hslackbuilder
