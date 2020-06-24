@@ -1,30 +1,32 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] remove dontHaddock on classy-prelude-yesod
-Date: Wed, 24 Jun 2020 19:36:17 +0000
-Message-ID: <91435.patch.eb4df218359b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] remove dontCheck on vector
+Date: Wed, 24 Jun 2020 19:36:18 +0000
+Message-ID: <91435.patch.7c4e61fe7f26@nixpkgs.nixlore.dev>
 In-Reply-To: <91435@nixpkgs.nixlore.dev>
 References: <91435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/eb4df218359b2b617ef1464c2e045de222348aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/7c4e61fe7f267da9e7b46165dcb528fa5e076d03
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4c3ff43c3cf8..b8edd08fa7e8 100644
+index b8edd08fa7e8..a49755087d8d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -126,7 +126,6 @@ self: super: {
-   feldspar-signal = dontHaddock super.feldspar-signal; # https://github.com/markus-git/feldspar-signal/issues/1
-   hoodle-core = dontHaddock super.hoodle-core;
-   hsc3-db = dontHaddock super.hsc3-db;
--  classy-prelude-yesod = dontHaddock super.classy-prelude-yesod; # https://github.com/haskell/haddock/issues/979
- 
-   # https://github.com/techtangents/ablist/issues/1
+@@ -131,8 +131,7 @@ self: super: {
    ABList = dontCheck super.ABList;
+ 
+   # sse2 flag due to https://github.com/haskell/vector/issues/47.
+-  # dontCheck due to https://github.com/haskell/vector/issues/138
+-  vector = dontCheck (if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector);
++  vector = if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector;
+ 
+   conduit-extra = if pkgs.stdenv.isDarwin
+     then super.conduit-extra.overrideAttrs (drv: { __darwinAllowLocalNetworking = true; })
