@@ -1,26 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: macvlans example rendering broken
-Date: Wed, 24 Jun 2020 05:10:53 +0000
-Message-ID: <91393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cadical: enable tests
+Date: Wed, 24 Jun 2020 05:41:40 +0000
+Message-ID: <91394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91393
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91394
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-![Screenshot from 2020-06-24 07-08-15](https://user-images.githubusercontent.com/91113/85503335-b2344980-b5e9-11ea-8ff4-861cc2a2a6a9.png)
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-https://nixos.org/nixos/options.html#macvlans
+The tests are cheap to run, might catch problems in the future.
 
-**Expected behavior**
-show the actual example
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/54ad1864617eb2a66b762e67d9a6ea06641bcbbf/nixos/modules/tasks/network-interfaces.nix#L690-L694
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91393
+GitHub: https://github.com/NixOS/nixpkgs/pull/91394
+base-commit: e8e64a725838553e3bca1bce94e6d8ada499ed9b
