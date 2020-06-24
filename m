@@ -1,106 +1,123 @@
 From: "Imran Hossain" <contact@imranhossa.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/restic: Add options for rclone repositories
-Date: Wed, 24 Jun 2020 17:26:57 +0000
-Message-ID: <91424.patch.7dd656a037fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: Add rclone repository to restic test
+Date: Wed, 24 Jun 2020 17:26:58 +0000
+Message-ID: <91424.patch.9b80955720a9@nixpkgs.nixlore.dev>
 In-Reply-To: <91424@nixpkgs.nixlore.dev>
 References: <91424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424/commits/7dd656a037fa7f9581cab66764034edcca3de6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424/commits/9b80955720a9a3aec891f4de058631f80d8e31b5
 X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix | 66 +++++++++++++++++++++++-
- 1 file changed, 65 insertions(+), 1 deletion(-)
+ nixos/tests/restic.nix | 55 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 41 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 2388f1d6ca13..c38fd361d353 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -31,6 +31,59 @@ in
-           '';
+diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+index 67bb7f1933d6..dad5bdfff27d 100644
+--- a/nixos/tests/restic.nix
++++ b/nixos/tests/restic.nix
+@@ -4,33 +4,50 @@ import ./make-test-python.nix (
+     let
+       password = "some_password";
+       repository = "/tmp/restic-backup";
+-      passwordFile = pkgs.writeText "password" "correcthorsebatterystaple";
++      rcloneRepository = "rclone:local:/tmp/restic-rclone-backup";
++
++      passwordFile = "${pkgs.writeText "password" "correcthorsebatterystaple"}";
++      initialize = true;
++      paths = [ "/opt" ];
++      pruneOpts = [
++        "--keep-daily 2"
++        "--keep-weekly 1"
++        "--keep-monthly 1"
++        "--keep-yearly 99"
++      ];
+     in
+       {
+         name = "restic";
+ 
+         meta = with pkgs.stdenv.lib.maintainers; {
+-          maintainers = [ bbigras ];
++          maintainers = [ bbigras i077 ];
          };
  
-+        rcloneOptions = mkOption {
-+          type = with types; nullOr (attrsOf (oneOf [ str bool ]));
-+          default = null;
-+          description = ''
-+            Options to pass to rclone to control its behavior.
-+            See <link xlink:href="https://rclone.org/docs/#options"/> for
-+            available options. When specifying option names, strip the
-+            leading <literal>--</literal>. To set a flag such as
-+            <literal>--drive-use-trash</literal>, which does not take a value,
-+            set the value to the Boolean <literal>true</literal>.
-+          '';
-+          example = {
-+            bwlimit = "10M";
-+            drive-use-trash = "true";
-+          };
-+        };
+         nodes = {
+           server =
+-            { ... }:
++            { pkgs, ... }:
+               {
+                 services.restic.backups = {
+                   remotebackup = {
+-                    inherit repository;
+-                    passwordFile = "${passwordFile}";
+-                    initialize = true;
+-                    paths = [ "/opt" ];
+-                    pruneOpts = [
+-                      "--keep-daily 2"
+-                      "--keep-weekly 1"
+-                      "--keep-monthly 1"
+-                      "--keep-yearly 99"
+-                    ];
++                    inherit repository passwordFile initialize paths pruneOpts;
++                  };
++                  rclonebackup = {
++                    repository = rcloneRepository;
++                    rcloneConfig = {
++                      type = "local";
++                      one_file_system = true;
++                    };
 +
-+        rcloneConfig = mkOption {
-+          type = with types; nullOr (attrsOf (oneOf [ str bool ]));
-+          default = null;
-+          description = ''
-+            Configuration for the rclone remote being used for backup.
-+            See the remote's specific options under rclone's docs at
-+            <link xlink:href="https://rclone.org/docs/"/>. When specifying
-+            option names, use the "config" name specified in the docs. 
-+            For example, to set <literal>--b2-hard-delete</literal> for a B2
-+            remote, use <literal>hard_delete = true</literal> in the
-+            attribute set.
-+            Warning: Secrets set in here will be world-readable in the Nix
-+            store! Consider using the <literal>rcloneConfigFile</literal>
-+            option instead to specify secret values separately. Note that
-+            options set here will override those set in the config file.
-+          '';
-+          example = {
-+            type = "b2";
-+            account = "xxx";
-+            key = "xxx";
-+            hard_delete = true;
-+          };
-+        };
++                    # This gets overridden by rcloneConfig.type
++                    rcloneConfigFile = pkgs.writeText "rclone.conf" ''
++                      [local]
++                      type=ftp
++                    '';
++                    inherit passwordFile initialize paths pruneOpts;
+                   };
+                 };
 +
-+        rcloneConfigFile = mkOption {
-+          type = with types; nullOr path;
-+          default = null;
-+          description = ''
-+            Path to the file containing rclone configuration. This file
-+            must contain configuration for the remote specified in this backup
-+            set and also must be readable by root. Options set in
-+            <literal>rcloneConfig</literal> will override those set in this
-+            file.
-+          '';
-+        };
-+
-         repository = mkOption {
-           type = types.str;
-           description = ''
-@@ -170,11 +223,22 @@ in
-             ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
-             ( resticCmd + " check" )
-           ];
-+          # Helper functions for rclone remotes
-+          rcloneRemoteName = builtins.elemAt (splitString ":" backup.repository) 1;
-+          rcloneAttrToOpt = v: "RCLONE_" + toUpper (builtins.replaceStrings [ "-" ] [ "_" ] v);
-+          rcloneAttrToConf = v: "RCLONE_CONFIG_" + toUpper (rcloneRemoteName + "_" + v);
-+          toRcloneVal = v: if lib.isBool v then lib.boolToString v else v;
-         in nameValuePair "restic-backups-${name}" ({
-           environment = {
-             RESTIC_PASSWORD_FILE = backup.passwordFile;
-             RESTIC_REPOSITORY = backup.repository;
--          };
-+          } // optionalAttrs (backup.rcloneOptions != null) (mapAttrs' (name: value:
-+            nameValuePair (rcloneAttrToOpt name) (toRcloneVal value)
-+          ) backup.rcloneOptions) // optionalAttrs (backup.rcloneConfigFile != null) {
-+            RCLONE_CONFIG = backup.rcloneConfigFile;
-+          } // optionalAttrs (backup.rcloneConfig != null) (mapAttrs' (name: value:
-+            nameValuePair (rcloneAttrToConf name) (toRcloneVal value)
-+          ) backup.rcloneConfig);
-           path = [ pkgs.openssh ];
-           restartIfChanged = false;
-           serviceConfig = {
++                environment.sessionVariables.RCLONE_CONFIG_LOCAL_TYPE = "local";
+               };
+         };
+ 
+@@ -38,25 +55,35 @@ import ./make-test-python.nix (
+           server.start()
+           server.wait_for_unit("dbus.socket")
+           server.fail(
+-              "${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots"
++              "${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots",
++              "${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots",
+           )
+           server.succeed(
+               "mkdir -p /opt",
+               "touch /opt/some_file",
++              "mkdir -p /tmp/restic-rclone-backup",
+               "timedatectl set-time '2016-12-13 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               '${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
++              '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
+               "timedatectl set-time '2017-12-13 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               "timedatectl set-time '2018-12-13 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               "timedatectl set-time '2018-12-14 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               "timedatectl set-time '2018-12-15 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               "timedatectl set-time '2018-12-16 13:45'",
+               "systemctl start restic-backups-remotebackup.service",
++              "systemctl start restic-backups-rclonebackup.service",
+               '${pkgs.restic}/bin/restic -r ${repository} -p ${passwordFile} snapshots -c | grep -e "^4 snapshot"',
++              '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots -c | grep -e "^4 snapshot"',
+           )
+         '';
+       }
