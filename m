@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mp4v2: 2.0.0 -> 4.1.3
-Date: Wed, 24 Jun 2020 10:15:46 +0000
-Message-ID: <91159.rc444791846@nixpkgs.nixlore.dev>
-In-Reply-To: <91159.rc444674065@nixpkgs.nixlore.dev>
-References: <91159@nixpkgs.nixlore.dev> <91159.rc444674065@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2020 10:16:02 +0000
+Message-ID: <91159.rc444791985@nixpkgs.nixlore.dev>
+In-Reply-To: <91159.rc444674314@nixpkgs.nixlore.dev>
+References: <91159@nixpkgs.nixlore.dev> <91159.rc444674314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91159#discussion_r444791846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91159#discussion_r444791985
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
 > @@ -1,39 +1,39 @@
 > [...]
->    patches = [
->      (fetchurl {
-> -      name = "gcc-7.patch";
-> -      url = "https://src.fedoraproject.org/cgit/rpms/libmp4v2.git/plain/"
-> -          + "0004-Fix-GCC7-build.patch?id=d7aeedabb";
-> +      # 2020-06-19: NOTE: # Fix build with C++11
-> +      # Close when https://github.com/TechSmith/mp4v2/pull/36 merged/closed.
-> +      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/libmp4v2-c++11.patch?h=packages/libmp4v2";
+>  
+> -  hardeningDisable = [ "format" ];
+> -
+>    enableParallelBuilding = true;
+>  
+>    meta = {
+> -    description = "Abandoned library. Provides functions to read, create, and modify mp4 files";
+> +    description = "Maintained fork of the abandoned library. Provides functions to read, create, and modify mp4 files";
 
-Thank you.
+Thanks.
