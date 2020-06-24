@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes-helm fails to build
+Subject: Re: [PATCH 0/1] kubernetes-helm: Restore vendorSha256
 Date: Wed, 24 Jun 2020 04:43:03 +0000
-Message-ID: <91374.closed.1592973783@nixpkgs.nixlore.dev>
-In-Reply-To: <91374@nixpkgs.nixlore.dev>
-References: <91374@nixpkgs.nixlore.dev>
+Message-ID: <91387.merged.1592973783@nixpkgs.nixlore.dev>
+In-Reply-To: <91387@nixpkgs.nixlore.dev>
+References: <91387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91387
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 27b16dd835ec63f503b3618f3f3c33a7989066c2.
