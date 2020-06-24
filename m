@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: fix backward multiple outputs conditional
-Date: Wed, 24 Jun 2020 21:42:41 +0000
-Message-ID: <91277.c649088790@nixpkgs.nixlore.dev>
-In-Reply-To: <91277@nixpkgs.nixlore.dev>
-References: <91277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyper: 2.1.2 -> 3.1.0-canary.4
+Date: Wed, 24 Jun 2020 21:44:50 +0000
+Message-ID: <91153.c649089651@nixpkgs.nixlore.dev>
+In-Reply-To: <91153@nixpkgs.nixlore.dev>
+References: <91153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91277#issuecomment-649088790
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91153#issuecomment-649089651
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve done some additional work now to also fix this for CMake, which implemented its own version of this. One thing I’d like to understand before this is merged is the purpose of a714284, which I’ve essentially reverted here to allow the CMake setup hook to use the same variable as stdenv to disable the output options. Perhaps @ttuegel or @vcunat can shed some light on that?
+@timstott Ah, that's unfortunate. It looks like the node-pty error is a known issue: vercel/hyper#3321. The native-reg error is apparently harmless: vercel/hyper#4320
 
-I’m also a bit unsure whether my choice not to set the CMake options for single-output derivations is the right one. This does match what we’ve always done in stdenv, but CMake has set them unconditionally for a long time. So feedback on that would be appreciated.
+I'm unable to reproduce this issue on my machine but I'll do some research to see if there's any additional information I can find. In the meantime, I'll link this PR in the GitHub issue and see if the hyper team has an idea of how to debug this.
 
-Finally, I did a search through the codebase for packages that manually did something to share/doc, and fixed any packages I found that looked like they would be affected by this change, hence the last three commits.
+Thanks for your help!
