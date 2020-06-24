@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
-Date: Wed, 24 Jun 2020 18:33:54 +0000
-Message-ID: <91213.c648993547@nixpkgs.nixlore.dev>
-In-Reply-To: <91213@nixpkgs.nixlore.dev>
-References: <91213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Wed, 24 Jun 2020 18:38:35 +0000
+Message-ID: <91279.c648996030@nixpkgs.nixlore.dev>
+In-Reply-To: <91279@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#issuecomment-648993547
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-648996030
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Actually I am a bit surprised the requiredPackages list is that large.
+Can‘t say that I have encountered this one before.
 
-yeah, me too. the worst part is that most of it is actually needed by nixos core tools like nixos-rebuild... **implicitly**
+I mean the general issue is the difference between cabal v1-build (which uses dist) and cabal v2-build (which uses dist-newstyle). So maybe you can fix this by using `./Setup v2-build` or something?
