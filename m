@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qogir-icon-theme: 2020-02-21 -> 2020-06-22
-Date: Wed, 24 Jun 2020 11:00:18 +0000
-Message-ID: <91401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qogir-icon-theme: 2020-02-21 -> 2020-06-22
+Date: Wed, 24 Jun 2020 11:00:19 +0000
+Message-ID: <91401.patch.c25fd71ee811@nixpkgs.nixlore.dev>
+In-Reply-To: <91401@nixpkgs.nixlore.dev>
+References: <91401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91401/commits/c25fd71ee811f8f90aed3be232c12f0ae7d74bdb
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2020-06-22](https://github.com/vinceliuice/Qogir-icon-theme/releases/tag/2020-06-22)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91401
-base-commit: c56e688d4bdb8ab419bd67dda4eac4b6c1e5ad04
+ pkgs/data/icons/qogir-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/qogir-icon-theme/default.nix b/pkgs/data/icons/qogir-icon-theme/default.nix
+index fa52ad176d98..2a9a895b6caf 100644
+--- a/pkgs/data/icons/qogir-icon-theme/default.nix
++++ b/pkgs/data/icons/qogir-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qogir-icon-theme";
+-  version = "2020-02-21";
++  version = "2020-06-22";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "0m7f26dzzz5gkxi9dbbc96pl0xcvayr1ibxbjkrlsjcdvfg7p3rr";
++    sha256 = "0s5fhwfhn4qgk198jw736byxdrfm42l5m681pllbhg02j8ld4iik";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
