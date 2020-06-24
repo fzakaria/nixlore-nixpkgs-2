@@ -1,33 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos: added navidrome service
-Date: Wed, 24 Jun 2020 08:50:42 +0000
-Message-ID: <91366.rc444743351@nixpkgs.nixlore.dev>
-In-Reply-To: <91366.patch.024729f27c50@nixpkgs.nixlore.dev>
-References: <91366@nixpkgs.nixlore.dev> <91366.patch.024729f27c50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
+Date: Wed, 24 Jun 2020 08:53:26 +0000
+Message-ID: <91347.c648689850@nixpkgs.nixlore.dev>
+In-Reply-To: <91347@nixpkgs.nixlore.dev>
+References: <91347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366#discussion_r444743351
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648689850
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/navidrome.nix b/nixos/modules/services/misc/navidrome.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [
-> +      "d '${cfg.musicFolder}' '${cfg.musicFolderPermissions}' '${cfg.user}' '${cfg.group}' - -"
-> +    ];
-> +    
-> +    systemd.services.navidrome = {
+> NOTE I don't really consider workflows using the system compiler as supported, this breaks as soon as you also need to link against a library. I would highly recommend you look in to a workflow with nix-shell (and perhaps direnv) instead.
 
-It would be a good idea to reuse the upstream's systemd [unit](https://github.com/deluan/navidrome/blob/ad725ac355798a78b1ca47b8bf25f46b1e95d374/contrib/navidrome.service).
-
-You should modify the package to install `navidrome.service` in `$out/lib/systemd/system/`, then to use the unit you can do
-```
-  systemd.packages = [ pkgs.navidrome ];
-```
-in the NixOS configuration. Now you only need to set the properties like `environment` and `serviceConfig.User`.
+I can see where you're coming from, but I think there's a lot of use in Nix as a way to set up your system, without always working inside a nix-build/shell context. For me the nix-shell/direnv workflow is still a bit too clunky as it is right now, although I'm considering it.
