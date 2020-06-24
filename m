@@ -1,33 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fbmenugen: 2020-05-20 -> 0.85
-Date: Wed, 24 Jun 2020 12:42:58 +0000
-Message-ID: <91404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fbmenugen: 2020-05-20 -> 0.85
+Date: Wed, 24 Jun 2020 12:42:59 +0000
+Message-ID: <91404.patch.ce47481bd1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <91404@nixpkgs.nixlore.dev>
+References: <91404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91404/commits/ce47481bd1d5d9deaca68e69ed4a47174326d7b7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.85](https://github.com/trizen/fbmenugen/releases/tag/0.85)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91404
-base-commit: 324c353ee3dff7f0d6050bc0043bad5cf74b20b3
+ pkgs/applications/misc/fbmenugen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/fbmenugen/default.nix b/pkgs/applications/misc/fbmenugen/default.nix
+index fcf8191d3b70..bc40f2dad831 100644
+--- a/pkgs/applications/misc/fbmenugen/default.nix
++++ b/pkgs/applications/misc/fbmenugen/default.nix
+@@ -11,13 +11,13 @@
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "fbmenugen";
+-  version = "2020-05-20";
++  version = "0.85";
+ 
+   src = fetchFromGitHub {
+     owner = "trizen";
+     repo = pname;
+-    rev = "ed9a680546edbb5b05086971b6a9f42a37cb485f";
+-    sha256 = "1fikdl08a0s8d6k1ls1pzmw2rcwkfbbczsjfx6lr12ngd2bz222h";
++    rev = version;
++    sha256 = "1pmms3wzkm8h41a8zrkpn6gq9m9yy5wr5rrzmb84lbacprqq6q7q";
+   };
+ 
+   patches = [
