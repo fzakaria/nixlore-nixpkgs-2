@@ -1,39 +1,57 @@
-From: "Arthur Carcano" <arthur.carcano@gmail.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sundials: 5.1.0 -> 5.3.0
-Date: Wed, 24 Jun 2020 20:43:12 +0000
-Message-ID: <91441.patch.1422fd2bb791@nixpkgs.nixlore.dev>
-In-Reply-To: <91441@nixpkgs.nixlore.dev>
-References: <91441@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build libxml2 in latest macos
+Date: Wed, 24 Jun 2020 20:48:21 +0000
+Message-ID: <91414.c649063272@nixpkgs.nixlore.dev>
+In-Reply-To: <91414@nixpkgs.nixlore.dev>
+References: <91414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91441/commits/1422fd2bb791a1a1e4f5df9dfe23d60ba662dd3b
-X-GitHub-Login: krtab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91414#issuecomment-649063272
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sundials/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Disclaimer: I barely know what I'm doing.
 
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index 46cf437d72ca..24980e9b709b 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -11,14 +11,14 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+I tried adding `lintl` as a build input to libxml2.
+
+```patch
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 7c39d803906..fb139e96fa4 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch
++{ stdenv, lib, fetchurl, fetchpatch, libintl
+ , zlib, xz, python, ncurses, findXMLCatalogs
+ , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "sundials";
--  version = "5.1.0";
-+  version = "5.3.0";
+   buildInputs = lib.optional pythonSupport python
+     ++ lib.optional (pythonSupport && python?isPy3 && python.isPy3) ncurses
++    ++ [ libintl ]
+     # Libxml2 has an optional dependency on liblzma.  However, on impure
+     # platforms, it may end up using that from /usr/lib, and thus lack a
+     # RUNPATH for that, leading to undefined references for its users.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d88c63bcfb..b862b1b78eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13673,6 +13673,7 @@ in
  
-   buildInputs = [ python ] ++ stdenv.lib.optionals (lapackSupport) [ gfortran blas lapack ];
-   nativeBuildInputs = [ cmake ];
- 
-   src = fetchurl {
-     url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
--    sha256 = "08cvzmbr2qc09ayq4f5j07lw97hl06q4dl26vh4kh822mm7x28pv";
-+    sha256 = "19xwi7pz35s2nqgldm6r0jl2k0bs36zhbpnmmzc56s1n3bhzgpw8";
+   libxml2 = callPackage ../development/libraries/libxml2 {
+     python = python3;
++    libintl = libintl;
    };
  
-   patches = [
+   libxml2Python = let
+```
+
+That got this error: 
+```
+output '/nix/store/7czx189wk20ss9yd1dw62s51r16fq83c-bootstrap-stage2-stdenv-darwin' is not allowed to refer to the following paths:
+  /nix/store/f73jl5d5x4csv6n5p19643d35xly9hgm-gettext-0.20.1
+  /nix/store/yqqpnmzvfmki829n705yw7b2x2vh3fyv-libiconv-osx-10.12.6
+```
