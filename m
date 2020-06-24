@@ -1,19 +1,27 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.70.0 -> 7.71.0
-Date: Wed, 24 Jun 2020 12:00:43 +0000
-Message-ID: <91399.c648777166@nixpkgs.nixlore.dev>
-In-Reply-To: <91399@nixpkgs.nixlore.dev>
-References: <91399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytree: init at 2.02
+Date: Wed, 24 Jun 2020 12:09:53 +0000
+Message-ID: <91373.rc444847515@nixpkgs.nixlore.dev>
+In-Reply-To: <91373.rc444573960@nixpkgs.nixlore.dev>
+References: <91373@nixpkgs.nixlore.dev> <91373.rc444573960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91399#issuecomment-648777166
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91373#discussion_r444847515
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mostly did this out of shyness. I'm totally unfamiliar with the curl
-package. I know it's tightly coupled with Nix but I never dive into that
-part so far., I was afraid of doing something stupid.
+> diff --git a/pkgs/tools/misc/ytree/default.nix b/pkgs/tools/misc/ytree/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ytree";
+> +  version = "2.02";
+> +
+> +  src = fetchurl {
+> +    url = "https:/han.de/~werner/${pname}-${version}.tar.gz";
 
-Let's bump it.
+Oh man!
