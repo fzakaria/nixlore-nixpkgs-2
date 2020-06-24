@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beancount_docverif: init at 1.0.0
-Date: Wed, 24 Jun 2020 20:57:58 +0000
-Message-ID: <91297.r437001578@nixpkgs.nixlore.dev>
-In-Reply-To: <91297@nixpkgs.nixlore.dev>
-References: <91297@nixpkgs.nixlore.dev>
+Subject: Re: Nix does not fetch packages from the binary cache
+Date: Wed, 24 Jun 2020 20:58:40 +0000
+Message-ID: <91338.c649067986@nixpkgs.nixlore.dev>
+In-Reply-To: <91338@nixpkgs.nixlore.dev>
+References: <91338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91297#pullrequestreview-437001578
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91338#issuecomment-649067986
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Seems that after the reboot Linux updated from `5.6.18, NixOS, 20.03.2262.2b417708c28 (Markhor)` to `5.7.2, NixOS, 20.09pre229574.0a146054bdf (Nightingale)`
 
-LGTM
-
-Result of nixpkgs-review pr 91297 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.beancount_docverif
-- python38Packages.beancount_docverif
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It seems you switched channels. Your initial post also shows that you are running 20.03 and root was following 20.09pre. Additionally the auto-upgrade in your config follows unstable. This might lead to a mix of channels and therefore to the local re-builds.
