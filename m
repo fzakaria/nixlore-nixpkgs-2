@@ -1,27 +1,17 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mp4v2: 2.0.0 -> 4.1.3
-Date: Wed, 24 Jun 2020 10:16:02 +0000
-Message-ID: <91159.rc444791985@nixpkgs.nixlore.dev>
-In-Reply-To: <91159.rc444674314@nixpkgs.nixlore.dev>
-References: <91159@nixpkgs.nixlore.dev> <91159.rc444674314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
+Date: Wed, 24 Jun 2020 10:51:52 +0000
+Message-ID: <91213.c648747946@nixpkgs.nixlore.dev>
+In-Reply-To: <91213@nixpkgs.nixlore.dev>
+References: <91213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91159#discussion_r444791985
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#issuecomment-648747946
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
-> @@ -1,39 +1,39 @@
-> [...]
->  
-> -  hardeningDisable = [ "format" ];
-> -
->    enableParallelBuilding = true;
->  
->    meta = {
-> -    description = "Abandoned library. Provides functions to read, create, and modify mp4 files";
-> +    description = "Maintained fork of the abandoned library. Provides functions to read, create, and modify mp4 files";
+> it's cleaner when you have less. it don't really make sense to install these tools on any NixOS system
 
-Thanks.
+Fair enough. :+1: from me then :)
