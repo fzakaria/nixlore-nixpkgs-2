@@ -1,17 +1,17 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: 1.14.12 -> 1.14.13
-Date: Wed, 24 Jun 2020 15:17:42 +0000
-Message-ID: <91321.c648885433@nixpkgs.nixlore.dev>
-In-Reply-To: <91321@nixpkgs.nixlore.dev>
-References: <91321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: 5.4.1 -> 5.4.2
+Date: Wed, 24 Jun 2020 15:19:17 +0000
+Message-ID: <91411.r436752990@nixpkgs.nixlore.dev>
+In-Reply-To: <91411@nixpkgs.nixlore.dev>
+References: <91411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91321#issuecomment-648885433
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91411#pullrequestreview-436752990
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs on 20.03. I tested the tutorial.
+Approved.
 
-`nixpkgs-review pr 91321` shows no errors.
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
