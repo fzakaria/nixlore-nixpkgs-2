@@ -1,47 +1,30 @@
-From: "Hugo Reeves" <hugo@hugoreeves.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.13.3 -> 0.13.4
-Date: Wed, 24 Jun 2020 02:42:08 +0000
-Message-ID: <91389.patch.27108e7cee4f@nixpkgs.nixlore.dev>
-In-Reply-To: <91389@nixpkgs.nixlore.dev>
-References: <91389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Haskell: configuration-common: updates to overrides
+Date: Wed, 24 Jun 2020 02:45:03 +0000
+Message-ID: <91312.rc444613815@nixpkgs.nixlore.dev>
+In-Reply-To: <91312.rc443902676@nixpkgs.nixlore.dev>
+References: <91312@nixpkgs.nixlore.dev> <91312.rc443902676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91389/commits/27108e7cee4fc4d8d8ab6e8915590c17f39692d3
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91312#discussion_r444613815
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1120,8 +1116,8 @@ self: super: {
+>    # });
+>    libnix = dontCheck super.libnix;
+>  
+> -  # Jailbreak: https://github.com/jaor/xmobar/issues/463
+> -  # The test suite tries to mess with ALSA, which doesn't work in the build sandbox.
+> +  # > 0.33 => rm 464.patch
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index 037645490952..d564067cfc2d 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.13.3";
-+  version = "0.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = "${version}";
--    sha256 = "1zc03frbag0lhxxbrdhip5h61ah16rqfcs314nyx7lfn3jd0gqzd";
-+    sha256 = "094gkxdlydaqzmdy6a6az09yph102nd1fzwz6b12hg3vb50fxv7r";
-   };
- 
-   nativeBuildInputs = [
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = [ openssl ];
- 
--  cargoSha256 = "15qf5hb6gm4lm1dcsqqs8nmd43m1qmw2g2zpj3c0abs5fbdz8k3a";
-+  cargoSha256 = "0glcc4qmvz25p1zxx1igd37l2pb10i80kj5smafkgbczgn01iwk9";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+Ah, so this is what the Hackage revision system was made for.
+
+Above, I asked for you to ask the maintainers to upload a new release, but in a lot of these cases, just a new revision of an existing release would be sufficient.  I would expect package maintainers to know this and be able to make the call as to whether to do a new release or just bump deps in a revision.
+
+As to whether or not we should be reporting upstream, I feel strongly that we should.  Nixpkgs is often the very first place that versioning problems with various packages are found, since we automatically compile and distribute many packages from Hackage.  I think it is important that we give back to the Haskell community by reporting versioning constraints that are too tight, so they can be fixed quickly.
+
+Although I agree that this could be automated better.  We would definitely welcome any tools to automate any part of the process of working with the Haskell stuff in nixpkgs!
