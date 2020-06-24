@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
-Date: Wed, 24 Jun 2020 19:53:14 +0000
-Message-ID: <91213.rc445134350@nixpkgs.nixlore.dev>
-In-Reply-To: <91213.rc445128779@nixpkgs.nixlore.dev>
-References: <91213@nixpkgs.nixlore.dev> <91213.rc445128779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix build for scheme-infraonly
+Date: Wed, 24 Jun 2020 20:59:27 +0000
+Message-ID: <91264.c649068349@nixpkgs.nixlore.dev>
+In-Reply-To: <91264@nixpkgs.nixlore.dev>
+References: <91264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#discussion_r445134350
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91264#issuecomment-649068349
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -657,6 +657,11 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
->       since Nextcloud doesn't support upgrades across multiple major versions.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +      The packages <package>perl</package>, <package>rsync</package> and <package>strace</package> where removed from <option>systemPackages</option>. If you need them, install them again with `<xref linkend="opt-environment.systemPackages"/> = with pkgs; [ perl rsync strace ];` in your <filename>configuration.nix</filename>.
-
-IMHO it is well known option and also can be deduced from the context but we could use `<option xlink:href="#opt-environment.systemPackages">systemPackages</option>` if we really want to make it unambiguous.
+On release-20.03: f2cdade6c8204b2d9fc61a0dff21d1b3c4d7b394
