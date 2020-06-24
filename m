@@ -1,12 +1,12 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/32] remove dontCheck on sets
-Date: Wed, 24 Jun 2020 19:36:30 +0000
-Message-ID: <91435.patch.a81328ac8247@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] remove dontCheck on singletons
+Date: Wed, 24 Jun 2020 19:36:31 +0000
+Message-ID: <91435.patch.9ed1387ab674@nixpkgs.nixlore.dev>
 In-Reply-To: <91435@nixpkgs.nixlore.dev>
 References: <91435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/a81328ac8247fadefaab8638b74f62581de8aa90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/9ed1387ab674e9d354cce375ded26b4ddb2353ad
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ba7d66d7132b..8862cc91bc1c 100644
+index 8862cc91bc1c..ea3f9087e25a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -557,9 +557,6 @@ self: super: {
-     sha256 = "13g462qmj8c7if797gnyvf8h0cddmm3xy0pjldw48w8f8sr4qsj0";
-   });
+@@ -640,9 +640,6 @@ self: super: {
+   # https://github.com/pxqr/base32-bytestring/issues/4
+   base32-bytestring = dontCheck super.base32-bytestring;
  
--  # https://github.com/athanclark/sets/issues/2
--  sets = dontCheck super.sets;
+-  # https://github.com/goldfirere/singletons/issues/122
+-  singletons = dontCheck super.singletons;
 -
-   # Install icons, metadata and cli program.
-   bustle = overrideCabal super.bustle (drv: {
-     buildDepends = [ pkgs.libpcap ];
+   # Djinn's last release was 2014, incompatible with Semigroup-Monoid Proposal
+   # https://github.com/augustss/djinn/pull/8
+   djinn = appendPatch super.djinn (pkgs.fetchpatch {
