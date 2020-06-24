@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] pcre: 8.43 -> 8.44
-Date: Wed, 24 Jun 2020 16:03:34 +0000
-Message-ID: <91410.merged.1593014614@nixpkgs.nixlore.dev>
-In-Reply-To: <91410@nixpkgs.nixlore.dev>
-References: <91410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] curl: 7.68.0 -> 7.70.0; apply patches for CVE-2020-8169 and CVE-2020-8177
+Date: Wed, 24 Jun 2020 16:03:35 +0000
+Message-ID: <91408.merged.1593014615@nixpkgs.nixlore.dev>
+In-Reply-To: <91408@nixpkgs.nixlore.dev>
+References: <91408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
