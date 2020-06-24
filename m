@@ -1,17 +1,31 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
-Date: Wed, 24 Jun 2020 08:53:26 +0000
-Message-ID: <91347.c648689850@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2020 08:57:54 +0000
+Message-ID: <91347.c648692132@nixpkgs.nixlore.dev>
 In-Reply-To: <91347@nixpkgs.nixlore.dev>
 References: <91347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648689850
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-648692132
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NOTE I don't really consider workflows using the system compiler as supported, this breaks as soon as you also need to link against a library. I would highly recommend you look in to a workflow with nix-shell (and perhaps direnv) instead.
+Can we remove this (or not set it on darwin) instead of using `CC_FOR_TARGET`  for non-cross?
 
-I can see where you're coming from, but I think there's a lot of use in Nix as a way to set up your system, without always working inside a nix-build/shell context. For me the nix-shell/direnv workflow is still a bit too clunky as it is right now, although I'm considering it.
+```diff
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index 95a602025d9..629ababc645 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -193,8 +193,6 @@ stdenv.mkDerivation rec {
+ 
+     export PATH=$(pwd)/bin:$PATH
+ 
+-    # Independent from host/target, CC should produce code for the building system.
+-    export CC=${buildPackages.stdenv.cc}/bin/cc
+     ulimit -a
+   '';
+ 
+```
