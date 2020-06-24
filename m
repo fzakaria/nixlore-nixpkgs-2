@@ -1,32 +1,44 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "Eric Dallo" <ericdallo06@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] material-design-icons: 4.7.95 -> 5.3.45
-Date: Wed, 24 Jun 2020 23:09:05 +0000
-Message-ID: <91449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] material-design-icons: 4.7.95 -> 5.3.45
+Date: Wed, 24 Jun 2020 23:09:06 +0000
+Message-ID: <91449.patch.756915979e38@nixpkgs.nixlore.dev>
+In-Reply-To: <91449@nixpkgs.nixlore.dev>
+References: <91449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91449/commits/756915979e387d169ae39be3fd18fd9067c3683a
 X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump material design icons
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91449
-base-commit: 5f0cf22c59b151bb378c100d55be278e2b218851
+ pkgs/data/fonts/material-design-icons/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
+index 72dc5fe6313c..1bf5c6aa4820 100644
+--- a/pkgs/data/fonts/material-design-icons/default.nix
++++ b/pkgs/data/fonts/material-design-icons/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub }:
+ 
+ let
+-  version = "4.7.95";
++  version = "5.3.45";
+ in fetchFromGitHub {
+   name = "material-design-icons-${version}";
+   owner  = "Templarian";
+@@ -16,10 +16,10 @@ in fetchFromGitHub {
+     cp fonts/*.woff $out/share/fonts/woff/
+     cp fonts/*.woff2 $out/share/fonts/woff2/
+   '';
+-  sha256 = "0da92kz8ryy60kb5xm52md13w28ih4sfap8g3v9b4ziyww66zjhz";
++  sha256 = "1nwha6dbj97ybiwlf69la57l3ibmwgnzs0nr104bfqnqxjs471sx";
+ 
+   meta = with lib; {
+-    description = "3200+ Material Design Icons from the Community";
++    description = "4600+ Material Design Icons from the Community";
+     longDescription = ''
+       Material Design Icons' growing icon collection allows designers and
+       developers targeting various platforms to download icons in the format,
