@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "avanov" <avanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ATS2: add support for Darwin platform with a GCC toolchain
-Date: Wed, 24 Jun 2020 10:30:57 +0000
-Message-ID: <89283.rc444799768@nixpkgs.nixlore.dev>
-In-Reply-To: <89283@nixpkgs.nixlore.dev>
-References: <89283@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2020 10:43:18 +0000
+Message-ID: <89283.rc444805540@nixpkgs.nixlore.dev>
+In-Reply-To: <89283.rc444799768@nixpkgs.nixlore.dev>
+References: <89283@nixpkgs.nixlore.dev> <89283.rc444799768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89283#discussion_r444799768
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89283#discussion_r444805540
+X-GitHub-Login: avanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +# jetbrains IDEs
 > +.idea/
 
-Rather than put this in the shared `.gitingore` file, it would be a better to ignore it locally by putting it in `.git/info/exclude'.
+I'm using the same repo on multiple laptops/machines, and manual handling of these sounds not very optimal, unless there's a very good reason not to share this ignore rule universally. In what situation is it not advisable to ignore `.idea` folder?
