@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.70.0 -> 7.71.0
-Date: Wed, 24 Jun 2020 09:22:47 +0000
-Message-ID: <91399.c648704783@nixpkgs.nixlore.dev>
-In-Reply-To: <91399@nixpkgs.nixlore.dev>
-References: <91399@nixpkgs.nixlore.dev>
+Subject: Re: macvlans example rendering broken
+Date: Wed, 24 Jun 2020 09:25:41 +0000
+Message-ID: <91393.c648706301@nixpkgs.nixlore.dev>
+In-Reply-To: <91393@nixpkgs.nixlore.dev>
+References: <91393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91399#issuecomment-648704783
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91393#issuecomment-648706301
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, I just realized this is going to generate a mass rebuild ><. Rebasing on staging in a minute.
+`literalExample` needs a string - see other occurences of it.
+
+This seems quite an easy fix - can you file a PR for it?
