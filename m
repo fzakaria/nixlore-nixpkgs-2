@@ -1,33 +1,58 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.torch:_0.8_=E2=86=92_0.9b?=
-Date: Wed, 24 Jun 2020 07:55:33 +0000
-Message-ID: <91396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.torch:_0.8_=E2=86=92_0.9b?=
+Date: Wed, 24 Jun 2020 07:55:34 +0000
+Message-ID: <91396.patch.ec535f1e4af9@nixpkgs.nixlore.dev>
+In-Reply-To: <91396@nixpkgs.nixlore.dev>
+References: <91396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91396/commits/ec535f1e4af92fde2eb236d50fe12ba443af6873
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 0.8 no longer builds: it requires PyTorch 1.4 but `nixpkgs` has version 1.5 now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91396
-base-commit: 589710570131b7d82ccdc2a828a210e4cae7ccc1
+ pkgs/development/ocaml-modules/torch/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
+index 457259bb1bbd..3ae9b44eba97 100644
+--- a/pkgs/development/ocaml-modules/torch/default.nix
++++ b/pkgs/development/ocaml-modules/torch/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib
+ , buildDunePackage
+ , fetchFromGitHub
+ , cmdliner
+@@ -15,17 +15,15 @@
+ 
+ buildDunePackage rec {
+   pname = "torch";
+-  version = "0.8";
+-
+-  owner = "LaurentMazare";
++  version = "0.9b";
+ 
+   minimumOCamlVersion = "4.07";
+ 
+   src = fetchFromGitHub {
+-    inherit owner;
++    owner = "LaurentMazare";
+     repo   = "ocaml-${pname}";
+     rev    = version;
+-    sha256 = "19w31paj24pns2ahk9j9rgpkb5hpcd41kfaarxrlddww5dl6pxvi";
++    sha256 = "1xn8zfs3viz80agckcpl9a4vjbq6j5g280i95jyy5s0zbcnajpnm";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -47,7 +45,7 @@ buildDunePackage rec {
+   doCheck = true;
+   checkPhase = "dune runtest";
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     inherit (src.meta) homepage;
+     description = "Ocaml bindings to Pytorch";
+     maintainers = [ maintainers.bcdarwin ];
