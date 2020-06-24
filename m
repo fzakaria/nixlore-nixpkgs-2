@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "krtab" <krtab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: 2020-06-01 -> 2020-06-23
-Date: Wed, 24 Jun 2020 21:43:19 +0000
-Message-ID: <91357.c649089038@nixpkgs.nixlore.dev>
-In-Reply-To: <91357@nixpkgs.nixlore.dev>
-References: <91357@nixpkgs.nixlore.dev>
+Subject: Re: Theano package not working once installed
+Date: Wed, 24 Jun 2020 21:45:27 +0000
+Message-ID: <91431.c649089904@nixpkgs.nixlore.dev>
+In-Reply-To: <91431@nixpkgs.nixlore.dev>
+References: <91431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91357#issuecomment-649089038
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91431#issuecomment-649089904
+X-GitHub-Login: krtab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as f8248ab6d9e69ea9c07950d73d48807ec595e923 since the `nixFlakes` bump has been backported yesterday, so this fix is also required on stable.
+> This is unfortunate, but I don't use Theano these days (feel free to take over as maintainer if you like).
+> 
+> (Note that getting CUDA to work on a non-NixOS system is when I last checked a bit of a black art as well ...)
+
+I'm only using it because of pymc3, so I can't say that I understand a whole lot about it.
+@ilya-kolpakov : Maybe this issue is of interest to you as maintainer of pymc3?
+
+Regarding maintaining theano, it seems from the blame that @twhitehead  and @abbradar have been working on it recently, maybe one of them would like to become maintainer? Sorry if mentioning like that is rude.
