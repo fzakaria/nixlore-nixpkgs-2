@@ -1,31 +1,44 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] buku: 4.3 -> 4.4
-Date: Wed, 24 Jun 2020 03:34:49 +0000
-Message-ID: <91390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.flask-reverse-proxy-fix: fix build
+Date: Wed, 24 Jun 2020 03:34:50 +0000
+Message-ID: <91390.patch.12b0644a20f0@nixpkgs.nixlore.dev>
+In-Reply-To: <91390@nixpkgs.nixlore.dev>
+References: <91390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91390/commits/12b0644a20f000972e97728f049e2555a4003b28
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91390
-base-commit: 4398e9e346c1f127415d3d76afae3bdfe6e4e300
+ .../python-modules/flask-reverse-proxy-fix/default.nix      | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix b/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix
+index d6912de6fe86..f8001bc2aff5 100644
+--- a/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix
++++ b/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , isPy3k
+ , flask
++, werkzeug
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,8 +21,13 @@ buildPythonPackage rec {
+ 
+   disabled = !isPy3k;
+ 
++  postPatch = ''
++    sed -i 's@werkzeug.contrib.fixers@werkzeug.middleware.proxy_fix@g' flask_reverse_proxy_fix/middleware/__init__.py
++  '';
++
+   propagatedBuildInputs = [
+     flask
++    werkzeug
+   ];
+ 
+   meta = with stdenv.lib; {
