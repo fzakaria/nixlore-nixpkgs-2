@@ -1,42 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] curl: 7.68.0 -> 7.70.0; apply patches for CVE-2020-8169 and CVE-2020-8177
-Date: Wed, 24 Jun 2020 13:54:42 +0000
-Message-ID: <91408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] curl: 7.68.0 -> 7.69.1
+Date: Wed, 24 Jun 2020 13:54:43 +0000
+Message-ID: <91408.patch.91881715840b@nixpkgs.nixlore.dev>
+In-Reply-To: <91408@nixpkgs.nixlore.dev>
+References: <91408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408/commits/91881715840b25fd5138334bc11337bb714d7ca9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Two security advisories were published today:
-- https://www.openwall.com/lists/oss-security/2020/06/24/1
-- https://www.openwall.com/lists/oss-security/2020/06/24/2
-
-Master fixes them in #91399
-@NinjaTrappeur tried applying the patches to 7.68.0, which did not work.
-
-So I cherry-picked the bumps up to 7.70.0, a known good version that was used on master, and applied the patches there.
-
-This additionally unblocks #86999, where a WolfSSL security bump was stuck because it required an API change to cURL.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e4df9d6b54945bd3cbd1f9d1778c81f7f4705d70)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91408
-base-commit: acaa67312348a00013c3863947f0fd3686a48907
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index a732ddcb89ea..0d8c90d57627 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -28,14 +28,14 @@ assert brotliSupport -> brotli != null;
+ assert gssSupport -> libkrb5 != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "curl-7.68.0";
++  name = "curl-7.69.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${name}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
+     ];
+-    sha256 = "1fgf4f33wj25jk6lkpxmrvmfnnxvc66z3k3561rxr8nngn8m8zr0";
++    sha256 = "1s2ddjjif1wkp69vx25nzxklhimgqzaazfzliyl6mpvsa2yybx9g";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
