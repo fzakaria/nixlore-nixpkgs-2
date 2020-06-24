@@ -1,32 +1,39 @@
-From: "krtab" <krtab@users.noreply.github.com>
+From: "Arthur Carcano" <arthur.carcano@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sundials: 5.1.0 -> 5.3.0
-Date: Wed, 24 Jun 2020 20:43:11 +0000
-Message-ID: <91441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sundials: 5.1.0 -> 5.3.0
+Date: Wed, 24 Jun 2020 20:43:12 +0000
+Message-ID: <91441.patch.1422fd2bb791@nixpkgs.nixlore.dev>
+In-Reply-To: <91441@nixpkgs.nixlore.dev>
+References: <91441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91441/commits/1422fd2bb791a1a1e4f5df9dfe23d60ba662dd3b
 X-GitHub-Login: krtab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91441
-base-commit: 41ba255e23c09db9abfd99b58aac494621edd1bf
+ pkgs/development/libraries/sundials/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+index 46cf437d72ca..24980e9b709b 100644
+--- a/pkgs/development/libraries/sundials/default.nix
++++ b/pkgs/development/libraries/sundials/default.nix
+@@ -11,14 +11,14 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ stdenv.mkDerivation rec {
+   pname = "sundials";
+-  version = "5.1.0";
++  version = "5.3.0";
+ 
+   buildInputs = [ python ] ++ stdenv.lib.optionals (lapackSupport) [ gfortran blas lapack ];
+   nativeBuildInputs = [ cmake ];
+ 
+   src = fetchurl {
+     url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
+-    sha256 = "08cvzmbr2qc09ayq4f5j07lw97hl06q4dl26vh4kh822mm7x28pv";
++    sha256 = "19xwi7pz35s2nqgldm6r0jl2k0bs36zhbpnmmzc56s1n3bhzgpw8";
+   };
+ 
+   patches = [
