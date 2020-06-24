@@ -1,35 +1,48 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smartd: add option for notifiction email sender
-Date: Wed, 24 Jun 2020 18:58:05 +0000
-Message-ID: <91432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smartd: add option for notifiction email sender
+Date: Wed, 24 Jun 2020 18:58:06 +0000
+Message-ID: <91432.patch.e38c10eca79d@nixpkgs.nixlore.dev>
+In-Reply-To: <91432@nixpkgs.nixlore.dev>
+References: <91432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91432/commits/e38c10eca79dca850305903fbaf7b4dc56f0028d
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have a dedicated robots@domain.tld email I want to use when automatically reporting errors to myself. The current configuration of `services.smartd` requires one to send an email from root@domain.tld if `services.smartd.notifictions.mail.sender` is configured for msmtp.
-
-This new option allows the sender in the email's `From` field to be configured, and uses `root` as default, mirroring present behavior.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91432
-base-commit: db5bbef31fa05b9634fa6ea9a5afbea463da88ea
+ nixos/modules/services/monitoring/smartd.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index c345ec48a018..8388527a268d 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -18,7 +18,7 @@ let
+     ${optionalString nm.enable ''
+       {
+       ${pkgs.coreutils}/bin/cat << EOF
+-      From: smartd on ${host} <root>
++      From: smartd on ${host} <${nm.sender}>
+       To: undisclosed-recipients:;
+       Subject: SMART error on $SMARTD_DEVICESTRING: $SMARTD_FAILTYPE
+ 
+@@ -129,6 +129,16 @@ in
+             description = "Whenever to send e-mail notifications.";
+           };
+ 
++          sender = mkOption {
++            default = "root";
++            example = "example@domain.tld";
++            type = types.str;
++            description = ''
++              Sender of the notification messages.
++              Acts as the value of <literal>email</email> in the emails' <literal>From: ... <email></literal> field.
++            '';
++          };
++
+           recipient = mkOption {
+             default = "root";
+             type = types.str;
