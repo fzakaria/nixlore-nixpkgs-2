@@ -1,53 +1,45 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] curl: 7.69.1 -> 7.70.0
-Date: Wed, 24 Jun 2020 13:54:44 +0000
-Message-ID: <91408.patch.f1693d6cd5c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] curl: apply patches for CVE-2020-8169 and CVE-2020-8177
+Date: Wed, 24 Jun 2020 13:54:45 +0000
+Message-ID: <91408.patch.039c3c9ea7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <91408@nixpkgs.nixlore.dev>
 References: <91408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408/commits/f1693d6cd5c578bb4ac33f344cf8404126ba14f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91408/commits/039c3c9ea7f1119e63600547edd0480777b6765c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9efd23e64de5ddf78c3c003b390b0833c9f0e676)
 ---
- pkgs/tools/networking/curl/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 0d8c90d57627..67ed53a17ead 100644
+index 67ed53a17ead..5d86a91a5314 100644
 --- a/pkgs/tools/networking/curl/default.nix
 +++ b/pkgs/tools/networking/curl/default.nix
-@@ -28,14 +28,15 @@ assert brotliSupport -> brotli != null;
- assert gssSupport -> libkrb5 != null;
- 
- stdenv.mkDerivation rec {
--  name = "curl-7.69.1";
-+  pname = "curl";
-+  version = "7.70.0";
- 
-   src = fetchurl {
-     urls = [
--      "https://curl.haxx.se/download/${name}.tar.bz2"
--      "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-+      "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
-+      "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "1s2ddjjif1wkp69vx25nzxklhimgqzaazfzliyl6mpvsa2yybx9g";
-+    sha256 = "1l19b2xmzwjl2fqlbv46kwlz1823miaxczyx2a5lz8k7mmigw2x5";
+@@ -39,6 +39,22 @@ stdenv.mkDerivation rec {
+     sha256 = "1l19b2xmzwjl2fqlbv46kwlz1823miaxczyx2a5lz8k7mmigw2x5";
    };
  
++  patches = [
++    # remove these two patches for cURL >= 7.71.0
++    (fetchurl {
++      # https://www.openwall.com/lists/oss-security/2020/06/24/1
++      name = "CVE-2020-8169.patch";
++      url = "https://github.com/curl/curl/commit/600a8cded447cd.patch";
++      sha256 = "10qdh995mgaxza3va7r7gl1xkyfidbhk09i5srm9h59ml4fqm36r";
++    })
++    (fetchurl {
++      # https://www.openwall.com/lists/oss-security/2020/06/24/2
++      name = "CVE-2020-8177.patch";
++      url = "https://github.com/curl/curl/commit/8236aba58542c5f.patch";
++      sha256 = "08zwizkbwy2blcqza4681099cd13z3ww2lq5ypnf2c5zsysnv48a";
++    })
++  ];
++
    outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-@@ -119,8 +120,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A command line tool for transferring files with URL syntax";
-     homepage    = https://curl.haxx.se/;
--    maintainers = with maintainers; [ lovek323 ];
-     license = licenses.curl;
-+    maintainers = with maintainers; [ lovek323 ];
-     platforms = platforms.all;
-   };
- }
+   separateDebugInfo = stdenv.isLinux;
+ 
