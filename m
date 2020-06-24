@@ -1,12 +1,12 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] remove dontCheck on lzma-conduit
-Date: Wed, 24 Jun 2020 19:36:29 +0000
-Message-ID: <91435.patch.633e5fa9f123@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] remove dontCheck on sets
+Date: Wed, 24 Jun 2020 19:36:30 +0000
+Message-ID: <91435.patch.a81328ac8247@nixpkgs.nixlore.dev>
 In-Reply-To: <91435@nixpkgs.nixlore.dev>
 References: <91435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/633e5fa9f1237d3063db7e1eba3e338233e4414d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91435/commits/a81328ac8247fadefaab8638b74f62581de8aa90
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f38ac29905a0..ba7d66d7132b 100644
+index ba7d66d7132b..8862cc91bc1c 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -527,9 +527,6 @@ self: super: {
-   # https://ghc.haskell.org/trac/ghc/ticket/9825
-   vimus = overrideCabal super.vimus (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; });
+@@ -557,9 +557,6 @@ self: super: {
+     sha256 = "13g462qmj8c7if797gnyvf8h0cddmm3xy0pjldw48w8f8sr4qsj0";
+   });
  
--  # https://github.com/alphaHeavy/lzma-conduit/issues/5
--  lzma-conduit = dontCheck super.lzma-conduit;
+-  # https://github.com/athanclark/sets/issues/2
+-  sets = dontCheck super.sets;
 -
-   # https://github.com/kazu-yamamoto/logger/issues/42
-   logger = dontCheck super.logger;
- 
+   # Install icons, metadata and cli program.
+   bustle = overrideCabal super.bustle (drv: {
+     buildDepends = [ pkgs.libpcap ];
