@@ -1,15 +1,25 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: init at 2.6.0
-Date: Wed, 24 Jun 2020 05:58:51 +0000
-Message-ID: <91348.c648608287@nixpkgs.nixlore.dev>
-In-Reply-To: <91348@nixpkgs.nixlore.dev>
-References: <91348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tinycss2: fix failing tests
+Date: Wed, 24 Jun 2020 06:14:05 +0000
+Message-ID: <91364.rc444666504@nixpkgs.nixlore.dev>
+In-Reply-To: <91364.rc444559598@nixpkgs.nixlore.dev>
+References: <91364@nixpkgs.nixlore.dev> <91364.rc444559598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91348#issuecomment-648608287
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91364#discussion_r444666504
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds `pkgs/servers/default.nix` rather than `pkgs/servers/pulsar/default.nix`.
+> diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
+> @@ -12,7 +12,14 @@ buildPythonPackage rec {
+>      sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
+>    };
+>  
+> -  patches = [ ./remove-redundant-dependency.patch ];
+> +  patches = [
+> +    ./remove-redundant-dependency.patch
+> +    # remove this patch on next version bump
+
+Fixed!
