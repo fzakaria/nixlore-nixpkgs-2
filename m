@@ -1,26 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xara: remove
-Date: Wed, 24 Jun 2020 21:59:57 +0000
-Message-ID: <91423.rc445195987@nixpkgs.nixlore.dev>
-In-Reply-To: <91423.patch.842acd900024@nixpkgs.nixlore.dev>
-References: <91423@nixpkgs.nixlore.dev> <91423.patch.842acd900024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.8.95 -> 1.10.97
+Date: Wed, 24 Jun 2020 22:03:40 +0000
+Message-ID: <91416.r437038491@nixpkgs.nixlore.dev>
+In-Reply-To: <91416@nixpkgs.nixlore.dev>
+References: <91416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91423#discussion_r445195987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91416#pullrequestreview-437038491
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23120,8 +23120,6 @@ in
->      libpng = libpng12;
->    };
->  
-> -  xara = callPackage ../applications/graphics/xara { };
+Approved.
 
-maybe we should do:
+diff LGTM
+gui launches fine
+
 ```
-xara = throw "xara has been removed from nixpkgs. Unmaintained since 2006" # added 2020-06-24
+https://github.com/NixOS/nixpkgs/pull/91416
+1 package built:
+brave
 ```
-in aliases.nix
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
