@@ -1,27 +1,38 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
-Date: Wed, 24 Jun 2020 06:18:38 +0000
-Message-ID: <91347.rc444668144@nixpkgs.nixlore.dev>
-In-Reply-To: <91347.rc444452656@nixpkgs.nixlore.dev>
-References: <91347@nixpkgs.nixlore.dev> <91347.rc444452656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbtools: 0.7.1 -> 0.8.2
+Date: Wed, 24 Jun 2020 06:32:25 +0000
+Message-ID: <91395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#discussion_r444668144
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91395
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-> @@ -156,16 +156,18 @@ stdenv.mkDerivation rec {
-> [...]
->    # to be different from CC/CXX
-> +  # We explicitely set it to the default case because we set CC further down.
-> +  # The default values can be found in src/cmd/dist/build.go in the go source.
->    CC_FOR_TARGET = if (stdenv.buildPlatform != stdenv.targetPlatform) then
->        "${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}cc"
->      else
-> -      null;
-> +      if stdenv.isDarwin then "clang" else "gcc";
+###### Motivation for this change
 
-I'm going off the Go default found here: https://github.com/golang/go/blob/9f33108dfa22946622a8a78b5cd3f64cd3e455dd/src/cmd/dist/build.go#L206-L209
+Original upstream has had no activity for years, so use an active
+upstream instead.
+
+There is supposed to be support for a GTK2 UI but it fails to run. I'm
+leaving in the bits identified so far in case anyone else wants to pick
+it up.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91395
+base-commit: f21e6f19281d17544c0954f7f148eca85d01313a
