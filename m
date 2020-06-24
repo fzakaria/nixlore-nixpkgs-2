@@ -1,15 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Wed, 24 Jun 2020 20:56:13 +0000
-Message-ID: <91424.c649066875@nixpkgs.nixlore.dev>
-In-Reply-To: <91424@nixpkgs.nixlore.dev>
-References: <91424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octoprint: freeze deps and fix build
+Date: Wed, 24 Jun 2020 20:57:40 +0000
+Message-ID: <91417.c649067555@nixpkgs.nixlore.dev>
+In-Reply-To: <91417@nixpkgs.nixlore.dev>
+References: <91417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#issuecomment-649066875
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91417#issuecomment-649067555
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I've updated the test so rclone is in `$PATH`. I also had to add a session variable to tell rclone that `local` was a local provider outside of the systemd service. The test now passes on my end.
+I've merged master.  Now it fails in `sentry-sdk`..
