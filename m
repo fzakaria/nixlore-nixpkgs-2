@@ -1,30 +1,23 @@
-From: "Siva Mahadevan" <me@svmhdvn.name>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hsimport: unbreak
-Date: Wed, 24 Jun 2020 02:18:11 +0000
-Message-ID: <91388.patch.2c69af8304b5@nixpkgs.nixlore.dev>
-In-Reply-To: <91388@nixpkgs.nixlore.dev>
-References: <91388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.stan: Fix build
+Date: Wed, 24 Jun 2020 02:30:23 +0000
+Message-ID: <91383.rc444610135@nixpkgs.nixlore.dev>
+In-Reply-To: <91383.patch.0bdd6f22b490@nixpkgs.nixlore.dev>
+References: <91383@nixpkgs.nixlore.dev> <91383.patch.0bdd6f22b490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91388/commits/2c69af8304b52ee93d52dac9155b259f0c29ec84
-X-GitHub-Login: svmhdvn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91383#discussion_r444610135
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1576,4 +1576,12 @@ self: super: {
+>      extraPrefix = "";
+>    }));
+>  
+> +  # 2020-06-24: Jailbreaking because of restrictive test dep bounds
+> +  # https://github.com/NixOS/nixpkgs/pull/91319#issuecomment-647844448
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index cdb5795de4bb..b69a136dbea0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6372,7 +6372,6 @@ broken-packages:
-   - hsI2C
-   - hsignal
-   - hSimpleDB
--  - hsimport
-   - HsJudy
-   - hskeleton
-   - hslackbuilder
+Did you mean for this to be a link to the upstream trial library?
