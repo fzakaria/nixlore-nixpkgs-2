@@ -1,37 +1,65 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gomuks: 0.1.0 -> 0.1.2
-Date: Wed, 24 Jun 2020 17:40:11 +0000
-Message-ID: <91426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gomuks: 0.1.0 -> 0.1.2
+Date: Wed, 24 Jun 2020 17:40:12 +0000
+Message-ID: <91426.patch.a8f7edd5ee45@nixpkgs.nixlore.dev>
+In-Reply-To: <91426@nixpkgs.nixlore.dev>
+References: <91426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91426/commits/a8f7edd5ee453ea6ea146feea34a28217b8c91fe
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~# Please do not merge this change yet.
-I found a [pretty nasty bug](https://github.com/tulir/gomuks/issues/181)  while testing the changes. 0.1.0 is the better version to use, until this is resolved. I don't think the bug is nixos-specific since at least one other person in the #gomuks matrix channel came forward immediately with the same problem.~
-
-The issue has been fixed with version 0.1.2
-
-###### Motivation for this change
-Bump gomuks version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91426
-base-commit: d3d039c4cb605922a92833c211be8fae7af3a5b0
+ .../networking/instant-messengers/gomuks/default.nix |  7 +++----
+ .../networking/instant-messengers/gomuks/gomod.patch | 12 ------------
+ 2 files changed, 3 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/default.nix b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+index f7fad7f4c45a..c2402f989333 100644
+--- a/pkgs/applications/networking/instant-messengers/gomuks/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+@@ -2,19 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "gomuks";
+-  version = "0.1.0";
++  version = "0.1.2";
+ 
+   goPackagePath = "maunium.net/go/gomuks";
+-  patches = [ ./gomod.patch ];
+ 
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+     rev = "v" + version;
+-    sha256 = "1dcqkyxiqiyivzn85fwkjy8xs9yk89810x9mvkaiz0dx3ha57zhi";
++    sha256 = "11bainw4w9fdrhv2jm0j9fw0f7r4cxlblyazbhckgr4j9q900383";
+   };
+ 
+-  vendorSha256 = "1mfi167mycnnlq8dwh1kkx6drhhi4ib58aad5fwc90ckdaq1rpb7";
++  vendorSha256 = "11rk7pma6dr6fsyz8hpjyr7nc2c7ichh5m7ds07m89gzk6ar55gb";
+ 
+   buildInputs = [ olm ];
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch b/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
+deleted file mode 100644
+index 7b5ae45d614a..000000000000
+--- a/pkgs/applications/networking/instant-messengers/gomuks/gomod.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index a07e991..ba5ae99 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -9,6 +9,7 @@ require (
+- 	github.com/lithammer/fuzzysearch v1.1.0
+- 	github.com/lucasb-eyer/go-colorful v1.0.3
+- 	github.com/mattn/go-runewidth v0.0.9
+-+	github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d
+- 	github.com/petermattis/goid v0.0.0-20180202154549-b0b1615b78e5 // indirect
+- 	github.com/pkg/errors v0.9.1
+- 	github.com/rivo/uniseg v0.1.0
