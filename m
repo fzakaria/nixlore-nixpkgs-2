@@ -1,45 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre: 8.43 -> 8.44
-Date: Wed, 24 Jun 2020 14:35:58 +0000
-Message-ID: <91410.patch.2599ba387f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <91410@nixpkgs.nixlore.dev>
-References: <91410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wordpress: 5.4.1 -> 5.4.2
+Date: Wed, 24 Jun 2020 14:50:22 +0000
+Message-ID: <91411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91410/commits/2599ba387f8ec537cc86ca0152a70a9d5d9c6b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91411
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.exim.org/lurker/message/20200212.174850.6edd8277.en.html
-(cherry picked from commit 4f97819812562c80549157054f797199e660deeb)
+###### Motivation for this change
 
-Fixes: CVE-2020-14155
-Closes: #91311
+> In affected versions of WordPress, when uploading themes, the name of the theme folder can be crafted in a way that could lead to JavaScript execution in /wp-admin on the themes page. This does require an admin to upload the theme, and is low severity self-XSS. This has been patched in version 5.4.2, along with all the previously affected versions via a minor release (5.3.4, 5.2.7, 5.1.6, 5.0.10, 4.9.15, 4.8.14, 4.7.18, 4.6.19, 4.5.22, 4.4.23, 4.3.24, 4.2.28, 4.1.31, 4.0.31, 3.9.32, 3.8.34, 3.7.34).
+
+https://nvd.nist.gov/vuln/detail/CVE-2020-4049
+
+Fixes: CVE-2020-4049
+Closes: #91305
+
+###### Things done
+
+Version bump and set up passthru.tests.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/pcre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index cf08f9893697..dc14ab73dcfa 100644
---- a/pkgs/development/libraries/pcre/default.nix
-+++ b/pkgs/development/libraries/pcre/default.nix
-@@ -8,7 +8,7 @@ with stdenv.lib;
- assert elem variant [ null "cpp" "pcre16" "pcre32" ];
- 
- let
--  version = "8.43";
-+  version = "8.44";
-   pname = if (variant == null) then "pcre"
-     else  if (variant == "cpp") then "pcre-cpp"
-     else  variant;
-@@ -18,7 +18,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://ftp.pcre.org/pub/pcre/pcre-${version}.tar.bz2";
--    sha256 = "0sxg1wlknq05ryq63h21cchjmcjkin9lmnqsmhs3h08301965rwi";
-+    sha256 = "0v9nk51wh55pcbnf2jr36yarz8ayajn6d7ywiq2wagivn9c8c40r";
-   };
- 
-   outputs = [ "bin" "dev" "out" "doc" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/91411
+base-commit: 0512c8f313b12e88cd41f65e460314abcb7366c6
