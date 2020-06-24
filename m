@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman package is missing conmon and runc dependencies
-Date: Wed, 24 Jun 2020 11:31:54 +0000
-Message-ID: <91391.c648765060@nixpkgs.nixlore.dev>
-In-Reply-To: <91391@nixpkgs.nixlore.dev>
-References: <91391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.70.0 -> 7.71.0
+Date: Wed, 24 Jun 2020 11:43:30 +0000
+Message-ID: <91399.c648769907@nixpkgs.nixlore.dev>
+In-Reply-To: <91399@nixpkgs.nixlore.dev>
+References: <91399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91391#issuecomment-648765060
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91399#issuecomment-648769907
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/podman
+Oh, OK; good to know.  Anyway, I meant mainly the other part of implication &ndash; that I can't see why patch in master/staging.
