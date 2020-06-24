@@ -1,37 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlp5:_7.11_=E2=86=92_7.12?=
-Date: Wed, 24 Jun 2020 20:11:22 +0000
-Message-ID: <91437.patch.8fe749c346ce@nixpkgs.nixlore.dev>
-In-Reply-To: <91437@nixpkgs.nixlore.dev>
-References: <91437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.purescript-language-server: init at 0.12.9
+Date: Wed, 24 Jun 2020 20:15:00 +0000
+Message-ID: <91438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91437/commits/8fe749c346ce4644974a14ef06baf0785d3c9804
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91438
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 9a69f88c8043..7e7c185fbc7a 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation {
- 
--  name = "camlp5-7.11";
-+  name = "camlp5-7.12";
- 
-   src = fetchzip {
--    url = "https://github.com/camlp5/camlp5/archive/rel711.tar.gz";
--    sha256 = "1s1f9i0r0czxlbnsaz4kvs2ahknmqxcm5ypl75g7scjcbl0an2x4";
-+    url = "https://github.com/camlp5/camlp5/archive/rel712.tar.gz";
-+    sha256 = "12ix5g15bys932hyf9gs637iz76m0ji9075d83jfdmx85q30llgf";
-   };
- 
-   buildInputs = [ ocaml ];
+Add the [purescript-language-server](https://github.com/nwolverson/purescript-language-server) tool.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91438
+base-commit: 0f436ea35845b60ab0eadb3831150f4e1129fa75
