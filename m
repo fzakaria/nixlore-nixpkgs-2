@@ -1,15 +1,16 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidiaLegacy340 doesn't compile on nixos 20.03
-Date: Wed, 24 Jun 2020 14:50:11 +0000
-Message-ID: <91054.c648868849@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2020 14:50:26 +0000
+Message-ID: <91054.c648869002@nixpkgs.nixlore.dev>
 In-Reply-To: <91054@nixpkgs.nixlore.dev>
 References: <91054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91054#issuecomment-648868849
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91054#issuecomment-648869002
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe 340.xx is EOL now, so using it runs the risk of it being incompatible with the latest kernel. If you find any patches for it, feel free to make a PR>
+The build appears to work if updated to 340.108. Example: https://github.com/tokudan/nixpkgs/commit/e2ba3982e428ec5e9530bbd21b83e81c84a1cf4f.
+I'm not using the driver, so I've got no sensible way of testing. Also I guess there are other checksums that need to be updated as well.
