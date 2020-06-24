@@ -1,87 +1,47 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.flask-admin: fix build
-Date: Wed, 24 Jun 2020 03:34:52 +0000
-Message-ID: <91390.patch.d1795bbb69fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] buku: 4.3 -> 4.4
+Date: Wed, 24 Jun 2020 03:34:53 +0000
+Message-ID: <91390.patch.af36ff22eabd@nixpkgs.nixlore.dev>
 In-Reply-To: <91390@nixpkgs.nixlore.dev>
 References: <91390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91390/commits/d1795bbb69fc2035b379edc805ef90733fa23b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91390/commits/af36ff22eabdbd7d08e70e8a12cde95f3020f807
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-admin/default.nix        | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/buku/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
-index 5803d8ea2c7d..dc1e795054fe 100644
---- a/pkgs/development/python-modules/flask-admin/default.nix
-+++ b/pkgs/development/python-modules/flask-admin/default.nix
-@@ -8,12 +8,16 @@
- , wtf-peewee
- , sqlalchemy
- , sqlalchemy-citext
-+, sqlalchemy-utils
- , flask-mongoengine
- , flask_sqlalchemy
- , flask-babelex
- , shapely
- , geoalchemy2
- , psycopg2
-+, arrow
-+, colour
-+, email_validator
- , flask
- , wtforms
- , isPy27
-@@ -22,12 +26,12 @@
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index f4018cff5f43..9b8f531e800e 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, python3, fetchFromGitHub }:
  
- buildPythonPackage rec {
-   pname = "flask-admin";
--  version = "1.5.3";
-+  version = "1.5.6";
+ with python3.pkgs; buildPythonApplication rec {
+-  version = "4.3";
++  version = "4.4";
+   pname = "buku";
  
-   src = fetchPypi {
-     pname = "Flask-Admin";
-     inherit version;
--    sha256 = "ca0be6ec11a6913b73f656c65c444ae5be416c57c75638dd3199376ce6bc7422";
-+    sha256 = "1f31vzc0p2xni5mh1wvjk9jxf4ddlx2fj4r0f3vv2n9db3c63iv8";
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "buku";
+     rev = "v${version}";
+-    sha256 = "1cq508ymak3g5fhi1n4bdiiqkc86s2l3k4dvzw842vv2x0441cac";
++    sha256 = "10r5f1n0vcxxmqqqsgmlvibwg1xffijrr2id6r140rgiyhprz556";
    };
  
    checkInputs = [
-@@ -38,12 +42,16 @@ buildPythonPackage rec {
-     wtf-peewee
-     sqlalchemy
-     sqlalchemy-citext
-+    sqlalchemy-utils
-     flask-mongoengine
-     flask_sqlalchemy
-     flask-babelex
-     shapely
-     geoalchemy2
-     psycopg2
-+    arrow
-+    colour
-+    email_validator
+@@ -38,6 +38,7 @@ with python3.pkgs; buildPythonApplication rec {
+     click
+     html5lib
+     vcrpy
++    toml
    ];
  
-   propagatedBuildInputs = [
-@@ -52,13 +60,14 @@ buildPythonPackage rec {
-   ] ++ lib.optionals isPy27 [ enum34 ];
- 
-   checkPhase = ''
--    # disable tests that require mongodb, postresql
-+    # disable tests that require mongodb, postresql, or network
-     nosetests \
-      -e "mongoengine" \
-      -e "pymongo" \
-      -e "test_form_upload" \
-      -e "test_postgres" \
-      -e "geoa" \
-+     -e "test_ajax_fk" \
-      flask_admin/tests
-   '';
- 
+   postPatch = ''
