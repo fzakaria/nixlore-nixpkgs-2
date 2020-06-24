@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] pcre: 8.43 -> 8.44
-Date: Wed, 24 Jun 2020 14:35:57 +0000
-Message-ID: <91410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcre: 8.43 -> 8.44
+Date: Wed, 24 Jun 2020 14:35:58 +0000
+Message-ID: <91410.patch.2599ba387f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <91410@nixpkgs.nixlore.dev>
+References: <91410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91410/commits/2599ba387f8ec537cc86ca0152a70a9d5d9c6b6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,29 @@ https://lists.exim.org/lurker/message/20200212.174850.6edd8277.en.html
 
 Fixes: CVE-2020-14155
 Closes: #91311
-
-###### Motivation for this change
-
-#91311
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91410
-base-commit: acaa67312348a00013c3863947f0fd3686a48907
+ pkgs/development/libraries/pcre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+index cf08f9893697..dc14ab73dcfa 100644
+--- a/pkgs/development/libraries/pcre/default.nix
++++ b/pkgs/development/libraries/pcre/default.nix
+@@ -8,7 +8,7 @@ with stdenv.lib;
+ assert elem variant [ null "cpp" "pcre16" "pcre32" ];
+ 
+ let
+-  version = "8.43";
++  version = "8.44";
+   pname = if (variant == null) then "pcre"
+     else  if (variant == "cpp") then "pcre-cpp"
+     else  variant;
+@@ -18,7 +18,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://ftp.pcre.org/pub/pcre/pcre-${version}.tar.bz2";
+-    sha256 = "0sxg1wlknq05ryq63h21cchjmcjkin9lmnqsmhs3h08301965rwi";
++    sha256 = "0v9nk51wh55pcbnf2jr36yarz8ayajn6d7ywiq2wagivn9c8c40r";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "doc" "man" ];
