@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspy: init at 7.0-rc2
-Date: Wed, 24 Jun 2020 11:57:22 +0000
-Message-ID: <91255.rc444841281@nixpkgs.nixlore.dev>
-In-Reply-To: <91255.rc443264367@nixpkgs.nixlore.dev>
-References: <91255@nixpkgs.nixlore.dev> <91255.rc443264367@nixpkgs.nixlore.dev>
+Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
+Date: Wed, 24 Jun 2020 12:33:30 +0000
+Message-ID: <91218.c648792018@nixpkgs.nixlore.dev>
+In-Reply-To: <91218@nixpkgs.nixlore.dev>
+References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91255#discussion_r444841281
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-648792018
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ilspy/default.nix b/pkgs/development/tools/ilspy/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ] ++ libs;
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/icsharpcode/AvaloniaILSpy/releases/download/v${version}/ILSpy-linux-x64-Release.zip";
-> +    sha256 = "1p1fkdkpbcqj2q4n7y241lzx98w33vmh4n2gahw7lbrrg1p7rxxa";
-> +  };
-> +
-> +  installPhase = ''
+@jsravn I think the pipewire systemd user service is missing `DBUS_SESSION_BUS_ADDRESS` here - not sure about why it's not part of the environment of systemd user services… :thinking: 
 
-Fair enough, as said you can always use overriding to add local packages to nixpkgs for your system.
+Regarding `DISPLAY`, `WAYLAND_DISPLAY`, `SWAYSOCK` etc.: https://github.com/swaywm/sway/wiki/Systemd-integration provides some suggestions on how this can be done in a less racy way, which should probably put into the Sway module (and abandon the other hacks currently in our Wiki)
