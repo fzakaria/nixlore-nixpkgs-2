@@ -1,29 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.bitstruct: 8.10.0 -> 8.11.0
-Date: Wed, 24 Jun 2020 21:17:40 +0000
-Message-ID: <91329.r437013443@nixpkgs.nixlore.dev>
-In-Reply-To: <91329@nixpkgs.nixlore.dev>
-References: <91329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nvidia_x11: 2020.06
+Date: Wed, 24 Jun 2020 21:23:00 +0000
+Message-ID: <91445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91329#pullrequestreview-437013443
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91445
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/91329
-11 packages failed to build:
-google-music-scripts python37Packages.audio-metadata python37Packages.google-music python37Packages.google-music-proto python37Packages.google-music-utils python38Packages.audio-metadata python38Packages.canmatrix python38Packages.canopen python38Packages.google-music python38Packages.google-music-proto python38Packages.google-music-utils
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-7 packages built:
-python27Packages.bitstruct python27Packages.canmatrix python27Packages.canopen python37Packages.bitstruct python37Packages.canmatrix python37Packages.canopen python38Packages.bitstruct
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91445
+base-commit: 3a44ede7110b47bd8fa8a4dbe027674b0ac81a12
