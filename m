@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc_latest: add alias
-Date: Thu, 25 Jun 2020 12:10:11 +0000
-Message-ID: <91487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc_latest: add alias
+Date: Thu, 25 Jun 2020 12:10:12 +0000
+Message-ID: <91487.patch.de35d8cdaa31@nixpkgs.nixlore.dev>
+In-Reply-To: <91487@nixpkgs.nixlore.dev>
+References: <91487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91487/commits/de35d8cdaa31422c7a591650718eceeb91f74a5c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,20 @@ Content-Transfer-Encoding: 8bit
 Our gcc version often lacks behind the latest supported version.
 To get the latest possible gcc version with all optimization/checks,
 this RFC adds an gcc_latest alias.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existingand applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91487
-base-commit: d35735ae2544d5dccb2ae7f8bcae5383e50cddbd
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a7bbe3ac539..852dcca5bc60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8475,6 +8475,8 @@ in
+     isl = if !stdenv.isDarwin then isl_0_17 else null;
+   }));
+ 
++  gcc_latest = gcc10;
++
+   gfortran = gfortran9;
+ 
+   gfortran48 = wrapCC (gcc48.cc.override {
