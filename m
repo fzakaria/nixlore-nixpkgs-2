@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.2.29 -> 7.2.31, 7.3.16 -> 7.3.19, 7.4.6 -> 7.4.7
-Date: Thu, 25 Jun 2020 20:31:43 +0000
-Message-ID: <91495.c649802287@nixpkgs.nixlore.dev>
-In-Reply-To: <91495@nixpkgs.nixlore.dev>
-References: <91495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dune-release: init at 1.3.3
+Date: Thu, 25 Jun 2020 20:34:49 +0000
+Message-ID: <91485.rc445822334@nixpkgs.nixlore.dev>
+In-Reply-To: <91485.patch.e35f9f596237@nixpkgs.nixlore.dev>
+References: <91485@nixpkgs.nixlore.dev> <91485.patch.e35f9f596237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91495#issuecomment-649802287
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485#discussion_r445822334
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin fixed in #91511
+> diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  # opam-format does not call curl at run time
+> +  configureFlags = [ "--disable-checks" ];
+> +
+> +  nativeBuildInputs = [ unzip ];
+> +  propagatedBuildInputs = [ opam-core opam-file-format ];
+> +
+> +  meta = with lib; {
+> +    inherit (opam-core.meta) homepage;
+
+License?
