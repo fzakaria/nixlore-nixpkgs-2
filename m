@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 3.2.1 -> 3.3.0
-Date: Thu, 25 Jun 2020 11:02:27 +0000
-Message-ID: <91468.merged.1593082947@nixpkgs.nixlore.dev>
-In-Reply-To: <91468@nixpkgs.nixlore.dev>
-References: <91468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.lazr-uri: 1.0.3 -> 1.0.4
+Date: Thu, 25 Jun 2020 11:05:16 +0000
+Message-ID: <91475.merged.1593083116@nixpkgs.nixlore.dev>
+In-Reply-To: <91475@nixpkgs.nixlore.dev>
+References: <91475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91475
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf9040bd15f1ba119ae42f6e05e389b38bc62b9.
+Merged into master as ebc22da72fbe697c37d092e30be1a9695cd71a61.
