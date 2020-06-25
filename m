@@ -1,15 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] chromium: 83.0.4103.106 -> 83.0.4103.116 (backport)
-Date: Thu, 25 Jun 2020 13:07:07 +0000
-Message-ID: <91427.merged.1593090427@nixpkgs.nixlore.dev>
-In-Reply-To: <91427@nixpkgs.nixlore.dev>
-References: <91427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.72.0 -> 0.73.0
+Date: Thu, 25 Jun 2020 13:13:49 +0000
+Message-ID: <91491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91427
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91491
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 41add65fb902263a4be67f8665edc154e763e8b1.
+###### Motivation for this change
+
+https://github.com/gohugoio/hugo/releases/tag/v0.73.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/91491)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91491
+base-commit: 37aab787f545631acd10a30bae65bdc4b3f2ddad
