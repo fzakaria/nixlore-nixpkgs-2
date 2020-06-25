@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] martin: init at 0.5.0
-Date: Thu, 25 Jun 2020 17:40:31 +0000
-Message-ID: <89629.c649723933@nixpkgs.nixlore.dev>
-In-Reply-To: <89629@nixpkgs.nixlore.dev>
-References: <89629@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 18:29:15 +0000
+Message-ID: <89629.rc445755635@nixpkgs.nixlore.dev>
+In-Reply-To: <89629.patch.d1ba7a4b2735@nixpkgs.nixlore.dev>
+References: <89629@nixpkgs.nixlore.dev> <89629.patch.d1ba7a4b2735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629#issuecomment-649723933
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629#discussion_r445755635
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build martin
+> diff --git a/pkgs/servers/martin/default.nix b/pkgs/servers/martin/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "urbica";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1i9zhmjkgid4s90n52wqmrl3lwswcaxd6d47ssycgjl1nv0jla4k";
+> +  };
+> +
+> +  cargoSha256 = "08rr783qvpm1q7s60k7mh3k5npf0lg5s1x74lnxcxdgrlgpn5gcf";
+> +  verifyCargoDeps = true;
+
+As pointed out to me in another PR, verifyCargoDeps is no longer used by buildRustPackage.
