@@ -1,15 +1,15 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "ConradMearns" <ConradMearns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add vend support to go-modules
-Date: Thu, 25 Jun 2020 22:11:07 +0000
-Message-ID: <89453.c649843371@nixpkgs.nixlore.dev>
-In-Reply-To: <89453@nixpkgs.nixlore.dev>
-References: <89453@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: "Obsidian" knowledge management tool
+Date: Thu, 25 Jun 2020 22:16:05 +0000
+Message-ID: <89089.c649845226@nixpkgs.nixlore.dev>
+In-Reply-To: <89089@nixpkgs.nixlore.dev>
+References: <89089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-649843371
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89089#issuecomment-649845226
+X-GitHub-Login: ConradMearns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar  @betawaffle any chance you can lend some support here? You both seemed to care about this from the issue.
+Not sure! I gave a quick glance at [wrap-gapps-hook.sh](https://github.com/NixOS/nixpkgs/blob/763fda70f081707bda58676123b702caae0d9db9/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh), and I'm not sure what the `--prefix` does, but it looks like the actions are similar.
