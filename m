@@ -1,61 +1,62 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.opam-core: init at 2.0.7
-Date: Thu, 25 Jun 2020 11:24:45 +0000
-Message-ID: <91485.patch.ca8a57027b91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.opam-format: init at 2.0.7
+Date: Thu, 25 Jun 2020 11:24:46 +0000
+Message-ID: <91485.patch.e35f9f596237@nixpkgs.nixlore.dev>
 In-Reply-To: <91485@nixpkgs.nixlore.dev>
 References: <91485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485/commits/ca8a57027b911fe8b2f934f8b8529c97092f39ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485/commits/e35f9f596237b14b242be6f504af47328863ee88
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/opam-core/default.nix       | 20 +++++++++++++++++++
+ .../ocaml-modules/opam-format/default.nix     | 21 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  4 ++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/opam-core/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/opam-format/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
 new file mode 100644
-index 000000000000..22c1ecdf7032
+index 000000000000..422729e6d0df
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-core/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildDunePackage, unzip
-+, opam, ocamlgraph, re, cppo }:
++++ b/pkgs/development/ocaml-modules/opam-format/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildDunePackage, unzip, opam-core, opam-file-format }:
 +
 +buildDunePackage rec {
-+  pname = "opam-core";
++  pname = "opam-format";
 +
-+  inherit (opam) src version;
++  inherit (opam-core) src version;
 +
-+  nativeBuildInputs = [ unzip cppo ];
-+  propagatedBuildInputs = [ ocamlgraph re ];
++  minimumOCamlVersion = "4.02.3";
 +
 +  # get rid of check for curl at configure time
-+  # opam-core does not call curl at run time
++  # opam-format does not call curl at run time
 +  configureFlags = [ "--disable-checks" ];
 +
-+  meta = opam.meta // {
-+    description = "Small standard library extensions, and generic system interaction modules used by opam";
++  nativeBuildInputs = [ unzip ];
++  propagatedBuildInputs = [ opam-core opam-file-format ];
++
++  meta = opam-core.meta // {
++    description = "Definition of opam datastructures and its file interface";
 +    maintainers = with lib.maintainers; [ sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 194abc496f25..22fa482dd014 100644
+index 22fa482dd014..38ffac149be4 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -668,6 +668,10 @@ let
+@@ -674,6 +674,10 @@ let
  
-     omd = callPackage ../development/ocaml-modules/omd { };
- 
-+    opam-core = callPackage ../development/ocaml-modules/opam-core {
-+      inherit (pkgs) opam unzip;
-+    };
-+
      opam-file-format = callPackage ../development/ocaml-modules/opam-file-format { };
  
++    opam-format = callPackage ../development/ocaml-modules/opam-format {
++      inherit (pkgs) unzip;
++    };
++
      opium = callPackage ../development/ocaml-modules/opium { };
+ 
+     opium_kernel = callPackage ../development/ocaml-modules/opium_kernel { };
