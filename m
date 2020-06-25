@@ -1,30 +1,15 @@
-From: "Siva Mahadevan" <me@svmhdvn.name>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/56] haskellPackages.hsimport: unbreak
-Date: Thu, 25 Jun 2020 08:44:08 +0000
-Message-ID: <91474.patch.2c69af8304b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/56] Merge pull request #91319 from maralorn/fix-glib
+Date: Thu, 25 Jun 2020 08:44:09 +0000
+Message-ID: <91474.patch.2b7f5c423bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <91474@nixpkgs.nixlore.dev>
 References: <91474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/2c69af8304b52ee93d52dac9155b259f0c29ec84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/2b7f5c423bbdafa35827e5da61a77d70c61ee649
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index cdb5795de4bb..b69a136dbea0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6372,7 +6372,6 @@ broken-packages:
-   - hsI2C
-   - hsignal
-   - hSimpleDB
--  - hsimport
-   - HsJudy
-   - hskeleton
-   - hslackbuilder
+[nixlore: commit 2b7f5c423bbdafa35827e5da61a77d70c61ee649 is a merge and has no patch of its own.]
