@@ -1,29 +1,54 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskonaut: init at 0.3.0
-Date: Thu, 25 Jun 2020 13:31:13 +0000
-Message-ID: <91460.rc445559605@nixpkgs.nixlore.dev>
-In-Reply-To: <91460.patch.2dad77e05c5e@nixpkgs.nixlore.dev>
-References: <91460@nixpkgs.nixlore.dev> <91460.patch.2dad77e05c5e@nixpkgs.nixlore.dev>
+Subject: python37Packages.progressbar2 fails to build with "error: option --addopts not recognized"
+Date: Thu, 25 Jun 2020 13:31:36 +0000
+Message-ID: <91492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91460#discussion_r445559605
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91492
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diskonaut/default.nix b/pkgs/tools/misc/diskonaut/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, rustPlatform, fetchFromGitHub }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "diskonaut";
-> +  version = "1.15.1";
+**Describe the bug**
 
-```suggestion
-  version = "0.3.0";
+When trying to build the package
+
+
+**To Reproduce**
+
+Any of 
+* `nix-env -iA nixos.python37Packages.progressbar2`
+* look at https://hydra.nixos.org/build/123012472
+
+
+**Additional context**
+
+According to https://hydra.nixos.org/api/scmdiff?uri=https%3A%2F%2Fgithub.com%2Fnixos%2Fnixpkgs.git&rev1=bbd12947de648afdf0895f6f816a29955c3b0e38&rev2=6f72f0b0df954e904d9fd1ef8a69fa3cc60059a9&branch=&type=git, `progressbar2` wasn't changed itself, so probably the python framework changed in a way such that you can't give `--addopts` manually anymore.
+
+**Notify maintainers**
+
+@ashgillman 
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.47, NixOS, 20.09pre231796.22a81aa5fc1 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"musnix, nixos-20.09pre231796.22a81aa5fc1, nixos-hardware"`
+ - channels(turion): `"home-manager, nixos-19.03-19.03.173691.34c7eb7545d, nixos-unstable-newer-20.09pre231796.22a81aa5fc1, nixpkgs-20.09pre231837.2cd2e7267e5"`
+ - nixpkgs: `/home/turion/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - python37Packages.progressbar2
+# a list of nixos modules affected by the problem
+module:
 ```
 
-This version looks wrong? The latest upstream is 0.3.0:
-
-https://github.com/imsnif/diskonaut/releases
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91492
