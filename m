@@ -1,41 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow: 0.4 -> 0.5
-Date: Thu, 25 Jun 2020 11:54:07 +0000
-Message-ID: <91403.rc445502030@nixpkgs.nixlore.dev>
-In-Reply-To: <91403.rc445249867@nixpkgs.nixlore.dev>
-References: <91403@nixpkgs.nixlore.dev> <91403.rc445249867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nvidia_x11: 2020.06
+Date: Thu, 25 Jun 2020 12:08:06 +0000
+Message-ID: <91445.c649501370@nixpkgs.nixlore.dev>
+In-Reply-To: <91445@nixpkgs.nixlore.dev>
+References: <91445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91403#discussion_r445502030
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91445#issuecomment-649501370
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
-> @@ -20,7 +25,14 @@ stdenv.mkDerivation rec {
->      "MODPDIR=${placeholder ''out''}/lib/modprobe.d"
->      "SYSDDIR=${placeholder ''out''}/lib/systemd/system"
+`nvidia_x11` and `nvidia_x11_legacy_390` builds with `linuxPackages_latest` (5.7) :tada: This would fix https://github.com/NixOS/nixpkgs/issues/90459
 
-Then it should IMHO go to `/usr/local/lib/systemd/system` – “System units installed by the administrator” resp. `$(PREFIX)/lib/systemd/system` since administrator does not create them. Packagers would then only change `PREFIX` (Debian distro packagers would also need to override `SYSDDIR=/lib/systemd/system` as per [their manual](http://manpages.ubuntu.com/manpages/groovy/man5/systemd.unit.5.html)).
+Changes for reference: 
 
-**Edit:** udev has the same structure ([Debian](http://manpages.ubuntu.com/manpages/groovy/man7/udev.7.html), [non-Debian](https://www.man7.org/linux/man-pages/man7/udev.7.html)). Maybe we should have `rootprefix` like systemd does: https://github.com/systemd/systemd/blob/b7d81d19cc13987319d61782d3b4c7bff8b0b4da/meson.build#L79-L86
+440.100
+> Added a workaround for some Pascal based notebooks, where the GPU could fall off the bus when idle.
+> 
+> Added support for the following GPUs:
+> 
+> GeForce GTX 1650 Ti
+> GeForce GTX 1650 Ti with Max-Q Design
+> GeForce RTX 2060 with Max-Q Design
+> Quadro T1000 with Max-Q Design
+> 
+> Added new "Connector-N" display device aliases to the X driver's X configuration option parser.  This is useful in conjunction with the "ConnectedMonitor" X configuration option, for emulating the presence of connected monitors without knowing what specific connectors are available.  See the "Display Device Names" appendix in the README for details.
 
-```make
-PREFIX := /usr/local
-# Debian distros use /lib instead of /usr/lib
-ROOTPREFIX := $(PREFIX)
-BINDIR := $(PREFIX)/bin
-UDEVDIR := $(ROOTPREFIX)/lib/udev/rules.d
-MODLDIR := $(ROOTPREFIX)/lib/modules-load.d
-MODPDIR := /lib/modprobe.d
-SYSDDIR := $(ROOTPREFIX)/lib/systemd/system
-```
+390.138
+> Fixed a driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "implicit declaration of function 'timespec_to_ns'".
+> Fixed a driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "implicit declaration of function 'getrawmonotonic'".
+> Fixed a driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "implicit declaration of function 'getnstimeofday'".
+> Fixed a driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "dereferencing pointer to incomplete type 'struct timeval'".
+> Fixed a driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "implicit declaration of function 'jiffies_to_timespec'".
+> Fixed driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "passing argument 4 of 'proc_create_data' from incompatible pointer type".
+> Fixed driver installation failure on Linux kernel 5.6 release candidates, where the NVIDIA kernel module failed to build with error "implicit declaration of function 'ioremap_nocache'".
+> Fixed driver installation failure on Oracle Linux 7.7 systems, where the NVIDIA kernel module failed to build with error "unknown type name 'vm_fault_t'".
+> Add PRIME Synchronization support for Linux kernel 5.4 and newer.
 
-Then normal distros would set `PREFIX=/usr`, NixOS would set `PREFIX=${placeholder "out"}` and Debian would set `PREFIX=/usr ROOTPREFIX=/`. And it would still be installed to `/usr/local` for people calling `make install` manually.
+340.108
 
-**Edit 2:** According to https://www.freedesktop.org/software/systemd/man/modules-load.d.html, `modules-load.d` supports that too:
-
-> Packages should install their configuration files in `/usr/lib/` (distribution packages) or `/usr/local/lib/` (local installs). Files in `/etc/` are reserved for the local administrator, who may use this logic to override the configuration files installed by vendor packages. It is recommended to prefix all filenames with a two-digit number and a dash, to simplify the ordering of the files.
-
-So the only odd one out is [`modprobe.d`](https://man7.org/linux/man-pages/man5/modprobe.d.5.html). But there it might still be preferable to override the `/lib/xow-blacklist.conf` file installed by package manager (since package manager can repair that). If user administrator sets up their own blacklist in `/etc`, overriding it would not be so painless.
+> Updated the nvidia-drm kernel module for compatibility with the removal of the DRIVER_PRIME flag in recent Linux kernel versions.
+> Updated nvidia-bug-report.sh to search the systemd journal for gdm-x-session logs.
+> Fixed a bug that could prevent nvidia-xconfig from disabling the X Composite extension on version 1.20 of the X.org X server.
+> Added support to nvidia-installer for systems which provide ncurses libraries supporting the ncurses widechar ABI only.
+> Updated nvidia-installer to avoid problems with commands whose proper functionality may be dependent on system localization (e.g. via the LANG environment variable.) For example, some kernel configurations may produce unusable kernel modules if LANG is set to a language other than English.
+> Updated nvidia-installer for better compatibility with ncurses when libncurses.so.6 exposes the ncurses reentrant ABI, such as on openSUSE Leap 15 and SUSE Linux Enterprise 15.
+> Fixed a build failure, "too many arguments to function 'get_user_pages'", when building the NVIDIA kernel module for Linux kernel v4.4.168.
+> Fixed a build failure, "implicit declaration of function do_gettimeofday", when building the NVIDIA kernel module for Linux kernel 5.0 release candidates.
