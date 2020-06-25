@@ -1,15 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: php-7.4.6: 2 advisories [8.8]
-Date: Thu, 25 Jun 2020 14:15:26 +0000
-Message-ID: <90924.c649571967@nixpkgs.nixlore.dev>
-In-Reply-To: <90924@nixpkgs.nixlore.dev>
-References: <90924@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: php-7.3.16: 1 advisory [5.3]
+Date: Thu, 25 Jun 2020 14:20:15 +0000
+Message-ID: <90921.c649577249@nixpkgs.nixlore.dev>
+In-Reply-To: <90921@nixpkgs.nixlore.dev>
+References: <90921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90924#issuecomment-649571967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90921#issuecomment-649577249
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-7065 fixed in 7.4.4 and 7.3.16
+Fixed in 7.4.6, 7.3.18, and 7.2.31
