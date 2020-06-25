@@ -1,15 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/56] Merge pull request #91251 from maralorn/fix-hnix
-Date: Thu, 25 Jun 2020 08:43:58 +0000
-Message-ID: <91474.patch.a0fe5228eb57@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/56] xmobar: update patch description
+Date: Thu, 25 Jun 2020 08:43:59 +0000
+Message-ID: <91474.patch.6e36b3ac40fc@nixpkgs.nixlore.dev>
 In-Reply-To: <91474@nixpkgs.nixlore.dev>
 References: <91474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/a0fe5228eb57a4d02708f0670dd116976fdd026a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/6e36b3ac40fce322ee0c442a74a59450ca6b7f29
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a0fe5228eb57a4d02708f0670dd116976fdd026a is a merge and has no patch of its own.]
+M  pkgs/development/haskell-modules/configuration-common.nix
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1976d3307c5f..d827c7cb88a8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1120,8 +1120,8 @@ self: super: {
+   # });
+   libnix = dontCheck super.libnix;
+ 
+-  # Jailbreak: https://github.com/jaor/xmobar/issues/463
+-  # The test suite tries to mess with ALSA, which doesn't work in the build sandbox.
++  # 2020-06-23: NOTE: > 0.33 => rm 464.patch: https://github.com/jaor/xmobar/issues/466
++  # dontCheck: The test suite tries to mess with ALSA, which doesn't work in the build sandbox.
+   xmobar = appendPatch (dontCheck super.xmobar) (pkgs.fetchpatch {
+     url = "https://github.com/jaor/xmobar/pull/464.patch";
+     sha256 = "0y1dd878yzy1cx0cjj0ijd3dmywr7jdmk68vxdjimxzblrdw1al6";
