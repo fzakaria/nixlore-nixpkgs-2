@@ -1,33 +1,35 @@
-From: "ConradMearns" <ConradMearns@users.noreply.github.com>
+From: "Conrad Mearns" <conradmearns@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] obsidian: init at 0.7.3
-Date: Thu, 25 Jun 2020 00:56:51 +0000
-Message-ID: <91454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maintainers: add conradmearns
+Date: Thu, 25 Jun 2020 00:56:52 +0000
+Message-ID: <91454.patch.14ddd784d342@nixpkgs.nixlore.dev>
+In-Reply-To: <91454@nixpkgs.nixlore.dev>
+References: <91454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454/commits/14ddd784d3421701fbc7a780368295b753747d30
 X-GitHub-Login: ConradMearns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds Obsidian editor version 0.7.3 (#89089)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91454
-base-commit: 8531aee99f4907bd255545eb94468e52a79a44f1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdc2a1a83bd5..abc645d6b350 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1598,6 +1598,12 @@
+     githubId = 32609395;
+     name = "B YI";
+   };
++  conradmearns = {
++    email = "conradmearns+github@pm.me";
++    github = "ConradMearns";
++    githubId = 5510514;
++    name = "Conrad Mearns";
++  };
+   couchemar = {
+     email = "couchemar@yandex.ru";
+     github = "couchemar";
