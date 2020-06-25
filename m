@@ -1,38 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] SDL2: get native wayland-scanner
-Date: Thu, 25 Jun 2020 01:28:22 +0000
-Message-ID: <91457.patch.1a835f911b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] strace: use host perl
+Date: Thu, 25 Jun 2020 01:28:23 +0000
+Message-ID: <91457.patch.3f41da9b38af@nixpkgs.nixlore.dev>
 In-Reply-To: <91457@nixpkgs.nixlore.dev>
 References: <91457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/1a835f911b309c3a44a86ff6652cbc9502bfd772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/3f41da9b38af0324aa66a8c443373a308b0f8552
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+perl needs to be in buildInputs for patchShebangs to work properly
 ---
- pkgs/development/libraries/SDL2/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 5f3d42b4da37..40fe1c42d7a6 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -42,9 +42,14 @@ stdenv.mkDerivation rec {
-     substituteInPlace include/SDL_opengl_glext.h \
-       --replace "typedef ptrdiff_t GLsizeiptr;" "typedef signed long int khronos_ssize_t; typedef khronos_ssize_t GLsizeiptr;" \
-       --replace "typedef ptrdiff_t GLintptr;" "typedef signed long int khronos_intptr_t; typedef khronos_intptr_t GLintptr;"
-+
-+    substituteInPlace configure \
-+      --replace 'WAYLAND_SCANNER=`$PKG_CONFIG --variable=wayland_scanner wayland-scanner`' 'WAYLAND_SCANNER=`pkg-config --variable=wayland_scanner wayland-scanner`'
-   '';
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 23700a2ddc2d..cbae92dd6d13 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -12,9 +12,9 @@ stdenv.mkDerivation rec {
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl ];
  
--  nativeBuildInputs = [ pkgconfig ];
-+  depsBuildBuild = [ pkgconfig ];
-+
-+  nativeBuildInputs = [ pkgconfig wayland ];
+-  buildInputs = stdenv.lib.optional libunwind.supportsHost libunwind; # support -k
++  buildInputs = [ perl.out ] ++ stdenv.lib.optional libunwind.supportsHost libunwind; # support -k
  
-   propagatedBuildInputs = dlopenPropagatedBuildInputs;
+-  postPatch = "patchShebangs strace-graph";
++  postPatch = "patchShebangs --host strace-graph";
+ 
+   configureFlags = stdenv.lib.optional (!stdenv.hostPlatform.isx86) "--enable-mpers=check";
  
