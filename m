@@ -1,50 +1,27 @@
-From: "Corbin" <cds@corbinsimpson.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python-igraph: Don't use vendored library.
-Date: Thu, 25 Jun 2020 08:36:13 +0000
-Message-ID: <91473.patch.dfcac3fccd0a@nixpkgs.nixlore.dev>
-In-Reply-To: <91473@nixpkgs.nixlore.dev>
-References: <91473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asuka: init at 0.8.0
+Date: Thu, 25 Jun 2020 08:39:07 +0000
+Message-ID: <91453.rc445399349@nixpkgs.nixlore.dev>
+In-Reply-To: <91453.rc445331270@nixpkgs.nixlore.dev>
+References: <91453@nixpkgs.nixlore.dev> <91453.rc445331270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91473/commits/dfcac3fccd0a6fc45be51d1cfe985ca71ccd2246
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91453#discussion_r445399349
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #70543.
----
- .../development/python-modules/python-igraph/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/browsers/asuka/default.nix b/pkgs/applications/networking/browsers/asuka/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    url = "https://git.sr.ht/~julienxx/${pname}/archive/${version}.tar.gz";
+> +    sha256 = "10hmsdwf2nrsmpycqa08vd31c6vhx7w5fhvv5a9f92sqp0lcavf0";
+> +  };
+> +
+> +  cargoPatches = [ ./cargo-lock.patch ];
+> +
+> +  cargoSha256 = "0csj63x77nkdh543pzl9cbaip6xp8anw0942hc6j19y7yicd29ns";
+> +  verifyCargoDeps = true;
 
-diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
-index a2bf20188ff1..12a327be2a67 100644
---- a/pkgs/development/python-modules/python-igraph/default.nix
-+++ b/pkgs/development/python-modules/python-igraph/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage, fetchPypi, lib, isPy3k
--, pkgconfig, igraph }:
-+, pkgconfig, igraph
-+, texttable }:
- 
- buildPythonPackage rec {
-   pname = "python-igraph";
-@@ -7,12 +8,18 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ igraph ];
-+  propagatedBuildInputs = [ texttable ];
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "4601638d7d22eae7608cdf793efac75e6c039770ec4bd2cecf76378c84ce7d72";
-   };
- 
-+  # NB: We want to use our igraph, not vendored igraph, but even with
-+  # pkg-config on the PATH, their custom setup.py still needs to be explicitly
-+  # told to do it. ~ C.
-+  setupPyGlobalFlags = [ "--use-pkg-config" ];
-+
-   doCheck = !isPy3k;
- 
-   meta = {
+Removed.
