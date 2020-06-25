@@ -1,15 +1,15 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: uvloop: fix build on all platforms
-Date: Thu, 25 Jun 2020 12:57:22 +0000
-Message-ID: <91488.c649523813@nixpkgs.nixlore.dev>
-In-Reply-To: <91488@nixpkgs.nixlore.dev>
-References: <91488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] use latest protobuf (3.12), remove overrides where possible
+Date: Thu, 25 Jun 2020 13:02:04 +0000
+Message-ID: <91446.c649526104@nixpkgs.nixlore.dev>
+In-Reply-To: <91446@nixpkgs.nixlore.dev>
+References: <91446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91488#issuecomment-649523813
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#issuecomment-649526104
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense - I've re-tested the update on darwin and nixos. Thanks for the super-quick comments!
+@GrahamcOfBorg build python38Packages.cirq python37Packages.cirq
