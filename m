@@ -1,32 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/blockbook-frontend: init
-Date: Thu, 25 Jun 2020 14:55:34 +0000
-Message-ID: <91497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] blockbook: add static files necessary for module
+Date: Thu, 25 Jun 2020 14:55:35 +0000
+Message-ID: <91497.patch.d37f1f8095e1@nixpkgs.nixlore.dev>
+In-Reply-To: <91497@nixpkgs.nixlore.dev>
+References: <91497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497/commits/d37f1f8095e1ed65ff4c981d2b66d0ff0e326dee
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Initial definition of blockbook-frontend service - blockchain explorer, its test and a small change to the package itself so we can run this as a service with multiple instances and different blockchains.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91497
-base-commit: f9dffc647521a40935242ee21b29688a4e88f067
+ pkgs/servers/blockbook/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
+index 4afabb858c38..3dad2f1c6cea 100644
+--- a/pkgs/servers/blockbook/default.nix
++++ b/pkgs/servers/blockbook/default.nix
+@@ -61,6 +61,12 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
++  postInstall = ''
++    mkdir -p $out/share/
++    cp -r $src/static/templates/ $out/share/
++    cp -r $src/static/css/ $out/share/
++  '';
++
+   meta = with lib; {
+     description = "Trezor address/account balance backend";
+     homepage = "https://github.com/trezor/blockbook";
