@@ -1,31 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castor: remove verifyCargoDeps
-Date: Thu, 25 Jun 2020 06:37:43 +0000
-Message-ID: <91467.patch.49c99ca796f5@nixpkgs.nixlore.dev>
-In-Reply-To: <91467@nixpkgs.nixlore.dev>
-References: <91467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-buildtools: 3.2.1 -> 3.3.0
+Date: Thu, 25 Jun 2020 06:40:51 +0000
+Message-ID: <91468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91467/commits/49c99ca796f5c6f9f94e105040d184e3d3920d77
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91468
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This attribute is not used anymore by buildRustPackage.
----
- pkgs/applications/networking/browsers/castor/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/castor/default.nix b/pkgs/applications/networking/browsers/castor/default.nix
-index 6209c3263bcd..6163323fff6b 100644
---- a/pkgs/applications/networking/browsers/castor/default.nix
-+++ b/pkgs/applications/networking/browsers/castor/default.nix
-@@ -21,7 +21,6 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   cargoSha256 = "04w49wka1vkb295lk6fzd6c5rwhzrqkp26hd5d94rx7bhcjmmb9w";
--  verifyCargoDeps = true;
- 
-   nativeBuildInputs = [
-     pkg-config
+[Version 3.3.0](https://github.com/bazelbuild/buildtools/releases/tag/3.3.0) is a bug fix release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91468
+base-commit: 10496b449b33673c2fbe42a00f6e6f7426192085
