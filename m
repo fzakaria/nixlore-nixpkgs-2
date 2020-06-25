@@ -1,68 +1,69 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pytest-freezgun: init at 0.4.1
-Date: Thu, 25 Jun 2020 09:36:05 +0000
-Message-ID: <91479.patch.73e514993a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3.pkgs.jaraco_itertools: fix build
+Date: Thu, 25 Jun 2020 09:36:06 +0000
+Message-ID: <91479.patch.2a4930648262@nixpkgs.nixlore.dev>
 In-Reply-To: <91479@nixpkgs.nixlore.dev>
 References: <91479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91479/commits/73e514993a0784227aa79968d828cb8d22df9849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91479/commits/2a4930648262a87837f217f5997bbb44ae994ce9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-freezegun/default.nix              | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-freezegun/default.nix
+ ...t-run-flake8-checks-during-the-build.patch | 27 +++++++++++++++++++
+ .../jaraco_itertools/default.nix              |  5 ++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
 
-diff --git a/pkgs/development/python-modules/pytest-freezegun/default.nix b/pkgs/development/python-modules/pytest-freezegun/default.nix
+diff --git a/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch b/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
 new file mode 100644
-index 000000000000..8809bc143cb0
+index 000000000000..2dcf7d648626
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-freezegun/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, freezegun
-+, pytest
-+}:
++++ b/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
+@@ -0,0 +1,27 @@
++From fd56b0d85393d684bd3bf99f33d8638da884282f Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
++Date: Thu, 25 Jun 2020 09:52:11 +0100
++Subject: [PATCH] disable flake8/black8/coverage from tests
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+buildPythonPackage rec {
-+  pname = "pytest-freezegun";
-+  version = "0.4.1";
++Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
++---
++ pytest.ini | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "060cdf192848e50a4a681a5e73f8b544c4ee5ebc1fab3cb7223a0097bac2f83f";
-+  };
++diff --git a/pytest.ini b/pytest.ini
++index 5027d34..4e2a2d2 100644
++--- a/pytest.ini
+++++ b/pytest.ini
++@@ -1,5 +1,5 @@
++ [pytest]
++ norecursedirs=dist build .tox .eggs
++-addopts=--doctest-modules --flake8 --black --cov
+++addopts=--doctest-modules
++ doctest_optionflags=ALLOW_UNICODE ELLIPSIS ALLOW_BYTES
++ filterwarnings=
++-- 
++2.27.0
 +
-+  propagatedBuildInputs = [
-+    freezegun
-+    pytest
-+  ];
-+
-+  meta = with lib; {
-+    description = "Wrap tests with fixtures in freeze_time";
-+    homepage = "https://github.com/ktosiek/pytest-freezegun";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.mic92 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a3cbae305cd..c75b84e8ede7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -950,6 +950,8 @@ in {
-     mpi = pkgs.openmpi;
+diff --git a/pkgs/development/python-modules/jaraco_itertools/default.nix b/pkgs/development/python-modules/jaraco_itertools/default.nix
+index 7f1d954f68d2..5df70b6da97b 100644
+--- a/pkgs/development/python-modules/jaraco_itertools/default.nix
++++ b/pkgs/development/python-modules/jaraco_itertools/default.nix
+@@ -12,6 +12,11 @@ buildPythonPackage rec {
    };
  
-+  pytest-freezegun = callPackage ../development/python-modules/pytest-freezegun { };
+   nativeBuildInputs = [ setuptools_scm ];
 +
-   python-baseconv = callPackage ../development/python-modules/python-baseconv { };
++  patches = [
++    ./0001-Don-t-run-flake8-checks-during-the-build.patch
++  ];
++
+   propagatedBuildInputs = [ inflect more-itertools six ];
+   checkInputs = [ pytest ];
  
-   pycognito = callPackage ../development/python-modules/pycognito { };
