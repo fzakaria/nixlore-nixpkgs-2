@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] php: 7.2.29 -> 7.2.31, 7.3.16 -> 7.3.19, 7.4.6 -> 7.4.7
-Date: Thu, 25 Jun 2020 16:03:18 +0000
-Message-ID: <91496.c649653389@nixpkgs.nixlore.dev>
-In-Reply-To: <91496@nixpkgs.nixlore.dev>
-References: <91496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.buildOasis: fix handling of installation prefix
+Date: Thu, 25 Jun 2020 16:09:53 +0000
+Message-ID: <91465.c649662971@nixpkgs.nixlore.dev>
+In-Reply-To: <91465@nixpkgs.nixlore.dev>
+References: <91465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91496#issuecomment-649653389
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91465#issuecomment-649662971
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php72 php73 php74
+@GrahamcOfBorg build ocamlPackages.pgsolver ocaml-ng.ocamlPackages_4_11.tcslib
