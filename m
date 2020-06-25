@@ -1,21 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
-Date: Thu, 25 Jun 2020 15:08:45 +0000
-Message-ID: <91279.rc445631465@nixpkgs.nixlore.dev>
-In-Reply-To: <91279.rc445441595@nixpkgs.nixlore.dev>
-References: <91279@nixpkgs.nixlore.dev> <91279.rc445441595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: fix error of gvim when guiSupport = false
+Date: Thu, 25 Jun 2020 16:32:58 +0000
+Message-ID: <91150.c649677114@nixpkgs.nixlore.dev>
+In-Reply-To: <91150@nixpkgs.nixlore.dev>
+References: <91150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#discussion_r445631465
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91150#issuecomment-649677114
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/haskell-language-server/default.nix b/pkgs/development/tools/haskell/haskell-language-server/default.nix
-> @@ -0,0 +1,67 @@
-> +{ mkDerivation, fetchgit
+Hm, my current use of this command is `guiSupport = "no"`, so this patch doesn't work for me as-is. The patch expects a `"false"` string and @teto mentions `false` bool. What's the canon/proper value here?
 
-> cabal2nix does miss the git dependency and the preCheck hook
-
-Ah, yeah, so these two things should be added in the `configuration-common.nix` file (if possible).
+Alternatively, sidestep the issue: `[[ ! -e $out/bin/gvim ]] || patchelf`?
