@@ -1,35 +1,36 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: 2.35.1 -> 2.35.2
-Date: Thu, 25 Jun 2020 17:00:10 +0000
-Message-ID: <91501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: 2.35.1 -> 2.35.2
+Date: Thu, 25 Jun 2020 17:00:11 +0000
+Message-ID: <91501.patch.7d451427304a@nixpkgs.nixlore.dev>
+In-Reply-To: <91501@nixpkgs.nixlore.dev>
+References: <91501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91501/commits/7d451427304a4ddd7228df5b4b09452ab55a9190
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The growpart NixOS module is currently broken because it seems our `cloud-util` version requires `util-linux 2.35.2`: upgrading `util-linux` fixes the NixOS ` boot-ec2-nixops` test.
-
-Note I didn't test this patch because of the massive rebuild. I instead overrided the `growpart` module with this `util-linux` version to check it fixes the issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91501
-base-commit: 6f72f0b0df954e904d9fd1ef8a69fa3cc60059a9
+ pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index aa23a162a929..fafa8fe6e836 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "util-linux";
+-  version = "2.35.1";
++  version = "2.35.2";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1yfpy6bkab4jw61mpx48gfy24yrqp4a7arvpis8csrkk53fkxpnr";
++    sha256 = "12mm5qvkq1vpllfv99gq93lkxlvysp1yxgh1392dkg7nh8g47dr1";
+   };
+ 
+   patches = [
