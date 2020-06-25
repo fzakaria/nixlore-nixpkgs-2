@@ -1,47 +1,32 @@
-From: "Dan Callahan" <dan.callahan@gmail.com>
+From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typeguard: fix tests
-Date: Wed, 24 Jun 2020 23:22:39 +0000
-Message-ID: <91451.patch.40fb898673b4@nixpkgs.nixlore.dev>
-In-Reply-To: <91451@nixpkgs.nixlore.dev>
-References: <91451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unity3d: fix editor not launching due to missing libraries
+Date: Thu, 25 Jun 2020 00:02:00 +0000
+Message-ID: <91452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91451/commits/40fb898673b427fbfc2c4a0ebeb821d5aa3531be
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91452
+X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by 9993c38682d2889b784c845145d7b00c1fb126ec
+###### Motivation for this change
+Fixes #86639
 
-    Traceback:
-    tests/test_typeguard_py36.py:7: in <module>
-        from typing_extensions import Literal
-    E   ModuleNotFoundError: No module named 'typing_extensions'
+###### Things done
 
-Resolved by adding typing-extensions to checkInputs
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/typeguard/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
-index da75b7f18dca..7541d717e8a9 100644
---- a/pkgs/development/python-modules/typeguard/default.nix
-+++ b/pkgs/development/python-modules/typeguard/default.nix
-@@ -4,6 +4,7 @@
- , stdenv
- , setuptools_scm
- , pytest
-+, typing-extensions
- , glibcLocales
- }:
- 
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     substituteInPlace setup.cfg --replace " --cov" ""
-   '';
- 
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytest typing-extensions ];
- 
-   checkPhase = ''
-     py.test .
+GitHub: https://github.com/NixOS/nixpkgs/pull/91452
+base-commit: 5f0cf22c59b151bb378c100d55be278e2b218851
