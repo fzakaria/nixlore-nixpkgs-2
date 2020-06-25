@@ -1,17 +1,39 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkFont derivation for unified font packaging
-Date: Thu, 25 Jun 2020 21:51:57 +0000
-Message-ID: <91518.c649836009@nixpkgs.nixlore.dev>
-In-Reply-To: <91518@nixpkgs.nixlore.dev>
-References: <91518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (4/x)
+Date: Thu, 25 Jun 2020 21:58:12 +0000
+Message-ID: <91519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518#issuecomment-649836009
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91519
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created diffs for all derivations, from `a` their original form to `b` their mkFont version: https://gist.github.com/Valodim/d17a6bf89d6a52e56d493d3532c6fa30
+###### Motivation for this change
 
-For each derivation I output the file contents (just `find`) of the new package, and then a diff (`git diff --no-index a/ b/`) to the old one. It's fairly easy to spot differences in this format, but I'm sure I missed some issues :) Still, it's easy to see that the overall consistency is much better than before.
+Remove obsolete overrides on the following haskellPackages:
+
+* stm-conduit: -dontCheck
+* asn1-encoding: -dontCheck
+* geodetics: -dontCheck
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91519
+base-commit: c025ba4b9079e1e2600005699c321edc076cf19a
