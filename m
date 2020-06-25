@@ -1,69 +1,48 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] corerad: 0.2.6 -> 0.2.7
-Date: Thu, 25 Jun 2020 02:14:00 +0000
-Message-ID: <91458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] corerad: 0.2.6 -> 0.2.7
+Date: Thu, 25 Jun 2020 02:14:01 +0000
+Message-ID: <91458.patch.16a7ae0d64d1@nixpkgs.nixlore.dev>
+In-Reply-To: <91458@nixpkgs.nixlore.dev>
+References: <91458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458/commits/16a7ae0d64d1f622ac127128fe2b8e921caa823d
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New CoreRAD release, support for systemd readiness notification. See second commit for the unit change, and https://www.freedesktop.org/software/systemd/man/sd_notify.html#Description for documentation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Binary builds, tests continue to pass.
-```
-$ ./result/bin/corerad -h
-CoreRAD v0.2.7 BETA (2020-06-24)
-flags:
-  -c string
-        path to configuration file (default "corerad.toml")
-  -init
-        write out a default configuration file to "corerad.toml" and exit
-```
-```
-client: waiting for success: ping -c 1 fd00:dead:beef:dead::1
-(0.02 seconds)
-(7.85 seconds)
-Verify SLAAC on client
-client: waiting for success: rdisc6 -1 -r 10 eth1
-(0.32 seconds)
-client: waiting for success: ip -6 addr show dev eth1 | grep -q 'fd00:dead:beef:dead:'
-(0.02 seconds)
-client: must succeed: ip -6 addr show dev eth1
-(0.00 seconds)
-(0.34 seconds)
-Verify HTTP debug server is configured
-router: must succeed: curl localhost:9430/metrics
-(0.05 seconds)
-(0.05 seconds)
-(8.35 seconds)
-test script finished in 8.37s
-cleaning up
-killing client (pid 6)
-killing router (pid 17)
-(0.00 seconds)
-/nix/store/b9s5ql4qsfqh69srjdpvry695cbzrbnr-vm-test-run-unnamed
-```
-/cc @jonringer @marsam per previous PRs (thank you again!)
-
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91458
-base-commit: cd555fdab23426a655746798bd6e253eb8c08bd0
+ pkgs/tools/networking/corerad/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index bbdb98ae4950..1a29e5305e35 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "corerad";
+-  version = "0.2.6";
++  version = "0.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mdlayher";
+     repo = "corerad";
+     rev = "v${version}";
+-    sha256 = "16rwydvqkzi0jlgwpl3d4f8zd35y4lv4h5xa30ybqmwwp1k5ymf0";
++    sha256 = "073hjbwra8ihh11ha5ajqq2r98cc5li4k0xs4p4s055q197zj3aa";
+   };
+ 
+-  vendorSha256 = "1431fvi9b0id3zhgkxhiampc5avvp998lncyd5l2gn5py3qz6sdl";
++  vendorSha256 = "19hp8xqr50v8h9vblihalvkb9ll8c0v4p071j9j1zkbjhnb07rca";
+ 
+   buildFlagsArray = ''
+     -ldflags=
+-    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1591474872
++    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1593050100
+     -X github.com/mdlayher/corerad/internal/build.linkVersion=v${version}
+   '';
+ 
