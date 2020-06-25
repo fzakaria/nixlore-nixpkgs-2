@@ -1,84 +1,35 @@
-From: "Break Yang" <breakds@gmail.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.gdown: init at 3.11.1
-Date: Thu, 25 Jun 2020 04:27:13 +0000
-Message-ID: <91462.patch.ad2d8de6586d@nixpkgs.nixlore.dev>
-In-Reply-To: <91462@nixpkgs.nixlore.dev>
-References: <91462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_15: init at 1.15beta1
+Date: Thu, 25 Jun 2020 05:05:51 +0000
+Message-ID: <91463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91462/commits/ad2d8de6586de623571e8290a51386f0ef464d27
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91463
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gdown/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/gdown/default.nix
+This lets us have go 1.15 packaged before it drops in august, and
+hopefully means we can flip over to go 1.15 more easily since the delta
+since 1.15beta1 should be smaller
 
-diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
-new file mode 100644
-index 000000000000..74eb5de4865e
---- /dev/null
-+++ b/pkgs/development/python-modules/gdown/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, filelock
-+, requests
-+, tqdm
-+, setuptools
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "gdown";
-+  version = "3.11.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1p023812hh7w7d08njjsfn0xzldl4m73yx8p243yb2q49ypjl6nz";
-+  };
-+
-+  propagatedBuildInputs = [ filelock requests tqdm setuptools ];
-+
-+  checkPhase = ''
-+    $out/bin/gdown --help > /dev/null
-+  '';
-+
-+  meta = with lib; {
-+    description = "A CLI tool for downloading large files from Google Drive";
-+    homepage = "https://github.com/wkentaro/gdown";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ breakds ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 413bc6de3488..129685222863 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3876,6 +3876,8 @@ in
- 
-   google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
- 
-+  gdown = with python3Packages; toPythonApplication gdown;
-+
-   gopro = callPackage ../tools/video/gopro { };
- 
-   gource = callPackage ../applications/version-management/gource { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a7d87a9ae34..2747d9008253 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2953,6 +2953,8 @@ in {
- 
-   googletrans = callPackage ../development/python-modules/googletrans { };
- 
-+  gdown = callPackage ../development/python-modules/gdown { };
-+
-   gpapi = callPackage ../development/python-modules/gpapi { };
-   gplaycli = callPackage ../development/python-modules/gplaycli { };
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91463
+base-commit: 8a3547afe972bffd6bb912bc22940bc8bfa80b12
