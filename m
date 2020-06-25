@@ -1,34 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] CloudCompare, pdal, libe57format, MeshLabXML
-Date: Thu, 25 Jun 2020 22:31:58 +0000
-Message-ID: <91523.rc445874446@nixpkgs.nixlore.dev>
-In-Reply-To: <91523.patch.254c2fb8d0b4@nixpkgs.nixlore.dev>
-References: <91523@nixpkgs.nixlore.dev> <91523.patch.254c2fb8d0b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-generate-config: add Rust stub with tests
+Date: Thu, 25 Jun 2020 22:32:00 +0000
+Message-ID: <91353.c649850455@nixpkgs.nixlore.dev>
+In-Reply-To: <91353@nixpkgs.nixlore.dev>
+References: <91353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523#discussion_r445874446
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353#issuecomment-649850455
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
-> @@ -0,0 +1,86 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitHub,
-> +
-> +  cmake,
-> +
-> +  dxflib,
+I will say that I haven't looked at it since earlier this year, and my lack of experience with Rust may have caused me to do wrong things. But when I tried *things* with cross-compilation and rust it didn't work as expected.
 
-usually see
-```suggestion
-, fetchFromGitHub
-
-, cmake,
-
-, dxflib
-```
-
-also the newlines look kind of odd...
+I don't know that right now it is an issue, but I wanted to make my concern known. I don't really know either how to test this correctly :).
