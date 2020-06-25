@@ -1,15 +1,26 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.capturer: 2.4 -> 3.0
-Date: Thu, 25 Jun 2020 10:41:10 +0000
-Message-ID: <91330.c649459964@nixpkgs.nixlore.dev>
-In-Reply-To: <91330@nixpkgs.nixlore.dev>
-References: <91330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octoprint: freeze deps and fix build
+Date: Thu, 25 Jun 2020 10:56:56 +0000
+Message-ID: <91417.c649467563@nixpkgs.nixlore.dev>
+In-Reply-To: <91417@nixpkgs.nixlore.dev>
+References: <91417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91330#issuecomment-649459964
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91417#issuecomment-649467563
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the packages that fails to build, are made by the same author. So if everyone of the packages are updated, then it should work fine ;) @FRidh any input here?
+@gebner Thanks for the fix to uvloop, I've rebased onto the latest master containing your changes.
+I've also fixed the sentry-sdk and trytond dependencies.
+
+The octoprint build still fails because of conflicting dependency versions, e.g.:
+```
+pythonCatchConflictsPhase
+Found duplicated packages in closure for dependency 'Werkzeug':
+  Werkzeug 0.16.1 (/nix/store/ljzw6hh28lvg5jiclwk697slarrjdlcf-python3.8-Werkzeug-0.16.1/lib/python3.8/site-packages)
+  Werkzeug 1.0.1 (/nix/store/2yp5874nib71k55984nsac0hdpbbfh7d-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages)
+```
+
+I'm not sure how to override them correctly so that they are modified in the transient dependencies. @jonringer do you have an idea how to do that?
