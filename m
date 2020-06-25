@@ -1,40 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.fastapi: 0.54.1 -> 0.55.1
-Date: Thu, 25 Jun 2020 08:31:48 +0000
-Message-ID: <91472.patch.9bcae11dacf4@nixpkgs.nixlore.dev>
-In-Reply-To: <91472@nixpkgs.nixlore.dev>
-References: <91472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] igraph: 0.7.1 -> 0.8.2
+Date: Thu, 25 Jun 2020 08:36:10 +0000
+Message-ID: <91473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91472/commits/9bcae11dacf4ee2ccb7503af90b64cee05f82d85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91473
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Refs #90840.
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 3513f57cdbe5..32ebd6a0307d 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.54.1";
-+  version = "0.55.1";
-   format = "flit";
-   disabled = !isPy3k;
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = "fastapi";
-     rev = version;
--    sha256 = "0k0lss8x6lzf0szcli48v28r269fsx1jdkr9q78liz47dz5x03d8";
-+    sha256 = "1515nhwari48v0angyl5z3cfpvwn4al2nvqh0cjd9xgxzvm310s8";
-   };
- 
-   postPatch = ''
+The check phase is now enabled. All tests pass on my machine.
+
+I realized while doing this bump that igraph vendors OpenBLAS, ARPACK,
+and GLPK. We can use our versions instead, and igraph builds
+successfully, but 34 tests fail. I'm choosing correctness instead of
+build times.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91473
+base-commit: c00bf081d9e7003d2a9a878aa96bdbab8c9b21b6
