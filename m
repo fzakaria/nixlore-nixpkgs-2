@@ -1,36 +1,99 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "Vincent Breitmoser" <look@my.amazin.horse>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkFont derivation for unified font packaging
-Date: Thu, 25 Jun 2020 21:46:25 +0000
-Message-ID: <91518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mkFont: initialize mkFont builder
+Date: Thu, 25 Jun 2020 21:46:26 +0000
+Message-ID: <91518.patch.cbc79c668a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <91518@nixpkgs.nixlore.dev>
+References: <91518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518/commits/cbc79c668a7cde23e8e14b7708c8d8da80490a81
 X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Font package derivations in nixpkgs aren't particularly organized: They fall into just a handful of patterns, but in a cargo culted rather than organized fashion. Several decisions that should be subject to policy are pretty much taken at random, e.g. whether license files should be packaged, whether woff/woff2/eot/svg files should be packaged, what path to use for each particular font type, etc.
-
-###### Things done
-
-This PR introduces a `mkFont` derivation, which specifies a generic installPhase that fits for the majority of font packages. @puzzlewolf and I migrated some ~190 font packages over to it, and most of them are now trivial derivations that contain only `pname+version+src+meta`. We also did a general cleanup for consistency. Between all those files we dropped some 1k lines of code :)
-
-Obviously we picked the low hanging fruit here, and the remaining font derivations are slightly more complicated to rewrite for `mkFont`.
-
-###### Open questions
-
-This PR is a draft currently, and there are still some open questions. In particular I'd appreciate some thoughts on the following points:
-
-* Should woff/woff2/eot files be packaged? Other distributions seem to eschew these formats, see this [fontconfig issue](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/92).
-* Some derivations used different outputs for different font formats. I don't do that now, but perhaps it's useful? Either way, `mkFont` can consistently apply those kinds of policies for whatever font packages it's used for :)
-* Should license files be packaged? This was inconsistent between derivations, and my overall impression was that only OFL fonts had their license shipped - however the OFL [explicitly allows](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL_web) (in paragraph two) to simply reference it from machine-readable metadata fields.
-* The `installPhase` *could* be made more complicated to offer more features, such as `includeOnly` or `renameFiles` directives. I decided to keep it simple for now, derivations can always override whatever they want (or just use `mkDerivation`, of course).
-
-Anyways, overall I think this is a significant improvement wrt font packaging consistency :tada:
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91518
-base-commit: 8c74f97c15d09cac2012a17e680dcf8086f0ee5e
+ pkgs/build-support/mkfont.nix   | 60 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/build-support/mkfont.nix
+
+diff --git a/pkgs/build-support/mkfont.nix b/pkgs/build-support/mkfont.nix
+new file mode 100644
+index 000000000000..85f67eaab34b
+--- /dev/null
++++ b/pkgs/build-support/mkfont.nix
+@@ -0,0 +1,60 @@
++{ lib, stdenvNoCC }:
++
++args:
++
++let
++  noUnpackFonts = lib.hasAttr "noUnpackFonts" args && args.noUnpackFonts;
++  hasMultipleSources = lib.hasAttr "srcs" args;
++in
++stdenvNoCC.mkDerivation ({
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  doCheck = false;
++  dontFixup = true;
++
++  sourceRoot = if noUnpackFonts || hasMultipleSources then "." else null;
++  unpackCmd = if noUnpackFonts then ''
++    filename="$(basename "$(stripHash "$curSrc")")"
++    cp $curSrc "./$filename"
++  '' else null;
++
++  /*
++  installPhase = ''
++    # these come up in some source trees, but are never useful to us
++    find -iname __MACOSX -type d -print0 | xargs -0 rm -rf
++    # find -type f,l
++
++    for pattern in "*.ttf" "*.ttc" "*.ttf" "*.otf" "*.eot" "*.bdf" "*.otb" "*.psf"; do
++      find -ipath "$pattern" | while IFS= read -r filename; do
++        case "$(basename "$filename")" in
++          *.ttf) fontdir=$out/share/fonts/truetype/ ;;
++          *.ttc) fontdir=$out/share/fonts/truetype/ ;;
++          *.ttf) fontdir=$out/share/fonts/truetype/ ;;
++          *.otf) fontdir=$out/share/fonts/opentype/ ;;
++          *.eot) fontdir=$out/share/fonts/eot/ ;;
++          *.bdf) fontdir=$out/share/fonts/misc/ ;;
++          *.otb) fontdir=$out/share/fonts/misc/ ;;
++          *.psf) fontdir=$out/share/consolefonts/ ;;
++          *) echo "File has invalid extension: $filename"; exit 1 ;;
++        esac
++
++        install -v -m644 --target $fontdir -D "$filename"
++      done
++    done
++  '';
++  */
++
++  installPhase = ''
++    # these come up in some source trees, but are never useful to us
++    find -iname __MACOSX -type d -print0 | xargs -0 rm -rf
++    find -type f,l
++
++    find -iname '*.ttc' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
++    find -iname '*.ttf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
++    find -iname '*.otf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/opentype/ -D
++    find -iname '*.bdf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
++    find -iname '*.otb' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
++    find -iname '*.psf' -print0 | xargs -0 -r install -v -m644 --target $out/share/consolefonts/ -D
++  '';
++} // args)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd0797a7efe5..f82f11d3bcee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -437,6 +437,8 @@ in
+       inherit kernel firmware rootModules allowMissing;
+     };
+ 
++  mkFont = callPackage ../build-support/mkfont.nix { };
++
+   mkShell = callPackage ../build-support/mkshell { };
+ 
+   nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit (pkgs) lib writeText; inherit (emacsPackages) inherit-local; };
