@@ -1,15 +1,16 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] corerad: 0.2.6 -> 0.2.7
-Date: Thu, 25 Jun 2020 02:16:01 +0000
-Message-ID: <91458.c649172399@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 02:16:03 +0000
+Message-ID: <91458.c649172407@nixpkgs.nixlore.dev>
 In-Reply-To: <91458@nixpkgs.nixlore.dev>
 References: <91458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458#issuecomment-649172399
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458#issuecomment-649172407
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
