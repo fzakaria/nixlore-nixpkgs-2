@@ -1,29 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.debugpy: init at 1.0.0b12
-Date: Thu, 25 Jun 2020 23:00:11 +0000
-Message-ID: <91448.rc445883685@nixpkgs.nixlore.dev>
-In-Reply-To: <91448.rc445699140@nixpkgs.nixlore.dev>
-References: <91448@nixpkgs.nixlore.dev> <91448.rc445699140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dune-release: init at 1.3.3
+Date: Thu, 25 Jun 2020 23:00:55 +0000
+Message-ID: <91485.rc445883888@nixpkgs.nixlore.dev>
+In-Reply-To: <91485.rc445829696@nixpkgs.nixlore.dev>
+References: <91485@nixpkgs.nixlore.dev> <91485.rc445829696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91448#discussion_r445883685
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485#discussion_r445883888
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    colorama django flask gevent psutil pytest
-> +    pytest-timeout pytest_xdist requests
-> +  ];
-> +
-> +  # Override default arguments in pytest.ini
-> +  checkPhase = "pytest --timeout 0 -n $NIX_BUILD_CORES"
-> +               # gevent fails to import zope.interface with Python 2.7
-> +               + stdenv.lib.optionalString isPy27 " -k 'not test_gevent'";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1741,6 +1741,10 @@ in
+>  
+>    inherit (ocamlPackages) dune dune_2;
+>  
+> +  dune-release = ocamlPackages.callPackage ../development/tools/ocaml/dune-release {
 
-zope works fine in python 2.7, but you need to do something similar to https://nixos.org/nixpkgs/manual/#python.buildenv-function for it to work properly in nix.
-
-I would say what you did is fine
+I guess it makes most sense to have it in `ocamlPackages`, since it exposes some if not all of its modules. Done in d12c58ae144bdb272fc4a6b4caf83430d851f26d.
