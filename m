@@ -1,12 +1,12 @@
 From: "Greg Fitzgerald" <gregf@hugops.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update mattermost to 5.24.1
-Date: Thu, 25 Jun 2020 09:17:37 +0000
-Message-ID: <91477.patch.84266be343f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mattermost: 5.15.0 -> 5.24.1
+Date: Thu, 25 Jun 2020 09:17:38 +0000
+Message-ID: <91477.patch.f0112b76e0e1@nixpkgs.nixlore.dev>
 In-Reply-To: <91477@nixpkgs.nixlore.dev>
 References: <91477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91477/commits/84266be343f08e367ef76d7ebb518fd48bf40e8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91477/commits/f0112b76e0e1dfd03472b9cac106cf0d728dedec
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
