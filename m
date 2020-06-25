@@ -1,22 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
-Date: Thu, 25 Jun 2020 19:46:00 +0000
-Message-ID: <91422.rc445797937@nixpkgs.nixlore.dev>
-In-Reply-To: <91422.patch.65ce697d10fa@nixpkgs.nixlore.dev>
-References: <91422@nixpkgs.nixlore.dev> <91422.patch.65ce697d10fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-generate-config: add Rust stub with tests
+Date: Thu, 25 Jun 2020 20:07:37 +0000
+Message-ID: <91353.c649790952@nixpkgs.nixlore.dev>
+In-Reply-To: <91353@nixpkgs.nixlore.dev>
+References: <91353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r445797937
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353#issuecomment-649790952
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-> @@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
->      "BINDIR=$(out)/bin"
->      "MANDIR=$(out)/man"
->      "LOCALEDIR=$(out)/share/locale"
-> +    "PKG_CONFIG=${buildPackages.pkgconfig}/bin/${buildPackages.pkgconfig.targetPrefix}pkg-config"
+This will greatly hurt the efforts of having the installation image be cross-compilable, until rust cross-compilation works as simply as `pkgsCross.aarch64-multiplatform.hello` does.
 
-Isn't there a `$PKG_CONFIG` variable available now? (So you don't have to have all that nix code.)
+Being able to cross-compile the image is pretty important to get people started on some platforms. On armv7l, there is simply no cache, so it's the main option available here.
+
+On aarch64, there is a cache, but sometimes you're stuck between a rock and a hard place. Let's take for example the Pine64 Pinebook Pro, where at first you needed a kernel with some additions (that were on the path to mainline). Without cross-compiling, it would have been extremely hard for some users to get started in a *trustful* manner.
+
+To help with this, [a simple enough expression](https://github.com/samueldr/wip-pinebook-pro) builds the base image, either natively or cross. No, using the community box is not a good solution, *it cannot be trusted*.
+
+This is why I believe it's important that, for the installer images, we need to be mindful to not add additional hurdles for cross-compilation.
+
+For the record, I'm totally fine with Rust, I'd even say I prefer Rust to many other alternatives. But any solution will have to cross-compile (or be trivial to disable, but that's a loss in functionality).
+
+(I'm assuming the language selection is an implementation detail, and **not** a high level design choice.)
