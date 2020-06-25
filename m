@@ -1,34 +1,34 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] retroarch: use prefixed pkg-config
-Date: Thu, 25 Jun 2020 01:28:16 +0000
-Message-ID: <91457.patch.96f72f94adb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] perl-NetDBus: use prefixed pkg-config
+Date: Thu, 25 Jun 2020 01:28:17 +0000
+Message-ID: <91457.patch.7a8b3b8b642e@nixpkgs.nixlore.dev>
 In-Reply-To: <91457@nixpkgs.nixlore.dev>
 References: <91457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/96f72f94adb24b7fdb65c9666fb00c415c21205d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/7a8b3b8b642e88d9af35096524f509b0fb574785
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-retroarch knows how to use the correct pkg-config, so this is no
-longer needed.
+needed for c71ab32a678
 ---
- pkgs/misc/emulators/retroarch/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index a9950a14b4d9..bfc2c338769c 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -43,9 +43,6 @@ stdenv.mkDerivation rec {
-                                               libXdmcp libXext libXxf86vm mesa udev
-                                               wayland libxkbcommon ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b3e44398f6a6..45dd55f488ae 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13717,6 +13717,10 @@ let
+       sha256 = "19nf4xn9xhyd0sd2az9iliqldjj0k6ah2dmkyqyvq4rp2d9k5jgb";
+     });
  
--  # we use prefix-less pkg-config
--  PKG_CONF_PATH = "pkg-config";
--
-   enableParallelBuilding = true;
- 
-   configureFlags = stdenv.lib.optionals stdenv.isLinux [ "--enable-kms" "--enable-egl" ];
++    postPatch = ''
++      substituteInPlace Makefile.PL --replace pkg-config $PKG_CONFIG
++    '';
++
+     meta = {
+       homepage = "http://www.freedesktop.org/wiki/Software/dbus";
+       description = "Extension for the DBus bindings";
