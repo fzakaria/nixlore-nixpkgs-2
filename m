@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] martin: init at 0.5.0
-Date: Thu, 25 Jun 2020 18:32:30 +0000
-Message-ID: <89629.rc445757238@nixpkgs.nixlore.dev>
-In-Reply-To: <89629.rc445755635@nixpkgs.nixlore.dev>
-References: <89629@nixpkgs.nixlore.dev> <89629.rc445755635@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 20:08:59 +0000
+Message-ID: <89629.merged.1593115739@nixpkgs.nixlore.dev>
+In-Reply-To: <89629@nixpkgs.nixlore.dev>
+References: <89629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629#discussion_r445757238
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89629
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/martin/default.nix b/pkgs/servers/martin/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "urbica";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1i9zhmjkgid4s90n52wqmrl3lwswcaxd6d47ssycgjl1nv0jla4k";
-> +  };
-> +
-> +  cargoSha256 = "08rr783qvpm1q7s60k7mh3k5npf0lg5s1x74lnxcxdgrlgpn5gcf";
-> +  verifyCargoDeps = true;
-
-Removed.
+Merged into master as 3eb4864c8b7c51f050c41fd4fad4a5fb112f6bd1.
