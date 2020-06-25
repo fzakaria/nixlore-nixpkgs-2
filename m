@@ -1,64 +1,87 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/56] haskellPackages.jsaddle-warp: Fix build
-Date: Thu, 25 Jun 2020 08:43:54 +0000
-Message-ID: <91474.patch.417c171c3ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/56] haskellPackages: Fix gtk2hs packages
+Date: Thu, 25 Jun 2020 08:43:55 +0000
+Message-ID: <91474.patch.71801d291fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <91474@nixpkgs.nixlore.dev>
 References: <91474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/417c171c3ad1da92465b47f1c586c684ec147701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/71801d291fb87ed015ec6d2fea7a93e194d21874
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+glib and friends have been bumped to 0.13.8.1 so we can drop a patch
+picked from that version.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- .../haskell-modules/configuration-hackage2nix.yaml     |  1 -
- pkgs/development/haskell-modules/hackage-packages.nix  |  2 --
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 55 +------------------
+ 1 file changed, 3 insertions(+), 52 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c4056f42d5b5..9fe7c55f1a03 100644
+index 1976d3307c5f..bc5b3ae08e94 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1564,4 +1564,14 @@ self: super: {
-     sha256 = "0v6kv1d4syjzgzc2s7a76c6k4vminlcq62n7jg3nn9xd00gwmmv7";
+@@ -1297,59 +1297,10 @@ self: super: {
+     '';
    });
  
-+  # Picking fixed version constraint from upstream
-+  # Issue: https://github.com/ghcjs/jsaddle/issues/115
-+  # Tests disabled because they assume to run in the whole jsaddle repo and not the hackage tarbal of jsaddle-warp.
-+  jsaddle-warp = dontCheck (appendPatch super.jsaddle-warp (pkgs.fetchpatch {
-+    url = "https://github.com/ghcjs/jsaddle/commit/86b166033186c1724d4d52eeaf0935f0f29fe1ca.patch";
-+    sha256 = "0j4g3hcqrandlnzr9n9mixygg86accdyk2nyj9hh9g4p7mrcyb7j";
-+    stripLen = 2;
-+    extraPrefix = "";
-+  }));
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f64489361fb2..614325882946 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6866,7 +6866,6 @@ broken-packages:
-   - jpeg
-   - js-good-parts
-   - jsaddle-hello
--  - jsaddle-warp
-   - jsaddle-wkwebview
-   - JsContracts
-   - jsmw
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index d53834a5913a..45e4c266df64 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -145939,8 +145939,6 @@ self: {
-        ];
-        description = "Interface for JavaScript that works with GHCJS and GHC";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
+-  # Several gtk2hs-provided packages at v0.13.8.0 fail to build on Darwin
+-  # until we pick up https://github.com/gtk2hs/gtk2hs/pull/293 so apply that
+-  # patch here. That single patch is for the gtk2hs super-repo, out of which
+-  # we extract the patch for each indvidiual project (glib/gio/pango/gtk/gtk3).
+-  glib = appendPatch super.glib (pkgs.fetchpatch {
+-    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
+-    includes = [ "glib.cabal" ];
+-    stripLen = 1;
+-    sha256 = "1zdss1xgsbijs3kx8dp5a81qryrfc1zm1xrd20whna3dqakf8b7g";
+-  });
+-  gio = appendPatch super.gio (pkgs.fetchpatch {
+-    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
+-    includes = [ "gio.cabal" ];
+-    stripLen = 1;
+-    sha256 = "0d72k6gqvgax9jcqi3gz1gqnar7jg8p5065z3mw2fcwvdw46s2zv";
+-  });
+-  pango = appendPatch super.pango (pkgs.fetchpatch {
+-    url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
+-    includes = [ "pango.cabal" ];
+-    stripLen = 1;
+-    sha256 = "0dc221wlmyhc24h6ybfhbkxmcx4i6bvkbr1zgqidbnj3yp6w0l5w";
+-  });
+-  # gtk/gtk3 have an additional complication: independent of the above
+-  # 0.13.8.0-specific fix, they need to be told on Darwin to use the Quartz
++  # gtk/gtk3 needs to be told on Darwin to use the Quartz
+   # rather than X11 backend (see eg https://github.com/gtk2hs/gtk2hs/issues/249).
+-  gtk3 =
+-    let
+-      patchedGtk3 = appendPatch super.gtk3 (pkgs.fetchpatch {
+-        url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
+-        includes = [ "gtk3.cabal" ];
+-        stripLen = 1;
+-        sha256 = "0zvj0dzfwf9bksfhi0m4v0h5aij236gd0qhyr1adpdcjrkd8zbkd";
+-      });
+-    in
+-      # The appendConfigureFlags should remain even after we can drop patchedGtk3.
+-      appendConfigureFlags patchedGtk3 (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
+-  gtk =
+-    let
+-      patchedGtk = appendPatch super.gtk (pkgs.fetchpatch {
+-        url = "https://github.com/gtk2hs/gtk2hs/commit/1cf2f9bff2427d39986e32880d1383cfff49ab0e.patch";
+-        includes = [ "gtk.cabal-renamed" ];
+-        stripLen = 1;
+-        sha256 = "0wb0scvmhg8b42hxpns9m6zak3r8b25a2z7wg6vl56n17nb635l7";
+-        # One final complication: the gtk cabal file in the source repo (as seen
+-        # by the patch) is `gtk.cabal-renamed`, but this gets changed to the usual
+-        # `gtk.cabal` before uploading to Hackage by a script.
+-        postFetch = ''
+-          substituteInPlace $out --replace "-renamed" ""
+-        '';
+-      });
+-    in
+-      # The appendConfigureFlags should remain even after we can drop patchedGtk.
+-      appendConfigureFlags patchedGtk (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
++  gtk3 = appendConfigureFlags super.gtk3 (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
++  gtk = appendConfigureFlags super.gtk (pkgs.lib.optional pkgs.stdenv.isDarwin "-f have-quartz-gtk");
  
-   "jsaddle-webkit2gtk" = callPackage
+   # Chart-tests needs and compiles some modules from Chart itself
+   Chart-tests = (addExtraLibrary super.Chart-tests self.QuickCheck).overrideAttrs (old: {
