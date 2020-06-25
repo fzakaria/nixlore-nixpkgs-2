@@ -1,27 +1,33 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/blockbook-frontend: init
-Date: Thu, 25 Jun 2020 18:46:27 +0000
-Message-ID: <91497.rc445767469@nixpkgs.nixlore.dev>
-In-Reply-To: <91497.rc445631130@nixpkgs.nixlore.dev>
-References: <91497@nixpkgs.nixlore.dev> <91497.rc445631130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse: add eclipse-committers
+Date: Thu, 25 Jun 2020 18:48:42 +0000
+Message-ID: <91500.r437767995@nixpkgs.nixlore.dev>
+In-Reply-To: <91500@nixpkgs.nixlore.dev>
+References: <91500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497#discussion_r445767469
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91500#pullrequestreview-437767995
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/blockbook-frontend.nix b/nixos/modules/services/networking/blockbook-frontend.nix
-> @@ -0,0 +1,273 @@
-> [...]
-> +{
-> +  # interface
-> +
-> +  options = {
-> +    services.blockbook-frontend = mkOption {
-> +      type = types.attrsOf (types.submodule blockbookOpts);
-> +      default = {};
-> +      description = "Sepcification of one or more blockbook-frontend instances.";
+Approved.
 
-Thanks!
+Just a newcomer and an `eclipse-java` user.
+
+It is built successfully and it works well.
+I'm not familiar with `eclipse-committers`, but it opens my Java-Maven project rightly.
+
+It would be beneficial for people who need this package.
+
+Terminal output:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-91500]$ ./results/eclipses.eclipse-committers/bin/eclipse 
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+
+```
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
