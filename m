@@ -1,32 +1,48 @@
-From: "tesq0" <tesq0@users.noreply.github.com>
+From: "Mikolaj Galkowski" <mikolaj.galkowski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unity3d: fix editor not launching due to missing libraries
-Date: Thu, 25 Jun 2020 00:02:00 +0000
-Message-ID: <91452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unity3d: fix editor not launching due to missing libraries
+Date: Thu, 25 Jun 2020 00:02:01 +0000
+Message-ID: <91452.patch.965a38e46dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <91452@nixpkgs.nixlore.dev>
+References: <91452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91452/commits/965a38e46dbc392347f925277f56f67a8d849db6
 X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #86639
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91452
-base-commit: 5f0cf22c59b151bb378c100d55be278e2b218851
+ pkgs/development/tools/unity3d/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/unity3d/default.nix b/pkgs/development/tools/unity3d/default.nix
+index 13ab61b55675..dfb5f6abf481 100644
+--- a/pkgs/development/tools/unity3d/default.nix
++++ b/pkgs/development/tools/unity3d/default.nix
+@@ -4,7 +4,7 @@
+ , cairo, dbus, expat, zlib, libpng12, nodejs, gnutar, gcc, gcc_32bit
+ , libX11, libXcursor, libXdamage, libXfixes, libXrender, libXi
+ , libXcomposite, libXext, libXrandr, libXtst, libSM, libICE, libxcb, chromium
+-, libpqxx
++, libpqxx, libselinux, pciutils, libpulseaudio
+ }:
+ 
+ let
+@@ -15,6 +15,8 @@ let
+     libX11 libXcursor libXdamage libXfixes libXrender libXi
+     libXcomposite libXext libXrandr libXtst libSM libICE libxcb
+     libpqxx gtk3
++
++    libselinux pciutils libpulseaudio
+   ];
+   libPath32 = lib.makeLibraryPath [ gcc_32bit.cc ];
+   binPath = lib.makeBinPath [ nodejs gnutar ];
+@@ -56,6 +58,7 @@ in stdenv.mkDerivation {
+ 
+     mkdir -p $out/bin
+     makeWrapper $unitydir/Unity $out/bin/unity-editor \
++      --prefix LD_LIBRARY_PATH : "${libPath64}" \
+       --prefix LD_PRELOAD : "$unitydir/libunity-nosuid.so" \
+       --prefix PATH : "${binPath}"
+   '';
