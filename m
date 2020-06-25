@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyspinel: fix build
-Date: Thu, 25 Jun 2020 16:07:58 +0000
-Message-ID: <90108.rc445672018@nixpkgs.nixlore.dev>
-In-Reply-To: <90108.patch.ea4d9179b33c@nixpkgs.nixlore.dev>
-References: <90108@nixpkgs.nixlore.dev> <90108.patch.ea4d9179b33c@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 18:35:31 +0000
+Message-ID: <90108.rc445758739@nixpkgs.nixlore.dev>
+In-Reply-To: <90108.rc445671718@nixpkgs.nixlore.dev>
+References: <90108@nixpkgs.nixlore.dev> <90108.rc445671718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90108#discussion_r445672018
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90108#discussion_r445758739
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
 > @@ -1,15 +1,21 @@
-> -{ buildPythonPackage, fetchPypi, lib, future, pyserial, ipaddress }:
-> +{ buildPythonPackage, fetchFromGitHub, lib, future, pyserial, ipaddress }:
+> [...]
 >  
->  buildPythonPackage rec {
->    pname = "pyspinel";
->    version = "1.0.1";
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "5cbfd0f6e9ef3b5cd3a4e72a9a0cee1fe50d518b43746be07a1fd17e883328c2";
+> +  src = fetchFromGitHub {
+> +    owner = "openthread";
+> +    repo = pname;
+> +    rev = "master";  # no releases since 2018
 
-if you're using a commit, then you should do `unstable-YYYY-MM-DD` as the version, where the date is the date of the commit.
+ok, understood
