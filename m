@@ -1,33 +1,50 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] igraph: Only build and test x86_64-linux.
-Date: Thu, 25 Jun 2020 08:36:12 +0000
-Message-ID: <91473.patch.dd284b9758ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python-igraph: Don't use vendored library.
+Date: Thu, 25 Jun 2020 08:36:13 +0000
+Message-ID: <91473.patch.dfcac3fccd0a@nixpkgs.nixlore.dev>
 In-Reply-To: <91473@nixpkgs.nixlore.dev>
 References: <91473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91473/commits/dd284b9758abf0251b334549aacb819a0a137492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91473/commits/dfcac3fccd0a6fc45be51d1cfe985ca71ccd2246
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-linux tests fail on the community builder, so don't build there
-until we have more evidence that failing tests are not a problem.
+Fixes #70543.
 ---
- pkgs/development/libraries/igraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../development/python-modules/python-igraph/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index 6b6924b7d415..7f494e8bddc1 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-     description = "The network analysis package";
-     homepage = "https://igraph.org/";
-     license = lib.licenses.gpl2;
-+    # NB: Known to fail tests on aarch64.
-+    platforms = [ "x86_64-linux" ];
-     maintainers = [ lib.maintainers.MostAwesomeDude ];
+diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
+index a2bf20188ff1..12a327be2a67 100644
+--- a/pkgs/development/python-modules/python-igraph/default.nix
++++ b/pkgs/development/python-modules/python-igraph/default.nix
+@@ -1,5 +1,6 @@
+ { buildPythonPackage, fetchPypi, lib, isPy3k
+-, pkgconfig, igraph }:
++, pkgconfig, igraph
++, texttable }:
+ 
+ buildPythonPackage rec {
+   pname = "python-igraph";
+@@ -7,12 +8,18 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ igraph ];
++  propagatedBuildInputs = [ texttable ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "4601638d7d22eae7608cdf793efac75e6c039770ec4bd2cecf76378c84ce7d72";
    };
- }
+ 
++  # NB: We want to use our igraph, not vendored igraph, but even with
++  # pkg-config on the PATH, their custom setup.py still needs to be explicitly
++  # told to do it. ~ C.
++  setupPyGlobalFlags = [ "--use-pkg-config" ];
++
+   doCheck = !isPy3k;
+ 
+   meta = {
