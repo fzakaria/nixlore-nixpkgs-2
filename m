@@ -1,23 +1,28 @@
-From: "ConradMearns" <ConradMearns@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] obsidian: init at 0.7.3
-Date: Thu, 25 Jun 2020 16:34:29 +0000
-Message-ID: <91454.rc445689671@nixpkgs.nixlore.dev>
-In-Reply-To: <91454.rc445675617@nixpkgs.nixlore.dev>
-References: <91454@nixpkgs.nixlore.dev> <91454.rc445675617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.debugpy: init at 1.0.0b12
+Date: Thu, 25 Jun 2020 16:49:52 +0000
+Message-ID: <91448.rc445699140@nixpkgs.nixlore.dev>
+In-Reply-To: <91448.patch.9f3d15f2df7d@nixpkgs.nixlore.dev>
+References: <91448@nixpkgs.nixlore.dev> <91448.patch.9f3d15f2df7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454#discussion_r445689671
-X-GitHub-Login: ConradMearns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91448#discussion_r445699140
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -19,6 +19,9 @@ appimageTools.wrapType2 rec {
->      export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
->    '';
->  
-> +  # Strip version from binary name.
-> +  extraInstallCommands = "mv $out/bin/${name} $out/bin/${pname}";
+> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    colorama django flask gevent psutil pytest
+> +    pytest-timeout pytest_xdist requests
+> +  ];
+> +
+> +  # Override default arguments in pytest.ini
+> +  checkPhase = "pytest --timeout 0 -n $NIX_BUILD_CORES"
+> +               # gevent fails to import zope.interface with Python 2.7
+> +               + stdenv.lib.optionalString isPy27 " -k 'not test_gevent'";
 
-Found a good example in the notable package. Tested the fix on a seperate branch, got the expected name.
+Does anyone have any insight on why this could be failing for Python 2.7, but not Python 3.8? Based on the 
+[test log](https://github.com/NixOS/nixpkgs/files/4832682/tests-260.log) zope.interface is included in `PYTHONPATH`. Could it be related to zope.interface using nested directories without `__init__.py`?
