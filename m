@@ -1,54 +1,64 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/56] hackagePackages.hnix: Fix build
-Date: Thu, 25 Jun 2020 08:43:53 +0000
-Message-ID: <91474.patch.bc8b615344c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/56] haskellPackages.jsaddle-warp: Fix build
+Date: Thu, 25 Jun 2020 08:43:54 +0000
+Message-ID: <91474.patch.417c171c3ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <91474@nixpkgs.nixlore.dev>
 References: <91474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/bc8b615344c6ca7746a527058ffc1f0726aff897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/417c171c3ad1da92465b47f1c586c684ec147701
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hnix 0.9.0 does not provide an executable for ghc <8.10 anymore.
-So we need to disable optparse-applicative completion generation for all other versions.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++----
- .../haskell-modules/configuration-ghc-8.10.x.nix       |  3 +++
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml     |  1 -
+ pkgs/development/haskell-modules/hackage-packages.nix  |  2 --
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c4056f42d5b5..fcb692d77d32 100644
+index c4056f42d5b5..9fe7c55f1a03 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -219,10 +219,12 @@ self: super: {
-   # base bound
-   digit = doJailbreak super.digit;
- 
--  # 2020-06-05: HACK: does not passes own build suite - `dontCheck`
--  hnix = generateOptparseApplicativeCompletion "hnix" (
--    dontCheck super.hnix
--    );
-+  # 2020-06-05: HACK: does not passes own build suite - `dontCheck` We should
-+  # generate optparse-applicative completions for the hnix executable.  Sadly
-+  # building of the executable has been disabled for ghc < 8.10 in hnix.
-+  # Generating the completions should be activated again, once we default to
-+  # ghc 8.10.
-+  hnix = dontCheck super.hnix;
- 
-   # Fails for non-obvious reasons while attempting to use doctest.
-   search = dontCheck super.search;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 7348dd9f22e9..cdc366335638 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -132,4 +132,7 @@ self: super: {
-     excludes = ["package.yaml"];
+@@ -1564,4 +1564,14 @@ self: super: {
+     sha256 = "0v6kv1d4syjzgzc2s7a76c6k4vminlcq62n7jg3nn9xd00gwmmv7";
    });
  
-+  # hnix 0.9.0 does not provide an executable for ghc < 8.10, so define completions here for now.
-+  hnix = generateOptparseApplicativeCompletion "hnix" super.hnix;
++  # Picking fixed version constraint from upstream
++  # Issue: https://github.com/ghcjs/jsaddle/issues/115
++  # Tests disabled because they assume to run in the whole jsaddle repo and not the hackage tarbal of jsaddle-warp.
++  jsaddle-warp = dontCheck (appendPatch super.jsaddle-warp (pkgs.fetchpatch {
++    url = "https://github.com/ghcjs/jsaddle/commit/86b166033186c1724d4d52eeaf0935f0f29fe1ca.patch";
++    sha256 = "0j4g3hcqrandlnzr9n9mixygg86accdyk2nyj9hh9g4p7mrcyb7j";
++    stripLen = 2;
++    extraPrefix = "";
++  }));
 +
- }
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f64489361fb2..614325882946 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6866,7 +6866,6 @@ broken-packages:
+   - jpeg
+   - js-good-parts
+   - jsaddle-hello
+-  - jsaddle-warp
+   - jsaddle-wkwebview
+   - JsContracts
+   - jsmw
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index d53834a5913a..45e4c266df64 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -145939,8 +145939,6 @@ self: {
+        ];
+        description = "Interface for JavaScript that works with GHCJS and GHC";
+        license = stdenv.lib.licenses.mit;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "jsaddle-webkit2gtk" = callPackage
