@@ -1,34 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pulseaudio: use prefixed pkg-config
-Date: Thu, 25 Jun 2020 01:28:19 +0000
-Message-ID: <91457.patch.8f0c1adda237@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] openldap: set CC for cross compilation
+Date: Thu, 25 Jun 2020 01:28:20 +0000
+Message-ID: <91457.patch.95930fe8573c@nixpkgs.nixlore.dev>
 In-Reply-To: <91457@nixpkgs.nixlore.dev>
 References: <91457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/8f0c1adda237839178e7801c64173c3b64388429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91457/commits/95930fe8573cd024179d934b0d8d59251ce66b7d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/pulseaudio/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/openldap/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index e15efd4b47d1..513249cb7ad5 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -61,6 +61,11 @@ stdenv.mkDerivation rec {
-       ++ lib.optional zeroconfSupport  avahi
-   );
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index a4274f064e56..d4e2e0aefd67 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
+     "STRIP="
+     "prefix=$(out)"
+     "moduledir=$(out)/lib/modules"
+-  ] ++ stdenv.lib.optionals stdenv.isDarwin [ "CC=cc" ];
++    "CC=${stdenv.cc.targetPrefix}cc"
++  ];
  
-+  prePatch = ''
-+    substituteInPlace bootstrap.sh \
-+      --replace pkg-config $PKG_CONFIG
-+  '';
-+
-   autoreconfPhase = ''
-     # Performs an autoreconf
-     patchShebangs bootstrap.sh
+   configureFlags = [
+     "--enable-overlays"
