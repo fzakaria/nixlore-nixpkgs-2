@@ -1,43 +1,36 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.progressbar2: Fix checkPhase
-Date: Thu, 25 Jun 2020 13:39:46 +0000
-Message-ID: <91493.patch.b79c4eca5c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.progressbar2: 3.51.3 -> 3.51.4
+Date: Thu, 25 Jun 2020 13:39:47 +0000
+Message-ID: <91493.patch.5358773f8560@nixpkgs.nixlore.dev>
 In-Reply-To: <91493@nixpkgs.nixlore.dev>
 References: <91493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91493/commits/b79c4eca5c5e40f80914a06dd4bf8296ab566c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91493/commits/5358773f8560b41bb09429bba01884487ceb1cea
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/progressbar2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/progressbar2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
-index a7671d0356a7..f93669731dd7 100644
+index f93669731dd7..5136cf201041 100644
 --- a/pkgs/development/python-modules/progressbar2/default.nix
 +++ b/pkgs/development/python-modules/progressbar2/default.nix
-@@ -29,10 +29,10 @@ buildPythonPackage rec {
-     pytest sphinx flake8 pytestpep8 pytest-flakes pytestcov
-     pytestcache freezegun
-   ];
--  # ignore tests on the nix wrapped setup.py and don't flake .eggs directory
-+  # ignore tests on the nix wrapped setup.py
-   checkPhase = ''
-     runHook preCheck
--    ${python.interpreter} setup.py test --addopts "--ignore=.eggs"
-+    ${python.interpreter} setup.py test
-     runHook postCheck
-   '';
+@@ -16,11 +16,11 @@
  
-@@ -40,6 +40,6 @@ buildPythonPackage rec {
-     homepage = "https://progressbar-2.readthedocs.io/en/latest/";
-     description = "Text progressbar library for python";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ashgillman ];
-+    maintainers = with maintainers; [ ashgillman turion ];
+ buildPythonPackage rec {
+   pname = "progressbar2";
+-  version = "3.51.3";
++  version = "3.51.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ecf687696dd449067f69ef6730c4d4a0189db1f8d1aad9e376358354631d5b2c";
++    sha256 = "0dnfw8mdrz78gck4ibnv64cinbp5f7kw349wjgpwv53z6p7jiwhk";
    };
- }
+ 
+   propagatedBuildInputs = [ python-utils ];
