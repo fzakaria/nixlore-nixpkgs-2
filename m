@@ -1,16 +1,20 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/56] rib: update override description
-Date: Thu, 25 Jun 2020 08:44:01 +0000
-Message-ID: <91474.patch.535d4d895e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/56] binary-instances: update override description
+Date: Thu, 25 Jun 2020 08:44:02 +0000
+Message-ID: <91474.patch.a03288a37cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <91474@nixpkgs.nixlore.dev>
 References: <91474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/535d4d895e4d6ebfcfa201b224644b8ebf636ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/a03288a37cd95a2cd9860f46f8a634319c669a9e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Previously mentioned issue closed as duplicate of an older one.
+
+Issue waits upon QuickCheck release that includes a patch.
 
 M  pkgs/development/haskell-modules/configuration-common.nix
 ---
@@ -18,15 +22,15 @@ M  pkgs/development/haskell-modules/configuration-common.nix
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d01ca2c63308..ddd4b01cfa78 100644
+index ddd4b01cfa78..5b8d14b7f479 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1474,7 +1474,7 @@ self: super: {
+@@ -1393,7 +1393,7 @@ self: super: {
+   # https://github.com/serokell/nixfmt/pull/62
+   nixfmt = doJailbreak super.nixfmt;
  
-   # Requested version bump on upstream https://github.com/obsidiansystems/constraints-extras/issues/32
-   constraints-extras = doJailbreak super.constraints-extras;
--  # Requested version bump on upstream https://github.com/srid/rib/issues/160
-+  # 2020-06-22: NOTE: > 0.10.0.0 => rm dhall override: https://github.com/srid/rib/issues/161
-   rib = doJailbreak (super.rib.override {
-     dhall = self.dhall_1_30_0;
-   });
+-  # https://github.com/phadej/binary-orphans/issues/45
++  # 2020-06-22: NOTE: QuickCheck upstreamed https://github.com/phadej/binary-instances/issues/7
+   binary-instances = dontCheck super.binary-instances;
+ 
+   # Disabling the test suite lets the build succeed on older CPUs
