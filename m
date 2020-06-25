@@ -1,15 +1,33 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] chromium: 83.0.4103.106 -> 83.0.4103.116 (backport)
-Date: Thu, 25 Jun 2020 13:02:08 +0000
-Message-ID: <91427.c649526147@nixpkgs.nixlore.dev>
-In-Reply-To: <91427@nixpkgs.nixlore.dev>
-References: <91427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nheko 0.7.2
+Date: Thu, 25 Jun 2020 13:05:48 +0000
+Message-ID: <91490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91427#issuecomment-649526147
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91490
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.chromium` passed (x86_64)
+Depends on #90411, commit added here for testing purposes
+###### Motivation for this change
+bump nheko version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review pr 91490`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91490
+base-commit: 87c62442bfdc8f20a0ea4d7f011a77e2da39eef9
