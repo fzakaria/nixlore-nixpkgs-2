@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ConradMearns" <ConradMearns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytree: init at 2.02
-Date: Thu, 25 Jun 2020 15:08:19 +0000
-Message-ID: <91373.merged.1593097699@nixpkgs.nixlore.dev>
-In-Reply-To: <91373@nixpkgs.nixlore.dev>
-References: <91373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] obsidian: init at 0.7.3
+Date: Thu, 25 Jun 2020 15:08:59 +0000
+Message-ID: <91454.rc445631626@nixpkgs.nixlore.dev>
+In-Reply-To: <91454.rc445366473@nixpkgs.nixlore.dev>
+References: <91454@nixpkgs.nixlore.dev> <91454.rc445366473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91373
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454#discussion_r445631626
+X-GitHub-Login: ConradMearns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 435963c9639778c534acad88ccd1f5e17e1ccebe.
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    export LC_ALL=C.UTF-8
+> +    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Obsidian is a powerful knowledge base that works on top of a local folder of plain text Markdown files.";
+> +    homepage = "https://obsidian.md";
+> +    license = licenses.mit;
+
+:sweat_smile:  good catch! Thanks:)
