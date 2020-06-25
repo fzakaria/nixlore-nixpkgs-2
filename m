@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/blockbook-frontend: init
-Date: Thu, 25 Jun 2020 15:12:40 +0000
-Message-ID: <91497.r437590854@nixpkgs.nixlore.dev>
-In-Reply-To: <91497@nixpkgs.nixlore.dev>
-References: <91497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/teams: add mdlayher to golang team
+Date: Thu, 25 Jun 2020 15:14:00 +0000
+Message-ID: <91498.r437596276@nixpkgs.nixlore.dev>
+In-Reply-To: <91498@nixpkgs.nixlore.dev>
+References: <91498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497#pullrequestreview-437590854
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91498#pullrequestreview-437596276
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
