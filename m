@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: citrix_workspace issues
-Date: Thu, 25 Jun 2020 13:16:41 +0000
-Message-ID: <89806.c649534579@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 13:28:09 +0000
+Message-ID: <89806.c649541064@nixpkgs.nixlore.dev>
 In-Reply-To: <89806@nixpkgs.nixlore.dev>
 References: <89806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-649534579
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-649541064
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frankly, I'm not sure what's going on with glib here. `G_MESSAGES_DEBUG=all` didn't help either.
+> ```
+> (.selfservice-wrapped:16314): GLib-CRITICAL **: 16:11:17.634: g_variant_new_string: assertion 'g_utf8_validate (string, -1, NULL)' failed
+> ```
 
-@jtojnar IIRC you are fairly experienced with those desktop components. In case you have time to, it would be awesome if you could take a look at #90692, the issues we have are reported in this issue, starting at https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-647176738 .
+sounds like citrix is passing GLib data in some other encoding than the expected UTF-8. Possibly a webkit bug as it seems to originate from `getInjectedBundleInitializationUserData` method. Could you try building webkit with development headers (like we did for GLib https://github.com/NixOS/nixpkgs/pull/72097) to reveal the code/data responsible?
 
-also CCing @obadz @FRidh who may know something about this package I don't know.
+Sorry, cannot debug further at the moment.
