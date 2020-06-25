@@ -1,41 +1,61 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dune-release: init at 1.3.3
-Date: Thu, 25 Jun 2020 11:24:44 +0000
-Message-ID: <91485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.opam-core: init at 2.0.7
+Date: Thu, 25 Jun 2020 11:24:45 +0000
+Message-ID: <91485.patch.ca8a57027b91@nixpkgs.nixlore.dev>
+In-Reply-To: <91485@nixpkgs.nixlore.dev>
+References: <91485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485/commits/ca8a57027b911fe8b2f934f8b8529c97092f39ee
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `dune-release` the "successor" to `topkg-care`. Also adds some opam libraries as `ocamlPackages`.
-
-###### Things done
-
-Runtime dependencies was kinda tricky here. I solved it the following way:
-
-* For the opam libraries, I disabled the configure check for `curl`. Sadly it is worth nothing, because it only checks *if* `curl` is in `PATH` at configure time, and then assumes it will also be at runtime.
-* I patched `opam-repository` which seems to be the only one of those libraries possibly calling `curl` at runtime.
-* For `dune-release` I added all runtime dependencies that the user generally wouldn't want to replace with an own version. I don't however supply `dune` and `ocaml` which generally will be called by `dune-release`, since the user would generally have these in their `PATH` when using `dune-release` and we can't know in advance which version they'll use (e. g. `dune` or `dune_2`). `ocamlfind` seems to be safe to provide an OCaml 4.10 version of since it also finds packages of different versions.
-
-Not sure if the messing around in the `opam` libraries is really worth it, since we could also just provide `curl` in `PATH` in `dune-release`, so let me know what you think.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91485
-base-commit: c393a4320b910ef52d50ac3211d053abb4c3a615
+ .../ocaml-modules/opam-core/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/opam-core/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+new file mode 100644
+index 000000000000..22c1ecdf7032
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/opam-core/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildDunePackage, unzip
++, opam, ocamlgraph, re, cppo }:
++
++buildDunePackage rec {
++  pname = "opam-core";
++
++  inherit (opam) src version;
++
++  nativeBuildInputs = [ unzip cppo ];
++  propagatedBuildInputs = [ ocamlgraph re ];
++
++  # get rid of check for curl at configure time
++  # opam-core does not call curl at run time
++  configureFlags = [ "--disable-checks" ];
++
++  meta = opam.meta // {
++    description = "Small standard library extensions, and generic system interaction modules used by opam";
++    maintainers = with lib.maintainers; [ sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 194abc496f25..22fa482dd014 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -668,6 +668,10 @@ let
+ 
+     omd = callPackage ../development/ocaml-modules/omd { };
+ 
++    opam-core = callPackage ../development/ocaml-modules/opam-core {
++      inherit (pkgs) opam unzip;
++    };
++
+     opam-file-format = callPackage ../development/ocaml-modules/opam-file-format { };
+ 
+     opium = callPackage ../development/ocaml-modules/opium { };
