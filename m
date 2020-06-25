@@ -1,17 +1,25 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] use latest protobuf (3.12), remove overrides where possible
-Date: Thu, 25 Jun 2020 10:18:33 +0000
-Message-ID: <91446.c649449673@nixpkgs.nixlore.dev>
-In-Reply-To: <91446@nixpkgs.nixlore.dev>
-References: <91446@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 10:20:50 +0000
+Message-ID: <91446.rc445457441@nixpkgs.nixlore.dev>
+In-Reply-To: <91446.rc445391686@nixpkgs.nixlore.dev>
+References: <91446@nixpkgs.nixlore.dev> <91446.rc445391686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#issuecomment-649449673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#discussion_r445457441
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please do so. Home Assistant is quite fragile when it comes to its dependencies' versions.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -32,13 +32,6 @@ let
+>      (mkOverride "pyowm" "2.10.0"
+>        "1xvcv3sbcn9na8cwz21nnjlixysfk5lymnf65d1nqkbgacc1mm4g")
+>  
+> -    # required by aioesphomeapi
+> -    (self: super: {
+> -      protobuf = super.protobuf.override {
+> -        protobuf = protobuf3_6;
 
-OK, removed changes to Home Assistant and its dependencies from this PR. We can discuss this in one of the subsequent PRs.
+Will move the change to other PR
