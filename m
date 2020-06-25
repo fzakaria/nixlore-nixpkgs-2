@@ -1,29 +1,30 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
-Date: Thu, 25 Jun 2020 13:33:33 +0000
-Message-ID: <91279.rc445561203@nixpkgs.nixlore.dev>
-In-Reply-To: <91279.rc445441595@nixpkgs.nixlore.dev>
-References: <91279@nixpkgs.nixlore.dev> <91279.rc445441595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
+Date: Thu, 25 Jun 2020 14:11:34 +0000
+Message-ID: <91238.rc445588633@nixpkgs.nixlore.dev>
+In-Reply-To: <91238.patch.c37347af7eaa@nixpkgs.nixlore.dev>
+References: <91238@nixpkgs.nixlore.dev> <91238.patch.c37347af7eaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#discussion_r445561203
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#discussion_r445588633
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/haskell-language-server/default.nix b/pkgs/development/tools/haskell/haskell-language-server/default.nix
-> @@ -0,0 +1,67 @@
-> +{ mkDerivation, fetchgit
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -603,7 +603,16 @@ in {
+> [...]
+> -    ];
+> +    ] ++ flip mapAttrsToList cfg.users (name: user:
+> +      {
+> +        assertion = (user.hashedPassword != null)
+> +                    -> (builtins.match ".*:.*" user.hashedPassword == null);
+> +        message = ''
+> +          The password hash of user "${name}" contains a ":" character.
+> +          This is invalid and would break the login system.
 
-Yes, I cloned the github repos and used cabal2nix to get those, but I also had to edit it a bit (e.g. change src, add git dependency)
-
-I believe that those packages will be updated by 
-1. Changing git rev
-2. Manual trial/error process as any other nixpkgs package
-
-Though the forked `ghcide` might disappear.
-
-HLS is quite unstable, so I'm not ready to automate it (yet).
-
-I will document how those files where written at the top of each
+```suggestion
+          This is invalid and would break the login system
+          because /etc/passwd separates its fields with ":".
+```
