@@ -1,22 +1,17 @@
-From: "ConradMearns" <ConradMearns@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: "Obsidian" knowledge management tool
-Date: Thu, 25 Jun 2020 00:57:56 +0000
-Message-ID: <89089.c649151165@nixpkgs.nixlore.dev>
-In-Reply-To: <89089@nixpkgs.nixlore.dev>
-References: <89089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Thu, 25 Jun 2020 01:01:26 +0000
+Message-ID: <89453.c649152157@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89089#issuecomment-649151165
-X-GitHub-Login: ConradMearns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-649152157
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-  profile = ''
-    export LC_ALL=C.UTF-8
-    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
-  '';
-```
+Removed trailing whitespace and formatted commit messages, I'll merge after builds pass on darwin.
 
-Is the incantation that fixed the issue for me
+@ofborg build blockbook go-ethereum gobetween hugo saml2aws
