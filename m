@@ -1,33 +1,43 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.progressbar2: Fix checkPhase
-Date: Thu, 25 Jun 2020 13:39:45 +0000
-Message-ID: <91493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.progressbar2: Fix checkPhase
+Date: Thu, 25 Jun 2020 13:39:46 +0000
+Message-ID: <91493.patch.b79c4eca5c5e@nixpkgs.nixlore.dev>
+In-Reply-To: <91493@nixpkgs.nixlore.dev>
+References: <91493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91493/commits/b79c4eca5c5e40f80914a06dd4bf8296ab566c23
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #91492 .
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91493
-base-commit: 80b6b9b7065a2bf6bc7932054bc225f474d4c284
+ pkgs/development/python-modules/progressbar2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
+index a7671d0356a7..f93669731dd7 100644
+--- a/pkgs/development/python-modules/progressbar2/default.nix
++++ b/pkgs/development/python-modules/progressbar2/default.nix
+@@ -29,10 +29,10 @@ buildPythonPackage rec {
+     pytest sphinx flake8 pytestpep8 pytest-flakes pytestcov
+     pytestcache freezegun
+   ];
+-  # ignore tests on the nix wrapped setup.py and don't flake .eggs directory
++  # ignore tests on the nix wrapped setup.py
+   checkPhase = ''
+     runHook preCheck
+-    ${python.interpreter} setup.py test --addopts "--ignore=.eggs"
++    ${python.interpreter} setup.py test
+     runHook postCheck
+   '';
+ 
+@@ -40,6 +40,6 @@ buildPythonPackage rec {
+     homepage = "https://progressbar-2.readthedocs.io/en/latest/";
+     description = "Text progressbar library for python";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ashgillman ];
++    maintainers = with maintainers; [ ashgillman turion ];
+   };
+ }
