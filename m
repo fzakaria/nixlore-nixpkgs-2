@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/56] Merge remote-tracking branch 'origin/master' into haskell-updates.
-Date: Thu, 25 Jun 2020 08:44:33 +0000
-Message-ID: <91474.patch.50abe8b54599@nixpkgs.nixlore.dev>
-In-Reply-To: <91474@nixpkgs.nixlore.dev>
-References: <91474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] use latest protobuf (3.12), remove overrides where possible
+Date: Thu, 25 Jun 2020 08:44:34 +0000
+Message-ID: <91446.rc445402444@nixpkgs.nixlore.dev>
+In-Reply-To: <91446.rc445393998@nixpkgs.nixlore.dev>
+References: <91446@nixpkgs.nixlore.dev> <91446.rc445393998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91474/commits/50abe8b5459914254e237a2ce2e202d325d0c4a7
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#discussion_r445402444
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50abe8b5459914254e237a2ce2e202d325d0c4a7 is a merge and has no patch of its own.]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1790,7 +1790,7 @@ in
+>  
+>    eschalot = callPackage ../tools/security/eschalot { };
+>  
+> -  esphome = callPackage ../tools/misc/esphome { };
+> +  esphome = python3Packages.callPackage ../tools/misc/esphome { };
+
+There is no need to override the `python` argument after my change.
