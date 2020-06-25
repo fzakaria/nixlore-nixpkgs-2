@@ -1,19 +1,27 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskonaut: init at 0.3.0
-Date: Thu, 25 Jun 2020 07:47:37 +0000
-Message-ID: <91460.r437246969@nixpkgs.nixlore.dev>
-In-Reply-To: <91460@nixpkgs.nixlore.dev>
-References: <91460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.5 -> 0.5.6, fix dialouge crashing bug
+Date: Thu, 25 Jun 2020 07:49:22 +0000
+Message-ID: <91466.rc445370729@nixpkgs.nixlore.dev>
+In-Reply-To: <91466.patch.25c970554ae4@nixpkgs.nixlore.dev>
+References: <91466@nixpkgs.nixlore.dev> <91466.patch.25c970554ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91460#pullrequestreview-437246969
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91466#discussion_r445370729
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+> @@ -25,34 +58,51 @@ let
+> [...]
+> -    evdev pyyaml pygobject3 requests pillow dbus-python
+> +  # avoid double wrapping
+> +  dontWrapGApps = true;
+> +  makeWrapperArgs = [
+> +    "--prefix PATH : ${binPath}"
+> +    ''''${gappsWrapperArgs[@]}''
+>    ];
+> +  # needed for glib-schemas to work correctly (will crash on dialogues otherwise)
 
-Very cool, thanks for packaging diskonaut! I justed tested it here, works beautifully. Wouldn't know how to improve the build file, looks perfect. Thank you!
-
-Reviewed-by: iblech <iblech@users.noreply.github.com>
+Maybe add a link to the issue.
