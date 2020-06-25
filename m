@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (1/x)
-Date: Thu, 25 Jun 2020 18:06:50 +0000
-Message-ID: <91502.merged.1593108410@nixpkgs.nixlore.dev>
-In-Reply-To: <91502@nixpkgs.nixlore.dev>
-References: <91502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix NUR by fixing python3.pkgs.{jaraco_itertools,jaraco_logging,tempora}
+Date: Thu, 25 Jun 2020 18:07:36 +0000
+Message-ID: <91479.c649736394@nixpkgs.nixlore.dev>
+In-Reply-To: <91479@nixpkgs.nixlore.dev>
+References: <91479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91502
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91479#issuecomment-649736394
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as c025ba4b9079e1e2600005699c321edc076cf19a.
+@Mic92 I've been noticing that too, some broken builds are appearing in my "failed" section
