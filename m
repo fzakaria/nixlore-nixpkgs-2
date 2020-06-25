@@ -1,67 +1,33 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darling.src: case conflict causes fixed-output-derivation hash mismatch
-Date: Thu, 25 Jun 2020 09:46:49 +0000
-Message-ID: <91480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.papermill: add missing dependencies
+Date: Thu, 25 Jun 2020 09:50:34 +0000
+Message-ID: <91481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91480
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91481
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-The definition for [darling's src attribute](https://github.com/nixos/nixpkgs/blob/2cd2e7267e5b9a960c2997756cb30e86f0958a6b/pkgs/os-specific/darwin/darling/default.nix#L7-L17) is derived from a GitHub archive that contains contents that differ only by case. This causes a hash mismatch in the fixed output derivation.
+I noticed the build was failing
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A hello` without any cache
+###### Things done
 
-Or more practically, try to build the src attribute by clearing the hash:
-```nix
-    let pkgs = import <nixpkgs> {}; in
-    pkgs.fetchzip {
-      url = "https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz";
-      sha256 = "0000000000000000000000000000000000000000000000000000";
-      postFetch = ''
-        # Get rid of case conflict
-        mkdir $out
-        cd $out
-        tar -xzf $downloadedFile --strip-components=1
-        rm -r $out/src/libm
-      '';
-    }
-```
-Observe the hash is `0krlrb75fcfa52kx1nvlpyxk060zk2931hfw6g86k5nmzfv9hyxa`, but is expected to be `11b51fw47nl505h63bgx5kqiyhf3glhp1q6jkpb6nqfislnzzkrf`. May depend on local filesystem behavior.
-
-**Additional context**
-
-Comparing a diff of the two outputs. One fetched from hydra, one fetched locally:
-```
-Only in /nix/store/a18g6gvfs8xbw33a9hq9nh3g3sl8r83p-source/src/OpenDirectory: include
-Only in /nix/store/f5c24j2dg02zb4386vyrw40hj6v1c051-source/src: opendirectory
-```
-**Notify maintainers**
-cc @matthewbauer as listed maintainer
-
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.5.0, macOS 10.15.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(lorne): `"darwin, nixpkgs-20.09pre228453.dcb64ea42e6"`
- - channels(root): `""`
- - nixpkgs: `/Users/lorne/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: darling.src
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91480
+GitHub: https://github.com/NixOS/nixpkgs/pull/91481
+base-commit: cd8e099ffeee27d229371f4e8cba1a8b155e2a48
