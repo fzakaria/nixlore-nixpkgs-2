@@ -1,45 +1,39 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nsd: symlink conf file to /etc/nsd
-Date: Thu, 25 Jun 2020 21:16:30 +0000
-Message-ID: <91514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nsd: set passthru.tests
+Date: Thu, 25 Jun 2020 21:16:31 +0000
+Message-ID: <91514.patch.15c8a4800e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <91514@nixpkgs.nixlore.dev>
+References: <91514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91514/commits/15c8a4800e0b0d34f378806df01abf3d0f41de80
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-```
-We remove the configFile build flag override in the NixOS module.
-
-Instead of embedding the conf file link to the binaries, we symlink it
-to /etc/nsd/nsd.nix, the hardcoded config file location for the
-various CLI nsd utilities.
-
-This config file build option override is triggerring a nsd rebuild
-for each configuration change. This prevent us to use the nixos cache
-in many cases.
-```
-
-@hrdinka, I see you wrote that particular part. I know it was a long time ago, but I feel like I might be missing some context and do something stupid here. Would you happen to remember what led you to add this override?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91514
-base-commit: 05c54bd0e1626193347bb5bb5713103942d18629
+ pkgs/servers/dns/nsd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
+index 43c2900443e2..67258f176be1 100644
+--- a/pkgs/servers/dns/nsd/default.nix
++++ b/pkgs/servers/dns/nsd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libevent, openssl
++{ stdenv, fetchurl, libevent, openssl, nixosTests
+ , bind8Stats       ? false
+ , checking         ? false
+ , ipv6             ? true
+@@ -52,6 +52,10 @@ stdenv.mkDerivation rec {
+     sed 's@$(INSTALL_DATA) nsd.conf.sample $(DESTDIR)$(nsdconfigfile).sample@@g' -i Makefile.in
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) nsd;
++  };
++
+   meta = with stdenv.lib; {
+     homepage = "http://www.nlnetlabs.nl";
+     description = "Authoritative only, high performance, simple and open source name server";
