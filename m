@@ -1,27 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-generate-config: add Rust stub with tests
-Date: Thu, 25 Jun 2020 20:07:37 +0000
-Message-ID: <91353.c649790952@nixpkgs.nixlore.dev>
-In-Reply-To: <91353@nixpkgs.nixlore.dev>
-References: <91353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] corerad: 0.2.6 -> 0.2.7
+Date: Thu, 25 Jun 2020 20:10:49 +0000
+Message-ID: <91458.c649792438@nixpkgs.nixlore.dev>
+In-Reply-To: <91458@nixpkgs.nixlore.dev>
+References: <91458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353#issuecomment-649790952
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458#issuecomment-649792438
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will greatly hurt the efforts of having the installation image be cross-compilable, until rust cross-compilation works as simply as `pkgsCross.aarch64-multiplatform.hello` does.
-
-Being able to cross-compile the image is pretty important to get people started on some platforms. On armv7l, there is simply no cache, so it's the main option available here.
-
-On aarch64, there is a cache, but sometimes you're stuck between a rock and a hard place. Let's take for example the Pine64 Pinebook Pro, where at first you needed a kernel with some additions (that were on the path to mainline). Without cross-compiling, it would have been extremely hard for some users to get started in a *trustful* manner.
-
-To help with this, [a simple enough expression](https://github.com/samueldr/wip-pinebook-pro) builds the base image, either natively or cross. No, using the community box is not a good solution, *it cannot be trusted*.
-
-This is why I believe it's important that, for the installer images, we need to be mindful to not add additional hurdles for cross-compilation.
-
-For the record, I'm totally fine with Rust, I'd even say I prefer Rust to many other alternatives. But any solution will have to cross-compile (or be trivial to disable, but that's a loss in functionality).
-
-(I'm assuming the language selection is an implementation detail, and **not** a high level design choice.)
+Any more thoughts @zowoq? Thanks for your time.
