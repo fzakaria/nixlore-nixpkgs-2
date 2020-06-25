@@ -1,35 +1,35 @@
 From: "Conrad Mearns" <conradmearns@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add conradmearns
-Date: Thu, 25 Jun 2020 00:56:52 +0000
-Message-ID: <91454.patch.14ddd784d342@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] licences: add Obsidian.md EULA
+Date: Thu, 25 Jun 2020 00:56:53 +0000
+Message-ID: <91454.patch.e4172776e709@nixpkgs.nixlore.dev>
 In-Reply-To: <91454@nixpkgs.nixlore.dev>
 References: <91454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454/commits/14ddd784d3421701fbc7a780368295b753747d30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91454/commits/e4172776e709ffb2732c037597a4f287766342db
 X-GitHub-Login: ConradMearns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
+ lib/licenses.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bdc2a1a83bd5..abc645d6b350 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1598,6 +1598,12 @@
-     githubId = 32609395;
-     name = "B YI";
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index b799a6ae8a43..e7219492d282 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -545,6 +545,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "Non-Profit Open Software License 3.0";
    };
-+  conradmearns = {
-+    email = "conradmearns+github@pm.me";
-+    github = "ConradMearns";
-+    githubId = 5510514;
-+    name = "Conrad Mearns";
+ 
++  obsidian = {
++    fullName = "Obsidian End User Agreement";
++    url = "https://obsidian.md/eula";
++    free = false;
 +  };
-   couchemar = {
-     email = "couchemar@yandex.ru";
-     github = "couchemar";
++
+   ocamlpro_nc = {
+     fullName = "OCamlPro Non Commercial license version 1";
+     url = "https://alt-ergo.ocamlpro.com/http/alt-ergo-2.2.0/OCamlPro-Non-Commercial-License.pdf";
