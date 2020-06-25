@@ -1,137 +1,125 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pdal: init at 2.1.0
-Date: Thu, 25 Jun 2020 22:20:38 +0000
-Message-ID: <91523.patch.4e8e63f2784d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] cloudcompare: init at 2.11.0
+Date: Thu, 25 Jun 2020 22:20:39 +0000
+Message-ID: <91523.patch.254c2fb8d0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <91523@nixpkgs.nixlore.dev>
 References: <91523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523/commits/4e8e63f2784d2595cb9d64a57050f982e71926e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523/commits/254c2fb8d0b429e460813716cc3effd7d6e3a720
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pdal/default.nix | 98 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/development/libraries/pdal/default.nix
+Based on:
 
-diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
+https://git.computecanada.ca/nix/ccpkgs/commit/6118f8b2757fc436bdd62c6d7f10d36454dda481
+---
+ .../graphics/cloudcompare/default.nix         | 83 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/graphics/cloudcompare/default.nix
+
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
 new file mode 100644
-index 000000000000..2059b4db7fbd
+index 000000000000..848441912350
 --- /dev/null
-+++ b/pkgs/development/libraries/pdal/default.nix
-@@ -0,0 +1,98 @@
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -0,0 +1,83 @@
 +{ stdenv
 +, fetchFromGitHub
-+, fetchpatch
 +, cmake
-+, pkg-config
-+# , openscenegraph
-+, curl
++, wrapQtAppsHook
++, dxflib
++, eigen
++, flann
 +, gdal
-+, hdf5-cpp
 +, LASzip
-+, libe57format
-+, libgeotiff
-+, libxml2
-+, postgresql
-+, tiledb
++, libLAS
++, pdal
++, qtbase
++, qtsvg
++, qttools
++, tbb
 +, xercesc
-+, zlib
-+, zstd
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "pdal";
-+  version = "2.1.0";
++  pname = "cloudcompare";
++  version = "2.11.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "PDAL";
-+    repo = "PDAL";
-+    rev = version;
-+    sha256 = "0zb3zjqgmjjryb648c1hmwh1nfa7893bjzbqpmr6shjxvzgnj9p6";
++    owner = "CloudCompare";
++    repo = "CloudCompare";
++    rev = "v${version}";
++    sha256 = "02ahhhivgb9k1aygw1m35wdvhaizag1r98mb0r6zzrs5p4y64wlb";
++    # As of writing includes (https://github.com/CloudCompare/CloudCompare/blob/a1c589c006fc325e8b560c77340809b9c7e7247a/.gitmodules):
++    # * libE57Format
++    # * PoissonRecon
++    # In > 2.11 it will also contain
++    # * CCCoreLib
++    fetchSubmodules = true;
 +  };
-+
-+  patches = [
-+    # Fix duplicate paths like
-+    #     /nix/store/7iafqfmjdlxqim922618wg87cclrpznr-PDAL-2.1.0//nix/store/7iafqfmjdlxqim922618wg87cclrpznr-PDAL-2.1.0/lib
-+    # similar to https://github.com/NixOS/nixpkgs/pull/82654.
-+    # TODO Remove on release > 2.1.0
-+    (fetchpatch {
-+      name = "pdal-Fixup-install-config.patch";
-+      url = "https://github.com/PDAL/PDAL/commit/2f887ef624db50c6e20f091f34bb5d3e65b5c5c8.patch";
-+      sha256 = "0pdw9v5ypq7w9i7qzgal110hjb9nqi386jvy3x2h4vf1dyalzid8";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
++    eigen # header-only
++    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    # openscenegraph
-+    curl
++    dxflib
++    flann
 +    gdal
-+    hdf5-cpp
 +    LASzip
-+    libe57format
-+    libgeotiff
-+    libxml2
-+    postgresql
-+    tiledb
++    libLAS
++    pdal
++    qtbase
++    qtsvg
++    qttools
++    tbb
 +    xercesc
-+    zlib
-+    zstd
 +  ];
 +
 +  cmakeFlags = [
-+    "-DBUILD_PLUGIN_E57=ON"
-+    "-DBUILD_PLUGIN_HDF=ON"
-+    "-DBUILD_PLUGIN_PGPOINTCLOUD=ON"
-+    "-DBUILD_PLUGIN_TILEDB=ON"
++    # TODO: This will become -DCCCORELIB_USE_TBB=ON in > 2.11.0, see
++    #       https://github.com/CloudCompare/CloudCompare/commit/f5a0c9fd788da26450f3fa488b2cf0e4a08d255f
++    "-DCOMPILE_CC_CORE_LIB_WITH_TBB=ON"
++    "-DOPTION_USE_DXF_LIB=ON"
++    "-DOPTION_USE_GDAL=ON"
++    "-DOPTION_USE_SHAPE_LIB=ON"
 +
-+    # Plugins that can probably be made working relatively easily:
-+    # As of writing, seems to be incompatible (build error):
-+    #     error: no matching function for call to 'osg::TriangleFunctor<pdal::CollectTriangles>::operator()(const Vec3&, const Vec3&, const Vec3&)'
-+    "-DBUILD_PLUGIN_OPENSCENEGRAPH=OFF" # requires OpenGL
-+
-+    # Plugins can probably not be made work easily:
-+    "-DBUILD_PLUGIN_CPD=OFF"
-+    "-DBUILD_PLUGIN_FBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
-+    "-DBUILD_PLUGIN_GEOWAVE=OFF"
-+    "-DBUILD_PLUGIN_I3S=OFF"
-+    "-DBUILD_PLUGIN_ICEBRIDGE=OFF"
-+    "-DBUILD_PLUGIN_MATLAB=OFF"
-+    "-DBUILD_PLUGIN_MBIO=OFF"
-+    "-DBUILD_PLUGIN_MRSID=OFF"
-+    "-DBUILD_PLUGIN_NITF=OFF"
-+    "-DBUILD_PLUGIN_OCI=OFF"
-+    "-DBUILD_PLUGIN_RDBLIB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
-+    "-DBUILD_PLUGIN_RIVLIB=OFF"
++    "-DPLUGIN_GL_QEDL=ON"
++    "-DPLUGIN_GL_QSSAO=ON"
++    "-DPLUGIN_IO_QADDITIONAL=ON"
++    "-DPLUGIN_IO_QCORE=ON"
++    "-DPLUGIN_IO_QCSV_MATRIX=ON"
++    "-DPLUGIN_IO_QE57=ON"
++    "-DPLUGIN_IO_QFBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
++    "-DPLUGIN_IO_QPDAL=ON" # required for .las/.laz support
++    "-DPLUGIN_IO_QPHOTOSCAN=ON"
++    "-DPLUGIN_IO_QRDB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "PDAL is Point Data Abstraction Library. GDAL for point cloud data.";
-+    homepage = "https://pdal.io";
-+    license = licenses.bsd3;
++    description = "3D point cloud and mesh processing software";
++    homepage = "https://cloudcompare.org";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ nh2 ];
-+    platforms = platforms.all;
++    platforms = with platforms; linux; # only tested here; might work on others
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a804a93e10a4..3bc95dea6279 100644
+index 3bc95dea6279..fb8b46e57ba1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14170,6 +14170,8 @@ in
+@@ -10249,6 +10249,8 @@ in
  
-   pcre2 = callPackage ../development/libraries/pcre2 { };
+   cloud-nuke = callPackage ../development/tools/cloud-nuke { };
  
-+  pdal = callPackage ../development/libraries/pdal { } ;
++  cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare {};
 +
-   pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
+   cloudfoundry-cli = callPackage ../development/tools/cloudfoundry-cli { };
  
-   inherit (callPackage ../development/libraries/physfs { })
+   coan = callPackage ../development/tools/analysis/coan { };
