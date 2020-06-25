@@ -1,48 +1,68 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] CloudCompare, pdal, libe57format, MeshLabXML
-Date: Thu, 25 Jun 2020 22:20:32 +0000
-Message-ID: <91523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.meshlabxml: init at 2018.3
+Date: Thu, 25 Jun 2020 22:20:33 +0000
+Message-ID: <91523.patch.75c7f58507bb@nixpkgs.nixlore.dev>
+In-Reply-To: <91523@nixpkgs.nixlore.dev>
+References: <91523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523/commits/75c7f58507bba4db3cd6669355acb80efaebc908
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds various 3D point cloud processing tools, including [CloudCompare](http://cloudcompare.org), one of the main point cloud GUI softwares.
-
-Required for that:
-
-* Making available both `LASzip 2` and `LASzip 3`, see https://github.com/libLAS/libLAS/issues/144, CC @michelk
-* Adding the [pdal](https://pdal.io) library
-
-Also:
-
-* MeshLabXML, cc @FRidh or @jonringer for some Python packaging style review
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/meshlabxml/default.nix     | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meshlabxml/default.nix
 
-I've tested tested running CloudCompare on Ubuntu with [nixGL](https://github.com/guibou/nixGL), built on a NixOS builder. @chpatrick has run it on NixOS desktop.
-
-MeshLabXML is only packaged, and not significantly tested (but that is fine).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/91523
-base-commit: 2101f7361c661648785c738c3b0813213f8e0f16
+diff --git a/pkgs/development/python-modules/meshlabxml/default.nix b/pkgs/development/python-modules/meshlabxml/default.nix
+new file mode 100644
+index 000000000000..c1091296d2e1
+--- /dev/null
++++ b/pkgs/development/python-modules/meshlabxml/default.nix
+@@ -0,0 +1,29 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  pythonOlder,
++  lib,
++}:
++
++buildPythonPackage rec {
++  pname = "MeshLabXML";
++  version = "2018.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1villmg46hqby5jjkkpxr5bxydr72y5b3cbfngwpyxxdljn091w8";
++  };
++
++  propagatedBuildInputs = [ ];
++
++  doCheck = false; # Upstream not currently have any tests.
++
++  pythonImportsCheck = [ "meshlabxml" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/3DLIRIOUS/MeshLabXML";
++    description = "Create and run MeshLab XML scripts with Python";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ nh2 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 712cb6da9951..dc0a111eccb4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4587,6 +4587,8 @@ in {
+ 
+   mesonpep517 = callPackage ../development/python-modules/mesonpep517 { };
+ 
++  meshlabxml = callPackage ../development/python-modules/meshlabxml { };
++
+   metaphone = callPackage ../development/python-modules/metaphone { };
+ 
+   mezzanine = callPackage ../development/python-modules/mezzanine { };
