@@ -1,15 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.{ipaddr,macaddr}:_3.1.0_=E2=86=92?= =?utf-8?q?_5.0.0_and_update_all_affected_packages_(tuntap,_conduit,_cohtt?= =?utf-8?q?p,_=E2=80=A6)?=
-Date: Thu, 25 Jun 2020 21:22:22 +0000
-Message-ID: <91350.merged.1593120142@nixpkgs.nixlore.dev>
-In-Reply-To: <91350@nixpkgs.nixlore.dev>
-References: <91350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: 1.2.0 -> 1.3.1
+Date: Thu, 25 Jun 2020 21:27:17 +0000
+Message-ID: <91515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91350
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91515
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a0933a030decfc053b612a6a0d4a4ccc0c5f5da.
+###### Motivation for this change
+routine update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/91515
+1 package built:
+onnxruntime
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91515
+base-commit: b3251e04ee470c20f81e75d5a6080ba92dc7ed3f
