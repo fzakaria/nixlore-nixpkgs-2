@@ -1,25 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
-Date: Thu, 25 Jun 2020 14:13:11 +0000
-Message-ID: <91238.rc445589892@nixpkgs.nixlore.dev>
-In-Reply-To: <91238.patch.c37347af7eaa@nixpkgs.nixlore.dev>
-References: <91238@nixpkgs.nixlore.dev> <91238.patch.c37347af7eaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Thu, 25 Jun 2020 14:15:49 +0000
+Message-ID: <91279.rc445591892@nixpkgs.nixlore.dev>
+In-Reply-To: <91279.rc445441595@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev> <91279.rc445441595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#discussion_r445589892
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#discussion_r445591892
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -635,15 +638,13 @@ in {
->            content = "${base64}${sep}${base64}";
->            mcf = "^${sep}${scheme}${sep}${content}$";
->          in
-> -        if (user.hashedPassword != null   # login disabled
-> +        if (allowsLogin user.hashedPassword
->              && user.hashedPassword != ""  # login without password
->              && builtins.match mcf user.hashedPassword == null)
+> diff --git a/pkgs/development/tools/haskell/haskell-language-server/default.nix b/pkgs/development/tools/haskell/haskell-language-server/default.nix
+> @@ -0,0 +1,67 @@
+> +{ mkDerivation, fetchgit
 
-I think you already do these two checks with `allowsLogin`.
+As long as you're using cabal2nix and the Haskell architecture in nixpkgs, it should be easy to automate the creation and updates of these two derivations.
+
+There is often no reason to edit derivations from `cabal2nix` by hand (except as overrides in configuration-common.nix).
