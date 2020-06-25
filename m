@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add vend support to go-modules
-Date: Thu, 25 Jun 2020 02:32:16 +0000
-Message-ID: <89453.rc445274292@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2020 02:33:04 +0000
+Message-ID: <89453.rc445274451@nixpkgs.nixlore.dev>
 In-Reply-To: <89453.rc445273572@nixpkgs.nixlore.dev>
 References: <89453@nixpkgs.nixlore.dev> <89453.rc445273572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r445274292
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#discussion_r445274451
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    homepage = "https://github.com/c00w/vend";
 
-Not sure that we want to point to upstream as we're applying a patch that they have refused.
+Ack, consider this resolved then.
