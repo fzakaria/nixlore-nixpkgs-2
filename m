@@ -1,58 +1,21 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "medusalix" <medusalix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskonaut: init at 0.3.0
-Date: Thu, 25 Jun 2020 07:50:16 +0000
-Message-ID: <91460.c649329148@nixpkgs.nixlore.dev>
-In-Reply-To: <91460@nixpkgs.nixlore.dev>
-References: <91460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: 0.4 -> 0.5
+Date: Thu, 25 Jun 2020 07:51:32 +0000
+Message-ID: <91403.rc445372044@nixpkgs.nixlore.dev>
+In-Reply-To: <91403.rc445249867@nixpkgs.nixlore.dev>
+References: <91403@nixpkgs.nixlore.dev> <91403.rc445249867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91460#issuecomment-649329148
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91403#discussion_r445372044
+X-GitHub-Login: medusalix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I should say that no tests are failing on my computer:
+> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
+> @@ -20,7 +25,14 @@ stdenv.mkDerivation rec {
+>      "MODPDIR=${placeholder ''out''}/lib/modprobe.d"
+>      "SYSDDIR=${placeholder ''out''}/lib/systemd/system"
 
-         Running target/x86_64-unknown-linux-gnu/release/deps/diskonaut-40e8cbd4e97b6b1c
-    
-    running 37 tests
-    test tests::cases::ui::cant_delete_file_with_term_too_small ... ok
-    test tests::cases::ui::clear_selection_when_moving_off_screen_edges ... ok
-    test tests::cases::ui::delete_file ... ok
-    test tests::cases::ui::delete_file_press_n ... ok
-    test tests::cases::ui::delete_folder ... ok
-    test tests::cases::ui::delete_folder_small_window ... ok
-    test tests::cases::ui::cannot_move_into_small_files ... ok
-    test tests::cases::ui::delete_folder_with_multiple_children ... ok
-    test tests::cases::ui::empty_folder ... ok
-    test tests::cases::ui::eleven_files ... ok
-    test tests::cases::ui::enter_folder ... ok
-    test tests::cases::ui::enter_folder_medium_width ... ok
-    test tests::cases::ui::enter_folder_small_width ... ok
-    test tests::cases::ui::files_with_size_zero ... ok
-    test tests::cases::ui::medium_width ... ok
-    test tests::cases::ui::esc_to_go_up ... ok
-    test tests::cases::ui::move_down_and_enter_folder ... ok
-    test tests::cases::ui::move_left_and_enter_folder ... ok
-    test tests::cases::ui::minimum_tile_sides ... ok
-    test tests::cases::ui::move_right_and_enter_folder ... ok
-    test tests::cases::ui::move_up_and_enter_folder ... ok
-    test tests::cases::ui::noop_when_entering_file ... ok
-    test tests::cases::ui::permission_denied_when_deleting ... ok
-    test tests::cases::ui::pressing_delete_with_no_selected_tile ... ok
-    test tests::cases::ui::noop_when_pressing_esc_at_base_folder ... ok
-    test tests::cases::ui::small_files_with_x_as_zero ... ok
-    test tests::cases::ui::small_files ... ok
-    test tests::cases::ui::small_width ... ok
-    test tests::cases::ui::small_width_long_folder_name ... ok
-    test tests::cases::ui::too_small_height ... ok
-    test tests::cases::ui::too_small_width_five ... ok
-    test tests::cases::ui::too_small_width_four ... ok
-    test tests::cases::ui::too_small_width_one ... ok
-    test tests::cases::ui::too_small_width_three ... ok
-    test tests::cases::ui::too_small_width_two ... ok
-    test tests::cases::ui::two_large_files_one_small_file ... ok
-    test tests::cases::ui::small_files_with_y_as_zero ... ok
-    
-    test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+When you install xow from source, there is usually no package manager involved, so the installation to `/etc` is in fact correct. Overwriting files placed into `/lib` by a package manager would cause confusion.
+You are free to set those values to the appropriate locations when packaging xow, but I want to have sane defaults for users building from source.
