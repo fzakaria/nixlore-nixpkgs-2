@@ -1,27 +1,28 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.debugpy: init at 1.0.0b12
-Date: Thu, 25 Jun 2020 22:48:37 +0000
-Message-ID: <91448.rc445879969@nixpkgs.nixlore.dev>
-In-Reply-To: <91448.rc445699140@nixpkgs.nixlore.dev>
-References: <91448@nixpkgs.nixlore.dev> <91448.rc445699140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkFont derivation for unified font packaging
+Date: Thu, 25 Jun 2020 22:52:12 +0000
+Message-ID: <91518.rc445881178@nixpkgs.nixlore.dev>
+In-Reply-To: <91518.patch.cbc79c668a7c@nixpkgs.nixlore.dev>
+References: <91518@nixpkgs.nixlore.dev> <91518.patch.cbc79c668a7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91448#discussion_r445879969
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518#discussion_r445881178
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/build-support/mkfont.nix b/pkgs/build-support/mkfont.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +    colorama django flask gevent psutil pytest
-> +    pytest-timeout pytest_xdist requests
-> +  ];
+> +    find -type f,l
 > +
-> +  # Override default arguments in pytest.ini
-> +  checkPhase = "pytest --timeout 0 -n $NIX_BUILD_CORES"
-> +               # gevent fails to import zope.interface with Python 2.7
-> +               + stdenv.lib.optionalString isPy27 " -k 'not test_gevent'";
+> +    find -iname '*.ttc' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
+> +    find -iname '*.ttf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
+> +    find -iname '*.otf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/opentype/ -D
+> +    find -iname '*.bdf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
+> +    find -iname '*.otb' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
+> +    find -iname '*.psf' -print0 | xargs -0 -r install -v -m644 --target $out/share/consolefonts/ -D
 
-Hmm, apparently zope should support Python 2.7: [https://pypi.org/project/zope.interface/](https://pypi.org/project/zope.interface). Maybe it hasn't actually been tested in 2.7? gevent is an [optional feature](https://github.com/microsoft/debugpy/wiki/Debug-configuration-settings), so I'm not too worried about it being unsupported in Python 2.7.
+could you replace this with a function to make the install command?
+It likely will have to be in bash.
