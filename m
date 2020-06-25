@@ -1,38 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtxclient: 0.3.0 -> 0.3.1
-Date: Thu, 25 Jun 2020 13:05:49 +0000
-Message-ID: <91490.patch.a38f442552f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nheko: 0.7.1 -> 0.7.2
+Date: Thu, 25 Jun 2020 13:05:50 +0000
+Message-ID: <91490.patch.02a712166b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <91490@nixpkgs.nixlore.dev>
 References: <91490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91490/commits/a38f442552f5de71e338fbc9ba269dab336bcb1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91490/commits/02a712166b1d723725de43725d2a9a8e89b00a0f
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Philipp <philipp+dev@xndr.de>
 ---
- pkgs/development/libraries/mtxclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/nheko/default.nix       | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index 22b664423055..842d144005d7 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index f3b304564cbe..2f5316c9fe27 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -24,13 +24,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.3.0";
-+  version = "0.3.1";
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    sha256 = "0vf5xmn6yfi5lvskfgrdmnalvclzrapcrml92bj9qaa8vq8mfsf2";
-+    sha256 = "1dg4dq20g0ah62j5s3gpsxqq4ny7lxkxdxa9q6g54hdwkrb9ms7x";
+-    sha256 = "12sxibbrn79sxkf9jrm7jrlj7l5vz15claxrrll7pkv9mv44wady";
++    sha256 = "1cbhgaf9klgxdirrxj571fqwspm0byl75c1xc40l727a6qswvp7s";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [
+@@ -38,20 +38,6 @@ mkDerivation rec {
+     cmake
+     pkgconfig
+   ];
+-  cmakeFlags = [
+-    # Can be removed once either https://github.com/NixOS/nixpkgs/pull/85254 or
+-    # https://github.com/NixOS/nixpkgs/pull/73940 are merged
+-    "-DBoost_NO_BOOST_CMAKE=TRUE"
+-  ];
+-  # commit missing from latest release and recommended by upstream:
+-  # https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619263903
+-  patches = [
+-    (fetchpatch {
+-      name = "room-ids-escape-patch";
+-      url = "https://github.com/Nheko-Reborn/nheko/commit/d94ac86816f9f325cba11f71344a3ca99591130d.patch";
+-      sha256 = "1p0kj4a60l3jf0rfakc88adld7ccg3vfjhzia5rf2i03h35cxw8c";
+-    })
+-  ];
+ 
+   buildInputs = [
+     nlohmann_json
