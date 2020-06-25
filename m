@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove deprecated value `Application` from makeDesktopItem
-Date: Thu, 25 Jun 2020 02:43:01 +0000
-Message-ID: <91459.r437131922@nixpkgs.nixlore.dev>
-In-Reply-To: <91459@nixpkgs.nixlore.dev>
-References: <91459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] corerad: 0.2.6 -> 0.2.7
+Date: Thu, 25 Jun 2020 02:50:11 +0000
+Message-ID: <91458.rc445278401@nixpkgs.nixlore.dev>
+In-Reply-To: <91458.patch.477cf953befb@nixpkgs.nixlore.dev>
+References: <91458@nixpkgs.nixlore.dev> <91458.patch.477cf953befb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91459#pullrequestreview-437131922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91458#discussion_r445278401
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+> @@ -1,24 +1,28 @@
+> [...]
+>  
+> -  vendorSha256 = "1431fvi9b0id3zhgkxhiampc5avvp998lncyd5l2gn5py3qz6sdl";
+> +  vendorSha256 = "19hp8xqr50v8h9vblihalvkb9ll8c0v4p071j9j1zkbjhnb07rca";
+>  
+>    buildFlagsArray = ''
+>      -ldflags=
+> -    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1591474872
+> +    -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1593050100
 
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'd suggest removing/disabling this or setting it to `SOURCE_DATE_EPOCH` as if anyone else (human or bot) ever bumps this package I doubt it will be noticed or updated.
