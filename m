@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbec: add ldflags
-Date: Fri, 26 Jun 2020 03:55:47 +0000
-Message-ID: <90465.merged.1593143747@nixpkgs.nixlore.dev>
-In-Reply-To: <90465@nixpkgs.nixlore.dev>
-References: <90465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtxclient: 0.3.0 -> 0.3.1
+Date: Fri, 26 Jun 2020 06:31:00 +0000
+Message-ID: <90411.c650000605@nixpkgs.nixlore.dev>
+In-Reply-To: <90411@nixpkgs.nixlore.dev>
+References: <90411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90465
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90411#issuecomment-650000605
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a62da15c0b161eb3c2d7541d976f0aa2fc560aa.
+@pstn Am I correct to understand that this PR makes the impression it will brake nheko, but in fact nheko 0.7.2 builds fine with this newest 0.3.1 mtxclient? If the answer is yes, perhaps it'll be best to close this PR in favor of https://github.com/NixOS/nixpkgs/pull/91490 and undraft it.
