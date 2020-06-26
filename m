@@ -1,27 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcui: init at 0.1.1
-Date: Fri, 26 Jun 2020 18:31:08 +0000
-Message-ID: <91627.rc446345438@nixpkgs.nixlore.dev>
-In-Reply-To: <91627.patch.3569a3863be7@nixpkgs.nixlore.dev>
-References: <91627@nixpkgs.nixlore.dev> <91627.patch.3569a3863be7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.17.0 -> 0.18.0
+Date: Fri, 26 Jun 2020 18:34:32 +0000
+Message-ID: <91626.r438512881@nixpkgs.nixlore.dev>
+In-Reply-To: <91626@nixpkgs.nixlore.dev>
+References: <91626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91627#discussion_r446345438
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91626#pullrequestreview-438512881
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ddcui/default.nix b/pkgs/applications/misc/ddcui/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    # Using cmake instead of the also-supported qmake because ddcui's qmake
-> +    # file is not currently written to support PREFIX installations.
-> +    cmake
-> +    pkg-config
-> +    wrapQtAppsHook
+Approved.
 
-You can remove wrapQtAppsHook and qtbase from inputs using proper Qt wrapping, see https://github.com/NixOS/nixpkgs/issues/65399.
+LGTM
+
+Result of `nixpkgs-review pr 91626` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- broot
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
