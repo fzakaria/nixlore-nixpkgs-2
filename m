@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php7{2,3}: fix darwin build
-Date: Fri, 26 Jun 2020 14:38:56 +0000
-Message-ID: <91511.c650214356@nixpkgs.nixlore.dev>
-In-Reply-To: <91511@nixpkgs.nixlore.dev>
-References: <91511@nixpkgs.nixlore.dev>
+Subject: Re: Theano package not working once installed
+Date: Fri, 26 Jun 2020 15:22:31 +0000
+Message-ID: <91431.c650238382@nixpkgs.nixlore.dev>
+In-Reply-To: <91431@nixpkgs.nixlore.dev>
+References: <91431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91511#issuecomment-650214356
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91431#issuecomment-650238382
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu can we merge?
+There is a discussion about this issue in: https://github.com/NixOS/nixpkgs/issues/45463 with some workarounds.
+
+(Doesn't solve the problem, but provides useful background on why this error happens.)
