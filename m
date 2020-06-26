@@ -1,39 +1,81 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcui: init at 0.1.1
-Date: Fri, 26 Jun 2020 17:53:48 +0000
-Message-ID: <91627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcui: init at 0.1.1
+Date: Fri, 26 Jun 2020 17:53:49 +0000
+Message-ID: <91627.patch.3569a3863be7@nixpkgs.nixlore.dev>
+In-Reply-To: <91627@nixpkgs.nixlore.dev>
+References: <91627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91627/commits/3569a3863be769ed4337bb801b06dc96918b46ff
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-GUI for `ddcutil`, allows adjusting monitor hardware settings:
-
-![image](https://user-images.githubusercontent.com/399535/85886584-a6fa3d00-b7e6-11ea-948a-85a130c7dd57.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested it running on Ubuntu with `sudo ddcui` after building on NixOS.
-
-FYI @rnhmjoj (maintainer of `ddcutil`)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91627
-base-commit: 32b95b2c706ebd4bdd073c425862e90c93073e06
+ pkgs/applications/misc/ddcui/default.nix | 42 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/misc/ddcui/default.nix
+
+diff --git a/pkgs/applications/misc/ddcui/default.nix b/pkgs/applications/misc/ddcui/default.nix
+new file mode 100644
+index 000000000000..35c94038efcb
+--- /dev/null
++++ b/pkgs/applications/misc/ddcui/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qtbase
++, qttools
++, ddcutil
++}:
++
++mkDerivation rec {
++  pname = "ddcui";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "rockowitz";
++    repo = "ddcui";
++    rev = "v${version}";
++    sha256 = "02qr7i3pdq8p6lnhwihfgd9b7y9zwpdk6gwv626rz32ai6mfrfhl";
++  };
++
++  nativeBuildInputs = [
++    # Using cmake instead of the also-supported qmake because ddcui's qmake
++    # file is not currently written to support PREFIX installations.
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    qtbase
++    qttools
++    ddcutil
++  ];
++
++  meta = with lib; {
++    description = "Graphical user interface for ddcutil - control monitor settings";
++    homepage = "https://www.ddcutil.com/ddcui_main/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ nh2 ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7991c374627..43239e6c1f6a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2895,6 +2895,8 @@ in
+ 
+   ddccontrol-db = callPackage ../data/misc/ddccontrol-db { };
+ 
++  ddcui = libsForQt5.callPackage ../applications/misc/ddcui { };
++
+   ddcutil = callPackage ../tools/misc/ddcutil { };
+ 
+   ddclient = callPackage ../tools/networking/ddclient { };
