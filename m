@@ -1,15 +1,22 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Fri, 26 Jun 2020 08:10:39 +0000
-Message-ID: <91218.c650046405@nixpkgs.nixlore.dev>
-In-Reply-To: <91218@nixpkgs.nixlore.dev>
-References: <91218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Fri, 26 Jun 2020 08:52:01 +0000
+Message-ID: <91279.rc446055353@nixpkgs.nixlore.dev>
+In-Reply-To: <91279.rc446010867@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev> <91279.rc446010867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-650046405
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#discussion_r446055353
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious. i got it to work with google-chrome easily quite a while ago. i documented that here: https://github.com/colemickens/nixpkgs-wayland/pull/211
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -3092,6 +3092,25 @@ self: {
+>         license = stdenv.lib.licenses.mit;
+>       }) {};
+>  
+> +  "ChasingBottoms_1_3_1_9" = callPackage
+
+Where can I find the instructions to do that ? It's not really clear to me sorry
