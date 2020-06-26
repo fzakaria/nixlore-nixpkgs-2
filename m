@@ -1,27 +1,22 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] CloudCompare, pdal, libe57format, MeshLabXML
-Date: Fri, 26 Jun 2020 13:06:56 +0000
-Message-ID: <91523.rc446172019@nixpkgs.nixlore.dev>
-In-Reply-To: <91523.rc446065471@nixpkgs.nixlore.dev>
-References: <91523@nixpkgs.nixlore.dev> <91523.rc446065471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtomcrypt: fix CVE-2019-17362 (security)
+Date: Fri, 26 Jun 2020 13:14:35 +0000
+Message-ID: <91520.c650172454@nixpkgs.nixlore.dev>
+In-Reply-To: <91520@nixpkgs.nixlore.dev>
+References: <91520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91523#discussion_r446172019
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91520#issuecomment-650172454
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/meshlabxml/default.nix b/pkgs/development/python-modules/meshlabxml/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  lib,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "MeshLabXML";
-> +  version = "2018.3";
-> +
-> +  disabled = pythonOlder "2.7";
+Result of `nixpkgs-review pr 91520` [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package failed to build:
+- bitkeeper
+<pre>error: Package ‘bitkeeper-7.3.1ce’ in /home/hexa/git/nixos/master/pkgs/applications/version-management/bitkeeper/default.nix:45 is marked as broken, refusing to evaluate.</pre>
+
+  1 package built:
+- libtomcrypt
