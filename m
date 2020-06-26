@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JonathanILevi" <JonathanILevi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cli11: 1.9.0 -> 1.9.1
-Date: Fri, 26 Jun 2020 05:09:11 +0000
-Message-ID: <91543.patch.4f2febba9369@nixpkgs.nixlore.dev>
-In-Reply-To: <91543@nixpkgs.nixlore.dev>
-References: <91543@nixpkgs.nixlore.dev>
+Subject: Cura Build Freezes on `test_sockets.py`
+Date: Fri, 26 Jun 2020 05:14:18 +0000
+Message-ID: <91544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91543/commits/4f2febba93697a89118d8a5b1c65e0628bded161
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91544
+X-GitHub-Login: JonathanILevi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/cli11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+When installing Cura with `nix-env` it freezes while, apparently, running tests.
+Here is the command-line output of nix-env: https://gist.github.com/JonathanILevi/a87892e2d80ce4b14d18dbc3898f93e1
 
-diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
-index f6a4a4d9f6a4..0d058ef1f881 100644
---- a/pkgs/development/tools/misc/cli11/default.nix
-+++ b/pkgs/development/tools/misc/cli11/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cli11";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "CLIUtils";
-     repo = "CLI11";
-     rev = "v${version}";
--    sha256 = "1nqri8ahisi00nwh6cynhq5n9iq9iydkysnxj36r2y20yvbi4bxj";
-+    sha256 = "0hbch0vk8irgmiaxnfqlqys65v1770rxxdfn3d23m2vqyjh0j9l6";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**To Reproduce**
+Run `nix-env -iA unstable-pkgs.cura`.
+(My OS is using `nixos-stable` channel, but I am installing Cura with `nixos-unstable`).
+
+**Notify maintainers**
+@gebner @OmnipotentEntity @nh2 @esclear @betaboon
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.43, NixOS, 20.03.2015.e7752db2fb6 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(root): `"nixos-20.03.2351.f8248ab6d9e, spkgs-20.03.2351.f8248ab6d9e, upkgs-20.09pre231796.22a81aa5fc1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91544
