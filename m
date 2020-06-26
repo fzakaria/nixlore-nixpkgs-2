@@ -1,45 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] helmfile: 0.118.6 -> 0.119.0
-Date: Fri, 26 Jun 2020 11:55:55 +0000
-Message-ID: <91597.patch.e4873b913d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] helmfile: fix sub package
+Date: Fri, 26 Jun 2020 11:55:56 +0000
+Message-ID: <91597.patch.117909637ca3@nixpkgs.nixlore.dev>
 In-Reply-To: <91597@nixpkgs.nixlore.dev>
 References: <91597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91597/commits/e4873b913d769040dea81db3a8aa7e9679989cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91597/commits/117909637ca3f7a12023f7736615b889e7cb3f21
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/helmfile/default.nix   | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 856fa51437e8..c4a95b47f522 100644
+index c4a95b47f522..b8a636412f6a 100644
 --- a/pkgs/applications/networking/cluster/helmfile/default.nix
 +++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoModule, fetchFromGitHub, makeWrapper, kubernetes-helm, ... }:
+@@ -1,10 +1,8 @@
+-{ lib, buildGoModule, fetchFromGitHub, makeWrapper, kubernetes-helm, ... }:
++{ lib, buildGoModule, fetchFromGitHub, makeWrapper, kubernetes-helm }:
  
--let version = "0.118.6"; in
-+let version = "0.119.0"; in
- 
- buildGoModule {
+-let version = "0.119.0"; in
+-
+-buildGoModule {
++buildGoModule rec {
    pname = "helmfile";
-@@ -10,12 +10,12 @@ buildGoModule {
+-  inherit version;
++  version = "0.119.0";
+ 
+   src = fetchFromGitHub {
      owner = "roboll";
-     repo = "helmfile";
-     rev = "v${version}";
--    sha256 = "0zbvz8kn52c1q4yn8n9z4rrf761h495fhjw72x9q1nh44hr7npwd";
-+    sha256 = "067hlzp87g36wgxankrmd2nva1v40pa31acq1hh0jxyxp98sfgk1";
+@@ -13,16 +11,13 @@ buildGoModule {
+     sha256 = "067hlzp87g36wgxankrmd2nva1v40pa31acq1hh0jxyxp98sfgk1";
    };
  
-   goPackagePath = "github.com/roboll/helmfile";
- 
--  vendorSha256 = "0xj14f0yx7x9ziijd1yka1n6kbmmhbibsk3ppp8cn1pqrwgqk7pr";
-+  vendorSha256 = "11bw10s5wifzw2cy1100hyjv4xv7an7b05lcw6sphwyy56gsp2fy";
+-  goPackagePath = "github.com/roboll/helmfile";
+-
+   vendorSha256 = "11bw10s5wifzw2cy1100hyjv4xv7an7b05lcw6sphwyy56gsp2fy";
  
    nativeBuildInputs = [ makeWrapper ];
  
+-  buildFlagsArray = ''
+-    -ldflags=
+-    -X main.Version=${version}
+-  '';
++  subPackages = [ "." ];
++
++  buildFlagsArray = [ "-ldflags=-s -w -X github.com/roboll/helmfile/pkg/app/version.Version=${version}" ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/helmfile \
+@@ -36,4 +31,4 @@ buildGoModule {
+     maintainers = with lib.maintainers; [ pneumaticat yurrriq ];
+     platforms = lib.platforms.unix;
+   };
+-}
+\ No newline at end of file
++}
