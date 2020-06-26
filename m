@@ -1,32 +1,38 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] persepolis: add setuptools to propagatedBuildInputs
-Date: Fri, 26 Jun 2020 22:24:00 +0000
-Message-ID: <91639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] persepolis: add setuptools to propagatedBuildInputs
+Date: Fri, 26 Jun 2020 22:24:01 +0000
+Message-ID: <91639.patch.b2068d36973e@nixpkgs.nixlore.dev>
+In-Reply-To: <91639@nixpkgs.nixlore.dev>
+References: <91639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91639/commits/b2068d36973eb4c6ea84bb4aa2feecc6ba51455f
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Without setuptools it throws `ModuleNotFoundError: No module named 'pkg_resources'`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91639
-base-commit: 5cee53cbd339a19a1c7a18178adc2427749cb149
+ pkgs/tools/networking/persepolis/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
+index 63e2af48c1ea..a9bd2739a8ab 100644
+--- a/pkgs/tools/networking/persepolis/default.nix
++++ b/pkgs/tools/networking/persepolis/default.nix
+@@ -6,6 +6,7 @@
+ , pyqt5
+ , requests
+ , setproctitle
++, setuptools
+ , sound-theme-freedesktop
+ , youtube-dl
+ }:
+@@ -47,6 +48,7 @@ buildPythonApplication rec {
+     pyqt5
+     requests
+     setproctitle
++    setuptools
+     sound-theme-freedesktop
+     youtube-dl
+   ];
