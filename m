@@ -1,42 +1,41 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gmrun: fix license
-Date: Fri, 26 Jun 2020 09:15:57 +0000
-Message-ID: <91577.patch.50377df233d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] mrxvt: fix license
+Date: Fri, 26 Jun 2020 09:15:58 +0000
+Message-ID: <91577.patch.f0b4511c81c2@nixpkgs.nixlore.dev>
 In-Reply-To: <91577@nixpkgs.nixlore.dev>
 References: <91577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91577/commits/50377df233d5f5aa0c8d59433a9d8b1f2c53d051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91577/commits/f0b4511c81c261238a2525f126f82d98d37c8808
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gmrun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/mrxvt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/gmrun/default.nix b/pkgs/applications/misc/gmrun/default.nix
-index eaee8fb5fb37..8ca4c6061629 100644
---- a/pkgs/applications/misc/gmrun/default.nix
-+++ b/pkgs/applications/misc/gmrun/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-       ./gmrun-0.9.2-xdg.patch
-     ];
+diff --git a/pkgs/applications/misc/mrxvt/default.nix b/pkgs/applications/misc/mrxvt/default.nix
+index 6717fc3c97f9..4dc70133ec47 100644
+--- a/pkgs/applications/misc/mrxvt/default.nix
++++ b/pkgs/applications/misc/mrxvt/default.nix
+@@ -27,14 +27,14 @@ stdenv.mkDerivation {
+     sha256 = "1mqhmnlz32lvld9rc6c1hyz7gjw4anwf39yhbsjkikcgj1das0zl";
+   };
  
--  meta = {
+-  meta = { 
 +  meta = with stdenv.lib; {
-     description = "Gnome Completion-Run Utility";
-     longDescription = ''
-       A simple program which provides a "run program" window, featuring a bash-like TAB completion.
-@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
-       Running commands in a terminal with CTRL-Enter. URL handlers.
-     '';
-     homepage = "https://sourceforge.net/projects/gmrun/";
+     description = "Lightweight multitabbed feature-rich X11 terminal emulator";
+     longDescription = "
+-    	Multitabbed lightweight terminal emulator based on rxvt. 
++    	Multitabbed lightweight terminal emulator based on rxvt.
+ 	Supports transparency, backgroundimages, freetype fonts, ...
+     ";
+     homepage = "https://sourceforge.net/projects/materm";
 -    license = "GPL";
+-    platforms = stdenv.lib.platforms.linux;
 +    license = licenses.gpl2;
-     maintainers = [];
--    platforms = stdenv.lib.platforms.all;
-+    platforms = platforms.all;
++    platforms = platforms.linux;
    };
  }
