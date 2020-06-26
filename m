@@ -1,39 +1,80 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] networkmanager_dmenu: 1.1 -> 1.5.0
-Date: Fri, 26 Jun 2020 10:19:49 +0000
-Message-ID: <91587.patch.88a8d3ddec93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python37Packages.fastapi: 0.54.1 -> 0.55.1
+Date: Fri, 26 Jun 2020 10:19:50 +0000
+Message-ID: <91587.patch.26269912cfc3@nixpkgs.nixlore.dev>
 In-Reply-To: <91587@nixpkgs.nixlore.dev>
 References: <91587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587/commits/88a8d3ddec935efab1bdd14e57510b17e8cce477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587/commits/26269912cfc3431fea2acc47ce7bd5c8be47c9bd
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/network-manager/dmenu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/searx.nix   | 20 ++++++++++---------
+ .../python-modules/fastapi/default.nix        |  4 ++--
+ 2 files changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/dmenu/default.nix b/pkgs/tools/networking/network-manager/dmenu/default.nix
-index f84ef027f762..4204ba1fcdba 100644
---- a/pkgs/tools/networking/network-manager/dmenu/default.nix
-+++ b/pkgs/tools/networking/network-manager/dmenu/default.nix
-@@ -4,13 +4,13 @@
- let inherit (python3Packages) python pygobject3;
- in stdenv.mkDerivation rec {
-   pname = "networkmanager_dmenu";
--  version = "1.1";
-+  version = "1.5.0";
+diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+index 60fb3d5d6d44..a286e8cbf1b2 100644
+--- a/nixos/modules/services/networking/searx.nix
++++ b/nixos/modules/services/networking/searx.nix
+@@ -47,16 +47,16 @@ in
  
-   src = fetchFromGitHub {
-     owner = "firecat53";
-     repo = "networkmanager-dmenu";
--    rev = "v${version}";
--    sha256 = "1z6151z7c4jv5k2i50zr7ld4k3m07dgpmss9f3hsav95cv55dcnb";
-+    rev = "${version}";
-+    sha256 = "1msk4zkm4042av61rgbwc62i62vnv9py93fm1bczmw0b1f54qpmk";
+   config = mkIf config.services.searx.enable {
+ 
+-    users.users.searx =
+-      { uid = config.ids.uids.searx;
+-        description = "Searx user";
+-        createHome = true;
+-        home = "/var/lib/searx";
+-      };
++   users.users.searx = {
++      uid = config.ids.uids.searx;
++      description = "Searx user";
++      createHome = true;
++      home = "/var/lib/searx";
++    };
+ 
+-    users.groups.searx =
+-      { gid = config.ids.gids.searx;
+-      };
++    users.groups.searx = {
++        gid = config.ids.gids.searx;
++    };
+ 
+     systemd.services.searx =
+       {
+@@ -66,6 +66,8 @@ in
+         serviceConfig = {
+           User = "searx";
+           ExecStart = "${cfg.package}/bin/searx-run";
++          # Allow running the service on priviledged ports.
++          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+         };
+       } // (optionalAttrs (configFile != null) {
+         environment.SEARX_SETTINGS_PATH = configFile;
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 3513f57cdbe5..32ebd6a0307d 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fastapi";
+-  version = "0.54.1";
++  version = "0.55.1";
+   format = "flit";
+   disabled = !isPy3k;
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "tiangolo";
+     repo = "fastapi";
+     rev = version;
+-    sha256 = "0k0lss8x6lzf0szcli48v28r269fsx1jdkr9q78liz47dz5x03d8";
++    sha256 = "1515nhwari48v0angyl5z3cfpvwn4al2nvqh0cjd9xgxzvm310s8";
    };
  
-   buildInputs = [ glib python pygobject3 gobject-introspection networkmanager python3Packages.wrapPython ];
+   postPatch = ''
