@@ -1,17 +1,38 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nsd: symlink conf file to /etc/nsd
-Date: Fri, 26 Jun 2020 18:10:14 +0000
-Message-ID: <91514.c650321568@nixpkgs.nixlore.dev>
-In-Reply-To: <91514@nixpkgs.nixlore.dev>
-References: <91514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frameioclient: add package to nixpkgs
+Date: Fri, 26 Jun 2020 18:15:54 +0000
+Message-ID: <91464.rc446338680@nixpkgs.nixlore.dev>
+In-Reply-To: <91464.patch.8383e2638567@nixpkgs.nixlore.dev>
+References: <91464@nixpkgs.nixlore.dev> <91464.patch.8383e2638567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91514#issuecomment-650321568
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91464#discussion_r446338680
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks a lot for your changes! One last request since you are already on it. The default config file path is wrong in the derivation. It’s missing the leading `/`, please be so kind and add it :smiley::
+> diff --git a/pkgs/development/python-modules/frameioclient/default.nix b/pkgs/development/python-modules/frameioclient/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "3ec2dd0be305a6249f365b23210ec8f554288752899bceae82c133264c720092";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    requests
+> +    urllib3 ] ++ lib.optionals (pythonOlder "3.8") [
 
-https://github.com/NixOS/nixpkgs/pull/91514/files#diff-a172753a317033e33503641d094d3636R14
+sorry last one
+```suggestion
+    urllib3
+  ] ++ lib.optionals (pythonOlder "3.8") [
+```
+you can do the change locally, and do:
+```
+git add pkgs/development/python-modules/frameioclient/default.nix
+git commit --amend --no-edit
+git push .. .. --force
+```
+and that should keep your githistory tidy
