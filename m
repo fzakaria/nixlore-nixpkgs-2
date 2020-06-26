@@ -1,30 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "medusalix" <medusalix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkFont derivation for unified font packaging
-Date: Fri, 26 Jun 2020 20:24:30 +0000
-Message-ID: <91518.rc446393356@nixpkgs.nixlore.dev>
-In-Reply-To: <91518.rc445881178@nixpkgs.nixlore.dev>
-References: <91518@nixpkgs.nixlore.dev> <91518.rc445881178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: 0.4 -> 0.5
+Date: Fri, 26 Jun 2020 20:43:44 +0000
+Message-ID: <91403.rc446401094@nixpkgs.nixlore.dev>
+In-Reply-To: <91403.rc445249867@nixpkgs.nixlore.dev>
+References: <91403@nixpkgs.nixlore.dev> <91403.rc445249867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518#discussion_r446393356
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91403#discussion_r446401094
+X-GitHub-Login: medusalix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkfont.nix b/pkgs/build-support/mkfont.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    find -type f,l
-> +
-> +    find -iname '*.ttc' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
-> +    find -iname '*.ttf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/truetype/ -D
-> +    find -iname '*.otf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/opentype/ -D
-> +    find -iname '*.bdf' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
-> +    find -iname '*.otb' -print0 | xargs -0 -r install -v -m644 --target $out/share/fonts/misc/ -D
-> +    find -iname '*.psf' -print0 | xargs -0 -r install -v -m644 --target $out/share/consolefonts/ -D
+> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
+> @@ -20,7 +25,14 @@ stdenv.mkDerivation rec {
+>      "MODPDIR=${placeholder ''out''}/lib/modprobe.d"
+>      "SYSDDIR=${placeholder ''out''}/lib/systemd/system"
 
-> You mean to have a function installFont "*.ttc" $out/share/fonts/truetype
-
-Yeah, that sounds right to me, but just in the installPhase.
-Personally, I'm seeing the same command copy pasted 6 times with only two things changed.
+Most people build from source, as there's no Debian (and likewise Ubuntu) package available. People don't even read the README properly, so I'm not particularly keen on providing technical support for those whose installations I would break. I get enough of these issue reports already.
+I hope this explains my reasoning.
