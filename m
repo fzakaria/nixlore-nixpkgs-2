@@ -1,34 +1,92 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: fix previously uncaught name issues
-Date: Fri, 26 Jun 2020 14:40:16 +0000
-Message-ID: <91613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix previously uncaught name issues
+Date: Fri, 26 Jun 2020 14:40:17 +0000
+Message-ID: <91613.patch.6c3b36212a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <91613@nixpkgs.nixlore.dev>
+References: <91613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91613/commits/6c3b36212a0be328caeb95e332847e4129ec2176
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix my mistakes from the past, when eval was not picking it up and passed although it shouldn't have.
-
-Fixes (hopefully) https://github.com/NixOS/nixpkgs/pull/90029
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91613
-base-commit: 38227a68c1789e83564831123ba594b97bb61d52
+ nixos/tests/dokuwiki.nix                                    | 5 +++--
+ nixos/tests/trezord.nix                                     | 5 ++---
+ nixos/tests/trickster.nix                                   | 4 ++--
+ pkgs/development/python-modules/shamir-mnemonic/default.nix | 2 +-
+ pkgs/servers/web-apps/dokuwiki/default.nix                  | 2 +-
+ 5 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
+index 05271919effe..4f00521c2021 100644
+--- a/nixos/tests/dokuwiki.nix
++++ b/nixos/tests/dokuwiki.nix
+@@ -32,8 +32,9 @@ let
+ 
+ in {
+   name = "dokuwiki";
+-  meta.maintainers = with pkgs.lib.maintainers; [ "1000101" ];
+-
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ maintainers."1000101" ];
++  };
+   machine = { ... }: {
+     services.dokuwiki."site1.local" = {
+       aclUse = false;
+diff --git a/nixos/tests/trezord.nix b/nixos/tests/trezord.nix
+index 8d908a522492..67646496ff97 100644
+--- a/nixos/tests/trezord.nix
++++ b/nixos/tests/trezord.nix
+@@ -1,9 +1,8 @@
+ import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "trezord";
+-  meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [ mmahut "1000101" ];
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ mmahut maintainers."1000101" ];
+   };
+-
+   nodes = {
+     machine = { ... }: {
+       services.trezord.enable = true;
+diff --git a/nixos/tests/trickster.nix b/nixos/tests/trickster.nix
+index e2ca00980d53..aff4f7eb9125 100644
+--- a/nixos/tests/trickster.nix
++++ b/nixos/tests/trickster.nix
+@@ -1,7 +1,7 @@
+ import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "trickster";
+-  meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [ "1000101" ];
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ maintainers."1000101" ];
+   };
+ 
+   nodes = {
+diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+index 13a946aeafd0..099c89803ab3 100644
+--- a/pkgs/development/python-modules/shamir-mnemonic/default.nix
++++ b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+@@ -17,6 +17,6 @@ buildPythonPackage rec {
+     description = "Reference implementation of SLIP-0039";
+     homepage = "https://github.com/trezor/python-shamir-mnemonic";
+     license = licenses.mit;
+-    maintainers = [ maintainers."1000101" ];
++    maintainers = with maintainers; [ maintainers."1000101" ];
+   };
+ }
+diff --git a/pkgs/servers/web-apps/dokuwiki/default.nix b/pkgs/servers/web-apps/dokuwiki/default.nix
+index f12a75c8e18b..48eeddd5ea9b 100644
+--- a/pkgs/servers/web-apps/dokuwiki/default.nix
++++ b/pkgs/servers/web-apps/dokuwiki/default.nix
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     homepage = "https://www.dokuwiki.org";
+     platforms = platforms.all;
+-    maintainers = [ maintainers."1000101" ];
++    maintainers = with maintainers; [ maintainers."1000101" ];
+   };
+ }
