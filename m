@@ -1,39 +1,45 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "SoftwareApe" <SoftwareApe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] searx: added StateDirectory instead of user home.
-Date: Fri, 26 Jun 2020 10:19:51 +0000
-Message-ID: <91587.patch.572af759df70@nixpkgs.nixlore.dev>
-In-Reply-To: <91587@nixpkgs.nixlore.dev>
-References: <91587@nixpkgs.nixlore.dev>
+Subject: Re: Can't build with alternate compilers (Clang) on Ubuntu 18.04
+Date: Fri, 26 Jun 2020 10:34:44 +0000
+Message-ID: <91561.c650110483@nixpkgs.nixlore.dev>
+In-Reply-To: <91561@nixpkgs.nixlore.dev>
+References: <91561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587/commits/572af759df70c4af03b9eaf029a9bc2e3ae3ef5c
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91561#issuecomment-650110483
+X-GitHub-Login: SoftwareApe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/searx.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+@tobim You're probably right. However I'm not sure how to avoid that. Most of these are added by ROS.
 
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index a286e8cbf1b2..c4ab987c7761 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -50,8 +50,6 @@ in
-    users.users.searx = {
-       uid = config.ids.uids.searx;
-       description = "Searx user";
--      createHome = true;
--      home = "/var/lib/searx";
-     };
- 
-     users.groups.searx = {
-@@ -66,6 +64,7 @@ in
-         serviceConfig = {
-           User = "searx";
-           ExecStart = "${cfg.package}/bin/searx-run";
-+          StateDirectory = "searx";
-           # Allow running the service on priviledged ports.
-           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         };
+Installing a compiler like clang with apt works out of the box. I thought however that using nix might be great so we can load the environment more easily, but it seems like it's harder.
+
+```bash
+/usr/include/vtk-6.3
+/usr/include/freetype2
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/opal/mca/event/libevent2022/libevent
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/opal/mca/event/libevent2022/libevent/include
+/usr/lib/x86_64-linux-gnu/openmpi/include
+/usr/include/python2.7
+/usr/include/x86_64-linux-gnu
+/usr/include/hdf5/openmpi
+/usr/include/libxml2
+/usr/include/jsoncpp
+/usr/include/tcl
+/opt/ros/melodic/include
+/opt/ros/melodic/share/xmlrpcpp/cmake/../../../include/xmlrpcpp
+/usr/include/eigen3
+/usr/include/OGRE/Overlay
+/usr/include/OGRE
+/usr/include/pcl-1.8
+/usr/include/ni
+/usr/include/openni2
+system /usr/include/x86_64-linux-gnu/qt5
+system /usr/include/x86_64-linux-gnu/qt5/QtWidgets
+system /usr/include/x86_64-linux-gnu/qt5/QtGui
+system /usr/include/x86_64-linux-gnu/qt5/QtCore
+system /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++
+```
