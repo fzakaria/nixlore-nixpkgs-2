@@ -1,19 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nheko 0.7.2
-Date: Fri, 26 Jun 2020 06:18:29 +0000
-Message-ID: <91490.rc445988599@nixpkgs.nixlore.dev>
-In-Reply-To: <91490.patch.02a712166b1d@nixpkgs.nixlore.dev>
-References: <91490@nixpkgs.nixlore.dev> <91490.patch.02a712166b1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.{webcolors,imageio,pydicom}: disable python2, abandoned upstream
+Date: Fri, 26 Jun 2020 06:21:39 +0000
+Message-ID: <91540.c649996934@nixpkgs.nixlore.dev>
+In-Reply-To: <91540@nixpkgs.nixlore.dev>
+References: <91540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91490#discussion_r445988599
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91540#issuecomment-649996934
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-> @@ -43,15 +43,6 @@ mkDerivation rec {
->      # https://github.com/NixOS/nixpkgs/pull/73940 are merged
-
-This was merged so it shouldn't be needed as well now.
+```
+9 packages removed:
+python2.7-actdiag (†0.5.4) python2.7-blockdiag (†1.5.3) python2.7-blockdiagcontrib-cisco (†0.1.8) python2.7-bravado-core (†5.16.1) python2.7-imageio (†2.8.0) python2.7-nwdiag (†2.0.0) python2.7-pydicom (†2.0.0) python2.7-sphinxcontrib-blockdiag (†2.0.0) python2.7-webcolors (†1.11.1)
+```
