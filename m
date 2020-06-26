@@ -1,32 +1,56 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymatgen: fix build
-Date: Fri, 26 Jun 2020 03:40:00 +0000
-Message-ID: <91535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymatgen: fix build
+Date: Fri, 26 Jun 2020 03:40:01 +0000
+Message-ID: <91535.patch.82c870262a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <91535@nixpkgs.nixlore.dev>
+References: <91535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91535/commits/82c870262a6a86258c03470ae5b989299836d029
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken when reviewing another package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91535
-base-commit: 4fa38d591cca637592b7ea83f34b9b3ff068f24d
+ .../python-modules/pymatgen/default.nix       | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index 12d9daf5b3d7..2cd0a0a020fb 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, glibcLocales, numpy, pydispatcher, sympy, requests, monty, ruamel_yaml, six, scipy, tabulate, enum34, matplotlib, palettable, spglib, pandas, networkx }:
++{ stdenv, buildPythonPackage, fetchPypi, glibcLocales, numpy, pydispatcher, sympy, requests, monty, ruamel_yaml, six, scipy, tabulate, enum34, matplotlib, palettable, spglib, pandas, plotly, networkx }:
+ 
+ buildPythonPackage rec {
+   pname = "pymatgen";
+@@ -10,7 +10,26 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [ glibcLocales ];
+-  propagatedBuildInputs = [ numpy pydispatcher sympy requests monty ruamel_yaml six scipy tabulate enum34 matplotlib palettable spglib pandas networkx ];
++
++
++  propagatedBuildInputs = [
++    enum34
++    matplotlib
++    monty
++    networkx
++    numpy
++    palettable
++    pandas
++    plotly
++    pydispatcher
++    requests
++    ruamel_yaml
++    scipy
++    six
++    spglib
++    sympy
++    tabulate
++  ];
+ 
+   # No tests in pypi tarball.
+   doCheck = false;
