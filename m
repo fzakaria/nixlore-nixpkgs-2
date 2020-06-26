@@ -1,17 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtomcrypt: fix CVE-2019-17362 (security)
-Date: Fri, 26 Jun 2020 14:15:48 +0000
-Message-ID: <91520.c650202984@nixpkgs.nixlore.dev>
-In-Reply-To: <91520@nixpkgs.nixlore.dev>
-References: <91520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/blockbook-frontend: init
+Date: Fri, 26 Jun 2020 14:18:20 +0000
+Message-ID: <91497.c650204120@nixpkgs.nixlore.dev>
+In-Reply-To: <91497@nixpkgs.nixlore.dev>
+References: <91497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91520#issuecomment-650202984
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497#issuecomment-650204120
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which is why I approved the pull request.
-
-Just wanted to have it on record here for anyone else stumbling on this.
+@ofborg test blockbook-frontend
