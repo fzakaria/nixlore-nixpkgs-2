@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.cassandra-driver broken
-Date: Fri, 26 Jun 2020 08:45:54 +0000
-Message-ID: <91570.c650064384@nixpkgs.nixlore.dev>
-In-Reply-To: <91570@nixpkgs.nixlore.dev>
-References: <91570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Fri, 26 Jun 2020 08:46:34 +0000
+Message-ID: <91557.c650064692@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91570#issuecomment-650064384
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-650064692
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on a PR to fix.
+Lets see if ofborg is able to build a couple common packages for us:
+
+@GrahamcOfBorg build haskellPackages.lens
+@GrahamcOfBorg build haskellPackages.xmonad
+@GrahamcOfBorg build haskellPackages.spago
