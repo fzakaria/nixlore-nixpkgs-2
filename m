@@ -1,26 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker: 19.03.11 -> 19.03.12
-Date: Fri, 26 Jun 2020 21:22:38 +0000
-Message-ID: <91545.rc446415969@nixpkgs.nixlore.dev>
-In-Reply-To: <91545.rc445985212@nixpkgs.nixlore.dev>
-References: <91545@nixpkgs.nixlore.dev> <91545.rc445985212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nsd: symlink conf file to /etc/nsd
+Date: Fri, 26 Jun 2020 21:24:31 +0000
+Message-ID: <91514.merged.1593206671@nixpkgs.nixlore.dev>
+In-Reply-To: <91514@nixpkgs.nixlore.dev>
+References: <91514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91545#discussion_r446415969
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91514
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -197,9 +197,9 @@ rec {
->    };
->  
->    docker_19_03 = makeOverridable dockerGen {
-> -    version = "19.03.11";
-> -    rev = "42e35e61f352e527082521280d5ea3761f0dee50";
-> -    sha256 = "0q4l4z2bg269hj1dqaq02f84zgp3p8idw1cxczw383cjl0ra8xgq";
-> +    version = "19.03.12";
-> +    rev = "48a66213fe1747e8873f849862ff3fb981899fc6";
-
-That makes sense. I'll try it tonight.
+Merged into master as b2655b6a34df02147082518d363bbb39264ef30a.
