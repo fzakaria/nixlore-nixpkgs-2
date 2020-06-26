@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdupes: 1.16.0 -> 1.17.0
-Date: Fri, 26 Jun 2020 12:34:17 +0000
-Message-ID: <91599.patch.90281884aba6@nixpkgs.nixlore.dev>
-In-Reply-To: <91599@nixpkgs.nixlore.dev>
-References: <91599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shfmt: 3.1.1 -> 3.1.2
+Date: Fri, 26 Jun 2020 12:39:45 +0000
+Message-ID: <91600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91599/commits/90281884aba647726e7c2860264528e321c44bb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91600
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jdupes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/mvdan/sh/releases/tag/v3.1.2
 
-diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
-index ba509d945e16..e30a5e62286a 100644
---- a/pkgs/tools/misc/jdupes/default.nix
-+++ b/pkgs/tools/misc/jdupes/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jdupes";
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "jbruchon";
-     repo  = "jdupes";
-     rev   = "v${version}";
--    sha256 = "0z8banifsp6325j572grpghf69j92zz9cxdnvb6pqjsknc96mrf6";
-+    sha256 = "1c81xcjzfp4fd2zbq3jbknkqlrn0l5wkr08sgvcsxxvqa80338xv";
-     # Unicode file names lead to different checksums on HFS+ vs. other
-     # filesystems because of unicode normalisation. The testdir
-     # directories have such files and will be removed.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91600
+base-commit: fb5cb30fb0d0c96729358eed348d295d56d51f38
