@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: enable on darwin
-Date: Fri, 26 Jun 2020 22:46:29 +0000
-Message-ID: <91637.c650436484@nixpkgs.nixlore.dev>
-In-Reply-To: <91637@nixpkgs.nixlore.dev>
-References: <91637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.19.1 -> 2.19.2
+Date: Fri, 26 Jun 2020 22:51:48 +0000
+Message-ID: <91638.c650437921@nixpkgs.nixlore.dev>
+In-Reply-To: <91638@nixpkgs.nixlore.dev>
+References: <91638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91637#issuecomment-650436484
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91638#issuecomment-650437921
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update is already done in da1b17fd35d544f6902b61d9fcf00c6d0c4e69d0, enabling `elinks` on darwin for `neomutt` support on `darwin` seems fine to me, please rebase your branch onto latest master.
+lgtm
+
+Result of `nixpkgs-review pr 91638` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- prometheus
