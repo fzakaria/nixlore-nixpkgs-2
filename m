@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkFont derivation for unified font packaging
-Date: Fri, 26 Jun 2020 09:59:34 +0000
-Message-ID: <91518.c650096915@nixpkgs.nixlore.dev>
-In-Reply-To: <91518@nixpkgs.nixlore.dev>
-References: <91518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dune-release: init at 1.3.3
+Date: Fri, 26 Jun 2020 10:14:05 +0000
+Message-ID: <91485.merged.1593166445@nixpkgs.nixlore.dev>
+In-Reply-To: <91485@nixpkgs.nixlore.dev>
+References: <91485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91518#issuecomment-650096915
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91485
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, they could still be useful. For example, there is `pkgs.unscii` which is huge: it contains rarely used formats live svg, woff and hex that I've split into an `extra` output.
+Merged into master as c4ca9ba10d66ca5479d816f60c251b5593536d97.
