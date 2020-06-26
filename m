@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elementary-xfce-icon-theme: 0.15 -> 0.15.1
-Date: Fri, 26 Jun 2020 07:45:18 +0000
-Message-ID: <91555.patch.683f4beae825@nixpkgs.nixlore.dev>
-In-Reply-To: <91555@nixpkgs.nixlore.dev>
-References: <91555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-nvim hardcode nodejs path
+Date: Fri, 26 Jun 2020 07:46:13 +0000
+Message-ID: <91447.rc446022755@nixpkgs.nixlore.dev>
+In-Reply-To: <91447.patch.b90b6c3c1986@nixpkgs.nixlore.dev>
+References: <91447@nixpkgs.nixlore.dev> <91447.patch.b90b6c3c1986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91555/commits/683f4beae825b4b83e990e878b56c5ebe1867bc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91447#discussion_r446022755
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/elementary-xfce-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/patches/coc-nvim/nodejs-path.patch b/pkgs/misc/vim-plugins/patches/coc-nvim/nodejs-path.patch
+> @@ -0,0 +1,39 @@
+> [...]
+> +--- a/autoload/coc/util.vim
+> ++++ b/autoload/coc/util.vim
+> +@@ -325,7 +325,7 @@ function! coc#util#job_command()
+> +   if (has_key(g:, 'coc_node_path'))
+> +     let node = expand(g:coc_node_path)
+> +   else
+> +-    let node = $COC_NODE_PATH == '' ? 'node' : $COC_NODE_PATH
+> ++    let node = '@nodejs@' == '' ? 'node' : '@nodejs@'
 
-diff --git a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-index 3a82c3132964..52f9c8c821fe 100644
---- a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-+++ b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-xfce-icon-theme";
--  version = "0.15";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "shimmerproject";
-     repo = "elementary-xfce";
-     rev = "v${version}";
--    sha256 = "1f6qvpzxz759znishmr4b22n540y18glv41wmy91r78sa4g6x4sh";
-+    sha256 = "1rl15kh9c7qxw4pvwmw44fb4v3vwh6zin4wpx55bnvm5j76y6p3f";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
++    let node = '$COC_NODE_PATH' == '' ? '@nodejs@' : $COC_NODE_PATH
+```
+
+Don't we rather want to override the default nodejs location, and still allow overriding it with `$COC_NODE_PATH`?
