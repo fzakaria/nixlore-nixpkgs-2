@@ -1,45 +1,51 @@
-From: "SoftwareApe" <SoftwareApe@users.noreply.github.com>
+From: "pepeiborra" <pepeiborra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can
-Date: Fri, 26 Jun 2020 07:45:58 +0000
-Message-ID: <91556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Fri, 26 Jun 2020 07:49:24 +0000
+Message-ID: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91556
-X-GitHub-Login: SoftwareApe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557
+X-GitHub-Login: pepeiborra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+Adds a new builder option `doHaddockInterfaces` to enable the `-haddock` flag in GHC,
+which results in Haddock comments parsed at compile-time and embedded in
+interface files. These are used by the `:doc` command in GHCi, as well as by IDE
+tools like ghcide and hls to display docs on hover.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+The `-haddock` flag has been around since at least 8.2, even though it does not
+get a mention in the GHC Users guide.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+There are two downsides to turning on this flag:
 
-**Additional context**
-Add any other context about the problem here.
+1. Increased compile times, since Haddocks must be parsed and then encoded
+2. Haddock parse errors now become [compile errors](https://gitlab.haskell.org/ghc/ghc/-/issues/8944)
 
-**Notify maintainers**
+Item 2 in particular can be quite problematic for benchmarks and test suites,
+where Haddock parse errors would not be a consideration.
+This explains the default setting for `doHaddockInterfaces` being `doHaddock && !doCheck `.
+Once the problem is fixed in
+GHC, the `doHaddockInterfaces` default value can be updated to be always on in
+certain GHC versions.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91556
+GitHub: https://github.com/NixOS/nixpkgs/pull/91557
+base-commit: de8fc9f9232a901c1426f158bbfd7f5fa9b932b6
