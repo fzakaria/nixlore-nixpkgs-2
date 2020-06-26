@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddcutil: 0.9.8 -> 0.9.9
-Date: Fri, 26 Jun 2020 07:04:00 +0000
-Message-ID: <91551.patch.8b21936654f7@nixpkgs.nixlore.dev>
-In-Reply-To: <91551@nixpkgs.nixlore.dev>
-References: <91551@nixpkgs.nixlore.dev>
+Subject: Re: old/new swapped in `nix-build --check`?
+Date: Fri, 26 Jun 2020 07:06:24 +0000
+Message-ID: <91531.c650015350@nixpkgs.nixlore.dev>
+In-Reply-To: <91531@nixpkgs.nixlore.dev>
+References: <91531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91551/commits/8b21936654f71c1ad6d3b193fdfe0dcdbc6ebdef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91531#issuecomment-650015350
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ddcutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As far as I understand it, the current message is alright -  all packages in `/nix/store` depend primarily on other packages from `/nix/store` too, without relying on global state like `/usr/bin/env` or `/lib`.
 
-diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
-index c2eed30a70d1..0a2664d6a775 100644
---- a/pkgs/tools/misc/ddcutil/default.nix
-+++ b/pkgs/tools/misc/ddcutil/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddcutil";
--  version = "0.9.8";
-+  version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner  = "rockowitz";
-     repo   = "ddcutil";
-     rev    = "v${version}";
--    sha256 = "1r89cfw3ycqwvpfwwiqg8ykc1vyr1gf3ah30mvrmmalgmi6bnx5w";
-+    sha256 = "1ppiddnrvkbb9iir28kl9hzpww0hpgb05jfxzf07xsqkdfb4qv71";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+That is: the original, source file had `/usr/bin/env python` and the new, Nix-built file has `/nix/store/fancy-hash/bin/python` - so the message seems fine; why do you think it should be the other way around? :-)
