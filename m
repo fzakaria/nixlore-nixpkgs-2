@@ -1,38 +1,29 @@
-From: "Richard Marko" <srk@48.io>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.update-nix-fetchgit: unbreak & maintain
-Date: Fri, 26 Jun 2020 09:04:59 +0000
-Message-ID: <91573.patch.9f351f73601f@nixpkgs.nixlore.dev>
-In-Reply-To: <91573@nixpkgs.nixlore.dev>
-References: <91573@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.cassandra-driver broken
+Date: Fri, 26 Jun 2020 09:05:16 +0000
+Message-ID: <91570.c650074101@nixpkgs.nixlore.dev>
+In-Reply-To: <91570@nixpkgs.nixlore.dev>
+References: <91570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91573/commits/9f351f73601f1e0bbc0b2283328e525b5a79f9c7
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91570#issuecomment-650074101
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@jonringer I nearly have the PR done, but it seems like the tests cannot be executed because they're deleted before the checkPhase:
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 54a84bce90c4..d4028fc79297 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2690,6 +2690,7 @@ package-maintainers:
-     - nix-narinfo
-     - ttn
-     # - ttn-client
-+    - update-nix-fetchgit
-     - zre
- 
- unsupported-platforms:
-@@ -10563,7 +10564,6 @@ broken-packages:
-   - unused
-   - uom-plugin
-   - up
--  - update-nix-fetchgit
-   - Updater
-   - uploadcare
-   - upskirt
+```
+  Finished executing pythonRemoveTestsDir
+  running install tests
+  ============================= test session starts ==============================
+  platform linux -- Python 3.7.7, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
+  rootdir: /build/cassandra-driver-3.24.0
+  collected 0 items                                                              
+  
+  ============================ no tests ran in 0.01s =============================
+  ERROR: file not found: tests/unit
+```
+
+How do I handle this correctly?
