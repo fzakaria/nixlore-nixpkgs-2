@@ -1,38 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] argo: 2.8.1 -> 2.8.2
-Date: Fri, 26 Jun 2020 01:52:07 +0000
-Message-ID: <91530.patch.4d6876aeef68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] argo: install completions
+Date: Fri, 26 Jun 2020 01:52:08 +0000
+Message-ID: <91530.patch.a7f888e5f3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <91530@nixpkgs.nixlore.dev>
 References: <91530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91530/commits/4d6876aeef6899ece02f4adc2a9ffbdcdab003d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91530/commits/a7f888e5f3e24d35944c89d3b5212eac1d241ea4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/argo/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 3ef2412a9f5c..c8d239f39270 100644
+index c8d239f39270..4f05c90cff81 100644
 --- a/pkgs/applications/networking/cluster/argo/default.nix
 +++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,13 +19,13 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "2.8.1";
-+  version = "2.8.2";
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, buildGoPackage, fetchFromGitHub, installShellFiles }:
  
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "193nxc27fh37wf035mclvwwwxjjfc8nnbncg009fg19ycqmvmgvc";
-+    sha256 = "1di6c8p9bc0g8r5l654sdvpiawp76cp8v97cj227yhznf39f20z9";
-   };
+ let
+   # Argo can package a static server in the CLI using the `staticfiles` go module.
+@@ -32,6 +32,8 @@ buildGoModule rec {
  
-   vendorSha256 = "1p9b2m20gxc7iyq08mvllf5dpi4m06aw233sb45d05d624kw4aps";
+   subPackages = [ "cmd/argo" ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   preBuild = ''
+     mkdir -p ui/dist/app
+     echo "Built without static files" > ui/dist/app/index.html
+@@ -48,6 +50,13 @@ buildGoModule rec {
+       -X github.com/argoproj/argo.gitTag=${version}
+   '';
+ 
++  postInstall = ''
++    for shell in bash zsh; do
++      $out/bin/argo completion $shell > argo.$shell
++      installShellCompletion argo.$shell
++    done
++  '';
++
+   meta = with lib; {
+     description = "Container native workflow engine for Kubernetes";
+     homepage = "https://github.com/argoproj/argo";
