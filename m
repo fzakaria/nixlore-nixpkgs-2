@@ -1,18 +1,17 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
-Date: Fri, 26 Jun 2020 08:52:42 +0000
-Message-ID: <91279.c650067859@nixpkgs.nixlore.dev>
-In-Reply-To: <91279@nixpkgs.nixlore.dev>
-References: <91279@nixpkgs.nixlore.dev>
+Subject: Re: Clang fails to build a shared library with atomics on linux
+Date: Fri, 26 Jun 2020 08:56:09 +0000
+Message-ID: <91285.c650069686@nixpkgs.nixlore.dev>
+In-Reply-To: <91285@nixpkgs.nixlore.dev>
+References: <91285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-650067859
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285#issuecomment-650069686
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO
-- [x] use a update.sh script to generate `pkgs/development/tools/haskell/haskell-language-server/default.nix` and `pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix`
-- [x] make override in `pkgs/development/haskell-modules/configuration-common.nix`
-- [x] regenerating `pkgs/development/haskell-modules/hackage-packages.nix` with the matching all-cabal-hashes version
+I have to correct myself: Adding `-mcx16` to the compile flags makes both emit the call to the right instructions directly.
+
+The problem still persists if `std::atomic` is used with a larger type, which might happen in generic code.
