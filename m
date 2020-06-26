@@ -1,36 +1,39 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] searx: allow running on priviledged ports.
-Date: Fri, 26 Jun 2020 10:19:48 +0000
-Message-ID: <91587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] networkmanager_dmenu: 1.1 -> 1.5.0
+Date: Fri, 26 Jun 2020 10:19:49 +0000
+Message-ID: <91587.patch.88a8d3ddec93@nixpkgs.nixlore.dev>
+In-Reply-To: <91587@nixpkgs.nixlore.dev>
+References: <91587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587/commits/88a8d3ddec935efab1bdd14e57510b17e8cce477
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added  `AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];` to allow running the service on priviledged ports. (0-1024)
-
-Thanks @mweinelt for pointing that out. I changed this PR to the new strategy for allowing priviledged ports.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @rnhmjoj
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91587
-base-commit: fc9f994ee5d49a5ecd7602bd90d43752841b816c
+ pkgs/tools/networking/network-manager/dmenu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/dmenu/default.nix b/pkgs/tools/networking/network-manager/dmenu/default.nix
+index f84ef027f762..4204ba1fcdba 100644
+--- a/pkgs/tools/networking/network-manager/dmenu/default.nix
++++ b/pkgs/tools/networking/network-manager/dmenu/default.nix
+@@ -4,13 +4,13 @@
+ let inherit (python3Packages) python pygobject3;
+ in stdenv.mkDerivation rec {
+   pname = "networkmanager_dmenu";
+-  version = "1.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "firecat53";
+     repo = "networkmanager-dmenu";
+-    rev = "v${version}";
+-    sha256 = "1z6151z7c4jv5k2i50zr7ld4k3m07dgpmss9f3hsav95cv55dcnb";
++    rev = "${version}";
++    sha256 = "1msk4zkm4042av61rgbwc62i62vnv9py93fm1bczmw0b1f54qpmk";
+   };
+ 
+   buildInputs = [ glib python pygobject3 gobject-introspection networkmanager python3Packages.wrapPython ];
