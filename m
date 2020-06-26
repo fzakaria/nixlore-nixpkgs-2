@@ -1,19 +1,15 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.18.2 -> 0.19.0
-Date: Fri, 26 Jun 2020 19:05:56 +0000
-Message-ID: <91547.r438531411@nixpkgs.nixlore.dev>
-In-Reply-To: <91547@nixpkgs.nixlore.dev>
-References: <91547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/blockbook-frontend: init
+Date: Fri, 26 Jun 2020 19:17:33 +0000
+Message-ID: <91497.c650352371@nixpkgs.nixlore.dev>
+In-Reply-To: <91497@nixpkgs.nixlore.dev>
+References: <91497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91547#pullrequestreview-438531411
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91497#issuecomment-650352371
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] Tested on NixOS
-
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Thank you, good work.
