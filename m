@@ -1,32 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.bidict: fix build
-Date: Fri, 26 Jun 2020 01:15:54 +0000
-Message-ID: <91528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.bidict: fix build
+Date: Fri, 26 Jun 2020 01:15:55 +0000
+Message-ID: <91528.patch.b5178881b9cf@nixpkgs.nixlore.dev>
+In-Reply-To: <91528@nixpkgs.nixlore.dev>
+References: <91528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91528/commits/b5178881b9cf2f9853ab05b3ba81b8538609c0b3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing another package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91528
-base-commit: c14b616d7335b0032335dff034acfd6f6c9f2dae
+ pkgs/development/python-modules/bidict/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
+index e29263a6b4f9..ec0440b9e449 100644
+--- a/pkgs/development/python-modules/bidict/default.nix
++++ b/pkgs/development/python-modules/bidict/default.nix
+@@ -23,6 +23,12 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ sphinx ];
+ 
++  # this can be removed >0.19.0
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "setuptools_scm < 4" "setuptools_scm"
++  '';
++
+   checkInputs = [
+     hypothesis
+     py
