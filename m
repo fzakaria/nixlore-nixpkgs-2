@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: fix error of gvim when guiSupport = false
-Date: Fri, 26 Jun 2020 11:01:50 +0000
-Message-ID: <91150.c650120485@nixpkgs.nixlore.dev>
-In-Reply-To: <91150@nixpkgs.nixlore.dev>
-References: <91150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Fri, 26 Jun 2020 11:25:43 +0000
+Message-ID: <91279.c650129143@nixpkgs.nixlore.dev>
+In-Reply-To: <91279@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91150#issuecomment-650120485
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-650129143
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I can confirm once again, that this issue is blocking me from updating to latest unstable. It still perplexes me that I didn't experience this in the past, when I disabled gui support. @arcnmx do you experience this error as well?
+>     * [ ]  regenerating `pkgs/development/haskell-modules/hackage-packages.nix` with the matching all-cabal-hashes version
 
-```
-patchelf: getting info about '/nix/store/sjfqj8zhj0qrp01w53j35raj822ry8la-vim_configurable-8.2.0701/bin/gvim': No such file or directory
-```
+Let me know if you have problems with that. We introduced `./regenerate-nixpkgs.sh` to `cabal2nix` that should help a lot with this job and I would be really interested if it is helpful for other people.
