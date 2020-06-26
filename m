@@ -1,54 +1,24 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "pepeiborra" <pepeiborra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-rails: init at 2020-06-19
-Date: Fri, 26 Jun 2020 08:02:14 +0000
-Message-ID: <91565.patch.1277b7f18690@nixpkgs.nixlore.dev>
-In-Reply-To: <91565@nixpkgs.nixlore.dev>
-References: <91565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Fri, 26 Jun 2020 08:03:42 +0000
+Message-ID: <91557.c650043026@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91565/commits/1277b7f186906075ffa713c343e32422217740be
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-650043026
+X-GitHub-Login: pepeiborra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+> @pepeiborra Would you be able to explain a little bit more about what this does, and why we would want to enable it? (And possibly link to upstream documentation? Although it sounds like it might not be documented upstream...)
+> 
+> In my experience, many packages have incorrect haddocks, so I'd be somewhat hesitant to enable this by default if it causes compile errors.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5cb779d5e1f8..e944467aca02 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5930,6 +5930,18 @@ let
-     meta.homepage = "https://github.com/racer-rust/vim-racer/";
-   };
- 
-+  vim-rails = buildVimPluginFrom2Nix {
-+    pname = "vim-rails";
-+    version = "2020-06-19";
-+    src = fetchFromGitHub {
-+      owner = "tpope";
-+      repo = "vim-rails";
-+      rev = "187742a3c18d93e6968f024d7db0f4fc5548408e";
-+      sha256 = "132rvyn5pwg5xkm6q64k33vm6q9hfpng0wq25387l8l8a7hvj3az";
-+    };
-+    meta.homepage = "https://github.com/tpope/vim-rails/";
-+  };
-+
-   vim-repeat = buildVimPluginFrom2Nix {
-     pname = "vim-repeat";
-     version = "2019-11-13";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 46d445e9c2ab..972d43eea980 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -504,6 +504,7 @@ tpope/vim-liquid
- tpope/vim-obsession
- tpope/vim-pathogen
- tpope/vim-projectionist
-+tpope/vim-rails
- tpope/vim-repeat
- tpope/vim-rhubarb
- tpope/vim-rsi
+The `-haddock` flag instructs GHC to parse doc comments with Haddock, and embed the results inside `.hi` files, which are compilation artifacts and get distributed together with libraries. This makes Haddocks available to `ghci` and other tools like ghcide/hls, which is the main motivation to enable it.
+
+Your concern is fair, some packages have incorrect haddocks (specially in test suites) and `-haddock` will break the build. But I believe this PR should not introduce a problem, because:
+
+- The default value for `doHaddockInterfaces` is `doHaddock && !doCheck` which equals `False` as the default value for `doCheck` is `true`
+- There are lib functions to change `doHaddockInterfaces` on a per library basis.
