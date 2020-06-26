@@ -1,73 +1,36 @@
-From: "Rohit Goswami" <rgoswami@ieee.org>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] d-seams: init at 1.0.1
-Date: Fri, 26 Jun 2020 13:49:51 +0000
-Message-ID: <91611.patch.620f9049aed5@nixpkgs.nixlore.dev>
-In-Reply-To: <91611@nixpkgs.nixlore.dev>
-References: <91611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: apply patch for CVE-2020-10753
+Date: Fri, 26 Jun 2020 14:03:56 +0000
+Message-ID: <91612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91611/commits/620f9049aed53a608e6c6c8f4b232994a0361359
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91612
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/d-seams/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/d-seams/default.nix
+Fixes: CVE-2020-10753
+(cherry picked from commit f76a83c2c6c679722721567ec62cf56d0fc05331)
 
-diff --git a/pkgs/applications/science/chemistry/d-seams/default.nix b/pkgs/applications/science/chemistry/d-seams/default.nix
-new file mode 100644
-index 000000000000..1c6395637573
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/d-seams/default.nix
-@@ -0,0 +1,34 @@
-+{ clangStdenv, stdenv, fetchFromGitHub, catch2, rang, fmt, libyamlcpp, cmake
-+, eigen, lua, luaPackages, liblapack, blas, lib, boost, gsl }:
-+
-+clangStdenv.mkDerivation rec {
-+  version = "v1.0.1";
-+  pname = "d-SEAMS";
-+
-+  src = fetchFromGitHub {
-+    owner = "d-SEAMS";
-+    repo = "seams-core";
-+    rev = "v1.0.1";
-+    sha256 = "03zhhl9vhi3rhc3qz1g3zb89jksgpdlrk15fcr8xcz8pkj6r5b1i";
-+  };
-+
-+  enableParallelBuilding = true;
-+  nativeBuildInputs = [ cmake lua luaPackages.luafilesystem ];
-+  buildInputs = [ fmt rang libyamlcpp eigen catch2 boost gsl liblapack blas ];
-+
-+  meta = with stdenv.lib; {
-+    description =
-+      "d-SEAMS: Deferred Structural Elucidation Analysis for Molecular Simulations";
-+    longDescription = ''
-+      d-SEAMS, is a free and open-source postprocessing engine for the analysis
-+      of molecular dynamics trajectories, which is specifically able to
-+      qualitatively classify ice structures in both strong-confinement and bulk
-+      systems. The engine is in C++, with extensions via the Lua scripting
-+      interface.
-+    '';
-+    homepage = "https://dseams.info";
-+    license = licenses.gpl3Plus;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.HaoZeke ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ad39d7a228b..acc56803d5ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25131,6 +25131,8 @@ in
-     eigen = eigen2;
-   };
- 
-+  d-seams = callPackage ../applications/science/chemistry/d-seams {};
-+
-   gwyddion = callPackage ../applications/science/chemistry/gwyddion {};
- 
-   jmol = callPackage ../applications/science/chemistry/jmol { };
+Backport of #91602
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91612
+base-commit: cce092c123efc51d8f877103f8bd3e650ba9e553
