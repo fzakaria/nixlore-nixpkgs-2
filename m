@@ -1,38 +1,52 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "bmilanov" <bmilanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nvidia_x11: 440.82 -> 440.100
-Date: Fri, 26 Jun 2020 20:16:43 +0000
-Message-ID: <91633.patch.69cce691acfe@nixpkgs.nixlore.dev>
-In-Reply-To: <91633@nixpkgs.nixlore.dev>
-References: <91633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nxpmicro-mfgtools: init at 1.3.191
+Date: Fri, 26 Jun 2020 20:21:22 +0000
+Message-ID: <91634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91633/commits/69cce691acfe26fbe3dfcd7bbb73c6fa0411779d
-X-GitHub-Login: txt-file
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634
+X-GitHub-Login: bmilanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3077af4fe6eb7806423c3e4992f4ac6805212d3e)
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Add nxpmicro-mfgtools to nixpkgs
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 2e5b89b62405..2c2fa40efa7f 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,10 +22,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "440.82";
--      sha256_64bit = "13km9800skyraa0s312fc4hwyw5pzb0jfkrv1yg6anppyan1bm7d";
--      settingsSha256 = "15psxvd65wi6hmxmd2vvsp2v0m07axw613hb355nh15r1dpkr3ma";
--      persistencedSha256 = "13izz9p2kg9g38gf57g3s2sw7wshp1i9m5pzljh9v82c4c22x1fw";
-+      version = "440.100";
-+      sha256_64bit = "07ygp8xs293glbybv2psi5ykfdlpgwp03bkczf51fyzknkx895k4";
-+      settingsSha256 = "1chis62wk4a93m49w4ncq0za4h7si6f3ckbl9ifxx7vnab8rk6ly";
-+      persistencedSha256 = "142fdxhznzjsnmvgpmi9x7gy6mp3n25acxfnfmf37ncs4sk0wm6i";
-     }
-     else legacy_390;
- 
+From the project's homepage [1]:
+
+    Freescale/NXP I.MX Chip image deploy tools.
+
+The project's only binary and library at the moment is UUU. NXP
+might add more in the future, so making the package name:
+
+    nxpmicro-mfgtools
+
+instead of:
+
+    nxp-uuu
+
+or something similar.
+
+Add a preConfigure step based on bbigras' suggestion.
+
+[1]: https://github.com/NXPmicro/mfgtools
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91634
+base-commit: a2c2a8648828cbfb8e022e244ccfa7787072443c
