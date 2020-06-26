@@ -1,51 +1,31 @@
-From: "pepeiborra" <pepeiborra@users.noreply.github.com>
+From: "Pepe Iborra" <pepeiborra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages: doHaddockInterfaces
-Date: Fri, 26 Jun 2020 07:49:24 +0000
-Message-ID: <91557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Enable doHaddockInterfaces only in GHC >= 8.12
+Date: Fri, 26 Jun 2020 07:49:25 +0000
+Message-ID: <91557.patch.9fe6cfff83b1@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557/commits/9fe6cfff83b17853c3df1ecd4bfcc2a2750cc3ae
 X-GitHub-Login: pepeiborra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds a new builder option `doHaddockInterfaces` to enable the `-haddock` flag in GHC,
-which results in Haddock comments parsed at compile-time and embedded in
-interface files. These are used by the `:doc` command in GHCi, as well as by IDE
-tools like ghcide and hls to display docs on hover.
-
-The `-haddock` flag has been around since at least 8.2, even though it does not
-get a mention in the GHC Users guide.
-
-There are two downsides to turning on this flag:
-
-1. Increased compile times, since Haddocks must be parsed and then encoded
-2. Haddock parse errors now become [compile errors](https://gitlab.haskell.org/ghc/ghc/-/issues/8944)
-
-Item 2 in particular can be quite problematic for benchmarks and test suites,
-where Haddock parse errors would not be a consideration.
-This explains the default setting for `doHaddockInterfaces` being `doHaddock && !doCheck `.
-Once the problem is fixed in
-GHC, the `doHaddockInterfaces` default value can be updated to be always on in
-certain GHC versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91557
-base-commit: de8fc9f9232a901c1426f158bbfd7f5fa9b932b6
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 97e5756eab3e..170442681efe 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -53,7 +53,7 @@ in
+ , maintainers ? []
+ , doCoverage ? false
+ , doHaddock ? !(ghc.isHaLVM or false)
+-, doHaddockInterfaces ? true
++, doHaddockInterfaces ? stdenv.lib.versionAtLeast ghc.version "8.12"
+ , passthru ? {}
+ , pkgconfigDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? [], benchmarkPkgconfigDepends ? []
+ , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? [], testFrameworkDepends ? []
