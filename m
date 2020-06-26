@@ -1,21 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy340 doesn't compile on nixos 20.03
-Date: Fri, 26 Jun 2020 16:48:53 +0000
-Message-ID: <91054.c650282250@nixpkgs.nixlore.dev>
-In-Reply-To: <91054@nixpkgs.nixlore.dev>
-References: <91054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] consul.passthru.tests: Fix failure on current consul versions, add more tests
+Date: Fri, 26 Jun 2020 17:32:58 +0000
+Message-ID: <90701.c650304956@nixpkgs.nixlore.dev>
+In-Reply-To: <90701@nixpkgs.nixlore.dev>
+References: <90701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91054#issuecomment-650282250
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90701#issuecomment-650304956
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your first hash is base16, try converting it to base32 with ~~“nix hash”~~.
-
-edit:
-```
-# nix to-base32 sha256:e3e359964ed568008584c4fb2dbcb76b76a848591d1456a783e94dd0c7f6695f
-0pv9yv3x0kg9hfkmc50xb54ahxkbnyy2vyy4hj2h0s6m9sb5kqz3
-```
+@GrahamcOfBorg test
