@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consul VM tests are failing with lost consensus
-Date: Fri, 26 Jun 2020 17:40:11 +0000
-Message-ID: <90613.closed.1593193211@nixpkgs.nixlore.dev>
-In-Reply-To: <90613@nixpkgs.nixlore.dev>
-References: <90613@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: oauth2_proxy-5.1.0: 1 advisory [6.1]
+Date: Fri, 26 Jun 2020 17:46:15 +0000
+Message-ID: <90929.closed.1593193575@nixpkgs.nixlore.dev>
+In-Reply-To: <90929@nixpkgs.nixlore.dev>
+References: <90929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90613
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90929
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
