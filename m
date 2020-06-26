@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cq-editor: fix build
-Date: Fri, 26 Jun 2020 09:14:51 +0000
-Message-ID: <91489.rc446066848@nixpkgs.nixlore.dev>
-In-Reply-To: <91489@nixpkgs.nixlore.dev>
-References: <91489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: only set CC when cross-compiling
+Date: Fri, 26 Jun 2020 09:54:19 +0000
+Message-ID: <91347.c650094733@nixpkgs.nixlore.dev>
+In-Reply-To: <91347@nixpkgs.nixlore.dev>
+References: <91347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91489#discussion_r446066848
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91347#issuecomment-650094733
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/cq-editor/default.nix b/pkgs/applications/graphics/cq-editor/default.nix
-> @@ -1,10 +1,10 @@
->  { lib
->  , mkDerivationWith
-> -, python3Packages
-
-please make the change in `all-packages.nix`, `python3Packages = python37Packages;`.
+squashed
