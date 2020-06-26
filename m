@@ -1,29 +1,33 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.cassandra-driver broken
-Date: Fri, 26 Jun 2020 09:05:16 +0000
-Message-ID: <91570.c650074101@nixpkgs.nixlore.dev>
-In-Reply-To: <91570@nixpkgs.nixlore.dev>
-References: <91570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenpower: 0.1.10 -> 0.1.12
+Date: Fri, 26 Jun 2020 09:10:10 +0000
+Message-ID: <91574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91570#issuecomment-650074101
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91574
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I nearly have the PR done, but it seems like the tests cannot be executed because they're deleted before the checkPhase:
+###### Motivation for this change
 
-```
-  Finished executing pythonRemoveTestsDir
-  running install tests
-  ============================= test session starts ==============================
-  platform linux -- Python 3.7.7, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
-  rootdir: /build/cassandra-driver-3.24.0
-  collected 0 items                                                              
-  
-  ============================ no tests ran in 0.01s =============================
-  ERROR: file not found: tests/unit
-```
+New version adds support kernel 5.7
 
-How do I handle this correctly?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91574
+base-commit: cd8e099ffeee27d229371f4e8cba1a8b155e2a48
