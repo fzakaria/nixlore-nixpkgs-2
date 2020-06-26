@@ -1,39 +1,31 @@
-From: "Vo Anh Duy" <vo@anhduy.io>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenpower: 0.1.10 -> 0.1.12
-Date: Fri, 26 Jun 2020 09:10:11 +0000
-Message-ID: <91574.patch.b8aad2392686@nixpkgs.nixlore.dev>
-In-Reply-To: <91574@nixpkgs.nixlore.dev>
-References: <91574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cozy: Fix build
+Date: Fri, 26 Jun 2020 09:11:28 +0000
+Message-ID: <91575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91574/commits/b8aad2392686842893ba7e243456361d330f6aea
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91575
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version adds support kernel 5.7
----
- pkgs/os-specific/linux/zenpower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
-index bc1d803bb100..43885027d9e7 100644
---- a/pkgs/os-specific/linux/zenpower/default.nix
-+++ b/pkgs/os-specific/linux/zenpower/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zenpower";
--  version = "0.1.10";
-+  version = "0.1.12";
- 
-   src = fetchFromGitHub {
-     owner = "ocerman";
-     repo = "zenpower";
-     rev = "v${version}";
--    sha256 = "1fqqaj7fq49yi2yip518036w80r9w7mkxpbkrxqzlydpma1x9v5m";
-+    sha256 = "116yrw4ygh3fqwhniaqq0nps29pq87mi2q1375f1ylkfiak8n63a";
-   };
- 
-   hardeningDisable = [ "pic" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91575
+base-commit: 595a3d14b7bf11049087d3cd5b9153548b8133c2
