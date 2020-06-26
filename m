@@ -1,42 +1,39 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 0.17.0 -> 0.18.0
-Date: Fri, 26 Jun 2020 17:53:15 +0000
-Message-ID: <91626.patch.be347401b51f@nixpkgs.nixlore.dev>
-In-Reply-To: <91626@nixpkgs.nixlore.dev>
-References: <91626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddcui: init at 0.1.1
+Date: Fri, 26 Jun 2020 17:53:48 +0000
+Message-ID: <91627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91626/commits/be347401b51f004f356e1cd105496186922ecc09
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91627
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 3e0a801d7b4b..54e1b1bf5a41 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1d8mqzc98v03nxn498mpyclihs5hmfgazna8z8vgah11jjdryj5k";
-+    sha256 = "0b2hggm2ckdzl9f2dn64gdyvd7flpq3szmx69k84f3fimabn7yrm";
-   };
- 
--  cargoSha256 = "152p3ddxz4d1lkfarcihvaf24rflbr9xnag6v2ynady517n9w80i";
-+  cargoSha256 = "1bl2y7h72vwi2jvnszd8vna4yc71s9n6kgmlq4ib2cjmzsppqdpa";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GUI for `ddcutil`, allows adjusting monitor hardware settings:
+
+![image](https://user-images.githubusercontent.com/399535/85886584-a6fa3d00-b7e6-11ea-948a-85a130c7dd57.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I tested it running on Ubuntu with `sudo ddcui` after building on NixOS.
+
+FYI @rnhmjoj (maintainer of `ddcutil`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91627
+base-commit: 32b95b2c706ebd4bdd073c425862e90c93073e06
