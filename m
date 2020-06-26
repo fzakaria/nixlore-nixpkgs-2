@@ -1,21 +1,32 @@
-From: "pepeiborra" <pepeiborra@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
-Date: Fri, 26 Jun 2020 22:15:05 +0000
-Message-ID: <91557.c650427299@nixpkgs.nixlore.dev>
-In-Reply-To: <91557@nixpkgs.nixlore.dev>
-References: <91557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: enable on darwin
+Date: Fri, 26 Jun 2020 22:15:31 +0000
+Message-ID: <91637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-650427299
-X-GitHub-Login: pepeiborra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91637
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't like the constraint `doHaddock && !doCheck` very much. "Haddock information" feels like a totally different thing than "test suites", and I'd rather not create some connection between the two ... because there is none.
+###### Motivation for this change
+* [Changelog](https://github.com/neomutt/neomutt/releases/tag/20200626)
+* enable on darwin (via enabling **elinks** on darwin)
 
-> How about we enable the new Haddock feature for all packages, test build the package set, and see how many actual errors we'll have? If it's just a handful, then we could simply open PRs for the respective upstreams and fix those issues?
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I suspect it's quite a few packages that have comments in their test suites that trip up the Haddock parser. Even if we open PRs for all of them, it would take a long time for all those PRs to get merged and eventually released. And it looks like this issue will be fixed in GHC 8.12 anyway. 
-
-Would you object to this PR if the default value for the new option was `doHaddockInterfaces ? false` ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91637
+base-commit: f253fc13eccf42e689e6ec4e5dd846f3e1d97430
