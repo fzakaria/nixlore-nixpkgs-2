@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphene: 1.10.0 -> 1.10.2
-Date: Fri, 26 Jun 2020 10:17:06 +0000
-Message-ID: <91585.patch.9c6d1cbb951b@nixpkgs.nixlore.dev>
-In-Reply-To: <91585@nixpkgs.nixlore.dev>
-References: <91585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-agent: 2.0.633.0 -> 2.3.1319.0
+Date: Fri, 26 Jun 2020 10:18:44 +0000
+Message-ID: <91586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91585/commits/9c6d1cbb951b81060f22aaae7fec54fe5f25fcce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91586
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/graphene/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
-index e540604c9cb9..3fc0094f104f 100644
---- a/pkgs/development/libraries/graphene/default.nix
-+++ b/pkgs/development/libraries/graphene/default.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graphene";
--  version = "1.10.0";
-+  version = "1.10.2";
- 
-   outputs = [ "out" "devdoc" "installedTests" ];
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "ebassi";
-     repo = pname;
-     rev = version;
--    sha256 = "16vqwih5bfxv7r3mm7iiha804rpsxzxjfrs4kx76d9q5yg2hayxr";
-+    sha256 = "1ljhhjafi1nlndjswx7mg0d01zci90wz77yvz5w8bd9mm8ssw38s";
-   };
- 
-   patches = [
+The SSM agent doesn't work anymore on EC2.
+
+Bumping version and switching to Amazon's executable names for less conflicts with other `agent` executables.
+To bring the ssm-agent up to date and support new features like AWS Session Manager and SSM SSH.
+
+This is basically a newer version of https://github.com/NixOS/nixpkgs/pull/74384 which was never merged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91586
+base-commit: 79bbbce30049adb19bdaa6c7dc77a9efafe1d7be
