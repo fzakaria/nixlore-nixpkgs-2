@@ -1,15 +1,37 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper: init at 2.0.1
-Date: Sat, 27 Jun 2020 14:46:39 +0000
-Message-ID: <91647.r438702235@nixpkgs.nixlore.dev>
-In-Reply-To: <91647@nixpkgs.nixlore.dev>
-References: <91647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.18.4 -> 1.18.5
+Date: Sat, 27 Jun 2020 14:58:39 +0000
+Message-ID: <91668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91647#pullrequestreview-438702235
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91668
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+
+###### Motivation for this change
+
+Kubernetes bump.
+DNS and RBAC tests run clean locally.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @saschagrunert @srhb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91668
+base-commit: d651626eb9ed7a4913ac61147178d498d5867fe9
