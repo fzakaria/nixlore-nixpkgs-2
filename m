@@ -1,15 +1,28 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lynis: 2.7.5 -> 3.0.0
-Date: Sat, 27 Jun 2020 07:14:28 +0000
-Message-ID: <91622.merged.1593242068@nixpkgs.nixlore.dev>
-In-Reply-To: <91622@nixpkgs.nixlore.dev>
-References: <91622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] searx: allow running on priviledged ports.
+Date: Sat, 27 Jun 2020 07:22:49 +0000
+Message-ID: <91587.rc446496308@nixpkgs.nixlore.dev>
+In-Reply-To: <91587.patch.572af759df70@nixpkgs.nixlore.dev>
+References: <91587@nixpkgs.nixlore.dev> <91587.patch.572af759df70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91622
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587#discussion_r446496308
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e52f2fd34aba55fef662057f9f7ce7f0e6b929.
+> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+> @@ -47,16 +47,16 @@ in
+> [...]
+> -        createHome = true;
+> -        home = "/var/lib/searx";
+> -      };
+> +   users.users.searx = {
+> +      uid = config.ids.uids.searx;
+> +      description = "Searx user";
+> +      createHome = true;
+> +      home = "/var/lib/searx";
+
+You should use the systemd `StateDirectory` mechanism, instead.
+Basically, remove the two lines here and add a `serviceConfig.StateDirectory = "searx";`, this will create a directory with the right permissions.
