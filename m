@@ -1,20 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/undervolt: misc cleanups / fixes
-Date: Sat, 27 Jun 2020 11:49:47 +0000
-Message-ID: <90144.c650550025@nixpkgs.nixlore.dev>
-In-Reply-To: <90144@nixpkgs.nixlore.dev>
-References: <90144@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 11:52:24 +0000
+Message-ID: <90144.rc446517062@nixpkgs.nixlore.dev>
+In-Reply-To: <90144.patch.afae933693b8@nixpkgs.nixlore.dev>
+References: <90144@nixpkgs.nixlore.dev> <90144.patch.afae933693b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144#issuecomment-650550025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144#discussion_r446517062
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR brings two major issues unfortunately:
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -1,18 +1,32 @@
+> [...]
+> -      type = types.bool;
+> -      default = false;
+> -      description = ''
+> -        Whether to undervolt intel cpus.
+> -      '';
+> -    };
+> +    enable = mkEnableOption
+> +      "Intel CPU undervolting service (WARNING: may permanently damage your hardware!)";
 
-* The option type change breaks configs as you can no longer use strings. This should at least be documented in the release notes.
-* The newly introduced power limit option in [0.3.0](https://github.com/NixOS/nixpkgs/pull/91665) has an attribute which allows floats. The Nixopt for it would have to be a string which would be inconsistent with the rest. 
-
-IMO we should keep the options as strings. They're command line flags passed as strings anyways, not numbers we do calculations with.
+This makes it sound like it's an official undervolting service by Intel, we should probably clarify that.
