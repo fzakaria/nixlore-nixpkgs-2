@@ -1,58 +1,31 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS power.ups module does not generate all needed config files
-Date: Sat, 27 Jun 2020 18:32:33 +0000
-Message-ID: <91681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
+Date: Sat, 27 Jun 2020 18:33:12 +0000
+Message-ID: <91671.rc446554106@nixpkgs.nixlore.dev>
+In-Reply-To: <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
+References: <91671@nixpkgs.nixlore.dev> <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91681
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#discussion_r446554106
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The following `configuration.nix` snippet:
-```
-power.ups = {
-  enable = true;
-  mode = "standalone";
-  ups = {
-    usb-ups = {
-      driver = "usbhid-ups";
-      port = "auto"; 
-      description = "A cheapo USB UPS";
-    };
-  };
-};
-```
-results in services failing to start due to missing config files etc.
-`upsmon`: `Can't open /etc/nut//upsmon.conf: No such file or directory`
-`upsd`: `stat /etc/nut//upsd.conf: No such file or directory`
+> diff --git a/pkgs/development/tools/misc/easypdkprog/default.nix b/pkgs/development/tools/misc/easypdkprog/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  postInstall = lib.optionalString stdenv.isLinux ''
+> +    mkdir -p "$out/etc/udev/rules.d/"
+> +    cp Linux_udevrules/70-stm32vcp.rules $out/etc/udev/rules.d/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "read, write and execute programs on PADAUK microcontroller";
+> +    homepage = "http://openocd.sourceforge.net/";
 
-(`upsdrv` fails too, but that could be down to the fact that I haven't plugged the UPS in yet -- but for the record, it complains `Can't chdir to /var/lib/nut/: No such file or directory`)
-
-**Expected behavior**
-I'd expect the services to start successfully (and probably complain about the missing actual UPS).
-
-**Notify maintainers**
-(The UPS module appears to have received only drive-by changes for the last several years, so no idea who to bug personally).
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.48, NixOS, 20.03.2351.f8248ab6d9e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2351.f8248ab6d9e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: services.monitoring.ups
+```suggestion
+    homepage = "https://free-pdk.github.io/";
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91681
+Or perhaps: https://github.com/free-pdk/easy-pdk-programmer-software
