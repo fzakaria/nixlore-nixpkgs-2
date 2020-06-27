@@ -1,33 +1,39 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deno: simplify buildInputs
-Date: Sat, 27 Jun 2020 20:20:00 +0000
-Message-ID: <91687.patch.9c006cb88a63@nixpkgs.nixlore.dev>
-In-Reply-To: <91687@nixpkgs.nixlore.dev>
-References: <91687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (9/x)
+Date: Sat, 27 Jun 2020 20:30:19 +0000
+Message-ID: <91688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91687/commits/9c006cb88a6348bc3602c03aee8b8557ea07e3df
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91688
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After suggestions in a previous PR I'm simplifying the buildInputs
----
- pkgs/development/web/deno/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 4a8c3907520b..d47b029a67ca 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -32,8 +32,7 @@ rustPlatform.buildRustPackage rec {
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
- 
--  buildInputs = with stdenv.lib; [ ]
--    ++ optionals stdenv.isDarwin [ Security CoreServices ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security CoreServices ];
- 
-   # The rusty_v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
-   # To avoid this we pre-download the file and place it in the locations it will require it in advance
+Remove obsolete overrides on the following haskellPackages:
+
+* zeromq4-haskell: -dontCheck
+* bytestring-progress: -dontHaddock
+* simple-sendfile: -dontCheck
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91688
+base-commit: ad6dd781b42251d2b6e3e9bbdaee5e8f57ee000d
