@@ -1,38 +1,70 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "Fabian Geiselhart" <me@f4814n.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio-udev-rules: init at 4.3.4
-Date: Sat, 27 Jun 2020 18:18:01 +0000
-Message-ID: <91679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio-udev-rules: init at 4.3.4
+Date: Sat, 27 Jun 2020 18:18:02 +0000
+Message-ID: <91679.patch.86bb4cc3c83b@nixpkgs.nixlore.dev>
+In-Reply-To: <91679@nixpkgs.nixlore.dev>
+References: <91679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91679/commits/86bb4cc3c83b564639d6bc4dafd34bc3de0edba7
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The platformio UDEV rules are not shipped with the platformio package.
-
-Tagging @mogorman @makefu (the maintainers of the platformio package)
-
-###### Things done
-
-Add a platformio-udev-rules package containing the udev rules provided by the project. I am not sure if creating
-a new package is the correct thing to do. If patching the platformio package to contain the udev rules is the better way, then tell me, please.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91679
-base-commit: cfb9d040d35ce1e5f301a3a1047905fa8e88baee
+ .../linux/platformio-udev-rules/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/platformio-udev-rules/default.nix
+
+diff --git a/pkgs/os-specific/linux/platformio-udev-rules/default.nix b/pkgs/os-specific/linux/platformio-udev-rules/default.nix
+new file mode 100644
+index 000000000000..1157465c8219
+--- /dev/null
++++ b/pkgs/os-specific/linux/platformio-udev-rules/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub }:
++
++let
++  pname = "platformio-udev-rules";
++  version = "4.3.4";
++in stdenv.mkDerivation {
++  inherit version pname;
++
++  src = fetchFromGitHub {
++    owner = "platformio";
++    repo = "platformio-core";
++    rev = "v${version}";
++    sha256 = "0vf2j79319ypr4yrdmx84853igkb188sjfvlxgw06rlsvsm3kacq";
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib/udev/rules.d
++    install -D scripts/99-platformio-udev.rules $out/lib/udev/rules.d/99-platformio.rules
++  '';
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/platformio/platformio-core";
++    description = "Udev rules for PlatformIO";
++    platforms = platforms.linux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ f4814n ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c02a70aa210..5a46e229968a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6019,6 +6019,8 @@ in
+   platformioPackages = dontRecurseIntoAttrs (callPackage ../development/arduino/platformio { });
+   platformio = platformioPackages.platformio-chrootenv;
+ 
++  platformio-udev-rules = callPackage ../os-specific/linux/platformio-udev-rules { };
++
+   platinum-searcher = callPackage ../tools/text/platinum-searcher { };
+ 
+   playbar2 = libsForQt5.callPackage ../applications/audio/playbar2 { };
