@@ -1,97 +1,33 @@
-From: =?utf-8?q?Holger_W=C3=BCnsche?= <holger.o.wuensche@t-online.de>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang_{5..10}: add RTTI
-Date: Sat, 27 Jun 2020 18:33:38 +0000
-Message-ID: <91682.patch.0f0b14258be0@nixpkgs.nixlore.dev>
-In-Reply-To: <91682@nixpkgs.nixlore.dev>
-References: <91682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
+Date: Sat, 27 Jun 2020 18:34:53 +0000
+Message-ID: <91671.rc446554275@nixpkgs.nixlore.dev>
+In-Reply-To: <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
+References: <91671@nixpkgs.nixlore.dev> <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91682/commits/0f0b14258be090303c5013c2e29234040fa9766c
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#discussion_r446554275
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes problems with missing symbols when using clang as library and
-is most likely a result of llvm being build with RTTI enabled.
----
- pkgs/development/compilers/llvm/10/clang/default.nix | 1 +
- pkgs/development/compilers/llvm/5/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/6/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/7/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/8/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/9/clang/default.nix  | 1 +
- 6 files changed, 6 insertions(+)
+> diff --git a/pkgs/development/tools/misc/easypdkprog/default.nix b/pkgs/development/tools/misc/easypdkprog/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    mkdir -p "$out/etc/udev/rules.d/"
+> +    cp Linux_udevrules/70-stm32vcp.rules $out/etc/udev/rules.d/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "read, write and execute programs on PADAUK microcontroller";
+> +    homepage = "http://openocd.sourceforge.net/";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
-index 10026ca4eb19..35092a53c3ea 100644
---- a/pkgs/development/compilers/llvm/10/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/10/clang/default.nix
-@@ -27,6 +27,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index 1016398992fb..a2641e7ea49c 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -27,6 +27,7 @@ let
- 
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-index e2f7166354ae..27d2106a3a09 100644
---- a/pkgs/development/compilers/llvm/6/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/6/clang/default.nix
-@@ -27,6 +27,7 @@ let
- 
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
-index 18ea46ea39c4..a1b83aa099e4 100644
---- a/pkgs/development/compilers/llvm/7/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/7/clang/default.nix
-@@ -27,6 +27,7 @@ let
- 
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
-index 3b398628e567..3fb43c02d8cf 100644
---- a/pkgs/development/compilers/llvm/8/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/8/clang/default.nix
-@@ -28,6 +28,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index c938a01f8979..9bc7a88e9123 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -28,6 +28,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
+I think this should be
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
+
+I looked at some source files and they said GPLv3 or later.
