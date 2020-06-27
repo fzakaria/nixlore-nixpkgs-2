@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openssh:_don=E2=80=99t_include_fido2_on_musl?=
-Date: Sat, 27 Jun 2020 18:36:43 +0000
-Message-ID: <91470.merged.1593283003@nixpkgs.nixlore.dev>
-In-Reply-To: <91470@nixpkgs.nixlore.dev>
-References: <91470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager-applet: 1.16.0 -> 1.18.0
+Date: Sat, 27 Jun 2020 19:02:02 +0000
+Message-ID: <91313.c650604482@nixpkgs.nixlore.dev>
+In-Reply-To: <91313@nixpkgs.nixlore.dev>
+References: <91313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91470
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91313#issuecomment-650604482
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as d2eeac149def4e2275ad5e8f3deb96d975718988.
+Built and tested on my computer. The applet worked correctly.
