@@ -1,74 +1,54 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] wip
-Date: Sat, 27 Jun 2020 10:47:10 +0000
-Message-ID: <91662.patch.a4bb9bbe55dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] WIP
+Date: Sat, 27 Jun 2020 10:47:11 +0000
+Message-ID: <91662.patch.31b1529ce085@nixpkgs.nixlore.dev>
 In-Reply-To: <91662@nixpkgs.nixlore.dev>
 References: <91662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662/commits/a4bb9bbe55dc3a1d68aa264219d02ea10389d726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662/commits/31b1529ce085b8095b1f758ebc8728e09c09d98f
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cassandra-driver/default.nix | 17 ++++++++++-------
- pkgs/top-level/python-packages.nix              |  2 ++
- 2 files changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/gremlinpython/default.nix  | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gremlinpython/default.nix
 
-diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
-index ae368bb3a5de..9124915a6f92 100644
---- a/pkgs/development/python-modules/cassandra-driver/default.nix
-+++ b/pkgs/development/python-modules/cassandra-driver/default.nix
-@@ -12,6 +12,9 @@
- , scales
- , six
- , sure
-+, gremlinpython
-+, gevent
-+, twisted
- }:
- 
- buildPythonPackage rec {
-@@ -28,7 +31,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ six geomet ]
-     ++ lib.optionals (pythonOlder "3.4") [ futures ];
- 
--  checkInputs = [ eventlet mock nose pytest pytz pyyaml sure ];
-+  checkInputs = [ eventlet mock nose pytest pytz pyyaml sure scales gremlinpython gevent twisted ];
- 
-   # ignore test files which try to do socket.getprotocolname('tcp')
-   # as it fails in sandbox mode due to lack of a /etc/protocols file
-@@ -38,12 +41,12 @@ buildPythonPackage rec {
-   #     --ignore=tests/unit/io/test_eventletreactor.py \
-   #     --ignore=tests/unit/io/test_asyncorereactor.py
-   # '';
--  disabledTests = [
--    "test_libevreactor"
--    "test_eventletreactor"
--    "test_asyncorereactor"
--  ];
--  doCheck = false;
-+  # disabledTests = [
-+  #   "test_libevreactor"
-+  #   "test_eventletreactor"
-+  #   "test_asyncorereactor"
-+  # ];
-+  # doCheck = false;
- 
-   meta = with lib; {
-     description = "A Python client driver for Apache Cassandra";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11d3c8ef7571..43d909e80cb4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2520,6 +2520,8 @@ in {
- 
-   grequests = callPackage ../development/python-modules/grequests { };
- 
-+  gremlinpython = callPackage ../development/python-modules/gremlinpython { };
+diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+new file mode 100644
+index 000000000000..8b90b1e4dbef
+--- /dev/null
++++ b/pkgs/development/python-modules/gremlinpython/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, python, pythonOlder
++, pytestrunner, pyhamcrest
++, six, isodate, tornado, aenum
++}:
 +
-   grib-api = disabledIf (!isPy27) (toPythonModule (pkgs.grib-api.override {
-     enablePython = true;
-     pythonPackages = self;
++buildPythonPackage rec {
++  pname = "gremlinpython";
++  version = "3.4.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "08pgs51wcrzy5bhakzc4bj9adzfyk2qydna7qk686rgj685shvs2";
++  };
++
++  # nativeBuildInputs = [ cython ];
++  # buildInputs = [ libev ];
++  propagatedBuildInputs = [ pytestrunner six isodate tornado aenum ];
++  #   ++ lib.optionals (pythonOlder "3.4") [ futures ];
++
++  checkInputs = [ pyhamcrest ];
++  doCheck = false; # Only builds tests with PyHamcrest < 2, but nixpkgs version is >= 2
++
++  meta = with lib; {
++    description = "Apache TinkerPop™ is a graph computing framework for both graph databases (OLTP) and graph analytic systems (OLAP). Gremlin is the graph traversal language of TinkerPop.";
++    homepage = "http://tinkerpop.apache.org/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ turion ];
++  };
++}
