@@ -1,34 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] lib/licenses: add SPDX LLVM-exception
-Date: Sat, 27 Jun 2020 10:43:51 +0000
-Message-ID: <91661.patch.9143be487b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] wasilibc: add license
+Date: Sat, 27 Jun 2020 10:43:52 +0000
+Message-ID: <91661.patch.5c220d8784fc@nixpkgs.nixlore.dev>
 In-Reply-To: <91661@nixpkgs.nixlore.dev>
 References: <91661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/9143be487b485420ea9722a3cede4da472188e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/5c220d8784fc0af34dbbc7fff3aa028182e289fa
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/wasilibc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index b799a6ae8a43..641184af639e 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -482,6 +482,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-     url = "https://opensource.franz.com/preamble.html";
-   };
+diff --git a/pkgs/development/libraries/wasilibc/default.nix b/pkgs/development/libraries/wasilibc/default.nix
+index fb8c0e0fa215..bca025d622af 100644
+--- a/pkgs/development/libraries/wasilibc/default.nix
++++ b/pkgs/development/libraries/wasilibc/default.nix
+@@ -20,10 +20,11 @@ stdenv.mkDerivation {
+     ln -s $out/share/wasm32-wasi/undefined-symbols.txt $out/lib/wasi.imports
+   '';
  
-+  llvm-exception = spdx {
-+    spdxId = "LLVM-exception";
-+    fullName = "LLVM Exception"; # LLVM exceptions to the Apache 2.0 License
-+  };
-+
-   lppl12 = spdx {
-     spdxId = "LPPL-1.2";
-     fullName = "LaTeX Project Public License v1.2";
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "WASI libc implementation for WebAssembly";
+     homepage    = "https://wasi.dev";
+-    platforms   = lib.platforms.wasi;
+-    maintainers = [ lib.maintainers.matthewbauer ];
++    platforms   = platforms.wasi;
++    maintainers = [ maintainers.matthewbauer ];
++    license = with licenses; [ asl20 mit llvm-exception ];
+   };
+ }
