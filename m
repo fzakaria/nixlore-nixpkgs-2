@@ -1,71 +1,32 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lossless-cut: Wrapper the executable script
-Date: Sat, 27 Jun 2020 18:47:58 +0000
-Message-ID: <91683.patch.30c67b348986@nixpkgs.nixlore.dev>
-In-Reply-To: <91683@nixpkgs.nixlore.dev>
-References: <91683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extension-DigitalAssetHoldingsLLC-ghcide: init at 0.0.2
+Date: Sat, 27 Jun 2020 18:50:17 +0000
+Message-ID: <91684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91683/commits/30c67b3489861038758b500ead74c012ca5ec316
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91684
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a wrapper that use electron
-to execute the app
----
- .../video/lossless-cut/default.nix            | 34 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Add a commonly-used VS Code extension for use with the `ghcide` Haskell language server.
 
-diff --git a/pkgs/applications/video/lossless-cut/default.nix b/pkgs/applications/video/lossless-cut/default.nix
-index da839a77ce5b..c8ddcbce66af 100644
---- a/pkgs/applications/video/lossless-cut/default.nix
-+++ b/pkgs/applications/video/lossless-cut/default.nix
-@@ -1,9 +1,15 @@
--{ stdenv, fetchFromGitHub, mkYarnPackage }:
--
--mkYarnPackage rec {
-+{ stdenv
-+, fetchFromGitHub
-+, mkYarnPackage
-+, makeWrapper
-+, electron
-+}:
-+let
-   name = "lossless-cut";
-   version = "3.23.7";
--
-+in
-+mkYarnPackage {
-+  inherit version;
-   src = fetchFromGitHub {
-     owner = "mifi";
-     repo = name;
-@@ -11,6 +17,26 @@ mkYarnPackage rec {
-     sha256 = "14vfmidj0m11vd1asghmcxwj102c468n6wb4swagnjzrxqh22xa3";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+  runtimeDependencies = [ electron ];
-+
-+  installPhase = ''
-+    # resources
-+    electronFileDir=$out/libexec/lossless-cut
-+    mkdir -p $electronFileDir
-+    mv ./deps/lossless-cut $electronFileDir
-+    mv ./node_modules $electronFileDir
-+
-+    # executable
-+    mkdir -p $out/bin
-+    makeWrapper "${electron}/bin/electron" "$out/bin/lossless-cut" --add-flags "$electronFileDir"
-+  '';
-+
-+  # Doesn't need to generate the tarball
-+  distPhase = ''
-+    true
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "The swiss army knife of lossless video/audio editing";
-     license = licenses.mit;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91684
+base-commit: 226bded809bf57b6d1d8d08dc715fc04df5adb50
