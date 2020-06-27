@@ -1,31 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
-Date: Sat, 27 Jun 2020 18:33:12 +0000
-Message-ID: <91671.rc446554106@nixpkgs.nixlore.dev>
-In-Reply-To: <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
-References: <91671@nixpkgs.nixlore.dev> <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clang_{5..10}: add RTTI
+Date: Sat, 27 Jun 2020 18:33:37 +0000
+Message-ID: <91682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#discussion_r446554106
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91682
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/easypdkprog/default.nix b/pkgs/development/tools/misc/easypdkprog/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  postInstall = lib.optionalString stdenv.isLinux ''
-> +    mkdir -p "$out/etc/udev/rules.d/"
-> +    cp Linux_udevrules/70-stm32vcp.rules $out/etc/udev/rules.d/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "read, write and execute programs on PADAUK microcontroller";
-> +    homepage = "http://openocd.sourceforge.net/";
+###### Motivation for this change
+This fixes problems with missing symbols when using clang as library and is most likely a result of llvm being build with RTTI enabled.
 
-```suggestion
-    homepage = "https://free-pdk.github.io/";
-```
+###### Things done
 
-Or perhaps: https://github.com/free-pdk/easy-pdk-programmer-software
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91682
+base-commit: c94acd813110e6b39ca8cb6375f4b738b4eeecee
