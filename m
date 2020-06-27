@@ -1,27 +1,28 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searx: allow running on priviledged ports.
-Date: Sat, 27 Jun 2020 12:25:13 +0000
-Message-ID: <91587.rc446519571@nixpkgs.nixlore.dev>
-In-Reply-To: <91587.rc446496308@nixpkgs.nixlore.dev>
-References: <91587@nixpkgs.nixlore.dev> <91587.rc446496308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxls: 1.5.2 -> 1.5.3
+Date: Sat, 27 Jun 2020 12:39:08 +0000
+Message-ID: <91621.r438695818@nixpkgs.nixlore.dev>
+In-Reply-To: <91621@nixpkgs.nixlore.dev>
+References: <91621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91587#discussion_r446519571
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91621#pullrequestreview-438695818
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-> @@ -47,16 +47,16 @@ in
-> [...]
-> -        createHome = true;
-> -        home = "/var/lib/searx";
-> -      };
-> +   users.users.searx = {
-> +      uid = config.ids.uids.searx;
-> +      description = "Searx user";
-> +      createHome = true;
-> +      home = "/var/lib/searx";
+Approved.
 
-Done, thanks for the tip.
+LGTM.
+
+Result of `nixpkgs-review pr 91621` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- libxls
+
+- sc-im
+
+sc-im dependency also seems to work as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
