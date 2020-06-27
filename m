@@ -1,30 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/undervolt: misc cleanups / fixes
-Date: Sat, 27 Jun 2020 15:23:01 +0000
-Message-ID: <90144.c650574524@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 18:26:59 +0000
+Message-ID: <90144.c650597755@nixpkgs.nixlore.dev>
 In-Reply-To: <90144@nixpkgs.nixlore.dev>
 References: <90144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144#issuecomment-650574524
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90144#issuecomment-650597755
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank for the feedback @Atemu and thanks for the PR updating the description.
+>I thought the errors are fairly clear IMO
 
-With regards to your other points:
+You're the person who made the change, of course they're clear to you ;)
 
-> The option type change breaks configs as you can no longer use strings. This should at least be documented in the release notes.
+20.09 will be getting a few other changes to undervolt, so I think we should just include it either way.
 
-I thought the errors are fairly clear IMO and considering the small scope I thought that perhaps adding a release note wasn't really warranted in this instance.
-Also since you raised some other issues maybe we should wait until we settle down on what the interface is going to look like?
+> Why would it have to be a string?
 
-> The newly introduced power limit option in 0.3.0 has an attribute which allows floats. The Nixopt for it would have to be a string which would be inconsistent with the rest.
+For some reason I thought we don't have floats in Nix, my bad. No idea where I got that idea from.
 
-Why would it have to be a string?
+> Do you see any other potential downsides to keeping them as integers or do you feel strongly about reverting them back to strings?
 
-> IMO we should keep the options as strings. They're command line flags passed as strings anyways, not numbers we do calculations with.
+Not anymore.   
 
-Right, however my intention with the change was to better convey what values the module expects. Sure, we are not doing computation however passing strings in places where we really ask for an integer or other numeric type feels fairly awkward. Do you see any other potential downsides to keeping them as integers or do you feel strongly about reverting them back to strings?
+Though perhaps we could use `oneOf [ int str ]` instead? Then it wouldn't break anything.
+
+In fact, I've already gone ahead and done it, see https://github.com/NixOS/nixpkgs/pull/91680
