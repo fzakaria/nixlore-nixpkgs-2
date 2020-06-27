@@ -1,10 +1,12 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] undervolt: allow strings in options again
-Date: Sat, 27 Jun 2020 18:26:39 +0000
-Message-ID: <91680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] undervolt: allow strings in options again
+Date: Sat, 27 Jun 2020 18:26:40 +0000
+Message-ID: <91680.patch.c045d7e9dd76@nixpkgs.nixlore.dev>
+In-Reply-To: <91680@nixpkgs.nixlore.dev>
+References: <91680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91680/commits/c045d7e9dd76baf209bb4f45378620f55116a557
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,74 @@ options' types to ints which broke backwards compatibility with older configs
 where strings were required
 
 This lets you use ints or strings, whichever you prefer
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91680
-base-commit: f1a5e78176707ee3e3b2d64d80b4d3d724029f45
+ nixos/modules/services/hardware/undervolt.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+index da627af73bc6..b05de8da99bd 100644
+--- a/nixos/modules/services/hardware/undervolt.nix
++++ b/nixos/modules/services/hardware/undervolt.nix
+@@ -46,7 +46,7 @@ in
+     };
+ 
+     coreOffset = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The amount of voltage in mV to offset the CPU cores by.
+@@ -54,7 +54,7 @@ in
+     };
+ 
+     gpuOffset = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The amount of voltage in mV to offset the GPU by.
+@@ -62,7 +62,7 @@ in
+     };
+ 
+     uncoreOffset = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The amount of voltage in mV to offset uncore by.
+@@ -70,7 +70,7 @@ in
+     };
+ 
+     analogioOffset = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The amount of voltage in mV to offset analogio by.
+@@ -78,7 +78,7 @@ in
+     };
+ 
+     temp = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The temperature target in Celsius degrees.
+@@ -86,7 +86,7 @@ in
+     };
+ 
+     tempAc = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The temperature target on AC power in Celsius degrees.
+@@ -94,7 +94,7 @@ in
+     };
+ 
+     tempBat = mkOption {
+-      type = types.nullOr types.int;
++      type = with types; nullOr (oneOf [ int str ]);
+       default = null;
+       description = ''
+         The temperature target on battery power in Celsius degrees.
