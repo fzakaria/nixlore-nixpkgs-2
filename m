@@ -1,17 +1,28 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
-Date: Sat, 27 Jun 2020 18:56:20 +0000
-Message-ID: <91589.r438717507@nixpkgs.nixlore.dev>
-In-Reply-To: <91589@nixpkgs.nixlore.dev>
-References: <91589@nixpkgs.nixlore.dev>
+Subject: Packaging requests: `lossless-cut`
+Date: Sat, 27 Jun 2020 19:05:51 +0000
+Message-ID: <91685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#pullrequestreview-438717507
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91685
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
+_LosslessCut the swiss army knife of lossless video/audio editing that makes use of FFmpeg_
+A ready-to-merge binary build: #108512
+The draft PR for the source-build: #91683
 
-Thank you for contributing to nixpkgs! I have added one requested change.
+<img src=https://github.com/mifi/lossless-cut/raw/v3.23.7/main_screenshot.jpg width=75% />
+
+**Metadata**
+
+* homepage URL: https://mifi.no/losslesscut
+* source URL: https://github.com/mifi/lossless-cut
+* license: mit
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91685
