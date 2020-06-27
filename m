@@ -1,39 +1,46 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (11/x)
-Date: Sat, 27 Jun 2020 22:07:24 +0000
-Message-ID: <91694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: remove obsolete overrides
+Date: Sat, 27 Jun 2020 22:07:25 +0000
+Message-ID: <91694.patch.638d72ff3c74@nixpkgs.nixlore.dev>
+In-Reply-To: <91694@nixpkgs.nixlore.dev>
+References: <91694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91694/commits/638d72ff3c74bdbd03c70105f25d4c5c2a0c7cca
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
-
-* fgl: -dontCheck
-* fgl-arbitrary: -doJailbreak
-* http-api-data: -dontCheck
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fgl: -dontCheck
+fgl-arbitrary: -doJailbreak
+http-api-data: -dontCheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91694
-base-commit: ad6dd781b42251d2b6e3e9bbdaee5e8f57ee000d
+ pkgs/development/haskell-modules/configuration-common.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce616d46a757..3ab21a236fa2 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -740,20 +740,12 @@ self: super: {
+   uuid-types = doJailbreak super.uuid-types;
+   uuid = doJailbreak super.uuid;
+ 
+-  # https://github.com/haskell/fgl/issues/60
+-  # Needed for QuickCheck < 2.10
+-  fgl = dontCheck super.fgl;
+-  fgl-arbitrary = doJailbreak super.fgl-arbitrary;
+-
+   # The tests spuriously fail
+   libmpd = dontCheck super.libmpd;
+ 
+   # https://github.com/dan-t/cabal-lenses/issues/6
+   cabal-lenses = doJailbreak super.cabal-lenses;
+ 
+-  # https://github.com/fizruk/http-api-data/issues/49
+-  http-api-data = dontCheck super.http-api-data;
+-
+   # https://github.com/diagrams/diagrams-lib/issues/288
+   diagrams-lib = overrideCabal super.diagrams-lib (drv: { doCheck = !pkgs.stdenv.isi686; });
+ 
