@@ -1,15 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: make reproducible
-Date: Sat, 27 Jun 2020 21:15:02 +0000
-Message-ID: <91672.c650629662@nixpkgs.nixlore.dev>
-In-Reply-To: <91672@nixpkgs.nixlore.dev>
-References: <91672@nixpkgs.nixlore.dev>
+Subject: postfix: SMTPS should be supported by direct configuration options in nixos postfix module
+Date: Sat, 27 Jun 2020 21:16:27 +0000
+Message-ID: <91690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91672#issuecomment-650629662
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91690
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think that would be nicer.
+# SMTPS should be available for end user clients to send mails
+
+[RFC 8314](https://tools.ietf.org/html/rfc8314) suggests that SMTP over TLS on port 465
+should be preferred by end user clients over STARTTLS for submitting mails.
+
+So let's support this with direct configuration options in nixos.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91690
