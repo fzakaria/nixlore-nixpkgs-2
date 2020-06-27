@@ -1,33 +1,48 @@
-From: "monokrome" <monokrome@users.noreply.github.com>
+From: "Bailey Stoner" <monokrome@monokro.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add iim
-Date: Sat, 27 Jun 2020 04:27:37 +0000
-Message-ID: <91657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add iim
+Date: Sat, 27 Jun 2020 04:27:38 +0000
+Message-ID: <91657.patch.ce29b660f820@nixpkgs.nixlore.dev>
+In-Reply-To: <91657@nixpkgs.nixlore.dev>
+References: <91657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91657/commits/ce29b660f8204f88c21042184462a82d1f6e7c17
 X-GitHub-Login: monokrome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-I was trying to install iim and noticed that it wasn't in the package index, so decided that I'd add a package for it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91657
-base-commit: 66d7cb4fa8b583f120e25bc86a2f5f2345f3b976
+ .../networking/irc/iim/default.nix            | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/networking/irc/iim/default.nix
+
+diff --git a/pkgs/applications/networking/irc/iim/default.nix b/pkgs/applications/networking/irc/iim/default.nix
+new file mode 100644
+index 000000000000..05043b41dc08
+--- /dev/null
++++ b/pkgs/applications/networking/irc/iim/default.nix
+@@ -0,0 +1,23 @@
++with import <nixpkgs> {}; stdenv.mkDerivation {
++  name = "iim";
++
++  src = fetchgit {
++    url = "https://github.com/c00kiemon5ter/iim";
++    rev = "220958e4e00156cbf67bf3cb4d60af25094f5428";
++    sha256 = "1db51bf6kj3718k3z4mwrh8p90ns1f2yxcyrj8ykkg0x61qzh5mz";
++  };
++
++  buildPhase = "make iim CFLAGS='-D_GNU_SOURCE -std=c99 -Os -Wall -Wextra -pedantic'";
++
++  installPhase = ''
++    mkdir -p $out/bin;
++    cp iim $out/bin
++  '';
++
++  meta = {
++    homepage = "https://github.com/c00kiemon5ter/iim";
++    license = stdenv.lib.licenses.mit;
++    description = "iim is as a complete rewrite of the original ii from suckless.org";
++    platforms = stdenv.lib.platforms.unix;
++  };
++}
