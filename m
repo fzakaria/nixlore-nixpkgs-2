@@ -1,40 +1,49 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syslinux: make reproducible
-Date: Sat, 27 Jun 2020 16:19:45 +0000
-Message-ID: <91672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslinux: make reproducible
+Date: Sat, 27 Jun 2020 16:19:46 +0000
+Message-ID: <91672.patch.64cbeaf4255a@nixpkgs.nixlore.dev>
+In-Reply-To: <91672@nixpkgs.nixlore.dev>
+References: <91672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91672/commits/64cbeaf4255aabf9f58eed3d5545621c17c3cedb
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I saw it on https://r13y.com/ and I changed stuff in syslinux recently.
-This time I tested if it still builds on i686.
-
-~~The reason why I needed to import the patch is that it was missing `memdisk/Makefile` and it tried to use git to determine a date.~~
-
-Both patches are fetched and `HEXDATE` is set through `makeFlags`.
-
-I also changed the url of the patch I introduced in #85094 to one that should be more stable.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @grahamc @samueldr
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91672
-base-commit: 748c9e0e3ebc97ea0b46a06295465eff2fb5ef92
+ pkgs/os-specific/linux/syslinux/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+index edb951dae3da..28681aed5640 100644
+--- a/pkgs/os-specific/linux/syslinux/default.nix
++++ b/pkgs/os-specific/linux/syslinux/default.nix
+@@ -22,9 +22,15 @@ stdenv.mkDerivation {
+       url = mkURL "fa1349f1" "0002-gfxboot-menu-label.patch";
+       sha256 = "06ifgzbpjj4picpj17zgprsfi501zf4pp85qjjgn29i5rs291zni";
+     })
+-    (fetchpatch {
+-      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/0005-gnu-efi-version-compatibility.patch?h=packages/syslinux";
+-      sha256 = "0fbqz56hj8az8ws26m39hyp3l5fvcbzvzdddqz3x6n56hzdpz1p6";
++    (fetchurl {
++      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/0005-gnu-efi-version-compatibility.patch?id=821c3da473d1399d930d5b4a086e46a4179eaa45";
++      name = "0005-gnu-efi-version-compatibility.patch";
++      sha256 = "1mz2idg8cwn0mvd3jixxynhkn7rhmi5fp8cc8zznh5f0ysfra446";
++    })
++    (fetchurl {
++      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/0025-reproducible-build.patch?id=821c3da473d1399d930d5b4a086e46a4179eaa45";
++      name = "0025-reproducible-build.patch";
++      sha256 = "0qk6wc6z3648828y3961pn4pi7xhd20a6fqn6z1mnj22bbvzcxls";
+     })
+     (fetchurl {
+       # mbr.bin: too big (452 > 440)
+@@ -70,6 +76,7 @@ stdenv.mkDerivation {
+     "DATADIR=$(out)/share"
+     "MANDIR=$(out)/share/man"
+     "PERL=perl"
++    "HEXDATE=0x00000000"
+   ]
+     ++ stdenv.lib.optionals stdenv.hostPlatform.isi686 [ "bios" "efi32" ];
+ 
