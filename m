@@ -1,13 +1,13 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SuperTuxKart: Replaced some bundled libraries with system ones
-Date: Sat, 27 Jun 2020 12:46:13 +0000
-Message-ID: <91421.rc446523403@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 12:53:58 +0000
+Message-ID: <91421.rc446523973@nixpkgs.nixlore.dev>
 In-Reply-To: <91421.rc446517782@nixpkgs.nixlore.dev>
 References: <91421@nixpkgs.nixlore.dev> <91421.rc446517782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#discussion_r446523403
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#discussion_r446523973
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 > + # Find system ENet library or build it if missing
 > +-if((UNIX AND NOT APPLE) AND USE_SYSTEM_ENET AND NOT USE_IPV6)
 
-libenet doesn't yet support ipv6 upstream https://github.com/lsalzman/enet/pull/109.
-So I either disable ipv6 or I use the bundled libenet (which has been fixed to support ipv6).
+ok but instead of patching, you could probably pass USE_IPV6=no https://notabug.org/Supertuxkart/stk-code/src/master/CMakeLists.txt#L32 ? also maybe we could keep using the bundled enet until the next release with ipv6 support otherwise the update removes feature.
