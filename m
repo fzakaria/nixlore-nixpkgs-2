@@ -1,32 +1,51 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] Fix licenses
-Date: Sat, 27 Jun 2020 10:43:35 +0000
-Message-ID: <91661@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] libxpdf: add license
+Date: Sat, 27 Jun 2020 10:43:36 +0000
+Message-ID: <91661.patch.83f77cfd64d7@nixpkgs.nixlore.dev>
+In-Reply-To: <91661@nixpkgs.nixlore.dev>
+References: <91661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/83f77cfd64d75935cc73b2b9b6a0a4117263e3af
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow up on https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91661
-base-commit: 4c8fd0e2eb9d30ebd6515e9cf41d57d9cc9e6976
+ pkgs/applications/misc/xpdf/libxpdf.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/xpdf/libxpdf.nix b/pkgs/applications/misc/xpdf/libxpdf.nix
+index 3b982b1766f9..7b7d9051ada3 100644
+--- a/pkgs/applications/misc/xpdf/libxpdf.nix
++++ b/pkgs/applications/misc/xpdf/libxpdf.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+     url = "ftp://ftp.foolabs.com/pub/xpdf/xpdf-3.02.tar.gz";
+     sha256 = "000zq4ddbwyxiki4vdwpmxbnw5n9hsg9hvwra2p33hslyib7sfmk";
+   };
+-  
++
+   patches = [
+     (fetchurl {
+       url = "ftp://ftp.foolabs.com/pub/xpdf/xpdf-3.02pl1.patch";
+@@ -39,14 +39,15 @@ stdenv.mkDerivation {
+     cp -v goo/libGoo.a $out/lib/goo
+     cp -v fofi/libfofi.a $out/lib/fofi
+     cp -v xpdf/libxpdf.a $out/lib/xpdf
+-    
++
+     cp -v *.h $out/include
+     cp -v goo/*.h $out/include
+     cp -v fofi/*.h $out/include
+     cp -v xpdf/*.h $out/include
+   '';
+-    
+-  meta = {
+-    platforms = stdenv.lib.platforms.unix;
++
++  meta = with stdenv.lib; {
++    platforms = platforms.unix;
++    license = licenses.gpl2;
+   };
+ }
