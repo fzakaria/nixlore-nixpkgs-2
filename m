@@ -1,46 +1,24 @@
-From: "Max Gittelman" <mgittelman@anduril.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] submodules document themselves
-Date: Sat, 27 Jun 2020 02:19:42 +0000
-Message-ID: <91649.patch.0d8e933fa563@nixpkgs.nixlore.dev>
-In-Reply-To: <91649@nixpkgs.nixlore.dev>
-References: <91649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] backport nvidia driver updates
+Date: Sat, 27 Jun 2020 02:52:58 +0000
+Message-ID: <91633.r438666513@nixpkgs.nixlore.dev>
+In-Reply-To: <91633@nixpkgs.nixlore.dev>
+References: <91633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91649/commits/0d8e933fa563a00c4245ada032a106b564724b71
-X-GitHub-Login: maxgitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91633#pullrequestreview-438666513
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/datadog-agent.nix       | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+```
+8 packages marked as broken and skipped:
+linuxPackages_hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_4_14.nvidia_x11_beta linuxPackages_hardkernel_4_14.nvidia_x11_legacy340 linuxPackages_hardkernel_4_14.nvidia_x11_legacy390 linuxPackages_hardkernel_latest.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11_beta linuxPackages_hardkernel_latest.nvidia_x11_legacy340 linuxPackages_hardkernel_latest.nvidia_x11_legacy390
 
-diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-index 455c3bffb797..92e5751c45dc 100644
---- a/nixos/modules/services/monitoring/datadog-agent.nix
-+++ b/nixos/modules/services/monitoring/datadog-agent.nix
-@@ -204,10 +204,19 @@ in {
- 
-     permissions = mkOption {
-       description = "User and group permissions for datadog-agent";
--      type = types.attrs;
--      default = {
--        User = "datadog";
--        Group = "datadog";
-+      type = with types; submodule {
-+        options = {
-+          User = mkOption {
-+            description = "User permissions";
-+            type = types.str;
-+            default = "datadog";
-+          };
-+          Group = mkOption {
-+            description = "Group permissions";
-+            type = types.str;
-+            default = "datadog";
-+          };
-+        };
-       };
-     };
- 
+13 packages failed to build:
+bumblebee linuxPackages_5_6.nvidia_x11_legacy340 linuxPackages_5_7.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11 linuxPackages_latest-libre.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11_legacy390 linuxPackages_latest_hardened.nvidia_x11_legacy340 linuxPackages_latest_xen_dom0.nvidia_x11_legacy340 linuxPackages_testing_hardened.nvidia_x11 linuxPackages_testing_hardened.nvidia_x11_legacy340 linuxPackages_testing_hardened.nvidia_x11_legacy390 primus python37Packages.tensorflowWithCuda
+
+44 packages built:
+haskellPackages.cuda linuxPackages-libre.nvidia_x11 linuxPackages-libre.nvidia_x11_legacy340 linuxPackages-libre.nvidia_x11_legacy390 linuxPackages.nvidia_x11 linuxPackages.nvidia_x11_legacy340 linuxPackages.nvidia_x11_legacy390 linuxPackages_4_14.nvidia_x11 linuxPackages_4_14.nvidia_x11_legacy340 linuxPackages_4_14.nvidia_x11_legacy390 linuxPackages_4_19.nvidia_x11 linuxPackages_4_19.nvidia_x11_legacy340 linuxPackages_4_19.nvidia_x11_legacy390 linuxPackages_4_4.nvidia_x11 linuxPackages_4_4.nvidia_x11_legacy340 linuxPackages_4_4.nvidia_x11_legacy390 linuxPackages_4_9.nvidia_x11 linuxPackages_4_9.nvidia_x11_legacy340 linuxPackages_4_9.nvidia_x11_legacy390 linuxPackages_5_6.nvidia_x11 linuxPackages_5_6.nvidia_x11_legacy390 linuxPackages_5_7.nvidia_x11 linuxPackages_5_7.nvidia_x11_legacy390 linuxPackages_hardened.nvidia_x11 linuxPackages_hardened.nvidia_x11_legacy340 linuxPackages_hardened.nvidia_x11_legacy390 linuxPackages_latest_hardened.nvidia_x11 linuxPackages_latest_hardened.nvidia_x11_legacy390 linuxPackages_latest_xen_dom0.nvidia_x11 linuxPackages_latest_xen_dom0.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11_legacy340 linuxPackages_testing_bcachefs.nvidia_x11_legacy390 linuxPackages_xen_dom0.nvidia_x11 linuxPackages_xen_dom0.nvidia_x11_legacy340 linuxPackages_xen_dom0.nvidia_x11_legacy390 nvtop psensor python27Packages.TheanoWithCuda python27Packages.cupy  python37Packages.TheanoWithCuda python37Packages.cupy python38Packages.TheanoWithCuda python38Packages.cupy
+```
