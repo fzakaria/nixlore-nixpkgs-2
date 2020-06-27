@@ -1,30 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] json-c: add license
-Date: Sat, 27 Jun 2020 10:43:46 +0000
-Message-ID: <91661.patch.f3013dcfe03d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] blocksruntime: add meta data
+Date: Sat, 27 Jun 2020 10:43:47 +0000
+Message-ID: <91661.patch.80e616c6ae08@nixpkgs.nixlore.dev>
 In-Reply-To: <91661@nixpkgs.nixlore.dev>
 References: <91661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/f3013dcfe03dcad4b40018acfe6341afba05bc02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/80e616c6ae088a13d7905f0b08dd7097d3971600
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/json-c/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libblocksruntime/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index a3ddfe4c63c5..c7a9b3c4a125 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-     homepage    = "https://github.com/json-c/json-c/wiki";
-     maintainers = with maintainers; [ lovek323 ];
-     platforms   = platforms.unix;
-+    license = licenses.mit;
+diff --git a/pkgs/development/libraries/libblocksruntime/default.nix b/pkgs/development/libraries/libblocksruntime/default.nix
+index 7863e596e1b8..aff56994f498 100644
+--- a/pkgs/development/libraries/libblocksruntime/default.nix
++++ b/pkgs/development/libraries/libblocksruntime/default.nix
+@@ -24,4 +24,10 @@ stdenv.mkDerivation {
+   doCheck = false; # hasdescriptor.c test fails, hrm.
  
-     longDescription = ''
-       JSON-C implements a reference counting object model that allows you to
+   installPhase = ''prefix="/" DESTDIR=$out ./installlib'';
++
++  meta = with stdenv.lib; {
++    description = "Installs the BlocksRuntime library from the compiler-rt";
++    homepage = "https://github.com/mackyle/blocksruntime";
++    license = licenses.mit;
++  };
+ }
