@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] lossless-cut: Init at version 3.23.7
-Date: Sat, 27 Jun 2020 21:00:05 +0000
-Message-ID: <91683.rc446566883@nixpkgs.nixlore.dev>
-In-Reply-To: <91683.patch.30c67b348986@nixpkgs.nixlore.dev>
-References: <91683@nixpkgs.nixlore.dev> <91683.patch.30c67b348986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: make reproducible
+Date: Sat, 27 Jun 2020 21:14:01 +0000
+Message-ID: <91672.c650629474@nixpkgs.nixlore.dev>
+In-Reply-To: <91672@nixpkgs.nixlore.dev>
+References: <91672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91683#discussion_r446566883
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91672#issuecomment-650629474
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/lossless-cut/default.nix b/pkgs/applications/video/lossless-cut/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  yarnLock = "${src}/yarn.lock";
-> +  packageJSON = "${src}/package.json";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The swiss army knife of lossless video/audio editing";
-> +    license = licenses.mit;
-> +    homepage = "https://mifi.no/losslesscut";
-> +    maintainers = with maintainers; [ ShamrockLee ];
-
-You need to add yourself to maintainers/maintainer-list.nix, preferably do that in a separate commit.
+That seems to works as well, yes. We could probably go back to the arch patch with that, if we wanted to. Do we want to?
