@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helmfile: 0.118.6 -> 0.119.0
-Date: Sat, 27 Jun 2020 18:38:40 +0000
-Message-ID: <91597.merged.1593283120@nixpkgs.nixlore.dev>
-In-Reply-To: <91597@nixpkgs.nixlore.dev>
-References: <91597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
+Date: Sat, 27 Jun 2020 18:38:43 +0000
+Message-ID: <91671.r438716060@nixpkgs.nixlore.dev>
+In-Reply-To: <91671@nixpkgs.nixlore.dev>
+References: <91671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91597
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#pullrequestreview-438716060
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af25c02576bd2d46f68f7d085aea9091a0ccc98f.
+Approved.
+
+Thanks for contributing this derivation! I have added a bunch of suggestions for improvements.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
