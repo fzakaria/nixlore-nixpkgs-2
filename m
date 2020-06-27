@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: Init at 1.0.0
-Date: Sat, 27 Jun 2020 23:57:28 +0000
-Message-ID: <91698.c650651436@nixpkgs.nixlore.dev>
-In-Reply-To: <91698@nixpkgs.nixlore.dev>
-References: <91698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: 3.14.2 -> 3.14.3
+Date: Sat, 27 Jun 2020 23:57:54 +0000
+Message-ID: <91620.c650651488@nixpkgs.nixlore.dev>
+In-Reply-To: <91620@nixpkgs.nixlore.dev>
+References: <91620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91698#issuecomment-650651436
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91620#issuecomment-650651488
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build batsignal
+Bot built all packages dependent on this it and changelog looks good.
