@@ -1,40 +1,61 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.pkgs.aws-sam-cli not longer installs via nixpkgs unstable
-Date: Fri, 26 Jun 2020 21:35:37 +0000
-Message-ID: <91132.c650413879@nixpkgs.nixlore.dev>
-In-Reply-To: <91132@nixpkgs.nixlore.dev>
-References: <91132@nixpkgs.nixlore.dev>
+Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
+Date: Sat, 27 Jun 2020 08:45:58 +0000
+Message-ID: <91218.c650525004@nixpkgs.nixlore.dev>
+In-Reply-To: <91218@nixpkgs.nixlore.dev>
+References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91132#issuecomment-650413879
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-650525004
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried again today to install. It looks like the boto3 package has been fixed, so the installation process progresses further.
+Using the tips of @betaboon I got this working as well under GNOME 3.36.3. The only thing needed was to wrap the google-chrome with the older `pipewire_0_2`. That was by head-ache that I was trying with the latest version of pipewire first.
 
-However, `aws-sam-cli` is still failing to install with the following package not being resolved properly:
-`ERROR: Could not find a version that satisfies the requirement jmespath~=0.9.5 (from aws-sam-cli==0.44.0)`
-
-Here's the output of where it starts to fail:
-
+I revised the derivation a bit:
+google-chrome-with-pipewire/default.nix
 ```
-removing build/bdist.linux-x86_64/wheel
-Finished executing setuptoolsBuildPhase
-installing
-Executing pipInstallPhase
-/build/aws-sam-cli-0.44.0/dist /build/aws-sam-cli-0.44.0
-Processing ./aws_sam_cli-0.44.0-py3-none-any.whl
-Requirement already satisfied: serverlessrepo~=0.1.9 in /nix/store/621xw1zbcmzjpb4g5xb22zp6wb4ww714-python3.8-serverlessrepo-0.1.10/lib/python3.8/site-packages (from aws-sam-cli==0.44.0) (0.1.10)
-Requirement already satisfied: Flask~=1.0.2 in /nix/store/rb2kmbdh5lfzwva8jsad2i3wfx9lkzsq-python3.8-Flask-1.0.2/lib/python3.8/site-packages (from aws-sam-cli==0.44.0) (1.0.2)
-Requirement already satisfied: cookiecutter~=1.6.0 in /nix/store/531xsvm678xmza85dpsypq4fflfaadk5-python3.8-cookiecutter-1.6.0/lib/python3.8/site-packages (from aws-sam-cli==0.44.0) (1.6.0)
-Requirement already satisfied: python-dateutil~=2.6 in /nix/store/qc4d6cyggd4fdhd3i0swl46sxr0dc90z-python3.8-python-dateutil-2.8.1/lib/python3.8/site-packages (from aws-sam-cli==0.44.0) (2.8.1)
-ERROR: Could not find a version that satisfies the requirement jmespath~=0.9.5 (from aws-sam-cli==0.44.0) (from versions: none)
-ERROR: No matching distribution found for jmespath~=0.9.5 (from aws-sam-cli==0.44.0)
-builder for '/nix/store/93rdl7adsc518rq76fcnzz09gbbvyvfc-aws-sam-cli-0.44.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/9b4j70xzwcvwv7jjf5cf5dzw4z354w1k-home-manager-path.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dm4llbqcgyr94sr0nf7pcsyb9n6093f2-home-manager-generation.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/dm4llbqcgyr94sr0nf7pcsyb9n6093f2-home-manager-generation.drv' failed
-make: *** [Makefile:36: switch] Error 1
+{ makeWrapper, stdenv, google-chrome, pipewire }:
+
+with builtins;
+
+let
+  binName = head (filter (n: match "^\\..*" n == null)
+    (attrNames (readDir "${google-chrome}/bin")));
+  pnameFromName = p: replaceStrings [ "-${p.version}" ] [ "" ] p.name;
+in stdenv.mkDerivation {
+  pname = "${pnameFromName google-chrome}-with-pipewire";
+  inherit (google-chrome) version;
+
+  buildInputs = [ makeWrapper ];
+  buildCommand = ''
+    makeWrapper \
+      "${google-chrome}/bin/${binName}" \
+      $out/bin/${binName} \
+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ pipewire ]} \
+      --add-flags '--enable-features=WebRTCPipeWireCapturer'
+  '';
+}
 ```
+
+and then use it like this in an overlay:
+```
+final: prev:
+
+{
+  google-chrome-beta-with-pipewire =
+    prev.callPackage ./google-chrome-with-pipewire {
+      google-chrome = final.google-chrome-beta;
+      pipewire = final.pipewire_0_2;
+    };
+  google-chrome-dev-with-pipewire =
+    prev.callPackage ./google-chrome-with-pipewire {
+      google-chrome = final.google-chrome-dev;
+      pipewire = final.pipewire_0_2;
+    };
+}
+```
+
+One interesting thing is that this works with full screen sharing, while it does not seem to work with sharing individual windows, however that works without pipewire, so might have to run with two different instances of chrome to achieve that.
