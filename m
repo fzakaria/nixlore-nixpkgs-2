@@ -1,44 +1,37 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: enable on darwin
-Date: Sat, 27 Jun 2020 18:26:13 +0000
-Message-ID: <91637.rc446553511@nixpkgs.nixlore.dev>
-In-Reply-To: <91637.rc446517253@nixpkgs.nixlore.dev>
-References: <91637@nixpkgs.nixlore.dev> <91637.rc446517253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] undervolt: allow strings in options again
+Date: Sat, 27 Jun 2020 18:26:39 +0000
+Message-ID: <91680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91637#discussion_r446553511
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91680
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-> @@ -23,7 +24,15 @@ stdenv.mkDerivation {
-> [...]
->    ];
-> 
-> -  buildInputs = [ ncurses xlibsWrapper bzip2 zlib openssl spidermonkey gpm ]
-> +  postPatch = (stdenv.lib.optional stdenv.isDarwin) ''
-> +    patch -p0 < ${fetchpatch {
-> +      url = "https://raw.githubusercontent.com/macports/macports-ports/72bed7749e76b9092ddd8d9fe2d8449c5afb1d71/www/elinks/files/patch-perl.diff";
-> +      sha256 = "14q9hk3kg2n2r5b062hvrladp7b4yzysvhq07903w9kpg4zdbyqh";
-> +    }}
+https://github.com/NixOS/nixpkgs/pull/90144 changed the undervolt config
+options' types to ints which broke backwards compatibility with older configs
+where strings were required
 
-I've already tried to do it in such a way, it doesn't work for me:
-```
-patching sources
-applying patch /nix/store/gfls3ypbdalhaihpdsfcpy5av4x3ambq-gc-init.patch
-can't find file to patch at input line 5
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|Fix libgc initialization in the presence of Guile 2.0.
-|
-|--- elinks-0.12pre5/src/main/main.c    2009-07-07 14:23:17.000000000 +0200
-|+++ elinks-0.12pre5/src/main/main.c    2011-04-28 23:20:15.000000000 +0200
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-1 out of 1 hunk ignored
-```
+This lets you use ints or strings, whichever you prefer
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91680
+base-commit: f1a5e78176707ee3e3b2d64d80b4d3d724029f45
