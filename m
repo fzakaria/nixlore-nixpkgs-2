@@ -1,90 +1,29 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undervolt: allow strings in options again
-Date: Sat, 27 Jun 2020 18:26:40 +0000
-Message-ID: <91680.patch.c045d7e9dd76@nixpkgs.nixlore.dev>
-In-Reply-To: <91680@nixpkgs.nixlore.dev>
-References: <91680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
+Date: Sat, 27 Jun 2020 18:28:53 +0000
+Message-ID: <91671.rc446553701@nixpkgs.nixlore.dev>
+In-Reply-To: <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
+References: <91671@nixpkgs.nixlore.dev> <91671.patch.a531363179ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91680/commits/c045d7e9dd76baf209bb4f45378620f55116a557
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#discussion_r446553701
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/90144 changed the undervolt config
-options' types to ints which broke backwards compatibility with older configs
-where strings were required
+> diff --git a/pkgs/development/tools/misc/easypdkprog/default.nix b/pkgs/development/tools/misc/easypdkprog/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "easypdkprog";
+> +  version = "1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "free-pdk";
+> +    repo = "easy-pdk-programmer-software";
+> +    rev = "3a557ccef00feb9ac3aa20c5984c158370f77cd7";
 
-This lets you use ints or strings, whichever you prefer
----
- nixos/modules/services/hardware/undervolt.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-index da627af73bc6..b05de8da99bd 100644
---- a/nixos/modules/services/hardware/undervolt.nix
-+++ b/nixos/modules/services/hardware/undervolt.nix
-@@ -46,7 +46,7 @@ in
-     };
- 
-     coreOffset = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The amount of voltage in mV to offset the CPU cores by.
-@@ -54,7 +54,7 @@ in
-     };
- 
-     gpuOffset = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The amount of voltage in mV to offset the GPU by.
-@@ -62,7 +62,7 @@ in
-     };
- 
-     uncoreOffset = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The amount of voltage in mV to offset uncore by.
-@@ -70,7 +70,7 @@ in
-     };
- 
-     analogioOffset = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The amount of voltage in mV to offset analogio by.
-@@ -78,7 +78,7 @@ in
-     };
- 
-     temp = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The temperature target in Celsius degrees.
-@@ -86,7 +86,7 @@ in
-     };
- 
-     tempAc = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The temperature target on AC power in Celsius degrees.
-@@ -94,7 +94,7 @@ in
-     };
- 
-     tempBat = mkOption {
--      type = types.nullOr types.int;
-+      type = with types; nullOr (oneOf [ int str ]);
-       default = null;
-       description = ''
-         The temperature target on battery power in Celsius degrees.
+```suggestion
+    rev = version;
+```
