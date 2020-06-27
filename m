@@ -1,26 +1,16 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SuperTuxKart: Replaced some bundled libraries with system ones
-Date: Sat, 27 Jun 2020 12:02:02 +0000
-Message-ID: <91421.rc446517782@nixpkgs.nixlore.dev>
-In-Reply-To: <91421.r438693005@nixpkgs.nixlore.dev>
-References: <91421@nixpkgs.nixlore.dev> <91421.r438693005@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 12:02:35 +0000
+Message-ID: <91421.r438693005@nixpkgs.nixlore.dev>
+In-Reply-To: <91421@nixpkgs.nixlore.dev>
+References: <91421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#discussion_r446517782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#pullrequestreview-438693005
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/super-tux-kart/CMakeLists-system-libs.patch b/pkgs/games/super-tux-kart/CMakeLists-system-libs.patch
-> @@ -0,0 +1,32 @@
-> +diff -ur a/CMakeLists.txt b/CMakeLists.txt
-> +--- a/CMakeLists.txt	2020-06-24 18:36:18.000829507 +0200
-> ++++ b/CMakeLists.txt	2020-06-24 18:36:15.240828648 +0200
-> +@@ -161,7 +161,7 @@
-> + include_directories("${PROJECT_SOURCE_DIR}/lib/bullet/src")
-> + 
-> + # Find system ENet library or build it if missing
-> +-if((UNIX AND NOT APPLE) AND USE_SYSTEM_ENET AND NOT USE_IPV6)
-
-why removing the check about USE_IPV6 ?
+cool job using system libraries instead. Could you check the reduction in closure size.
+Also I've merged your other PR in case you wanna rebase.
