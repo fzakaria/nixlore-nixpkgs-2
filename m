@@ -1,47 +1,37 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: fix darwin build
-Date: Sat, 27 Jun 2020 00:09:30 +0000
-Message-ID: <91643.patch.19052cfb377d@nixpkgs.nixlore.dev>
-In-Reply-To: <91643@nixpkgs.nixlore.dev>
-References: <91643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rumatui: init at 0.1.16
+Date: Sat, 27 Jun 2020 00:36:54 +0000
+Message-ID: <91644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91643/commits/19052cfb377db61bc270fb5d5c8430679b0af817
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91644
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 1593866086e4..6d2775620654 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -44,11 +44,14 @@ buildGoModule rec {
-   buildPhase = ''
-     patchShebangs .
-     ${if stdenv.isDarwin
--      then "make CGO_ENABLED=0 BUILDTAGS='remoteclient containers_image_openpgp exclude_graphdriver_devicemapper' varlink_generate all"
--      else "make podman docs"}
-+      then "make podman-remote"
-+      else "make podman"}
-+    make docs
-   '';
- 
--  installPhase = ''
-+  installPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+    mv bin/{podman-remote,podman}
-+  '' + ''
-     install -Dm555 bin/podman $out/bin/podman
-     installShellCompletion --bash completions/bash/podman
-     installShellCompletion --zsh completions/zsh/_podman
-@@ -63,6 +66,5 @@ buildGoModule rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin;
-   };
- }
+This adds `rumatui` another terminal-based Matrix client.
+
+https://github.com/DevinR528/RumaTui
+
+This is currently a draft because the tests for `0.1.16` seem to fail: https://github.com/DevinR528/rumatui/issues/4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91644
+base-commit: 703231836e1e14d77d3ee0fb4b6099fb6c7b444c
