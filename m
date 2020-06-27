@@ -1,39 +1,43 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (10/x)
-Date: Sat, 27 Jun 2020 22:00:09 +0000
-Message-ID: <91693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: remove obsolete overrides
+Date: Sat, 27 Jun 2020 22:00:10 +0000
+Message-ID: <91693.patch.ae282943758c@nixpkgs.nixlore.dev>
+In-Reply-To: <91693@nixpkgs.nixlore.dev>
+References: <91693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91693/commits/ae282943758cabec97101452f028727c4bb1c5cb
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
-
-* getopt-generics: -dontCheck
-* Hclip: -dontCheck
-* lucid: -dontCheck
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+getopt-generics: -dontCheck
+Hclip: -dontCheck
+lucid: -dontCheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91693
-base-commit: ad6dd781b42251d2b6e3e9bbdaee5e8f57ee000d
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce616d46a757..886f1feb9340 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -185,9 +185,7 @@ self: super: {
+   cmaes = dontCheck super.cmaes;                        # http://hydra.cryp.to/build/498725/log/raw
+   dbmigrations = dontCheck super.dbmigrations;
+   filestore = dontCheck super.filestore;
+-  getopt-generics = dontCheck super.getopt-generics;
+   graceful = dontCheck super.graceful;
+-  Hclip = dontCheck super.Hclip;
+   HList = dontCheck super.HList;
+   ide-backend = dontCheck super.ide-backend;
+   marquise = dontCheck super.marquise;                  # https://github.com/anchor/marquise/issues/69
+@@ -315,7 +313,6 @@ self: super: {
+   language-slice = dontCheck super.language-slice;
+   ldap-client = dontCheck super.ldap-client;
+   lensref = dontCheck super.lensref;
+-  lucid = dontCheck super.lucid; #https://github.com/chrisdone/lucid/issues/25
+   lvmrun = disableHardening (dontCheck super.lvmrun) ["format"];
+   matplotlib = dontCheck super.matplotlib;
+   memcache = dontCheck super.memcache;
