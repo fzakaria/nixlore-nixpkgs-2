@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: make reproducible
-Date: Sat, 27 Jun 2020 17:31:54 +0000
-Message-ID: <91672.c650589524@nixpkgs.nixlore.dev>
-In-Reply-To: <91672@nixpkgs.nixlore.dev>
-References: <91672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: init at 2.0.26
+Date: Sat, 27 Jun 2020 17:33:01 +0000
+Message-ID: <91655.rc446548367@nixpkgs.nixlore.dev>
+In-Reply-To: <91655.rc446543045@nixpkgs.nixlore.dev>
+References: <91655@nixpkgs.nixlore.dev> <91655.rc446543045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91672#issuecomment-650589524
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91655#discussion_r446548367
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The reason why I needed to import the patch is that it was missing `memdisk/Makefile` and it tried to use git to determine a date.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  version = "2.0.26"; # N.B: if you change this, change botocore to a matching version too
+> +
+> +  src = fetchFromGitHub {
+> +      owner = "aws";
+> +      repo = "aws-cli";
+> +      rev = version;
+> +      sha256 = "sha256:1ysmr17gbcj6vs9ywzwgvd9caxwxgg9bnfvvkyks4fii34ji5qq8";
+> +    };
 
-Could we pass `HEXDATE=0x00000000` to `makeFlags` instead?
+Thanks for the feedback. I applied the suggestions.
