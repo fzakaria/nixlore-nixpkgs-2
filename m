@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SuperTuxKart: Replaced some bundled libraries with system ones
-Date: Sat, 27 Jun 2020 13:02:29 +0000
-Message-ID: <91421.rc446524677@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 13:03:47 +0000
+Message-ID: <91421.rc446524766@nixpkgs.nixlore.dev>
 In-Reply-To: <91421.rc446517782@nixpkgs.nixlore.dev>
 References: <91421@nixpkgs.nixlore.dev> <91421.rc446517782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#discussion_r446524677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91421#discussion_r446524766
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > + # Find system ENet library or build it if missing
 > +-if((UNIX AND NOT APPLE) AND USE_SYSTEM_ENET AND NOT USE_IPV6)
 
-maybe  the system packages have a bigger closure because they are built with more options/stuff ?
+the difference is little and if one of the lib is reused, it becomes a gain (again :) ) so not an issue for me.
