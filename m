@@ -1,12 +1,12 @@
 From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nxpmicro-mfgtools: init at 1.3.191
-Date: Sat, 27 Jun 2020 18:13:00 +0000
-Message-ID: <91634.rc446552199@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2020 18:16:04 +0000
+Message-ID: <91634.rc446552502@nixpkgs.nixlore.dev>
 In-Reply-To: <91634@nixpkgs.nixlore.dev>
 References: <91634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634#discussion_r446552199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634#discussion_r446552502
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix b/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix
 > @@ -0,0 +1,38 @@
 > [...]
-> +    rev    = version;
-> +    sha256 = "196blmd7nf5kamvay22rvnkds2v6h7ab8lyl10dknxgy8i8siqq9";
-> +  };
+> +}:
 > +
-> +  preConfigure = "echo ${version} > .tarball-version";
+> +stdenv.mkDerivation rec {
+> +  name    = "nxpmicro-mfgtools-1.3.191";
+> +  version = "uuu_1.3.191";
 > +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs       = [ bzip2 libusb1 libzip openssl pkg-config ];
+> +  meta = with stdenv.lib; {
+> +    description = "uuu (Universal Update Utility), mfgtools 3.0";
 
-```suggestion
-  nativeBuildInputs = [ cmake pkg-config ];
-  buildInputs       = [ bzip2 libusb1 libzip openssl ];
-```
+> For brevity, don’t repeat the name of package — just describe what it does
 
-> build time only dependencies are declared in `nativeBuildInputs`
+Check https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
 
-https://nixos.org/nixpkgs/manual/#reviewing-contributions-new-packages
-
-I'm pretty sure `pkg-config` is only needed at build-time.
+I think a description of what the program does would be better.
