@@ -1,34 +1,54 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsboat: 2.19 -> 2.20.1
-Date: Sat, 27 Jun 2020 05:45:19 +0000
-Message-ID: <91658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsboat: 2.19 -> 2.20.1
+Date: Sat, 27 Jun 2020 05:45:20 +0000
+Message-ID: <91658.patch.1be3467f83a0@nixpkgs.nixlore.dev>
+In-Reply-To: <91658@nixpkgs.nixlore.dev>
+References: <91658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91658/commits/1be3467f83a0bda538c03afde2c7c5367d6ea478
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[2.20](https://github.com/newsboat/newsboat/blob/master/CHANGELOG.md#220---2020-06-20)
-[2.20.1](https://github.com/newsboat/newsboat/blob/master/CHANGELOG.md#2201---2020-06-24)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91658
-base-commit: f253fc13eccf42e689e6ec4e5dd846f3e1d97430
+ .../networking/feedreaders/newsboat/default.nix        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+index 74a43f00ca83..18c395887753 100644
+--- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, rustPlatform, fetchFromGitHub, stfl, sqlite, curl, gettext, pkgconfig, libxml2, json_c, ncurses
++{ stdenv, rustPlatform, fetchFromGitHub, stfl, sqlite, curl, gettext, pkg-config, libxml2, json_c, ncurses
+ , asciidoctor, libiconv, Security, makeWrapper }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "newsboat";
+-  version = "2.19";
++  version = "2.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "newsboat";
+     repo = "newsboat";
+     rev = "r${version}";
+-    sha256 = "0yyrq8a90l6pkrczm9qvdg75jhsdq0niwp79vrdpm8rsxqpdmfq7";
++    sha256 = "1i9dpkdlsm3ya0w2x4c8kplrp3qzd8slbkcqvzfpqggb67gvczvv";
+   };
+ 
+-  cargoSha256 = "1q3jf3d80c0ik38qk8jgbhfz5jxv0cy3lzmkyh2l002azp9hvv59";
++  cargoSha256 = "1ykffx2lhn4w56qm1wypkg9wsqpvzzrz419qkl95w1384xf3f7ix";
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace "|| true" ""
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    pkgconfig
++    pkg-config
+     asciidoctor
+     gettext
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [ makeWrapper ncurses ];
