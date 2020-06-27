@@ -1,24 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.03] backport nvidia driver updates
-Date: Sat, 27 Jun 2020 02:52:58 +0000
-Message-ID: <91633.r438666513@nixpkgs.nixlore.dev>
-In-Reply-To: <91633@nixpkgs.nixlore.dev>
-References: <91633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (5/x)
+Date: Sat, 27 Jun 2020 03:15:03 +0000
+Message-ID: <91650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91633#pullrequestreview-438666513
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91650
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-8 packages marked as broken and skipped:
-linuxPackages_hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_4_14.nvidia_x11_beta linuxPackages_hardkernel_4_14.nvidia_x11_legacy340 linuxPackages_hardkernel_4_14.nvidia_x11_legacy390 linuxPackages_hardkernel_latest.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11_beta linuxPackages_hardkernel_latest.nvidia_x11_legacy340 linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+###### Motivation for this change
 
-13 packages failed to build:
-bumblebee linuxPackages_5_6.nvidia_x11_legacy340 linuxPackages_5_7.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11 linuxPackages_latest-libre.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11_legacy390 linuxPackages_latest_hardened.nvidia_x11_legacy340 linuxPackages_latest_xen_dom0.nvidia_x11_legacy340 linuxPackages_testing_hardened.nvidia_x11 linuxPackages_testing_hardened.nvidia_x11_legacy340 linuxPackages_testing_hardened.nvidia_x11_legacy390 primus python37Packages.tensorflowWithCuda
+Remove obsolete overrides on the following haskellPackages:
 
-44 packages built:
-haskellPackages.cuda linuxPackages-libre.nvidia_x11 linuxPackages-libre.nvidia_x11_legacy340 linuxPackages-libre.nvidia_x11_legacy390 linuxPackages.nvidia_x11 linuxPackages.nvidia_x11_legacy340 linuxPackages.nvidia_x11_legacy390 linuxPackages_4_14.nvidia_x11 linuxPackages_4_14.nvidia_x11_legacy340 linuxPackages_4_14.nvidia_x11_legacy390 linuxPackages_4_19.nvidia_x11 linuxPackages_4_19.nvidia_x11_legacy340 linuxPackages_4_19.nvidia_x11_legacy390 linuxPackages_4_4.nvidia_x11 linuxPackages_4_4.nvidia_x11_legacy340 linuxPackages_4_4.nvidia_x11_legacy390 linuxPackages_4_9.nvidia_x11 linuxPackages_4_9.nvidia_x11_legacy340 linuxPackages_4_9.nvidia_x11_legacy390 linuxPackages_5_6.nvidia_x11 linuxPackages_5_6.nvidia_x11_legacy390 linuxPackages_5_7.nvidia_x11 linuxPackages_5_7.nvidia_x11_legacy390 linuxPackages_hardened.nvidia_x11 linuxPackages_hardened.nvidia_x11_legacy340 linuxPackages_hardened.nvidia_x11_legacy390 linuxPackages_latest_hardened.nvidia_x11 linuxPackages_latest_hardened.nvidia_x11_legacy390 linuxPackages_latest_xen_dom0.nvidia_x11 linuxPackages_latest_xen_dom0.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11_legacy340 linuxPackages_testing_bcachefs.nvidia_x11_legacy390 linuxPackages_xen_dom0.nvidia_x11 linuxPackages_xen_dom0.nvidia_x11_legacy340 linuxPackages_xen_dom0.nvidia_x11_legacy390 nvtop psensor python27Packages.TheanoWithCuda python27Packages.cupy  python37Packages.TheanoWithCuda python37Packages.cupy python38Packages.TheanoWithCuda python38Packages.cupy
-```
+* aeson: -doJailbreak, -dontCheck
+* lzma: -dontCheck
+* BNFC: -dontCheck
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91650
+base-commit: 50ea9c2bca4dd4961bd1b3cf0a918ae897376d31
