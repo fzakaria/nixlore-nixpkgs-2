@@ -1,39 +1,47 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (6/x)
-Date: Sat, 27 Jun 2020 03:21:41 +0000
-Message-ID: <91651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: remove obsolete overrides
+Date: Sat, 27 Jun 2020 03:21:42 +0000
+Message-ID: <91651.patch.6518e3325781@nixpkgs.nixlore.dev>
+In-Reply-To: <91651@nixpkgs.nixlore.dev>
+References: <91651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91651/commits/6518e3325781b6d79829801fba35f88a6d9f6be4
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
-
-* serversession: -dontCheck
-* mockery: -dontCheck
-* lzma-conduit: -dontCheck
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+serversession: -dontCheck
+mockery: -dontCheck
+lzma-conduit: -dontCheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91651
-base-commit: 50ea9c2bca4dd4961bd1b3cf0a918ae897376d31
+ .../development/haskell-modules/configuration-common.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index bf1bfc8327d5..01d97a761ab8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -533,21 +533,12 @@ self: super: {
+   inline-c-win32 = dontDistribute super.inline-c-win32;
+   Southpaw = dontDistribute super.Southpaw;
+ 
+-  # https://github.com/yesodweb/serversession/issues/1
+-  serversession = dontCheck super.serversession;
+-
+   # Hydra no longer allows building texlive packages.
+   lhs2tex = dontDistribute super.lhs2tex;
+ 
+   # https://ghc.haskell.org/trac/ghc/ticket/9825
+   vimus = overrideCabal super.vimus (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; });
+ 
+-  # https://github.com/hspec/mockery/issues/6
+-  mockery = overrideCabal super.mockery (drv: { preCheck = "export TRAVIS=true"; });
+-
+-  # https://github.com/alphaHeavy/lzma-conduit/issues/5
+-  lzma-conduit = dontCheck super.lzma-conduit;
+-
+   # https://github.com/kazu-yamamoto/logger/issues/42
+   logger = dontCheck super.logger;
+ 
