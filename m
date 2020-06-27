@@ -1,65 +1,54 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vimplugins: update.py uses GITHUB_API_TOKEN if available
-Date: Sat, 27 Jun 2020 04:06:19 +0000
-Message-ID: <91656.patch.a957776ee244@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vimPlugins.nvim-treesitter: init at 2020-07-05
+Date: Sat, 27 Jun 2020 04:06:20 +0000
+Message-ID: <91656.patch.82b171b1c32b@nixpkgs.nixlore.dev>
 In-Reply-To: <91656@nixpkgs.nixlore.dev>
 References: <91656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656/commits/a957776ee244fd4f17902d59d22178598729f43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656/commits/82b171b1c32b78c708cb3950e457579a6e2a6870
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/update.py | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index 84d57133d228..b9bab293a797 100755
---- a/pkgs/misc/vim-plugins/update.py
-+++ b/pkgs/misc/vim-plugins/update.py
-@@ -40,7 +40,6 @@ DEFAULT_IN = ROOT.joinpath("vim-plugin-names")
- DEFAULT_OUT = ROOT.joinpath("generated.nix")
- DEPRECATED = ROOT.joinpath("deprecated.json")
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 8d67856feec0..5bfb2d012f63 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2627,6 +2627,18 @@ let
+     meta.homepage = "https://github.com/norcalli/nvim-terminal.lua/";
+   };
  
--
- def retry(ExceptionToCheck: Any, tries: int = 4, delay: float = 3, backoff: float = 2):
-     """Retry calling the decorated function using an exponential backoff.
-     http://www.saltycrane.com/blog/2009/11/trying-out-retry-decorator-python/
-@@ -71,6 +70,12 @@ def retry(ExceptionToCheck: Any, tries: int = 4, delay: float = 3, backoff: floa
- 
-     return deco_retry
- 
-+def make_request(url: str) -> urllib.request.Request:
-+    token = os.getenv("GITHUB_API_TOKEN")
-+    headers = {}
-+    if token is not None:
-+       headers["Authorization"] = f"token {token}"
-+    return urllib.request.Request(url, headers=headers)
- 
- class Repo:
-     def __init__(
-@@ -91,9 +96,8 @@ class Repo:
-     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-     def has_submodules(self) -> bool:
-         try:
--            urllib.request.urlopen(
--                self.url(f"blob/{self.branch}/.gitmodules"), timeout=10
--            ).close()
-+            req = make_request(self.url(f"blob/{self.branch}/.gitmodules"))
-+            urllib.request.urlopen(req, timeout=10).close()
-         except urllib.error.HTTPError as e:
-             if e.code == 404:
-                 return False
-@@ -104,7 +108,8 @@ class Repo:
-     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-     def latest_commit(self) -> Tuple[str, datetime]:
-         commit_url = self.url(f"commits/{self.branch}.atom")
--        with urllib.request.urlopen(commit_url, timeout=10) as req:
-+        commit_req = make_request(commit_url)
-+        with urllib.request.urlopen(commit_req, timeout=10) as req:
-             self.check_for_redirect(commit_url, req)
-             xml = req.read()
-             root = ET.fromstring(xml)
++  nvim-treesitter = buildVimPluginFrom2Nix {
++    pname = "nvim-treesitter";
++    version = "2020-07-05";
++    src = fetchFromGitHub {
++      owner = "nvim-treesitter";
++      repo = "nvim-treesitter";
++      rev = "ab1916f3854c8181c7d68f1a4801bc5f217dd4be";
++      sha256 = "0jkvlqmjkykriyyjc9ca4l24jl5p9ixd01nzdczv4m848x5fmc6d";
++    };
++    meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
++  };
++
+   nvim-yarp = buildVimPluginFrom2Nix {
+     pname = "nvim-yarp";
+     version = "2020-04-08";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index e496a26f27aa..92a13dbdf976 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -370,6 +370,7 @@ norcalli/nvim-terminal.lua
+ ntpeters/vim-better-whitespace
+ numirias/semshi
+ nvie/vim-flake8
++nvim-treesitter/nvim-treesitter
+ octol/vim-cpp-enhanced-highlight
+ Olical/conjure
+ OrangeT/vim-csharp
