@@ -1,15 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdevil: fix build with new ddcutil [blocks nixos-unstable]
-Date: Sat, 27 Jun 2020 17:45:38 +0000
-Message-ID: <91676.c650590953@nixpkgs.nixlore.dev>
-In-Reply-To: <91676@nixpkgs.nixlore.dev>
-References: <91676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxpmicro-mfgtools: init at 1.3.191
+Date: Sat, 27 Jun 2020 17:49:21 +0000
+Message-ID: <91634.r438713807@nixpkgs.nixlore.dev>
+In-Reply-To: <91634@nixpkgs.nixlore.dev>
+References: <91634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91676#issuecomment-650590953
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634#pullrequestreview-438713807
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test plasma5
+Changes requested.
+
+I think it would be cleaner that way.
+
+EDIT: derp, I didn't add the ~requested~ suggested changes.
