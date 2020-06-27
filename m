@@ -1,20 +1,28 @@
-From: "wgpierce" <wgpierce@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow: 0.4 -> 0.5
-Date: Sat, 27 Jun 2020 22:45:10 +0000
-Message-ID: <91403.rc446575432@nixpkgs.nixlore.dev>
-In-Reply-To: <91403.rc445249867@nixpkgs.nixlore.dev>
-References: <91403@nixpkgs.nixlore.dev> <91403.rc445249867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos: added navidrome service
+Date: Sat, 27 Jun 2020 22:53:48 +0000
+Message-ID: <91366.c650644202@nixpkgs.nixlore.dev>
+In-Reply-To: <91366@nixpkgs.nixlore.dev>
+References: <91366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91403#discussion_r446575432
-X-GitHub-Login: wgpierce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366#issuecomment-650644202
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
-> @@ -20,7 +25,14 @@ stdenv.mkDerivation rec {
->      "MODPDIR=${placeholder ''out''}/lib/modprobe.d"
->      "SYSDDIR=${placeholder ''out''}/lib/systemd/system"
+> It would be a good idea to reuse the upstream's systemd [unit](https://github.com/deluan/navidrome)
 
-`make purge` makes sense to me if you want to catch these cases. Note that any other file moves like https://github.com/medusalix/xow/commit/9e86c529afab1ffde40e2554e5eee1ecfcbf8c7a are subject to leaving behind artifacts as well.
+@rnhmjoj I understand your idea and approve it, however at the moment the package is built downloading the compiled binary, so I can't copy the systemd config file from the repository.
+Obviously I could download both the binary and the repository, but since I was thinking to rewrite to package derivation to build the binary from the sources (as you suggested in another issue) I think to delay this idea for the future.
+Is this ok for you?
+
+
+
+> Maybe you could create a `settings` option to represent the configuration file which could replace a few of the options you have included in this module. 
+
+@aanderse So do you suggest to fold all the settings inside a single `settings` option? I agree on this, however with the actual derivation every options has a default value which reflects the default value specified in the navidrome documentation. This is hardcoded, maybe an empty default value would be better, so navidrome could choose the default one and this module derivation would not depend on the package version.
+
+
+Moreover, I was thinking to update the navidrome package too, can I simply add a commit to this pull request or I need to create a new one?
