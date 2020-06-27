@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: fix darwin build
-Date: Sat, 27 Jun 2020 10:21:36 +0000
-Message-ID: <91643.r438688206@nixpkgs.nixlore.dev>
-In-Reply-To: <91643@nixpkgs.nixlore.dev>
-References: <91643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] starship: 0.42.0 -> 0.43.0
+Date: Sat, 27 Jun 2020 10:35:46 +0000
+Message-ID: <91654.c650539784@nixpkgs.nixlore.dev>
+In-Reply-To: <91654@nixpkgs.nixlore.dev>
+References: <91654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91643#pullrequestreview-438688206
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91654#issuecomment-650539784
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+passed nixpkgs-review and binary looks fine
