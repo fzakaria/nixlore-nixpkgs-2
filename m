@@ -1,35 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] dclib: add license, description, and homepage
-Date: Sat, 27 Jun 2020 10:43:45 +0000
-Message-ID: <91661.patch.bf05411b3f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] json-c: add license
+Date: Sat, 27 Jun 2020 10:43:46 +0000
+Message-ID: <91661.patch.f3013dcfe03d@nixpkgs.nixlore.dev>
 In-Reply-To: <91661@nixpkgs.nixlore.dev>
 References: <91661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/bf05411b3f84e3462d554100eb0de8588fa47cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91661/commits/f3013dcfe03dcad4b40018acfe6341afba05bc02
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dclib/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/json-c/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/dclib/default.nix b/pkgs/development/libraries/dclib/default.nix
-index 6b42af05c117..a9929ea2adda 100644
---- a/pkgs/development/libraries/dclib/default.nix
-+++ b/pkgs/development/libraries/dclib/default.nix
-@@ -10,7 +10,10 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
+index a3ddfe4c63c5..c7a9b3c4a125 100644
+--- a/pkgs/development/libraries/json-c/default.nix
++++ b/pkgs/development/libraries/json-c/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+     homepage    = "https://github.com/json-c/json-c/wiki";
+     maintainers = with maintainers; [ lovek323 ];
+     platforms   = platforms.unix;
++    license = licenses.mit;
  
-   buildInputs = [libxml2 openssl bzip2];
- 
--  meta = {
--    platforms = stdenv.lib.platforms.linux;
-+  meta = with stdenv.lib; {
-+    description = "Peer-to-Peer file sharing client";
-+    homepage = "http://dcgui.berlios.de";
-+    platforms = platforms.linux;
-+    license = [ licenses.openssl licenses.gpl2 ];
-   };
- }
+     longDescription = ''
+       JSON-C implements a reference counting object model that allows you to
