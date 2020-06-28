@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verifpal: 0.7.5 -> 0.13.7
-Date: Sun, 28 Jun 2020 00:04:34 +0000
-Message-ID: <89332.merged.1593302674@nixpkgs.nixlore.dev>
-In-Reply-To: <89332@nixpkgs.nixlore.dev>
-References: <89332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wait-for-it: init at unstable-2020-02-05
+Date: Sun, 28 Jun 2020 00:36:10 +0000
+Message-ID: <89493.c650656838@nixpkgs.nixlore.dev>
+In-Reply-To: <89493@nixpkgs.nixlore.dev>
+References: <89493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89332
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89493#issuecomment-650656838
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dc5a152aa33ddccb97eefcc6d762fa5f95cf68d.
+Well it does have dependencies: netcat. It should probably be wrapped to include nc in its $PATH.
+
+EDIT: Sorry, this is only required when running from busybox.
