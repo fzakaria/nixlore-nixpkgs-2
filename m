@@ -1,27 +1,32 @@
-From: "cartesian-theatrics" <cartesian-theatrics@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Python fbprophet
-Date: Sun, 28 Jun 2020 19:10:17 +0000
-Message-ID: <91701.rc446686812@nixpkgs.nixlore.dev>
-In-Reply-To: <91701.rc446604020@nixpkgs.nixlore.dev>
-References: <91701@nixpkgs.nixlore.dev> <91701.rc446604020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtkcord: Init at 0.0.4
+Date: Sun, 28 Jun 2020 19:13:58 +0000
+Message-ID: <91738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91701#discussion_r446686812
-X-GitHub-Login: cartesian-theatrics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91738
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8989,4 +8989,39 @@
-> [...]
-> +    github = "ariddell";
-> +    githubId = 19950;
-> +  };
-> +  wolfhong = {
-> +    email = "1505169+wolfhong@users.noreply.github.com";
-> +    github = "wolfhong";
-> +    githubId = 1505169;
-> +  };
+###### Motivation for this change
+Add the gtkcord discord client
 
-Not quite sure what you mean?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91738
+base-commit: 6710213c42320feb8416467d5c9b0bc2bd6f2fd2
