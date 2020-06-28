@@ -1,38 +1,33 @@
-From: "dawidsowa" <dawid_sowa@posteo.net>
+From: "konrad" <konrad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] persepolis: 3.1.0 -> 3.2.0
-Date: Sun, 28 Jun 2020 11:16:07 +0000
-Message-ID: <91719.patch.958e120b479f@nixpkgs.nixlore.dev>
-In-Reply-To: <91719@nixpkgs.nixlore.dev>
-References: <91719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc/manual: Fix parted's set subcommand for esp partition
+Date: Sun, 28 Jun 2020 11:35:59 +0000
+Message-ID: <91720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91719/commits/958e120b479fff70eb6c789992c3b8c686fc7298
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91720
+X-GitHub-Login: konrad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/persepolis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#91478 #### Motivation for this change
 
-diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
-index a9bd2739a8ab..800f497ece7b 100644
---- a/pkgs/tools/networking/persepolis/default.nix
-+++ b/pkgs/tools/networking/persepolis/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonApplication rec {
-   pname = "persepolis";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "persepolisdm";
-     repo = "persepolis";
-     rev = version;
--    sha256 = "0xngk8wgj5k27mh3bcrf2wwzqr8a3g0d4pc5i5vcavnnaj03j44m";
-+    sha256 = "1rh7q432ynbysapsd075nif975ync71icpb71x2mb4j8jx1vzs45";
-   };
- 
-   # see: https://github.com/persepolisdm/persepolis/blob/3.1.0/setup.py#L130
+With 'set 3 boot on' the error 'file system "/boot" is not a FAT EFI system partition (ESP) file system' occurs when running "nixos-install" during the basic installation (tested in in a VirtualBox VM).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91720
+base-commit: 595a3d14b7bf11049087d3cd5b9153548b8133c2
