@@ -1,36 +1,15 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Patagonicus" <Patagonicus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 148 -> 150
-Date: Sun, 28 Jun 2020 09:22:23 +0000
-Message-ID: <91713.patch.8b9e7fd50dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <91713@nixpkgs.nixlore.dev>
-References: <91713@nixpkgs.nixlore.dev>
+Subject: Re: pytest_xdist breaks tests for bash-completion on armv7l
+Date: Sun, 28 Jun 2020 09:28:40 +0000
+Message-ID: <91706.c650724296@nixpkgs.nixlore.dev>
+In-Reply-To: <91706@nixpkgs.nixlore.dev>
+References: <91706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91713/commits/8b9e7fd50dc70140c24daad8d8c1d45cc5254015
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91706#issuecomment-650724296
+X-GitHub-Login: Patagonicus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index cf5275fcfe49..784d7494b9b9 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -16,11 +16,11 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "148";
-+  version = "150";
- 
-   src = fetchurl {
-     url    = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "1fx3wq5bv12pjcpkd7lvis0vg50apzwvxa5jvcs2dv1r8385wchz";
-+    sha256 = "0hsjhcaka4nxbwyyk2gajblsp648km9492aq4100drsgnj5d36hg";
-   };
- 
-   outputs = [ "out" "man" ];
+`thefloweringhash` on IRC pointed out to me that the 8 cores of the HC2 are more than many other armv7l machines, so I ran the tests with `-n 2` instead of `-n $NIX_BUILD_CORES`. That also fails, but it looks like it's less tests timing out: http://sprunge.us/ZMC3Mo
