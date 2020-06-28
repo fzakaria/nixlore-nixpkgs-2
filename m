@@ -1,12 +1,12 @@
 From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Firefox nix addon support
-Date: Sun, 28 Jun 2020 16:39:26 +0000
-Message-ID: <91724.rc446671579@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2020 16:42:19 +0000
+Message-ID: <91724.rc446671893@nixpkgs.nixlore.dev>
 In-Reply-To: <91724.rc446660628@nixpkgs.nixlore.dev>
 References: <91724@nixpkgs.nixlore.dev> <91724.rc446660628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#discussion_r446671579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#discussion_r446671893
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          version = "1.0";
 > +          src = fetchurl {
 
-Hmm I get your point but there is one problem the extid of the addon has to change every time the hash changes if this is not done firefox does not update the addons in every profile, if we supply only the path then it is not possible to generate the extid because we don't have the checksum.
+> @rycee Already has build an abstraction for that in `NUR`: [buildFirefoxXpiAddon](https://github.com/nix-community/nur-combined/blob/2ae8d6629942a9bcd42780ca9a834c8758af32df/repos/rycee/pkgs/firefox-addons/default.nix#L5)
+> It also has an mechanism for updating firefox addons.
+
+Ahh cool but that needs some adjustments if you want it to work with every addon. If you look at my pull request in line 119,
+I change two possible ids that have to be set, (one is the old way that is there for compatibility) in the manifest.json
