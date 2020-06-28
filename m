@@ -1,28 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Firefox nix addon support
-Date: Sun, 28 Jun 2020 14:53:56 +0000
-Message-ID: <91724.rc446660628@nixpkgs.nixlore.dev>
-In-Reply-To: <91724.patch.9712bbdf7454@nixpkgs.nixlore.dev>
-References: <91724@nixpkgs.nixlore.dev> <91724.patch.9712bbdf7454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polar: init at unstable-2021-01-12
+Date: Sun, 28 Jun 2020 14:54:38 +0000
+Message-ID: <91677.rc446660716@nixpkgs.nixlore.dev>
+In-Reply-To: <91677.rc446560417@nixpkgs.nixlore.dev>
+References: <91677@nixpkgs.nixlore.dev> <91677.rc446560417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#discussion_r446660628
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91677#discussion_r446660716
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -75,6 +83,88 @@ let
+> diff --git a/nixos/modules/programs/polar.nix b/nixos/modules/programs/polar.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +        else if ! (builtins.hasAttr "url" a) || ! (builtins.isString a.url) then
-> +          throw "Addon ${a.pname} needs an url"
-> +        else if ! (builtins.hasAttr "sha256" a) || ! (builtins.isString a.sha256) then
-> +          throw "Addon ${a.pname} needs an sha256 checksum"
-> +        else stdenv.mkDerivation rec {
-> +          pname = a.name;
-> +          version = "1.0";
-> +          src = fetchurl {
+> +      enable = mkEnableOption "Whether to install polar with udev rules.";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ pkgs.polar ];
+> +    # See: https://github.com/cmaion/polar/blob/master/pkg/99-polar.rules
+> +    services.udev.extraRules = ''
 
-Instead of passing in data `name`, `url` and `sha256` I would just take a path and move the `fetchurl` outside of this. This makes it more flexible because one could also download xpi files and pass them diretory or use other ways of downloading the xpi.
-Also I would externalize this builder into something like `buildFirefoxAddon` so that people can override build phases and apply patches.
+Good idea! I'll make that change. It seems to be `etc/...`, not `lib/...` if I have understood correctly.
