@@ -1,15 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustracer: fails on nixos-unstable
-Date: Sat, 27 Jun 2020 17:33:33 +0000
-Message-ID: <89481.c650589693@nixpkgs.nixlore.dev>
-In-Reply-To: <89481@nixpkgs.nixlore.dev>
-References: <89481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verifpal: 0.7.5 -> 0.13.7
+Date: Sun, 28 Jun 2020 00:04:34 +0000
+Message-ID: <89332.merged.1593302674@nixpkgs.nixlore.dev>
+In-Reply-To: <89332@nixpkgs.nixlore.dev>
+References: <89332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89481#issuecomment-650589693
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89332
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NorfairKing I have all the channels I need [specified](https://github.com/evanjs/nixos_cfg/blob/9bcc1f8161e112f99b7887a10c046b3abb74ddee/config/new-modules/channels.nix#L11) in my config in case I need to do something like [this](https://github.com/evanjs/nixos_cfg/commit/9bcc1f8161e112f99b7887a10c046b3abb74ddee).
+Merged into master as 9dc5a152aa33ddccb97eefcc6d762fa5f95cf68d.
