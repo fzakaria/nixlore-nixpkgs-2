@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbmenugen: 2020-05-20 -> 0.85
-Date: Sun, 28 Jun 2020 18:05:55 +0000
-Message-ID: <91404.merged.1593367555@nixpkgs.nixlore.dev>
-In-Reply-To: <91404@nixpkgs.nixlore.dev>
-References: <91404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.purescript-language-server: init at 0.12.9
+Date: Sun, 28 Jun 2020 21:14:25 +0000
+Message-ID: <91438.merged.1593378865@nixpkgs.nixlore.dev>
+In-Reply-To: <91438@nixpkgs.nixlore.dev>
+References: <91438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91404
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91438
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31bbaa4a114440fe0087bf85c65ffe39e6e31cbf.
+Merged into master as 87c5724af9f61be5e77034229078960690c1abe2.
