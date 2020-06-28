@@ -1,25 +1,15 @@
-From: "emilysnow2477" <emilysnow2477@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.searx.enable throws a werkzeug.contrib error in unstable
-Date: Sun, 28 Jun 2020 19:34:01 +0000
-Message-ID: <91739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.lwt:_4.5.0_=E2=86=92_5.3.0?=
+Date: Sun, 28 Jun 2020 19:37:41 +0000
+Message-ID: <91715.c650811778@nixpkgs.nixlore.dev>
+In-Reply-To: <91715@nixpkgs.nixlore.dev>
+References: <91715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91739
-X-GitHub-Login: emilysnow2477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91715#issuecomment-650811778
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps to reproduce: 
-1) Set `services.searx.enable` to true.
-2) `doas nixos-rebuild switch`
-
-It also seems to happen when using `nix-shell -p searx`. 
-
-Version: `20.09pre231796.22a81aa5fc1 (Nightingale)`
-Kernel: 5.7.4
-Architecture: x86_64
-Pastebin: http://ix.io/2qqP
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91739
+@GrahamcOfBorg build acgtk dune-release flow jackline reason stog
