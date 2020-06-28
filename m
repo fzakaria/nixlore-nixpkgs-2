@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "monomadic" <monomadic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chewing-editor: init at 0.1.1 Add package `chewing-editor`
-Date: Sun, 28 Jun 2020 13:18:24 +0000
-Message-ID: <91270.c650756235@nixpkgs.nixlore.dev>
-In-Reply-To: <91270@nixpkgs.nixlore.dev>
-References: <91270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: init at 1.5.3
+Date: Sun, 28 Jun 2020 14:41:19 +0000
+Message-ID: <91250.c650771623@nixpkgs.nixlore.dev>
+In-Reply-To: <91250@nixpkgs.nixlore.dev>
+References: <91250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91270#issuecomment-650756235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91250#issuecomment-650771623
+X-GitHub-Login: monomadic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'd love for this to be merged - for others who can't wait, I suggest downloading the full vsix manually from the the owners github https://github.com/vadimcn/vscode-lldb/releases
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/203
+and installing it from command line. you'll have to manually patch the executables inside the extension with `patchelf` and link to the python 3.5 lib manually in your vscode settings.
+
+But I'm guessing this PR would negate the need for all of that!
