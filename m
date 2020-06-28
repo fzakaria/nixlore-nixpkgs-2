@@ -1,15 +1,32 @@
-From: "Patagonicus" <Patagonicus@users.noreply.github.com>
+From: "nilp0inter" <nilp0inter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytest_xdist breaks tests for bash-completion on armv7l
-Date: Sun, 28 Jun 2020 09:28:40 +0000
-Message-ID: <91706.c650724296@nixpkgs.nixlore.dev>
-In-Reply-To: <91706@nixpkgs.nixlore.dev>
-References: <91706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdl-dump: init at unstable-2020-02-05
+Date: Sun, 28 Jun 2020 09:43:16 +0000
+Message-ID: <91714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91706#issuecomment-650724296
-X-GitHub-Login: Patagonicus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91714
+X-GitHub-Login: nilp0inter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`thefloweringhash` on IRC pointed out to me that the 8 cores of the HC2 are more than many other armv7l machines, so I ran the tests with `-n 2` instead of `-n $NIX_BUILD_CORES`. That also fails, but it looks like it's less tests timing out: http://sprunge.us/ZMC3Mo
+###### Motivation for this change
+I'd like to use the hdl_dump command to manage my PS2 game backup library from my NixOS box.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91714
+base-commit: 52c3a80050d070a13a3769f9d3ef07e6dd47025c
