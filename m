@@ -1,30 +1,15 @@
-From: "Richard Marko" <srk@48.io>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.cabal-bounds: drop dontCheck
-Date: Sun, 28 Jun 2020 08:27:37 +0000
-Message-ID: <91709.patch.7fa0c84c7fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <91709@nixpkgs.nixlore.dev>
-References: <91709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.gcodehs, haskellPackages.update-nix-fetchgit unbreak & maintain
+Date: Sun, 28 Jun 2020 08:28:05 +0000
+Message-ID: <91573.c650717334@nixpkgs.nixlore.dev>
+In-Reply-To: <91573@nixpkgs.nixlore.dev>
+References: <91573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91709/commits/7fa0c84c7fa0ce4872773402dd8e714d9fb1c11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91573#issuecomment-650717334
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2c6a0fb9c1e3..7ade5ede29d6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -234,7 +234,6 @@ self: super: {
-   bloodhound = dontCheck super.bloodhound;
-   buildwrapper = dontCheck super.buildwrapper;
-   burst-detection = dontCheck super.burst-detection;    # http://hydra.cryp.to/build/496948/log/raw
--  cabal-bounds = dontCheck super.cabal-bounds;          # http://hydra.cryp.to/build/496935/nixlog/1/raw
-   cabal-meta = dontCheck super.cabal-meta;              # http://hydra.cryp.to/build/497892/log/raw
-   camfort = dontCheck super.camfort;
-   cjk = dontCheck super.cjk;
+Sure! Done and also created  #91709.
