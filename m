@@ -1,26 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "bmilanov" <bmilanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libosmium: 2.15.5 -> 2.15.6
-Date: Sun, 28 Jun 2020 14:30:36 +0000
-Message-ID: <91725.c650769425@nixpkgs.nixlore.dev>
-In-Reply-To: <91725@nixpkgs.nixlore.dev>
-References: <91725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxpmicro-mfgtools: init at 1.3.191
+Date: Sun, 28 Jun 2020 14:37:48 +0000
+Message-ID: <91634.rc446658872@nixpkgs.nixlore.dev>
+In-Reply-To: <91634.rc446552502@nixpkgs.nixlore.dev>
+References: <91634@nixpkgs.nixlore.dev> <91634.rc446552502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91725#issuecomment-650769425
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634#discussion_r446658872
+X-GitHub-Login: bmilanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91725` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix b/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name    = "nxpmicro-mfgtools-1.3.191";
+> +  version = "uuu_1.3.191";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "uuu (Universal Update Utility), mfgtools 3.0";
 
-  5 packages built:
-- libosmium
+How about this: 5f5d2ee ?
 
-- osmium-tool
+Most of the long description taken from:
 
-- python27Packages.pyosmium
-
-- python37Packages.pyosmium
-
-- python38Packages.pyosmium
+    https://github.com/NXPmicro/mfgtools/wiki
