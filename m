@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 3.3.0 -> 4.0.0
-Date: Sun, 28 Jun 2020 06:23:10 +0000
-Message-ID: <91631.c650704167@nixpkgs.nixlore.dev>
-In-Reply-To: <91631@nixpkgs.nixlore.dev>
-References: <91631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: 0.20.0 -> 1.0.0
+Date: Sun, 28 Jun 2020 07:50:43 +0000
+Message-ID: <91705.c650713201@nixpkgs.nixlore.dev>
+In-Reply-To: <91705@nixpkgs.nixlore.dev>
+References: <91705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91631#issuecomment-650704167
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91705#issuecomment-650713201
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening their releases on GitHub, it says:
-
-> ODPI-C 4.0.1 is now released. This release addresses one issue that was discovered shortly after the release of 4.0.0.
-
-We should bump to 4.0.1 directly.
+Building passed. The executable works.
