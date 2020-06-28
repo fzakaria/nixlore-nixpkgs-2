@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.8.2 -> 3.8.3 [20.03 backport]
-Date: Sun, 28 Jun 2020 01:08:26 +0000
-Message-ID: <91280.merged.1593306506@nixpkgs.nixlore.dev>
-In-Reply-To: <91280@nixpkgs.nixlore.dev>
-References: <91280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.spacy_models: add more models
+Date: Sun, 28 Jun 2020 05:54:01 +0000
+Message-ID: <91217.c650701528@nixpkgs.nixlore.dev>
+In-Reply-To: <91217@nixpkgs.nixlore.dev>
+References: <91217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91280
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91217#issuecomment-650701528
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as f82e9b88c983b5fad78b35ec57985e9609c416b0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/202
