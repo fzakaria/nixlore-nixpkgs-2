@@ -1,27 +1,39 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osmium-tools: run tests, install man pages and zsh completions
-Date: Sun, 28 Jun 2020 20:42:51 +0000
-Message-ID: <91735.r438811703@nixpkgs.nixlore.dev>
-In-Reply-To: <91735@nixpkgs.nixlore.dev>
-References: <91735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osm2pgsql: 1.2.1 -> 1.2.2
+Date: Sun, 28 Jun 2020 21:18:48 +0000
+Message-ID: <91740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91735#pullrequestreview-438811703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91740
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-:+1: changes LGTM
-:+1: commits LGTM
-:heavy_check_mark: everything that used to work seems to still work
-:heavy_check_mark: `man osmium` now works :tada:
-:shrug: dunno how to test zsh completions without building a VM or rebuilding my system
+upstream release, with buxfixed version 2.15.6 of libosmium ([vendored in the osm2pgsql repo](
+https://github.com/openstreetmap/osm2pgsql/tree/1.2.2/contrib/libosmium), so bumping osm2pgsql separately from PR #91725 is needed.)
 
-Thank you for these improvements!
-:shipit: Ship it!
-(You'll have to merge the PR yourself, as I'm not a committer.)
+###### Things done
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+---
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- osm2pgsql
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91740
+base-commit: 87c5724af9f61be5e77034229078960690c1abe2
