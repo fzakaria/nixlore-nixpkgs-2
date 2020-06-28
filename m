@@ -1,17 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: replace substituteInPlace to patch
-Date: Sun, 28 Jun 2020 11:27:41 +0000
-Message-ID: <90339.c650737647@nixpkgs.nixlore.dev>
-In-Reply-To: <90339@nixpkgs.nixlore.dev>
-References: <90339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: add pinentry to systemPackages
+Date: Sun, 28 Jun 2020 13:50:23 +0000
+Message-ID: <90214.c650762285@nixpkgs.nixlore.dev>
+In-Reply-To: <90214@nixpkgs.nixlore.dev>
+References: <90214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90339#issuecomment-650737647
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90214#issuecomment-650762285
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that there are going to be any big changes in build process in versions 7.2.x, 7.3.x and 7.4.x.
-In php-8.x we also only need to change `#define CONFIGURE_COMMAND` in `main/build-defs.h.in`, and `ldflags` and `configure_options` in `scripts/php-config.in`. We don't need to patch pkgconfig in php-8.x at all.
-To sum it up, it's not necessary to change anything in the patches in the future, or it might be needed very seldom.
+I haven't yet tried out, but I could imagine the following might work in more environments and usecases:
+
+ - removing the `--pinentry-program` argument in `gpg-agent.service`
+ - allow the co-existence of multiple pinentries (by removing the `bin/pinentry` -> `bin/pinentry-${flavourName}` symlink in each output)
+ - provide a `pinentry` symlink in `$PATH` pointing to the selected flavour via `environment.systemPackages`
+ - provide the selected `pinentry.${flavour}` package in `environment.systemPackages`
+
+That way, it should again become possible to configure the pinentry program via `gpg-agent.conf`, it shouldn't depend on the [socket-activated `gpg-agent.{socket,service}`](https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-592255299) anymore (so gpg could spin up gpg-agent by itself, if it wants to).
+
+It might also fix some nix-on-non-NixOS usecases, once changes have trickled into the home-manager module.
+
+I'll try things out and will send a PR.
