@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar: init at unstable-2021-01-12
-Date: Sun, 28 Jun 2020 19:16:33 +0000
-Message-ID: <91677.rc446687454@nixpkgs.nixlore.dev>
-In-Reply-To: <91677.rc446560417@nixpkgs.nixlore.dev>
-References: <91677@nixpkgs.nixlore.dev> <91677.rc446560417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.webargs: init at 6.1.0
+Date: Sun, 28 Jun 2020 19:21:13 +0000
+Message-ID: <91703.c650809882@nixpkgs.nixlore.dev>
+In-Reply-To: <91703@nixpkgs.nixlore.dev>
+References: <91703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91677#discussion_r446687454
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91703#issuecomment-650809882
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/polar.nix b/nixos/modules/programs/polar.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +      enable = mkEnableOption "Whether to install polar with udev rules.";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ pkgs.polar ];
-> +    # See: https://github.com/cmaion/polar/blob/master/pkg/99-polar.rules
-> +    services.udev.extraRules = ''
-
-How about this: we drop the module and instead mention `services.udev.packages = [ pkgs.polar ]` instead in longDescription in the package meta field?
+@jonringer thanks for all the suggestions! I applied them all and rebased the branch.
