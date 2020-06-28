@@ -1,68 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osmium-tools: run tests, install man pages and zsh completions
-Date: Sun, 28 Jun 2020 18:34:45 +0000
-Message-ID: <91735.patch.c54a705ab90b@nixpkgs.nixlore.dev>
-In-Reply-To: <91735@nixpkgs.nixlore.dev>
-References: <91735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 1password: 1.0.0 -> 1.1.1
+Date: Sun, 28 Jun 2020 18:53:03 +0000
+Message-ID: <91736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91735/commits/c54a705ab90b1e22c1a973fcdefde0fabcfb72d0
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91736
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/osmium-tool/default.nix | 35 +++++++++++++++++--
- 1 file changed, 32 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Release notes are available [here](https://app-updates.agilebits.com/product_history/CLI).
 
-diff --git a/pkgs/applications/misc/osmium-tool/default.nix b/pkgs/applications/misc/osmium-tool/default.nix
-index d5beb9bd5258..892038c252ae 100644
---- a/pkgs/applications/misc/osmium-tool/default.nix
-+++ b/pkgs/applications/misc/osmium-tool/default.nix
-@@ -1,4 +1,15 @@
--{ stdenv, fetchFromGitHub, cmake, libosmium, protozero, boost, bzip2, zlib, expat }:
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, installShellFiles
-+, pandoc
-+, boost
-+, bzip2
-+, expat
-+, libosmium
-+, protozero
-+, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "osmium-tool";
-@@ -11,8 +22,26 @@ stdenv.mkDerivation rec {
-     sha256 = "13142hj8gfgj6w51a62hjzfmzic90xgrnnlnb70hpdqjy86bxv7j";
-   };
- 
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libosmium protozero boost bzip2 zlib expat ];
-+  nativeBuildInputs = [
-+    cmake
-+    installShellFiles
-+    pandoc
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    bzip2
-+    expat
-+    libosmium
-+    protozero
-+    zlib
-+  ];
-+
-+  doCheck = true;
-+
-+  postInstall = ''
-+    installShellCompletion --zsh ../zsh_completion/_osmium
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Multipurpose command line tool for working with OpenStreetMap data based on the Osmium library";
+This also removes some duplicate code in the `src` fetching, what I've done is a bit cleaner IMO.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91736
+base-commit: a933f7dc55bc48cd9ff5319e9087812ca79b9548
