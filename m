@@ -1,60 +1,33 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yaru: no shell theme (for GNOME Shell)
-Date: Sun, 28 Jun 2020 09:00:56 +0000
-Message-ID: <91710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] file: backport patch to fix a 5.39 regression
+Date: Sun, 28 Jun 2020 09:19:01 +0000
+Message-ID: <91711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91710
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91711
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Yaru theme does not appear in shell theme selection menu in Gnome Tweaks tool.
+This bug is causing diffoscope to fail to build with file 5.39.
 
-**To Reproduce**
+###### Things done
 
-1. Install `yaru-theme`
-2. Using GNOME Desktop, open Gnome Tweaks and on the Appearance page look for Yaru in Shell theme selection.
-
-**Expected behavior**
-
-I expect Yaru theme to be available for Shell. On Ubuntu 20.04 i have a choice between "Default" and "Yaru Dark".
-
-**Screenshots**
-
-![Gnome Tweaks Window](https://user-images.githubusercontent.com/712698/85943095-0d3da780-b92e-11ea-984f-d432186119e9.png)
-
-**Additional context**
-
-...
-
-**Notify maintainers**
-
-@jD91mZM2 
-
-**Metadata**
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.48-hardened, NixOS, 20.03.2351.f8248ab6d9e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(alexey): `"nixos-17.03-17.03.1949.78e9665b48f, nixos-17.09-17.09.3238.e984f9e48e1"`
- - channels(root): `"nixos-20.03.2351.f8248ab6d9e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-**Links**
-
-`nixpkgs/pkgs/data/themes/yaru/default.nix`:
-
- * [Latest version in `release-20.03`](https://github.com/NixOS/nixpkgs/blob/release-20.03/pkgs/data/themes/yaru/default.nix)
- * [Latest version in `master`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/themes/yaru/default.nix)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91710
+GitHub: https://github.com/NixOS/nixpkgs/pull/91711
+base-commit: 87dbe6d797f98a3e5bf1ac5b868f864acdfbf939
