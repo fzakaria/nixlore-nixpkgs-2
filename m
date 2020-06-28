@@ -1,29 +1,18 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easypdkprog: init at 1.2
-Date: Sun, 28 Jun 2020 16:25:38 +0000
-Message-ID: <91671.c650789162@nixpkgs.nixlore.dev>
-In-Reply-To: <91671@nixpkgs.nixlore.dev>
-References: <91671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-jsonrpc-server: remove ujson version contraint
+Date: Sun, 28 Jun 2020 16:26:22 +0000
+Message-ID: <91707.c650789249@nixpkgs.nixlore.dev>
+In-Reply-To: <91707@nixpkgs.nixlore.dev>
+References: <91707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91671#issuecomment-650789162
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91707#issuecomment-650789249
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to work now after being merged, but I don't understand why it didn't work before. Do you have any idea why that's the case?
+> mach-nix should probably just pass `--no-dependencies` to `pip`, assuming you fully trust the earlier determined dependencies.
 
-`preInstall` and `postInstall` are run as hooks in `installPhase`. The default `installPhase` looks like this:
-
-```
-installPhase() {
-    runHook preInstall
-
-    # Do the installPhase stuff
-
-    runHook postInstall
-}
-```
-
-So if you override `installPhase` they are not run anymore.
+I didn't know about that possibility, thanks. But i don't feel that this is something I'd like to do, since I don't like to trust the dependency resolver blindly. Having this check can reveal problems during build which otherwise would lead to a broken environment without further notice.
+I guess `--no-dependencies` isn't used in nixpkgs for the same reason.
