@@ -1,35 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.webargs: init at 6.1.0
-Date: Sun, 28 Jun 2020 05:57:04 +0000
-Message-ID: <91703.rc446604879@nixpkgs.nixlore.dev>
-In-Reply-To: <91703.patch.08ab3757159c@nixpkgs.nixlore.dev>
-References: <91703@nixpkgs.nixlore.dev> <91703.patch.08ab3757159c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix build
+Date: Sun, 28 Jun 2020 06:05:57 +0000
+Message-ID: <91673.rc446605650@nixpkgs.nixlore.dev>
+In-Reply-To: <91673.patch.5d15b000eafb@nixpkgs.nixlore.dev>
+References: <91673@nixpkgs.nixlore.dev> <91673.patch.5d15b000eafb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91703#discussion_r446604879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91673#discussion_r446605650
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  meta = {
-> +    description =
-> +      "Declarative parsing and validation of HTTP request objects, with built-in support for popular web frameworks";
-> +    homepage = "https://github.com/marshmallow-code/webargs";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ cript0nauta ];
-> +  };
+> diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
+> @@ -19,14 +24,19 @@ buildPythonPackage rec {
+>    };
+>  
+>    propagatedBuildInputs = [ pytz requests ];
+> -  buildInputs = [ coverage mock nose unittest2 ];
+> +  checkInputs = [ mock nose unittest2 pycodestyle pylint pytest pytest-mock requests-kerberos toml ];
 
+looks like they use pytest as the test runner
 ```suggestion
-  meta = with lib; {
-    description =
-      "Declarative parsing and validation of HTTP request objects, with built-in support for popular web frameworks";
-    homepage = "https://github.com/marshmallow-code/webargs";
-    license = licenses.mit;
-    maintainers = with maintainers; [ cript0nauta ];
-  };
+  checkInputs = [ mock pycodestyle pylint pytest pytest-mock requests-kerberos toml ];
 ```
+unittest2 may still be needed for python2
