@@ -1,47 +1,31 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
-Date: Sun, 28 Jun 2020 11:10:26 +0000
-Message-ID: <91589.c650735590@nixpkgs.nixlore.dev>
-In-Reply-To: <91589@nixpkgs.nixlore.dev>
-References: <91589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] persepolis: 3.1.0 -> 3.2.0
+Date: Sun, 28 Jun 2020 11:16:06 +0000
+Message-ID: <91719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#issuecomment-650735590
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91719
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, I’ll update the PR.
+###### Motivation for this change
 
---
-For a successful technology, reality must take precedence over public relations, for nature cannot be fooled. (R. P. Feynman)
+###### Things done
 
-> Am 27.06.2020 um 20:56 schrieb Daniël de Kok <notifications@github.com>:
->
-> ﻿
-> @danieldk requested changes on this pull request.
->
-> Thank you for contributing to nixpkgs! I have added one requested change.
->
-> In pkgs/development/tools/misc/ccache/default.nix:
->
-> >    src = fetchurl {
-> -    sha256 = "1pppi4jbkkj641cdynmc35jaj40jjicw7gj75ran5qs5886jcblc";
-> -    url = "mirror://samba/ccache/${pname}-${version}.tar.xz";
-> +    sha256 = "0a7dajdpnh14nmd10ji897rzqn6847lr36hdbig2rv7sxbc6d58c";
-> +    url = "https://github.com/ccache/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
->    };
-> Since the source is on GitHub now, we can use fetchFromGitHub:
->
->   src = fetchFromGitHub {
->     owner = pname;
->     repo = pname;
->     rev = "v${version}";
->     sha256 = "0v6pvj50y18fxh2f6cx6xyg545xcpxfmrcg9bzbc6lc5acrvvjm7";
->   };
-> fetchFromGitHub should also be added as an argument to the derivation at the top. fetchurl can be removed, since it is then not used anymore.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91719
+base-commit: 595a3d14b7bf11049087d3cd5b9153548b8133c2
