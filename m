@@ -1,49 +1,47 @@
-From: =?utf-8?q?Ferry_J=C3=A9r=C3=A9mie?= <ferryjeremie@free.fr>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gSpeech: 0.9.2 -> 0.10.1
-Date: Sun, 28 Jun 2020 11:06:21 +0000
-Message-ID: <91718.patch.e3f76fb62d83@nixpkgs.nixlore.dev>
-In-Reply-To: <91718@nixpkgs.nixlore.dev>
-References: <91718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
+Date: Sun, 28 Jun 2020 11:10:26 +0000
+Message-ID: <91589.c650735590@nixpkgs.nixlore.dev>
+In-Reply-To: <91589@nixpkgs.nixlore.dev>
+References: <91589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91718/commits/e3f76fb62d83a587e3759c2b48d7c10af268d3ca
-X-GitHub-Login: mothsART
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#issuecomment-650735590
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gspeech/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thanks for the feedback, I’ll update the PR.
 
-diff --git a/pkgs/applications/audio/gspeech/default.nix b/pkgs/applications/audio/gspeech/default.nix
-index f51eb338d286..920c06038fe3 100644
---- a/pkgs/applications/audio/gspeech/default.nix
-+++ b/pkgs/applications/audio/gspeech/default.nix
-@@ -20,13 +20,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gSpeech";
--  version = "0.9.2";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "mothsart";
-     repo = pname;
-     rev = version;
--    sha256 = "11pvdpb9jjssp8nmlj21gs7ncgfm89kw26mfc8c2x8w2q4h92ja3";
-+    sha256 = "1i0jwgxcn94nsi7c0ad0w77y04g04ka2szijzfqzqfnacdmdyrfc";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,8 +56,8 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   postFixup = ''
--    wrapProgram $out/bin/gspeech --prefix PATH : ${lib.makeBinPath [ picotts ]}
--    wrapProgram $out/bin/gspeech-cli --prefix PATH : ${lib.makeBinPath [ picotts ]}
-+    wrapProgram $out/bin/gspeech --prefix PATH : ${lib.makeBinPath [ picotts sox ]}
-+    wrapProgram $out/bin/gspeech-cli --prefix PATH : ${lib.makeBinPath [ picotts sox ]}
-   '';
- 
-   strictDeps = false;
+--
+For a successful technology, reality must take precedence over public relations, for nature cannot be fooled. (R. P. Feynman)
+
+> Am 27.06.2020 um 20:56 schrieb Daniël de Kok <notifications@github.com>:
+>
+> ﻿
+> @danieldk requested changes on this pull request.
+>
+> Thank you for contributing to nixpkgs! I have added one requested change.
+>
+> In pkgs/development/tools/misc/ccache/default.nix:
+>
+> >    src = fetchurl {
+> -    sha256 = "1pppi4jbkkj641cdynmc35jaj40jjicw7gj75ran5qs5886jcblc";
+> -    url = "mirror://samba/ccache/${pname}-${version}.tar.xz";
+> +    sha256 = "0a7dajdpnh14nmd10ji897rzqn6847lr36hdbig2rv7sxbc6d58c";
+> +    url = "https://github.com/ccache/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
+>    };
+> Since the source is on GitHub now, we can use fetchFromGitHub:
+>
+>   src = fetchFromGitHub {
+>     owner = pname;
+>     repo = pname;
+>     rev = "v${version}";
+>     sha256 = "0v6pvj50y18fxh2f6cx6xyg545xcpxfmrcg9bzbc6lc5acrvvjm7";
+>   };
+> fetchFromGitHub should also be added as an argument to the derivation at the top. fetchurl can be removed, since it is then not used anymore.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
