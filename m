@@ -1,38 +1,25 @@
-From: "Neil Mayhew" <neil_mayhew@users.sourceforge.net>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file-rename: Fix an incorrect platform test that misidentifies Darwin as Windows
-Date: Sun, 28 Jun 2020 00:03:06 +0000
-Message-ID: <91699.patch.1d0a930d2747@nixpkgs.nixlore.dev>
-In-Reply-To: <91699@nixpkgs.nixlore.dev>
-References: <91699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the permissions for the datadog-agent need to be modifiable
+Date: Sun, 28 Jun 2020 00:04:29 +0000
+Message-ID: <91649.rc446581135@nixpkgs.nixlore.dev>
+In-Reply-To: <91649.patch.0d8e933fa563@nixpkgs.nixlore.dev>
+References: <91649@nixpkgs.nixlore.dev> <91649.patch.0d8e933fa563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91699/commits/1d0a930d27477fc396eea709736fcfdfe0b317d5
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91649#discussion_r446581135
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes the script to be installed as `file-rename` instead of `rename` like
-it is on other Unix systems. This in turn causes `wrapProgram` to fail when
-building because it expects the wrapped program to be called `rename`.
----
- pkgs/tools/filesystems/file-rename/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+> @@ -201,6 +201,16 @@ in {
+>            excluded_interfaces = [ "lo" "lo0" ]; } ];
+>        };
+>      };
+> +
+> +    permissions = mkOption {
+> +      description = "User and group permissions for datadog-agent";
+> +      type = types.attrs;
 
-diff --git a/pkgs/tools/filesystems/file-rename/default.nix b/pkgs/tools/filesystems/file-rename/default.nix
-index f9b6a941f68f..588295f77912 100644
---- a/pkgs/tools/filesystems/file-rename/default.nix
-+++ b/pkgs/tools/filesystems/file-rename/default.nix
-@@ -11,6 +11,12 @@ perlPackages.buildPerlPackage {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Fix an incorrect platform test that misidentifies Darwin as Windows
-+  postPatch = ''
-+    substituteInPlace Makefile.PL \
-+      --replace '/win/i' '/MSWin32/'
-+  '';
-+
-   postInstall = ''
-     wrapProgram $out/bin/rename \
-       --prefix PERL5LIB : $out/${perlPackages.perl.libPrefix}
+Please use a submodule so the type documents itself or switch to flat options instead of this nested approach.
