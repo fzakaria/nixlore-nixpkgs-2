@@ -1,27 +1,28 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar: init at unstable-2021-01-12
-Date: Sun, 28 Jun 2020 14:54:38 +0000
-Message-ID: <91677.rc446660716@nixpkgs.nixlore.dev>
-In-Reply-To: <91677.rc446560417@nixpkgs.nixlore.dev>
-References: <91677@nixpkgs.nixlore.dev> <91677.rc446560417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Firefox nix addon support
+Date: Sun, 28 Jun 2020 14:55:34 +0000
+Message-ID: <91724.rc446660843@nixpkgs.nixlore.dev>
+In-Reply-To: <91724.rc446660628@nixpkgs.nixlore.dev>
+References: <91724@nixpkgs.nixlore.dev> <91724.rc446660628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91677#discussion_r446660716
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#discussion_r446660843
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/polar.nix b/nixos/modules/programs/polar.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -75,6 +83,88 @@ let
 > [...]
-> +      enable = mkEnableOption "Whether to install polar with udev rules.";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ pkgs.polar ];
-> +    # See: https://github.com/cmaion/polar/blob/master/pkg/99-polar.rules
-> +    services.udev.extraRules = ''
+> +        else if ! (builtins.hasAttr "url" a) || ! (builtins.isString a.url) then
+> +          throw "Addon ${a.pname} needs an url"
+> +        else if ! (builtins.hasAttr "sha256" a) || ! (builtins.isString a.sha256) then
+> +          throw "Addon ${a.pname} needs an sha256 checksum"
+> +        else stdenv.mkDerivation rec {
+> +          pname = a.name;
+> +          version = "1.0";
+> +          src = fetchurl {
 
-Good idea! I'll make that change. It seems to be `etc/...`, not `lib/...` if I have understood correctly.
+@rycee  Already has build an abstraction for that in `NUR`: [buildFirefoxXpiAddon](https://github.com/nix-community/nur-combined/blob/2ae8d6629942a9bcd42780ca9a834c8758af32df/repos/rycee/pkgs/firefox-addons/default.nix#L5)
+It also has an mechanism for updating firefox addons.
