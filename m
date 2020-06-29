@@ -1,33 +1,38 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcui: 0.1.1 -> 0.1.2
-Date: Mon, 29 Jun 2020 15:29:08 +0000
-Message-ID: <91770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcui: 0.1.1 -> 0.1.2
+Date: Mon, 29 Jun 2020 15:29:09 +0000
+Message-ID: <91770.patch.c2c889ed1112@nixpkgs.nixlore.dev>
+In-Reply-To: <91770@nixpkgs.nixlore.dev>
+References: <91770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91770/commits/c2c889ed1112dac03539b80fd688409d462ab369
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/rockowitz/ddcui/releases/tag/v0.1.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91770
-base-commit: 625f6b22d5d620cd29c209b05e76a053bad528a5
+ pkgs/applications/misc/ddcui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ddcui/default.nix b/pkgs/applications/misc/ddcui/default.nix
+index 35c94038efcb..1ec288c678a2 100644
+--- a/pkgs/applications/misc/ddcui/default.nix
++++ b/pkgs/applications/misc/ddcui/default.nix
+@@ -10,13 +10,13 @@
+ 
+ mkDerivation rec {
+   pname = "ddcui";
+-  version = "0.1.1";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rockowitz";
+     repo = "ddcui";
+     rev = "v${version}";
+-    sha256 = "02qr7i3pdq8p6lnhwihfgd9b7y9zwpdk6gwv626rz32ai6mfrfhl";
++    sha256 = "0myma1zw6dlygv3xbin662d91zcnwss10syf12q2fppkrd8qdgqf";
+   };
+ 
+   nativeBuildInputs = [
