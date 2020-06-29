@@ -1,62 +1,47 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/71] haskellPackages: remove obsolete overrides
-Date: Mon, 29 Jun 2020 11:44:09 +0000
-Message-ID: <91759.patch.404fa33a1067@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/71] haskellPackages: remove obsolete overrides
+Date: Mon, 29 Jun 2020 11:44:10 +0000
+Message-ID: <91759.patch.6518e3325781@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/404fa33a10674db71e343de13e26b82789a6543b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/6518e3325781b6d79829801fba35f88a6d9f6be4
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aeson: -doJailbreak, -dontCheck
-lzma: -dontCheck
-BNFC: -dontCheck
+serversession: -dontCheck
+mockery: -dontCheck
+lzma-conduit: -dontCheck
 ---
- .../haskell-modules/configuration-common.nix     | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../development/haskell-modules/configuration-common.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bf1bfc8327d5..4f545442b667 100644
+index bf1bfc8327d5..01d97a761ab8 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -445,7 +445,7 @@ self: super: {
-   # https://github.com/junjihashimoto/test-sandbox-compose/issues/2
-   test-sandbox-compose = dontCheck super.test-sandbox-compose;
+@@ -533,21 +533,12 @@ self: super: {
+   inline-c-win32 = dontDistribute super.inline-c-win32;
+   Southpaw = dontDistribute super.Southpaw;
  
--  # https://github.com/tych0/xcffib/issues/37
-+  # Waiting on language-python 0.5.8 https://github.com/bjpop/language-python/issues/60
-   xcffib = dontCheck super.xcffib;
- 
-   # https://github.com/afcowie/locators/issues/1
-@@ -486,13 +486,7 @@ self: super: {
-      then self.buildHaskellPackages.tasty-discover
-      else dontCheck super.tasty-discover);
- 
--  # generic-deriving bound is too tight
--  # aeson 1.4.6.0 needs Diff 0.4.0 to do tests but nixpkgs is still at 0.3.4
--  # https://github.com/bos/aeson/issues/740
--  aeson = dontCheck (doJailbreak super.aeson);
+-  # https://github.com/yesodweb/serversession/issues/1
+-  serversession = dontCheck super.serversession;
 -
--  # containers >=0.4 && <0.6 is too tight
--  # https://github.com/RaphaelJ/friday/issues/34
-+  # Waiting on https://github.com/RaphaelJ/friday/pull/36
-   friday = doJailbreak super.friday;
+   # Hydra no longer allows building texlive packages.
+   lhs2tex = dontDistribute super.lhs2tex;
  
-   # Won't compile with recent versions of QuickCheck.
-@@ -513,12 +507,6 @@ self: super: {
-   # https://github.com/alphaHeavy/lzma-enumerator/issues/3
-   lzma-enumerator = dontCheck super.lzma-enumerator;
+   # https://ghc.haskell.org/trac/ghc/ticket/9825
+   vimus = overrideCabal super.vimus (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; });
  
--  # https://github.com/haskell-hvr/lzma/issues/14
--  lzma = dontCheck super.lzma;
+-  # https://github.com/hspec/mockery/issues/6
+-  mockery = overrideCabal super.mockery (drv: { preCheck = "export TRAVIS=true"; });
 -
--  # https://github.com/BNFC/bnfc/issues/140
--  BNFC = dontCheck super.BNFC;
+-  # https://github.com/alphaHeavy/lzma-conduit/issues/5
+-  lzma-conduit = dontCheck super.lzma-conduit;
 -
-   # FPCO's fork of Cabal won't succeed its test suite.
-   Cabal-ide-backend = dontCheck super.Cabal-ide-backend;
+   # https://github.com/kazu-yamamoto/logger/issues/42
+   logger = dontCheck super.logger;
  
