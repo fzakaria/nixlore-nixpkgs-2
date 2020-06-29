@@ -1,35 +1,31 @@
 From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add priegger
-Date: Mon, 29 Jun 2020 13:58:08 +0000
-Message-ID: <91763.patch.7b79d72aad22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] factorio*: add priegger to maintainers
+Date: Mon, 29 Jun 2020 13:58:09 +0000
+Message-ID: <91763.patch.c596617e404a@nixpkgs.nixlore.dev>
 In-Reply-To: <91763@nixpkgs.nixlore.dev>
 References: <91763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91763/commits/7b79d72aad221a3dc6dc6ec654b36baf4da00533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91763/commits/c596617e404ae190d23b8ce454a6cc25409db9e8
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/games/factorio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ec34287442ed..44f2382d108b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6314,6 +6314,12 @@
-       fingerprint = "240B 57DE 4271 2480 7CE3  EAC8 4F74 D536 1C4C A31E";
-     }];
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index 490b5dff5720..79e507e13a88 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -166,7 +166,7 @@ let
+       '';
+       homepage = "https://www.factorio.com/";
+       license = stdenv.lib.licenses.unfree;
+-      maintainers = with stdenv.lib.maintainers; [ Baughn elitak erictapen ];
++      maintainers = with stdenv.lib.maintainers; [ Baughn elitak erictapen priegger ];
+       platforms = [ "i686-linux" "x86_64-linux" ];
+     };
    };
-+  priegger = {
-+    email = "philipp@riegger.name";
-+    github = "priegger";
-+    githubId = 228931;
-+    name = "Philipp Riegger";
-+  };
-   prikhi = {
-     email = "pavan.rikhi@gmail.com";
-     github = "prikhi";
