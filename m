@@ -1,69 +1,40 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/71] haskellPackages: remove obsolete overrides
-Date: Mon, 29 Jun 2020 11:44:51 +0000
-Message-ID: <91759.patch.1e807cd25b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/71] ghc810x: remove obsolete overrides (2/x)
+Date: Mon, 29 Jun 2020 11:44:52 +0000
+Message-ID: <91759.patch.78898bfe9052@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/1e807cd25b1fa09e146510cc9458872f17427922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/78898bfe90528c601b0f3b4bd658de68684da14d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lenz-template: -doJailbreak
-resolv: -dontCheck
-cassava: -doJailbreak
-language-ecmascript: -doJailbreak
-xmlhtml: -doJailbreak
+feed: -doJailbreak
+hashable: -doJailbreak
+parallel: -doJailbreak
+regex-base: -doJailbreak
+regex-compat: -doJailbreak
 ---
- .../haskell-modules/configuration-common.nix         | 12 ------------
- 1 file changed, 12 deletions(-)
+ .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dd2051ef003c..8aceba9d65f9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -869,11 +869,8 @@ self: super: {
-     '';
-   });
- 
--  # https://github.com/strake/lenz-template.hs/pull/2
--  lenz-template = doJailbreak super.lenz-template;
- 
-   # https://github.com/haskell-hvr/resolv/pull/6
--  resolv = dontCheck super.resolv;
-   resolv_0_1_1_2 = dontCheck super.resolv_0_1_1_2;
- 
-   # spdx 0.2.2.0 needs older tasty
-@@ -898,9 +895,6 @@ self: super: {
-   # Work around overspecified constraint on github ==0.18.
-   github-backup = doJailbreak super.github-backup;
- 
--  # Test suite depends on old QuickCheck 2.10.x.
--  cassava = dontCheck super.cassava;
--
-   # Test suite depends on cabal-install
-   doctest = dontCheck super.doctest;
- 
-@@ -945,9 +939,6 @@ self: super: {
-     sha256 = "056rk58v9h114mjx62f41x971xn9p3nhsazcf9zrcyxh1ymrdm8j";
-   });
- 
--  # needed because of testing-feat >=0.4.0.2 && <1.1
--  language-ecmascript = doJailbreak super.language-ecmascript;
--
-   # sexpr is old, broken and has no issue-tracker. Let's fix it the best we can.
-   sexpr =
-     appendPatch (overrideCabal super.sexpr (drv: {
-@@ -958,9 +949,6 @@ self: super: {
-   # https://github.com/haskell/hoopl/issues/50
-   hoopl = dontCheck super.hoopl;
- 
--  # https://github.com/snapframework/xmlhtml/pull/37
--  xmlhtml = doJailbreak super.xmlhtml;
--
-   purescript =
-     let
-       purescriptWithOverrides = super.purescript.override {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 98e814b79d7d..d60c728708b7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -66,12 +66,7 @@ self: super: {
+   ChasingBottoms = doJailbreak super.ChasingBottoms;
+   ed25519 = doJailbreak super.ed25519;
+   email-validate = doJailbreak super.email-validate;  # https://github.com/Porges/email-validate-hs/issues/51
+-  feed = doJailbreak super.feed;  # https://github.com/bergmark/feed/issues/48
+-  hashable = doJailbreak super.hashable;
+   pandoc = doJailbreak super.pandoc;
+-  parallel = doJailbreak super.parallel;
+-  regex-base = doJailbreak super.regex-base;
+-  regex-compat = doJailbreak super.regex-compat;
+   regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
+   regex-posix = doJailbreak super.regex-posix;
+   regex-tdfa = doJailbreak super.regex-tdfa;
