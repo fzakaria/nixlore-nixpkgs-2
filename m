@@ -1,24 +1,33 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tbb doesn't come with cmake files
-Date: Mon, 29 Jun 2020 15:50:15 +0000
-Message-ID: <91773@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B13_=E2=86=92_4.11.0+=CE=B21?=
+Date: Mon, 29 Jun 2020 16:05:56 +0000
+Message-ID: <91774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91773
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91774
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Tbb doesn't come with any information on how to link against it (neither pkgconfig files nor cmake files). The upstream project defines cmake files to make linking against it easier. Naturally third parties rely on this in their own cmake files. Not shipping them in the nix derivation introduces additional hassle to package software from said third parties.
+###### Motivation for this change
 
-Would it be a possibility to ship the cmake files together with tbb?
+Announcement: https://inbox.ocaml.org/caml-list/c3b58aec-fc46-4e32-5a67-8daf66dfc2e5@inria.fr/T/#u
 
-**Notify maintainers**
+###### Things done
 
-@thoughtpolice
-@DIzFer
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91773
+GitHub: https://github.com/NixOS/nixpkgs/pull/91774
+base-commit: b4eae7887b4f6681e99b7f000991fac9e357589a
