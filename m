@@ -1,32 +1,15 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/71] Update pkgs/development/tools/haskell/haskell-language-server/update.sh
-Date: Mon, 29 Jun 2020 11:44:38 +0000
-Message-ID: <91759.patch.2998bc1f7796@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_32/71]_Merge_pull_request_#91279_from_GuillaumeDesforges?= =?utf-8?q?/haskell-language-se=E2=80=A6?=
+Date: Mon, 29 Jun 2020 11:44:39 +0000
+Message-ID: <91759.patch.bc6776a3b6da@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/2998bc1f779637fa03d259de2e0f573786b67e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/bc6776a3b6dae1aad0e018d8a3be7ebd07a463f5
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/haskell/haskell-language-server/update.sh          | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-index de1d62d7ed7c..498859843c4d 100755
---- a/pkgs/development/tools/haskell/haskell-language-server/update.sh
-+++ b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-@@ -50,7 +50,4 @@ echo "Running cabal2nix and outputting to ${hls_derivation_file}..."
- 
- cabal2nix --revision "$hls_new_version" "https://github.com/haskell/haskell-language-server.git" > "$hls_derivation_file"
- 
--# TODO: This should ideally also automatically update the docsSearchVersion
--# from pkgs/development/haskell/configuration-nix.nix.
--
--echo "Finished."
-\ No newline at end of file
-+echo "Finished."
+[nixlore: commit bc6776a3b6dae1aad0e018d8a3be7ebd07a463f5 is a merge and has no patch of its own.]
