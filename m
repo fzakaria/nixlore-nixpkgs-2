@@ -1,34 +1,44 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conftest: update src.owner
-Date: Mon, 29 Jun 2020 19:15:41 +0000
-Message-ID: <91784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conftest: update src.owner
+Date: Mon, 29 Jun 2020 19:15:42 +0000
+Message-ID: <91784.patch.c0fb6c45c1e7@nixpkgs.nixlore.dev>
+In-Reply-To: <91784@nixpkgs.nixlore.dev>
+References: <91784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91784/commits/c0fb6c45c1e743b8d68f0366d909b1aec3e215c3
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `src`, since the repo has moved. (See comment on #91547)
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91784
-base-commit: 1342430533bd25739c774ccfa5cc8d8244c673f2
+ pkgs/development/tools/conftest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+index 6e14c8eb010a..d7ee1c2a51ff 100644
+--- a/pkgs/development/tools/conftest/default.nix
++++ b/pkgs/development/tools/conftest/default.nix
+@@ -5,7 +5,7 @@ buildGoModule rec {
+   version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "instrumenta";
++    owner = "open-policy-agent";
+     repo = "conftest";
+     rev = "v${version}";
+     sha256 = "0d6n51p4b8jwkfqympwxkqxssgy462m5pgv5qvm6jy5pm566qa08";
+@@ -20,9 +20,9 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "Write tests against structured configuration data";
+-    homepage = "https://github.com/instrumenta/conftest";
++    inherit (src.meta) homepage;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ yurrriq ];
+     platforms = platforms.all;
+   };
+-}
+\ No newline at end of file
++}
