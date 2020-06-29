@@ -1,82 +1,76 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/71] haskellPackages: remove obsolete overrides
-Date: Mon, 29 Jun 2020 11:44:42 +0000
-Message-ID: <91759.patch.5cd8370d27b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/71] haskellPackages: remove obsolete overrides
+Date: Mon, 29 Jun 2020 11:44:43 +0000
+Message-ID: <91759.patch.9dcf53102719@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/5cd8370d27b6a931ed95dc525fcb22ecc8cc9a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/9dcf53102719a3a73d0e42f5176d00144a8e3121
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-web-routes-th: -doJailbreak
-load-env: -dontCheck
-servant-swagger: -dontCheck
-vector-algorithms: -dontCheck
-graphviz: -dontCheck
+universum: -dontCheck
+MissingH: -dontCheck, -doJailbreak
+html-entities: -doJailbreak
+restless-git: -doJailbreak
+blaze-markup: -doJailbreak
 ---
- .../haskell-modules/configuration-common.nix  | 20 -------------------
- 1 file changed, 20 deletions(-)
+ .../haskell-modules/configuration-common.nix       | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d22eb95ad3b6..19047a5439a3 100644
+index d22eb95ad3b6..7d325883c1d5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -846,12 +846,6 @@ self: super: {
-     in doJailbreak (f super.servant-docs); # jailbreak tasty < 1.2 until servant-docs > 0.11.3 is on hackage.
-   swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
+@@ -480,9 +480,6 @@ self: super: {
+   # Won't compile with recent versions of QuickCheck.
+   inilist = dontCheck super.inilist;
  
--  # requires a release including https://github.com/haskell-servant/servant-swagger/commit/249530d9f85fe76dfb18b100542f75a27e6a3079
--  servant-swagger = dontCheck super.servant-swagger;
+-  # Doesn't accept recent versions of 'base' or QuickCheck.
+-  MissingH = dontCheck (doJailbreak super.MissingH);
 -
--  # Tries to read a file it is not allowed to in the test suite
--  load-env = dontCheck super.load-env;
+   # https://github.com/yaccz/saturnin/issues/3
+   Saturnin = dontCheck super.Saturnin;
+ 
+@@ -754,9 +751,6 @@ self: super: {
+   digestive-functors-blaze = doJailbreak super.digestive-functors-blaze;
+   digestive-functors = doJailbreak super.digestive-functors;
+ 
+-  # missing dependencies: doctest ==0.12.*
+-  html-entities = doJailbreak super.html-entities;
 -
-   # Copy hledger man pages from data directory into the proper place. This code
-   # should be moved into the cabal2nix generator.
-   hledger = overrideCabal super.hledger (drv: {
-@@ -924,11 +918,6 @@ self: super: {
-   # Compiles some C++ source which requires these headers
-   VulkanMemoryAllocator = addExtraLibrary super.VulkanMemoryAllocator pkgs.vulkan-headers;
+   # https://github.com/takano-akio/filelock/issues/5
+   filelock = dontCheck super.filelock;
  
--  # # Builds only with the latest version of indexed-list-literals.
--  # vector-sized_1_0_3_0 = super.vector-sized_1_0_3_0.override {
--  #   indexed-list-literals = self.indexed-list-literals_0_2_1_1;
--  # };
+@@ -776,8 +770,7 @@ self: super: {
+   grakn = dontCheck (doJailbreak super.grakn);
+ 
+   # test suite requires git and does a bunch of git operations
+-  # doJailbreak because of hardcoded time, seems to be fixed upstream
+-  restless-git = dontCheck (doJailbreak super.restless-git);
++  restless-git = dontCheck super.restless-git;
+ 
+   # Depends on broken fluid.
+   fluid-idl-http-client = markBroken super.fluid-idl-http-client;
+@@ -794,7 +787,6 @@ self: super: {
+ 
+   # Needs QuickCheck <2.10, which we don't have.
+   edit-distance = doJailbreak super.edit-distance;
+-  blaze-markup = doJailbreak super.blaze-markup;
+   blaze-html = doJailbreak super.blaze-html;
+   attoparsec = dontCheck super.attoparsec;      # 1 out of 67 tests fails
+   int-cast = doJailbreak super.int-cast;
+@@ -1119,10 +1111,6 @@ self: super: {
+     '';
+   });
+ 
+-  # The doctests in universum-1.5.0 are broken.  The doctests in versions of universum after
+-  # 1.5.0 should be fixed, so this should be able to be removed.
+-  universum = dontCheck super.universum;
 -
-   # https://github.com/dmwit/encoding/pull/3
-   encoding = doJailbreak (appendPatch super.encoding ./patches/encoding-Cabal-2.0.patch);
+   # https://github.com/erikd/hjsmin/issues/32
+   hjsmin = dontCheck super.hjsmin;
  
-@@ -944,9 +933,6 @@ self: super: {
-   # https://github.com/haskell-servant/servant-auth/issues/113
-   servant-auth-client = dontCheck super.servant-auth-client;
- 
--  # Test has either build errors or fails anyway, depending on the compiler.
--  vector-algorithms = dontCheck super.vector-algorithms;
--
-   # 2020-06-04: HACK: dontCheck - The test suite attempts to use the network.
-   # Should be solved when: https://github.com/dhall-lang/dhall-haskell/issues/1837
-   dhall = (generateOptparseApplicativeCompletion "dhall" (dontCheck super.dhall)).override { repline = self.repline_0_3_0_0; };
-@@ -1104,9 +1090,6 @@ self: super: {
-   # Test suite won't link for no apparent reason.
-   constraints-deriving = dontCheck super.constraints-deriving;
- 
--  # QuickCheck >=2.3 && <2.13, hspec >=2.1 && <2.7
--  graphviz = dontCheck super.graphviz;
--
-   # https://github.com/elliottt/hsopenid/issues/15
-   openid = markBroken super.openid;
- 
-@@ -1141,9 +1124,6 @@ self: super: {
-   # upstream issue: https://github.com/vmchale/atspkg/issues/12
-   language-ats = dontCheck super.language-ats;
- 
--  # https://github.com/Happstack/web-routes-th/pull/3
--  web-routes-th = doJailbreak super.web-routes-th;
--
-   # Remove for hail > 0.2.0.0
-   hail = overrideCabal super.hail (drv: {
-     patches = [
