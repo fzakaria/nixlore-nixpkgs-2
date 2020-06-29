@@ -1,32 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fish: enable man cache generation
-Date: Mon, 29 Jun 2020 22:38:54 +0000
-Message-ID: <91794.patch.5b5932923433@nixpkgs.nixlore.dev>
-In-Reply-To: <91794@nixpkgs.nixlore.dev>
-References: <91794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_testing_bcachefs: 5.3 -> 5.7
+Date: Mon, 29 Jun 2020 22:55:13 +0000
+Message-ID: <91749.c651410879@nixpkgs.nixlore.dev>
+In-Reply-To: <91749@nixpkgs.nixlore.dev>
+References: <91749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91794/commits/5b5932923433d416822f60718eb0015db2c911a4
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91749#issuecomment-651410879
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/fish.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 48b324a0fe83..39b92edf2ac2 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -102,6 +102,9 @@ in
- 
-     programs.fish.shellAliases = mapAttrs (name: mkDefault) cfge.shellAliases;
- 
-+    # Required for man completions
-+    documentation.man.generateCaches = true;
-+
-     environment.etc."fish/foreign-env/shellInit".text = cfge.shellInit;
-     environment.etc."fish/foreign-env/loginShellInit".text = cfge.loginShellInit;
-     environment.etc."fish/foreign-env/interactiveShellInit".text = cfge.interactiveShellInit;
+I'll take a look in that case when I get a chance, everything should work as I'm running bcachefs as my rootfs right now but I'll take a look
