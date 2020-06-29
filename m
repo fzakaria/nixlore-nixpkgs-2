@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: update src.owner
-Date: Mon, 29 Jun 2020 19:44:23 +0000
-Message-ID: <91784.merged.1593459863@nixpkgs.nixlore.dev>
-In-Reply-To: <91784@nixpkgs.nixlore.dev>
-References: <91784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reviewdog: 0.10.0 -> 0.10.1
+Date: Mon, 29 Jun 2020 19:53:23 +0000
+Message-ID: <91780.merged.1593460403@nixpkgs.nixlore.dev>
+In-Reply-To: <91780@nixpkgs.nixlore.dev>
+References: <91780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91784
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91780
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1f462eb1ba4473c8a4fed7403d76ee791e541a.
+Merged into master as 1a818e22eff28831fc06e111239caba93d26dc5b.
