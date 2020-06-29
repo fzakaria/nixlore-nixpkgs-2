@@ -1,106 +1,64 @@
-From: "lloeki" <lloeki@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim's :ruby is nonfunctional
-Date: Mon, 29 Jun 2020 12:21:05 +0000
-Message-ID: <91760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.gi-webkit2: Fix build
+Date: Mon, 29 Jun 2020 12:28:48 +0000
+Message-ID: <91755.c651085697@nixpkgs.nixlore.dev>
+In-Reply-To: <91755@nixpkgs.nixlore.dev>
+References: <91755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91760
-X-GitHub-Login: lloeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91755#issuecomment-651085697
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> Let me see if I understand what is going on here:
+> 
+>     1. `haskell-gi` is in stackage LTS-16, so it is kept back at version `0.23`.
+> 
+>     2. `gi-javascriptcore` is not in stackage LTS-16, so it is just pulled from the latest version on hackage, which is currently `4.0.22`.
+> 
+>     3. `gi-javascriptcore-4.0.22` requires `haskell-gi-0.24`.
+> 
+>     4. However, `gi-javascriptcore` doesn't _actually_ need `haskell-gi-0.24`, it works fine with `haskell-gi-0.23`.
+> 
+> 
+> This means that in order to build `gi-javascriptcore` in nixpkgs currently, we either need a whole bunch of overrides, or we just need to jailbreak `gi-javascriptcore` to build with an older version of `haskell-gi`?
 
-The closure (nix beginner here, is that the proper term?) is missing - at least - the `msgpack` gem for nvim's ruby host to operate correctly. In contrast, Python seems OK.
+Yes, that is exactly right.
 
-**To Reproduce**
 
-Steps to reproduce the behavior:
-1. install neovim (I used `nix-env -iA nixpkgs.neovim` on macOS)
-2. `nvim`
-3. `:ruby "puts 'foo'"`
+> The code in this PR is as follows:
+> 
+> ```nix
+> gi-javascriptcore =
+>   # Remove these jailbreaks, when assert fails.
+>   assert (pkgs.lib.versionOlder super.haskell-gi-base.version "0.24");
+>   doJailbreak super.gi-javascriptcore;
+> ```
+> 
+> This means that `gi-javascriptcore` will fail to build when the `haskell-gi` version is `0.24` or newer.
+> 
+> I don't have a strong opinion for or against this, but I do have a couple concerns:
+> 
+>     1. If there was a revision to `gi-javascriptcore-4.0.22` on Hackage, then this assert/doJailbreak could potentially not be needed, even if `haskell-gi-base` is still `0.23`.  This `assert` doesn't capture this possibility.
 
-**Expected behavior**
+That is right. But my primary concern is to not have this jailbreak linger here forever.
 
-It should execute the ruby code without errors and display `foo`.
+>     2. I wonder how an expression like this would deal with `haskellPackages` getting some overrides applied.  For instance, if `haskell-gi-base` was overridden to a more recent version, then I guess this would still work?
+>        However, what if `gi-javascriptcore` was overridden to be an older version?  Would that be okay as well?
+>        I guess what I'm mainly worried about is that `doJailbreak` is able to be disabled with the `dontJailbreak` function, but I imagine it is not as easy to remove the `assert` without directly editing the source file.
 
-**Screenshots**
+That is a valid concern I hadn‘t thought about.
 
-An error occurs:
-```
-function provider#ruby#Call[8]..remote#host#Require[10]..provider#ruby#Require[8]..provider#Poll, line 4
-Vim(if):Error invoking 'poll' on channel 3:^@ch 3 was closed by the client
-/nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:86:in `block in materialize': Could not find msgpack-1.2.6 in any of the sources (B
-undler::GemNotFound)
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `map!'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `materialize'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:170:in `specs'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:237:in `specs_for'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:226:in `requested_specs'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:101:in `block in definition_method'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:20:in `setup'
-^Ifrom /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler.rb:149:in `setup'
-^Ifrom /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby:18:in `<main>'
-Failed to load ruby host. You can try to see what happened by starting nvim with $NVIM_RUBY_LOG_FILE set and opening the generated log file. Also, the host stderr is available in messages.
-```
-Relevant output of nvim's `:checkhealth`
-```
-health#provider#check
-========================================================================
-## Clipboard (optional)
-  - OK: Clipboard tool found: pbcopy
+1. I think updating `haskell-gi-base` to a newer version would work because it uses `super`. So the assert happens against the old package. If someone where to fork nixpkgs and bump the version in `hackage-packages.nix` they would run into this `assert`, but that’s intentional.
+2. I think downgrading `gi-javascriptcore` to an older version with an override might fail late in the build because of the jailbreak. But I don‘t think the assert increases the severity of that problem.
 
-## Python 2 provider (optional)
-  - INFO: Using: g:python_host_prog = "/nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-python"
-  - INFO: Executable: /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-python
-  - INFO: Python version: 2.7.18
-  - INFO: pynvim version: 0.4.1
-  - OK: Latest pynvim is installed.
+So my summary is. I agree that it might be a problem that you cannot override the assert, but I can‘t think of a situation where the assert would fail without that being intended.
+> 
+>     3. It might be nice to have a version of `doJailbreak` that specifically includes this `assert`.  Something you could call like this:
+>        ```nix
+>        doJailbreakFor "haskell-gi-base" "older" "0.24" super.gi-javascriptcore
+>        ```
 
-## Python 3 provider (optional)
-  - INFO: Using: g:python3_host_prog = "/nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-python3"
-  - INFO: Executable: /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-python3
-  - INFO: Python version: 3.7.6
-  - INFO: pynvim version: 0.4.1
-  - OK: Latest pynvim is installed.
-
-## Ruby provider (optional)
-  - INFO: Ruby: ruby 2.6.3p62 (2019-04-16 revision 67580) [universal.x86_64-darwin19]
-  - INFO: Host: /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby
-  - ERROR: Command error (job=14, exit code 1): `/nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby --version` (in '/Users/lloeki')
-    Output: /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:86:in `block in materialize': Could not find msgpack-1.2.6 in any of the sources (Bundler::GemNotFound)	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `map!'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `materialize'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:170:in `specs'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:237:in `specs_for'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:226:in `requested_specs'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:101:in `block in definition_method'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:20:in `setup'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler.rb:149:in `setup'	from /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby:18:in `<main>'
-    Stderr: /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:86:in `block in materialize': Could not find msgpack-1.2.6 in any of the sources (Bundler::GemNotFound)	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `map!'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/spec_set.rb:80:in `materialize'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:170:in `specs'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:237:in `specs_for'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/definition.rb:226:in `requested_specs'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:101:in `block in definition_method'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler/runtime.rb:20:in `setup'	from /nix/store/f2akgrgfdir5zvicyh0680frigkq88b6-bundler-2.1.4/lib/ruby/gems/2.6.0/gems/bundler-2.1.4/lib/bundler.rb:149:in `setup'	from /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby:18:in `<main>'
-  - ERROR: Failed to run: /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby --version
-    - ADVICE:
-      - Report this issue with the output of: 
-      - /nix/store/rqfzfirv2vprxb1vkngka1h3k85nl0iy-neovim-0.4.3/bin/nvim-ruby --version
-
-## Node.js provider (optional)
-  - INFO: Disabled. g:loaded_node_provider=1
-```
-**Notify maintainers**
-
-@manveru @rvolosatovs @Ma27
-
-**Metadata**
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.5.0, macOS 10.15.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(lloeki): `""`
- - channels(root): `"nixpkgs-20.03pre215281.d69aa0cccb3, nixpkgs-unstable-20.09pre219796.f601ab37c2f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91760
+I am not a big fan of the stringly typed "older" in there, but yeah, that might be a good idea. In general I think it would be great to annotate overrides in `configuration-common.nix` with informations/asserts so that they can‘t get stale. But I haven‘t thought about the whole design space yet.
