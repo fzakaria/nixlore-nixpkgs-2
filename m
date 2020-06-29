@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tinycss2: fix failing tests
-Date: Mon, 29 Jun 2020 19:02:33 +0000
-Message-ID: <91364.c651302103@nixpkgs.nixlore.dev>
-In-Reply-To: <91364@nixpkgs.nixlore.dev>
-References: <91364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.18.2 -> 0.19.0
+Date: Mon, 29 Jun 2020 19:16:32 +0000
+Message-ID: <91547.c651308464@nixpkgs.nixlore.dev>
+In-Reply-To: <91547@nixpkgs.nixlore.dev>
+References: <91547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91364#issuecomment-651302103
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91547#issuecomment-651308464
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some tests fail, but the build still succeeds ^
+> @yurrriq FYI this repo changed where it is distributed from, but the GitHub redirect is working.
 
-This is fine: https://travis-ci.org/github/Kozea/cssselect2/jobs/663252998
+Thanks! #91784
