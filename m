@@ -1,36 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.4.13 -> 3.4.14
-Date: Mon, 29 Jun 2020 15:48:10 +0000
-Message-ID: <91772.patch.936f2ff50c41@nixpkgs.nixlore.dev>
-In-Reply-To: <91772@nixpkgs.nixlore.dev>
-References: <91772@nixpkgs.nixlore.dev>
+Subject: tbb doesn't come with cmake files
+Date: Mon, 29 Jun 2020 15:50:15 +0000
+Message-ID: <91773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91772/commits/936f2ff50c419c72ee4cf3ac9d57ec395c383dba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91773
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Tbb doesn't come with any information on how to link against it (neither pkgconfig files nor cmake files). The upstream project defines cmake files to make linking against it easier. Naturally third parties rely on this in their own cmake files. Not shipping them in the nix derivation introduces additional hassle to package software from said third parties.
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 98eee073ddb6..5b19a801456d 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.4.13";
-+  version = "3.4.14";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "1sg7bbfr44bk3pg4n6rbq5bnc4b9v6c9kx2pc7vdm2gzfv0qnxrr";
-+    sha256 = "1s00va2j9h5p8zynljik4f18fxj3chi7s4ag05jc4zxssaakyj03";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+Would it be a possibility to ship the cmake files together with tbb?
+
+**Notify maintainers**
+
+@thoughtpolice
+@DIzFer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91773
