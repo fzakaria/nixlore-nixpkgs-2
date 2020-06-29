@@ -1,26 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
-Date: Mon, 29 Jun 2020 18:30:13 +0000
-Message-ID: <91777.rc447170072@nixpkgs.nixlore.dev>
-In-Reply-To: <91777.rc447143030@nixpkgs.nixlore.dev>
-References: <91777@nixpkgs.nixlore.dev> <91777.rc447143030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws_shell: remove
+Date: Mon, 29 Jun 2020 18:31:03 +0000
+Message-ID: <91764.c651287510@nixpkgs.nixlore.dev>
+In-Reply-To: <91764@nixpkgs.nixlore.dev>
+References: <91764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#discussion_r447170072
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91764#issuecomment-651287510
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -1,9 +1,11 @@
->  { stdenv, fetchurl, pkgconfig, glib, freetype, cairo, libintl
->  , icu, graphite2, harfbuzz # The icu variant uses and propagates the non-icu one.
-> +, gobject-introspection ? null
->  , ApplicationServices, CoreText
->  , withCoreText ? false
->  , withIcu ? false # recommended by upstream as default, but most don't needed and it's big
->  , withGraphite2 ? true # it is small and major distros do include it
-> +, withGObject ? true # needed by pango (~0.2MiB closure size increase)
-
-No particular reason, I did it because all other options are configurable.
+Wooo oops. I'm sure that was subconcious wishful thinking.
