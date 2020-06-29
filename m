@@ -1,359 +1,372 @@
-From: "Guillaume Desforges" <aceus02@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/71] haskell-language-server: init at 0.1.0.0
-Date: Mon, 29 Jun 2020 11:44:33 +0000
-Message-ID: <91759.patch.356cd30269fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/71] LTS Haskell 16.3
+Date: Mon, 29 Jun 2020 11:44:34 +0000
+Message-ID: <91759.patch.1d5ed475f541@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/356cd30269fbb9a378af048fb577328147f0592a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/1d5ed475f5411f8c5cceeb0c8c03474bdf8a114e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 40 +++++++++++++
- .../configuration-hackage2nix.yaml            |  3 +-
- .../haskell-modules/hackage-packages.nix      | 32 ++++++++--
- .../haskell-modules/non-hackage-packages.nix  |  5 ++
- .../haskell-language-server/default.nix       | 49 ++++++++++++++++
- .../haskell-language-server/hls-ghcide.nix    | 58 +++++++++++++++++++
- .../haskell/haskell-language-server/update.sh | 56 ++++++++++++++++++
- 7 files changed, 237 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/tools/haskell/haskell-language-server/default.nix
- create mode 100644 pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
- create mode 100755 pkgs/development/tools/haskell/haskell-language-server/update.sh
+ .../configuration-hackage2nix.yaml            | 84 +++++++++----------
+ 1 file changed, 42 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7ade5ede29d6..d22eb95ad3b6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1415,6 +1415,46 @@ self: super: {
-   # 2020-06-24: Tests are broken in hackage distribution.
-   # See: https://github.com/robstewart57/rdf4h/issues/39
-   rdf4h = dontCheck super.rdf4h;
-+  
-+  # hasn't bumped upper bounds
-+  # test fails: "floskell-test: styles/base.md: openBinaryFile: does not exist (No such file or directory)"
-+  # https://github.com/ennocramer/floskell/issues/48
-+  floskell = dontCheck (doJailbreak super.floskell);
-+
-+  # hasn't bumped upper bounds
-+  # test fails because of a "Warning: Unused LANGUAGE pragma"
-+  # https://github.com/ennocramer/monad-dijkstra/issues/4
-+  monad-dijkstra = dontCheck (doJailbreak super.monad-dijkstra);
-+
-+  # haskell-language-server uses its own fork of ghcide
-+  # Test disabled: it seems to freeze (is it just that it takes a long time ?)
-+  hls-ghcide = 
-+    dontCheck (
-+      overrideCabal super.hls-ghcide
-+        (old: {
-+          # The integration test run by lsp-test requires the executable to be in the PATH
-+          preCheck = ''
-+            export PATH=$PATH:dist/build/ghcide
-+          '';
-+        })
-+    );
-+
-+  haskell-language-server = (overrideCabal super.haskell-language-server
-+    (old: {
-+      # The integration test run by lsp-test requires the executable to be in the PATH
-+      preCheck = ''
-+        export PATH=$PATH:dist/build/haskell-language-server
-+      '';
-+
-+      # test needs the git tool
-+      testToolDepends = old.testToolDepends
-+        ++ [ pkgs.git ];
-+    })).override {
-+      # use a fork of ghcide
-+      ghcide = self.hls-ghcide;
-+      # use specific version
-+      ormolu = super.ormolu_0_0_5_0;
-+    };
- 
-   # https://github.com/kowainik/policeman/issues/57
-   policeman = doJailbreak super.policeman;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index ce7dfc100c6c..ec1fa04ebfc5 100644
+index ce7dfc100c6c..46c18ad0cc2b 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2586,6 +2586,7 @@ extra-packages:
-   - mtl-prelude < 2                     # required for to build postgrest on mtl 2.1.x platforms
-   - network == 2.6.3.1                  # newer versions don't compile with GHC 7.4.x and below
-   - network == 3.0.*                    # required by network-bsd, HTTP, and many others (2019-04-30)
-+  - ormolu == 0.0.5.0                   # required by haskell-language-server
-   - pantry == 0.2.0.0                   # required by stack-2.1.3.1
-   - parallel == 3.2.0.3                 # newer versions don't work with GHC 6.12.3
-   - patience ^>= 0.1                    # required by chell-0.4.x
-@@ -4988,7 +4989,6 @@ broken-packages:
-   - flite
-   - float-binstring
-   - floating-bits
--  - floskell
-   - flow-er
-   - flow2dot
-   - flowdock
-@@ -7698,7 +7698,6 @@ broken-packages:
-   - monad-atom
-   - monad-atom-simple
-   - monad-branch
--  - monad-dijkstra
-   - monad-exception
-   - monad-finally
-   - monad-fork
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b0feb383179c..19c5897362b1 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -89490,8 +89490,6 @@ self: {
-        ];
-        description = "A flexible Haskell source code pretty printer";
-        license = stdenv.lib.licenses.bsd3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "flow" = callPackage
-@@ -169912,8 +169910,6 @@ self: {
-        testHaskellDepends = [ base hlint tasty tasty-hspec ];
-        description = "A monad transformer for weighted graph searches";
-        license = stdenv.lib.licenses.bsd3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "monad-exception" = callPackage
-@@ -185372,6 +185368,34 @@ self: {
-        broken = true;
-      }) {};
- 
-+  "ormolu_0_0_5_0" = callPackage
-+    ({ mkDerivation, base, bytestring, containers, dlist, exceptions
-+     , filepath, ghc-lib-parser, gitrev, hspec, hspec-discover, mtl
-+     , optparse-applicative, path, path-io, syb, text
-+     }:
-+     mkDerivation {
-+       pname = "ormolu";
-+       version = "0.0.5.0";
-+       sha256 = "1sf22silpj89sldd7wanlr34nsv77bq0cf4i0q1x2r20pz7s4w4m";
-+       isLibrary = true;
-+       isExecutable = true;
-+       enableSeparateDataOutput = true;
-+       libraryHaskellDepends = [
-+         base bytestring containers dlist exceptions ghc-lib-parser mtl syb
-+         text
-+       ];
-+       executableHaskellDepends = [
-+         base ghc-lib-parser gitrev optparse-applicative text
-+       ];
-+       testHaskellDepends = [
-+         base containers filepath hspec path path-io text
-+       ];
-+       testToolDepends = [ hspec-discover ];
-+       description = "A formatter for Haskell source code";
-+       license = stdenv.lib.licenses.bsd3;
-+       hydraPlatforms = stdenv.lib.platforms.none;
-+     }) {};
-+
-   "ormolu" = callPackage
-     ({ mkDerivation, base, bytestring, containers, dlist, exceptions
-      , filepath, ghc-lib-parser, gitrev, hspec, hspec-discover, mtl
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-index 9a2ff6f4a2ad..9b9b61e6c097 100644
---- a/pkgs/development/haskell-modules/non-hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
-@@ -16,4 +16,9 @@ self: super: {
-   # spago is not released to Hackage.
-   # https://github.com/spacchetti/spago/issues/512
-   spago = self.callPackage ../tools/purescript/spago/spago.nix { };
-+
-+  # HLS and its fork of ghcide that it uses
-+  # both are auto-generated by pkgs/development/tools/haskell/haskell-language-server/update.sh
-+  haskell-language-server = self.callPackage ../tools/haskell/haskell-language-server { };
-+  hls-ghcide = self.callPackage ../tools/haskell/haskell-language-server/hls-ghcide.nix { };
- }
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/default.nix b/pkgs/development/tools/haskell/haskell-language-server/default.nix
-new file mode 100644
-index 000000000000..171e87530d2a
---- /dev/null
-+++ b/pkgs/development/tools/haskell/haskell-language-server/default.nix
-@@ -0,0 +1,49 @@
-+{ mkDerivation, aeson, async, base, base16-bytestring, binary
-+, blaze-markup, brittany, bytestring, Cabal, cabal-helper
-+, containers, cryptohash-sha1, data-default, deepseq, Diff
-+, directory, extra, fetchgit, filepath, floskell, ghc, ghc-check
-+, ghc-paths, ghcide, gitrev, hashable, haskell-lsp
-+, haskell-lsp-types, hie-bios, hslogger, hspec, hspec-core
-+, hspec-expectations, lens, lsp-test, optparse-applicative
-+, optparse-simple, ormolu, process, regex-tdfa, safe-exceptions
-+, shake, stdenv, stm, stylish-haskell, tasty, tasty-ant-xml
-+, tasty-expected-failure, tasty-golden, tasty-hunit, tasty-rerun
-+, text, time, transformers, unix, unordered-containers, yaml
-+}:
-+mkDerivation {
-+  pname = "haskell-language-server";
-+  version = "0.1.0.0";
-+  src = fetchgit {
-+    url = "https://github.com/haskell/haskell-language-server.git";
-+    sha256 = "092i32kc9dakl6cg1dpckrb87g4k8s4w1nvrs5x85n9ncgkpqk25";
-+    rev = "2a192db290bfe8640dafb6c1d650a0815e70d966";
-+    fetchSubmodules = true;
-+  };
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    aeson base binary brittany bytestring Cabal cabal-helper containers
-+    data-default deepseq Diff directory extra filepath floskell ghc
-+    ghcide gitrev hashable haskell-lsp hie-bios hslogger lens
-+    optparse-simple ormolu process regex-tdfa shake stylish-haskell
-+    text transformers unix unordered-containers
-+  ];
-+  executableHaskellDepends = [
-+    aeson async base base16-bytestring binary bytestring containers
-+    cryptohash-sha1 data-default deepseq directory extra filepath ghc
-+    ghc-check ghc-paths ghcide gitrev hashable haskell-lsp hie-bios
-+    hslogger optparse-applicative process safe-exceptions shake text
-+    time unordered-containers
-+  ];
-+  testHaskellDepends = [
-+    aeson base blaze-markup bytestring containers data-default
-+    directory filepath haskell-lsp haskell-lsp-types hie-bios hslogger
-+    hspec hspec-core hspec-expectations lens lsp-test stm tasty
-+    tasty-ant-xml tasty-expected-failure tasty-golden tasty-hunit
-+    tasty-rerun text unordered-containers yaml
-+  ];
-+  testToolDepends = [ ghcide ];
-+  homepage = "https://github.com/haskell/haskell-language-server#readme";
-+  description = "LSP server for GHC";
-+  license = stdenv.lib.licenses.asl20;
-+}
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
-new file mode 100644
-index 000000000000..8c68c8872951
---- /dev/null
-+++ b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
-@@ -0,0 +1,58 @@
-+{ mkDerivation, aeson, array, async, base, base16-bytestring
-+, binary, bytestring, Chart, Chart-diagrams, containers
-+, cryptohash-sha1, data-default, deepseq, diagrams, diagrams-svg
-+, directory, extra, fetchgit, filepath, fuzzy, ghc, ghc-boot
-+, ghc-boot-th, ghc-check, ghc-paths, ghc-typelits-knownnat, gitrev
-+, haddock-library, hashable, haskell-lsp, haskell-lsp-types
-+, hie-bios, hslogger, lens, lsp-test, mtl, network-uri
-+, opentelemetry, optparse-applicative, parser-combinators
-+, prettyprinter, prettyprinter-ansi-terminal, process, QuickCheck
-+, quickcheck-instances, regex-tdfa, rope-utf16-splay
-+, safe-exceptions, shake, sorted-list, stdenv, stm, syb, tasty
-+, tasty-expected-failure, tasty-hunit, tasty-quickcheck
-+, tasty-rerun, text, time, transformers, unix, unordered-containers
-+, utf8-string, yaml
-+}:
-+mkDerivation {
-+  pname = "ghcide";
-+  version = "0.2.0";
-+  src = fetchgit {
-+    url = "https://github.com/wz1000/ghcide";
-+    sha256 = "0rifbrfvbgv7szgwc5apzb0i5fbkr2spzqvwg5kzng5b4zrf9a9d";
-+    rev = "cc09b6d4cf03efa645c682347c62850c2291be25";
-+    fetchSubmodules = true;
-+  };
-+  isLibrary = true;
-+  isExecutable = true;
-+  libraryHaskellDepends = [
-+    aeson array async base binary bytestring containers data-default
-+    deepseq directory extra filepath fuzzy ghc ghc-boot ghc-boot-th
-+    haddock-library hashable haskell-lsp haskell-lsp-types hslogger mtl
-+    network-uri opentelemetry prettyprinter prettyprinter-ansi-terminal
-+    regex-tdfa rope-utf16-splay safe-exceptions shake sorted-list stm
-+    syb text time transformers unix unordered-containers utf8-string
-+  ];
-+  executableHaskellDepends = [
-+    aeson async base base16-bytestring binary bytestring containers
-+    cryptohash-sha1 data-default deepseq directory extra filepath ghc
-+    ghc-check ghc-paths gitrev hashable haskell-lsp haskell-lsp-types
-+    hie-bios hslogger optparse-applicative safe-exceptions shake text
-+    time unordered-containers
-+  ];
-+  testHaskellDepends = [
-+    aeson base bytestring containers directory extra filepath ghc
-+    ghc-typelits-knownnat haddock-library haskell-lsp haskell-lsp-types
-+    lens lsp-test network-uri optparse-applicative parser-combinators
-+    process QuickCheck quickcheck-instances rope-utf16-splay
-+    safe-exceptions shake tasty tasty-expected-failure tasty-hunit
-+    tasty-quickcheck tasty-rerun text
-+  ];
-+  benchmarkHaskellDepends = [
-+    aeson base bytestring Chart Chart-diagrams containers diagrams
-+    diagrams-svg directory extra filepath lsp-test optparse-applicative
-+    parser-combinators process safe-exceptions shake text yaml
-+  ];
-+  homepage = "https://github.com/digital-asset/ghcide#readme";
-+  description = "The core of an IDE";
-+  license = stdenv.lib.licenses.asl20;
-+}
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-new file mode 100755
-index 000000000000..de1d62d7ed7c
---- /dev/null
-+++ b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-@@ -0,0 +1,56 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p cabal2nix jq curl
-+#
-+# This script will update the haskell-language-server derivation to the latest version using
-+# cabal2nix.
-+#
-+# Note that you should always try building haskell-language-server after updating it here, since
-+# some of the overrides in pkgs/development/haskell/configuration-nix.nix may
-+# need to be updated/changed.
-+
-+set -eo pipefail
-+
-+# This is the directory of this update.sh script.
-+script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-+
-+# ===========================
-+# ghcide fork on https://github.com/wz1000/ghcide
-+# ===========================
-+
-+# ghcide derivation created with cabal2nix.
-+ghcide_derivation_file="${script_dir}/hls-ghcide.nix"
-+
-+# This is the current revision of hls in Nixpkgs.
-+ghcide_old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$ghcide_derivation_file")"
-+
-+# This is the revision of ghcide used by hls on GitHub.
-+ghcide_new_version=$(curl --silent "https://api.github.com/repos/haskell/haskell-language-server/contents/ghcide" | jq '.sha' --raw-output)
-+
-+echo "Updating haskell-language-server from old version $ghcide_old_version to new version $ghcide_new_version."
-+echo "Running cabal2nix and outputting to ${ghcide_derivation_file}..."
-+
-+cabal2nix --revision "$ghcide_new_version" "https://github.com/wz1000/ghcide" > "$ghcide_derivation_file"
-+
-+
-+# ===========================
-+# HLS
-+# ===========================
-+
-+# hls derivation created with cabal2nix.
-+hls_derivation_file="${script_dir}/default.nix"
-+
-+# This is the current revision of hls in Nixpkgs.
-+hls_old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$hls_derivation_file")"
-+
-+# This is the latest release version of hls on GitHub.
-+hls_new_version=$(curl --silent "https://api.github.com/repos/haskell/haskell-language-server/commits/master" | jq '.sha' --raw-output)
-+
-+echo "Updating haskell-language-server from old version $hls_old_version to new version $hls_new_version."
-+echo "Running cabal2nix and outputting to ${hls_derivation_file}..."
-+
-+cabal2nix --revision "$hls_new_version" "https://github.com/haskell/haskell-language-server.git" > "$hls_derivation_file"
-+
-+# TODO: This should ideally also automatically update the docsSearchVersion
-+# from pkgs/development/haskell/configuration-nix.nix.
-+
-+echo "Finished."
-\ No newline at end of file
+@@ -74,7 +74,7 @@ default-package-overrides:
+   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+   # not yet available in Nixpkgs
+   - gi-gdkx11 < 4
+-  # LTS Haskell 16.2
++  # LTS Haskell 16.3
+   - abstract-deque ==0.3
+   - abstract-par ==0.3.3
+   - AC-Angle ==1.0
+@@ -281,7 +281,7 @@ default-package-overrides:
+   - base32-lens ==0.1.0.0
+   - base32string ==0.9.1
+   - base58string ==0.10.0
+-  - base64 ==0.4.2
++  - base64 ==0.4.2.1
+   - base64-bytestring ==1.0.0.3
+   - base64-bytestring-type ==1.0.1
+   - base64-lens ==0.3.0
+@@ -387,7 +387,7 @@ default-package-overrides:
+   - cabal-appimage ==0.3.0.0
+   - cabal-debian ==5.0.2
+   - cabal-doctest ==1.0.8
+-  - cabal-rpm ==2.0.5.1
++  - cabal-rpm ==2.0.6
+   - cache ==0.1.3.0
+   - cacophony ==0.10.1
+   - calendar-recycling ==0.0.0.1
+@@ -423,7 +423,7 @@ default-package-overrides:
+   - Chart ==1.9.3
+   - Chart-diagrams ==1.9.3
+   - chaselev-deque ==0.5.0.5
+-  - ChasingBottoms ==1.3.1.8
++  - ChasingBottoms ==1.3.1.9
+   - cheapskate ==0.1.1.2
+   - cheapskate-highlight ==0.1.0.0
+   - cheapskate-lucid ==0.1.0.0
+@@ -449,7 +449,7 @@ default-package-overrides:
+   - classy-prelude-yesod ==1.5.0
+   - clay ==0.13.3
+   - clientsession ==0.9.1.2
+-  - climb ==0.3.1
++  - climb ==0.3.3
+   - Clipboard ==2.3.2.0
+   - clock ==0.8
+   - clock-extras ==0.1.0.2
+@@ -612,7 +612,7 @@ default-package-overrides:
+   - dataurl ==0.1.0.0
+   - DAV ==1.3.4
+   - DBFunctor ==0.1.1.1
+-  - dbus ==1.2.15.1
++  - dbus ==1.2.16
+   - dbus-hslogger ==0.1.0.1
+   - debian ==4.0.2
+   - debian-build ==0.10.2.0
+@@ -623,7 +623,7 @@ default-package-overrides:
+   - deepseq-generics ==0.2.0.0
+   - deepseq-instances ==0.1.0.1
+   - deferred-folds ==0.9.10.1
+-  - dejafu ==2.3.0.0
++  - dejafu ==2.3.0.1
+   - dense-linear-algebra ==0.1.0.0
+   - depq ==0.4.1.0
+   - deque ==0.4.3
+@@ -679,7 +679,7 @@ default-package-overrides:
+   - double-conversion ==2.0.2.0
+   - download ==0.3.2.7
+   - drinkery ==0.4
+-  - dsp ==0.2.5
++  - dsp ==0.2.5.1
+   - dual ==0.1.1.1
+   - dual-tree ==0.2.2.1
+   - dublincore-xml-conduit ==0.1.0.2
+@@ -735,7 +735,7 @@ default-package-overrides:
+   - errors ==2.3.0
+   - errors-ext ==0.4.2
+   - ersatz ==0.4.8
+-  - esqueleto ==3.3.3.0
++  - esqueleto ==3.3.3.2
+   - essence-of-live-coding ==0.1.0.3
+   - essence-of-live-coding-gloss ==0.1.0.3
+   - essence-of-live-coding-pulse ==0.1.0.3
+@@ -817,7 +817,7 @@ default-package-overrides:
+   - focuslist ==0.1.0.2
+   - foldable1 ==0.1.0.0
+   - fold-debounce ==0.2.0.9
+-  - fold-debounce-conduit ==0.2.0.4
++  - fold-debounce-conduit ==0.2.0.5
+   - foldl ==1.4.6
+   - folds ==0.7.5
+   - follow-file ==0.0.3
+@@ -916,7 +916,7 @@ default-package-overrides:
+   - ghc-typelits-extra ==0.4
+   - ghc-typelits-knownnat ==0.7.2
+   - ghc-typelits-natnormalise ==0.7.2
+-  - ghc-typelits-presburger ==0.3.0.0
++  - ghc-typelits-presburger ==0.3.0.1
+   - ghost-buster ==0.1.1.0
+   - gi-atk ==2.0.21
+   - gi-cairo ==1.0.23
+@@ -962,9 +962,9 @@ default-package-overrides:
+   - graphviz ==2999.20.0.4
+   - graph-wrapper ==0.2.6.0
+   - gravatar ==0.8.0
+-  - greskell ==1.1.0.2
+-  - greskell-core ==0.1.3.4
+-  - greskell-websocket ==0.1.2.3
++  - greskell ==1.1.0.3
++  - greskell-core ==0.1.3.5
++  - greskell-websocket ==0.1.2.4
+   - groom ==0.1.2.1
+   - group-by-date ==0.1.0.3
+   - groups ==0.4.1.0
+@@ -1025,7 +1025,7 @@ default-package-overrides:
+   - hebrew-time ==0.1.2
+   - hedgehog ==1.0.2
+   - hedgehog-corpus ==0.2.0
+-  - hedgehog-fakedata ==0.0.1.2
++  - hedgehog-fakedata ==0.0.1.3
+   - hedgehog-fn ==1.0
+   - hedgehog-quickcheck ==0.1.1
+   - hedis ==0.12.13
+@@ -1039,7 +1039,7 @@ default-package-overrides:
+   - hformat ==0.3.3.1
+   - hfsevents ==0.1.6
+   - hidapi ==0.1.5
+-  - hie-bios ==0.5.0
++  - hie-bios ==0.5.1
+   - hi-file-parser ==0.1.0.0
+   - higher-leveldb ==0.5.0.2
+   - highlighting-kate ==0.6.4
+@@ -1110,7 +1110,7 @@ default-package-overrides:
+   - hspec-leancheck ==0.0.4
+   - hspec-megaparsec ==2.1.0
+   - hspec-meta ==2.6.0
+-  - hspec-need-env ==0.1.0.4
++  - hspec-need-env ==0.1.0.5
+   - hspec-parsec ==0
+   - hspec-smallcheck ==0.5.2
+   - hspec-tables ==0.0.1
+@@ -1241,7 +1241,7 @@ default-package-overrides:
+   - io-streams-haproxy ==1.0.1.0
+   - ip6addr ==1.0.1
+   - iproute ==1.7.9
+-  - IPv6Addr ==1.1.4
++  - IPv6Addr ==1.1.5
+   - ipynb ==0.1.0.1
+   - ipython-kernel ==0.10.2.0
+   - irc ==0.6.1.0
+@@ -1344,7 +1344,7 @@ default-package-overrides:
+   - lifted-base ==0.2.3.12
+   - lift-generics ==0.1.3
+   - line ==4.0.1
+-  - linear ==1.21
++  - linear ==1.21.1
+   - linenoise ==0.3.2
+   - linux-file-extents ==0.2.0.0
+   - linux-namespaces ==0.1.3.0
+@@ -1390,9 +1390,9 @@ default-package-overrides:
+   - markdown ==0.1.17.4
+   - markdown-unlit ==0.5.0
+   - markov-chain ==0.0.3.4
+-  - massiv ==0.5.2.0
++  - massiv ==0.5.3.1
+   - massiv-io ==0.2.1.0
+-  - massiv-test ==0.1.3
++  - massiv-test ==0.1.3.1
+   - mathexpr ==0.3.0.0
+   - math-extras ==0.1.1.0
+   - math-functions ==0.3.4.0
+@@ -1440,7 +1440,7 @@ default-package-overrides:
+   - minimorph ==0.2.2.0
+   - minio-hs ==1.5.2
+   - miniutter ==0.5.1.0
+-  - min-max-pqueue ==0.1.0.1
++  - min-max-pqueue ==0.1.0.2
+   - mintty ==0.1.2
+   - miso ==1.6.0.0
+   - missing-foreign ==0.1.1
+@@ -1478,7 +1478,7 @@ default-package-overrides:
+   - monad-peel ==0.2.1.2
+   - monad-products ==4.0.1
+   - MonadPrompt ==1.0.0.5
+-  - MonadRandom ==0.5.1.2
++  - MonadRandom ==0.5.2
+   - monad-resumption ==0.1.4.0
+   - monad-skeleton ==0.1.5
+   - monad-st ==0.2.4.1
+@@ -1570,7 +1570,7 @@ default-package-overrides:
+   - nsis ==0.3.3
+   - numbers ==3000.2.0.2
+   - numeric-extras ==0.1
+-  - numeric-prelude ==0.4.3.1
++  - numeric-prelude ==0.4.3.2
+   - numhask ==0.4.0
+   - NumInstances ==1.4
+   - numtype-dk ==0.5.0.2
+@@ -1616,14 +1616,14 @@ default-package-overrides:
+   - optparse-simple ==0.1.1.2
+   - optparse-text ==0.1.1.0
+   - ordered-containers ==0.2.2
+-  - ormolu ==0.1.0.0
++  - ormolu ==0.1.2.0
+   - overhang ==1.0.0
+   - packcheck ==0.5.1
+   - pager ==0.1.1.0
+   - pagination ==0.2.1
+   - pagure-cli ==0.2
+   - pandoc ==2.9.2.1
+-  - pandoc-citeproc ==0.17
++  - pandoc-citeproc ==0.17.0.1
+   - pandoc-csv2table ==1.0.8
+   - pandoc-plot ==0.6.1.0
+   - pandoc-pyplot ==2.3.0.1
+@@ -1651,7 +1651,7 @@ default-package-overrides:
+   - path-io ==1.6.0
+   - path-pieces ==0.2.1
+   - path-text-utf8 ==0.0.1.6
+-  - pathtype ==0.8.1
++  - pathtype ==0.8.1.1
+   - pathwalk ==0.3.1.2
+   - pattern-arrows ==0.0.2
+   - pcg-random ==0.1.3.6
+@@ -1780,7 +1780,7 @@ default-package-overrides:
+   - pureMD5 ==2.1.3
+   - purescript-bridge ==0.14.0.0
+   - pushbullet-types ==0.4.1.0
+-  - pusher-http-haskell ==1.5.1.13
++  - pusher-http-haskell ==1.5.1.14
+   - pvar ==0.2.0.0
+   - PyF ==0.9.0.1
+   - qchas ==1.1.0.1
+@@ -1799,7 +1799,7 @@ default-package-overrides:
+   - quickcheck-simple ==0.1.1.1
+   - quickcheck-special ==0.1.0.6
+   - quickcheck-text ==0.1.2.1
+-  - quickcheck-transformer ==0.3.1
++  - quickcheck-transformer ==0.3.1.1
+   - quickcheck-unicode ==1.0.1.0
+   - quiet ==0.2
+   - radius ==0.6.1.0
+@@ -1876,7 +1876,7 @@ default-package-overrides:
+   - rerebase ==1.6.1
+   - resolv ==0.1.2.0
+   - resource-pool ==0.2.3.2
+-  - resourcet ==1.2.4.1
++  - resourcet ==1.2.4.2
+   - result ==0.2.6.0
+   - rethinkdb-client-driver ==0.0.25
+   - retry ==0.8.1.2
+@@ -1922,7 +1922,7 @@ default-package-overrides:
+   - scalpel-core ==0.6.2
+   - scanf ==0.1.0.0
+   - scanner ==0.3.1
+-  - scheduler ==1.4.2.2
++  - scheduler ==1.4.2.3
+   - scientific ==0.3.6.2
+   - scotty ==0.11.6
+   - scrypt ==0.5.0
+@@ -2024,7 +2024,7 @@ default-package-overrides:
+   - singleton-bool ==0.1.5
+   - singleton-nats ==0.4.5
+   - singletons ==2.6
+-  - singletons-presburger ==0.3.0.0
++  - singletons-presburger ==0.3.0.1
+   - siphash ==1.0.3
+   - sitemap-gen ==0.1.0.0
+   - size-based ==0.1.2.0
+@@ -2074,7 +2074,7 @@ default-package-overrides:
+   - squeather ==0.4.0.0
+   - srcloc ==0.5.1.2
+   - stache ==2.1.1
+-  - stackcollapse-ghc ==0.0.1
++  - stackcollapse-ghc ==0.0.1.1
+   - stack-templatizer ==0.1.0.2
+   - starter ==0.3.0
+   - stateref ==0.3
+@@ -2094,7 +2094,7 @@ default-package-overrides:
+   - storable-complex ==0.2.3.0
+   - storable-record ==0.0.5
+   - storable-tuple ==0.0.3.3
+-  - storablevector ==0.2.13
++  - storablevector ==0.2.13.1
+   - stratosphere ==0.53.0
+   - streaming ==0.2.3.0
+   - streaming-bytestring ==0.1.6
+@@ -2134,7 +2134,7 @@ default-package-overrides:
+   - svg-tree ==0.6.2.4
+   - swagger ==0.3.0
+   - swagger2 ==2.5
+-  - swish ==0.10.0.3
++  - swish ==0.10.0.4
+   - syb ==0.7.1
+   - symbol ==0.2.4
+   - symengine ==0.1.2.0
+@@ -2160,7 +2160,7 @@ default-package-overrides:
+   - tardis ==0.4.1.0
+   - tasty ==1.2.3
+   - tasty-ant-xml ==1.1.6
+-  - tasty-dejafu ==2.0.0.4
++  - tasty-dejafu ==2.0.0.5
+   - tasty-discover ==4.2.1
+   - tasty-expected-failure ==0.11.1.2
+   - tasty-golden ==2.3.3.2
+@@ -2421,7 +2421,7 @@ default-package-overrides:
+   - wai-session ==0.3.3
+   - wai-slack-middleware ==0.2.0
+   - wai-websockets ==3.0.1.2
+-  - warp ==3.3.12
++  - warp ==3.3.13
+   - warp-tls ==3.2.12
+   - warp-tls-uid ==0.2.0.6
+   - wave ==0.2.0
+@@ -2436,8 +2436,8 @@ default-package-overrides:
+   - weigh ==0.0.16
+   - wide-word ==0.1.1.1
+   - wikicfp-scraper ==0.1.0.11
+-  - wild-bind ==0.1.2.5
+-  - wild-bind-x11 ==0.2.0.9
++  - wild-bind ==0.1.2.6
++  - wild-bind-x11 ==0.2.0.10
+   - Win32 ==2.6.1.0
+   - Win32-notify ==0.3.0.3
+   - windns ==0.1.0.1
+@@ -2454,7 +2454,7 @@ default-package-overrides:
+   - word8 ==0.1.3
+   - word-trie ==0.3.0
+   - word-wrap ==0.4.1
+-  - world-peace ==1.0.1.0
++  - world-peace ==1.0.2.0
+   - wrap ==0.0.0
+   - wreq ==0.5.3.2
+   - writer-cps-exceptions ==0.1.0.1
+@@ -2499,7 +2499,7 @@ default-package-overrides:
+   - xxhash-ffi ==0.2.0.0
+   - yaml ==0.11.4.0
+   - yamlparse-applicative ==0.1.0.1
+-  - yesod ==1.6.0.1
++  - yesod ==1.6.0.2
+   - yesod-auth ==1.6.10
+   - yesod-auth-fb ==1.10.1
+   - yesod-auth-hashdb ==1.7.1.2
+@@ -2514,7 +2514,7 @@ default-package-overrides:
+   - yesod-recaptcha2 ==1.0.0
+   - yesod-sitemap ==1.6.0
+   - yesod-static ==1.6.0.1
+-  - yesod-test ==1.6.9.1
++  - yesod-test ==1.6.10
+   - yesod-websockets ==0.3.0.2
+   - yes-precure5-command ==5.5.3
+   - yi-rope ==0.11
