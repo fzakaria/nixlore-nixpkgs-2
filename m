@@ -1,54 +1,43 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/71] haskellPackages: remove obsolete overrides
-Date: Mon, 29 Jun 2020 11:44:16 +0000
-Message-ID: <91759.patch.34f104c13964@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/71] haskellPackages: remove obsolete overrides
+Date: Mon, 29 Jun 2020 11:44:17 +0000
+Message-ID: <91759.patch.ae282943758c@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/34f104c1396485e3b4dab872525b7bdafac62851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/ae282943758cabec97101452f028727c4bb1c5cb
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zeromq4-haskell: -dontCheck
-bytestring-progress: -dontHaddock
-simple-sendfile: -dontCheck
+getopt-generics: -dontCheck
+Hclip: -dontCheck
+lucid: -dontCheck
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce616d46a757..8e43b8c54bd8 100644
+index ce616d46a757..886f1feb9340 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -62,10 +62,6 @@ self: super: {
-   mysql-simple = dontCheck super.mysql-simple;
-   mysql-haskell = dontCheck super.mysql-haskell;
- 
--  # Tests failing, fixed once 0.8.0 is in stackage
--  # https://gitlab.com/twittner/zeromq-haskell/issues/63
--  zeromq4-haskell = dontCheck super.zeromq4-haskell;
--
-   # The Hackage tarball is purposefully broken, because it's not intended to be, like, useful.
-   # https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
-   git-annex = (overrideSrc super.git-annex {
-@@ -121,7 +117,6 @@ self: super: {
-   });
- 
-   # The Haddock phase fails for one reason or another.
--  bytestring-progress = dontHaddock super.bytestring-progress;
-   deepseq-magic = dontHaddock super.deepseq-magic;
-   feldspar-signal = dontHaddock super.feldspar-signal; # https://github.com/markus-git/feldspar-signal/issues/1
-   hoodle-core = dontHaddock super.hoodle-core;
-@@ -175,9 +170,6 @@ self: super: {
-   # Test suite depends on source code being available
-   simple-affine-space = dontCheck super.simple-affine-space;
- 
--  # https://github.com/kazu-yamamoto/simple-sendfile/issues/17
--  simple-sendfile = dontCheck super.simple-sendfile;
--
-   # Fails no apparent reason. Upstream has been notified by e-mail.
-   assertions = dontCheck super.assertions;
- 
+@@ -185,9 +185,7 @@ self: super: {
+   cmaes = dontCheck super.cmaes;                        # http://hydra.cryp.to/build/498725/log/raw
+   dbmigrations = dontCheck super.dbmigrations;
+   filestore = dontCheck super.filestore;
+-  getopt-generics = dontCheck super.getopt-generics;
+   graceful = dontCheck super.graceful;
+-  Hclip = dontCheck super.Hclip;
+   HList = dontCheck super.HList;
+   ide-backend = dontCheck super.ide-backend;
+   marquise = dontCheck super.marquise;                  # https://github.com/anchor/marquise/issues/69
+@@ -315,7 +313,6 @@ self: super: {
+   language-slice = dontCheck super.language-slice;
+   ldap-client = dontCheck super.ldap-client;
+   lensref = dontCheck super.lensref;
+-  lucid = dontCheck super.lucid; #https://github.com/chrisdone/lucid/issues/25
+   lvmrun = disableHardening (dontCheck super.lvmrun) ["format"];
+   matplotlib = dontCheck super.matplotlib;
+   memcache = dontCheck super.memcache;
