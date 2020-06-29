@@ -1,41 +1,31 @@
-From: "Daniel Gorin" <jcpetruzza@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kakoune: Fix :doc when using plugins
-Date: Mon, 29 Jun 2020 21:55:26 +0000
-Message-ID: <91792.patch.464804b43f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <91792@nixpkgs.nixlore.dev>
-References: <91792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
+Date: Mon, 29 Jun 2020 22:00:51 +0000
+Message-ID: <91793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91792/commits/464804b43f6e414d4a6eadcf220a43040640cc34
-X-GitHub-Login: jcpetruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, kakoune takes the documentation shown for `:doc` from
-`$KAKOUNE_RUNTIME/share/kak/doc`. Unfortunately, it seems
-that it will ignore files that are symlinks. This is arguably
-a bug in kakoune, we workaround it for now by copying the
-content of the docfiles.
----
- pkgs/applications/editors/kakoune/wrapper.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/kakoune/wrapper.nix b/pkgs/applications/editors/kakoune/wrapper.nix
-index 6d6e23f1dac9..7ac56d9cb1e0 100644
---- a/pkgs/applications/editors/kakoune/wrapper.nix
-+++ b/pkgs/applications/editors/kakoune/wrapper.nix
-@@ -18,6 +18,13 @@ in
-       # unless explicitly overriden with KAKOUNE_RUNTIME
-       rm "$out/bin/kak"
-       makeWrapper "${kakoune}/bin/kak" "$out/bin/kak" --set KAKOUNE_RUNTIME "$out/share/kak"
-+
-+      # currently kakoune ignores doc files if they are symlinks, so workaround by
-+      # copying doc files over, so they become regular files...
-+      mkdir "$out/DELETE_ME"
-+      mv "$out/share/kak/doc" "$out/DELETE_ME"
-+      cp -r --dereference "$out/DELETE_ME/doc" "$out/share/kak"
-+      rm -Rf "$out/DELETE_ME"
-     '';
- 
-     meta = kakoune.meta // { priority = (kakoune.meta.priority or 0) - 1; };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91793
+base-commit: 5168c4de2d6574d5f6a71bab9450bce2037dacff
