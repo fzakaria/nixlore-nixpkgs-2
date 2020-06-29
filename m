@@ -1,19 +1,15 @@
-From: "jahkeup" <jahkeup@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia fails to build on unstable
-Date: Mon, 29 Jun 2020 16:56:27 +0000
-Message-ID: <90459.c651242026@nixpkgs.nixlore.dev>
-In-Reply-To: <90459@nixpkgs.nixlore.dev>
-References: <90459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.8-9300-341fdf7eb -> 0.0.10-10310-7df825855
+Date: Mon, 29 Jun 2020 19:45:31 +0000
+Message-ID: <90130.c651321891@nixpkgs.nixlore.dev>
+In-Reply-To: <90130@nixpkgs.nixlore.dev>
+References: <90130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90459#issuecomment-651242026
-X-GitHub-Login: jahkeup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90130#issuecomment-651321891
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the backport for 20.03 looks merged but updating nix-channel was not enough for me, I might have missed something...
-
-The latest commit for `nixos-20.03` looks like its older than the backport's, I suspect we're waiting on builds and a merge to the release branch. You can see the merged commits on the branch here:
-
-https://github.com/NixOS/nixpkgs-channels/commits/nixos-20.03
+Mark as draft until we have https://github.com/NixOS/nixpkgs/pull/84232
