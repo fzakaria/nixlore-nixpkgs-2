@@ -1,47 +1,55 @@
 From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/71] haskellPackages: remove obsolete overrides
-Date: Mon, 29 Jun 2020 11:44:10 +0000
-Message-ID: <91759.patch.6518e3325781@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/71] haskellPackages: remove obsolete overrides
+Date: Mon, 29 Jun 2020 11:44:11 +0000
+Message-ID: <91759.patch.a39c1c6ac34f@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/6518e3325781b6d79829801fba35f88a6d9f6be4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/a39c1c6ac34fdef721b648594d10f92b9c7a408a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-serversession: -dontCheck
-mockery: -dontCheck
-lzma-conduit: -dontCheck
+sets: -dontCheck
+singletons: -dontCheck
+math-functions: -dontCheck
 ---
  .../development/haskell-modules/configuration-common.nix | 9 ---------
  1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bf1bfc8327d5..01d97a761ab8 100644
+index bf1bfc8327d5..b40916520041 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -533,21 +533,12 @@ self: super: {
-   inline-c-win32 = dontDistribute super.inline-c-win32;
-   Southpaw = dontDistribute super.Southpaw;
+@@ -578,9 +578,6 @@ self: super: {
+     sha256 = "13g462qmj8c7if797gnyvf8h0cddmm3xy0pjldw48w8f8sr4qsj0";
+   });
  
--  # https://github.com/yesodweb/serversession/issues/1
--  serversession = dontCheck super.serversession;
+-  # https://github.com/athanclark/sets/issues/2
+-  sets = dontCheck super.sets;
 -
-   # Hydra no longer allows building texlive packages.
-   lhs2tex = dontDistribute super.lhs2tex;
+   # Install icons, metadata and cli program.
+   bustle = overrideCabal super.bustle (drv: {
+     buildDepends = [ pkgs.libpcap ];
+@@ -664,9 +661,6 @@ self: super: {
+   # https://github.com/pxqr/base32-bytestring/issues/4
+   base32-bytestring = dontCheck super.base32-bytestring;
  
-   # https://ghc.haskell.org/trac/ghc/ticket/9825
-   vimus = overrideCabal super.vimus (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; });
- 
--  # https://github.com/hspec/mockery/issues/6
--  mockery = overrideCabal super.mockery (drv: { preCheck = "export TRAVIS=true"; });
+-  # https://github.com/goldfirere/singletons/issues/122
+-  singletons = dontCheck super.singletons;
 -
--  # https://github.com/alphaHeavy/lzma-conduit/issues/5
--  lzma-conduit = dontCheck super.lzma-conduit;
--
-   # https://github.com/kazu-yamamoto/logger/issues/42
-   logger = dontCheck super.logger;
+   # Djinn's last release was 2014, incompatible with Semigroup-Monoid Proposal
+   # https://github.com/augustss/djinn/pull/8
+   djinn = appendPatch super.djinn (pkgs.fetchpatch {
+@@ -691,9 +685,6 @@ self: super: {
+   # The standard libraries are compiled separately.
+   idris = generateOptparseApplicativeCompletion "idris" (dontCheck super.idris);
  
+-  # https://github.com/bos/math-functions/issues/25
+-  math-functions = dontCheck super.math-functions;
+-
+   # build servant docs from the repository
+   servant =
+     let
