@@ -1,15 +1,26 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jahkeup" <jahkeup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] processing: 3.5.3 -> 3.5.4
-Date: Mon, 29 Jun 2020 15:17:01 +0000
-Message-ID: <91398.merged.1593443821@nixpkgs.nixlore.dev>
-In-Reply-To: <91398@nixpkgs.nixlore.dev>
-References: <91398@nixpkgs.nixlore.dev>
+Subject: Re: ZFS fails to build with latest kernel
+Date: Mon, 29 Jun 2020 17:26:00 +0000
+Message-ID: <91509.c651256669@nixpkgs.nixlore.dev>
+In-Reply-To: <91509@nixpkgs.nixlore.dev>
+References: <91509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91398
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91509#issuecomment-651256669
+X-GitHub-Login: jahkeup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625f6b22d5d620cd29c209b05e76a053bad528a5.
+At build time, the `./configure` script prints the following which does indicate that this will require an upstream change to resolve:
+
+```
+checking whether make_request_fn() returns blk_qc_t... configure: error: 
+        *** None of the expected "make_request_fn" interfaces were detected.
+        *** This may be because your kernel version is newer than what is
+        *** supported, or you are using a patched custom kernel with
+        *** incompatible modifications.
+        ***
+        *** ZFS Version: zfs-0.8.3-1
+        *** Compatible Kernels: 2.6.32 - 5.6
+```
