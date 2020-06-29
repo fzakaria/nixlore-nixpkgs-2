@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
-Date: Mon, 29 Jun 2020 23:42:50 +0000
-Message-ID: <91793.c651425453@nixpkgs.nixlore.dev>
-In-Reply-To: <91793@nixpkgs.nixlore.dev>
-References: <91793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_testing_bcachefs: 5.3 -> 5.7
+Date: Mon, 29 Jun 2020 23:53:51 +0000
+Message-ID: <91749.c651429052@nixpkgs.nixlore.dev>
+In-Reply-To: <91749@nixpkgs.nixlore.dev>
+References: <91749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793#issuecomment-651425453
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91749#issuecomment-651429052
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this release support the new `openscenegraph` release?
-
-https://github.com/NixOS/nixpkgs/pull/77799
+I think the test may be messed up, as this `BCH_IOCTL_DEV_USAGE ioctl error: Inappropriate ioctl for device` always happens for some reason, it's probably a bcachefs issue not a implement issue on my end
