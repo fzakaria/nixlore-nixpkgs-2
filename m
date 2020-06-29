@@ -1,32 +1,66 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{confuse,mediafile}: init
-Date: Mon, 29 Jun 2020 21:10:22 +0000
-Message-ID: <91789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.confuse: init at 1.4.0
+Date: Mon, 29 Jun 2020 21:10:23 +0000
+Message-ID: <91789.patch.b2d12f3db253@nixpkgs.nixlore.dev>
+In-Reply-To: <91789@nixpkgs.nixlore.dev>
+References: <91789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91789/commits/b2d12f3db253fa75d1466c9e889aaf8d1257fb65
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These will soon be needed for a new release of beets
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91789
-base-commit: 3080f1bd77acdf5d1a9a650809aa37979d219059
+ .../python-modules/confuse/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/confuse/default.nix
+
+diff --git a/pkgs/development/python-modules/confuse/default.nix b/pkgs/development/python-modules/confuse/default.nix
+new file mode 100644
+index 000000000000..8f1c1754056a
+--- /dev/null
++++ b/pkgs/development/python-modules/confuse/default.nix
+@@ -0,0 +1,27 @@
++{ buildPythonPackage
++, enum34
++, fetchPypi
++, isPy27
++, lib
++, pathlib
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "confuse";
++  version = "1.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-kvwEUcbiwnMqw2PQ9Z1+pgir3b7QYt2o6Y6ajJhs5GQ=";
++  };
++
++  propagatedBuildInputs = [ pyyaml ] ++ lib.optionals isPy27 [ enum34 pathlib ] ;
++
++  meta = with lib; {
++    description = "Confuse is a configuration library for Python that uses YAML.";
++    homepage = "https://github.com/beetbox/confuse";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lovesegfault ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05abf503128c..de985d4aa158 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1332,6 +1332,8 @@ in {
+ 
+   confluent-kafka = callPackage ../development/python-modules/confluent-kafka { };
+ 
++  confuse = callPackage ../development/python-modules/confuse { };
++
+   connexion = callPackage ../development/python-modules/connexion { };
+ 
+   consonance = callPackage ../development/python-modules/consonance { };
