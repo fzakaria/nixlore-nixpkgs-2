@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.35.1 -> 2.35.2
-Date: Mon, 29 Jun 2020 17:20:57 +0000
-Message-ID: <91778.c651254185@nixpkgs.nixlore.dev>
-In-Reply-To: <91778@nixpkgs.nixlore.dev>
-References: <91778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws_shell: remove
+Date: Mon, 29 Jun 2020 17:35:53 +0000
+Message-ID: <91764.c651261467@nixpkgs.nixlore.dev>
+In-Reply-To: <91764@nixpkgs.nixlore.dev>
+References: <91764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91778#issuecomment-651254185
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91764#issuecomment-651261467
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI there's another PR updating the package at https://github.com/NixOS/nixpkgs/pull/89043.
+You removed awscli instead of aws_shell
