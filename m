@@ -1,36 +1,35 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.gi-webkit2: Fix build
-Date: Mon, 29 Jun 2020 09:06:32 +0000
-Message-ID: <91755.patch.df73cc363171@nixpkgs.nixlore.dev>
-In-Reply-To: <91755@nixpkgs.nixlore.dev>
-References: <91755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] graphite-web: fix patch
+Date: Mon, 29 Jun 2020 09:48:28 +0000
+Message-ID: <91756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91755/commits/df73cc36317106451d7a90dd5733bb5a1fd52460
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91756
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7ade5ede29d6..ea086bacf78f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1419,4 +1419,13 @@ self: super: {
-   # https://github.com/kowainik/policeman/issues/57
-   policeman = doJailbreak super.policeman;
- 
-+  # 2020-06-29: These three packages have bumped their dependencies for haskell-gi and haskell-gi-base beyond stack-lts.
-+  # Choosing a jailbreak, because a version override would rebuild most of the glibverse and the packages still build with the older version.
-+  gi-javascriptcore =
-+    # Remove these jailbreaks, when assert fails.
-+    assert (pkgs.lib.versionOlder super.haskell-gi-base.version "0.24");
-+    doJailbreak super.gi-javascriptcore;
-+  gi-soup = doJailbreak super.gi-soup;
-+  gi-webkit2 = doJailbreak super.gi-webkit2;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+The update to 1.1.7 reformatted things, so the build broke.
+
+The test has been disabled for a long time: the reason in the comment no longer applies now that graphite things use python3, so it now passes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91756
+base-commit: e0f4ee72bc08beb30b840d662b2ded5a9b0888a3
