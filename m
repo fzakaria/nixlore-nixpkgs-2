@@ -1,40 +1,30 @@
-From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad: 0.10.2 -> 0.10.5
-Date: Mon, 29 Jun 2020 15:28:18 +0000
-Message-ID: <91769.patch.9e30519c58f6@nixpkgs.nixlore.dev>
-In-Reply-To: <91769@nixpkgs.nixlore.dev>
-References: <91769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.i3ipc: 2.1.1 -> 2.2.1
+Date: Mon, 29 Jun 2020 15:28:46 +0000
+Message-ID: <91757.rc447058765@nixpkgs.nixlore.dev>
+In-Reply-To: <91757.patch.2eb7a440d8c8@nixpkgs.nixlore.dev>
+References: <91757@nixpkgs.nixlore.dev> <91757.patch.2eb7a440d8c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91769/commits/9e30519c58f684b444d4cd9f67815f42287f666b
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91757#discussion_r447058765
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner  = "acrisci";
+>      repo   = "i3ipc-python";
+>      rev    = "v${version}";
+> -    sha256 = "10zpbiw1gcndn439g1vxcdkxllwp02qcmaal4w7hi2rzgaw1xkdk";
+> +    sha256 = "13bzs9dcv27czpnnbgz7a037lm8h991c8gk0qzzk5mq5yak24715";
+>    };
+>    propagatedBuildInputs = [ enum-compat xlib ];
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 6afbbf215a3f..1243bf7db49d 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "nomad";
--  version = "0.10.2";
-+  version = "0.10.5";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/hashicorp/nomad";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "1kv67rkqnxiz2dkmc1v1df6qx9j5j4h7cis00v2i15sl824g22jw";
-+    sha256 = "0i9104anf3qaydm1izlwrzvpzizd6p1zy651hsynscnnxa56cmyk";
-   };
- 
-   # ui:
+please remove `enum-compat` since it's no longer required
+```suggestion
+  propagatedBuildInputs = [ xlib ];
+```
