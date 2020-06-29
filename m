@@ -1,19 +1,32 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenpower: 0.1.10 -> 0.1.12
-Date: Mon, 29 Jun 2020 18:44:00 +0000
-Message-ID: <91574.r439407674@nixpkgs.nixlore.dev>
-In-Reply-To: <91574@nixpkgs.nixlore.dev>
-References: <91574@nixpkgs.nixlore.dev>
+Subject: Re: nut: nut-scanner can't find dynamic libraries at runtime
+Date: Mon, 29 Jun 2020 18:46:30 +0000
+Message-ID: <91730.c651294756@nixpkgs.nixlore.dev>
+In-Reply-To: <91730@nixpkgs.nixlore.dev>
+References: <91730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91574#pullrequestreview-439407674
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91730#issuecomment-651294756
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LTDL_LIBRARY_PATH doesn't seem to work either.  The GNU docs state that "If filename is not an absolute path...", and nut-scanner constructs absolute paths based on the prefixes below:
 
-LGTM.
+```
+/* FIXME: would be good to get more from /etc/ld.so.conf[.d] */
+char * search_paths[] = {
+	LIBDIR,
+	"/usr/lib64",
+	"/lib64",
+	"/usr/lib",
+	"/lib",
+	"/usr/local/lib",
+	NULL
+};
 
-Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
+...
+
+snprintf(current_test_path, LARGEBUF, "%s/%s", search_paths[index], dirp->d_name);
+```
