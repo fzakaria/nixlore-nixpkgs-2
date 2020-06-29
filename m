@@ -1,32 +1,40 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] nomad: 0.10.2 -> 0.10.5
-Date: Mon, 29 Jun 2020 15:28:17 +0000
-Message-ID: <91769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad: 0.10.2 -> 0.10.5
+Date: Mon, 29 Jun 2020 15:28:18 +0000
+Message-ID: <91769.patch.9e30519c58f6@nixpkgs.nixlore.dev>
+In-Reply-To: <91769@nixpkgs.nixlore.dev>
+References: <91769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91769/commits/9e30519c58f684b444d4cd9f67815f42287f666b
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest version in series. Fixes #90932?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91769
-base-commit: 17e83aaa58b8f10f6e43f7b4a5dc1ab641771fd1
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index 6afbbf215a3f..1243bf7db49d 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "nomad";
+-  version = "0.10.2";
++  version = "0.10.5";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/nomad";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "1kv67rkqnxiz2dkmc1v1df6qx9j5j4h7cis00v2i15sl824g22jw";
++    sha256 = "0i9104anf3qaydm1izlwrzvpzizd6p1zy651hsynscnnxa56cmyk";
+   };
+ 
+   # ui:
