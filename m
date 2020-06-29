@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio{,-headless}-experimental: 0.18.32 -> 0.18.34, add priegger to maintainers
-Date: Mon, 29 Jun 2020 19:54:53 +0000
-Message-ID: <91763.merged.1593460493@nixpkgs.nixlore.dev>
-In-Reply-To: <91763@nixpkgs.nixlore.dev>
-References: <91763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 9.0.3 -> 10.0.2
+Date: Mon, 29 Jun 2020 19:58:45 +0000
+Message-ID: <91732.c651327703@nixpkgs.nixlore.dev>
+In-Reply-To: <91732@nixpkgs.nixlore.dev>
+References: <91732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91763
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91732#issuecomment-651327703
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e7d03c588299e975a19a5d60b299f3f7ed7eb0f.
+Thanks! Rebased to master in a4f0ed59b137b903b6e4f3e548dcb8eedd2b7c00.
