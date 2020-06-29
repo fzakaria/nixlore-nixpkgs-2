@@ -1,58 +1,99 @@
 From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Bloop: 1.4.1 -> 1.4.3
-Date: Mon, 29 Jun 2020 11:39:22 +0000
-Message-ID: <91758.patch.e58afbcfc9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Bloop: adapt derivation to darwin
+Date: Mon, 29 Jun 2020 11:39:23 +0000
+Message-ID: <91758.patch.a6715ae510b3@nixpkgs.nixlore.dev>
 In-Reply-To: <91758@nixpkgs.nixlore.dev>
 References: <91758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758/commits/e58afbcfc9c5959605601f888c62ca84522b0a18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758/commits/a6715ae510b308320c42e80fb351d0de4a2b34c0
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/bloop/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../tools/build-managers/bloop/default.nix    | 32 +++++++++++--------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-index 8f3450a3b056..f7cb0cd6125f 100644
+index f7cb0cd6125f..dd1342a37de0 100644
 --- a/pkgs/development/tools/build-managers/bloop/default.nix
 +++ b/pkgs/development/tools/build-managers/bloop/default.nix
-@@ -8,16 +8,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bloop";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   bloop-coursier-channel = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-coursier.json";
--    sha256 = "2e6a873183e5e22712913bfdab1331d0a7792167c369fee5be0c83e27572fe12";
-+    sha256 = "0abl91l2sb08pwr98mw910zibzwk6lss9r62h2s3g7qnnxp3z59r";
+@@ -2,6 +2,8 @@
+ , fetchurl
+ , coursier
+ , autoPatchelfHook
++, installShellFiles
++, jre
+ , lib
+ , zlib
+ }:
+@@ -30,9 +32,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1xzg0qfkjdmzm3mvg82mc4iia8cl7b6vbl8ng4ir2xsz00zjrlsq";
    };
  
-   bloop-bash = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bash-completions";
--    sha256 = "da6b7ecd4109bd0ff98b1c452d9dd9d26eee0d28ff604f6c83fb8d3236a6bdd1";
-+    sha256 = "1ldxlqv353gvhdn4yq7z506ywvnjv6fjsi8wigwhzg89876pwsys";
-   };
+-  bloop-coursier = stdenv.mkDerivation {
++  bloop-coursier = stdenv.mkDerivation rec {
+     name = "${pname}-coursier-${version}";
  
-   bloop-fish = fetchurl {
-@@ -42,13 +42,14 @@ stdenv.mkDerivation rec {
-       ln -s ${bloop-coursier-channel} channel/bloop.json
-       ${coursier}/bin/coursier install --install-dir $out --default-channels=false --channel channel --only-prebuilt=true bloop
- 
++    platform = if stdenv.isLinux && stdenv.isx86_64 then "x86_64-pc-linux"
++               else if stdenv.isDarwin && stdenv.isx86_64 then "x86_64-apple-darwin"
++               else throw "unsupported platform";
 +
+     phases = [ "installPhase" ];
+     installPhase = ''
+       export COURSIER_CACHE=$(pwd)
+@@ -40,8 +46,7 @@ stdenv.mkDerivation rec {
+ 
+       mkdir channel
+       ln -s ${bloop-coursier-channel} channel/bloop.json
+-      ${coursier}/bin/coursier install --install-dir $out --default-channels=false --channel channel --only-prebuilt=true bloop
+-
++      ${coursier}/bin/coursier install --install-dir $out --install-platform ${platform} --default-channels=false --channel channel --only-prebuilt=true bloop
+ 
        # Remove binary part of the coursier launcher script to make derivation output hash stable
        sed -i '5,$ d' $out/bloop
-    '';
+@@ -49,12 +54,15 @@ stdenv.mkDerivation rec {
  
      outputHashMode = "recursive";
      outputHashAlgo = "sha256";
--    outputHash     = "17jskljn0aspvl7s2hadzjmp05blnsrxi8db8pn3lfw40da4yn79";
-+    outputHash     = "1ncl34f39mvk0zb5jl1l77cwjdg3xfnhjxbzz11pdfqw0d7wqywj";
+-    outputHash     = "1ncl34f39mvk0zb5jl1l77cwjdg3xfnhjxbzz11pdfqw0d7wqywj";
++    outputHash     = if stdenv.isLinux && stdenv.isx86_64 then "1ncl34f39mvk0zb5jl1l77cwjdg3xfnhjxbzz11pdfqw0d7wqywj"
++                     else if stdenv.isDarwin && stdenv.isx86_64 then "06c885w088yvh8l1r1jbrz0549gx2xvc8xr6rlxy6y27jk5655p2"
++                     else throw "unsupported platform";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook ] ;
+-  nativeBuildInputs = [ autoPatchelfHook ] ;
+-  phases = [ "installPhase" "fixupPhase" ];
+-  buildInputs = [ stdenv.cc.cc.lib zlib ] ;
++  dontUnpack = true;
++  nativeBuildInputs = [ autoPatchelfHook installShellFiles ];
++  buildInputs = [ stdenv.cc.cc.lib zlib ];
++  propagatedBuildInputs = [ jre ];
+ 
+   installPhase = ''
+     export COURSIER_CACHE=$(pwd)
+@@ -69,18 +77,16 @@ stdenv.mkDerivation rec {
+     sed "s|\$(dirname \"\$0\")|$out|" -i $out/bloop
+ 
+     #Install completions
+-    mkdir -p $out/etc/bash_completion.d
+-    ln -s ${bloop-bash} $out/etc/bash_completion.d/bloop
+-    mkdir -p $out/share/zsh/site-functions
+-    ln -s ${bloop-zsh} $out/share/zsh/site-functions/_bloop
+-    mkdir -p $out/usr/share/fish/vendor_completions.d/
+-    ln -s ${bloop-fish} $out/usr/share/fish/vendor_completions.d/bloop.fish
++    installShellCompletion --name bloop --bash ${bloop-bash}
++    installShellCompletion --name _bloop --zsh ${bloop-zsh}
++    installShellCompletion --name bloop.fish --fish ${bloop-fish}
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://scalacenter.github.io/bloop/";
+     license = licenses.asl20;
+     description = "Bloop is a Scala build server and command-line tool to make the compile and test developer workflows fast and productive in a build-tool-agnostic way.";
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = with maintainers; [ tomahna ];
+   };
+ }
