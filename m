@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.gi-webkit2: Fix build
-Date: Mon, 29 Jun 2020 23:35:24 +0000
-Message-ID: <91755.c651422947@nixpkgs.nixlore.dev>
-In-Reply-To: <91755@nixpkgs.nixlore.dev>
-References: <91755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
+Date: Mon, 29 Jun 2020 23:42:50 +0000
+Message-ID: <91793.c651425453@nixpkgs.nixlore.dev>
+In-Reply-To: <91793@nixpkgs.nixlore.dev>
+References: <91793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91755#issuecomment-651422947
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793#issuecomment-651425453
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.reflex-dom
+Does this release support the new `openscenegraph` release?
+
+https://github.com/NixOS/nixpkgs/pull/77799
