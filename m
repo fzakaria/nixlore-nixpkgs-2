@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
-Date: Mon, 29 Jun 2020 02:45:12 +0000
-Message-ID: <91084.c650871891@nixpkgs.nixlore.dev>
-In-Reply-To: <91084@nixpkgs.nixlore.dev>
-References: <91084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.interval:_3.4.1_=E2=86=92_3.4.2?=
+Date: Mon, 29 Jun 2020 05:41:29 +0000
+Message-ID: <91269.merged.1593409289@nixpkgs.nixlore.dev>
+In-Reply-To: <91269@nixpkgs.nixlore.dev>
+References: <91269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-650871891
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91269
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/204
+Merged into master as 5dfcb77a8e259f9fe230e21f4eb0c50d5a9dd760.
