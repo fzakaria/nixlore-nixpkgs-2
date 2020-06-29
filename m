@@ -1,30 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.i3ipc: 2.1.1 -> 2.2.1
-Date: Mon, 29 Jun 2020 15:28:46 +0000
-Message-ID: <91757.rc447058765@nixpkgs.nixlore.dev>
-In-Reply-To: <91757.patch.2eb7a440d8c8@nixpkgs.nixlore.dev>
-References: <91757@nixpkgs.nixlore.dev> <91757.patch.2eb7a440d8c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddcui: 0.1.1 -> 0.1.2
+Date: Mon, 29 Jun 2020 15:29:08 +0000
+Message-ID: <91770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91757#discussion_r447058765
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91770
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
-> @@ -6,13 +6,13 @@
-> [...]
->    src = fetchFromGitHub {
->      owner  = "acrisci";
->      repo   = "i3ipc-python";
->      rev    = "v${version}";
-> -    sha256 = "10zpbiw1gcndn439g1vxcdkxllwp02qcmaal4w7hi2rzgaw1xkdk";
-> +    sha256 = "13bzs9dcv27czpnnbgz7a037lm8h991c8gk0qzzk5mq5yak24715";
->    };
->    propagatedBuildInputs = [ enum-compat xlib ];
+###### Motivation for this change
 
-please remove `enum-compat` since it's no longer required
-```suggestion
-  propagatedBuildInputs = [ xlib ];
-```
+https://github.com/rockowitz/ddcui/releases/tag/v0.1.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91770
+base-commit: 625f6b22d5d620cd29c209b05e76a053bad528a5
