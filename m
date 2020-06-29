@@ -1,15 +1,38 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/71] Merge pull request #91879 from svmhdvn/overrides-14
-Date: Mon, 29 Jun 2020 11:44:59 +0000
-Message-ID: <91759.patch.eb63d9dfc1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/71] ghc810x: remove obsolete overrides (1/x)
+Date: Mon, 29 Jun 2020 11:45:00 +0000
+Message-ID: <91759.patch.e522cf0cd7d8@nixpkgs.nixlore.dev>
 In-Reply-To: <91759@nixpkgs.nixlore.dev>
 References: <91759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/eb63d9dfc1d9bb811c708993737b886873e40eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91759/commits/e522cf0cd7d8c603f976996560f8574d88c6ae05
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb63d9dfc1d9bb811c708993737b886873e40eb1 is a merge and has no patch of its own.]
+async: -doJailbreak
+ChasingBottoms: -doJailbreak
+ed25519: -doJailbreak
+email-validate: -doJailbreak
+---
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 100de850de9d..8299fbae7a2d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -61,11 +61,7 @@ self: super: {
+   haddock-library = self.haddock-library_1_9_0;
+ 
+   # Jailbreak to fix the build.
+-  async = doJailbreak super.async;
+   base-noprelude = doJailbreak super.base-noprelude;
+-  ChasingBottoms = doJailbreak super.ChasingBottoms;
+-  ed25519 = doJailbreak super.ed25519;
+-  email-validate = doJailbreak super.email-validate;  # https://github.com/Porges/email-validate-hs/issues/51
+   pandoc = doJailbreak super.pandoc;
+   regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
+   regex-posix = doJailbreak super.regex-posix;
