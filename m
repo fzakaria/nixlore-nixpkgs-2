@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
-Date: Mon, 29 Jun 2020 17:44:15 +0000
-Message-ID: <91777.rc447143963@nixpkgs.nixlore.dev>
-In-Reply-To: <91777.patch.d5673218dfd8@nixpkgs.nixlore.dev>
-References: <91777@nixpkgs.nixlore.dev> <91777.patch.d5673218dfd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python fbprophet
+Date: Mon, 29 Jun 2020 17:48:13 +0000
+Message-ID: <91701.rc447146248@nixpkgs.nixlore.dev>
+In-Reply-To: <91701.rc446604020@nixpkgs.nixlore.dev>
+References: <91701@nixpkgs.nixlore.dev> <91701.rc446604020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#discussion_r447143963
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91701#discussion_r447146248
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-> @@ -9,15 +9,24 @@ with stdenv.lib;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8989,4 +8989,39 @@
 > [...]
->    src = fetchurl {
->      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-> -    sha256 = "07qvxa2sk90chp1l12han6vxvy098mc37sdqcznyywyv2g6bd9b6";
-> +    sha256 = "0zg6gvzk227q997jf1c9p7j5ra87nm008hlgq6q8na9xmgmw2x8z";
->    };
->  
-> +  patches = [
-> +    # Fix issue https://gitlab.gnome.org/GNOME/pango/issues/457
+> +    github = "ariddell";
+> +    githubId = 19950;
+> +  };
+> +  wolfhong = {
+> +    email = "1505169+wolfhong@users.noreply.github.com";
+> +    github = "wolfhong";
+> +    githubId = 1505169;
+> +  };
 
-Could you include at least few words describing the issue so that the patch rationale is immediately obvious?
+Please don't add people unless you have their explicit permission to be added to nixpkgs as a package manager.
+
+There's a difference between being a maintainer of a python package, and being a maintainer nixpkgs package. They are often not the same person.
