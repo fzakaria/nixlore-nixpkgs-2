@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{confuse,mediafile}: init
-Date: Mon, 29 Jun 2020 21:23:34 +0000
-Message-ID: <91789.rc447262303@nixpkgs.nixlore.dev>
-In-Reply-To: <91789.patch.b2d12f3db253@nixpkgs.nixlore.dev>
-References: <91789@nixpkgs.nixlore.dev> <91789.patch.b2d12f3db253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] nomad: 0.10.2 -> 0.10.5
+Date: Mon, 29 Jun 2020 21:24:23 +0000
+Message-ID: <91769.c651375826@nixpkgs.nixlore.dev>
+In-Reply-To: <91769@nixpkgs.nixlore.dev>
+References: <91769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91789#discussion_r447262303
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91769#issuecomment-651375826
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/confuse/default.nix b/pkgs/development/python-modules/confuse/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildPythonPackage
-> +, enum34
-> +, fetchPypi
-> +, lib
-> +, pythonOlder
-> +, pythonPackages
-
-```suggestion
-, pyyaml
-```
+Yep, perfect. Thanks!
