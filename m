@@ -1,47 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flightgear is broken
-Date: Mon, 29 Jun 2020 20:55:07 +0000
-Message-ID: <91787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.index:_1.2.0_=E2=86=92_1.2.1?=
+Date: Mon, 29 Jun 2020 21:01:12 +0000
+Message-ID: <91781.merged.1593464472@nixpkgs.nixlore.dev>
+In-Reply-To: <91781@nixpkgs.nixlore.dev>
+References: <91781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91787
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91781
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-Trying to build `flightgear` fails
-
-**To Reproduce**
-
-```
-nix-repl> :b flightgear
-builder for '/nix/store/163jmryxkxch5s9m4s8kgwzyps3wc084-flightgear-2019.1.1.drv' failed with exit code 2; last 10 log lines:
-     67 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
-        |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     68 |        __bos (__s), __fmt, __va_arg_pack ());
-        |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  [ 23%] Built target fgviewer
-  [ 25%] Linking CXX executable yasim-proptest
-  [ 25%] Built target yasim-proptest
-  [ 25%] Linking C static library libfgsqlite3.a
-  [ 25%] Built target fgsqlite3
-  make: *** [Makefile:183: all] Error 2
-[2 built (1 failed), 315 copied (1454.3 MiB), 301.4 MiB DL]
-error: build of '/nix/store/163jmryxkxch5s9m4s8kgwzyps3wc084-flightgear-2019.1.1.drv' failed
-```
-
-**Additional context**
-
-Apparently it was already broken here: https://github.com/NixOS/nixpkgs/pull/88773
-
-Maybe it makes sense to update to recently released version 2020.1.
-
-**Notify maintainers**
-
-@raskin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91787
+Merged into master as 5e99766cfbe758a6a66a566831a0a69fd6b76451.
