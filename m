@@ -1,36 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.23.1 -> 0.24.0
-Date: Tue, 30 Jun 2020 08:56:30 +0000
-Message-ID: <91815.patch.c442dfe2432b@nixpkgs.nixlore.dev>
-In-Reply-To: <91815@nixpkgs.nixlore.dev>
-References: <91815@nixpkgs.nixlore.dev>
+Subject: Hydra farm: bad state of aarch64 builders - blocking nixos-20.03 channel
+Date: Tue, 30 Jun 2020 09:08:28 +0000
+Message-ID: <91816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91815/commits/c442dfe2432b0e1fabf3de79ccc39c5dcbbb06f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91816
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/navidrome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In particular, [I've been unable](https://hydra.nixos.org/build/123127187#tabs-buildsteps) to make the default kernel build, but on the community aarch64 machine it built just fine.
 
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-index e5597451062a..c07214ce3a50 100644
---- a/pkgs/servers/misc/navidrome/default.nix
-+++ b/pkgs/servers/misc/navidrome/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "navidrome";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchurl {
-     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_x86_64.tar.gz";
--    sha256 = "0hrnlpaq32f8slgmyl629v5b46ar2mq97q0cgrxy6ahfabfw2vih";
-+    sha256 = "1lk9fl2h1rsqirqnz4qmapv9hl2axz7j32p9a011h0n90frabski";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Unfortunately I have no idea what's wrong; the logs themselves don't seem to show any error, but it could be e.g. some form of resource exhaustion.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91816
