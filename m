@@ -1,24 +1,48 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2020.Q2.5 -> 2020.Q2.6
-Date: Tue, 30 Jun 2020 16:32:50 +0000
-Message-ID: <91845.r440192344@nixpkgs.nixlore.dev>
-In-Reply-To: <91845@nixpkgs.nixlore.dev>
-References: <91845@nixpkgs.nixlore.dev>
+Subject: Re: Why is there random_1_2_0 in hackage-packages.nix?
+Date: Tue, 30 Jun 2020 16:32:57 +0000
+Message-ID: <91733.c651907312@nixpkgs.nixlore.dev>
+In-Reply-To: <91733@nixpkgs.nixlore.dev>
+References: <91733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91845#pullrequestreview-440192344
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91733#issuecomment-651907312
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sadly with
+```
+let
+  myHaskellPackageOverlay = self: super: {
+    myHaskellPackages = super.haskellPackages.override {
+    overrides = hself: hsuper: rec {
+        random = hsuper.random_1_2_0;
+        mkDerivation = args: hsuper.mkDerivation (args // {
+          doCheck = false;
+          doHaddock = false;
+        });
 
-Result of `nixpkgs-review pr 91845` [1](https://github.com/Mic92/nixpkgs-review)
+    random-fu     = super.haskell.lib.disableLibraryProfiling (hself.callPackage  ./random-fu { });
+    random-source = super.haskell.lib.disableLibraryProfiling (hself.callPackage ./random-source { });
+    rvar          = super.haskell.lib.disableLibraryProfiling (hself.callPackage ./rvar { });
 
-  1 package built:
-- amdvlk
+    };
+  };
+};
 
-Output contains expected files.
+  nixpkgs = import <nixpkgs> { overlays = [ myHaskellPackageOverlay ]; };
 
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+in
+
+nixpkgs.myHaskellPackages.callPackage ./tests/speed {
+  random-source = nixpkgs.myHaskellPackages.random-source;
+  random-fu     = nixpkgs.myHaskellPackages.random-fu;
+}
+```
+I get
+```
+error: infinite recursion encountered, at undefined position
+(use '--show-trace' to show detailed location information)
+```
