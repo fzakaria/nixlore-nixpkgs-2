@@ -1,23 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin: now builds and runs on osx
-Date: Tue, 30 Jun 2020 20:02:37 +0000
-Message-ID: <91882.rc447945848@nixpkgs.nixlore.dev>
-In-Reply-To: <91882.patch.f25079d967bc@nixpkgs.nixlore.dev>
-References: <91882@nixpkgs.nixlore.dev> <91882.patch.f25079d967bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (17/x)
+Date: Tue, 30 Jun 2020 20:11:01 +0000
+Message-ID: <91885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91882#discussion_r447945848
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91885
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-> @@ -54,6 +62,8 @@ let unwrapped = stdenv.mkDerivation rec {
->      "--disable-meanwhile"
->      "--disable-nm"
->      "--disable-tcl"
-> +    "--disable-gtkspell"
-> +    "--disable-vv"
+###### Motivation for this change
 
-The combination of always disabling gtkspell with sometimes passing it is weird, but it's possible that overall the flags need revising.
+Remove obsolete overrides on the following haskellPackages:
+
+attoparsec: -dontCheck
+nix-derivation: -doJailbreak
+cryptohash-sha256: -dontCheck
+text-short: -doJailbreak
+genvalidity-property: -doJailbreak
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91885
+base-commit: bc6776a3b6dae1aad0e018d8a3be7ebd07a463f5
