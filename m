@@ -1,41 +1,71 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (13/x)
-Date: Tue, 30 Jun 2020 18:38:01 +0000
-Message-ID: <91876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: remove obsolete overrides
+Date: Tue, 30 Jun 2020 18:38:02 +0000
+Message-ID: <91876.patch.5f93c0e69d40@nixpkgs.nixlore.dev>
+In-Reply-To: <91876@nixpkgs.nixlore.dev>
+References: <91876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91876/commits/5f93c0e69d40dc68f94d1b77d9f36fb56f473c51
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
 
 bitwise-enum: -doJailbreak
 haskell-ci: -doJailbreak
 jsaddle: -dontCheck
 term-rewriting: -doJailbreak
 pure-zlib: -doJailbreak
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91876
-base-commit: bc6776a3b6dae1aad0e018d8a3be7ebd07a463f5
+ .../haskell-modules/configuration-common.nix     | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d22eb95ad3b6..9a732ea75446 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -638,9 +638,6 @@ self: super: {
+   # We cannot build this package w/o the C library from <http://www.phash.org/>.
+   phash = markBroken super.phash;
+ 
+-  # We get lots of strange compiler errors during the test suite run.
+-  jsaddle = dontCheck super.jsaddle;
+-
+   # https://github.com/Philonous/hs-stun/pull/1
+   # Remove if a version > 0.1.0.1 ever gets released.
+   stunclient = overrideCabal super.stunclient (drv: {
+@@ -894,13 +891,6 @@ self: super: {
+     '';
+   });
+ 
+-  # https://github.com/haskell-rewriting/term-rewriting/pull/15
+-  # remove on next hackage update
+-  term-rewriting = doJailbreak super.term-rewriting;
+-
+-  # https://github.com/GaloisInc/pure-zlib/pull/11
+-  pure-zlib = doJailbreak super.pure-zlib;
+-
+   # https://github.com/strake/lenz-template.hs/pull/2
+   lenz-template = doJailbreak super.lenz-template;
+ 
+@@ -1215,9 +1205,6 @@ self: super: {
+     '';
+   });
+ 
+-  # Unnecessary upper bound on vector <0.12.1
+-  bitwise-enum = doJailbreak super.bitwise-enum;
+-
+   # This breaks because of version bounds, but compiles and runs fine.
+   # Last commit is 5 years ago, so we likely won't get upstream fixed soon.
+   # https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
+@@ -1244,9 +1231,6 @@ self: super: {
+   # gitit is unbroken in the latest release
+   gitit = markUnbroken super.gitit;
+ 
+-  # haskell-ci-0.8 needs cabal-install-parsers ==0.1, but we have 0.2.
+-  haskell-ci = doJailbreak super.haskell-ci;
+-
+   # Test suite requires database
+   persistent-mysql = dontCheck super.persistent-mysql;
+   persistent-postgresql = dontCheck super.persistent-postgresql;
