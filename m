@@ -1,43 +1,50 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytorch: 1.5.0 -> 1.5.1
-Date: Tue, 30 Jun 2020 06:02:27 +0000
-Message-ID: <91808.patch.d144f2dfda75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytorch: fix AArch64 build
+Date: Tue, 30 Jun 2020 06:02:28 +0000
+Message-ID: <91808.patch.5c80cdeb1a0f@nixpkgs.nixlore.dev>
 In-Reply-To: <91808@nixpkgs.nixlore.dev>
 References: <91808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91808/commits/d144f2dfda755b8178e04e3d153dbe42f1de786c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91808/commits/5c80cdeb1a0f6c8e32e7990025ec21d00cbdbbe2
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+aarch64-linux builds fail because of the use of opcodes in QNNPACK
+that the GNU assembpler does not support. This change cherry-picks an
+upstream patch that fixes this. See:
 
-https://github.com/pytorch/pytorch/tree/v1.5.1
+https://github.com/pytorch/pytorch/issues/33124
+https://github.com/pytorch/pytorch/pull/40584
 ---
- pkgs/development/python-modules/pytorch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytorch/default.nix            | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 80c3c6d72931..057d8dc74f01 100644
+index 057d8dc74f01..a746d4c7dfb3 100644
 --- a/pkgs/development/python-modules/pytorch/default.nix
 +++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -104,7 +104,7 @@ let
-     "LD_LIBRARY_PATH=${cudaStub}\${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH ";
- 
- in buildPythonPackage rec {
--  version = "1.5.0";
-+  version = "1.5.1";
-   pname = "pytorch";
-   disabled = !isPy3k;
- 
-@@ -118,7 +118,7 @@ in buildPythonPackage rec {
-     repo   = "pytorch";
-     rev    = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "19qyrjd72mc0llcfn50av8ym05f2iwa38gv068wykji4ph7qjlv2";
-+    sha256 = "1xjbn4hi96m7xslv3p2jc6qcsng0fx3w1m6isqfah81piljf8wng";
+@@ -121,6 +121,21 @@ in buildPythonPackage rec {
+     sha256 = "1xjbn4hi96m7xslv3p2jc6qcsng0fx3w1m6isqfah81piljf8wng";
    };
  
++  patches = lib.optionals stdenv.isAarch64 [
++    # GNU aarch64 assembler does not support 4s on neon mov:
++    # https://github.com/pytorch/pytorch/issues/33124
++    #
++    # Fix from:
++    # https://github.com/pytorch/pytorch/pull/40584
++    #
++    # This patch can be removed with the next major version (1.6.0).
++    (fetchpatch {
++      name = "qnnpack-neon-fix.patch";
++      url = "https://github.com/pytorch/pytorch/commit/7676682584d0caf9243bce74ea0a88711ec4a807.diff";
++      sha256 = "13spncaqlpsp8qk2850yly7xqwmhhfwznhmzkk8jgpslkbx75vgq";
++    })
++  ];
++
    preConfigure = lib.optionalString cudaSupport ''
+     export TORCH_CUDA_ARCH_LIST="${lib.strings.concatStringsSep ";" final_cudaArchList}"
+     export CC=${cudatoolkit.cc}/bin/gcc CXX=${cudatoolkit.cc}/bin/g++
