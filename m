@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden: 1.18.0 -> 1.19.0
-Date: Tue, 30 Jun 2020 01:59:52 +0000
-Message-ID: <91796.patch.f1de63e17310@nixpkgs.nixlore.dev>
-In-Reply-To: <91796@nixpkgs.nixlore.dev>
-References: <91796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed syntax errors in ihaskell wrapper
+Date: Tue, 30 Jun 2020 02:11:20 +0000
+Message-ID: <91640.c651476650@nixpkgs.nixlore.dev>
+In-Reply-To: <91640@nixpkgs.nixlore.dev>
+References: <91640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91796/commits/f1de63e1731077aa9faf5a84ebe8737558b983f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91640#issuecomment-651476650
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As long as they all build and you're able to successfully run them, that should be enough for now.
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 2da8840eee1c..ff55ad6691de 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -16,11 +16,11 @@ let
-   pname = "bitwarden";
- 
-   version = {
--    x86_64-linux = "1.18.0";
-+    x86_64-linux = "1.19.0";
-   }.${system} or "";
- 
-   sha256 = {
--    x86_64-linux = "04rry33jccf65smzpjp1dhcirffdb7y36yn8whqaikhsavsawx3j";
-+    x86_64-linux = "16qlgnqyi0jwzlz8wg2628jhh83xsk46bl6p4dnwi0ay07lhab9w";
-   }.${system} or "";
- 
-   meta = with stdenv.lib; {
+If someone comes along and figures out that there is some bug with them, then we can potentially mark them as broken again, but until that time I think marking them as unbroken is probably the way to go.
