@@ -1,67 +1,65 @@
-From: "maxgitt" <maxgitt@users.noreply.github.com>
+From: "rapto" <rapto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the permissions for the datadog-agent need to be modifiable
-Date: Tue, 30 Jun 2020 20:46:08 +0000
-Message-ID: <91649.rc447968249@nixpkgs.nixlore.dev>
-In-Reply-To: <91649.rc446668952@nixpkgs.nixlore.dev>
-References: <91649@nixpkgs.nixlore.dev> <91649.rc446668952@nixpkgs.nixlore.dev>
+Subject: python3Packages.python-mapnik: lacks Proj support
+Date: Tue, 30 Jun 2020 20:52:06 +0000
+Message-ID: <91889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91649#discussion_r447968249
-X-GitHub-Login: maxgitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91889
+X-GitHub-Login: rapto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-> @@ -201,6 +201,16 @@ in {
->            excluded_interfaces = [ "lo" "lo0" ]; } ];
->        };
->      };
-> +
-> +    permissions = mkOption {
+**Describe the bug**
+No Proj support in python-mapnik
 
-Hey @Ma27 I did some digging. Here is what I have:
-
-The datadog-agent's User/Group is `datadog` by default from the datadog module. The agent attempts to call into `run/user/1000/gvfs` or the Gnome Virtual File System. Take a look.
+**To Reproduce**
+Steps to reproduce the behavior:
 ```
-[myorg@myhost:/run/user]$ ll
-total 0
-drwx------ 5 myorg myorg 100 Jun 30 07:41 1000
+marcos@acacia:~$ nix-shell -p 'python3.withPackages(ps: with ps; [ python-mapnik ])'
+[nix-shell:~]$ python -c "import mapnik;\
+p1 = mapnik.Projection('+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs');\
+p2 = mapnik.Projection('+proj=utm +zone=31 +ellps=GRS80 +units=m +no_defs');\
+mapnik.ProjTransform(p1,p2)"
 
-[myorg@myhost:/run/user/1000]$ ll
-total 0
-drwx------ 3 myorg myorg 60 Jun 30 07:41 dbus-1
-dr-x------ 2 myorg myorg  0 Jun 30 07:41 gvfs
-drwxr-xr-x 2 myorg myorg 80 Jun 30 19:41 systemd
-```
-
-Of course it makes sense that the agent doesn't have access to `gvfs`. I also found similar issues [here](https://github.com/DataDog/datadog-agent/issues/5082) and [here](https://github.com/DataDog/dd-agent/issues/2932) where the fix is to either set root permissions or blacklist the offending error. So naturally I tried
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+RuntimeError: Cannot initialize projection 'EPSG:23030 ' without proj4 support (-DMAPNIK_USE_PROJ4)
 
 ```
-[myorg@myhost:~]$ cat /etc/datadog-agent/conf.d/disk.d/conf.yaml | jq
-{
-  "init_config": null,
-  "instances": [
-    {
-      "device_blacklist": [
-        "gvfs"
-      ],
-      "file_system_blacklist": [
-        "gvfs"
-      ],
-      "mount_point_blacklist": [
-        "gvfs"
-      ],
-      "use_mount": false
-    }
-  ]
-}
+**Expected behavior**
+It seems that all the Proj machinery is in place,
 
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@matthewbauer
+
+**Metadata**
+```
+marcos@acacia:~/src/mapnik$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/9k0h8l1bhsnl1x33l9v9kf1w7g811p52-nix-info
+copying path '/nix/store/9k0h8l1bhsnl1x33l9v9kf1w7g811p52-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-39-generic, Ubuntu, 20.04 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(marcos): `"nixpkgs-20.03pre215304.244286efbc9"`
+ - nixpkgs: `/home/marcos/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
 
-And, yet even after attempting to blacklist the gvfs I'm still left with the same error as before:
-```
-Jun 30 20:41:37 myhost somehash-unit-script-datadog-agent-start[32208]: 2020-06-30 20:41:37 UTC | CORE | WARN | (pkg/collector/py/datadog_agent.go:148 in LogMessage) | (disk.py:107) | Unable to get disk metrics for /run/user/1000/gvfs: [Errno 13] Permission denied: '/run/user/1000/gvfs'
-```
-
-I would agree that datadog shouldn't be run as root but the only solution that has worked for me thus far is modifying upstream to run datadog via root.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91889
