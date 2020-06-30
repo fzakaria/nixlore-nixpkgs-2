@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] toot: 0.26.0 -> 0.27.0
-Date: Tue, 30 Jun 2020 17:46:48 +0000
-Message-ID: <91870.patch.ebe01712cc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] toot: fix license
+Date: Tue, 30 Jun 2020 17:46:49 +0000
+Message-ID: <91870.patch.380c6228be42@nixpkgs.nixlore.dev>
 In-Reply-To: <91870@nixpkgs.nixlore.dev>
 References: <91870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91870/commits/ebe01712cc9763339376596ca26dbd45d58e2b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91870/commits/380c6228be42783fbbcc00cda3bc511d38715a94
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Toot was re-licensed to GPLv3 [1]
+
+[1] https://github.com/ihabunek/toot/commit/beb4b744d7da662974be217266bdc22030dd60d1
 ---
- pkgs/applications/misc/toot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/toot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
-index 5ce35f3292bd..8f701b20e3e8 100644
+index 8f701b20e3e8..f46af56ed45f 100644
 --- a/pkgs/applications/misc/toot/default.nix
 +++ b/pkgs/applications/misc/toot/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, python3Packages }:
- 
- python3Packages.buildPythonApplication rec {
--  version = "0.26.0";
-+  version = "0.27.0";
-   name    = "toot-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "ihabunek";
-     repo   = "toot";
-     rev    = version;
--    sha256 = "146jj83jixahgxwh12bbkfvci2wrz398h5x01kgppdy59m4pa4pl";
-+    sha256 = "197g9lvwg8qnsf18kifcqdj3cpfdnxz9vay766rn9bi4nfz0s6j2";
+@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with stdenv.lib; {
+     description = "Mastodon CLI interface";
+     homepage    = "https://github.com/ihabunek/toot";
+-    license     = licenses.mit;
++    license     = licenses.gpl3;
+     maintainers = [ maintainers.matthiasbeyer ];
    };
  
-   checkInputs = with python3Packages; [ pytest ];
