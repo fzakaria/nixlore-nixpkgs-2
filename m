@@ -1,35 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] esphome: 1.14.4 -> 1.14.5
-Date: Tue, 30 Jun 2020 05:08:26 +0000
-Message-ID: <91804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] esphome: 1.14.4 -> 1.14.5
+Date: Tue, 30 Jun 2020 05:08:27 +0000
+Message-ID: <91804.patch.418981c391c3@nixpkgs.nixlore.dev>
+In-Reply-To: <91804@nixpkgs.nixlore.dev>
+References: <91804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91804/commits/418981c391c38b94b3bb4c038fc822fb9f94723f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> esphome: Fix ESP32 interrupt enable/disable switched (cherry-picked)
-
-https://github.com/esphome/esphome/releases/tag/v1.14.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91804
-base-commit: 57568628beff33868e38ef7d17387a5a70075960
+ pkgs/tools/misc/esphome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 3dd79969554f..2f696453636f 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -18,11 +18,11 @@ let
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "1.14.4";
++  version = "1.14.5";
+ 
+   src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "10krdmpbafvii0qlg5w94vdv573f3zdqm78ck79d6q0frdd9q9yn";
++    sha256 = "176mi361677d5cqbi0hn52kky845byjs6gdad8pdhihyjgv7a9y9";
+   };
+ 
+   ESPHOME_USE_SUBPROCESS = "";
