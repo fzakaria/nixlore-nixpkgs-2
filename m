@@ -1,32 +1,32 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nodejs-12_x: 12.18.1 -> 12.18.2
-Date: Tue, 30 Jun 2020 14:20:21 +0000
-Message-ID: <91843.patch.b9cf52e90746@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nodejs-14_x: 14.4.0 -> 14.5.0
+Date: Tue, 30 Jun 2020 14:20:22 +0000
+Message-ID: <91843.patch.780833156069@nixpkgs.nixlore.dev>
 In-Reply-To: <91843@nixpkgs.nixlore.dev>
 References: <91843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91843/commits/b9cf52e90746b1e3a75c6629400414a418623ffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91843/commits/78083315606959ea002032c81a27f20c4273a9d0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v12.18.2
+Changelog: https://github.com/nodejs/node/releases/tag/v14.5.0
 ---
- pkgs/development/web/nodejs/v12.nix | 4 ++--
+ pkgs/development/web/nodejs/v14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-index 214292afbbe1..503461cc4835 100644
---- a/pkgs/development/web/nodejs/v12.nix
-+++ b/pkgs/development/web/nodejs/v12.nix
-@@ -8,6 +8,6 @@ let
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 92cac53c7830..37156b5a966f 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -9,6 +9,6 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "12.18.1";
--    sha256 = "0yjwd8yilm85wkginvhhchcikjsl8g3l3qagbg0l2y1hg8f0anfa";
-+    version = "12.18.2";
-+    sha256 = "1wnxab2shqgs5in0h39qy2fc7f32pcz4gl9i2mj1001pfani1g9q";
+-    version = "14.4.0";
+-    sha256 = "1fbx1r3fflpsy0s7zknca0xyv2gg0ff5fl8czzsb79imqjlgcy0x";
++    version = "14.5.0";
++    sha256 = "1d6w7ycdiqbkip7m6m8xly31qgx7ywakzvrnqdq8ini5sricjlgb";
    }
