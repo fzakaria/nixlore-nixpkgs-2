@@ -1,65 +1,33 @@
-From: "rapto" <rapto@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.python-mapnik: lacks Proj support
-Date: Tue, 30 Jun 2020 20:52:06 +0000
-Message-ID: <91889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive bin: fix poppler compatibility patch urls
+Date: Tue, 30 Jun 2020 20:59:06 +0000
+Message-ID: <91890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91889
-X-GitHub-Login: rapto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91890
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-No Proj support in python-mapnik
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-marcos@acacia:~$ nix-shell -p 'python3.withPackages(ps: with ps; [ python-mapnik ])'
-[nix-shell:~]$ python -c "import mapnik;\
-p1 = mapnik.Projection('+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs');\
-p2 = mapnik.Projection('+proj=utm +zone=31 +ellps=GRS80 +units=m +no_defs');\
-mapnik.ProjTransform(p1,p2)"
+The texlive poppler patch download URLs have gone stale. svn needs `pathrev` to find the right directory.
 
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-RuntimeError: Cannot initialize projection 'EPSG:23030 ' without proj4 support (-DMAPNIK_USE_PROJ4)
+###### Things done
 
-```
-**Expected behavior**
-It seems that all the Proj machinery is in place,
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@matthewbauer
-
-**Metadata**
-```
-marcos@acacia:~/src/mapnik$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/9k0h8l1bhsnl1x33l9v9kf1w7g811p52-nix-info
-copying path '/nix/store/9k0h8l1bhsnl1x33l9v9kf1w7g811p52-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0-39-generic, Ubuntu, 20.04 LTS (Focal Fossa)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(marcos): `"nixpkgs-20.03pre215304.244286efbc9"`
- - nixpkgs: `/home/marcos/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91889
+GitHub: https://github.com/NixOS/nixpkgs/pull/91890
+base-commit: 23e2e0bce343b6f19e2d9af6227a21c60745e40f
