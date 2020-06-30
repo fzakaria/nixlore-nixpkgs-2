@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: 1.5.0 -> 1.5.1
-Date: Tue, 30 Jun 2020 07:41:45 +0000
-Message-ID: <91808.c651611267@nixpkgs.nixlore.dev>
-In-Reply-To: <91808@nixpkgs.nixlore.dev>
-References: <91808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_frama-c:_21.0_(Scandium)_=E2=86=92_21.1_(Scandi?= =?utf-8?q?um)?=
+Date: Tue, 30 Jun 2020 07:56:32 +0000
+Message-ID: <91810.c651620345@nixpkgs.nixlore.dev>
+In-Reply-To: <91810@nixpkgs.nixlore.dev>
+References: <91810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91808#issuecomment-651611267
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91810#issuecomment-651620345
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python37Packages.pytorch python38Packages.pytorch
+@GrahamcOfBorg build framac
