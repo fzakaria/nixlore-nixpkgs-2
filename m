@@ -1,48 +1,31 @@
-From: "Frederick F. Kautz IV" <fkautz@alumni.cmu.edu>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pidgin: reenable spellcheck and voice/video in linux builds
-Date: Tue, 30 Jun 2020 19:39:32 +0000
-Message-ID: <91882.patch.f25079d967bc@nixpkgs.nixlore.dev>
-In-Reply-To: <91882@nixpkgs.nixlore.dev>
-References: <91882@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] Add licenses
+Date: Tue, 30 Jun 2020 19:49:53 +0000
+Message-ID: <91883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91882/commits/f25079d967bc7a7a8181637cfdb154c39460d3ec
-X-GitHub-Login: fkautz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91883
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Frederick F. Kautz IV <fkautz@alumni.cmu.edu>
----
- .../networking/instant-messengers/pidgin/default.nix     | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index eec4b1e18991..a269eead708a 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -40,9 +40,7 @@ let unwrapped = stdenv.mkDerivation rec {
-   ++ (lib.optional (openssl != null) openssl)
-   ++ (lib.optional (gnutls != null) gnutls)
-   ++ (lib.optional (libgcrypt != null) libgcrypt)
--  ++ (lib.optional (stdenv.isLinux) gtk2)
--  ++ (lib.optional (stdenv.isLinux) gtkspell2)
--  ++ (lib.optional (stdenv.isLinux) farstream)
-+  ++ (lib.optionals (stdenv.isLinux) [gtk2 gtkspell2 farstream])
-   ++ (lib.optional (stdenv.isDarwin) gtk2-x11);
- 
- 
-@@ -62,11 +60,10 @@ let unwrapped = stdenv.mkDerivation rec {
-     "--disable-meanwhile"
-     "--disable-nm"
-     "--disable-tcl"
--    "--disable-gtkspell"
--    "--disable-vv"
-   ]
-   ++ (lib.optionals (cyrus_sasl != null) [ "--enable-cyrus-sasl=yes" ])
--  ++ (lib.optionals (gnutls != null) ["--enable-gnutls=yes" "--enable-nss=no"]);
-+  ++ (lib.optionals (gnutls != null) ["--enable-gnutls=yes" "--enable-nss=no"])
-+  ++ (lib.optionals (stdenv.isDarwin) ["--disable-gtkspell" "--disable-vv"]);
- 
-   enableParallelBuilding = true;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91883
+base-commit: 2321476db16cb7af197e0fa4008964ff2b390e37
