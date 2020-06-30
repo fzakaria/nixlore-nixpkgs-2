@@ -1,23 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
-Date: Tue, 30 Jun 2020 03:49:49 +0000
-Message-ID: <91793.c651512269@nixpkgs.nixlore.dev>
-In-Reply-To: <91793@nixpkgs.nixlore.dev>
-References: <91793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightd: 4.1 -> 4.2
+Date: Tue, 30 Jun 2020 04:21:30 +0000
+Message-ID: <91800.r439659411@nixpkgs.nixlore.dev>
+In-Reply-To: <91800@nixpkgs.nixlore.dev>
+References: <91800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793#issuecomment-651512269
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91800#pullrequestreview-439659411
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flightgear would not build for me with this:
-```
-CMake Error at CMakeModules/Translations.cmake:38 (translation_dir_list):
-  translation_dir_list Function invoked with incorrect arguments for function
-  named: translation_dir_list
-```
+Approved.
 
-Let's ask ofborg to reproduce (might not work because of empty `meta.hydraPlatforms`):
-@GrahamcOfBorg build flightgear
+Working fine for me.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
