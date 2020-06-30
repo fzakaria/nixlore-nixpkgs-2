@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liburing: bump version and fix cross compilation
-Date: Tue, 30 Jun 2020 05:15:14 +0000
-Message-ID: <91079.c651541979@nixpkgs.nixlore.dev>
-In-Reply-To: <91079@nixpkgs.nixlore.dev>
-References: <91079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
+Date: Tue, 30 Jun 2020 05:24:07 +0000
+Message-ID: <91279.c651545776@nixpkgs.nixlore.dev>
+In-Reply-To: <91279@nixpkgs.nixlore.dev>
+References: <91279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079#issuecomment-651541979
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-651545776
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform.liburing pkgsCross.armv7l-hf-multiplatform.liburing
+@GuillaumeDesforges This looks good!  Thanks for going back and forth with us so much on this.
+
+@maralorn Thanks for your reviews as well.
