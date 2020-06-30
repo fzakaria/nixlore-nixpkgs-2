@@ -1,33 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] vault: 1.3.2 -> 1.3.6
-Date: Tue, 30 Jun 2020 22:47:35 +0000
-Message-ID: <91898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirv-cross: 2020-05-19 -> 2020-06-29
+Date: Tue, 30 Jun 2020 22:47:36 +0000
+Message-ID: <91855.merged.1593557256@nixpkgs.nixlore.dev>
+In-Reply-To: <91855@nixpkgs.nixlore.dev>
+References: <91855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91898
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91855
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes CVE-202-10661, CVE-2020-13223, CVE-2020-10660
-Closes #91022
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/91898
-base-commit: 30fb4e1e206d2936fa03859f96d5c2fa3d1ae595
+Merged into master as 2d7a20cde23fca65ea1cceb6e2f763b169716e5e.
