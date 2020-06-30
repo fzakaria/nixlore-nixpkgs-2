@@ -1,54 +1,61 @@
 From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] vimPlugins.vim-clap: init at 2020-06-30
-Date: Tue, 30 Jun 2020 21:29:28 +0000
-Message-ID: <91894.patch.ba6281e703ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] vimPlugins.vim-clap: compile maple binary
+Date: Tue, 30 Jun 2020 21:29:29 +0000
+Message-ID: <91894.patch.679c26076cba@nixpkgs.nixlore.dev>
 In-Reply-To: <91894@nixpkgs.nixlore.dev>
 References: <91894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91894/commits/ba6281e703aee3fb03877f4526998b0eeaa3d05f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91894/commits/679c26076cba94d8d5bc75aa545a83a3d1af504f
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/misc/vim-plugins/overrides.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index b96ef5e3d971..95a076f6cc83 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4296,6 +4296,18 @@ let
-     meta.homepage = "https://github.com/rhysd/vim-clang-format/";
-   };
- 
-+  vim-clap = buildVimPluginFrom2Nix {
-+    pname = "vim-clap";
-+    version = "2020-06-30";
-+    src = fetchFromGitHub {
-+      owner = "liuchengxu";
-+      repo = "vim-clap";
-+      rev = "e7b94ba47c27f71d70532768cd3db2a0eef7cb2c";
-+      sha256 = "1sszkqwggrhz53fvrh36w9v000x1jqnsjgfflili9shr0zcia4k5";
-+    };
-+    meta.homepage = "https://github.com/liuchengxu/vim-clap/";
-+  };
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 7f1935f574a4..db1fd71d2f41 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -2,6 +2,7 @@
+ , python, cmake, meson, vim, ruby
+ , which, fetchFromGitHub, fetchgit, fetchurl, fetchzip, fetchpatch
+ , llvmPackages, rustPlatform
++, pkgconfig, curl, openssl, libgit2, libiconv
+ , xkb-switch, fzf, skim, stylish-haskell
+ , python3, boost, icu, ncurses
+ , ycmd, rake
+@@ -764,4 +765,30 @@ self: super: {
+         ${vim}/bin/vim --cmd ":set rtp^=$PWD" -c 'ru plugin/unicode.vim' -c 'UnicodeCache' -c ':echohl Normal' -c ':q' > /dev/null
+       '';
+   });
 +
-   vim-clojure-highlight = buildVimPluginFrom2Nix {
-     pname = "vim-clojure-highlight";
-     version = "2015-07-05";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b8670221de3c..8508b93fd046 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -244,6 +244,7 @@ lervag/vimtex
- lfilho/cosco.vim
- lifepillar/vim-mucomplete
- lilydjwg/colorizer
-+liuchengxu/vim-clap
- liuchengxu/vim-which-key
- liuchengxu/vista.vim
- LnL7/vim-nix
++  vim-clap = super.vim-clap.overrideAttrs(old: {
++    preFixup = let
++      maple-bin = rustPlatform.buildRustPackage {
++        name = "maple";
++        src = old.src;
++
++        nativeBuildInputs = [
++          pkgconfig
++        ];
++
++        buildInputs = [
++          openssl
++        ] ++ stdenv.lib.optionals stdenv.isDarwin [
++          CoreServices
++          curl
++          libgit2
++          libiconv
++        ];
++
++        cargoSha256 = "0qqys51slz85rnx6knjyivnmyq4rj6rrnz7w72kqcl8da8zjbx7b";
++      };
++    in ''
++      ln -s ${maple-bin}/bin/maple $target/bin/maple
++    '';
++  });
+ }
