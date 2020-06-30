@@ -1,15 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_testing_bcachefs: 5.3 -> 5.7
-Date: Tue, 30 Jun 2020 02:40:07 +0000
-Message-ID: <91749.c651486751@nixpkgs.nixlore.dev>
-In-Reply-To: <91749@nixpkgs.nixlore.dev>
-References: <91749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcui: 0.1.1 -> 0.1.2
+Date: Tue, 30 Jun 2020 02:44:56 +0000
+Message-ID: <91770.merged.1593485096@nixpkgs.nixlore.dev>
+In-Reply-To: <91770@nixpkgs.nixlore.dev>
+References: <91770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91749#issuecomment-651486751
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91770
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why ofborg is failing in this case, it's building fine on my system
+Merged into master as e912fb83d2155a393e7146da98cda0e455a80fb6.
