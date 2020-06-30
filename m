@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightd: 4.1 -> 4.2
-Date: Tue, 30 Jun 2020 13:22:52 +0000
-Message-ID: <91800.merged.1593523372@nixpkgs.nixlore.dev>
-In-Reply-To: <91800@nixpkgs.nixlore.dev>
-References: <91800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctest: 2.3.8 -> 2.4.0
+Date: Tue, 30 Jun 2020 13:23:30 +0000
+Message-ID: <91802.merged.1593523410@nixpkgs.nixlore.dev>
+In-Reply-To: <91802@nixpkgs.nixlore.dev>
+References: <91802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91802
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75c91513049adda01a666deda74a8d47ee55d4c5.
+Merged into master as 22184048916fa043d0f2d181dfca86b7803cf249.
