@@ -1,43 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] esphome: update overrides
-Date: Tue, 30 Jun 2020 05:08:28 +0000
-Message-ID: <91804.patch.56c066f79d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] esphome: add click dependency used in update-all command
+Date: Tue, 30 Jun 2020 05:08:29 +0000
+Message-ID: <91804.patch.d71da1449da4@nixpkgs.nixlore.dev>
 In-Reply-To: <91804@nixpkgs.nixlore.dev>
 References: <91804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91804/commits/56c066f79d89521b4fe747398ae0c4fc602d5f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91804/commits/d71da1449da4fc9b2c56f189b9ee4b2c2e3b6b8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/esphome/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/tools/misc/esphome/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 2f696453636f..e8c4c90f15c6 100644
+index e8c4c90f15c6..1160f4158b6d 100644
 --- a/pkgs/tools/misc/esphome/default.nix
 +++ b/pkgs/tools/misc/esphome/default.nix
-@@ -1,18 +1,11 @@
--{ lib, python3, platformio, esptool, git, protobuf3_10, fetchpatch }:
-+{ lib, python3, platformio, esptool, git, protobuf3_11, fetchpatch }:
+@@ -23,7 +23,7 @@ in python.pkgs.buildPythonApplication rec {
+   propagatedBuildInputs = with python.pkgs; [
+     voluptuous pyyaml paho-mqtt colorlog
+     tornado protobuf tzlocal pyserial ifaddr
+-    protobuf
++    protobuf click
+   ];
  
- let
-   python = python3.override {
-     packageOverrides = self: super: {
-       protobuf = super.protobuf.override {
--        protobuf = protobuf3_10;
-+        protobuf = protobuf3_11;
-       };
--      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
--        version = "5.1.2";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "1r5faspz73477hlbjgilw05xsms0glmsa371yqdd26znqsvg1b81";
--        };
--      });
-     };
-   };
- 
+   # remove all version pinning (E.g tornado==5.1.1 -> tornado)
