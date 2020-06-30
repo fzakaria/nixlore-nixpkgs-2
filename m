@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coturn: 4.5.1.2 -> 4.5.1.3
-Date: Tue, 30 Jun 2020 03:47:59 +0000
-Message-ID: <91801.patch.5c67b5ef94dc@nixpkgs.nixlore.dev>
-In-Reply-To: <91801@nixpkgs.nixlore.dev>
-References: <91801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
+Date: Tue, 30 Jun 2020 03:49:49 +0000
+Message-ID: <91793.c651512269@nixpkgs.nixlore.dev>
+In-Reply-To: <91793@nixpkgs.nixlore.dev>
+References: <91793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91801/commits/5c67b5ef94dca705d566a945ad841458e52a94d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793#issuecomment-651512269
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/coturn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Flightgear would not build for me with this:
+```
+CMake Error at CMakeModules/Translations.cmake:38 (translation_dir_list):
+  translation_dir_list Function invoked with incorrect arguments for function
+  named: translation_dir_list
+```
 
-diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
-index f50a5afa81e7..c32ddecc7a36 100644
---- a/pkgs/servers/coturn/default.nix
-+++ b/pkgs/servers/coturn/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "coturn";
--  version = "4.5.1.2";
-+  version = "4.5.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     rev = version;
--    sha256 = "01y65az8qyv2kjnb4fj7rgl4zq5pc2b286gfn727x3hfhksx9zp2";
-+    sha256 = "1801931k4qdvc7jvaqxvjyhbh1xsvjz0pjajf6xc222n4ggar1q5";
-   };
- 
-   buildInputs = [ openssl libevent ];
+Let's ask ofborg to reproduce (might not work because of empty `meta.hydraPlatforms`):
+@GrahamcOfBorg build flightgear
