@@ -1,24 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackagesExtensions: override all Python package sets at once
-Date: Tue, 30 Jun 2020 21:16:07 +0000
-Message-ID: <91850.rc447983936@nixpkgs.nixlore.dev>
-In-Reply-To: <91850.patch.c9c200fc9b9e@nixpkgs.nixlore.dev>
-References: <91850@nixpkgs.nixlore.dev> <91850.patch.c9c200fc9b9e@nixpkgs.nixlore.dev>
+Subject: Re: ddcutil: Install udev rool to allow group-based monitor brightness setting
+Date: Tue, 30 Jun 2020 21:17:37 +0000
+Message-ID: <91771.c652049020@nixpkgs.nixlore.dev>
+In-Reply-To: <91771@nixpkgs.nixlore.dev>
+References: <91771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91850#discussion_r447983936
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91771#issuecomment-652049020
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9720,6 +9720,10 @@ in
->    pythonInterpreters = callPackage ./../development/interpreters/python {};
->    inherit (pythonInterpreters) python27 python35 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
->  
-> +  # Overrides applied to all Python package sets
-> +  pythonPackagesOverrides = [
-> +    (self: super: { })
-
-This can just be an empty list
+We could create a `hardware.ddcutil.enable` option to install the rule, but It's fairly trivial to do manually. I don't have an ad-hoc group for i2c but I'm using wheel, in any case it's just
+```
+services.udev.extraRules = ''
+  # allow admin use of i2c devices
+  ACTION=="add", KERNEL=="i2c-[0-9]*", GROUP="wheel", MODE="666"
+'';
+```
