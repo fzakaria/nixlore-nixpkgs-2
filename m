@@ -1,30 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-language-server: init at 0.1.0.0
-Date: Tue, 30 Jun 2020 02:21:12 +0000
-Message-ID: <91279.rc447368761@nixpkgs.nixlore.dev>
-In-Reply-To: <91279.patch.2998bc1f7796@nixpkgs.nixlore.dev>
-References: <91279@nixpkgs.nixlore.dev> <91279.patch.2998bc1f7796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liburing: bump version and fix cross compilation
+Date: Tue, 30 Jun 2020 05:15:14 +0000
+Message-ID: <91079.c651541979@nixpkgs.nixlore.dev>
+In-Reply-To: <91079@nixpkgs.nixlore.dev>
+References: <91079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91279#discussion_r447368761
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079#issuecomment-651541979
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
-> @@ -0,0 +1,56 @@
-> [...]
-> +echo "Updating haskell-language-server from old version $hls_old_version to new version $hls_new_version."
-> +echo "Running cabal2nix and outputting to ${hls_derivation_file}..."
-> +
-> +cabal2nix --revision "$hls_new_version" "https://github.com/haskell/haskell-language-server.git" > "$hls_derivation_file"
-> +
-> +# TODO: This should ideally also automatically update the docsSearchVersion
-> +# from pkgs/development/haskell/configuration-nix.nix.
-> +
-
-```suggestion
-```
-
-I think this was a leftover from the `spago` updater file.
+@ofborg build pkgsCross.aarch64-multiplatform.liburing pkgsCross.armv7l-hf-multiplatform.liburing
