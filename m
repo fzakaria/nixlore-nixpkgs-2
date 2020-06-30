@@ -1,33 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dpdk: 19.11 -> 20.05
-Date: Tue, 30 Jun 2020 10:42:58 +0000
-Message-ID: <91823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dpdk: 19.11 -> 20.05
+Date: Tue, 30 Jun 2020 10:42:59 +0000
+Message-ID: <91823.patch.90a9d02538bb@nixpkgs.nixlore.dev>
+In-Reply-To: <91823@nixpkgs.nixlore.dev>
+References: <91823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91823/commits/90a9d02538bbac2b7a7e911b2db8a60874dd139d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 support for newer kernels (5.7)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91823
-base-commit: 22f899c86a1d3d4c319bd3947f36b079526d75ca
+ pkgs/os-specific/linux/dpdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 8ad703bdd4b6..aacbc3cdfbe2 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -11,11 +11,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "19.11";
++  version = "20.05";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "1aqjn6bm9miv3v2rbqi1rh1c19wa8nip9fvnqaqpnrs3i2b36wa6";
++    sha256 = "0h0xv2zwb91b9n29afg5ihn06a8q28in64hag2f112kc19f79jj8";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optionals mod kernel.moduleBuildDependencies;
+ 
+   postPatch = ''
+-    patchShebangs config/arm
++    patchShebangs config/arm buildtools
+   '';
+ 
+   mesonFlags = [
