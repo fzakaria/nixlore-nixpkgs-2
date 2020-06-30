@@ -1,136 +1,67 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_ocamlPackages.git{,-http,-unix}:_2.1.2_=E2=86=92_2.?= =?utf-8?q?1.3?=
-Date: Tue, 30 Jun 2020 17:17:09 +0000
-Message-ID: <91865.patch.b02b51210184@nixpkgs.nixlore.dev>
-In-Reply-To: <91865@nixpkgs.nixlore.dev>
-References: <91865@nixpkgs.nixlore.dev>
+Subject: firestarter: hash mismatch
+Date: Tue, 30 Jun 2020 17:17:27 +0000
+Message-ID: <91866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91865/commits/b02b51210184ee7e19da20bfd2c2b70ded5eec9c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91866
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/git-http/default.nix        | 10 +++----
- .../ocaml-modules/git-unix/default.nix        | 12 ++++++---
- .../development/ocaml-modules/git/default.nix | 27 ++++++++++++-------
- pkgs/top-level/ocaml-packages.nix             |  8 ++++--
- 4 files changed, 36 insertions(+), 21 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/ocaml-modules/git-http/default.nix b/pkgs/development/ocaml-modules/git-http/default.nix
-index 89a1803b5202..3b127c650063 100644
---- a/pkgs/development/ocaml-modules/git-http/default.nix
-+++ b/pkgs/development/ocaml-modules/git-http/default.nix
-@@ -1,12 +1,12 @@
--{ buildDunePackage, git, cohttp-lwt, alcotest, mtime, nocrypto }:
-+{ buildDunePackage, git, cohttp, cohttp-lwt }:
- 
- buildDunePackage {
- 	pname = "git-http";
--	inherit (git) version src;
-+	inherit (git) version src minimumOCamlVersion;
- 
--	buildInputs = [ alcotest mtime nocrypto ];
--	propagatedBuildInputs = [ git cohttp-lwt ];
--	doCheck = true;
-+	useDune2 = true;
-+
-+	propagatedBuildInputs = [ git cohttp cohttp-lwt ];
- 
- 	meta = {
- 		description = "Client implementation of the “Smart” HTTP Git protocol in pure OCaml";
-diff --git a/pkgs/development/ocaml-modules/git-unix/default.nix b/pkgs/development/ocaml-modules/git-unix/default.nix
-index 072d7fdb5cb9..0633b8af8f05 100644
---- a/pkgs/development/ocaml-modules/git-unix/default.nix
-+++ b/pkgs/development/ocaml-modules/git-unix/default.nix
-@@ -1,13 +1,17 @@
--{ buildDunePackage, git-http, cohttp-lwt-unix, tls, cmdliner, mtime }:
-+{ stdenv, buildDunePackage, git-http, cohttp, cohttp-lwt-unix
-+, mmap, cmdliner, mtime, alcotest, mirage-crypto-rng, tls
-+, io-page, git-binary
-+}:
- 
- buildDunePackage {
- 	pname = "git-unix";
--	inherit (git-http) version src;
-+	inherit (git-http) version src minimumOCamlVersion;
- 
- 	useDune2 = true;
- 
--	buildInputs = [ cmdliner mtime ];
--	propagatedBuildInputs = [ cohttp-lwt-unix git-http tls ];
-+	propagatedBuildInputs = [ mmap cmdliner git-http cohttp cohttp-lwt-unix mtime ];
-+	checkInputs = [ alcotest mirage-crypto-rng tls io-page git-binary ];
-+	doCheck = !stdenv.isAarch64;
- 
- 	meta = {
- 		description = "Unix backend for the Git protocol(s)";
-diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
-index 741e004979cf..d28e8ef2e7b4 100644
---- a/pkgs/development/ocaml-modules/git/default.nix
-+++ b/pkgs/development/ocaml-modules/git/default.nix
-@@ -1,23 +1,30 @@
--{ lib, fetchurl, buildDunePackage
--, alcotest, git, mtime, nocrypto
--, angstrom, astring, cstruct, decompress, digestif, encore, duff, fmt
-+{ stdenv, fetchurl, buildDunePackage
-+, alcotest, mtime, mirage-crypto-rng, tls, git-binary
-+, angstrom, astring, cstruct, decompress, digestif, encore, duff, fmt, checkseum
- , fpath, hex, ke, logs, lru, ocaml_lwt, ocamlgraph, ocplib-endian, uri, rresult
-+, stdlib-shims
- }:
- 
- buildDunePackage rec {
--  pname = "git";
--	version = "2.1.2";
-+	pname = "git";
-+	version = "2.1.3";
-+
-+	minimumOCamlVersion = "4.07";
-+	useDune2 = true;
- 
- 	src = fetchurl {
- 		url = "https://github.com/mirage/ocaml-git/releases/download/${version}/git-${version}.tbz";
--		sha256 = "0yyclsh255k7pvc2fcsdi8k2fcrr0by2nz6g3sqnwlimjyp7mz5j";
-+		sha256 = "1ppllv65vrkfrmx46aiq5879isffcjmg92z9rv2kh92a83h4lqax";
- 	};
- 
--	propagatedBuildInputs = [ angstrom astring cstruct decompress digestif encore duff fmt fpath hex ke logs lru ocaml_lwt ocamlgraph ocplib-endian uri rresult ];
--	checkInputs = lib.optionals doCheck [ alcotest git mtime nocrypto ];
--	doCheck = true;
-+	propagatedBuildInputs = [
-+		angstrom astring checkseum cstruct decompress digestif encore duff fmt fpath
-+		hex ke logs lru ocaml_lwt ocamlgraph ocplib-endian uri rresult stdlib-shims
-+	];
-+	checkInputs = [ alcotest mtime mirage-crypto-rng tls git-binary ];
-+	doCheck = !stdenv.isAarch64;
- 
--	meta = {
-+	meta = with stdenv; {
- 		description = "Git format and protocol in pure OCaml";
- 		license = lib.licenses.isc;
- 		maintainers = [ lib.maintainers.vbgl ];
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6708270f1bd9..bc7f1532f782 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -350,11 +350,15 @@ let
- 
-     gg = callPackage ../development/ocaml-modules/gg { };
- 
--    git = callPackage ../development/ocaml-modules/git { inherit (pkgs) git; };
-+    git = callPackage ../development/ocaml-modules/git {
-+      git-binary = pkgs.git;
-+    };
- 
-     git-http = callPackage ../development/ocaml-modules/git-http { };
- 
--    git-unix = callPackage ../development/ocaml-modules/git-unix { };
-+    git-unix = callPackage ../development/ocaml-modules/git-unix {
-+      git-binary = pkgs.git;
-+    };
- 
-     gmetadom = callPackage ../development/ocaml-modules/gmetadom { };
- 
+7110bf59e9fa7e867ded61a1199b475c8451b8ef
+
+```
+building '/nix/store/miamjhr86rsx5l494jmhskyakmm22i1l-source.drv'...
+
+trying https://github.com/tud-zih-energy/FIRESTARTER/archive/v1.7.4.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   134  100   134    0     0    572      0 --:--:-- --:--:-- --:--:--   572
+100 79570    0 79570    0     0   114k      0 --:--:-- --:--:-- --:--:--  857k
+unpacking source archive /build/v1.7.4.tar.gz
+hash mismatch in fixed-output derivation '/nix/store/ifh785pzf4zf9y7lhrnvm7kyj0drihw1-source':
+  wanted: sha256:161mg0h1hvp6bxfjdhyfqrljvphys896mfd36254rbgzxm38ibi7
+  got:    sha256:0zqfqb7hf48z39g1qhbl1iraf8rz4d629h1q6ikizckpzfq23kd0
+cannot build derivation '/nix/store/y3bb96h3cx39pphm1q5l53gm9rsac3wq-firestarter-1.7.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/y3bb96h3cx39pphm1q5l53gm9rsac3wq-firestarter-1.7.4.drv' failed
+```
+
+I don't know if we should just update it or not.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build -A firestarter` on master
+
+**Expected behavior**
+
+**Screenshots**
+
+**Additional context**
+
+**Notify maintainers**
+@astro
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.47, NixOS, 20.09pre231796.22a81aa5fc1 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(bbigras): `"home-manager, unstable-20.09pre231796.22a81aa5fc1"`
+ - channels(root): `"nixos-20.09pre231796.22a81aa5fc1, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91866
