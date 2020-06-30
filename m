@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workcraft: 3.2.6 -> 3.3.0
-Date: Tue, 30 Jun 2020 18:54:55 +0000
-Message-ID: <91878.patch.70d6442a59e5@nixpkgs.nixlore.dev>
-In-Reply-To: <91878@nixpkgs.nixlore.dev>
-References: <91878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (14/x)
+Date: Tue, 30 Jun 2020 18:57:38 +0000
+Message-ID: <91879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91878/commits/70d6442a59e500dd975bc571b98d45c562409954
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91879
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/workcraft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/workcraft/default.nix b/pkgs/applications/science/logic/workcraft/default.nix
-index 685d6ee48619..4038db17f938 100644
---- a/pkgs/applications/science/logic/workcraft/default.nix
-+++ b/pkgs/applications/science/logic/workcraft/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "workcraft";
--  version = "3.2.6";
-+  version = "3.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/workcraft/workcraft/releases/download/v${version}/workcraft-v${version}-linux.tar.gz";
--    sha256 = "1sfbxmk71gp7paw4l5azqr0lsgsyp4308gx2jz8w4k3nasfshz25";
-+    sha256 = "072i7kan2c9f4s9jxwqr4ccsi9979c12xhwr385sbq06rwyrna85";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Remove obsolete overrides on the following haskellPackages:
+
+lenz-template: -doJailbreak
+resolv: -dontCheck
+cassava: -doJailbreak
+language-ecmascript: -doJailbreak
+xmlhtml: -doJailbreak
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91879
+base-commit: 91f867f16056f66f5e3826f03aea4c69d43c29c9
