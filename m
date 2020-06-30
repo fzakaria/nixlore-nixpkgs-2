@@ -1,15 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tpanum" <tpanum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.1.1 -> 2.1.2
-Date: Tue, 30 Jun 2020 08:34:17 +0000
-Message-ID: <91807.merged.1593506057@nixpkgs.nixlore.dev>
-In-Reply-To: <91807@nixpkgs.nixlore.dev>
-References: <91807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.arc-menu: 43 -> 47
+Date: Tue, 30 Jun 2020 08:39:15 +0000
+Message-ID: <91814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91807
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91814
+X-GitHub-Login: tpanum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e75e5113cb342af739e373ecc62869a0fd78f5b.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91814
+base-commit: ad4deefa9f593091d464522ecdefd0944a47df32
