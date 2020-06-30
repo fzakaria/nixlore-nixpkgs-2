@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Mon, 29 Jun 2020 17:50:12 +0000
-Message-ID: <89793.c651268463@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: Silent runtime error due to not finding LLVMPolly.so
+Date: Tue, 30 Jun 2020 14:21:41 +0000
+Message-ID: <89954.c651824218@nixpkgs.nixlore.dev>
+In-Reply-To: <89954@nixpkgs.nixlore.dev>
+References: <89954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-651268463
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89954#issuecomment-651824218
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it can't be merged yet because the issue for which the binutils bump got reverted is not fixed yet (https://github.com/NixOS/nixpkgs/commit/24c96b92595e18e73645715427bba32adbaf7677).
+That version gives me errors about missing `stddef.h` while configuring, and missing `opencl-c.h` while building. I vaguely recall running into that before, not sure what made it go away though..
