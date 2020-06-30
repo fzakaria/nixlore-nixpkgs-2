@@ -1,46 +1,55 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/firebird: Type all options
-Date: Tue, 30 Jun 2020 08:29:10 +0000
-Message-ID: <91813.patch.b3d1377084a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/redis: Type all options
+Date: Tue, 30 Jun 2020 08:29:11 +0000
+Message-ID: <91813.patch.9786adf23b05@nixpkgs.nixlore.dev>
 In-Reply-To: <91813@nixpkgs.nixlore.dev>
 References: <91813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91813/commits/b3d1377084a2f2b1ffa682efaaa575e178604863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91813/commits/9786adf23b05218ddbb4623f803c5380c1751ecc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+redis: switch back to mkOption
 ---
- nixos/modules/services/databases/firebird.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/services/databases/redis.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
-index 95837aa1cea6..36dbb87f7303 100644
---- a/nixos/modules/services/databases/firebird.nix
-+++ b/nixos/modules/services/databases/firebird.nix
-@@ -59,6 +59,7 @@ in
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index f1777854e141..4d2554786a3b 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -133,12 +133,29 @@ in
+       };
  
-       port = mkOption {
-         default = "3050";
-+        type = types.port;
-         description = ''
-           Port Firebird uses.
-         '';
-@@ -66,6 +67,7 @@ in
+       slaveOf = mkOption {
+-        default = null; # { ip, port }
+-        description = "An attribute set with two attributes: ip and port to which this redis instance acts as a slave.";
++        type = with types; nullOr (submodule ({ ... }: {
++          options = {
++            ip = mkOption {
++              type = str;
++              description = "IP of the Redis master";
++              example = "192.168.1.100";
++            };
++
++            port = mkOption {
++              type = port;
++              description = "port of the Redis master";
++              default = 6379;
++            };
++          };
++        }));
++
++        default = null;
++        description = "IP and port to which this redis instance acts as a slave.";
+         example = { ip = "192.168.1.100"; port = 6379; };
+       };
  
-       user = mkOption {
-         default = "firebird";
+       masterAuth = mkOption {
 +        type = types.str;
-         description = ''
-           User account under which firebird runs.
-         '';
-@@ -73,6 +75,7 @@ in
- 
-       baseDir = mkOption {
-         default = "/var/db/firebird"; # ubuntu is using /var/lib/firebird/2.1/data/.. ?
-+        type = types.str;
-         description = ''
-           Location containing data/ and system/ directories.
-           data/ stores the databases, system/ stores the password database security2.fdb.
+         default = null;
+         description = ''If the master is password protected (using the requirePass configuration)
+         it is possible to tell the slave to authenticate before starting the replication synchronization
