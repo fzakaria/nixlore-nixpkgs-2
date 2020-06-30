@@ -1,12 +1,12 @@
 From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] vimPlugins.coc-vimlsp: init at 2020-07-01
-Date: Tue, 30 Jun 2020 21:29:32 +0000
-Message-ID: <91894.patch.fea0dcf3ab39@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] vimPlugins.coc-markdownlint: init at 2020-07-08
+Date: Tue, 30 Jun 2020 21:29:33 +0000
+Message-ID: <91894.patch.ee0dc56eed19@nixpkgs.nixlore.dev>
 In-Reply-To: <91894@nixpkgs.nixlore.dev>
 References: <91894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91894/commits/fea0dcf3ab3989d1c8e25d11c8344671655f8e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91894/commits/ee0dc56eed191013c988543633b3a7b2cbbebbe5
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4a3899848687..95e421b0e044 100644
+index 95e421b0e044..b66ad8552e52 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -759,6 +759,18 @@ let
-     meta.homepage = "https://github.com/neoclide/coc-vetur/";
+@@ -543,6 +543,18 @@ let
+     meta.homepage = "https://github.com/neoclide/coc-lists/";
    };
  
-+  coc-vimlsp = buildVimPluginFrom2Nix {
-+    pname = "coc-vimlsp";
-+    version = "2020-07-01";
++  coc-markdownlint = buildVimPluginFrom2Nix {
++    pname = "coc-markdownlint";
++    version = "2020-07-08";
 +    src = fetchFromGitHub {
-+      owner = "iamcco";
-+      repo = "coc-vimlsp";
-+      rev = "0b7001dfe05cb89546ce00684fcfdb14321cc7db";
-+      sha256 = "001a1l5b7jbs1810i5vg10avqbsbf9f1lm7darvn70jsiccz3f4y";
++      owner = "fannheyward";
++      repo = "coc-markdownlint";
++      rev = "4ec732afabd22d7d093eeee905287e342ca3e98f";
++      sha256 = "0xlk6fbf9rjd6r9bzldk5xn5f25gs6y9yzfsgshg555ybfy3dyjk";
 +    };
-+    meta.homepage = "https://github.com/iamcco/coc-vimlsp/";
++    meta.homepage = "https://github.com/fannheyward/coc-markdownlint/";
 +  };
 +
-   coc-vimtex = buildVimPluginFrom2Nix {
-     pname = "coc-vimtex";
-     version = "2020-07-22";
+   coc-metals = buildVimPluginFrom2Nix {
+     pname = "coc-metals";
+     version = "2020-08-09";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 55ce6d1a8923..a0ab142caaa8 100644
+index a0ab142caaa8..c7c5f0ec358f 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -149,6 +149,7 @@ hrsh7th/vim-vsnip-integ
- hsanson/vim-android
- hsitz/VimOrganizer
- iamcco/coc-spell-checker
-+iamcco/coc-vimlsp
- ianks/vim-tsx
- idris-hackers/idris-vim
- ihsanturk/neuron.vim
+@@ -100,6 +100,7 @@ enomsg/vim-haskellConcealPlus
+ ensime/ensime-vim
+ ervandew/supertab
+ esneider/YUNOcommit.vim
++fannheyward/coc-markdownlint
+ fannheyward/coc-rust-analyzer
+ farmergreg/vim-lastplace
+ fatih/vim-go
