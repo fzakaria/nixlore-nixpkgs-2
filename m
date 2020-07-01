@@ -1,40 +1,38 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc810x: remove obsolete overrides (5/x)
-Date: Wed, 01 Jul 2020 15:44:28 +0000
-Message-ID: <91952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc810x: remove obsolete overrides (5/x)
+Date: Wed, 01 Jul 2020 15:44:29 +0000
+Message-ID: <91952.patch.129b21a4264f@nixpkgs.nixlore.dev>
+In-Reply-To: <91952@nixpkgs.nixlore.dev>
+References: <91952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91952/commits/129b21a4264f07a2dc43112a67fa01f033029397
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
-
 cabal-plan: -doJailbreak
 cborg: -doJailbreak
 cborg-json: -doJailbreak
 relude: -dontCheck, -doJailbreak
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91952
-base-commit: 91f867f16056f66f5e3826f03aea4c69d43c29c9
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 98e814b79d7d..2f18c49bfdc5 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -101,11 +101,7 @@ self: super: {
+   # Jailbreak to fix the build.
+   aeson-diff = doJailbreak super.aeson-diff;
+   brick = doJailbreak super.brick;
+-  cabal-plan = doJailbreak super.cabal-plan;
+-  cborg = doJailbreak super.cborg;
+-  cborg-json = doJailbreak super.cborg-json;
+   exact-pi = doJailbreak super.exact-pi;
+-  relude = dontCheck (doJailbreak super.relude);
+   serialise = doJailbreak super.serialise;
+   setlocale = doJailbreak super.setlocale;
+   shellmet = doJailbreak super.shellmet;
