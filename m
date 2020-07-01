@@ -1,17 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yaru: no shell theme (for GNOME Shell)
-Date: Wed, 01 Jul 2020 12:56:25 +0000
-Message-ID: <91710.c652401737@nixpkgs.nixlore.dev>
-In-Reply-To: <91710@nixpkgs.nixlore.dev>
-References: <91710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2019.1.1 -> 2020.1.3, simgear: 2020.1.{1 -> 3}
+Date: Wed, 01 Jul 2020 12:59:19 +0000
+Message-ID: <91793.c652403066@nixpkgs.nixlore.dev>
+In-Reply-To: <91793@nixpkgs.nixlore.dev>
+References: <91793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91710#issuecomment-652401737
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91793#issuecomment-652403066
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexeymuranov Yes, upstream added a script to make those links in 20.04.1 and no sooner.
-
-https://github.com/ubuntu/yaru/commits/master/gnome-shell/src/install-shell.sh
+I reverted the version to 2020.1.2, this seems to build. Best to have something working at all. We can bump the version further later.
