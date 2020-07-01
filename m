@@ -1,94 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tint2: format with nixpkgs-fmt
-Date: Wed, 01 Jul 2020 14:51:17 +0000
-Message-ID: <91949.patch.5f21dfd30609@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tint2: fix doc directory
+Date: Wed, 01 Jul 2020 14:51:18 +0000
+Message-ID: <91949.patch.5c021a4bbd81@nixpkgs.nixlore.dev>
 In-Reply-To: <91949@nixpkgs.nixlore.dev>
 References: <91949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91949/commits/5f21dfd306093a86f60698d1e49acdf25cce6dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91949/commits/5c021a4bbd813a98de960e2e804425f69f559a74
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- use pkg-config instead of pkgconfig
-- do not explicitly enable parallel building, as its automatically
-enabled for cmake projects
+Documentation files should not be installed directly at $out/share/doc
+because they may collide with files from other packages when paths are
+linked in the system environment.
 ---
- pkgs/applications/misc/tint2/default.nix | 56 +++++++++++++++++++-----
- 1 file changed, 46 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/tint2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index dc991402eec6..242a4e76c05a 100644
+index 242a4e76c05a..326dd3c0d92a 100644
 --- a/pkgs/applications/misc/tint2/default.nix
 +++ b/pkgs/applications/misc/tint2/default.nix
-@@ -1,7 +1,25 @@
--{ stdenv, fetchFromGitLab, pkgconfig, cmake, gettext, cairo, pango, pcre
--, glib, imlib2, gtk2, libXinerama, libXrender, libXcomposite, libXdamage
--, libX11, libXrandr, librsvg, libpthreadstubs, libXdmcp
--, libstartup_notification, wrapGAppsHook
-+{ stdenv
-+, fetchFromGitLab
-+, pkg-config
-+, cmake
-+, gettext
-+, cairo
-+, pango
-+, pcre
-+, glib
-+, imlib2
-+, gtk2
-+, libXinerama
-+, libXrender
-+, libXcomposite
-+, libXdamage
-+, libX11
-+, libXrandr
-+, librsvg
-+, libpthreadstubs
-+, libXdmcp
-+, libstartup_notification
-+, wrapGAppsHook
- }:
+@@ -59,6 +59,10 @@ stdenv.mkDerivation rec {
+     libstartup_notification
+   ];
  
- stdenv.mkDerivation rec {
-@@ -15,13 +33,31 @@ stdenv.mkDerivation rec {
-     sha256 = "1937z0kixb6r82izj12jy4x8z4n96dfq1hx05vcsvsg1sx3wxgb0";
-   };
- 
--  enableParallelBuilding = true;
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    gettext
-+    wrapGAppsHook
++  cmakeFlags = [
++    "-Ddocdir=share/doc/${pname}"
 +  ];
- 
--  nativeBuildInputs = [ pkgconfig cmake gettext wrapGAppsHook ];
--
--  buildInputs = [ cairo pango pcre glib imlib2 gtk2 libXinerama libXrender
--    libXcomposite libXdamage libX11 libXrandr librsvg libpthreadstubs
--    libXdmcp libstartup_notification ];
-+  buildInputs = [
-+    cairo
-+    pango
-+    pcre
-+    glib
-+    imlib2
-+    gtk2
-+    libXinerama
-+    libXrender
-+    libXcomposite
-+    libXdamage
-+    libX11
-+    libXrandr
-+    librsvg
-+    libpthreadstubs
-+    libXdmcp
-+    libstartup_notification
-+  ];
- 
++
    postPatch = ''
      for f in ./src/launcher/apps-common.c \
+              ./src/launcher/icon-theme-common.c
