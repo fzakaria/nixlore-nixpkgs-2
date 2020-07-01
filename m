@@ -1,59 +1,82 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3.pkgs.graphql-server-core: 1.2.0 -> 2.0.0
-Date: Wed, 01 Jul 2020 17:18:27 +0000
-Message-ID: <91958.patch.cfda348d50e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] homeassistant: 0.112.2 -> 0.112.3
+Date: Wed, 01 Jul 2020 17:18:28 +0000
+Message-ID: <91958.patch.7e8b36ea7910@nixpkgs.nixlore.dev>
 In-Reply-To: <91958@nixpkgs.nixlore.dev>
 References: <91958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958/commits/cfda348d50e34e1cc14ae48917e13c0832cde02a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958/commits/7e8b36ea7910e58a1d4e18f69d9a2e8a413ca9a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphql-server-core/default.nix              | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix           | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graphql-server-core/default.nix b/pkgs/development/python-modules/graphql-server-core/default.nix
-index e12d71836f18..e26e936f48fd 100644
---- a/pkgs/development/python-modules/graphql-server-core/default.nix
-+++ b/pkgs/development/python-modules/graphql-server-core/default.nix
-@@ -1,23 +1,33 @@
- { buildPythonPackage
- , fetchFromGitHub
- , lib
--
- , black
- , graphql-core
- , promise
-+, fetchpatch
-+, pythonOlder
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index e9e3e8bfc5c8..275843cf66d9 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "graphql-server-core";
--  version = "1.2.0";
-+  version = "2.0.0";
+ {
+-  version = "0.112.2";
++  version = "0.112.3";
+   components = {
+     "abode" = ps: with ps; [ ]; # missing inputs: abodepy
+     "acer_projector" = ps: with ps; [ pyserial];
+@@ -144,7 +144,7 @@
+     "darksky" = ps: with ps; [ python-forecastio];
+     "datadog" = ps: with ps; [ datadog];
+     "ddwrt" = ps: with ps; [ ];
+-    "debugpy" = ps: with ps; [ ]; # missing inputs: debugpy
++    "debugpy" = ps: with ps; [ debugpy];
+     "deconz" = ps: with ps; [ ]; # missing inputs: pydeconz
+     "decora" = ps: with ps; [ bluepy]; # missing inputs: decora
+     "decora_wifi" = ps: with ps; [ ]; # missing inputs: decora_wifi
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index e2cbf2e011bc..5ed86a5a4085 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -72,7 +72,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "graphql-python";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "123q3xziv0s22h10v3f5slirf4b6nxj0hnmarwx9vws6x21bgrgh";
-+    sha256 = "1w3biv2za2m1brwjy0z049c2m94gm1zfwxzgc6lwrsci724jv9fr";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "0.112.2";
++  hassVersion = "0.112.3";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -91,7 +91,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "0pz1q5gaj6zm71ws63zpidhacbq8xyyvhzxj55i6bmb1r2nhxxpa";
++    sha256 = "1azfbjnyaamdnl2f3cllh6pd3kinl1wjqb4hlb569gb8zqs5bsx2";
    };
  
-+  disable = pythonOlder "3.6";
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/graphql-python/graphql-server-core/commit/865ee9d5602f352c958f6f7e15adbe9abe216784.patch";
-+      sha256 = "03p44p4j8rys7mgamh2h9ibbnac2cqwvp5f5hrl2avj2hh0l6j46";
-+    })
-+  ];
-+
    propagatedBuildInputs = [
-     graphql-core
-     promise
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index 75c63ec63cbd..54ef4d04e199 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -4,11 +4,11 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20200702.0";
++  version = "20200702.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1shdz9b0raspwwnkfzxmyn8mrfgc5prl79g7yn0m4z8m1k7pnd36";
++    sha256 = "0ikzqwwm4m15x2m5byy7r005cfdxk7ajfyz9ljv4nsa3y3g2riw4";
+   };
+ 
+   # no Python tests implemented
