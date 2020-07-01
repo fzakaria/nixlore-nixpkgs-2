@@ -1,15 +1,16 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] targetcli: 2.1.51 -> 2.1.53
-Date: Wed, 01 Jul 2020 00:49:36 +0000
-Message-ID: <91859.merged.1593564576@nixpkgs.nixlore.dev>
-In-Reply-To: <91859@nixpkgs.nixlore.dev>
-References: <91859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souffle: 1.7.1 -> 2.0.0
+Date: Wed, 01 Jul 2020 00:52:13 +0000
+Message-ID: <91841.c652123184@nixpkgs.nixlore.dev>
+In-Reply-To: <91841@nixpkgs.nixlore.dev>
+References: <91841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91841#issuecomment-652123184
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d50f23ab893a6ec37c17a8a7b172d5e310e82f1f.
+@GrahamcOfBorg eval
+@GrahamcOfBorg build souffle
