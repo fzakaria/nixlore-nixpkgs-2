@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl530Packages.PerconaToolkit doesn't exec (Exec format error)
-Date: Wed, 01 Jul 2020 22:26:27 +0000
-Message-ID: <91419.closed.1593642387@nixpkgs.nixlore.dev>
-In-Reply-To: <91419@nixpkgs.nixlore.dev>
-References: <91419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: init at 0.8.0
+Date: Wed, 01 Jul 2020 22:38:16 +0000
+Message-ID: <91342.c652680205@nixpkgs.nixlore.dev>
+In-Reply-To: <91342@nixpkgs.nixlore.dev>
+References: <91342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91419
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91342#issuecomment-652680205
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I had a similar issue when packaging ``python3Packages.retworkx`` which uses ``pyo3`` https://github.com/NixOS/nixpkgs/pull/84945, I'm honestly amazed that you got this to work at all. My solution was to use a pre-compiled wheel, which looks like it might be an option here? https://pypi.org/project/tokenizers/#files
