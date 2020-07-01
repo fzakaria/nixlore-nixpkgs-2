@@ -1,22 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tinycss2: remove failing lint test
-Date: Wed, 01 Jul 2020 19:10:15 +0000
-Message-ID: <91967.r441130058@nixpkgs.nixlore.dev>
-In-Reply-To: <91967@nixpkgs.nixlore.dev>
-References: <91967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon: 0.6.3 -> 0.6.4; pythonPackages.matrix-nio: 0.12.0 -> 0.14.1
+Date: Wed, 01 Jul 2020 19:10:30 +0000
+Message-ID: <91968.rc448563744@nixpkgs.nixlore.dev>
+In-Reply-To: <91968.patch.dda7c9c459a2@nixpkgs.nixlore.dev>
+References: <91968@nixpkgs.nixlore.dev> <91968.patch.dda7c9c459a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91967#pullrequestreview-441130058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91968#discussion_r448563744
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+> @@ -51,6 +51,12 @@ buildPythonApplication rec {
+>    # darwin has difficulty communicating with server, fails some integration tests
+>    doCheck = !stdenv.isDarwin;
+> 
+> +  postPatch = ''
+> +    set -x
+> +    sed -i 's/"matrix-nio\[e2e\] <= 0.14"/"matrix-nio[e2e] >= 0.14, < 0.15"/' setup.py
 
-LGTM
-
-Result of nixpkgs-review pr 91967 [1](https://github.com/Mic92/nixpkgs-review)  13 packages built:
-- python37Packages.cairosvg  - python37Packages.cssselect2  - python37Packages.pygal  - python37Packages.tinycss2  - python37Packages.weasyprint  - python37Packages.xml2rfc  - python38Packages.cairosvg  - python38Packages.cssselect2  - python38Packages.pygal  - python38Packages.tinycss2  - python38Packages.weasyprint  - xml2rfc (python38Packages.xml2rfc)  - sourcehut.metasrht
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+"future-proof"
+tests will make sure the package is still valid
+```suggestion
+    sed -i 's/"matrix-nio\[e2e\] <= 0.14"/"matrix-nio[e2e]"/' setup.py
+```
