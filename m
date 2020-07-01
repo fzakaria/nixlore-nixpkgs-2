@@ -1,41 +1,40 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc810x: remove obsolete overrides (2/x)
-Date: Wed, 01 Jul 2020 14:42:30 +0000
-Message-ID: <91947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc810x: remove obsolete overrides (2/x)
+Date: Wed, 01 Jul 2020 14:42:31 +0000
+Message-ID: <91947.patch.78898bfe9052@nixpkgs.nixlore.dev>
+In-Reply-To: <91947@nixpkgs.nixlore.dev>
+References: <91947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91947/commits/78898bfe90528c601b0f3b4bd658de68684da14d
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
 
 feed: -doJailbreak
 hashable: -doJailbreak
 parallel: -doJailbreak
 regex-base: -doJailbreak
 regex-compat: -doJailbreak
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91947
-base-commit: 91f867f16056f66f5e3826f03aea4c69d43c29c9
+ .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 98e814b79d7d..d60c728708b7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -66,12 +66,7 @@ self: super: {
+   ChasingBottoms = doJailbreak super.ChasingBottoms;
+   ed25519 = doJailbreak super.ed25519;
+   email-validate = doJailbreak super.email-validate;  # https://github.com/Porges/email-validate-hs/issues/51
+-  feed = doJailbreak super.feed;  # https://github.com/bergmark/feed/issues/48
+-  hashable = doJailbreak super.hashable;
+   pandoc = doJailbreak super.pandoc;
+-  parallel = doJailbreak super.parallel;
+-  regex-base = doJailbreak super.regex-base;
+-  regex-compat = doJailbreak super.regex-compat;
+   regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
+   regex-posix = doJailbreak super.regex-posix;
+   regex-tdfa = doJailbreak super.regex-tdfa;
