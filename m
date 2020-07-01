@@ -1,39 +1,60 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.jellyfin-apiclient-python: 1.4.0 -> 1.5.1
-Date: Wed, 01 Jul 2020 11:54:04 +0000
-Message-ID: <91935.patch.1c36177a7aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jellyfin-mpv-shim: 1.4.2 -> 1.5.11
+Date: Wed, 01 Jul 2020 11:54:05 +0000
+Message-ID: <91935.patch.6a39b907f6e5@nixpkgs.nixlore.dev>
 In-Reply-To: <91935@nixpkgs.nixlore.dev>
 References: <91935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91935/commits/1c36177a7aba430d2177cd4ee804909ea141964b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91935/commits/6a39b907f6e5868d7b3bfeb5e128bcd8a195ddc9
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jellyfin-apiclient-python/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/video/jellyfin-mpv-shim/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-index 15aed1502b17..79a711d07d05 100644
---- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-+++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+index de9310740912..4021fda68b9a 100644
+--- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
++++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+@@ -4,13 +4,13 @@
  
- buildPythonPackage rec {
-   pname = "jellyfin-apiclient-python";
--  version = "1.4.0";
-+  version = "1.5.1";
-   disabled = pythonOlder "3.6";
+ buildPythonApplication rec {
+   pname = "jellyfin-mpv-shim";
+-  version = "1.4.2";
++  version = "1.5.11";
  
    src = fetchFromGitHub {
      owner = "iwalton3";
-     repo = "jellyfin-apiclient-python";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0b4ij19xjwn0wm5076fx8n4phjbsfx84x9qdrwm8c2r3ld8w7hk4";
-+    sha256 = "1mzs4i9c4cf7pmymsyzs8x17hvjs8g9wr046l4f85rkzmz23v1rp";
+-    sha256 = "1cnii5wj0pgqg3dqk5cm6slpbs3730x8ippps4cjbsxcsrmqjpx6";
++    sha256 = "14hm8yccdp7w1vdnvdzafk1byhaq1qsr33i4962s1nvm9lafxkr7";
+     fetchSubmodules = true; # needed for display_mirror css file
    };
  
-   propagatedBuildInputs = [ requests websocket_client ];
+@@ -25,6 +25,12 @@ buildPythonApplication rec {
+     rm jellyfin_mpv_shim/win_utils.py
+   '';
+ 
++  # disable the desktop client for now
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'jellyfin-mpv-desktop=jellyfin_mpv_shim.mpv_shim:main_desktop'," ""
++  '';
++
+   propagatedBuildInputs = [
+     jellyfin-apiclient-python
+     mpv
+@@ -42,7 +48,7 @@ buildPythonApplication rec {
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/iwalton3/jellyfin-mpv-shim";
+-    description = "Allows casting of videos to MPV via the jellyfin mobile and web app.";
++    description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jojosch ];
+   };
