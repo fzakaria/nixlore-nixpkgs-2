@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.2.0 -> 1.3.1
-Date: Tue, 30 Jun 2020 23:29:03 +0000
-Message-ID: <91515.c652100297@nixpkgs.nixlore.dev>
-In-Reply-To: <91515@nixpkgs.nixlore.dev>
-References: <91515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check: 0.14.0 -> 0.15.0
+Date: Wed, 01 Jul 2020 04:36:22 +0000
+Message-ID: <91539.closed.1593578182@nixpkgs.nixlore.dev>
+In-Reply-To: <91539@nixpkgs.nixlore.dev>
+References: <91539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91515#issuecomment-652100297
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91539
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build onnxruntime
+Closed without merging.
