@@ -1,19 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: z3: Add Java bindings
-Date: Wed, 01 Jul 2020 18:30:12 +0000
-Message-ID: <91939.c652579466@nixpkgs.nixlore.dev>
-In-Reply-To: <91939@nixpkgs.nixlore.dev>
-References: <91939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pykwalify: init at 1.7.0
+Date: Wed, 01 Jul 2020 18:30:46 +0000
+Message-ID: <91965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91939#issuecomment-652579466
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91965
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->@7c6f434c Cool, thanks for the quick feedback. I am new to nix, so please excuse me, but do you mean to implement something analogous to, say [`sslSupport` in `mutt`](https://github.com/NixOS/nixpkgs/blob/391c2778d4ad9cc5167387d788041c1b53be97f6/pkgs/applications/networking/mailreaders/mutt/default.nix#L2)?
+###### Motivation for this change
 
-Yes, looks good.
+Require `pykwalify` package to be able to build `west` on Nix.
 
-(not sure if I should also make Python optional now that bindings are optional…)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91965
+base-commit: 55668eb671b915b49bcaaeec4518cc49d8de0a99
