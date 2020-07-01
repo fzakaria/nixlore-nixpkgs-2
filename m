@@ -1,33 +1,34 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.qasm2image: mark broken
-Date: Wed, 01 Jul 2020 13:50:08 +0000
-Message-ID: <91941.patch.88916bfcf4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <91941@nixpkgs.nixlore.dev>
-References: <91941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cypress: 4.8.0 -> 4.9.0
+Date: Wed, 01 Jul 2020 13:54:51 +0000
+Message-ID: <91942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/88916bfcf4f995f7889873621a3d4d233c7732bf
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91942
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reasons: Last update was Oct 2018 (no activity on GitHub since), failed
-tests don't error out the build (i.e. failed build can still succeed),
-and this package has not been kept updated to reflect the changing
-python3Packages.qiskit API.
----
- pkgs/development/python-modules/qasm2image/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/qasm2image/default.nix b/pkgs/development/python-modules/qasm2image/default.nix
-index 9748e3e43483..962ba62f509c 100644
---- a/pkgs/development/python-modules/qasm2image/default.nix
-+++ b/pkgs/development/python-modules/qasm2image/default.nix
-@@ -48,5 +48,6 @@ buildPythonPackage {
-     maintainers = with lib.maintainers; [
-       pandaman
-     ];
-+    broken = true;  # last update Oct 2018, failed tests don't error the build, and out-of-date with latest python3Packages.qiskit
-   };
- }
+###### Motivation for this change
+
+New version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91942
+base-commit: 07eef329b2a32913b3cab6bd19be6cd6397bd5df
