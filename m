@@ -1,37 +1,22 @@
-From: "Christian Mainka" <Christian.Mainka@rub.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] joplin-desktop: 227 -> 233
-Date: Wed, 01 Jul 2020 14:44:52 +0000
-Message-ID: <91948.patch.4ba054ee37f3@nixpkgs.nixlore.dev>
-In-Reply-To: <91948@nixpkgs.nixlore.dev>
-References: <91948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: 1.6.23 -> 1.6.24, mark broken due to EOL
+Date: Wed, 01 Jul 2020 14:44:54 +0000
+Message-ID: <91938.rc448414490@nixpkgs.nixlore.dev>
+In-Reply-To: <91938.patch.b3c794d610b9@nixpkgs.nixlore.dev>
+References: <91938@nixpkgs.nixlore.dev> <91938.patch.b3c794d610b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91948/commits/4ba054ee37f3e0befadc01aa8592373b7fb20654
-X-GitHub-Login: CheariX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91938#discussion_r448414490
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/openafs/1.6/default.nix b/pkgs/servers/openafs/1.6/default.nix
+> @@ -85,5 +85,6 @@ stdenv.mkDerivation {
+>      license = licenses.ipl10;
+>      platforms = platforms.linux;
+>      maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
+> +    broken = true;
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index d97280397f8a..656cc6f69b95 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.0.227";
-+  version = "1.0.233";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
--    sha256 = "1b6sfnb3x9v55imi0105f2ligxrf5sqw2gak3zxwiqy5l4wgyhgz";
-+    sha256 = "1fmk56b9b70ly1r471mhppr8fz1wm2gpxji1v760ynha8fqy7qg1";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Maybe add a comment on why this is marked as broken here?
