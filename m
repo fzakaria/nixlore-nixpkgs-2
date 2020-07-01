@@ -1,38 +1,30 @@
-From: "Siva Mahadevan" <me@svmhdvn.name>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc810x: remove obsolete overrides (1/x)
-Date: Wed, 01 Jul 2020 14:24:52 +0000
-Message-ID: <91945.patch.e522cf0cd7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <91945@nixpkgs.nixlore.dev>
-References: <91945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pywebview: 3.2 -> 3.3.1
+Date: Wed, 01 Jul 2020 14:26:20 +0000
+Message-ID: <91926.rc448401394@nixpkgs.nixlore.dev>
+In-Reply-To: <91926.rc448370097@nixpkgs.nixlore.dev>
+References: <91926@nixpkgs.nixlore.dev> <91926.rc448370097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91945/commits/e522cf0cd7d8c603f976996560f8574d88c6ae05
-X-GitHub-Login: svmhdvn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91926#discussion_r448401394
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-async: -doJailbreak
-ChasingBottoms: -doJailbreak
-ed25519: -doJailbreak
-email-validate: -doJailbreak
----
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
+> @@ -1,14 +1,15 @@
+> -{ lib, buildPythonPackage, fetchFromGitHub }:
+> +{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pywebview";
+> -  version = "3.2";
+> +  version = "3.3.1";
+> +  disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 100de850de9d..8299fbae7a2d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -61,11 +61,7 @@ self: super: {
-   haddock-library = self.haddock-library_1_9_0;
- 
-   # Jailbreak to fix the build.
--  async = doJailbreak super.async;
-   base-noprelude = doJailbreak super.base-noprelude;
--  ChasingBottoms = doJailbreak super.ChasingBottoms;
--  ed25519 = doJailbreak super.ed25519;
--  email-validate = doJailbreak super.email-validate;  # https://github.com/Porges/email-validate-hs/issues/51
-   pandoc = doJailbreak super.pandoc;
-   regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
-   regex-posix = doJailbreak super.regex-posix;
+Implemented these changes. But now i'm back with my problem regarding missing GUI dependencies (see my initial PR which added `pywebview` as a dependency for `jellyfin-mpv-shim`: https://github.com/NixOS/nixpkgs/pull/81817#issuecomment-597247695).
+
+Are you familiar on how to properly add the various dependencies (QT/GTK/...) and maybe give me some hints? 
+
+I tried adding e.g. `pyqt5` to the inputs list but the tests still complained about `ModuleNotFoundError: No module named 'PyQt5'` and so on.
