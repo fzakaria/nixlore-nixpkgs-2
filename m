@@ -1,18 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepathy-qt: 0.9.7 -> 0.9.8
-Date: Wed, 01 Jul 2020 23:38:18 +0000
-Message-ID: <91957.c652696842@nixpkgs.nixlore.dev>
-In-Reply-To: <91957@nixpkgs.nixlore.dev>
-References: <91957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord: Init at 0.0.4
+Date: Wed, 01 Jul 2020 23:43:16 +0000
+Message-ID: <91738.rc448671253@nixpkgs.nixlore.dev>
+In-Reply-To: <91738.rc447292012@nixpkgs.nixlore.dev>
+References: <91738@nixpkgs.nixlore.dev> <91738.rc447292012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91957#issuecomment-652696842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91738#discussion_r448671253
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes are looking okay at a glance:
+> diff --git a/pkgs/applications/networking/instant-messengers/gtkcord/default.nix b/pkgs/applications/networking/instant-messengers/gtkcord/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    sha256 = "0n9600s50zpx8kv89icrlxarm3633gnizg1sq1zpask8bbv2xnfd";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig go ];
+> +  
+> +  buildInputs = [ gnome3.glib gnome3.gtk libhandy ];
+> +
+> +  desktopFile = makeDesktopItem {
 
-https://github.com/TelepathyIM/telepathy-qt/releases/tag/telepathy-qt-0.9.8
-https://github.com/TelepathyIM/telepathy-qt/compare/telepathy-qt-0.9.7...telepathy-qt-0.9.8
+Could you also please add a comment linking to the issue to the line above, so it is easier to check if it is resolved when updating the package?
