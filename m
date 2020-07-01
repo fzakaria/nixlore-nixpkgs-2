@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pepeiborra" <pepeiborra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 14.2.9 -> 14.2.10
-Date: Wed, 01 Jul 2020 08:52:20 +0000
-Message-ID: <91919.c652286724@nixpkgs.nixlore.dev>
-In-Reply-To: <91919@nixpkgs.nixlore.dev>
-References: <91919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Wed, 01 Jul 2020 08:54:06 +0000
+Message-ID: <91557.c652287655@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91919#issuecomment-652286724
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-652287655
+X-GitHub-Login: pepeiborra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test ceph-multi-node ceph-single-node
+> > I suspect it's quite a few packages that have comments in their test suites that trip up the Haddock parser. Even if we open PRs for all of them, it would take a long time for all those PRs to get merged and eventually released.
+> 
+> This is speculation, though. I'd rather _know_ how many packages actually break, and we have the means to find out thanks to Hydra.
+
+I'm not that familiar with Nix and Hydra. Do I just push a change to my branch to turn the setting on and wait for results?
