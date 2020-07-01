@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcelog: 169 -> 170
-Date: Wed, 01 Jul 2020 05:02:00 +0000
-Message-ID: <90054.reopened.1593579720@nixpkgs.nixlore.dev>
-In-Reply-To: <90054@nixpkgs.nixlore.dev>
-References: <90054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.libobjc: 1.9 -> 2.0
+Date: Wed, 01 Jul 2020 05:02:36 +0000
+Message-ID: <90017.reopened.1593579756@nixpkgs.nixlore.dev>
+In-Reply-To: <90017@nixpkgs.nixlore.dev>
+References: <90017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90017
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
