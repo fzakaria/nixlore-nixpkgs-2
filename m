@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: 0.6.1 -> 0.6.999
-Date: Wed, 01 Jul 2020 15:59:37 +0000
-Message-ID: <91913.c652505404@nixpkgs.nixlore.dev>
-In-Reply-To: <91913@nixpkgs.nixlore.dev>
-References: <91913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.9.0 -> 68.10.0
+Date: Wed, 01 Jul 2020 16:02:18 +0000
+Message-ID: <91932.r441005044@nixpkgs.nixlore.dev>
+In-Reply-To: <91932@nixpkgs.nixlore.dev>
+References: <91932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91913#issuecomment-652505404
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91932#pullrequestreview-441005044
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh sweet, I just noticed I was buiilding qtwebkit because of zeal this morning.
+Approved.
+
+Both seem to work fine for me.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
