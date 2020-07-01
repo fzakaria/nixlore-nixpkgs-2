@@ -1,31 +1,51 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kpine" <kpine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: make -nostdinc work as intended
-Date: Wed, 01 Jul 2020 22:05:14 +0000
-Message-ID: <91974.rc448640314@nixpkgs.nixlore.dev>
-In-Reply-To: <91974.rc448613587@nixpkgs.nixlore.dev>
-References: <91974@nixpkgs.nixlore.dev> <91974.rc448613587@nixpkgs.nixlore.dev>
+Subject: Wrong/confusing package name for Dracula Vim colorscheme plugin
+Date: Wed, 01 Jul 2020 22:12:23 +0000
+Message-ID: <91976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91974#discussion_r448640314
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91976
+X-GitHub-Login: kpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-> @@ -45,6 +45,12 @@ in stdenv.mkDerivation {
->      NIX_LDFLAGS="-L$NIX_BUILD_TOP/foo/lib -rpath $NIX_BUILD_TOP/foo/lib" $CC -lfoo -o ldflags-check ${./ldflags-main.c}
->      ./ldflags-check
->  
-> +    printf "Check whether -nostdinc and -nostdinc++ is handled correctly" >&2
-> +    $CC -nostdinc -o nostdinc-main nostdinc-main.c
+**Describe the bug**
+The package name for the [Dracula colorscheme vim plugin](https://github.com/dracula/vim/) is confusingly named `nixpkgs.vimPlugins.vim`.
 
-This breaks currently the linker,
-Not quite sure why though....
+**To Reproduce**
+N/A
+
+**Expected behavior**
+I was expecting the package to be named something like `nixpkgs.vimPlugins.dracula` or `nixpkgs.vimPlugins.vim-dracula`. For example, another colorscheme, gruvbox, is called `nixpkgs.vimPlugins.gruvbox`. Searching the packages for "dracula" turns up no results related to vim.
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/791794/86295889-6d418180-bbac-11ea-9b85-5ca0a7dc3907.png)
+
+![image](https://user-images.githubusercontent.com/791794/86295171-da541780-bbaa-11ea-965c-399f2c0013aa.png)
+
+**Additional context**
+If I understand correctly, it looks like when it was [originally added](https://github.com/NixOS/nixpkgs/pull/20313) the package was named `dracula`. At some point the vim plugins were updated to be automatically generated based on the Github project name. Since the project is `dracula/vim`, the package name becomes `vim`.
+
+**Notify maintainers**
+
+**Metadata**
 ```
-/nix/store/ja5wbdpcqbfbpidgl4k08pwjqxsgynm2-binutils-2.31.1/bin/ld: cannot find crt1.o: No such file or directory
-/nix/store/ja5wbdpcqbfbpidgl4k08pwjqxsgynm2-binutils-2.31.1/bin/ld: cannot find crt1.o: No such file or directory
-/nix/store/ja5wbdpcqbfbpidgl4k08pwjqxsgynm2-binutils-2.31.1/bin/ld: cannot find crti.o: No such file or directory
-/nix/store/ja5wbdpcqbfbpidgl4k08pwjqxsgynm2-binutils-2.31.1/bin/ld: cannot find crti.o: No such file or directory
-collect2: error: ld returned 1 exit status
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0-9-amd64, Debian GNU/Linux, 10 (buster)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(foo): `"home-manager, nixpkgs-20.09pre231837.2cd2e7267e5"`
+ - nixpkgs: `/home/foo/.nix-defexpr/channels/nixpkgs`
 ```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91976
