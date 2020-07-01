@@ -1,23 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin: now builds and runs on osx
-Date: Wed, 01 Jul 2020 08:45:54 +0000
-Message-ID: <91882.c652283308@nixpkgs.nixlore.dev>
-In-Reply-To: <91882@nixpkgs.nixlore.dev>
-References: <91882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Wed, 01 Jul 2020 08:49:06 +0000
+Message-ID: <91557.c652284923@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91882#issuecomment-652283308
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-652284923
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mic92 what command did you use to reproduce this? I'm very new here so still trying to navigate the tooling. :)
-> 
-> I was just using `nix-build -A pidgin` and `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-> 
-> And would this be the appropriate PR to fix that problem or should I open a new PR?
+> I suspect it's quite a few packages that have comments in their test suites that trip up the Haddock parser. Even if we open PRs for all of them, it would take a long time for all those PRs to get merged and eventually released.
 
-You can reproduce it by `sandbox = true` in `$HOME/.config/nix/nix.conf` or in your system-config nix.conf if you are an unprivileged user on a multi-user nix installation (in other words when you have a nix-daemon running). I don't know what are our policies are for macOS right now and if hydra has sandboxes enabled or not. I am only using a macOS vm occasionally and just copied my configuration over from Linux. For now I just trust of ofborg to be the ground truth: 
+This is speculation, though. I'd rather *know* how many packages actually break, and we have the means to find out thanks to Hydra.
 
-@GrahamcOfBorg build pidgin
+> Would you object to this PR if the default value for the new option was `doHaddockInterfaces ? false` ?
+
+No, I think that would be perfectly fine.
