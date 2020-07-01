@@ -1,556 +1,543 @@
 From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/networkd: reformat code with a single option per line
-Date: Wed, 01 Jul 2020 17:38:43 +0000
-Message-ID: <91960.patch.1f0371c650cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/networkd: update options for systemd 245
+Date: Wed, 01 Jul 2020 17:38:44 +0000
+Message-ID: <91960.patch.e9d13d37515c@nixpkgs.nixlore.dev>
 In-Reply-To: <91960@nixpkgs.nixlore.dev>
 References: <91960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91960/commits/1f0371c650cb4d655f058a6fdd8347b69753af05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91960/commits/e9d13d37515cde47ec24410ca19866e68e5a7bd5
 X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplifies greatly the interpretation of commit differences.
+Fix #91761
 ---
- nixos/modules/system/boot/networkd.nix | 367 ++++++++++++++++++++-----
- 1 file changed, 302 insertions(+), 65 deletions(-)
+ nixos/modules/system/boot/networkd.nix | 183 ++++++++++++++++++++-----
+ 1 file changed, 152 insertions(+), 31 deletions(-)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 721080949e06..0fc2c6133b76 100644
+index 0fc2c6133b76..2ccd0a38dab4 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -10,11 +10,29 @@ let
- 
-   checkLink = checkUnitConfig "Link" [
-     (assertOnlyFields [
--      "Description" "Alias" "MACAddressPolicy" "MACAddress" "NamePolicy" "Name" "OriginalName"
--      "MTUBytes" "BitsPerSecond" "Duplex" "AutoNegotiation" "WakeOnLan" "Port" "Advertise"
--      "TCPSegmentationOffload" "TCP6SegmentationOffload" "GenericSegmentationOffload"
--      "GenericReceiveOffload" "LargeReceiveOffload" "RxChannels" "TxChannels"
--      "OtherChannels" "CombinedChannels"
-+      "Description"
-+      "Alias"
-+      "MACAddressPolicy"
-+      "MACAddress"
-+      "NamePolicy"
-+      "Name"
-+      "OriginalName"
-+      "MTUBytes"
-+      "BitsPerSecond"
-+      "Duplex"
-+      "AutoNegotiation"
-+      "WakeOnLan"
-+      "Port"
-+      "Advertise"
-+      "TCPSegmentationOffload"
-+      "TCP6SegmentationOffload"
-+      "GenericSegmentationOffload"
-+      "GenericReceiveOffload"
-+      "LargeReceiveOffload"
-+      "RxChannels"
-+      "TxChannels"
-+      "OtherChannels"
-+      "CombinedChannels"
+@@ -16,7 +16,8 @@ let
+       "MACAddress"
+       "NamePolicy"
+       "Name"
+-      "OriginalName"
++      "AlternativeNamesPolicy"
++      "AlternativeName"
+       "MTUBytes"
+       "BitsPerSecond"
+       "Duplex"
+@@ -24,6 +25,8 @@ let
+       "WakeOnLan"
+       "Port"
+       "Advertise"
++      "ReceiveChecksumOffload"
++      "TransmitChecksumOffload"
+       "TCPSegmentationOffload"
+       "TCP6SegmentationOffload"
+       "GenericSegmentationOffload"
+@@ -33,6 +36,8 @@ let
+       "TxChannels"
+       "OtherChannels"
+       "CombinedChannels"
++      "RxBufferSize"
++      "TxBufferSize"
      ])
      (assertValueOneOf "MACAddressPolicy" ["persistent" "random" "none"])
      (assertMacAddress "MACAddress")
-@@ -42,21 +60,51 @@ let
+@@ -42,20 +47,32 @@ let
+     (assertValueOneOf "AutoNegotiation" boolValues)
+     (assertValueOneOf "WakeOnLan" ["phy" "unicast" "multicast" "broadcast" "arp" "magic" "secureon" "off"])
+     (assertValueOneOf "Port" ["tp" "aui" "bnc" "mii" "fibre"])
++    (assertValueOneOf "ReceiveChecksumOffload" boolValues)
++    (assertValueOneOf "TransmitChecksumOffload" boolValues)
+     (assertValueOneOf "TCPSegmentationOffload" boolValues)
+     (assertValueOneOf "TCP6SegmentationOffload" boolValues)
+     (assertValueOneOf "GenericSegmentationOffload" boolValues)
+-    (assertValueOneOf "UDPSegmentationOffload" boolValues)
+     (assertValueOneOf "GenericReceiveOffload" boolValues)
+     (assertValueOneOf "LargeReceiveOffload" boolValues)
+     (assertInt "RxChannels")
++    # The following checks won't work on nix <= 2.2
++    # see https://github.com/NixOS/nix/pull/2378
++    #
++    # Add this again when we'll have drop the
++    # nix < 2.2 support.
++    # (assertRange "RxChannels" 1 4294967295)
+     (assertMinimum "RxChannels" 1)
+     (assertInt "TxChannels")
++    # (assertRange "TxChannels" 1 4294967295)
+     (assertMinimum "TxChannels" 1)
+     (assertInt "OtherChannels")
++    # (assertRange "OtherChannels" 1 4294967295)
+     (assertMinimum "OtherChannels" 1)
+     (assertInt "CombinedChannels")
++    # (assertRange "CombinedChannels" 1 4294967295)
+     (assertMinimum "CombinedChannels" 1)
++    (assertInt "RxBufferSize")
++    (assertInt "TxBufferSize")
+   ];
  
    checkNetdev = checkUnitConfig "Netdev" [
-     (assertOnlyFields [
--      "Description" "Name" "Kind" "MTUBytes" "MACAddress"
-+      "Description"
-+      "Name"
-+      "Kind"
-+      "MTUBytes"
-+      "MACAddress"
-     ])
-     (assertHasField "Name")
-     (assertHasField "Kind")
-     (assertValueOneOf "Kind" [
--      "bond" "bridge" "dummy" "gre" "gretap" "ip6gre" "ip6tnl" "ip6gretap" "ipip"
--      "ipvlan" "macvlan" "macvtap" "sit" "tap" "tun" "veth" "vlan" "vti" "vti6"
--      "vxlan" "geneve" "vrf" "vcan" "vxcan" "wireguard" "netdevsim" "xfrm"
-+      "bond"
-+      "bridge"
-+      "dummy"
-+      "gre"
-+      "gretap"
-+      "ip6gre"
-+      "ip6tnl"
-+      "ip6gretap"
-+      "ipip"
-+      "ipvlan"
-+      "macvlan"
-+      "macvtap"
-+      "sit"
-+      "tap"
-+      "tun"
-+      "veth"
-+      "vlan"
-+      "vti"
-+      "vti6"
-+      "vxlan"
-+      "geneve"
-+      "vrf"
-+      "vcan"
-+      "vxcan"
-+      "wireguard"
-+      "netdevsim"
-+      "xfrm"
+@@ -74,6 +91,7 @@ let
+       "dummy"
+       "gre"
+       "gretap"
++      "erspan"
+       "ip6gre"
+       "ip6tnl"
+       "ip6gretap"
+@@ -90,12 +108,17 @@ let
+       "vti6"
+       "vxlan"
+       "geneve"
++      "l2tp"
++      "macsec"
+       "vrf"
+       "vcan"
+       "vxcan"
+       "wireguard"
+       "netdevsim"
++      "nlmon"
++      "fou"
+       "xfrm"
++      "ifb"
      ])
      (assertByteFormat "MTUBytes")
      (assertMacAddress "MACAddress")
-   ];
- 
-   checkVRF = checkUnitConfig "VRF" [
--    (assertOnlyFields [ "Table" ])
-+    (assertOnlyFields [
-+      "Table"
-+    ])
+@@ -105,6 +128,7 @@ let
+     (assertOnlyFields [
+       "Table"
+     ])
++    (assertInt "Table")
      (assertMinimum "Table" 0)
    ];
  
-@@ -65,7 +113,9 @@ let
-   # refrain ourselves from providing a footgun.
-   checkWireGuard = checkUnitConfig "WireGuard" [
+@@ -115,14 +139,14 @@ let
      (assertOnlyFields [
--      "PrivateKeyFile" "ListenPort" "FwMark"
-+      "PrivateKeyFile"
-+      "ListenPort"
-+      "FwMark"
+       "PrivateKeyFile"
+       "ListenPort"
+-      "FwMark"
++      "FirewallMark"
      ])
      # The following check won't work on nix <= 2.2
      # see https://github.com/NixOS/nix/pull/2378
-@@ -80,14 +130,23 @@ let
-   # refrain ourselves from providing a footgun.
-   checkWireGuardPeer = checkUnitConfig "WireGuardPeer" [
-     (assertOnlyFields [
--      "PublicKey" "PresharedKeyFile" "AllowedIPs"
--      "Endpoint" "PersistentKeepalive"
-+      "PublicKey"
-+      "PresharedKeyFile"
-+      "AllowedIPs"
-+      "Endpoint"
-+      "PersistentKeepalive"
+     #
+     # Add this again when we'll have drop the
+     # nix < 2.2 support.
+-    # (assertRange "FwMark" 1 4294967295)
++    # (assertRange "FirewallMark" 1 4294967295)
+   ];
+ 
+   # NOTE The PresharedKey directive is missing on purpose here, please
+@@ -136,7 +160,7 @@ let
+       "Endpoint"
+       "PersistentKeepalive"
      ])
-     (assertRange "PersistentKeepalive" 1 65535)
+-    (assertRange "PersistentKeepalive" 1 65535)
++    (assertRange "PersistentKeepalive" 0 65535)
    ];
  
    checkVlan = checkUnitConfig "VLAN" [
--    (assertOnlyFields ["Id" "GVRP" "MVRP" "LooseBinding" "ReorderHeader"])
-+    (assertOnlyFields [
-+      "Id"
-+      "GVRP"
-+      "MVRP"
-+      "LooseBinding"
-+      "ReorderHeader"
-+    ])
-     (assertRange "Id" 0 4094)
-     (assertValueOneOf "GVRP" boolValues)
-     (assertValueOneOf "MVRP" boolValues)
-@@ -96,17 +155,34 @@ let
-   ];
- 
-   checkMacvlan = checkUnitConfig "MACVLAN" [
--    (assertOnlyFields ["Mode"])
-+    (assertOnlyFields [
-+      "Mode"
-+    ])
-     (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru"])
-   ];
+@@ -163,9 +187,10 @@ let
  
    checkVxlan = checkUnitConfig "VXLAN" [
      (assertOnlyFields [
--      "Id" "Remote" "Local" "TOS" "TTL" "MacLearning" "FDBAgeingSec"
--      "MaximumFDBEntries" "ReduceARPProxy" "L2MissNotification"
--      "L3MissNotification" "RouteShortCircuit" "UDPChecksum"
--      "UDP6ZeroChecksumTx" "UDP6ZeroChecksumRx" "RemoteChecksumTx"
--      "RemoteChecksumRx" "GroupPolicyExtension" "DestinationPort" "PortRange"
-+      "Id"
-+      "Remote"
-+      "Local"
-+      "TOS"
-+      "TTL"
-+      "MacLearning"
-+      "FDBAgeingSec"
-+      "MaximumFDBEntries"
-+      "ReduceARPProxy"
-+      "L2MissNotification"
-+      "L3MissNotification"
-+      "RouteShortCircuit"
-+      "UDPChecksum"
-+      "UDP6ZeroChecksumTx"
-+      "UDP6ZeroChecksumRx"
-+      "RemoteChecksumTx"
-+      "RemoteChecksumRx"
-+      "GroupPolicyExtension"
-+      "DestinationPort"
-+      "PortRange"
+-      "Id"
++      "VNI"
+       "Remote"
+       "Local"
++      "Group"
+       "TOS"
+       "TTL"
+       "MacLearning"
+@@ -181,12 +206,15 @@ let
+       "RemoteChecksumTx"
+       "RemoteChecksumRx"
+       "GroupPolicyExtension"
++      "GenericProtocolExtension"
+       "DestinationPort"
+       "PortRange"
        "FlowLabel"
++      "IPDoNotFragment"
      ])
-     (assertRange "TTL" 0 255)
-@@ -126,8 +202,19 @@ let
+-    (assertRange "TTL" 0 255)
++    (assertRange "VNI" 1 16777215)
+     (assertValueOneOf "MacLearning" boolValues)
++    (assertInt "MaximumFDBEntries")
+     (assertValueOneOf "ReduceARPProxy" boolValues)
+     (assertValueOneOf "L2MissNotification" boolValues)
+     (assertValueOneOf "L3MissNotification" boolValues)
+@@ -197,7 +225,9 @@ let
+     (assertValueOneOf "RemoteChecksumTx" boolValues)
+     (assertValueOneOf "RemoteChecksumRx" boolValues)
+     (assertValueOneOf "GroupPolicyExtension" boolValues)
++    (assertValueOneOf "GenericProtocolExtension" boolValues)
+     (assertRange "FlowLabel" 0 1048575)
++    (assertValueOneOf "IPDoNotFragment" (boolValues + ["inherit"]))
+   ];
  
    checkTunnel = checkUnitConfig "Tunnel" [
-     (assertOnlyFields [
--      "Local" "Remote" "TOS" "TTL" "DiscoverPathMTU" "IPv6FlowLabel" "CopyDSCP"
--      "EncapsulationLimit" "Key" "InputKey" "OutputKey" "Mode" "Independent"
-+      "Local"
-+      "Remote"
-+      "TOS"
-+      "TTL"
-+      "DiscoverPathMTU"
-+      "IPv6FlowLabel"
-+      "CopyDSCP"
-+      "EncapsulationLimit"
-+      "Key"
-+      "InputKey"
-+      "OutputKey"
-+      "Mode"
-+      "Independent"
+@@ -215,14 +245,31 @@ let
+       "OutputKey"
+       "Mode"
+       "Independent"
++      "AssignToLoopback"
        "AllowLocalRemote"
++      "FooOverUDP"
++      "FOUDestinationPort"
++      "FOUSourcePort"
++      "Encapsulation"
++      "IPv6RapidDeploymentPrefix"
++      "ISATAP"
++      "SerializeTunneledPackets"
++      "ERSPANIndex"
      ])
      (assertRange "TTL" 0 255)
-@@ -139,12 +226,22 @@ let
+     (assertValueOneOf "DiscoverPathMTU" boolValues)
+     (assertValueOneOf "CopyDSCP" boolValues)
+     (assertValueOneOf "Mode" ["ip6ip6" "ipip6" "any"])
+     (assertValueOneOf "Independent" boolValues)
++    (assertValueOneOf "AssignToLoopback" boolValues)
+     (assertValueOneOf "AllowLocalRemote" boolValues)
++    (assertValueOneOf "FooOverUDP" boolValues)
++    (assertPort "FOUDestinationPort")
++    (assertPort "FOUSourcePort")
++    (assertValueOneOf "Encapsulation" ["FooOverUDP" "GenericUDPEncapsulation"])
++    (assertValueOneOf "ISATAP" boolValues)
++    (assertValueOneOf "SerializeTunneledPackets" boolValues)
++    (assertRange "ERSPANIndex" 1 1048575)
    ];
  
    checkPeer = checkUnitConfig "Peer" [
--    (assertOnlyFields ["Name" "MACAddress"])
-+    (assertOnlyFields [
-+      "Name"
-+      "MACAddress"
-+    ])
-     (assertMacAddress "MACAddress")
-   ];
+@@ -235,14 +282,12 @@ let
  
    tunTapChecks = [
--    (assertOnlyFields ["OneQueue" "MultiQueue" "PacketInfo" "VNetHeader" "User" "Group"])
-+    (assertOnlyFields [
-+      "OneQueue"
-+      "MultiQueue"
-+      "PacketInfo"
-+      "VNetHeader"
-+      "User"
-+      "Group"
-+    ])
-     (assertValueOneOf "OneQueue" boolValues)
+     (assertOnlyFields [
+-      "OneQueue"
+       "MultiQueue"
+       "PacketInfo"
+       "VNetHeader"
+       "User"
+       "Group"
+     ])
+-    (assertValueOneOf "OneQueue" boolValues)
      (assertValueOneOf "MultiQueue" boolValues)
      (assertValueOneOf "PacketInfo" boolValues)
-@@ -157,18 +254,41 @@ let
- 
-   checkBond = checkUnitConfig "Bond" [
-     (assertOnlyFields [
--      "Mode" "TransmitHashPolicy" "LACPTransmitRate" "MIIMonitorSec"
--      "UpDelaySec" "DownDelaySec" "LearnPacketIntervalSec" "AdSelect"
--      "FailOverMACPolicy" "ARPValidate" "ARPIntervalSec" "ARPIPTargets"
--      "ARPAllTargets" "PrimaryReselectPolicy" "ResendIGMP" "PacketsPerSlave"
--      "GratuitousARP" "AllSlavesActive" "MinLinks"
-+      "Mode"
-+      "TransmitHashPolicy"
-+      "LACPTransmitRate"
-+      "MIIMonitorSec"
-+      "UpDelaySec"
-+      "DownDelaySec"
-+      "LearnPacketIntervalSec"
-+      "AdSelect"
-+      "FailOverMACPolicy"
-+      "ARPValidate"
-+      "ARPIntervalSec"
-+      "ARPIPTargets"
-+      "ARPAllTargets"
-+      "PrimaryReselectPolicy"
-+      "ResendIGMP"
-+      "PacketsPerSlave"
-+      "GratuitousARP"
-+      "AllSlavesActive"
-+      "MinLinks"
+     (assertValueOneOf "VNetHeader" boolValues)
+@@ -262,6 +307,9 @@ let
+       "DownDelaySec"
+       "LearnPacketIntervalSec"
+       "AdSelect"
++      "AdActorSystemPriority"
++      "AdUserPortKey"
++      "AdActorSystem"
+       "FailOverMACPolicy"
+       "ARPValidate"
+       "ARPIntervalSec"
+@@ -272,6 +320,7 @@ let
+       "PacketsPerSlave"
+       "GratuitousARP"
+       "AllSlavesActive"
++      "DynamicTransmitLoadBalancing"
+       "MinLinks"
      ])
      (assertValueOneOf "Mode" [
--      "balance-rr" "active-backup" "balance-xor"
--      "broadcast" "802.3ad" "balance-tlb" "balance-alb"
-+      "balance-rr"
-+      "active-backup"
-+      "balance-xor"
-+      "broadcast"
-+      "802.3ad"
-+      "balance-tlb"
-+      "balance-alb"
-     ])
-     (assertValueOneOf "TransmitHashPolicy" [
--      "layer2" "layer3+4" "layer2+3" "encap2+3" "encap3+4"
-+      "layer2"
-+      "layer3+4"
-+      "layer2+3"
-+      "encap2+3"
-+      "encap3+4"
+@@ -292,6 +341,8 @@ let
      ])
      (assertValueOneOf "LACPTransmitRate" ["slow" "fast"])
      (assertValueOneOf "AdSelect" ["stable" "bandwidth" "count"])
-@@ -184,7 +304,8 @@ let
++    (assertRange "AdActorSystemPriority" 1 65535)
++    (assertRange "AdUserPortKey" 0 1023)
+     (assertValueOneOf "FailOverMACPolicy" ["none" "active" "follow"])
+     (assertValueOneOf "ARPValidate" ["none" "active" "backup" "all"])
+     (assertValueOneOf "ARPAllTargets" ["any" "all"])
+@@ -300,6 +351,9 @@ let
+     (assertRange "PacketsPerSlave" 0 65535)
+     (assertRange "GratuitousARP" 0 255)
+     (assertValueOneOf "AllSlavesActive" boolValues)
++    (assertValueOneOf "DynamicTransmitLoadBalancing" boolValues)
++    (assertInt "MinLinks")
++    (assertMinimum "MinLinks" 0)
+   ];
  
    checkXfrm = checkUnitConfig "Xfrm" [
-     (assertOnlyFields [
--      "InterfaceId" "Independent"
-+      "InterfaceId"
-+      "Independent"
-     ])
-     # The following check won't work on nix <= 2.2
-     # see https://github.com/NixOS/nix/pull/2378
-@@ -197,15 +318,49 @@ let
- 
-   checkNetwork = checkUnitConfig "Network" [
-     (assertOnlyFields [
--      "Description" "DHCP" "DHCPServer" "LinkLocalAddressing" "IPv4LLRoute"
--      "IPv6Token" "LLMNR" "MulticastDNS" "DNSOverTLS" "DNSSEC"
--      "DNSSECNegativeTrustAnchors" "LLDP" "EmitLLDP" "BindCarrier" "Address"
--      "Gateway" "DNS" "Domains" "NTP" "IPForward" "IPMasquerade"
--      "IPv6PrivacyExtensions" "IPv6AcceptRA" "IPv6DuplicateAddressDetection"
--      "IPv6HopLimit" "IPv4ProxyARP" "IPv6ProxyNDP" "IPv6ProxyNDPAddress"
--      "IPv6PrefixDelegation" "IPv6MTUBytes" "Bridge" "Bond" "VRF" "VLAN"
--      "IPVLAN" "MACVLAN" "VXLAN" "Tunnel" "ActiveSlave" "PrimarySlave"
--      "ConfigureWithoutCarrier" "Xfrm" "KeepConfiguration"
-+      "Description"
-+      "DHCP"
-+      "DHCPServer"
-+      "LinkLocalAddressing"
-+      "IPv4LLRoute"
-+      "IPv6Token"
-+      "LLMNR"
-+      "MulticastDNS"
-+      "DNSOverTLS"
-+      "DNSSEC"
-+      "DNSSECNegativeTrustAnchors"
-+      "LLDP"
-+      "EmitLLDP"
-+      "BindCarrier"
-+      "Address"
-+      "Gateway"
-+      "DNS"
-+      "Domains"
-+      "NTP"
-+      "IPForward"
-+      "IPMasquerade"
-+      "IPv6PrivacyExtensions"
-+      "IPv6AcceptRA"
-+      "IPv6DuplicateAddressDetection"
-+      "IPv6HopLimit"
-+      "IPv4ProxyARP"
-+      "IPv6ProxyNDP"
-+      "IPv6ProxyNDPAddress"
-+      "IPv6PrefixDelegation"
-+      "IPv6MTUBytes"
-+      "Bridge"
-+      "Bond"
-+      "VRF"
-+      "VLAN"
-+      "IPVLAN"
-+      "MACVLAN"
-+      "VXLAN"
-+      "Tunnel"
-+      "ActiveSlave"
-+      "PrimarySlave"
-+      "ConfigureWithoutCarrier"
-+      "Xfrm"
-+      "KeepConfiguration"
+@@ -323,6 +377,7 @@ let
+       "DHCPServer"
+       "LinkLocalAddressing"
+       "IPv4LLRoute"
++      "DefaultRouteOnDevice"
+       "IPv6Token"
+       "LLMNR"
+       "MulticastDNS"
+@@ -336,6 +391,7 @@ let
+       "Gateway"
+       "DNS"
+       "Domains"
++      "DNSDefaultRoute"
+       "NTP"
+       "IPForward"
+       "IPMasquerade"
+@@ -356,33 +412,43 @@ let
+       "MACVLAN"
+       "VXLAN"
+       "Tunnel"
++      "MACsec"
+       "ActiveSlave"
+       "PrimarySlave"
+       "ConfigureWithoutCarrier"
++      "IgnoreCarrierLoss"
+       "Xfrm"
+       "KeepConfiguration"
      ])
      # Note: For DHCP the values both, none, v4, v6 are deprecated
-     (assertValueOneOf "DHCP" ["yes" "no" "ipv4" "ipv6" "both" "none" "v4" "v6"])
-@@ -233,9 +388,17 @@ let
+-    (assertValueOneOf "DHCP" ["yes" "no" "ipv4" "ipv6" "both" "none" "v4" "v6"])
++    (assertValueOneOf "DHCP" ["yes" "no" "ipv4" "ipv6"])
+     (assertValueOneOf "DHCPServer" boolValues)
+-    (assertValueOneOf "LinkLocalAddressing" ["yes" "no" "ipv4" "ipv6" "ipv4-fallback" "fallback"])
++    (assertValueOneOf "LinkLocalAddressing" ["yes" "no" "ipv4" "ipv6" "fallback" "ipv4-fallback"])
+     (assertValueOneOf "IPv4LLRoute" boolValues)
+-    (assertValueOneOf "LLMNR" ["yes" "resolve" "no"])
+-    (assertValueOneOf "MulticastDNS" ["yes" "resolve" "no"])
+-    (assertValueOneOf "DNSOverTLS" ["opportunistic" "no"])
+-    (assertValueOneOf "DNSSEC" ["yes" "allow-downgrade" "no"])
+-    (assertValueOneOf "LLDP" ["yes" "routers-only" "no"])
+-    (assertValueOneOf "EmitLLDP" ["yes" "no" "nearest-bridge" "non-tpmr-bridge" "customer-bridge"])
+-    (assertValueOneOf "IPForward" ["yes" "no" "ipv4" "ipv6"])
++    (assertValueOneOf "DefaultRouteOnDevice" boolValues)
++    (assertValueOneOf "LLMNR" (boolValues ++ ["resolve"]))
++    (assertValueOneOf "MulticastDNS" (boolValues ++ ["resolve"]))
++    (assertValueOneOf "DNSOverTLS" (boolValues ++ ["opportunistic"]))
++    (assertValueOneOf "DNSSEC" (boolValues ++ ["allow-downgrade"]))
++    (assertValueOneOf "LLDP" (boolValues ++ ["routers-only"]))
++    (assertValueOneOf "EmitLLDP" (boolValues ++ ["nearest-bridge" "non-tpmr-bridge" "customer-bridge"]))
++    (assertValueOneOf "DNSDefaultRoute" boolValues)
++    (assertValueOneOf "IPForward" (boolValues ++ ["ipv4" "ipv6"]))
+     (assertValueOneOf "IPMasquerade" boolValues)
+-    (assertValueOneOf "IPv6PrivacyExtensions" ["yes" "no" "prefer-public" "kernel"])
++    (assertValueOneOf "IPv6PrivacyExtensions" (boolValues ++ ["prefer-public" "kernel"]))
+     (assertValueOneOf "IPv6AcceptRA" boolValues)
++    (assertInt "IPv6DuplicateAddressDetection")
++    (assertMinimum "IPv6DuplicateAddressDetection" 0)
++    (assertInt "IPv6HopLimit")
++    (assertMinimum "IPv6HopLimit" 0)
+     (assertValueOneOf "IPv4ProxyARP" boolValues)
+     (assertValueOneOf "IPv6ProxyNDP" boolValues)
+-    (assertValueOneOf "IPv6PrefixDelegation" (boolValues ++ [ "dhcpv6" "static" ]))
++    (assertValueOneOf "IPv6PrefixDelegation" ["static" "dhcpv6" "yes" "false"])
++    (assertByteFormat "IPv6MTUBytes")
+     (assertValueOneOf "ActiveSlave" boolValues)
+     (assertValueOneOf "PrimarySlave" boolValues)
+     (assertValueOneOf "ConfigureWithoutCarrier" boolValues)
++    (assertValueOneOf "IgnoreCarrierLoss" boolValues)
+     (assertValueOneOf "KeepConfiguration" (boolValues ++ ["static" "dhcp-on-stop" "dhcp"]))
+   ];
  
-   checkAddress = checkUnitConfig "Address" [
-     (assertOnlyFields [
--      "Address" "Peer" "Broadcast" "Label" "PreferredLifetime" "Scope"
--      "HomeAddress" "DuplicateAddressDetection" "ManageTemporaryAddress"
--      "PrefixRoute" "AutoJoin"
-+      "Address"
-+      "Peer"
-+      "Broadcast"
-+      "Label"
-+      "PreferredLifetime"
-+      "Scope"
-+      "HomeAddress"
-+      "DuplicateAddressDetection"
-+      "ManageTemporaryAddress"
-+      "PrefixRoute"
-+      "AutoJoin"
+@@ -397,15 +463,15 @@ let
+       "HomeAddress"
+       "DuplicateAddressDetection"
+       "ManageTemporaryAddress"
+-      "PrefixRoute"
++      "AddPrefixRoute"
+       "AutoJoin"
      ])
      (assertHasField "Address")
      (assertValueOneOf "PreferredLifetime" ["forever" "infinity" "0" 0])
-@@ -248,9 +411,19 @@ let
+     (assertValueOneOf "HomeAddress" boolValues)
+-    (assertValueOneOf "DuplicateAddressDetection" boolValues)
++    (assertValueOneOf "DuplicateAddressDetection" ["ipv4" "ipv6" "both" "none"])
+     (assertValueOneOf "ManageTemporaryAddress" boolValues)
+-    (assertValueOneOf "PrefixRoute" boolValues)
++    (assertValueOneOf "AddPrefixRoute" boolValues)
+     (assertValueOneOf "AutoJoin" boolValues)
+   ];
  
-   checkRoutingPolicyRule = checkUnitConfig "RoutingPolicyRule" [
-     (assertOnlyFields [
--      "TypeOfService" "From" "To" "FirewallMark" "Table" "Priority"
--      "IncomingInterface" "OutgoingInterface" "SourcePort" "DestinationPort"
--      "IPProtocol" "InvertRule" "Family"
-+      "TypeOfService"
-+      "From"
-+      "To"
-+      "FirewallMark"
-+      "Table"
-+      "Priority"
-+      "IncomingInterface"
-+      "OutgoingInterface"
-+      "SourcePort"
-+      "DestinationPort"
-+      "IPProtocol"
-+      "InvertRule"
-+      "Family"
+@@ -424,19 +490,24 @@ let
+       "IPProtocol"
+       "InvertRule"
+       "Family"
++      "User"
++      "SuppressPrefixLength"
      ])
      (assertRange "TypeOfService" 0 255)
++    (assertInt "FirewallMark")
      # The following check won't work on nix <= 2.2
-@@ -268,20 +441,49 @@ let
+     # see https://github.com/NixOS/nix/pull/2378
+     #
+     # Add this again when we'll have drop the
+     # nix < 2.2 support.
+     #  (assertRange "FirewallMark" 1 4294967295)
++    (assertMinimum "FirewallMark" 1)
+     (assertInt "Priority")
+     (assertPort "SourcePort")
+     (assertPort "DestinationPort")
+     (assertValueOneOf "InvertRule" boolValues)
+     (assertValueOneOf "Family" ["ipv4" "ipv6" "both"])
++    (assertRange "SuppressPrefixLength" 0 128)
+   ];
  
    checkRoute = checkUnitConfig "Route" [
-     (assertOnlyFields [
--      "Gateway" "GatewayOnLink" "Destination" "Source" "Metric"
--      "IPv6Preference" "Scope" "PreferredSource" "Table" "Protocol" "Type"
--      "InitialCongestionWindow" "InitialAdvertisedReceiveWindow" "QuickAck"
-+      "Gateway"
-+      "GatewayOnLink"
-+      "Destination"
-+      "Source"
-+      "Metric"
-+      "IPv6Preference"
-+      "Scope"
-+      "PreferredSource"
-+      "Table"
-+      "Protocol"
-+      "Type"
-+      "InitialCongestionWindow"
-+      "InitialAdvertisedReceiveWindow"
-+      "QuickAck"
+@@ -455,8 +526,34 @@ let
+       "InitialCongestionWindow"
+       "InitialAdvertisedReceiveWindow"
+       "QuickAck"
++      "FastOpenNoCookie"
++      "TTLPropagate"
        "MTUBytes"
++      "IPServiceType"
++      "MultiPathRoute"
      ])
++    (assertValueOneOf "GatewayOnLink" boolValues)
++    (assertInt "Metric")
++    (assertValueOneOf "IPv6Preference" ["low" "medium" "high"])
++    (assertValueOneOf "Scope" ["global" "site" "link" "host" "nowhere"])
++    (assertValueOneOf "Type" [
++      "unicast"
++      "local"
++      "broadcast"
++      "anycast"
++      "multicast"
++      "blackhole"
++      "unreachable"
++      "prohibit"
++      "throw"
++      "nat"
++      "xresolve"
++    ])
++    (assertValueOneOf "QuickAck" boolValues)
++    (assertValueOneOf "FastOpenNoCookie" boolValues)
++    (assertValueOneOf "TTLPropagate" boolValues)
++    (assertByteFormat "MTUBytes")
++    (assertValueOneOf "IPServiceType" ["CS6" "CS4"])
    ];
  
    checkDhcpV4 = checkUnitConfig "DHCPv4" [
-     (assertOnlyFields [
--      "UseDNS" "RoutesToDNS" "UseNTP" "UseMTU" "Anonymize" "SendHostname" "UseHostname"
--      "Hostname" "UseDomains" "UseRoutes" "UseTimezone"
--      "ClientIdentifier" "VendorClassIdentifier" "UserClass" "MaxAttempts"
--      "DUIDType" "DUIDRawData" "IAID" "RequestBroadcast" "RouteMetric" "RouteTable"
--      "ListenPort" "SendRelease"
-+      "UseDNS"
-+      "RoutesToDNS"
-+      "UseNTP"
-+      "UseMTU"
-+      "Anonymize"
-+      "SendHostname"
-+      "UseHostname"
-+      "Hostname"
-+      "UseDomains"
-+      "UseRoutes"
-+      "UseTimezone"
-+      "ClientIdentifier"
-+      "VendorClassIdentifier"
-+      "UserClass"
-+      "MaxAttempts"
-+      "DUIDType"
-+      "DUIDRawData"
-+      "IAID"
-+      "RequestBroadcast"
-+      "RouteMetric"
-+      "RouteTable"
-+      "ListenPort"
-+      "SendRelease"
+@@ -464,6 +561,7 @@ let
+       "UseDNS"
+       "RoutesToDNS"
+       "UseNTP"
++      "UseSIP"
+       "UseMTU"
+       "Anonymize"
+       "SendHostname"
+@@ -482,24 +580,41 @@ let
+       "RequestBroadcast"
+       "RouteMetric"
+       "RouteTable"
++      "RouteMTUBytes"
+       "ListenPort"
+       "SendRelease"
++      "SendDecline"
++      "BlackList"
++      "RequestOptions"
++      "SendOption"
      ])
      (assertValueOneOf "UseDNS" boolValues)
      (assertValueOneOf "RoutesToDNS" boolValues)
-@@ -302,7 +504,10 @@ let
+     (assertValueOneOf "UseNTP" boolValues)
++    (assertValueOneOf "UseSIP" boolValues)
+     (assertValueOneOf "UseMTU" boolValues)
+     (assertValueOneOf "Anonymize" boolValues)
+     (assertValueOneOf "SendHostname" boolValues)
+     (assertValueOneOf "UseHostname" boolValues)
+-    (assertValueOneOf "UseDomains" ["yes" "no" "route"])
++    (assertValueOneOf "UseDomains" (boolValues ++ ["route"]))
+     (assertValueOneOf "UseRoutes" boolValues)
+     (assertValueOneOf "UseTimezone" boolValues)
+-    (assertMinimum "MaxAttempts" 0)
++    (assertValueOneOf "ClientIdentifier" ["mac" "duid" "duid-only"])
++    (assertInt "IAID")
+     (assertValueOneOf "RequestBroadcast" boolValues)
++    (assertInt "RouteMetric")
+     (assertInt "RouteTable")
++    # The following check won't work on nix <= 2.2
++    # see https://github.com/NixOS/nix/pull/2378
++    #
++    # Add this again when we'll have drop the
++    # nix < 2.2 support.
++    # (assertRange "RouteTable" 0 4294967295)
+     (assertMinimum "RouteTable" 0)
++    (assertByteFormat "RouteMTUBytes")
++    (assertPort "ListenPort")
+     (assertValueOneOf "SendRelease" boolValues)
++    (assertValueOneOf "SendDecline" boolValues)
+   ];
  
    checkDhcpV6 = checkUnitConfig "DHCPv6" [
-     (assertOnlyFields [
--      "UseDNS" "UseNTP" "RapidCommit" "ForceDHCPv6PDOtherInformation"
-+      "UseDNS"
-+      "UseNTP"
-+      "RapidCommit"
-+      "ForceDHCPv6PDOtherInformation"
-       "PrefixDelegationHint"
-     ])
-     (assertValueOneOf "UseDNS" boolValues)
-@@ -313,8 +518,14 @@ let
- 
-   checkIpv6PrefixDelegation = checkUnitConfig "IPv6PrefixDelegation" [
-     (assertOnlyFields [
--      "Managed"  "OtherInformation"  "RouterLifetimeSec"
--      "RouterPreference"  "EmitDNS"  "DNS"  "EmitDomains"  "Domains"
-+      "Managed"
-+      "OtherInformation"
-+      "RouterLifetimeSec"
-+      "RouterPreference"
-+      "EmitDNS"
-+      "DNS"
-+      "EmitDomains"
-+      "Domains"
-       "DNSLifetimeSec"
-     ])
-     (assertValueOneOf "Managed" boolValues)
-@@ -327,8 +538,11 @@ let
+@@ -533,7 +648,6 @@ let
+     (assertValueOneOf "RouterPreference" ["high" "medium" "low" "normal" "default"])
+     (assertValueOneOf "EmitDNS" boolValues)
+     (assertValueOneOf "EmitDomains" boolValues)
+-    (assertMinimum "DNSLifetimeSec" 0)
+   ];
  
    checkIpv6Prefix = checkUnitConfig "IPv6Prefix" [
-     (assertOnlyFields [
--      "AddressAutoconfiguration"  "OnLink"  "Prefix"
--      "PreferredLifetimeSec" "ValidLifetimeSec"
-+      "AddressAutoconfiguration"
-+      "OnLink"
-+      "Prefix"
-+      "PreferredLifetimeSec"
-+      "ValidLifetimeSec"
+@@ -546,11 +660,8 @@ let
      ])
      (assertValueOneOf "AddressAutoconfiguration" boolValues)
      (assertValueOneOf "OnLink" boolValues)
-@@ -339,8 +553,17 @@ let
+-    (assertMinimum "PreferredLifetimeSec" 0)
+-    (assertMinimum "ValidLifetimeSec" 0)
+   ];
  
+-
    checkDhcpServer = checkUnitConfig "DHCPServer" [
      (assertOnlyFields [
--      "PoolOffset" "PoolSize" "DefaultLeaseTimeSec" "MaxLeaseTimeSec"
--      "EmitDNS" "DNS" "EmitNTP" "NTP" "EmitRouter" "EmitTimezone" "Timezone"
-+      "PoolOffset"
-+      "PoolSize"
-+      "DefaultLeaseTimeSec"
-+      "MaxLeaseTimeSec"
-+      "EmitDNS"
-+      "DNS"
-+      "EmitNTP"
-+      "NTP"
-+      "EmitRouter"
-+      "EmitTimezone"
-+      "Timezone"
+       "PoolOffset"
+@@ -561,23 +672,32 @@ let
+       "DNS"
+       "EmitNTP"
+       "NTP"
++      "EmitSIP"
++      "SIP"
+       "EmitRouter"
+       "EmitTimezone"
+       "Timezone"
++      "SendOption"
      ])
++    (assertInt "PoolOffset")
++    (assertMinimum "PoolOffset" 0)
++    (assertInt "PoolSize")
++    (assertMinimum "PoolSize" 0)
      (assertValueOneOf "EmitDNS" boolValues)
      (assertValueOneOf "EmitNTP" boolValues)
-@@ -351,14 +574,28 @@ let
-   # .network files have a [Link] section with different options than in .netlink files
++    (assertValueOneOf "EmitSIP" boolValues)
+     (assertValueOneOf "EmitRouter" boolValues)
+     (assertValueOneOf "EmitTimezone" boolValues)
+   ];
+ 
+-  # .network files have a [Link] section with different options than in .netlink files
++  # .network files have a [Link] section with different options than in .link files
    checkNetworkLink = checkUnitConfig "Link" [
      (assertOnlyFields [
--      "MACAddress" "MTUBytes" "ARP" "Multicast" "Unmanaged" "RequiredForOnline"
-+      "MACAddress"
-+      "MTUBytes"
-+      "ARP"
-+      "Multicast"
-+      "Unmanaged"
-+      "RequiredForOnline"
+       "MACAddress"
+       "MTUBytes"
+       "ARP"
+       "Multicast"
++      "AllMulticast"
+       "Unmanaged"
+       "RequiredForOnline"
      ])
-     (assertMacAddress "MACAddress")
+@@ -585,8 +705,10 @@ let
      (assertByteFormat "MTUBytes")
      (assertValueOneOf "ARP" boolValues)
      (assertValueOneOf "Multicast" boolValues)
++    (assertValueOneOf "AllMulticast" boolValues)
      (assertValueOneOf "Unmanaged" boolValues)
--    (assertValueOneOf "RequiredForOnline" (boolValues ++ ["off" "no-carrier" "dormant" "degraded-carrier" "carrier" "degraded" "enslaved" "routable"]))
-+    (assertValueOneOf "RequiredForOnline" (boolValues ++ [
-+      "off"
-+      "no-carrier"
-+      "dormant"
-+      "degraded-carrier"
-+      "carrier"
-+      "degraded"
-+      "enslaved"
-+      "routable"
-+    ]))
+     (assertValueOneOf "RequiredForOnline" (boolValues ++ [
++      "missing"
+       "off"
+       "no-carrier"
+       "dormant"
+@@ -598,7 +720,6 @@ let
+     ]))
    ];
  
+-
+   commonNetworkOptions = {
  
+     enable = mkOption {
