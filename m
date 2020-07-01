@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.implicit-hie fails to build (test phase)
-Date: Wed, 01 Jul 2020 18:17:29 +0000
-Message-ID: <91505.closed.1593627449@nixpkgs.nixlore.dev>
-In-Reply-To: <91505@nixpkgs.nixlore.dev>
-References: <91505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Sway 1.5
+Date: Wed, 01 Jul 2020 19:17:10 +0000
+Message-ID: <91433.c652599993@nixpkgs.nixlore.dev>
+In-Reply-To: <91433@nixpkgs.nixlore.dev>
+References: <91433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91505
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91433#issuecomment-652599993
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested 1.5rc2, still working flawlessly
