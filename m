@@ -1,15 +1,41 @@
-From: "Bsami" <Bsami@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix typos in doc #91934
-Date: Wed, 01 Jul 2020 15:35:52 +0000
-Message-ID: <91936.closed.1593617752@nixpkgs.nixlore.dev>
-In-Reply-To: <91936@nixpkgs.nixlore.dev>
-References: <91936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc810x: remove obsolete overrides (3/x)
+Date: Wed, 01 Jul 2020 15:35:53 +0000
+Message-ID: <91950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91936
-X-GitHub-Login: Bsami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91950
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Remove obsolete overrides on the following haskellPackages:
+
+regex-pcre-builtin: -doJailbreak
+regex-posix: -doJailbreak
+regex-tdfa: -doJailbreak
+split: -doJailbreak
+tar: -doJailbreak
+
+Part of https://github.com/NixOS/nixpkgs/issues/86500
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91950
+base-commit: 4e22e03396f67abdb5ab729259d19d6a399034cc
