@@ -1,91 +1,49 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.qiskit-aqua: 0.7.0 -> 0.7.3
-Date: Wed, 01 Jul 2020 13:50:04 +0000
-Message-ID: <91941.patch.611696abf31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.qiskit: 0.19.1 -> 0.19.6
+Date: Wed, 01 Jul 2020 13:50:05 +0000
+Message-ID: <91941.patch.ecc0dc398662@nixpkgs.nixlore.dev>
 In-Reply-To: <91941@nixpkgs.nixlore.dev>
 References: <91941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/611696abf31dd19e86e85e9378481d50f108a202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/ecc0dc398662c597eadbb6e23498d27053453cea
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aqua/default.nix    | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/qiskit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
-index 8037d28f82cf..fe90ee63e001 100644
---- a/pkgs/development/python-modules/qiskit-aqua/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
-@@ -3,7 +3,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- # , cplex
--, cvxopt
-+, cvxpy
- , dlx
- , docplex
- , fastdtw
-@@ -24,7 +24,7 @@
- 
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index ded9c68e6fe5..81468da30fbe 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -15,7 +15,7 @@
  buildPythonPackage rec {
-   pname = "qiskit-aqua";
--  version = "0.7.0";
-+  version = "0.7.3";
+   pname = "qiskit";
+   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
+-  version = "0.19.1";
++  version = "0.19.6";
  
    disabled = pythonOlder "3.5";
  
-@@ -33,13 +33,13 @@ buildPythonPackage rec {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-aqua";
+     repo = "qiskit";
      rev = version;
--    sha256 = "0yykw6k1rb3f2ihcp0y9pb0695mcmy29nyqlj89qs4da0503vxvh";
-+    sha256 = "04zcnrc0vi6dfjahp1019h2ngdgi7l7jvfs9aw0y306nd9g6qgjc";
+-    sha256 = "0p1sahgf6qgbkvxb067mnyj6ya8nv7y57yyiiaadhjw242sjkjy5";
++    sha256 = "0liby6ffgrla6wr4k742qkg8m80im372p6hmr4gkz47nmc76zy1i";
    };
  
-   # Optional packages: pyscf (see below NOTE) & pytorch. Can install via pip/nix if needed.
    propagatedBuildInputs = [
-     # cplex
--    cvxopt
-+    cvxpy
-     docplex
-     dlx # Python Dancing Links package
-     fastdtw
-@@ -81,7 +81,6 @@ buildPythonPackage rec {
-         "You must install it yourself via pip or add it to your environment from the Nix User Repository." \
-         "', ImportWarning)\n" \
-       >> qiskit/optimization/__init__.py
--
-   '';
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   checkInputs = [ pytestCheckHook ];
+   dontUseSetuptoolsCheck = true;
+   # following doesn't work b/c they are distributed across different nix sitePackages dirs. Tested with pytest though.
+-  # pythonImportsCheck = [ "qiskit" "qiskit.terra" "qiskit.ignis" "qiskit.aer" "qiskit.aqua" ];
++  pythonImportsCheck = [ "qiskit" "qiskit.circuit" "qiskit.ignis" "qiskit.providers.aer" "qiskit.aqua" ];
  
-   postInstall = "rm -rf $out/${python.sitePackages}/docs";  # Remove docs dir b/c it can cause conflicts.
-@@ -106,6 +105,9 @@ buildPythonPackage rec {
-     # Disabled due to missing pyscf
-     "test_validate" # test/chemistry/test_inputparser.py
- 
-+    "test_binary" # in SklearnSVM, seems to have trouble with eigenvectors converging
-+    "test_pauli_expect_single"  # fails for unknown reason, 3e-3 out of tolerance
-+
-     # Disabling slow tests > 10 seconds
-     "TestVQE"
-     "TestVQC"
-@@ -127,9 +129,15 @@ buildPythonPackage rec {
-     "test_shor_no_factors_1_5"
-     "test_shor_no_factors_2_7"
-     "test_evolve_2___suzuki___1__3_"
--    "test_delta_4"
-+    "test_delta"
-     "test_swaprz"
-     "test_deprecated_algo_result"
-+    "test_unsorted_grouping"
-+    "test_ad_hoc_data"
-+    "test_nft"
-+    "test_oh"
-+    "test_confidence_intervals_00001"
-+    "test_eoh"
-   ];
- 
-   meta = with lib; {
+   meta = {
+     description = "Software for developing quantum computing programs";
