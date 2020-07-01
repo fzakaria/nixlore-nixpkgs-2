@@ -1,47 +1,49 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.qiskit-ignis: 0.3.0 -> 0.3.3
-Date: Wed, 01 Jul 2020 13:50:02 +0000
-Message-ID: <91941.patch.ea0cdaac40ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.qiskit-ibmq-provider: 0.7.0 -> 0.7.2
+Date: Wed, 01 Jul 2020 13:50:03 +0000
+Message-ID: <91941.patch.9e99d75e9d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <91941@nixpkgs.nixlore.dev>
 References: <91941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/ea0cdaac40ca7bbc2c4119555ec06f5b69af4ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/9e99d75e9d0ae79fb6e6bbff2f59f9b83b1e299d
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-ignis/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/qiskit-ibmq-provider/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index 79998a843257..bfd2bffbf470 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+index 5f8f0d94e4ff..02cdb8397cb1 100644
+--- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
++++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-ignis";
--  version = "0.3.0";
-+  version = "0.3.3";
+   pname = "qiskit-ibmq-provider";
+-  version = "0.7.0";
++  version = "0.7.2";
  
    disabled = pythonOlder "3.6";
  
-@@ -25,14 +25,9 @@ buildPythonPackage rec {
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-ignis";
+     repo = pname;
      rev = version;
--    sha256 = "16h04n9hxw669nq2ii16l6h75x8afisvp3j062n4c62kcqci0x4x";
-+    sha256 = "0sy9qpw0jqirsk9y61j5kr18jrw1wa812n7y98fjj6w668rrv560";
+-    sha256 = "1n13jjx1cx5gswwk8rpxfjqyk97cwx1n2hwsabkcbi7fksw3c5jk";
++    sha256 = "11h1ca4v11pajzn1cxqhim1hfziqzj27xzakwln13g8zmiqx3csp";
    };
  
--  # Fixed qiskit-ignis PR #385, figured this is easier than fetchpatch
--  postPatch = ''
--    substituteInPlace qiskit/ignis/logging/ignis_logging.py --replace "self.configure_logger" "self._configure_logger"
--  '';
--
    propagatedBuildInputs = [
-     numpy
-     qiskit-terra
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+   ];
+ 
+   # websockets seems to be pinned b/c in v8+ it drops py3.5 support. Not an issue here (usually py3.7+, and disabled for older py3.6)
+-  prePatch = ''
++  postPatch = ''
+     substituteInPlace requirements.txt --replace "websockets>=7,<8" "websockets"
+     substituteInPlace setup.py --replace "websockets>=7,<8" "websockets"
+   '';
