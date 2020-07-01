@@ -1,33 +1,31 @@
-From: "Federico Rampazzo" <frampone@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Percona-Toolkit: use shortenPerlShebang as nativeBuildInputs
-Date: Wed, 01 Jul 2020 08:35:48 +0000
-Message-ID: <91921.patch.0a612f423119@nixpkgs.nixlore.dev>
-In-Reply-To: <91921@nixpkgs.nixlore.dev>
-References: <91921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.30 -> 7.31
+Date: Wed, 01 Jul 2020 08:38:36 +0000
+Message-ID: <91922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91921/commits/0a612f423119fd3de483ae4c5cd33c1cc2b6194b
-X-GitHub-Login: framp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91922
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- pkgs/development/perl-modules/Percona-Toolkit/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-index 7f13ffc4b6c7..85feee36b508 100644
---- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-+++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-@@ -10,7 +10,8 @@ buildPerlPackage {
-     sha256 = "0xk4h4dzl80kf97lbx0nznx9ajrb6kkg7k3iwca3rj6f3rqggv9y";
-   };
-   outputs = [ "out" ];
--  buildInputs = [ DBDmysql DBI IOSocketSSL TermReadKey shortenPerlShebang ];
-+  nativeBuildInputs = [ shortenPerlShebang ];
-+  buildInputs = [ DBDmysql DBI IOSocketSSL TermReadKey ];
-   postInstall = ''
-     shortenPerlShebang $(grep -l "/bin/env perl" $out/bin/*)
-   '';
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91922
+base-commit: dc66befad462fc46805b8425426158d3dec02dd7
