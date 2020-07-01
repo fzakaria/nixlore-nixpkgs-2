@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: 6.13.0 -> 6.14.0
-Date: Wed, 01 Jul 2020 05:07:20 +0000
-Message-ID: <90337.reopened.1593580040@nixpkgs.nixlore.dev>
-In-Reply-To: <90337@nixpkgs.nixlore.dev>
-References: <90337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2020.5.1 -> 2020.6.1
+Date: Wed, 01 Jul 2020 05:07:33 +0000
+Message-ID: <90505.reopened.1593580053@nixpkgs.nixlore.dev>
+In-Reply-To: <90505@nixpkgs.nixlore.dev>
+References: <90505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90505
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
