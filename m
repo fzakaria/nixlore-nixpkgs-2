@@ -1,27 +1,17 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "Bsami" <Bsami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
-Date: Wed, 01 Jul 2020 11:54:43 +0000
-Message-ID: <91589.rc448311336@nixpkgs.nixlore.dev>
-In-Reply-To: <91589.rc448282323@nixpkgs.nixlore.dev>
-References: <91589@nixpkgs.nixlore.dev> <91589.rc448282323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fix typos in doc #91934
+Date: Wed, 01 Jul 2020 11:55:55 +0000
+Message-ID: <91936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#discussion_r448311336
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91936
+X-GitHub-Login: Bsami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-> @@ -1,29 +1,23 @@
-> [...]
-> -    ./fix-debug-prefix-map-suite.patch
-> -    ./skip-fs-dependent-test.patch
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace Makefile.in --replace 'objs) $(extra_libs)' 'objs)'
-> -  '';
-> +  preConfigure = "./autogen.sh";
+This fixes #91934
 
-Thanks for letting me know, looks better now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91936
+base-commit: 581660a4d39de56eae0fe5b6a4d3515359d4baa3
