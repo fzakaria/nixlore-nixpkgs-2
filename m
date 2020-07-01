@@ -1,17 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ansifilter: extend build to include Darwin
-Date: Wed, 01 Jul 2020 19:21:06 +0000
-Message-ID: <91532.r441136324@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2020 19:21:12 +0000
+Message-ID: <91532.merged.1593631272@nixpkgs.nixlore.dev>
 In-Reply-To: <91532@nixpkgs.nixlore.dev>
 References: <91532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91532#pullrequestreview-441136324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91532
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Merged into master as 730f86b722e2dbda4f4d33eed4c7ad37263bece1.
