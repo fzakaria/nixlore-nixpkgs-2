@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Wed, 01 Jul 2020 15:50:57 +0000
-Message-ID: <91504.rc448458200@nixpkgs.nixlore.dev>
-In-Reply-To: <91504.r440955024@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev> <91504.r440955024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.15 -> 0.15.1
+Date: Wed, 01 Jul 2020 15:52:30 +0000
+Message-ID: <91555.r440996947@nixpkgs.nixlore.dev>
+In-Reply-To: <91555@nixpkgs.nixlore.dev>
+References: <91555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r448458200
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91555#pullrequestreview-440996947
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/evolution-ews/default.nix b/pkgs/desktops/gnome-3/misc/evolution-ews/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    url = "https://gitlab.gnome.org/GNOME/${pname}.git/";
-> +    sha256 = "01qys33nddn27qbg9fk70v4kwkc80gszkfqnwi1grmi42d6igix0";
-> +    rev = "610facabb38bdf41d993ac0b21866f06fa1fc8dd"; # tag 3.36.3
-> +  };
-> +  
-> +  prePatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +    --replace "add_appdata_file" "#add_appdata_file"
+Approved.
 
-Why is this needed?
+looks fine, not tested
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
