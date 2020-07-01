@@ -1,43 +1,36 @@
-From: "Michael Raitza" <michael.raitza@tu-dresden.de>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openafs: 1.6.23 -> 1.6.24
-Date: Wed, 01 Jul 2020 13:07:59 +0000
-Message-ID: <91937.patch.21f176a8b222@nixpkgs.nixlore.dev>
-In-Reply-To: <91937@nixpkgs.nixlore.dev>
-References: <91937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openafs: 1.6.23 -> 1.6.24, mark broken due to EOL
+Date: Wed, 01 Jul 2020 13:20:32 +0000
+Message-ID: <91938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91937/commits/21f176a8b222a6adae50d177842d74faa117aa60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91938
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security fixes.
+Last old stable release. Enforce switch to openafs_1_8 by marking broken while
+leaving a reasonable short-term alternative.
 
 Ref #90927
----
- pkgs/servers/openafs/1.6/srcs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/openafs/1.6/srcs.nix b/pkgs/servers/openafs/1.6/srcs.nix
-index 17048b68024e..888cef2f1eaa 100644
---- a/pkgs/servers/openafs/1.6/srcs.nix
-+++ b/pkgs/servers/openafs/1.6/srcs.nix
-@@ -1,14 +1,14 @@
- { fetchurl }:
- rec {
--  version = "1.6.23";
-+  version = "1.6.24";
-   src = fetchurl {
-     url = "http://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
--    sha256 = "1gy7a0jhagxif8av540xb1aa6cl7id08nsgjbgady54bnmb0viga";
-+    sha256 = "1dxzc1y5mmx3ap0m94sx80vfs3qxkckid3wc1xm0wr5i6fh7zn1h";
-   };
- 
-   srcs = [ src
-     (fetchurl {
-       url = "http://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
--      sha256 = "18my71s9mddy0k835852ksjzkza7xs73kyxavmdqflh5vkywb6y0";
-+      sha256 = "0aq9ipqpr2ksmk30h2dc4mlrkrqs16xnmspwfb6xj3rgr1pwszlx";
-     })];
- }
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91938
+base-commit: cebdc8d51604033e0408a08f57afdd31fff4f33a
