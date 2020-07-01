@@ -1,31 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebsockets: fix clang build
-Date: Wed, 01 Jul 2020 19:14:05 +0000
-Message-ID: <91970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebsockets: fix clang build
+Date: Wed, 01 Jul 2020 19:14:06 +0000
+Message-ID: <91970.patch.e002920d8c98@nixpkgs.nixlore.dev>
+In-Reply-To: <91970@nixpkgs.nixlore.dev>
+References: <91970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91970/commits/e002920d8c9875f21e69e97960f897ac00fdf318
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91970
-base-commit: 3ddf576767cdda9dca9eade2c0ebac6ad2995dd6
+ pkgs/development/libraries/libwebsockets/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+index ddafc9bc6594..ff6fdeb53838 100644
+--- a/pkgs/development/libraries/libwebsockets/default.nix
++++ b/pkgs/development/libraries/libwebsockets/default.nix
+@@ -17,7 +17,7 @@ let
+     nativeBuildInputs = [ cmake ];
+ 
+     cmakeFlags = [ "-DLWS_WITH_PLUGINS=ON" ];
+-    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
++    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isGNU "-Wno-error=unused-but-set-variable";
+ 
+     meta = with stdenv.lib; {
+       description = "Light, portable C library for websockets";
