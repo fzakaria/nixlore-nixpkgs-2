@@ -1,41 +1,40 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc810x: remove obsolete overrides (3/x)
-Date: Wed, 01 Jul 2020 15:35:53 +0000
-Message-ID: <91950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc810x: remove obsolete overrides (3/x)
+Date: Wed, 01 Jul 2020 15:35:54 +0000
+Message-ID: <91950.patch.72f9a4847152@nixpkgs.nixlore.dev>
+In-Reply-To: <91950@nixpkgs.nixlore.dev>
+References: <91950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91950/commits/72f9a484715267d2cba54f0c5028c578fcca3579
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
 
 regex-pcre-builtin: -doJailbreak
 regex-posix: -doJailbreak
 regex-tdfa: -doJailbreak
 split: -doJailbreak
 tar: -doJailbreak
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91950
-base-commit: 4e22e03396f67abdb5ab729259d19d6a399034cc
+ .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 8299fbae7a2d..b0585d17989d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -63,12 +63,7 @@ self: super: {
+   # Jailbreak to fix the build.
+   base-noprelude = doJailbreak super.base-noprelude;
+   pandoc = doJailbreak super.pandoc;
+-  regex-pcre-builtin = doJailbreak super.regex-pcre-builtin;
+-  regex-posix = doJailbreak super.regex-posix;
+-  regex-tdfa = doJailbreak super.regex-tdfa;
+-  split = doJailbreak super.split;
+   system-fileio = doJailbreak super.system-fileio;
+-  tar = doJailbreak super.tar;
+   unliftio-core = doJailbreak super.unliftio-core;
+ 
+   # Use the latest version to fix the build.
