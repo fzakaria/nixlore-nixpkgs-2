@@ -1,37 +1,38 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pantalaimon: 0.6.3 -> 0.6.4; pythonPackages.matrix-nio: 0.12.0 -> 0.14.1
-Date: Wed, 01 Jul 2020 18:39:14 +0000
-Message-ID: <91968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.matrix-nio: 0.12.0 -> 0.14.1
+Date: Wed, 01 Jul 2020 18:39:15 +0000
+Message-ID: <91968.patch.c6a3a490477c@nixpkgs.nixlore.dev>
+In-Reply-To: <91968@nixpkgs.nixlore.dev>
+References: <91968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91968/commits/c6a3a490477c4b049e8eb1e306c7c0dfc4366aa5
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `pantalaimon` and `pythonPackages.matrix-nio` to latest stable.
-
-This is done in a single commit due to version compatibility. See: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-647119632
-
-This includes an extra commit relaxing `pantalaimon`'s requirements on `matrix-nio`. **This should be considered by reviewers.**
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91968
-base-commit: 83eb5ed90c6d9697d26740c28baaffe9a11cafd4
+ pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index aca4bf35434b..890518658a2b 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -20,13 +20,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "matrix-nio";
+-  version = "0.12.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    sha256 = "1d4jhl2xjjp31yjs4zz2cfkvzbi2vr5bsrp07s6nhyc18azxr7ba";
++    sha256 = "0mgb9m3298jvw3wa051zn7vp1m8qriys3ps0qn3sq54fndljgg5k";
+   };
+ 
+   nativeBuildInputs = [
