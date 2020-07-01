@@ -1,41 +1,33 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mullvad-vpn: enable iproute2 config
-Date: Wed, 01 Jul 2020 10:46:57 +0000
-Message-ID: <91929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mullvad-vpn: enable iproute2 config
+Date: Wed, 01 Jul 2020 10:46:58 +0000
+Message-ID: <91929.patch.ac7cad76d6ab@nixpkgs.nixlore.dev>
+In-Reply-To: <91929@nixpkgs.nixlore.dev>
+References: <91929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91929/commits/ac7cad76d6ab600174cab9a0eb20dc113b72ba0f
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since 2020.5 `mullvad-daemon` will try to write to `/etc/iproute2/rt_tables`
-This change enables the copying of those config files over to `/etc`
-
-Resolves #91923
-
-I'm not sure if this is an ideal solution or a particularly NixOS-ie solution so input would be greatly appreciated.
-
-Waiting on feedback from Mullvad as to double check whether it's actually necessary to write to `/etc/iproute2/rt_tables`
-https://github.com/mullvad/mullvadvpn-app/issues/1891
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since 2020.5 mullvad-daemon will try to write to /etc/iproute2/rt_tables
+This change enables the copying of those config files over to /etc
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91929
-base-commit: abcad8d0720bf844c97a5f4a47104bb2002b19c2
+ nixos/modules/services/networking/mullvad-vpn.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
+index cc98414257ca..9c3279f1188c 100644
+--- a/nixos/modules/services/networking/mullvad-vpn.nix
++++ b/nixos/modules/services/networking/mullvad-vpn.nix
+@@ -15,6 +15,8 @@ with lib;
+   config = mkIf cfg.enable {
+     boot.kernelModules = [ "tun" ];
+ 
++    networking.iproute2.enable = true;
++
+     systemd.services.mullvad-daemon = {
+       description = "Mullvad VPN daemon";
+       wantedBy = [ "multi-user.target" ];
