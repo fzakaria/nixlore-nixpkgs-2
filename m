@@ -1,19 +1,16 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: fix on darwin
-Date: Wed, 01 Jul 2020 16:41:47 +0000
-Message-ID: <91906.r441034166@nixpkgs.nixlore.dev>
-In-Reply-To: <91906@nixpkgs.nixlore.dev>
-References: <91906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.qiskit: 0.19.1 -> 0.19.6
+Date: Wed, 01 Jul 2020 17:07:49 +0000
+Message-ID: <91941.c652541112@nixpkgs.nixlore.dev>
+In-Reply-To: <91941@nixpkgs.nixlore.dev>
+References: <91941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91906#pullrequestreview-441034166
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941#issuecomment-652541112
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 👍🚢
-
-Reviewed-by: ersinakinci <ersinakinci@users.noreply.github.com>
+@GrahamcOfBorg eval
+@GrahamcOfBorg build python37Packages.qiskit python38Packages.qiskit
