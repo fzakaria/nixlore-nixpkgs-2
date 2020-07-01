@@ -1,37 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blender: don't require python3.7m on darwin
-Date: Wed, 01 Jul 2020 04:43:57 +0000
-Message-ID: <91914.patch.5760e275f4e9@nixpkgs.nixlore.dev>
-In-Reply-To: <91914@nixpkgs.nixlore.dev>
-References: <91914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpreplay: 4.3.2 -> 4.3.3
+Date: Wed, 01 Jul 2020 04:44:53 +0000
+Message-ID: <91860.reopened.1593578693@nixpkgs.nixlore.dev>
+In-Reply-To: <91860@nixpkgs.nixlore.dev>
+References: <91860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91914/commits/5760e275f4e9469a18e91d4bca1e956f5e777b66
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91860
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python is currently pointing to the python38, so this patches the
-required version to match python version that is provided to the
-expression. The m prefix denotes the pymalloc ABI for python 3.7 and
-older, but is not provided starting python 3.8.
----
- pkgs/applications/misc/blender/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 42152d6e082c..232ab1b2df02 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -57,6 +57,10 @@ stdenv.mkDerivation rec {
-         --replace '${"$"}{LIBDIR}/python' \
-                   '${python}'
-       substituteInPlace build_files/cmake/platform/platform_apple.cmake \
-+        --replace 'set(PYTHON_VERSION 3.7)' \
-+                  'set(PYTHON_VERSION ${python.pythonVersion})' \
-+        --replace '${"$"}{PYTHON_VERSION}m' \
-+                  '${"$"}{PYTHON_VERSION}' \
-         --replace '${"$"}{LIBDIR}/python' \
-                   '${python}' \
-         --replace '${"$"}{LIBDIR}/opencollada' \
+Reopened.
