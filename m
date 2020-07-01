@@ -1,21 +1,26 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Wed, 01 Jul 2020 12:54:47 +0000
-Message-ID: <91930.c652400970@nixpkgs.nixlore.dev>
-In-Reply-To: <91930@nixpkgs.nixlore.dev>
-References: <91930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 7.30 -> 7.31
+Date: Wed, 01 Jul 2020 12:55:42 +0000
+Message-ID: <91922.r440842285@nixpkgs.nixlore.dev>
+In-Reply-To: <91922@nixpkgs.nixlore.dev>
+References: <91922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-652400970
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91922#pullrequestreview-440842285
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, I'd like to propose a change that will keep only the LTS version and the latest - currently 1.4, and perhaps make the attribute `julia`, point to the latest.
+Approved.
 
-I agree.  And the 1.5 release candidates are out, so this will become the latest version in the near future.
+LGTM
 
-Last time I looked, the package built the same deps for all versions, including 0.7.  In versions 1.0 and later, there are actually fewer dependencies (e.g. arpack and fftw have been dropped), so the package should be cleaned up to not include these unnecessary libraries in the build.
+Result of `nixpkgs-review pr 91922` [1](https://github.com/Mic92/nixpkgs-review)
 
-I also think the default version should be the latest version (i.e., unless somebody explicitly installs julia-1-lts, they should get the latest).
+  1 package built:
+- gpxsee
+
+Tested with a gpx file.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
