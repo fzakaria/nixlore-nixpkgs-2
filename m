@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmapi: 0.0.11 -> 0.0.12
-Date: Wed, 01 Jul 2020 04:48:06 +0000
-Message-ID: <91836.reopened.1593578886@nixpkgs.nixlore.dev>
-In-Reply-To: <91836@nixpkgs.nixlore.dev>
-References: <91836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.52.1 -> 1.52.2
+Date: Wed, 01 Jul 2020 04:48:12 +0000
+Message-ID: <91834.reopened.1593578892@nixpkgs.nixlore.dev>
+In-Reply-To: <91834@nixpkgs.nixlore.dev>
+References: <91834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91834
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
