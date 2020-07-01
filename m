@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.angstrom 0.14.1 and update of all affected packages (encore, git)
-Date: Wed, 01 Jul 2020 08:05:37 +0000
-Message-ID: <91865.c652262547@nixpkgs.nixlore.dev>
-In-Reply-To: <91865@nixpkgs.nixlore.dev>
-References: <91865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vdirsyncer: 0.16.7 -> 0.16.8
+Date: Wed, 01 Jul 2020 08:10:22 +0000
+Message-ID: <91918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91865#issuecomment-652262547
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91918
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  ocamlPackages.irmin-unix
+###### Motivation for this change
+
+Fix the broken vdirsyncer and update it to latest stable version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91918
+base-commit: c87c474b17af792e7984ef4f058291f7ce06f594
