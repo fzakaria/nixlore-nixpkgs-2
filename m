@@ -1,33 +1,60 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.html-sanitizer init at 1.9.1
-Date: Wed, 01 Jul 2020 17:54:54 +0000
-Message-ID: <91962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.html-sanitizer init at 1.9.1
+Date: Wed, 01 Jul 2020 17:54:55 +0000
+Message-ID: <91962.patch.6f1cbf1c3939@nixpkgs.nixlore.dev>
+In-Reply-To: <91962@nixpkgs.nixlore.dev>
+References: <91962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91962/commits/6f1cbf1c393983a7fe17375c964726cc97462d75
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Initialize new python package, `html-sanitizer`. Needed for #84150 for Mirage.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91962
-base-commit: 08df77da32b8adb91f45cbf0dd978fb9d46feaa7
+ .../python-modules/html-sanitizer/default.nix | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/html-sanitizer/default.nix
+
+diff --git a/pkgs/development/python-modules/html-sanitizer/default.nix b/pkgs/development/python-modules/html-sanitizer/default.nix
+new file mode 100644
+index 000000000000..17783f38d1f1
+--- /dev/null
++++ b/pkgs/development/python-modules/html-sanitizer/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchFromGitHub, lxml, beautifulsoup4, pytest, pytestrunner }:
++
++buildPythonPackage rec {
++  pname = "html-sanitizer";
++  version = "1.9.1";
++
++  src = fetchFromGitHub {
++    owner = "matthiask";
++    repo = pname;
++    rev = version;
++    sha256 = "0nnv34924r0yn01rwlk749j5ijy7yxyj302s1i57yjrkqr3zlvas";
++  };
++
++  propagatedBuildInputs = [ lxml beautifulsoup4 ];
++
++  meta = with lib; {
++    description = "An  allowlist-based and very opinionated HTML sanitizer that can be used both for untrusted and trusted sources.";
++    homepage = "https://github.com/matthiask/html-sanitizer";
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c4275911678..dc40a0668a7c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4153,6 +4153,8 @@ in {
+ 
+   htmllaundry = callPackage ../development/python-modules/htmllaundry { };
+ 
++  html-sanitizer = callPackage ../development/python-modules/html-sanitizer { };
++
+   html5lib = callPackage ../development/python-modules/html5lib { };
+ 
+   httmock = callPackage ../development/python-modules/httmock { };
