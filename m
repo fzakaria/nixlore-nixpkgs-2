@@ -1,15 +1,15 @@
-From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: init at 2.6.0
-Date: Wed, 01 Jul 2020 10:32:08 +0000
-Message-ID: <91348.closed.1593599528@nixpkgs.nixlore.dev>
-In-Reply-To: <91348@nixpkgs.nixlore.dev>
-References: <91348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mbim-network: init
+Date: Wed, 01 Jul 2020 10:35:14 +0000
+Message-ID: <91372.c652339241@nixpkgs.nixlore.dev>
+In-Reply-To: <91372@nixpkgs.nixlore.dev>
+References: <91372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91348
-X-GitHub-Login: samdroid-apps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91372#issuecomment-652339241
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If you do decide to pursue this further, I'd like to pick up the "secrets in store" discussion one more time. Is it really true that the relevant username/password is generally public knowledge?
