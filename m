@@ -1,41 +1,49 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mycli: 1.20.1 -> 1.21.1
-Date: Wed, 01 Jul 2020 10:38:00 +0000
-Message-ID: <91927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mycli: 1.20.1 -> 1.21.1
+Date: Wed, 01 Jul 2020 10:38:01 +0000
+Message-ID: <91927.patch.247a1b485104@nixpkgs.nixlore.dev>
+In-Reply-To: <91927@nixpkgs.nixlore.dev>
+References: <91927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91927/commits/247a1b4851048c98768311d25ac906a34ebb426d
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest release (https://github.com/dbcli/mycli/blob/master/changelog.md#1211).
-
-Currently the `setup.py` restricts `prompt_toolkit to < 3.0`. Upstream has adjusted the supported version range to `>=3.0.0,<4.0.0` a few days after the 1.21.1 release.
-
-I did try the tool with the current prompt_toolkit version in nixpkgs and noticed no obvious problems. The `postPatch` should be removed with the next upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/6xxp4vd31cpsvhkjij7n3knc52xfihd8-mycli-1.20.1	  172056576
-/nix/store/nndmxssy3xljzxhfl8cjvqrlc2p4hrcs-mycli-1.21.1	  172307888
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91927
-base-commit: 2c33e5da9eb9feb82e2b77000e8488fdb8032fbc
+ pkgs/tools/admin/mycli/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
+index 42c790d1adaa..7a7022c91764 100644
+--- a/pkgs/tools/admin/mycli/default.nix
++++ b/pkgs/tools/admin/mycli/default.nix
+@@ -7,11 +7,11 @@ with python3.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "mycli";
+-  version = "1.20.1";
++  version = "1.21.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0vhwaqkx4njarm0wy8zg2hvzr2yl92y8gnwipcn7p59sazw4whfl";
++    sha256 = "1q9p0yik9cpvpxjs048anvhicfcna84mpl7axv9bwgr48w40lqwg";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -27,6 +27,12 @@ buildPythonApplication rec {
+     py.test
+   '';
+ 
++  # TODO: remove with next release
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "prompt_toolkit>=2.0.6,<3.0.0" "prompt_toolkit"
++  '';
++
+   meta = {
+     inherit version;
+     description = "Command-line interface for MySQL";
