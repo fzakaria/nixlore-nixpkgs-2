@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.30 -> 7.31
-Date: Wed, 01 Jul 2020 12:55:48 +0000
-Message-ID: <91922.merged.1593608148@nixpkgs.nixlore.dev>
-In-Reply-To: <91922@nixpkgs.nixlore.dev>
-References: <91922@nixpkgs.nixlore.dev>
+Subject: Re: yaru: no shell theme (for GNOME Shell)
+Date: Wed, 01 Jul 2020 12:56:25 +0000
+Message-ID: <91710.c652401737@nixpkgs.nixlore.dev>
+In-Reply-To: <91710@nixpkgs.nixlore.dev>
+References: <91710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91922
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91710#issuecomment-652401737
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5168c4de2d6574d5f6a71bab9450bce2037dacff.
+@alexeymuranov Yes, upstream added a script to make those links in 20.04.1 and no sooner.
+
+https://github.com/ubuntu/yaru/commits/master/gnome-shell/src/install-shell.sh
