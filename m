@@ -1,56 +1,33 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.cssselect2: unbreak
-Date: Wed, 01 Jul 2020 13:50:07 +0000
-Message-ID: <91941.patch.c08dc196abf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.qasm2image: mark broken
+Date: Wed, 01 Jul 2020 13:50:08 +0000
+Message-ID: <91941.patch.88916bfcf4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <91941@nixpkgs.nixlore.dev>
 References: <91941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/c08dc196abf3389251fb21d866fc8df7ab11bedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/88916bfcf4f995f7889873621a3d4d233c7732bf
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imports were out of date. v0.3.0 no longer supports python2.
+Reasons: Last update was Oct 2018 (no activity on GitHub since), failed
+tests don't error out the build (i.e. failed build can still succeed),
+and this package has not been kept updated to reflect the changing
+python3Packages.qiskit API.
 ---
- .../python-modules/cssselect2/default.nix        | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/qasm2image/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/cssselect2/default.nix b/pkgs/development/python-modules/cssselect2/default.nix
-index 3aa8ab622400..b1969022d962 100644
---- a/pkgs/development/python-modules/cssselect2/default.nix
-+++ b/pkgs/development/python-modules/cssselect2/default.nix
-@@ -1,8 +1,16 @@
--{ lib, buildPythonPackage, fetchPypi, tinycss2, pytest, pytestrunner }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, tinycss2
-+, pytest
-+, pytestrunner
-+}:
- 
- buildPythonPackage rec {
-   pname = "cssselect2";
-   version = "0.3.0";
-+  disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -11,12 +19,10 @@ buildPythonPackage rec {
- 
-   # We're not interested in code quality tests
-   postPatch = ''
--    substituteInPlace setup.py \
-+    substituteInPlace setup.cfg \
-       --replace "pytest-cov" "" \
-       --replace "pytest-flake8" "" \
--      --replace "pytest-isort" ""
--    substituteInPlace setup.cfg \
--      --replace "--cov=cssselect2" "" \
-+      --replace "pytest-isort" "" \
-       --replace "--flake8" "" \
-       --replace "--isort" ""
-   '';
+diff --git a/pkgs/development/python-modules/qasm2image/default.nix b/pkgs/development/python-modules/qasm2image/default.nix
+index 9748e3e43483..962ba62f509c 100644
+--- a/pkgs/development/python-modules/qasm2image/default.nix
++++ b/pkgs/development/python-modules/qasm2image/default.nix
+@@ -48,5 +48,6 @@ buildPythonPackage {
+     maintainers = with lib.maintainers; [
+       pandaman
+     ];
++    broken = true;  # last update Oct 2018, failed tests don't error the build, and out-of-date with latest python3Packages.qiskit
+   };
+ }
