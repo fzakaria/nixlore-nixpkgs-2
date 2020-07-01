@@ -1,40 +1,67 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.qiskit-terra: 0.14.1 -> 0.14.2
-Date: Wed, 01 Jul 2020 13:50:00 +0000
-Message-ID: <91941.patch.38df51320933@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.qiskit-aer: 0.5.1 -> 0.5.2
+Date: Wed, 01 Jul 2020 13:50:01 +0000
+Message-ID: <91941.patch.118c4e371501@nixpkgs.nixlore.dev>
 In-Reply-To: <91941@nixpkgs.nixlore.dev>
 References: <91941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/38df51320933cabfbe963da50d46e2d7a35a0915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941/commits/118c4e371501d5e2df6391093ca1ef3a912f9171
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-terra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/qiskit-aer/default.nix       | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index 018838cad608..c1c0dd928378 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index 7c74ddab2b16..3f0439efc7a8 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.14.1";
-+  version = "0.14.2";
+   pname = "qiskit-aer";
+-  version = "0.5.1";
++  version = "0.5.2";
  
    disabled = pythonOlder "3.5";
  
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     owner = "Qiskit";
-     repo = pname;
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     repo = "qiskit-aer";
      rev = version;
--    sha256 = "0pd7x2jrqy7q1s38ychqw9bayjn2rvi6rq7c2c0kd160rwj1l2sc";
-+    sha256 = "0p5wapjvy81pnks100xbb23kbs2wyys9ykyc8z4968wl487lq4g5";
+     fetchSubmodules = true; # fetch muparserx and other required libraries
+-    sha256 = "0pbi8ldz8f1zm7pf2n5229g6kccriq21f24q9cb7bd4j5gdky5sk";
++    sha256 = "0vw6b69h8pvzxhaz3k8sg9ac792gz3kklfv0izs6ra83y1dfwhjz";
    };
  
-   nativeBuildInputs = [ cython ];
+   nativeBuildInputs = [
+@@ -48,14 +48,6 @@ buildPythonPackage rec {
+     pybind11
+   ];
+ 
+-  patches = [
+-    (fetchpatch{
+-      name = "qiskit-aer-pr-727-fix-random-unitary-test.patch";
+-      url = "https://github.com/Qiskit/qiskit-aer/commit/09afb3b6b0710042ab65d88e863363f2c843dcb0.patch";
+-      sha256 = "0521b7i4fpc5brqs08w381g3c655f9cbn6my1740jnk7dv5lhsv9";
+-    })
+-  ];
+-
+   postPatch = ''
+     # remove dependency on PyPi cmake package, which isn't in Nixpkgs
+     substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'" ""
+@@ -85,6 +77,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+   dontUseSetuptoolsCheck = true;  # Otherwise runs tests twice
++  disabledTests = [
++    # broken with cvxpy >= 1.1.0, see https://github.com/Qiskit/qiskit-aer/issues/779.
++    # TODO: Remove once resolved, probably next qiskit-aer version
++    "test_clifford"
++  ];
+ 
+   preCheck = ''
+     # Tests include a compiled "circuit" which is auto-built in $HOME
