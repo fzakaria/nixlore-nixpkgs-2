@@ -1,33 +1,49 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: 1.3.00.5152 -> 1.3.00.16851
-Date: Wed, 01 Jul 2020 18:31:59 +0000
-Message-ID: <91966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: 1.3.00.5152 -> 1.3.00.16851
+Date: Wed, 01 Jul 2020 18:32:00 +0000
+Message-ID: <91966.patch.6450f9e162c9@nixpkgs.nixlore.dev>
+In-Reply-To: <91966@nixpkgs.nixlore.dev>
+References: <91966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91966/commits/6450f9e162c915fa762e4dc557b65f0c4741be4e
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Microsoft finally released a new version for Linux.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91966
-base-commit: 55668eb671b915b49bcaaeec4518cc49d8de0a99
+ .../networking/instant-messengers/teams/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index 6b5acd8344a8..e3b664e5fc23 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+-  version = "1.3.00.5153";
++  version = "1.3.00.16851";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
+-    sha256 = "13c7fmij0gcg6mrjjj2mhs21q7fzdssscwhihzyrmbmj64cd0a69";
++    sha256 = "1mp4xq224nwv2ckb5zd7iv3yvkg3gv6mk9dvx3f60jgain7qr0r3";
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
+@@ -56,9 +56,9 @@ stdenv.mkDerivation rec {
+ 
+   # Includes runtimeDependencies in the RPATH of the included Node modules
+   # so that dynamic loading works. We cannot use directly runtimeDependencies
+-  # here, since the libraries from runtimeDependencies are not propagated 
++  # here, since the libraries from runtimeDependencies are not propagated
+   # to the dynamically loadable node modules because of a condition in
+-  # autoPatchElfHook since *.node modules have Type: DYN (Shared object file) 
++  # autoPatchElfHook since *.node modules have Type: DYN (Shared object file)
+   # instead of EXEC or INTERP it expects.
+   # Fixes: https://github.com/NixOS/nixpkgs/issues/85449
+   postFixup = ''
