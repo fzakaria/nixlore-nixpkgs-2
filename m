@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baobab: 3.34.0 -> 3.34.1
-Date: Wed, 01 Jul 2020 16:18:52 +0000
-Message-ID: <91904.merged.1593620332@nixpkgs.nixlore.dev>
-In-Reply-To: <91904@nixpkgs.nixlore.dev>
-References: <91904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typos in documentation (#91934)
+Date: Wed, 01 Jul 2020 16:41:34 +0000
+Message-ID: <91954.r441034006@nixpkgs.nixlore.dev>
+In-Reply-To: <91954@nixpkgs.nixlore.dev>
+References: <91954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91904
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91954#pullrequestreview-441034006
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e68db19e676478c6f6c23540cf5691199cf2938c.
+Approved.
+
+Looks good.  I assume these "typos" originated as copy&paste.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
