@@ -1,17 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cleaning up obsolete overrides (14/x)
-Date: Wed, 01 Jul 2020 06:42:20 +0000
-Message-ID: <91879.c652224888@nixpkgs.nixlore.dev>
-In-Reply-To: <91879@nixpkgs.nixlore.dev>
-References: <91879@nixpkgs.nixlore.dev>
+Subject: `python.withPackages`: check lambda list consists only of derivations and error otherwise
+Date: Wed, 01 Jul 2020 06:47:53 +0000
+Message-ID: <91916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91879#issuecomment-652224888
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91916
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, it looks like there is a conflict here.
+**Describe the bug**
+Present an error in case `foo` in `python.withPackages(ps: foo)` contains items that are not a derivation (or maybe also `null`).
 
-Could you fix this up?  Once you do, this can be merged in.
+While working with flakes, having a flake named `foo` (`outputs = { nixpkgs, foo, }:`) that provides a Python package `foo`, the method of writing `python.withPackages(ps: with ps; [ foo ])` builds a derivation but does not include the package `foo`, because what was actually included was the `flake` input. Fooled by `with ...;`!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/91916
