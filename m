@@ -1,36 +1,94 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tint2: fix doc directory
-Date: Wed, 01 Jul 2020 14:51:16 +0000
-Message-ID: <91949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tint2: format with nixpkgs-fmt
+Date: Wed, 01 Jul 2020 14:51:17 +0000
+Message-ID: <91949.patch.5f21dfd30609@nixpkgs.nixlore.dev>
+In-Reply-To: <91949@nixpkgs.nixlore.dev>
+References: <91949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91949/commits/5f21dfd306093a86f60698d1e49acdf25cce6dd0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Format with `nixpkgs-fmt`.
-- Use `pkg-config` instead of `pkgconfig`
-- Do not explicitly enable parallel building, as it is automatically enabled for `cmake` projects
-- Fix doc directory. Documentation files should not be installed directly at `$out/share/doc` because they may collide with files from other packages when paths are linked in the system environment.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also:
+- use pkg-config instead of pkgconfig
+- do not explicitly enable parallel building, as its automatically
+enabled for cmake projects
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91949
-base-commit: 6048c93ca4cf73848ecccaf4e46c88271558e0f8
+ pkgs/applications/misc/tint2/default.nix | 56 +++++++++++++++++++-----
+ 1 file changed, 46 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
+index dc991402eec6..242a4e76c05a 100644
+--- a/pkgs/applications/misc/tint2/default.nix
++++ b/pkgs/applications/misc/tint2/default.nix
+@@ -1,7 +1,25 @@
+-{ stdenv, fetchFromGitLab, pkgconfig, cmake, gettext, cairo, pango, pcre
+-, glib, imlib2, gtk2, libXinerama, libXrender, libXcomposite, libXdamage
+-, libX11, libXrandr, librsvg, libpthreadstubs, libXdmcp
+-, libstartup_notification, wrapGAppsHook
++{ stdenv
++, fetchFromGitLab
++, pkg-config
++, cmake
++, gettext
++, cairo
++, pango
++, pcre
++, glib
++, imlib2
++, gtk2
++, libXinerama
++, libXrender
++, libXcomposite
++, libXdamage
++, libX11
++, libXrandr
++, librsvg
++, libpthreadstubs
++, libXdmcp
++, libstartup_notification
++, wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,13 +33,31 @@ stdenv.mkDerivation rec {
+     sha256 = "1937z0kixb6r82izj12jy4x8z4n96dfq1hx05vcsvsg1sx3wxgb0";
+   };
+ 
+-  enableParallelBuilding = true;
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++    gettext
++    wrapGAppsHook
++  ];
+ 
+-  nativeBuildInputs = [ pkgconfig cmake gettext wrapGAppsHook ];
+-
+-  buildInputs = [ cairo pango pcre glib imlib2 gtk2 libXinerama libXrender
+-    libXcomposite libXdamage libX11 libXrandr librsvg libpthreadstubs
+-    libXdmcp libstartup_notification ];
++  buildInputs = [
++    cairo
++    pango
++    pcre
++    glib
++    imlib2
++    gtk2
++    libXinerama
++    libXrender
++    libXcomposite
++    libXdamage
++    libX11
++    libXrandr
++    librsvg
++    libpthreadstubs
++    libXdmcp
++    libstartup_notification
++  ];
+ 
+   postPatch = ''
+     for f in ./src/launcher/apps-common.c \
