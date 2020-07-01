@@ -1,17 +1,19 @@
-From: "jahkeup" <jahkeup@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS fails to build with latest kernel
-Date: Wed, 01 Jul 2020 17:35:21 +0000
-Message-ID: <91509.c652554492@nixpkgs.nixlore.dev>
-In-Reply-To: <91509@nixpkgs.nixlore.dev>
-References: <91509@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.implicit-hie fails to build (test phase)
+Date: Wed, 01 Jul 2020 18:04:54 +0000
+Message-ID: <91505.c652568061@nixpkgs.nixlore.dev>
+In-Reply-To: <91505@nixpkgs.nixlore.dev>
+References: <91505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91509#issuecomment-652554492
-X-GitHub-Login: jahkeup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91505#issuecomment-652568061
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's a [check which was updated just prior to the zfs release](https://github.com/openzfs/zfs/commit/e6142ac0f28891a0ef3de366a45bb857a17ee25a) which is why we're seeing this message ([see `zfs-0.8.4` commit log](https://github.com/openzfs/zfs/commits/zfs-0.8.4)).
+A quick git bisect shows that this commit fixes it:
+https://github.com/NixOS/nixpkgs/commit/af9608d6d133ad9b6de712418db52603bbc8531c
 
-I suspect we could patch the check to unblock (re)builds after confirming compatibility and stability.
+Upstream, the fixes were made to the tests for release 0.1.1.0:
+https://github.com/Avi-D-coder/implicit-hie/compare/0.1.0.0...0.1.1.0
