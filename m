@@ -1,33 +1,20 @@
-From: "sheeldotme" <sheeldotme@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-nvim hardcode nodejs path
-Date: Wed, 01 Jul 2020 21:17:29 +0000
-Message-ID: <91447.rc448620972@nixpkgs.nixlore.dev>
-In-Reply-To: <91447.rc446022755@nixpkgs.nixlore.dev>
-References: <91447@nixpkgs.nixlore.dev> <91447.rc446022755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: 0.4 -> 0.5
+Date: Wed, 01 Jul 2020 21:58:17 +0000
+Message-ID: <91403.rc448637808@nixpkgs.nixlore.dev>
+In-Reply-To: <91403.rc445249867@nixpkgs.nixlore.dev>
+References: <91403@nixpkgs.nixlore.dev> <91403.rc445249867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91447#discussion_r448620972
-X-GitHub-Login: sheeldotme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91403#discussion_r448637808
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/patches/coc-nvim/nodejs-path.patch b/pkgs/misc/vim-plugins/patches/coc-nvim/nodejs-path.patch
-> @@ -0,0 +1,39 @@
-> [...]
-> +--- a/autoload/coc/util.vim
-> ++++ b/autoload/coc/util.vim
-> +@@ -325,7 +325,7 @@ function! coc#util#job_command()
-> +   if (has_key(g:, 'coc_node_path'))
-> +     let node = expand(g:coc_node_path)
-> +   else
-> +-    let node = $COC_NODE_PATH == '' ? 'node' : $COC_NODE_PATH
-> ++    let node = '@nodejs@' == '' ? 'node' : '@nodejs@'
+> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
+> @@ -20,7 +25,14 @@ stdenv.mkDerivation rec {
+>      "MODPDIR=${placeholder ''out''}/lib/modprobe.d"
+>      "SYSDDIR=${placeholder ''out''}/lib/systemd/system"
 
-> you could export COC_NODE_PATH or ask coc to default to `g:node_host_prog` that is set in neovim wrapper ?
-
-@teto:
-
-1. Setting COC_NODE_PATH would be ideal if executed directly but since it's a vim plugin I'm not sure whether it would be desirable to export `COC_NODE_PATH` to neovim.  Is there a way to do this cleanly?
-
-2. Defaulting to g:node_host_prog may make sense but since that's not nix specific functionality so maybe that should be handled upstream?
+Looks like the rules files aren't getting loaded correctly at the moment, mt76x2u grabs the dongle before xow can. Do the paths to them need to be specified in some option in the nixos module file? It was working before though, and I don't see any relevant-looking option in the [browser](https://nixos.org/nixos/options.html).
