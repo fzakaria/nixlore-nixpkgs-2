@@ -1,32 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmd: 6.17.0 -> 6.25.0, fix runtime
-Date: Wed, 01 Jul 2020 19:32:46 +0000
-Message-ID: <91972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmd: 6.17.0 -> 6.25.0, fix runtime
+Date: Wed, 01 Jul 2020 19:32:47 +0000
+Message-ID: <91972.patch.1306b76f8ed2@nixpkgs.nixlore.dev>
+In-Reply-To: <91972@nixpkgs.nixlore.dev>
+References: <91972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91972/commits/1306b76f8ed2bd983fd1b7ce0deb9cfdcc038398
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes: #69747
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91972
-base-commit: 730f86b722e2dbda4f4d33eed4c7ad37263bece1
+ pkgs/development/tools/analysis/pmd/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/pmd/default.nix b/pkgs/development/tools/analysis/pmd/default.nix
+index 3f3731e2ac83..f80483e0e123 100644
+--- a/pkgs/development/tools/analysis/pmd/default.nix
++++ b/pkgs/development/tools/analysis/pmd/default.nix
+@@ -1,20 +1,21 @@
+-{ stdenv, fetchurl, unzip }:
++{ stdenv, fetchurl, unzip, makeWrapper, openjdk }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pmd";
+-  version = "6.17.0";
+-
+-  nativeBuildInputs = [ unzip ];
++  version = "6.25.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pmd/pmd-bin-${version}.zip";
+-    sha256 = "0000w28dg5z8gs7cxhx7d0fv10ry0yxamk5my28ncqqsg7a4qy8w";
++    sha256 = "0ykg0wylyfiwjlhkbfjqfam34174paihrw7x1dwfq9anyn5bjf0k";
+   };
+ 
++  nativeBuildInputs = [ unzip makeWrapper ];
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out
+     cp -R {bin,lib} $out
++    wrapProgram $out/bin/run.sh --prefix PATH : ${openjdk.jre}/bin
+     runHook postInstall
+   '';
+ 
