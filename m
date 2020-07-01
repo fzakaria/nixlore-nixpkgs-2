@@ -1,41 +1,47 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc810x: remove obsolete overrides (4/x)
-Date: Wed, 01 Jul 2020 15:41:46 +0000
-Message-ID: <91951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc810x: remove obsolete overrides (4/x)
+Date: Wed, 01 Jul 2020 15:41:47 +0000
+Message-ID: <91951.patch.ac690a78741e@nixpkgs.nixlore.dev>
+In-Reply-To: <91951@nixpkgs.nixlore.dev>
+References: <91951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91951/commits/ac690a78741eb84d024562c9d61206bc85e13e6e
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Remove obsolete overrides on the following haskellPackages:
 
 tasty-expected-failure: -doJailbreak
 tasty-rerun: -doJailbreak
 vector: -doJailbreak
 zlib: -doJailbreak
 aeson-diff: -doJailbreak
-
-Part of https://github.com/NixOS/nixpkgs/issues/86500
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91951
-base-commit: 91f867f16056f66f5e3826f03aea4c69d43c29c9
+ .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 98e814b79d7d..3662ddc7617c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -78,11 +78,7 @@ self: super: {
+   split = doJailbreak super.split;
+   system-fileio = doJailbreak super.system-fileio;
+   tar = doJailbreak super.tar;
+-  tasty-expected-failure = doJailbreak super.tasty-expected-failure;
+-  tasty-rerun = doJailbreak super.tasty-rerun;  # https://github.com/ocharles/tasty-rerun/issues/18
+   unliftio-core = doJailbreak super.unliftio-core;
+-  vector = doJailbreak super.vector;
+-  zlib = doJailbreak super.zlib;
+ 
+   # Use the latest version to fix the build.
+   lens = self.lens_4_19_2;
+@@ -99,7 +95,6 @@ self: super: {
+   ghc-lib-parser-ex = super.ghc-lib-parser-ex.override { ghc-lib-parser = null; };
+ 
+   # Jailbreak to fix the build.
+-  aeson-diff = doJailbreak super.aeson-diff;
+   brick = doJailbreak super.brick;
+   cabal-plan = doJailbreak super.cabal-plan;
+   cborg = doJailbreak super.cborg;
