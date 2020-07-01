@@ -1,53 +1,27 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slack does not work with kernelPackages set to linuxPackages_latest_hardened
-Date: Wed, 01 Jul 2020 19:41:53 +0000
-Message-ID: <91973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openldap: add option for configuring OpenLDAP package to use
+Date: Wed, 01 Jul 2020 19:42:17 +0000
+Message-ID: <91963.rc448578334@nixpkgs.nixlore.dev>
+In-Reply-To: <91963.patch.c0122d335b9a@nixpkgs.nixlore.dev>
+References: <91963@nixpkgs.nixlore.dev> <91963.patch.c0122d335b9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91963#discussion_r448578334
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If `boot.kernelPackages` is set to `pkgs.linuxPackages_latest_hardened`, `slack` will refuse to launch due to the following error:
+> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+> @@ -46,6 +46,15 @@ in
+> [...]
+>        };
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.openldap;
+> +        description = ''
+> +          Package to use for OpenLDAP. This can be overridden if
+> +          custom modules or other similar features are necessary.
 
-```
-[4669:0701/213102.789623:FATAL:setuid_sandbox_host.cc(157)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/4hjwhz43wmbwywc8iqb47v3mpdaiapnd-slack-4.4.3/lib/slack/chrome-sandbox is owned by root and has mode 4755.
-fish: “slack” terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Configure NixOS with `boot.kernelPackages = pkgs.linuxPackages_latest_hardened`
-2. Configure NixOS with `environment.systemPackages = [ pkgs.slack ];
-3. Run slack
-
-**Expected behavior**
-Slack should launch successfully.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@NeQuissimus 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.6.19-hardened, NixOS, 20.09.20200630.b3251e0 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20200622_334e26b`
- - channels(root): `"nixos-20.03.1950.48723f48ab9"`
- - channels(terje.larsen): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-attribute:
-- slack
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91973
+Could you clarify the description some more to make it clear that we always mean an `openldap` package, just that it can be a custom **OpenLDAP** package with an override to enable specific features or modules.
