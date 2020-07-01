@@ -1,23 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.qiskit: 0.19.1 -> 0.19.6
-Date: Wed, 01 Jul 2020 17:37:28 +0000
-Message-ID: <91941.r441071637@nixpkgs.nixlore.dev>
-In-Reply-To: <91941@nixpkgs.nixlore.dev>
-References: <91941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/networkd: update options
+Date: Wed, 01 Jul 2020 17:38:42 +0000
+Message-ID: <91960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91941#pullrequestreview-441071637
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91960
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+To fix missing option `DNSDefaultRoute=` (see #91761) and other missing options.
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 91941 [1](https://github.com/Mic92/nixpkgs-review)  29 packages marked as broken and skipped:
-- digitalbitbox  - gdata-sharp  - glibcCross  - iterm2  - linuxPackages_4_4.evdi  - linuxPackages_hardkernel_4_14.bcc  - linuxPackages_hardkernel_4_14.bpftrace  - linuxPackages_hardkernel_4_14.can-isotp  - linuxPackages_hardkernel_4_14.chipsec  - linuxPackages_hardkernel_4_14.digimend  - linuxPackages_hardkernel_4_14.evdi  - linuxPackages_hardkernel_4_14.mba6x_bl  - linuxPackages_hardkernel_4_14.nvidia_x11  - linuxPackages_hardkernel_4_14.nvidia_x11_legacy390  - linuxPackages_hardkernel_4_14.nvidiabl  - muslCross  - newlibCross  - php73Packages.phpmd  - php74Extensions.pcs  - php74Extensions.pthreads  - python27Packages.caffe  - python27Packages.libmodulemd  - python37Packages.nixpart  - python37Packages.notify  - python37Packages.qasm2image  - python38Packages.libselinux  - python38Packages.nixpart  - python38Packages.notify  - python38Packages.qasm2image  27 packages built:
-- python37Packages.cairosvg  - python37Packages.cssselect2  - python37Packages.pygal  - python37Packages.qiskit  - python37Packages.qiskit-aer  - python37Packages.qiskit-aqua  - python37Packages.qiskit-ibmq-provider  - python37Packages.qiskit-ignis  - python37Packages.qiskit-terra  - python37Packages.retworkx  - python37Packages.tinycss2  - python37Packages.weasyprint  - python37Packages.xml2rfc  - python38Packages.cairosvg  - python38Packages.cssselect2  - python38Packages.pygal  - python38Packages.qiskit  - python38Packages.qiskit-aer  - python38Packages.qiskit-aqua  - python38Packages.qiskit-ibmq-provider  - python38Packages.qiskit-ignis  - python38Packages.qiskit-terra  - python38Packages.retworkx  - python38Packages.tinycss2  - python38Packages.weasyprint  - xml2rfc (python38Packages.xml2rfc)  - sourcehut.metasrht
+I have **not tested** all options that I touched.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using NixOps
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91960
+base-commit: b51835d247fbf8e7e01f74312db085bb8b456ff6
