@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmix: init at 3.1.5, add support to slurm, openmpi
-Date: Thu, 02 Jul 2020 19:08:22 +0000
-Message-ID: <92048.rc449216407@nixpkgs.nixlore.dev>
-In-Reply-To: <92048.rc449159831@nixpkgs.nixlore.dev>
-References: <92048@nixpkgs.nixlore.dev> <92048.rc449159831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon: 0.6.3 -> 0.6.4; pythonPackages.matrix-nio: 0.12.0 -> 0.14.1
+Date: Thu, 02 Jul 2020 19:11:58 +0000
+Message-ID: <91968.r441957297@nixpkgs.nixlore.dev>
+In-Reply-To: <91968@nixpkgs.nixlore.dev>
+References: <91968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92048#discussion_r449216407
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91968#pullrequestreview-441957297
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  configureFlags = [
-> +    "--with-libevent=${libevent.dev}"
-> +    "--with-munge=${munge}"
-> +    "--with-hwloc=${hwloc.dev}"
-> +  ];
-> +
-> +  preConfigure = ''
-> +    ./autogen.pl
+Approved.
 
-Ok, great!
+Actually it works outside of nix-shell. I tested it by sending a few messsages.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
