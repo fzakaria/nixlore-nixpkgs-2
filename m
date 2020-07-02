@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite: 3.32.2 -> 3.32.3
-Date: Thu, 02 Jul 2020 15:47:06 +0000
-Message-ID: <91112.merged.1593704826@nixpkgs.nixlore.dev>
-In-Reply-To: <91112@nixpkgs.nixlore.dev>
-References: <91112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Staging next
+Date: Thu, 02 Jul 2020 17:00:33 +0000
+Message-ID: <91090.c653121072@nixpkgs.nixlore.dev>
+In-Reply-To: <91090@nixpkgs.nixlore.dev>
+References: <91090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91112
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91090#issuecomment-653121072
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 052e3151c2c2119b76c34ea5261f58b8ea8e7458.
+I assumed we'll want to recompile the CC wrapper (i.e. everything): https://github.com/NixOS/nixpkgs/commit/f3f7612a409e4ebbec634ab7f20e094f206d396a#r40248971
+
+EDIT: and I also hoped for the libs needed for new Firefox to fit into this iteration.  Well, I just haven't had enough time for it all, so I can't really complain...
