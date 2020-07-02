@@ -1,15 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] json-c: 0.13.1 -> 0.14
-Date: Thu, 02 Jul 2020 16:14:33 +0000
-Message-ID: <90883.c653099737@nixpkgs.nixlore.dev>
-In-Reply-To: <90883@nixpkgs.nixlore.dev>
-References: <90883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptsetup: 2.1.0 -> 2.3.3
+Date: Thu, 02 Jul 2020 16:27:57 +0000
+Message-ID: <91017.merged.1593707277@nixpkgs.nixlore.dev>
+In-Reply-To: <91017@nixpkgs.nixlore.dev>
+References: <91017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90883#issuecomment-653099737
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91017
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased & dropped the newsboat commit because it's no longer needed.
+Merged into staging as 7e5bfbc85e4864dc580954587f585cda7fbe5dcd.
