@@ -1,15 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "no C compiler provided for this platform" during compilation on MacOS
-Date: Thu, 02 Jul 2020 09:46:19 +0000
-Message-ID: <92006.c652906260@nixpkgs.nixlore.dev>
-In-Reply-To: <92006@nixpkgs.nixlore.dev>
-References: <92006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make -nostdinc work as intended
+Date: Thu, 02 Jul 2020 09:49:39 +0000
+Message-ID: <91974.c652907718@nixpkgs.nixlore.dev>
+In-Reply-To: <91974@nixpkgs.nixlore.dev>
+References: <91974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92006#issuecomment-652906260
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91974#issuecomment-652907718
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a Nixpkgs issue, and not a Nix issue. Please open an issue on the Nixpkgs repo instead.
+Until this hits master, the following solution also works:
+```
+with import <nixpkgs> {};
+let
+  libcPattern =
+    builtins.replaceStrings ["/"] ["\\/"] "${gcc.libc_dev}/include";
+  gcc' = wrapCCWith {
+    cc = gcc.cc;
+    bintools = binutils;
+    extraBuildCommands = ''
+      cat >> $out/nix-support/add-flags.sh <<'EOF'
+      if [[ "$@" = *-nostdinc* ]]; then
+          NIX_CFLAGS_COMPILE_${gcc.suffixSalt}=''${NIX_CFLAGS_COMPILE_${gcc.suffixSalt}//-idirafter ${libcPattern}/}
+      fi
+      EOF
+    '';
+  };
+in (overrideCC stdenv gcc').mkDerivation {
+  name = "env";
+  buildInputs = [
+    bashInteractive
+  ];
+}
+```
