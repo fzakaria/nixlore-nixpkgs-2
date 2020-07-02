@@ -1,33 +1,41 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: 0.17.0 -> 0.18.0
-Date: Thu, 02 Jul 2020 23:08:43 +0000
-Message-ID: <92104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: 0.17.0 -> 0.18.0
+Date: Thu, 02 Jul 2020 23:08:44 +0000
+Message-ID: <92104.patch.f16dc8aaf4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <92104@nixpkgs.nixlore.dev>
+References: <92104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92104/commits/f16dc8aaf4c45354772e0b24ccac733da6f8e0e5
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/bytecodealliance/wasmtime/releases/tag/v0.18.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92104
-base-commit: 60ceae230a4ddb2943e87be8c49a8a51f19f6864
+ pkgs/development/interpreters/wasmtime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 5e8cba94e1ab..120d1c29f31c 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,7 +2,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "0.17.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "149nav392wf4sr50dpdlnvfq3vfrrl9lqgr98g5dyzfjrf5jbzm3";
++  cargoSha256 = "0r92jafxbji2sgc5a4syycsk705zcx4wqfwgg73sx568mfxkw225";
+ 
+   nativeBuildInputs = [ python cmake clang ];
+   buildInputs = [ llvmPackages.libclang ] ++
