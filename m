@@ -1,16 +1,32 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeModulesClosure: handle builtin modules better
-Date: Thu, 02 Jul 2020 18:42:11 +0000
-Message-ID: <92081.c653164750@nixpkgs.nixlore.dev>
-In-Reply-To: <92081@nixpkgs.nixlore.dev>
-References: <92081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.canmatrix: 0.8.0 -> 0.9.1
+Date: Thu, 02 Jul 2020 18:42:37 +0000
+Message-ID: <92082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92081#issuecomment-653164750
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92082
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it, can we also handle module arguments properly (in the spirit of https://github.com/NixOS/nixpkgs/pull/66235/files)?
-Currently they are detected as separate modules. It should amount to throwing away any additional input from the first whitespace in a module name (I hope kernel modules are not allowed to contain whitespace..).
+###### Motivation for this change
+noticed a python38 build failures when reviewing: #90588
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92082
+base-commit: 0cb51741214f68eaab486f643d528b86f28d484a
