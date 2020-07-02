@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: build programs and tests against the shared library
-Date: Thu, 02 Jul 2020 16:15:31 +0000
-Message-ID: <91984.r441840864@nixpkgs.nixlore.dev>
-In-Reply-To: <91984@nixpkgs.nixlore.dev>
-References: <91984@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: root-5.34.38: 1 advisory [8.8]
+Date: Thu, 02 Jul 2020 16:35:57 +0000
+Message-ID: <92025.c653110088@nixpkgs.nixlore.dev>
+In-Reply-To: <92025@nixpkgs.nixlore.dev>
+References: <92025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91984#pullrequestreview-441840864
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92025#issuecomment-653110088
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+This is a false positive, we've upgraded to 5.34.38 to address this.
