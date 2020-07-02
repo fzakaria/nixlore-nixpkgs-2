@@ -1,75 +1,38 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pygogo: init at 0.13.2
-Date: Thu, 02 Jul 2020 03:00:05 +0000
-Message-ID: <91981.patch.3f764fa604c3@nixpkgs.nixlore.dev>
-In-Reply-To: <91981@nixpkgs.nixlore.dev>
-References: <91981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.semver: 2.8.1 -> 2.10.2
+Date: Thu, 02 Jul 2020 03:04:01 +0000
+Message-ID: <91982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91981/commits/3f764fa604c38986bb865441c086c0c91f23354b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91982
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pygogo/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygogo/default.nix
+###### Motivation for this change
+Update ``pythonPackages.semver`` to latest version. Old version was almost 2 years old. Release notes: https://github.com/python-semver/python-semver/releases
 
-diff --git a/pkgs/development/python-modules/pygogo/default.nix b/pkgs/development/python-modules/pygogo/default.nix
-new file mode 100644
-index 000000000000..89031c9610aa
---- /dev/null
-+++ b/pkgs/development/python-modules/pygogo/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, pythonOlder
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pkutils
-+  # Check Inputs
-+, pytestCheckHook
-+, nose
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pygogo";
-+  version = "0.13.2";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "reubano";
-+    repo = "pygogo";
-+    rev = "v${version}";
-+    sha256 = "19rdf4sjrm5lp1vq1bki21a9lrkzz8sgrfwgjdkq4sgy90hn1jn9";
-+  };
-+
-+  nativeBuildInputs = [ pkutils ];
-+
-+  checkInputs = [ nose ];
-+  checkPhase = "nosetests";
-+  pythonImportsCheck = [ "pygogo" ];
-+
-+  meta = with lib; {
-+    description = "A Python logging library with super powers";
-+    homepage = "https://github.com/reubano/pygogo/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ drewrisinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8171ae757849..6b3f14b01011 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4787,6 +4787,8 @@ in {
- 
-   pygal = callPackage ../development/python-modules/pygal { };
- 
-+  pygogo = callPackage ../development/python-modules/pygogo { };
-+
-   pytaglib = callPackage ../development/python-modules/pytaglib { };
- 
-   pyte = callPackage ../development/python-modules/pyte { };
+* [x] Updates doc webpage
+* [x] Bumps version
+* [x] Update to new GitHub repo.
+* [x] updates tests
+* [x] formatting
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/91982
+base-commit: 2676464121007b3fde6d96d0d5a843e42f1f6adb
