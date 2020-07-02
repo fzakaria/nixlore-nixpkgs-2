@@ -1,43 +1,32 @@
-From: "gustavderdrache" <gustavderdrache@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: w32api fails to build on mingwW64
-Date: Thu, 02 Jul 2020 03:07:46 +0000
-Message-ID: <91983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: init at 0.1.1, build in combination with libprom
+Date: Thu, 02 Jul 2020 03:13:54 +0000
+Message-ID: <91908.rc448724441@nixpkgs.nixlore.dev>
+In-Reply-To: <91908.patch.dcfd6141c119@nixpkgs.nixlore.dev>
+References: <91908@nixpkgs.nixlore.dev> <91908.patch.dcfd6141c119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91983
-X-GitHub-Login: gustavderdrache
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91908#discussion_r448724441
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The derivation `windows.w32api` fails to build for 64-bit mingw targets.
+> diff --git a/pkgs/development/libraries/prometheus-client-c/default.nix b/pkgs/development/libraries/prometheus-client-c/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +        repo = "prometheus-client-c";
+> +        rev = "v${version}";
+> +        sha256 = "0g69s24xwrv5974acshrhnp6i8rpby8c6bhz15m3d8kpgjw3cm8f";
+> +      };
+> +
+> +      nativeBuildInputs = [ cmake ];
+> +      inherit buildInputs;
+> +      doCheck = false;
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `$ nix-build '<nixpkgs>' -A pkgsCross.mingwW64.windows.w32api`
+I don't think this is necessary. I imagine this is because it doesn't currently have tests -- if this changes in the future, we will want to run their tests without allowing the possibility of forgetting to remove this line at that point.
 
-**Expected behavior**
-The w32api derivation builds like it does for `pkgsCross.mingw32`.
+I removed this locally and both libraries built fine, so I'd prefer this removed (unless a strong case can be made otherwise).
 
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.0-7648-generic, Pop!_OS, 19.10`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(gustavderdrace): `"nixpkgs-20.09pre232692.7db146538e4"`
- - nixpkgs: `/home/gustavderdrache/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+```suggestion
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91983
