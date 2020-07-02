@@ -1,20 +1,22 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.delta: 0.1.1 -> 0.2.0
-Date: Thu, 02 Jul 2020 09:14:10 +0000
-Message-ID: <91977.c652890475@nixpkgs.nixlore.dev>
-In-Reply-To: <91977@nixpkgs.nixlore.dev>
-References: <91977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mullvad-vpn: enable iproute2 config
+Date: Thu, 02 Jul 2020 09:16:04 +0000
+Message-ID: <91929.rc448864617@nixpkgs.nixlore.dev>
+In-Reply-To: <91929.rc448841655@nixpkgs.nixlore.dev>
+References: <91929@nixpkgs.nixlore.dev> <91929.rc448841655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91977#issuecomment-652890475
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91929#discussion_r448864617
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91977` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
+> @@ -15,6 +15,8 @@ with lib;
+>    config = mkIf cfg.enable {
+>      boot.kernelModules = [ "tun" ];
+>  
+> +    networking.iproute2.enable = "true";
 
-  2 packages built:
-- bat-extras.batdiff
-
-- gitAndTools.delta
+ahh. got k8s manifests on the mind. I'll push the fix now
