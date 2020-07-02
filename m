@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.delta: 0.1.1 -> 0.2.0
-Date: Thu, 02 Jul 2020 05:06:30 +0000
-Message-ID: <91977.rc448751214@nixpkgs.nixlore.dev>
-In-Reply-To: <91977.rc448742333@nixpkgs.nixlore.dev>
-References: <91977@nixpkgs.nixlore.dev> <91977.rc448742333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: init at 0.1.1, build in combination with libprom
+Date: Thu, 02 Jul 2020 05:10:35 +0000
+Message-ID: <91908.rc448752217@nixpkgs.nixlore.dev>
+In-Reply-To: <91908.rc448724441@nixpkgs.nixlore.dev>
+References: <91908@nixpkgs.nixlore.dev> <91908.rc448724441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91977#discussion_r448751214
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91908#discussion_r448752217
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-> @@ -1,32 +1,44 @@
+> diff --git a/pkgs/development/libraries/prometheus-client-c/default.nix b/pkgs/development/libraries/prometheus-client-c/default.nix
+> @@ -0,0 +1,72 @@
 > [...]
->      repo = pname;
->      rev = version;
-> -    sha256 = "1b5ap468d0gvgwkx6wqxvayzda2xw95lymd0kl38nq1fc0ica6hk";
-> +    sha256 = "15c7rsmiinnpxh12520jz3wr0j86vgzjq1ss5pf30fa7lcgicb32";
->    };
->  
->    LLVM_CONFIG_PATH = "${llvmPackages.llvm}/bin/llvm-config";
->    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+> +        repo = "prometheus-client-c";
+> +        rev = "v${version}";
+> +        sha256 = "0g69s24xwrv5974acshrhnp6i8rpby8c6bhz15m3d8kpgjw3cm8f";
+> +      };
+> +
+> +      nativeBuildInputs = [ cmake ];
+> +      inherit buildInputs;
+> +      doCheck = false;
 
-Removed.
+Squashed and pushed locally instead.
