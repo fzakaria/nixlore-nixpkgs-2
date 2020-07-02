@@ -1,27 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: init at 0.8.0
-Date: Thu, 02 Jul 2020 16:11:23 +0000
-Message-ID: <91342.rc449125014@nixpkgs.nixlore.dev>
-In-Reply-To: <91342.rc449070016@nixpkgs.nixlore.dev>
-References: <91342@nixpkgs.nixlore.dev> <91342.rc449070016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ZFS: Ask for stage 2 encryption passwords using systemd-ask-password
+Date: Thu, 02 Jul 2020 17:05:13 +0000
+Message-ID: <91344.rc449155412@nixpkgs.nixlore.dev>
+In-Reply-To: <91344.patch.c128229dcea2@nixpkgs.nixlore.dev>
+References: <91344@nixpkgs.nixlore.dev> <91344.patch.c128229dcea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91342#discussion_r449125014
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91344#discussion_r449155412
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +      --replace "tokenizers-python" "tokenizers"
-> +  '';
-> +
-> +  buildPhase = ''
-> +    maturin build --release --manylinux off
-> +  '';
-> +
-> +  installPhase = ''
+> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+> @@ -146,6 +148,7 @@ in
+>      # We use `mkAfter` to ensure that LUKS password prompt would be shown earlier than the splash screen.
+>      boot.initrd.preLVMCommands = mkAfter ''
+>        mkdir -p /etc/plymouth
+> +      mkdir /run/plymouth
 
-Works for me! Fixed.
+Is there any concern around this existing / should we make it `-p` just in case?
