@@ -1,80 +1,75 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pkutils: init at 1.1.1
-Date: Thu, 02 Jul 2020 03:00:04 +0000
-Message-ID: <91981.patch.f0ed5416fafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pygogo: init at 0.13.2
+Date: Thu, 02 Jul 2020 03:00:05 +0000
+Message-ID: <91981.patch.3f764fa604c3@nixpkgs.nixlore.dev>
 In-Reply-To: <91981@nixpkgs.nixlore.dev>
 References: <91981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91981/commits/f0ed5416fafb92bcc44505225871f3f612c3c947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91981/commits/3f764fa604c38986bb865441c086c0c91f23354b
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pkutils/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pkutils/default.nix
+ .../python-modules/pygogo/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygogo/default.nix
 
-diff --git a/pkgs/development/python-modules/pkutils/default.nix b/pkgs/development/python-modules/pkutils/default.nix
+diff --git a/pkgs/development/python-modules/pygogo/default.nix b/pkgs/development/python-modules/pygogo/default.nix
 new file mode 100644
-index 000000000000..d674e876b147
+index 000000000000..89031c9610aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/pkutils/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pygogo/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, pythonOlder
 +, buildPythonPackage
-+, isPy3k
 +, fetchFromGitHub
-+, semver
++, pkutils
 +  # Check Inputs
++, pytestCheckHook
 +, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pkutils";
-+  version = "1.1.1";
-+  disabled = !isPy3k; # some tests using semver fail due to unicode errors on Py2.7
++  pname = "pygogo";
++  version = "0.13.2";
++
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "reubano";
-+    repo = "pkutils";
++    repo = "pygogo";
 +    rev = "v${version}";
-+    sha256 = "01yaq9sz6vyxk8yiss6hsmy70qj642cr2ifk0sx1mlh488flcm62";
++    sha256 = "19rdf4sjrm5lp1vq1bki21a9lrkzz8sgrfwgjdkq4sgy90hn1jn9";
 +  };
 +
-+  propagatedBuildInputs = [ semver ];
-+
-+  # Remove when https://github.com/reubano/pkutils/pull/4 merged
-+  postPatch = ''
-+    substituteInPlace requirements.txt --replace "semver>=2.2.1,<2.7.3" "semver"
-+  '';
++  nativeBuildInputs = [ pkutils ];
 +
 +  checkInputs = [ nose ];
-+  pythonImportsCheck = [ "pkutils" ];
-+
 +  checkPhase = "nosetests";
++  pythonImportsCheck = [ "pygogo" ];
 +
 +  meta = with lib; {
-+    description = "A Python packaging utility library";
-+    homepage = "https://github.com/reubano/pkutils/";
++    description = "A Python logging library with super powers";
++    homepage = "https://github.com/reubano/pygogo/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ drewrisinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee0153e7911b..8171ae757849 100644
+index 8171ae757849..6b3f14b01011 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4783,6 +4783,8 @@ in {
+@@ -4787,6 +4787,8 @@ in {
  
-   pint = callPackage ../development/python-modules/pint { };
- 
-+  pkutils = callPackage ../development/python-modules/pkutils { };
-+
    pygal = callPackage ../development/python-modules/pygal { };
  
++  pygogo = callPackage ../development/python-modules/pygogo { };
++
    pytaglib = callPackage ../development/python-modules/pytaglib { };
+ 
+   pyte = callPackage ../development/python-modules/pyte { };
