@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdirsyncer: 0.16.7 -> 0.16.8
-Date: Thu, 02 Jul 2020 12:59:14 +0000
-Message-ID: <91918.c652990659@nixpkgs.nixlore.dev>
-In-Reply-To: <91918@nixpkgs.nixlore.dev>
-References: <91918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix #91570 cassandra driver
+Date: Thu, 02 Jul 2020 13:00:13 +0000
+Message-ID: <91662.c652991095@nixpkgs.nixlore.dev>
+In-Reply-To: <91662@nixpkgs.nixlore.dev>
+References: <91662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91918#issuecomment-652990659
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662#issuecomment-652991095
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @loewenheim. If you try several times, do you always get the same error message? Can you please try with `nix-build --keep-failed` and send me the test logs?
+@jonringer can you have a look again? It seems like the tests could work, I just needed to update the format a bit. But I'm getting the dreaded `protocol not found` error again. (https://stackoverflow.com/questions/40184788/protocol-not-found-socket-getprotobyname) You were able to vanquish it before, I think, maybe you can say how to do that here?
