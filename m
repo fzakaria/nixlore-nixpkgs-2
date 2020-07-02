@@ -1,21 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hepmc3: 3.2.0 -> 3.2.2
-Date: Thu, 02 Jul 2020 20:33:42 +0000
-Message-ID: <92078.c653208509@nixpkgs.nixlore.dev>
-In-Reply-To: <92078@nixpkgs.nixlore.dev>
-References: <92078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cc,bintools}-wrapper: Some fixes
+Date: Thu, 02 Jul 2020 20:50:21 +0000
+Message-ID: <92089.rc449259597@nixpkgs.nixlore.dev>
+In-Reply-To: <92089.patch.704daf7a6e4e@nixpkgs.nixlore.dev>
+References: <92089@nixpkgs.nixlore.dev> <92089.patch.704daf7a6e4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078#issuecomment-653208509
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92089#discussion_r449259597
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added an installcheckphase, just to make sure it's able to be imported
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -228,58 +231,56 @@ stdenv.mkDerivation {
+>          *) echo "Multiple dynamic linkers found for platform '${targetPlatform.config}'." >&2;;
+>        esac
+>  
+> -      if [ -n "''${dynamicLinker:-}" ]; then
+> +      if [ -n "''${dynamicLinker-}" ]; then
 
-```
-https://github.com/NixOS/nixpkgs/pull/92078
-4 packages built:
-fastnlo python27Packages.hepmc3 python37Packages.hepmc3 python38Packages.hepmc3
-```
+I'm mainly curious... this dash is some kind of special operator?  I can't find this one in `man bash`.
