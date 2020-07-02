@@ -1,15 +1,20 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: build a single shared library for all bit-depths
-Date: Thu, 02 Jul 2020 15:58:15 +0000
-Message-ID: <92052.c653091602@nixpkgs.nixlore.dev>
-In-Reply-To: <92052@nixpkgs.nixlore.dev>
-References: <92052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: 0.16.7 -> 0.16.8
+Date: Thu, 02 Jul 2020 16:00:43 +0000
+Message-ID: <91918.c653092836@nixpkgs.nixlore.dev>
+In-Reply-To: <91918@nixpkgs.nixlore.dev>
+References: <91918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92052#issuecomment-653091602
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91918#issuecomment-653092836
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone reading, I'm running `nixpkgs-review pr 92052` locally but it's taking a very long time to pull all the reverse dependencies and such. I'll share another update when it's done.
+@loewenheim Can you please try the 2 expressions below, one for 3.7 and one for 3.8?
+
+- `nix-build https://github.com/NixOS/nixpkgs/archive/0a8e6ae5093552a471c8e1027227d7d3988424b7.tar.gz -A python37Packages.vdirsyncerStable`
+- `nix-build https://github.com/NixOS/nixpkgs/archive/0a8e6ae5093552a471c8e1027227d7d3988424b7.tar.gz -A python38Packages.vdirsyncerStable`
+
+They both work for me.
