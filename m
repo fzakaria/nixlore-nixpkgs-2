@@ -1,34 +1,31 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] licenses: add bsd2Patent
-Date: Thu, 02 Jul 2020 14:11:32 +0000
-Message-ID: <92049.patch.46e4bc8a7ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libvmaf: match upstream license
+Date: Thu, 02 Jul 2020 14:11:33 +0000
+Message-ID: <92049.patch.f02b4c2e8453@nixpkgs.nixlore.dev>
 In-Reply-To: <92049@nixpkgs.nixlore.dev>
 References: <92049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92049/commits/46e4bc8a7dddc705a67789609fd86f242bda883e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92049/commits/f02b4c2e8453d56107e4274c0c5779c410143f14
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/libvmaf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index b799a6ae8a43..549e94c3451b 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -95,6 +95,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-     fullName = ''BSD 2-clause "Simplified" License'';
+diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
+index 9d4cf5c924f4..6c2b61cf113c 100644
+--- a/pkgs/development/libraries/libvmaf/default.nix
++++ b/pkgs/development/libraries/libvmaf/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Netflix/vmaf";
+     description = "Perceptual video quality assessment based on multi-method fusion (VMAF)";
+     platforms = platforms.unix;
+-    license = licenses.asl20;
++    license = licenses.bsd2Patent;
+     maintainers = [ maintainers.cfsmp3 maintainers.marsam ];
    };
  
-+  bsd2Patent = spdx {
-+    spdxId = "BSD-2-Clause-Patent";
-+    fullName = ''BSD-2-Clause Plus Patent License'';
-+  };
-+
-   bsd3 = spdx {
-     spdxId = "BSD-3-Clause";
-     fullName = ''BSD 3-clause "New" or "Revised" License'';
