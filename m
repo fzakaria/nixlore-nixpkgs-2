@@ -1,32 +1,131 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "Pablo Andres Dealbera" <pdealbera@auntap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insomina-designer: init at 2020.2.2
-Date: Thu, 02 Jul 2020 12:55:27 +0000
-Message-ID: <92040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insomina-designer: init at 2020.2.2
+Date: Thu, 02 Jul 2020 12:55:28 +0000
+Message-ID: <92040.patch.da0a1706f705@nixpkgs.nixlore.dev>
+In-Reply-To: <92040@nixpkgs.nixlore.dev>
+References: <92040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92040/commits/da0a1706f7056c40191e98f7d314f56f95480530
 X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add `insomina-designer` package.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92040
-base-commit: 3e1f64b9bece25e04ec9209c854fd976550286a4
+ pkgs/development/web/insomnia/designer.nix | 92 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/web/insomnia/designer.nix
+
+diff --git a/pkgs/development/web/insomnia/designer.nix b/pkgs/development/web/insomnia/designer.nix
+new file mode 100644
+index 000000000000..b9b960e04619
+--- /dev/null
++++ b/pkgs/development/web/insomnia/designer.nix
+@@ -0,0 +1,92 @@
++{ stdenv, makeWrapper, fetchurl, dpkg, alsaLib, atk, cairo, cups, dbus, expat
++, fontconfig, freetype, gdk-pixbuf, glib, gnome2, nspr, nss, gtk3, gtk2
++, at-spi2-atk, gsettings-desktop-schemas, gobject-introspection, wrapGAppsHook
++, libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
++, libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, nghttp2
++, libudev0-shim, glibc, curl, openssl, autoPatchelfHook }:
++
++let
++  runtimeLibs = stdenv.lib.makeLibraryPath [
++    curl
++    glibc
++    libudev0-shim
++    nghttp2
++    openssl
++    stdenv.cc.cc
++  ];
++in stdenv.mkDerivation rec {
++  pname = "insomnia-designer";
++  version = "2020.2.2";
++
++  src = fetchurl {
++    url =
++      "https://github.com/Kong/insomnia/releases/download/designer@${version}/Insomnia.Designer-${version}.deb";
++    sha256 = "0hqhfwsvdz1jcza05prjvr5md5bdd2w0zffg5wh0bsvmsv6p1nq7";
++  };
++
++  nativeBuildInputs =
++    [ autoPatchelfHook dpkg makeWrapper gobject-introspection wrapGAppsHook ];
++
++  buildInputs = [
++    alsaLib
++    at-spi2-atk
++    atk
++    cairo
++    cups
++    dbus
++    expat
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    gnome2.GConf
++    gnome2.pango
++    gtk2
++    gtk3
++    gsettings-desktop-schemas
++    libX11
++    libXScrnSaver
++    libXcomposite
++    libXcursor
++    libXdamage
++    libXext
++    libXfixes
++    libXi
++    libXrandr
++    libXrender
++    libXtst
++    libxcb
++    nspr
++    nss
++    stdenv.cc.cc
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  unpackPhase = "dpkg-deb -x $src .";
++
++  installPhase = ''
++    mkdir -p $out/share/insomnia $out/lib $out/bin
++
++    mv usr/share/* $out/share/
++    mv opt/Insomnia\ Designer/* $out/share/insomnia
++    mv $out/share/insomnia/*.so $out/lib/
++
++    ln -s $out/share/insomnia/designer $out/bin/designer
++    sed -i 's|\/opt\/Insomnia Designer|'$out'/bin|g' $out/share/applications/designer.desktop
++  '';
++
++  preFixup = ''
++    wrapProgram "$out/bin/designer" --prefix LD_LIBRARY_PATH : ${runtimeLibs}
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://insomnia.rest/";
++    description = "The most intuitive cross-platform REST API Client";
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ markus1189 babariviere ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ced7d0cfbcd5..44eaae87b45d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10657,6 +10657,8 @@ in
+ 
+   insomnia = callPackage ../development/web/insomnia { };
+ 
++  insomnia-designer = callPackage ../development/web/insomnia/designer.nix { };
++
+   iozone = callPackage ../development/tools/misc/iozone { };
+ 
+   itstool = callPackage ../development/tools/misc/itstool { };
