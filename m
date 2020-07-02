@@ -1,48 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Swap file created by the module not compatible with Linux 5.7
-Date: Thu, 02 Jul 2020 04:51:52 +0000
-Message-ID: <91986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpromhttp: init at 0.1.1, build in combination with libprom
+Date: Thu, 02 Jul 2020 04:53:38 +0000
+Message-ID: <91908.rc448747992@nixpkgs.nixlore.dev>
+In-Reply-To: <91908.rc448724441@nixpkgs.nixlore.dev>
+References: <91908@nixpkgs.nixlore.dev> <91908.rc448724441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91908#discussion_r448747992
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/libraries/prometheus-client-c/default.nix b/pkgs/development/libraries/prometheus-client-c/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +        repo = "prometheus-client-c";
+> +        rev = "v${version}";
+> +        sha256 = "0g69s24xwrv5974acshrhnp6i8rpby8c6bhz15m3d8kpgjw3cm8f";
+> +      };
+> +
+> +      nativeBuildInputs = [ cmake ];
+> +      inherit buildInputs;
+> +      doCheck = false;
 
-I have the following in my `configuration.nix`:
-
-```nix
-{pkgs}: {
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  swapDevices = [
-    {
-      device = "/var/swap";
-      size = 1024 * 8 * 2; # twice the RAM should leave enough space for hibernation
-    }
-  ];
-}
-```
-
-but the service fails with:
-
-```
-Jul 02 06:32:27 kaiser swapon[3741]: swapon: /var/swap: swapon failed: Invalid argument
-Jul 02 06:32:27 kaiser kernel: swapon: swapfile has holes
-Jul 02 06:32:27 kaiser systemd[1]: var-swap.swap: Swap process exited, code=exited, status=255/EXCEPTION
-```
-
-Apparently this is because the swapfile is created by `fallocate`:
-
-https://github.com/NixOS/nixpkgs/blob/48704fbd4fc4dc9660ab04f938048b4894ecb140/nixos/modules/config/swap.nix#L197
-
-which kernel does not like.
-
-See the [Arch bug](https://bugs.archlinux.org/task/66921) and the [kernel bug](https://bugzilla.kernel.org/show_bug.cgi?id=207585).
-
-Running nixos-unstable @ 22a81aa5fc15b2d41b12f7160a71cd4a9f3c3fa1.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/91986
+Makes perfect sense: I will commit this suggestion, and then it can be squashed in at merge time.
