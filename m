@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txt2man: 1.7.0 -> 1.7.1
-Date: Thu, 02 Jul 2020 21:46:03 +0000
-Message-ID: <92095.merged.1593726363@nixpkgs.nixlore.dev>
-In-Reply-To: <92095@nixpkgs.nixlore.dev>
-References: <92095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.23.0 -> 2.23.1
+Date: Thu, 02 Jul 2020 22:08:11 +0000
+Message-ID: <92077.r442045136@nixpkgs.nixlore.dev>
+In-Reply-To: <92077@nixpkgs.nixlore.dev>
+References: <92077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92095
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92077#pullrequestreview-442045136
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f91075506c0bc67b08a7da755d018bdb128bd6c6.
+Approved.
+
+Tested & LGTM.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
