@@ -1,15 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python37Packages.apache-airflow no longer builds on master
-Date: Thu, 02 Jul 2020 18:28:16 +0000
-Message-ID: <89746.c653158881@nixpkgs.nixlore.dev>
-In-Reply-To: <89746@nixpkgs.nixlore.dev>
-References: <89746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 2.1.0 -> 2.2.1, add kubernetes and postgresql providers
+Date: Thu, 02 Jul 2020 23:30:31 +0000
+Message-ID: <89721.c653259939@nixpkgs.nixlore.dev>
+In-Reply-To: <89721@nixpkgs.nixlore.dev>
+References: <89721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89746#issuecomment-653158881
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89721#issuecomment-653259939
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drewrisinger I guess it was disabled as it was causing mass spam
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on macOS catalina
+- [x] executables tested on macOS catalina
+- [ ] all depending packages build
+
+##### Possible improvements
+
+##### Comments
