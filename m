@@ -1,33 +1,33 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ZFS: Update description for requestEncryptionCredentials
-Date: Thu, 02 Jul 2020 20:12:26 +0000
-Message-ID: <92092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ZFS: Update description for requestEncryptionCredentials
+Date: Thu, 02 Jul 2020 20:12:27 +0000
+Message-ID: <92092.patch.b5f7b79a2d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <92092@nixpkgs.nixlore.dev>
+References: <92092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92092/commits/b5f7b79a2d0d7c0c9f08b5ee838b42d2dcb4897f
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Accidentally forgot to update the description of `requestEncryptionCredentials` in #91344.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92092
-base-commit: 66d0b2a0d05dc526e1d6d30d7289282e63af0ceb
+ nixos/modules/tasks/filesystems/zfs.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index cb8947fd9865..c9d9c6c1657d 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -197,9 +197,7 @@ in
+           Request encryption keys or passwords for all encrypted datasets on import.
+           For root pools the encryption key can be supplied via both an
+           interactive prompt (keylocation=prompt) and from a file
+-          (keylocation=file://). Note that for data pools the encryption key can
+-          be only loaded from a file and not via interactive prompt since the
+-          import is processed in a background systemd service.
++          (keylocation=file://).
+         '';
+       };
+ 
