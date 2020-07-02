@@ -1,23 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runc: 1.0.0-rc90 -> 1.0.0-rc91
-Date: Thu, 02 Jul 2020 08:33:27 +0000
-Message-ID: <91979.rc448838427@nixpkgs.nixlore.dev>
-In-Reply-To: <91979.rc448811176@nixpkgs.nixlore.dev>
-References: <91979@nixpkgs.nixlore.dev> <91979.rc448811176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mullvad-vpn: enable iproute2 config
+Date: Thu, 02 Jul 2020 08:38:29 +0000
+Message-ID: <91929.rc448841655@nixpkgs.nixlore.dev>
+In-Reply-To: <91929.patch.ac7cad76d6ab@nixpkgs.nixlore.dev>
+References: <91929@nixpkgs.nixlore.dev> <91929.patch.ac7cad76d6ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91979#discussion_r448838427
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91929#discussion_r448841655
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-> @@ -12,33 +12,29 @@
->  , nixosTests
->  }:
+> diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
+> @@ -15,6 +15,8 @@ with lib;
+>    config = mkIf cfg.enable {
+>      boot.kernelModules = [ "tun" ];
 >  
-> -buildGoPackage rec {
-> +buildGoModule rec {
+> +    networking.iproute2.enable = "true";
 
-So we still have to use `buildGoPackage` because of `docker` which needs the build to be compatible with all of its vendored versions of `runc`.
+I think the option is a boolean.
+
+```suggestion
+    networking.iproute2.enable = true;
+```
