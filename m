@@ -1,43 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hepmc3: 3.2.0 -> 3.2.2
-Date: Thu, 02 Jul 2020 22:51:39 +0000
-Message-ID: <92078.c653251352@nixpkgs.nixlore.dev>
-In-Reply-To: <92078@nixpkgs.nixlore.dev>
-References: <92078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 5.6.4 -> 6.5.1
+Date: Thu, 02 Jul 2020 22:56:21 +0000
+Message-ID: <92103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078#issuecomment-653251352
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92103
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You remove the explicit `python` dependency, which means that you treat interpreter propagation as a useful feature that we should rely on, but then you remove `pythonPackages.numpy` from `propagatedBuildInputs` and motivate that by saying that the users will not expect interpreter to be propagated. I would really like some clarification on what is our stance on interpreter propagation before starting changing things back and forth.
 
-I'm coming from the user's perspective. It's surprising to have the interpreter I didn't ask for  in my nix-shell environment, but for the build environment, i feel like it's much less surprising to have the interpreter present.
+###### Motivation for this change
 
-If I had the following shell.nix:
-```
-with import <nixpkgs> {};
+Upgrade Gradle to latest version 6.5.1
+Add gradle_6 to the top level packages.
 
-pkgs.mkShell {
-  buildInputs = [
-    python37
-    root
-  ];
-}
-```
-I would expect to have python37 as my python interpreter, and for `root` to not bleed into my environment.
-```
-[15:50:52] jon@nixos ~/projects/nixpkgs (master)
-$ nix-shell --pure -p "with import ./. {}; [ root python37 ]"
+###### Things done
 
-[nix-shell:~/projects/nixpkgs]$ python --version
-Python 3.8.3
-...
-[15:51:20] jon@nixos ~/projects/nixpkgs (bump-hepmc3)
-$ nix-shell --pure -p "with import ./. {}; [ root python37 ]"
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[nix-shell:~/projects/nixpkgs]$ python --version
-Python 3.7.7
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92103
+base-commit: 033204e47aad0c5c921eb388897e264a0c0fed73
