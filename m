@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport: 4.2.10 -> 4.2.11
-Date: Thu, 02 Jul 2020 20:07:49 +0000
-Message-ID: <92091.patch.b43799656e46@nixpkgs.nixlore.dev>
-In-Reply-To: <92091@nixpkgs.nixlore.dev>
-References: <92091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ZFS: Update description for requestEncryptionCredentials
+Date: Thu, 02 Jul 2020 20:12:26 +0000
+Message-ID: <92092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92091/commits/b43799656e465b47f29704f404d540d9cb718ca1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92092
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index bfd00a08e6ff..b307f7861fa4 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -3,14 +3,14 @@
- 
- buildGoPackage rec {
-   pname = "teleport";
--  version = "4.2.10";
-+  version = "4.2.11";
- 
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
-   src = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "0y6qih4m8snzfj8ddbcfqx0cz4ric0i5vgz0rgqp6wpi2arwysnn";
-+    sha256 = "00mkh6rmdgwwhbk3jmxgwl0aisnnqw6q6i5zl1hn69hvdny9liii";
-   };
- 
-   goPackagePath = "github.com/gravitational/teleport";
+Accidentally forgot to update the description of `requestEncryptionCredentials` in #91344.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92092
+base-commit: 66d0b2a0d05dc526e1d6d30d7289282e63af0ceb
