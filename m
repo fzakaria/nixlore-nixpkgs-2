@@ -1,15 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tinycss2: fix failing tests
-Date: Thu, 02 Jul 2020 08:41:27 +0000
-Message-ID: <91364.closed.1593679287@nixpkgs.nixlore.dev>
-In-Reply-To: <91364@nixpkgs.nixlore.dev>
-References: <91364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
+Date: Thu, 02 Jul 2020 08:53:06 +0000
+Message-ID: <91504.rc448850831@nixpkgs.nixlore.dev>
+In-Reply-To: <91504.rc448446821@nixpkgs.nixlore.dev>
+References: <91504@nixpkgs.nixlore.dev> <91504.rc448446821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91364
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r448850831
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+> @@ -42,6 +42,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+>    evince = callPackage ./core/evince { }; # ToDo: dbus would prevent compilation, enable tests
+>  
+>    evolution-data-server = callPackage ./core/evolution-data-server { };
+> +  evolution-ews = callPackage ./misc/evolution-ews { };
+
+I don't quite get what you mean. Do I have to make an `pkgs/applications/networking/mailreaders/evolution` folder an a `evolution-ews.nix` file inside that?
