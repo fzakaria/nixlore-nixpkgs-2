@@ -1,37 +1,40 @@
-From: "fabianhauser" <fabianhauser@users.noreply.github.com>
+From: "Fabian Hauser" <fabian@fh2.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owncloud-client: add libsecret dependency
-Date: Thu, 02 Jul 2020 13:26:12 +0000
-Message-ID: <92046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud-client: add libsecret dependency
+Date: Thu, 02 Jul 2020 13:26:13 +0000
+Message-ID: <92046.patch.4f276b8b3c95@nixpkgs.nixlore.dev>
+In-Reply-To: <92046@nixpkgs.nixlore.dev>
+References: <92046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92046/commits/4f276b8b3c956b9a1cffa281c36e277791f88c8c
 X-GitHub-Login: fabianhauser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libsecret dependency is required to access secrets from the gnome keyring. (The same is included in the (nearly identical) [nextcloud-client](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/applications/networking/nextcloud-client/default.nix#L51))
-
-If possible, it would be great if we could backport this to 20.03.
-
-###### Motivation for this change
-
-I would like to use the account login from my gnome-keyring with the owncloud-client package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The libsecret dependency is required to access secrets from the gnome keychain.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92046
-base-commit: 3e1f64b9bece25e04ec9209c854fd976550286a4
+ pkgs/applications/networking/owncloud-client/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index 3fc9fedc4138..a487da6f5ad7 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, mkDerivation, cmake, pkgconfig, qtbase, qtkeychain, sqlite }:
++{ lib, stdenv, fetchurl, mkDerivation, cmake, pkgconfig, qtbase, qtkeychain, sqlite, libsecret }:
+ 
+ mkDerivation rec {
+   pname = "owncloud-client";
+@@ -12,6 +12,10 @@ mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [ qtbase qtkeychain sqlite ];
+ 
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
++  ];
++
+   cmakeFlags = [
+     "-UCMAKE_INSTALL_LIBDIR"
+     "-DNO_SHIBBOLETH=1"
