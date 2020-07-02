@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 5.7.3 -> 5.8.0
-Date: Thu, 02 Jul 2020 17:09:55 +0000
-Message-ID: <91873.r441880027@nixpkgs.nixlore.dev>
-In-Reply-To: <91873@nixpkgs.nixlore.dev>
-References: <91873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pmix: init at 3.1.5, add support to slurm, openmpi
+Date: Thu, 02 Jul 2020 17:13:51 +0000
+Message-ID: <92048.rc449159831@nixpkgs.nixlore.dev>
+In-Reply-To: <92048.patch.8f5df7519902@nixpkgs.nixlore.dev>
+References: <92048@nixpkgs.nixlore.dev> <92048.patch.8f5df7519902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91873#pullrequestreview-441880027
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92048#discussion_r449159831
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  configureFlags = [
+> +    "--with-libevent=${libevent.dev}"
+> +    "--with-munge=${munge}"
+> +    "--with-hwloc=${hwloc.dev}"
+> +  ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.pl
 
-LGTM
-
-Result of nixpkgs-review pr 91873 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- ulauncher
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+`autoreconfHook` doesn't work here, right?
