@@ -1,19 +1,19 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a2jmidid: fix compilation on aarch64-linux
-Date: Thu, 02 Jul 2020 05:32:29 +0000
-Message-ID: <91920.c652792568@nixpkgs.nixlore.dev>
-In-Reply-To: <91920@nixpkgs.nixlore.dev>
-References: <91920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runc: 1.0.0-rc90 -> 1.0.0-rc91
+Date: Thu, 02 Jul 2020 05:33:41 +0000
+Message-ID: <91979.r441361268@nixpkgs.nixlore.dev>
+In-Reply-To: <91979@nixpkgs.nixlore.dev>
+References: <91979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91920#issuecomment-652792568
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91979#pullrequestreview-441361268
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Approved.
 
-yes, you need an ALSA sequencer (MIDI) device for this program to work, which is precisely what the error message tells you. 
+LGTM :tiger:
 
-Thanks for the review!
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
