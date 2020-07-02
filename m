@@ -1,22 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 87: ubridge-0.9.16: 1 advisory [5.5]
+Subject: Vulnerability roundup 87: unicode-2.7: 1 advisory [8.1]
 Date: Thu, 02 Jul 2020 16:12:43 +0000
-Message-ID: <92073@nixpkgs.nixlore.dev>
+Message-ID: <92074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92074
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=ubridge&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ubridge+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=unicode&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=unicode+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-14976](https://nvd.nist.gov/vuln/detail/CVE-2020-14976) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2016-10578](https://nvd.nist.gov/vuln/detail/CVE-2016-10578) CVSSv3=8.1 (nixos-unstable)
 
-Scanned versions: nixos-20.03: f1a79c86358. May contain false positives.
+Scanned versions: nixos-unstable: b3251e04ee4. May contain false positives.
 
-Cc @primeos
+Cc @woffs
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/92073
+GitHub: https://github.com/NixOS/nixpkgs/issues/92074
