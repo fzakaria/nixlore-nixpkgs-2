@@ -1,23 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc static cross fixes
-Date: Thu, 02 Jul 2020 15:19:05 +0000
-Message-ID: <91975.rc449077436@nixpkgs.nixlore.dev>
-In-Reply-To: <91975.patch.80ba806339c7@nixpkgs.nixlore.dev>
-References: <91975@nixpkgs.nixlore.dev> <91975.patch.80ba806339c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.9.4 -> 1.9.6
+Date: Thu, 02 Jul 2020 15:19:39 +0000
+Message-ID: <92001.rc449077861@nixpkgs.nixlore.dev>
+In-Reply-To: <92001.patch.9c81792dbe31@nixpkgs.nixlore.dev>
+References: <92001@nixpkgs.nixlore.dev> <92001.patch.9c81792dbe31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91975#discussion_r449077436
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92001#discussion_r449077861
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -276,4 +280,28 @@ in {
->    libev = super.libev.override { static = true; };
+> diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+> @@ -19,6 +24,9 @@ python3Packages.buildPythonApplication rec {
+>      pytest-flake8
+>    ];
 >  
->    libexecinfo = super.libexecinfo.override { enableShared = false; };
-> +
-> +  xorg = super.xorg.overrideScope' (xorgself: xorgsuper: {
+> +  # indirect dependency ZConfig (from ZODB) does not support Python 3.8
+> +  disabled = python.passthru.pythonAtLeast "3.8";
 
-I think it would be preferably to introduce some kind of `enableStatic` option in the xorg derivations, if possible, but I guess that is difficult because they are "generated" and then overridden.
+Actually, you could use:
+
+```python
+disabled = python3Packages.python.passthru.pythonAtLeast "3.8";
+```
+
+this will avoid adding a dependency and ensure that `python` and `python3Packages.python` refer to the same python
