@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 4.17.0 -> 4.19.0
-Date: Thu, 02 Jul 2020 17:33:59 +0000
-Message-ID: <91910.r441897268@nixpkgs.nixlore.dev>
-In-Reply-To: <91910@nixpkgs.nixlore.dev>
-References: <91910@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: freerdp-2.1.0: 9 advisories [9.8]
+Date: Thu, 02 Jul 2020 17:44:59 +0000
+Message-ID: <92028.c653140434@nixpkgs.nixlore.dev>
+In-Reply-To: <92028@nixpkgs.nixlore.dev>
+References: <92028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91910#pullrequestreview-441897268
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92028#issuecomment-653140434
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backported bumps: d695d9bd0fb ba7a81a0f38
 
-LGTM
-
-Result of nixpkgs-review pr 91910 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- calibre
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks!
