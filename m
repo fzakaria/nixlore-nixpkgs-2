@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-zstandard fails to install
-Date: Thu, 02 Jul 2020 19:43:27 +0000
-Message-ID: <92075.c653189636@nixpkgs.nixlore.dev>
-In-Reply-To: <92075@nixpkgs.nixlore.dev>
-References: <92075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {cc,bintools}-wrapper: Some fixes
+Date: Thu, 02 Jul 2020 19:45:59 +0000
+Message-ID: <92089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92075#issuecomment-653189636
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92089
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh, good point, I did not try that. Yes, it actually vendors its own version so indeed.
+###### Motivation for this change
+
+1. This means we can freely keep the comments up to date without the penalty of a mass rebuild.
+
+2. This will unbreak firefox and a few other packages which try to grab some of the libcxx flags.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built stdenv on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92089
+base-commit: 13eaeeba65231082cb4036c2c3cf1d2073e63376
