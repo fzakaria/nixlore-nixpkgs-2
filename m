@@ -1,33 +1,39 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] lynis: 2.7.5 -> 3.0.0
-Date: Thu, 02 Jul 2020 14:27:27 +0000
-Message-ID: <92051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lynis: 2.7.5 -> 3.0.0
+Date: Thu, 02 Jul 2020 14:27:28 +0000
+Message-ID: <92051.patch.bf7f6ee71f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <92051@nixpkgs.nixlore.dev>
+References: <92051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92051/commits/bf7f6ee71f6bbf1a37ad6c4437228ed6e6782158
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolve  #92031.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e67449831bdc337e62052710a8f5e9a2de902173)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92051
-base-commit: b5120fe6a07105800416f4eab0110c0217517265
+ pkgs/tools/security/lynis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
+index bbed166d7598..975288d0ab0d 100644
+--- a/pkgs/tools/security/lynis/default.nix
++++ b/pkgs/tools/security/lynis/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lynis";
+-  version = "2.7.5";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CISOfy";
+     repo = pname;
+     rev = version;
+-    sha256 = "1lkkbvxm0rgrrlx0szaxmf8ghc3d26wal96sgqk84m37mvs1f7p0";
++    sha256 = "05p8h2ww4jcc6lgxrm796cbvlfmw26rxq5fmw0xxavbpadiw752j";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
