@@ -1,33 +1,32 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ZFS: Update description for requestEncryptionCredentials
-Date: Thu, 02 Jul 2020 20:12:27 +0000
-Message-ID: <92092.patch.b5f7b79a2d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <92092@nixpkgs.nixlore.dev>
-References: <92092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia-designer: init at 2020.4.1
+Date: Thu, 02 Jul 2020 20:15:00 +0000
+Message-ID: <92093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92092/commits/b5f7b79a2d0d7c0c9f08b5ee838b42d2dcb4897f
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92093
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/zfs.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
+Add `insomnia-designer`.
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index cb8947fd9865..c9d9c6c1657d 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -197,9 +197,7 @@ in
-           Request encryption keys or passwords for all encrypted datasets on import.
-           For root pools the encryption key can be supplied via both an
-           interactive prompt (keylocation=prompt) and from a file
--          (keylocation=file://). Note that for data pools the encryption key can
--          be only loaded from a file and not via interactive prompt since the
--          import is processed in a background systemd service.
-+          (keylocation=file://).
-         '';
-       };
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92093
+base-commit: 8305cce21076ad95c9cd8af42f94a2f774279103
