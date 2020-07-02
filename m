@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setuptools: 46.1.3 -> 47.3.1
-Date: Thu, 02 Jul 2020 15:12:46 +0000
-Message-ID: <91533.merged.1593702766@nixpkgs.nixlore.dev>
-In-Reply-To: <91533@nixpkgs.nixlore.dev>
-References: <91533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: init at 0.8.0
+Date: Thu, 02 Jul 2020 15:24:21 +0000
+Message-ID: <91342.rc449081038@nixpkgs.nixlore.dev>
+In-Reply-To: <91342.rc449069170@nixpkgs.nixlore.dev>
+References: <91342@nixpkgs.nixlore.dev> <91342.rc449069170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91533
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91342#discussion_r449081038
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 798c2d8bc1e947eb26e249b326bfaba49a91b735.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1490,6 +1490,9 @@ in {
+>      inherit (pkgs) sentencepiece pkgconfig;
+>    };
+>  
+> +  tokenizers = disabledIf (!isPy3k)
+> +    (callPackage ../development/python-modules/tokenizers { });
+
+Added.
