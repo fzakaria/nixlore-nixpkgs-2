@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergo: 3.2.6 -> 3.2.7
-Date: Thu, 02 Jul 2020 14:05:36 +0000
-Message-ID: <91997.c653026211@nixpkgs.nixlore.dev>
-In-Reply-To: <91997@nixpkgs.nixlore.dev>
-References: <91997@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: castor-0.8.14: 1 advisory
+Date: Thu, 02 Jul 2020 14:07:26 +0000
+Message-ID: <92032.c653027167@nixpkgs.nixlore.dev>
+In-Reply-To: <92032@nixpkgs.nixlore.dev>
+References: <92032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91997#issuecomment-653026211
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92032#issuecomment-653027167
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test ergo
+That's [a java framework by the same name](https://repology.org/project/castor). The castor in nixpkgs is a [browser](https://repology.org/project/castor-browser)
