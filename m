@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendht: 2.1.3 -> 2.1.4
-Date: Thu, 02 Jul 2020 15:58:04 +0000
-Message-ID: <92059.patch.ccd560128a3e@nixpkgs.nixlore.dev>
-In-Reply-To: <92059@nixpkgs.nixlore.dev>
-References: <92059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 13.0.6 -> 13.0.8
+Date: Thu, 02 Jul 2020 15:59:06 +0000
+Message-ID: <92060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92059/commits/ccd560128a3e3f07ee6d39a712ad67ba031c0626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92060
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opendht/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://about.gitlab.com/releases/2020/07/01/security-release-13-1-2-release
 
-diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
-index c8b1205bc91b..f9b2e07fb423 100644
---- a/pkgs/development/libraries/opendht/default.nix
-+++ b/pkgs/development/libraries/opendht/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opendht";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "savoirfairelinux";
-     repo = "opendht";
-     rev = version;
--    sha256 = "0qz9mdkanz4vd38bdpwvcwvbpzf19i6019rmqw3k1vh5mh22ljhr";
-+    sha256 = "1ax26ri1ifb6s8ppd28jmanka9yf8mw3np65q2h4djhhik0phhal";
-   };
- 
-   nativeBuildInputs =
+This bumps less further than https://github.com/NixOS/nixpkgs/pull/92057, but actually builds :-)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92060
+base-commit: 0a9d9946ed3e1ec526848db2f77f2dc978b46bb5
