@@ -1,34 +1,39 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "Diego Rodriguez" <dr.elhombrechile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubectx: 0.9.0 -> 0.9.1
-Date: Thu, 02 Jul 2020 04:35:58 +0000
-Message-ID: <91985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectx: 0.9.0 -> 0.9.1
+Date: Thu, 02 Jul 2020 04:35:59 +0000
+Message-ID: <91985.patch.2f817d5c77bd@nixpkgs.nixlore.dev>
+In-Reply-To: <91985@nixpkgs.nixlore.dev>
+References: <91985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91985/commits/2f817d5c77bdf2366e45fbdd75880024472676d2
 X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 New release of Go implementation of Kubectx: https://github.com/ahmetb/kubectx/releases/tag/v0.9.1
-
-###### Motivation for this change
-New updated release of kubectx https://github.com/ahmetb/kubectx/releases/tag/v0.9.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/91985
-base-commit: 42ea899130764441776dc6932eaa1de165eae873
+ pkgs/development/tools/kubectx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/kubectx/default.nix b/pkgs/development/tools/kubectx/default.nix
+index b4cbb3cee634..c11c7fcbc97f 100644
+--- a/pkgs/development/tools/kubectx/default.nix
++++ b/pkgs/development/tools/kubectx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubectx";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ahmetb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1b22jk8zl944w5zn3s7ybkkbmzp9519x32pfqwd1malfly7dzf55";
++    sha256 = "1c7y5hj4w72bm6y3riw0acayn4w9x7bbf1vykqcprbyw3a3dvcsw";
+   };
+ 
+   vendorSha256 = "168hfdc2rfwpz2ls607bz5vsm1aw4brhwm8hmbiq1n1l2dn2dj0y";
