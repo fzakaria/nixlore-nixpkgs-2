@@ -1,60 +1,43 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hepmc3: 3.2.0 -> 3.2.2
-Date: Thu, 02 Jul 2020 17:39:16 +0000
-Message-ID: <92078.patch.bccf21e040e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] root: don't propagated python interpreter
+Date: Thu, 02 Jul 2020 17:39:17 +0000
+Message-ID: <92078.patch.982878fb0891@nixpkgs.nixlore.dev>
 In-Reply-To: <92078@nixpkgs.nixlore.dev>
 References: <92078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078/commits/bccf21e040e52ef325512c392ed340d59ae35553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078/commits/982878fb08917933492cbbb52fb2d3122c9a183d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/physics/hepmc3/default.nix           | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/applications/science/misc/root/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/hepmc3/default.nix b/pkgs/development/libraries/physics/hepmc3/default.nix
-index a07c3c19a1bb..10b789f514f9 100644
---- a/pkgs/development/libraries/physics/hepmc3/default.nix
-+++ b/pkgs/development/libraries/physics/hepmc3/default.nix
-@@ -3,19 +3,21 @@
- let
-   pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
-   withPython = python != null;
-+  # ensure that root is built with the same python interpreter, as it links against numpy
-+  root_py = if withPython then root.override { inherit python; } else root;
- in
- 
- stdenv.mkDerivation rec {
-   pname = "hepmc3";
--  version = "3.2.0";
-+  version = "3.2.2";
- 
-   src = fetchurl {
-     url = "http://hepmc.web.cern.ch/hepmc/releases/HepMC3-${version}.tar.gz";
--    sha256 = "1z491x3blqs0a2jxmhzhmh4kqdw3ddcbvw69gidg4w6icdvkhcpi";
-+    sha256 = "0h9dbsbbf3y7iia27ms9cy4pfk2yyrkdnxcqsbvkhkl0izvv930f";
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 990952e21aca..97d8d4e7cee5 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, cmake, gl2ps, gsl, libX11, libXpm, libXft
++{ stdenv, lib, fetchurl, makeWrapper, cmake, gl2ps, gsl, libX11, libXpm, libXft
+ , libXext, libGLU, libGL, libxml2, lz4, lzma, pcre, pkgconfig, python, xxHash
+ , zlib
+ , Cocoa, OpenGL, noSplash ? false }:
+@@ -13,11 +13,10 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ root ]
-+  buildInputs = [ root_py ]
-     ++ stdenv.lib.optional withPython python;
+   nativeBuildInputs = [ makeWrapper cmake pkgconfig ];
+-  buildInputs = [ gl2ps pcre python zlib libxml2 lz4 lzma gsl xxHash ]
+-    ++ stdenv.lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
+-    ++ stdenv.lib.optionals (stdenv.isDarwin) [ Cocoa OpenGL ]
++  buildInputs = [ gl2ps pcre zlib libxml2 lz4 lzma gsl xxHash python.pkgs.numpy ]
++    ++ lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
++    ++ lib.optionals (stdenv.isDarwin) [ Cocoa OpenGL ]
+     ;
+-  propagatedBuildInputs = [ python.pkgs.numpy ];
  
-   cmakeFlags = [
-@@ -31,6 +33,12 @@ stdenv.mkDerivation rec {
-       --replace 'readlink' '${coreutils}/bin/readlink'
-   '';
- 
-+  doInstallCheck = withPython;
-+  # prevent nix from trying to dereference a null python
-+  installCheckPhase = stdenv.lib.optionalString withPython ''
-+    PYTHONPATH=${placeholder "out"}/${python.sitePackages} python -c 'import pyHepMC3'
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "The HepMC package is an object oriented, C++ event record for High Energy Physics Monte Carlo generators and simulation";
-     license = licenses.gpl3;
+   patches = [
+     ./sw_vers.patch
