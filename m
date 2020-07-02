@@ -1,24 +1,23 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runc: 1.0.0-rc90 -> 1.0.0-rc91
-Date: Thu, 02 Jul 2020 07:46:00 +0000
-Message-ID: <91979.rc448811176@nixpkgs.nixlore.dev>
-In-Reply-To: <91979.patch.ee7835ed54c3@nixpkgs.nixlore.dev>
-References: <91979@nixpkgs.nixlore.dev> <91979.patch.ee7835ed54c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make -nostdinc work as intended
+Date: Thu, 02 Jul 2020 07:56:13 +0000
+Message-ID: <91974.rc448816772@nixpkgs.nixlore.dev>
+In-Reply-To: <91974.rc448613587@nixpkgs.nixlore.dev>
+References: <91974@nixpkgs.nixlore.dev> <91974.rc448613587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91979#discussion_r448811176
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91974#discussion_r448816772
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-> @@ -12,33 +12,29 @@
->  , nixosTests
->  }:
+> diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+> @@ -45,6 +45,12 @@ in stdenv.mkDerivation {
+>      NIX_LDFLAGS="-L$NIX_BUILD_TOP/foo/lib -rpath $NIX_BUILD_TOP/foo/lib" $CC -lfoo -o ldflags-check ${./ldflags-main.c}
+>      ./ldflags-check
 >  
-> -buildGoPackage rec {
-> +buildGoModule rec {
+> +    printf "Check whether -nostdinc and -nostdinc++ is handled correctly" >&2
+> +    $CC -nostdinc -o nostdinc-main nostdinc-main.c
 
-Why are we switching from `buildGoPackage` to `buildGoModule`?
-There is some push in nixpkgs to get rid of or reduce the usage of the latter.
+We still need crt1.o when -nostdinc is specified.
