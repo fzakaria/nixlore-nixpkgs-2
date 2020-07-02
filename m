@@ -1,24 +1,27 @@
-From: "HenkKalkwater" <HenkKalkwater@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepathy-qt: 0.9.7 -> 0.9.8
-Date: Thu, 02 Jul 2020 09:34:26 +0000
-Message-ID: <91957.rc448875469@nixpkgs.nixlore.dev>
-In-Reply-To: <91957.rc448676787@nixpkgs.nixlore.dev>
-References: <91957@nixpkgs.nixlore.dev> <91957.rc448676787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord: Init at 0.0.4
+Date: Thu, 02 Jul 2020 09:35:02 +0000
+Message-ID: <91738.rc448875767@nixpkgs.nixlore.dev>
+In-Reply-To: <91738.rc447292012@nixpkgs.nixlore.dev>
+References: <91738@nixpkgs.nixlore.dev> <91738.rc447292012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91957#discussion_r448875469
-X-GitHub-Login: HenkKalkwater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91738#discussion_r448875767
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -566,7 +566,8 @@ mapAliases ({
->    telepathy_idle = telepathy-idle; # added 2018-02-25
->    telepathy_logger = telepathy-logger; # added 2018-02-25
->    telepathy_mission_control = telepathy-mission-control; # added 2018-02-25
-> -  telepathy_qt = telepathy-qt; # added 2018-02-25
-> +  telepathy-qt = libsForQt5.telepathy; # added 2020-07-01
-> +  telepathy_qt = libsForQt5.telepathy; # added 2018-02-25
+> diff --git a/pkgs/applications/networking/instant-messengers/gtkcord/default.nix b/pkgs/applications/networking/instant-messengers/gtkcord/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    sha256 = "0n9600s50zpx8kv89icrlxarm3633gnizg1sq1zpask8bbv2xnfd";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig go ];
+> +  
+> +  buildInputs = [ gnome3.glib gnome3.gtk libhandy ];
+> +
+> +  desktopFile = makeDesktopItem {
 
-Makes sense. I wasn't too sure what to do with the Qt 4 version and it seemed like nothing within the packages depended on it, so I thought it was appropriate to alias to the Qt 5 version.
+Updated the issue body so that it also links to the specific nix expression line containing the `desktopFile` attribute :+1:
