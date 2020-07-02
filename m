@@ -1,49 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubeless: install completion
-Date: Thu, 02 Jul 2020 13:07:56 +0000
-Message-ID: <92042.patch.3c543a19d2b1@nixpkgs.nixlore.dev>
-In-Reply-To: <92042@nixpkgs.nixlore.dev>
-References: <92042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: update
+Date: Thu, 02 Jul 2020 13:11:59 +0000
+Message-ID: <92043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92042/commits/3c543a19d2b18df4a1a4bef6ae2ac1773a122b58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92043
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubeless/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upstream releases.
 
-diff --git a/pkgs/applications/networking/cluster/kubeless/default.nix b/pkgs/applications/networking/cluster/kubeless/default.nix
-index 400ebf66dde8..6f6c8dc338bf 100644
---- a/pkgs/applications/networking/cluster/kubeless/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeless/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
- 
- buildGoPackage rec {
-   pname = "kubeless";
-@@ -13,10 +13,19 @@ buildGoPackage rec {
- 
-   goPackagePath = "github.com/kubeless/kubeless";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   subPackages = [ "cmd/kubeless" ];
- 
-   buildFlagsArray = ''
--    -ldflags=-X github.com/kubeless/kubeless/pkg/version.Version=${version}
-+    -ldflags=-s -w -X github.com/kubeless/kubeless/pkg/version.Version=${version}
-+  '';
-+
-+  postInstall = ''
-+    for shell in bash; do
-+      $out/bin/kubeless completion $shell > kubeless.$shell
-+      installShellCompletion kubeless.$shell
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+Contains #91746.
+
+`firefox-esr-68` doesn't build. Looks like it's incompatible with the new `nss/nspr`.
+The other 3 packages seem to build and work fine.
+
+cc @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92043
+base-commit: 5b2db9151c2acb4964726c9a40f33e6c39bbaed9
