@@ -1,49 +1,56 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Got the error "fatal: reference is not a tree" when using nix-prefetch-git
-Date: Thu, 02 Jul 2020 08:58:42 +0000
-Message-ID: <91998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.ghcWithPackages: fix for GHC 8.10
+Date: Thu, 02 Jul 2020 09:02:23 +0000
+Message-ID: <91999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91998
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91999
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+This closes #79441.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-`nix-prefetch-git https://github.com/haskell/haskell-language-server --rev 77c31c37aceb822ceb5b60f11f4933419353c675 --fetch-submodules`
+ghcWithPackages is using `ghc-pkg recache` to build its package
+database. By doing so, it overrides the `package.cache[.lock]` files.
 
-**Expected behavior**
-nix-prefetch-git should not produce an error
+Details are unclear, but GHC 8.10 changed a bit the behavior.
+Previously, it was unconditionally replacing the files by new ones. Now
+it tries to open (for modification) the files. These files are symlinks
+to another nix derivation, which is hence read-only.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+This commit removes the files before running `ghc-pkg recache`, hence it
+will just write the new files.
 
-**Additional context**
-Add any other context about the problem here.
+Tested with `haskellPackages.ghcWithPackages` (i.e. GHC 8.8) and
+`haskell.packages.ghc8101.ghcWithPackages` (i.e GHC 8.10) with the
+following nix file, at the root of the nixpkgs repository:
 
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.49, NixOS, 20.09pre232692.7db146538e4 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"home-manager, nixos-20.09pre232692.7db146538e4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nix-prefetch-git
-# a list of nixos modules affected by the problem
-module:
+```
+with import ./. {
+  overlays = [
+    (
+      self: super: {
+        haskellPackages = super.haskell.packages.ghc8101.override {
+          overrides = selfh: superh: {
+             th-lift-instances = super.haskell.lib.doJailbreak superh.th-lift-instances;
+             th-expand-syns    = super.haskell.lib.doJailbreak superh.th-expand-syns;
+             th-reify-many     = super.haskell.lib.doJailbreak superh.th-reify-many;
+             th-orphans        = super.haskell.lib.doJailbreak superh.th-orphans;
+             haskell-src-meta  = super.haskell.lib.doJailbreak superh.haskell-src-meta;
+          };
+        };
+      }
+  )
+  ];
+};
+haskellPackages.ghcWithPackages(p:[p.PyF])
 ```
 
+This will test with GHC 8.10. Comment out the `overlays` to test with
+GHC 8.8.
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/91998
+GitHub: https://github.com/NixOS/nixpkgs/pull/91999
+base-commit: 41aa2272feb21b1300b9f99de3f8371a6ddd8986
