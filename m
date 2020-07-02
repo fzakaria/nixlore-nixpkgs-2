@@ -1,27 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmix: init at 3.1.5, add support to slurm, openmpi
-Date: Thu, 02 Jul 2020 17:54:56 +0000
-Message-ID: <92048.rc449181378@nixpkgs.nixlore.dev>
-In-Reply-To: <92048.rc449159831@nixpkgs.nixlore.dev>
-References: <92048@nixpkgs.nixlore.dev> <92048.rc449159831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
+Date: Thu, 02 Jul 2020 18:04:32 +0000
+Message-ID: <91589.c653148816@nixpkgs.nixlore.dev>
+In-Reply-To: <91589@nixpkgs.nixlore.dev>
+References: <91589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92048#discussion_r449181378
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#issuecomment-653148816
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  configureFlags = [
-> +    "--with-libevent=${libevent.dev}"
-> +    "--with-munge=${munge}"
-> +    "--with-hwloc=${hwloc.dev}"
-> +  ];
-> +
-> +  preConfigure = ''
-> +    ./autogen.pl
+Result of `nixpkgs-review pr 91589` [1](https://github.com/Mic92/nixpkgs-review)
 
-No, unfortunately not (I tried but it can't find some m4 files).
+  3 packages built:
+- baresip
+
+- ccache
+
+- ccacheStdenv
+
+(webbrowser was too large a dependency to test.)
+
+I also updated the commit message a bit to have links to the changes that deprecate the patches. Will merge when ofborg is happy.
