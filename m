@@ -1,33 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: init at 0.8.0
-Date: Thu, 02 Jul 2020 15:26:45 +0000
-Message-ID: <91342.rc449083232@nixpkgs.nixlore.dev>
-In-Reply-To: <91342.rc449070016@nixpkgs.nixlore.dev>
-References: <91342@nixpkgs.nixlore.dev> <91342.rc449070016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
+Date: Thu, 02 Jul 2020 15:29:19 +0000
+Message-ID: <91422.rc449086246@nixpkgs.nixlore.dev>
+In-Reply-To: <91422.rc445797937@nixpkgs.nixlore.dev>
+References: <91422@nixpkgs.nixlore.dev> <91422.rc445797937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91342#discussion_r449083232
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r449086246
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +      --replace "tokenizers-python" "tokenizers"
-> +  '';
-> +
-> +  buildPhase = ''
-> +    maturin build --release --manylinux off
-> +  '';
-> +
-> +  installPhase = ''
+> diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+> @@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+>      "BINDIR=$(out)/bin"
+>      "MANDIR=$(out)/man"
+>      "LOCALEDIR=$(out)/share/locale"
+> +    "PKG_CONFIG=${buildPackages.pkgconfig}/bin/${buildPackages.pkgconfig.targetPrefix}pkg-config"
 
-That does not seem to work. Since `buildRustPackage` already defines `installPhase`, the hook skip defining the installPhase:
-
-```
-if [ -z "${dontUsePipInstall-}" ] && [ -z "${installPhase-}" ]; then
-```
-
-I guess we could call `pipInstallPhase()` from `installPhase`. What do you think, is it better to keep as-is or do that?
+see e.g. https://github.com/NixOS/nixpkgs/pull/91457 for the $PKG_CONFIG variable
