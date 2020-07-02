@@ -1,32 +1,70 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.flask-appbuilder: unpin flask-login
-Date: Thu, 02 Jul 2020 03:04:03 +0000
-Message-ID: <91982.patch.8ec02758c086@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] apache-airflow: unbreak
+Date: Thu, 02 Jul 2020 03:04:04 +0000
+Message-ID: <91982.patch.4ab1c2b03293@nixpkgs.nixlore.dev>
 In-Reply-To: <91982@nixpkgs.nixlore.dev>
 References: <91982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91982/commits/8ec02758c086152e21894861e058874d707626f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91982/commits/4ab1c2b03293b055df0237c4d12391d3f4866e01
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Unpins some dependencies to unbreak. Removes unused python dependencies,
+and corrects some dependency replacements
 ---
- pkgs/development/python-modules/flask-appbuilder/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/apache-airflow/default.nix         | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
-index 01bd180a5ae4..5119d3c39ac1 100644
---- a/pkgs/development/python-modules/flask-appbuilder/default.nix
-+++ b/pkgs/development/python-modules/flask-appbuilder/default.nix
-@@ -66,7 +66,8 @@ buildPythonPackage rec {
-       --replace "marshmallow>=2.18.0, <4.0.0" "marshmallow" \
-       --replace "PyJWT>=1.7.1" "PyJWT" \
-       --replace "Flask-SQLAlchemy>=2.4, <3" "Flask-SQLAlchemy" \
--      --replace "Flask-JWT-Extended>=3.18, <4" "Flask-JWT-Extended"
-+      --replace "Flask-JWT-Extended>=3.18, <4" "Flask-JWT-Extended" \
-+      --replace "Flask-Login>=0.3, <0.5" "Flask-Login"
-   '';
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+index f8ef6b9492a3..ca2cb03f9672 100644
+--- a/pkgs/development/python-modules/apache-airflow/default.nix
++++ b/pkgs/development/python-modules/apache-airflow/default.nix
+@@ -46,7 +46,6 @@
+ , thrift
+ , tzlocal
+ , unicodecsv
+-, werkzeug
+ , zope_deprecation
+ , enum34
+ , typing
+@@ -127,7 +126,6 @@ buildPythonPackage rec {
+     thrift
+     tzlocal
+     unicodecsv
+-    werkzeug
+     zope_deprecation
+   ];
  
-   # majority of tests require network access or mongo
+@@ -143,24 +141,25 @@ buildPythonPackage rec {
+       --replace "pandas>=0.17.1, <1.0.0" "pandas" \
+       --replace "flask-caching>=1.3.3, <1.4.0" "flask-caching" \
+       --replace "flask-appbuilder>=1.12.5, <2.0.0" "flask-appbuilder" \
++      --replace "flask-admin==1.5.3" "flask-admin" \
++      --replace "flask-login>=0.3, <0.5" "flask-login" \
+       --replace "pendulum==1.4.4" "pendulum" \
+       --replace "cached_property~=1.5" "cached_property" \
+       --replace "dill>=0.2.2, <0.3" "dill" \
+       --replace "configparser>=3.5.0, <3.6.0" "configparser" \
+-      --replace "jinja2>=2.7.3, <=2.10.0" "jinja2" \
++      --replace "jinja2>=2.10.1, <2.11.0" "jinja2" \
+       --replace "colorlog==4.0.2" "colorlog" \
+       --replace "funcsigs==1.0.0" "funcsigs" \
+       --replace "flask-swagger==0.2.13" "flask-swagger" \
+       --replace "python-daemon>=2.1.1, <2.2" "python-daemon" \
+-      --replace "alembic>=0.9, <1.0" "alembic" \
++      --replace "alembic>=1.0, <2.0" "alembic" \
+       --replace "markdown>=2.5.2, <3.0" "markdown" \
+       --replace "future>=0.16.0, <0.17" "future" \
+       --replace "tenacity==4.12.0" "tenacity" \
+       --replace "text-unidecode==1.2" "text-unidecode" \
+       --replace "tzlocal>=1.4,<2.0.0" "tzlocal" \
+       --replace "sqlalchemy~=1.3" "sqlalchemy" \
+-      --replace "gunicorn>=19.5.0, <20.0" "gunicorn" \
+-      --replace "werkzeug>=0.14.1, <0.15.0" "werkzeug"
++      --replace "gunicorn>=19.5.0, <20.0" "gunicorn"
+ 
+     # dumb-init is only needed for CI and Docker, not relevant for NixOS.
+     substituteInPlace setup.py \
