@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 1.8.2 -> 1.8.3
-Date: Thu, 02 Jul 2020 09:20:21 +0000
-Message-ID: <91992.merged.1593681621@nixpkgs.nixlore.dev>
-In-Reply-To: <91992@nixpkgs.nixlore.dev>
-References: <91992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] homeassistant: 0.111.4 -> 0.112.3
+Date: Thu, 02 Jul 2020 09:21:19 +0000
+Message-ID: <91958.rc448867670@nixpkgs.nixlore.dev>
+In-Reply-To: <91958.rc448626200@nixpkgs.nixlore.dev>
+References: <91958@nixpkgs.nixlore.dev> <91958.rc448626200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91992
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958#discussion_r448867670
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87a4b17a3a747beb4e17b3884edde1d72c5e7bff.
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -320,7 +320,7 @@
+>      "hangouts" = ps: with ps; [ ]; # missing inputs: hangups
+>      "harman_kardon_avr" = ps: with ps; [ ]; # missing inputs: hkavr
+>      "harmony" = ps: with ps; [ aioharmony];
+> -    "hassio" = ps: with ps; [ aiohttp-cors sqlalchemy]; # missing inputs: home-assistant-frontend
+
+Fair enough. Thanks for clarification.
