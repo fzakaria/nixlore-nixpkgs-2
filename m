@@ -1,41 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skaffold: use src.rev
-Date: Thu, 02 Jul 2020 19:15:39 +0000
-Message-ID: <92085.patch.d1565a01d08c@nixpkgs.nixlore.dev>
-In-Reply-To: <92085@nixpkgs.nixlore.dev>
-References: <92085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: ensure existence of some $out/nix-support/*
+Date: Thu, 02 Jul 2020 19:16:57 +0000
+Message-ID: <92086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92085/commits/d1565a01d08c6cbe8aaf9f5cecf637af4da27dce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92086
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Done because of f3f7612a409.  Now it's possible to simply use
+$(< ${stdenv.cc}/nix-support/libcxx-cxxflags)
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 331f9528a010..b94217d20a44 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -3,16 +3,15 @@
- buildGoPackage rec {
-   pname = "skaffold";
-   version = "1.12.0";
--  # rev is the ${version} commit, mainly for skaffold version command output
--  rev = "931a70a6334436735bfc4ff7633232dd5fc73cc1";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
- 
-   buildFlagsArray = let t = "${goPackagePath}/pkg/skaffold"; in  ''
-     -ldflags=
-+      -s -w
-       -X ${t}/version.version=v${version}
--      -X ${t}/version.gitCommit=${rev}
-+      -X ${t}/version.gitCommit=${src.rev}
-       -X ${t}/version.buildDate=unknown
-   '';
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] :-) Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92086
+base-commit: 13eaeeba65231082cb4036c2c3cf1d2073e63376
