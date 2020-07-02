@@ -1,25 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnupg: add pinentry to systemPackages
-Date: Wed, 01 Jul 2020 15:28:22 +0000
-Message-ID: <90214.c652487240@nixpkgs.nixlore.dev>
-In-Reply-To: <90214@nixpkgs.nixlore.dev>
-References: <90214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: Fix haskell version 2.6.1
+Date: Thu, 02 Jul 2020 01:28:16 +0000
+Message-ID: <90143.c652726479@nixpkgs.nixlore.dev>
+In-Reply-To: <90143@nixpkgs.nixlore.dev>
+References: <90143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90214#issuecomment-652487240
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90143#issuecomment-652726479
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I did do some digging, and it seems gnupg defaults to `${gnupg}/bin/pinentry`, if we don't explicitly pass it another pinentry program during configure. it doesn't try to discover from `$PATH`, at least not without more patching (but I'm also not sure anymore if it's a good idea to discover from `$PATH`, or a potential security hole). So I'm not sure this PR here will solve anything. I assume people who don't want to use the pinentry flavour selected by the module system should set it to null, and point to their pinentry of choice inside `gpg-agent.conf` (like in #73332).
+> Is this because the current version is 2.6.1 so it doesn't make a duplicate?
 
-On the topic of falling back to ncurses if you're connecting via ssh (as https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-592255299 seems to suggest):
+I think this is what is happening.  If you don't think this should be the case, then you can open an issue on the `cabal2nix` repo, which contains the program `hackage2nix`, which is responsible for this.
 
-I see there's some ncurses fallback code on some graphical pinentries.
+> In any case, is there any way to get an alias for 2.6.1 which won't break when 2.6.2 comes out?
 
-However, this seems to not be working in all cases (for example `services.screen-locker` uses xss-lock with `i3lock`, which only seems to set `SetIdleHint` from `logind`, but the `gnome3` pinentry checks for the gnome-screensaver status over its specific DBUS endpoint).
+I'm not sure there is a good way to do this.
 
-I assume adding more generic support for these things into the graphical pinentries should be a good thing, and could improve the situation a lot.
-
-There's also `PINENTRY_USER_DATA`, but this seems to be more of a loophole for people to [write their own wrappers](https://gist.github.com/kevinoid/189a0168ef4ceae76ed669cd696eaa37) than a standardized solution, so not sure if we should do anything there.
+I guess you could always do something like `haskellPackages.Agda_2_6_1 or haskellPackages.Agda`.
