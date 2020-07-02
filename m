@@ -1,26 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 3.4.1 -> 3.7.10
-Date: Thu, 02 Jul 2020 18:04:32 +0000
-Message-ID: <91589.c653148816@nixpkgs.nixlore.dev>
-In-Reply-To: <91589@nixpkgs.nixlore.dev>
-References: <91589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: build a single shared library for all bit-depths
+Date: Thu, 02 Jul 2020 18:17:44 +0000
+Message-ID: <92052.c653154162@nixpkgs.nixlore.dev>
+In-Reply-To: <92052@nixpkgs.nixlore.dev>
+References: <92052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91589#issuecomment-653148816
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92052#issuecomment-653154162
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91589` [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-- baresip
-
-- ccache
-
-- ccacheStdenv
-
-(webbrowser was too large a dependency to test.)
-
-I also updated the commit message a bit to have links to the changes that deprecate the patches. Will merge when ofborg is happy.
+I let it run for about 3 hours and it noted 28 package failures before starting compilation on really big packages like Blender. I don't think my desktop is beefy enough to run this whole workload: https://gist.github.com/mdlayher/7e4cc832f5cc0f2ec7e6934bd74a8c0f
