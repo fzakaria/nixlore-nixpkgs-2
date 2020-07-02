@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Thu, 02 Jul 2020 11:05:45 +0000
-Message-ID: <91504.rc448923642@nixpkgs.nixlore.dev>
-In-Reply-To: <91504.rc448446821@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev> <91504.rc448446821@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes immediately after startup
+Date: Thu, 02 Jul 2020 11:09:12 +0000
+Message-ID: <91349.c652942660@nixpkgs.nixlore.dev>
+In-Reply-To: <91349@nixpkgs.nixlore.dev>
+References: <91349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r448923642
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91349#issuecomment-652942660
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-> @@ -42,6 +42,7 @@ lib.makeScope pkgs.newScope (self: with self; {
->    evince = callPackage ./core/evince { }; # ToDo: dbus would prevent compilation, enable tests
->  
->    evolution-data-server = callPackage ./core/evolution-data-server { };
-> +  evolution-ews = callPackage ./misc/evolution-ews { };
-
-I think `pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix` makes sense. Especially if we package other extensions in the future.
+I have `XMonad` and `WireGuard` over WiFi on my laptop and am seeing the same issue. The interesting part is, that whenever steam gets past the login/loading screen the whole X11 session freezes in a way, that I can't even switch to the TTYs. But pressing the power-button works just fine and systemd shuts the system down in the regular manner. I don't have a second machine at hand, to test more thoroughly over SSH though.
