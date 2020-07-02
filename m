@@ -1,20 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firestarter: hash mismatch
-Date: Thu, 02 Jul 2020 00:42:41 +0000
-Message-ID: <91866.c652714583@nixpkgs.nixlore.dev>
-In-Reply-To: <91866@nixpkgs.nixlore.dev>
-References: <91866@nixpkgs.nixlore.dev>
+Subject: Re: pytest_xdist breaks tests for bash-completion on armv7l
+Date: Thu, 02 Jul 2020 00:52:09 +0000
+Message-ID: <91706.c652716751@nixpkgs.nixlore.dev>
+In-Reply-To: <91706@nixpkgs.nixlore.dev>
+References: <91706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91866#issuecomment-652714583
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91706#issuecomment-652716751
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* I can reproduce the issue locally
-* It used to build previously https://github.com/NixOS/nixpkgs/pull/72334#pullrequestreview-309790046
-* The current `firestarter.src` is not in the Hydra cache because `firestarter` was never built by Hydra, so, unless someone else has the `/nix/store/az95sr2aj3rcwyhp3wxy84zyx88x5kcy-source`, we can't compare
-* Upstream tag doesn't appear to be updated, git repo doesn't use export-subst
-
-It is not clear to me what has happened here.
+I'm seeing this as well on the same hardware. I wrote a patch to increase the timeout, but it still fails even if I increase it to 500 seconds if my machine is running other builds. The tests that fail seem pretty much random. If my machine has no load, it succeeds even with the original (30 second) timeout.
