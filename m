@@ -1,37 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 5.6.4 -> 6.5.1
-Date: Thu, 02 Jul 2020 23:38:05 +0000
-Message-ID: <92103.rc449310437@nixpkgs.nixlore.dev>
-In-Reply-To: <92103.patch.c1a3a55fe6ef@nixpkgs.nixlore.dev>
-References: <92103@nixpkgs.nixlore.dev> <92103.patch.c1a3a55fe6ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.13 -> 0.14
+Date: Thu, 02 Jul 2020 23:38:06 +0000
+Message-ID: <92107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92103#discussion_r449310437
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92107
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -51,7 +51,17 @@ rec {
-> [...]
-> +  gradle_latest = gradle_6_5;
-> +
-> +  gradle_6_5 = gradleGen rec {
-> +    name = "gradle-6.5.1";
-> +    nativeVersion = "0.22";
-> +
-> +    src = fetchurl {
-> +      url = "http://services.gradle.org/distributions/${name}-bin.zip";
+https://github.com/containers/crun/releases/tag/0.14
 
-I get a 403:
-```
-builder for '/nix/store/v34wfmafk54chdkascgsycwmsdnw1ypc-gradle-6.5.1-bin.zip.drv' failed with exit code 1; last 7 log lines:
+###### Motivation for this change
 
-  trying http://services.gradle.org/distributions/gradle-6.5.1-bin.zip
-    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                   Dload  Upload   Total   Spent    Left  Speed
-    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  curl: (22) The requested URL returned error: 403 Forbidden
-  error: cannot download gradle-6.5.1-bin.zip from any mirror
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92107
+base-commit: 502ad5b0ef4013d33f07b9fa39e7e3417df83831
