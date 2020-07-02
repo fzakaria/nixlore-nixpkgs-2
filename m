@@ -1,19 +1,20 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "svmhdvn" <svmhdvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transformers: 2.2.1 -> 3.0.1
-Date: Thu, 02 Jul 2020 15:31:13 +0000
-Message-ID: <91915.r441803638@nixpkgs.nixlore.dev>
-In-Reply-To: <91915@nixpkgs.nixlore.dev>
-References: <91915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc810x: remove obsolete overrides (1/x)
+Date: Thu, 02 Jul 2020 15:38:11 +0000
+Message-ID: <91945.c653079295@nixpkgs.nixlore.dev>
+In-Reply-To: <91945@nixpkgs.nixlore.dev>
+References: <91945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91915#pullrequestreview-441803638
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91945#issuecomment-653079295
+X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the catch, I'll leave `doJailbreak` on.
 
-Confirm that everything looks fine & builds. Approved pending removal of ``python3Packages.tokenizers`` commit from this PR.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+@GrahamcOfBorg build haskell.packages.ghc8101.async
+@GrahamcOfBorg build haskell.packages.ghc8101.ChasingBottoms
+@GrahamcOfBorg build haskell.packages.ghc8101.ed25519
+@GrahamcOfBorg build haskell.packages.ghc8101.email-validate
