@@ -1,82 +1,26 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zstd: build programs and tests against the shared library
-Date: Thu, 02 Jul 2020 04:27:09 +0000
-Message-ID: <91984.patch.f6ef3ac29433@nixpkgs.nixlore.dev>
-In-Reply-To: <91984@nixpkgs.nixlore.dev>
-References: <91984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] homeassistant: 0.111.4 -> 0.112.3
+Date: Thu, 02 Jul 2020 04:28:49 +0000
+Message-ID: <91958.c652774331@nixpkgs.nixlore.dev>
+In-Reply-To: <91958@nixpkgs.nixlore.dev>
+References: <91958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91984/commits/f6ef3ac294335434b233b587cc01df8f68b2bf21
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958#issuecomment-652774331
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/zstd/default.nix | 24 +++++++++++++++++++-----
- pkgs/top-level/static.nix               |  2 +-
- 2 files changed, 20 insertions(+), 6 deletions(-)
+> This broke denonavr integration for me. The log has this, which is surprising since `defusedxml` is already in nixpkgs, so I assumed `update.sh` would've pulled it in. I only just started looking though (and I don't necessarily expect my issue to block this PR, just wanted to give initial feedback.)
+> 
+> error: https://gist.github.com/colemickens/e814a6e78d29dc487336c242c9b59418
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index f919fb92ed1d..9c9f91f9c19f 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -2,7 +2,8 @@
- , fixDarwinDylibNames
- , file
- , legacySupport ? false
--, enableShared ? true }:
-+, static ? false
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "zstd";
-@@ -28,9 +29,24 @@ stdenv.mkDerivation rec {
-     # work fine, and I'm not sure how to write the condition.
-     ++ stdenv.lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
- 
-+  postPatch =
-+  # Patch shebangs for playTests
-+  ''
-+    patchShebangs programs/zstdgrep
-+  '' + stdenv.lib.optionalString (!static) ''
-+    substituteInPlace build/cmake/CMakeLists.txt \
-+      --replace 'message(SEND_ERROR "You need to build static library to build tests")' ""
-+    substituteInPlace build/cmake/tests/CMakeLists.txt \
-+      --replace 'libzstd_static' 'libzstd_shared'
-+    sed -i \
-+      "1aexport ${stdenv.lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH=$PWD/build_/lib" \
-+      tests/playTests.sh
-+  '';
-+
-   cmakeFlags = [
--    "-DZSTD_BUILD_SHARED:BOOL=${if enableShared then "ON" else "OFF"}"
--    # They require STATIC for bin/zstd and tests.
-+    "-DZSTD_BUILD_SHARED:BOOL=${if (!static) then "ON" else "OFF"}"
-+    "-DZSTD_BUILD_STATIC:BOOL=${if static then "ON" else "OFF"}"
-+    "-DZSTD_PROGRAMS_LINK_SHARED:BOOL=${if (!static) then "ON" else "OFF"}"
-     "-DZSTD_LEGACY_SUPPORT:BOOL=${if legacySupport then "ON" else "OFF"}"
-     "-DZSTD_BUILD_TESTS:BOOL=ON"
-   ];
-@@ -56,8 +72,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace ../programs/zstdless \
-       --replace "zstdcat" "$bin/bin/zstdcat"
-   '';
--  # Don't duplicate the library code in runtime closures.
--  postInstall = stdenv.lib.optionalString enableShared ''rm "$out"/lib/libzstd.a'';
- 
-   outputs = [ "bin" "dev" "man" "out" ];
- 
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index fcfe856398ef..b4c1ee9ab3de 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -242,7 +242,7 @@ in {
-   };
- 
-   zstd = super.zstd.override {
--    enableShared = false;
-+    static = true;
-   };
- 
-   llvmPackages_8 = super.llvmPackages_8 // {
+- denonavr
+  - requires `"denonavr==0.9.3"` `"getmac==0.8.2"`
+
+Does not depend on any other component, so the update script won't find defusedxml, which is a requirement in the `ssdp`, `ohmconnect`, `namecheapdns` and `ihc` components.
+
+The denonavr manifest declares some ssdp values, but does not depend on ssdp. This could in fact be an upstream bug.
+
+https://github.com/home-assistant/core/blob/dev/homeassistant/components/denonavr/manifest.json
