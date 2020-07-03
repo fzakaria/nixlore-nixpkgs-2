@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcWithPackages: fix for GHC 8.10
-Date: Fri, 03 Jul 2020 10:56:12 +0000
-Message-ID: <91999.c653487657@nixpkgs.nixlore.dev>
-In-Reply-To: <91999@nixpkgs.nixlore.dev>
-References: <91999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.4.13 -> 3.4.14
+Date: Fri, 03 Jul 2020 10:57:08 +0000
+Message-ID: <91772.merged.1593773828@nixpkgs.nixlore.dev>
+In-Reply-To: <91772@nixpkgs.nixlore.dev>
+References: <91772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91999#issuecomment-653487657
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91772
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this will have to wait until next week as I'm travelling until Monday and I don't want to clone all of nixpkgs over mobile data :laughing:
+Merged into release-20.03 as e497cff1c5d51e473329a3490b2205d74f470d46.
