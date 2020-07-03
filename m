@@ -1,39 +1,36 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simple-scan: 3.36.2.1 -> 3.36.3
-Date: Fri, 03 Jul 2020 19:37:22 +0000
-Message-ID: <92214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simple-scan: 3.36.2.1 -> 3.36.3
+Date: Fri, 03 Jul 2020 19:37:23 +0000
+Message-ID: <92214.patch.2fc143241548@nixpkgs.nixlore.dev>
+In-Reply-To: <92214@nixpkgs.nixlore.dev>
+References: <92214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92214/commits/2fc143241548abd50aff3172fafdc353ac353786
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for simple scan.
-```
-Overview of changes in simple-scan 3.36.3
-
-  * Change the size of the paper to avoid visual glitches.
-  * Disable possibility of scanning if no device is found, to avoid unnecessary
-    errors.
-
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92214
-base-commit: b19523ba2366d90e2556d22f1145af12f1a90fa5
+ pkgs/desktops/gnome-3/core/simple-scan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+index 938e89be1e30..8a097b74ae74 100644
+--- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "simple-scan";
+-  version = "3.36.2.1";
++  version = "3.36.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/simple-scan/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0aq1pf0wk536b91as54684xgmhl7lps0k2xcwha5wh6h1isyb35v";
++    sha256 = "0gsz7jqk0fdj0mama3cnss9i1adw18cpdnlcjcjh4r5qijmvx0vh";
+   };
+ 
+   nativeBuildInputs = [
