@@ -1,27 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
-Date: Fri, 03 Jul 2020 07:11:46 +0000
-Message-ID: <91422.rc449414993@nixpkgs.nixlore.dev>
-In-Reply-To: <91422.rc447607364@nixpkgs.nixlore.dev>
-References: <91422@nixpkgs.nixlore.dev> <91422.rc447607364@nixpkgs.nixlore.dev>
+Subject: Re: netdata: cloud streaming support
+Date: Fri, 03 Jul 2020 10:00:53 +0000
+Message-ID: <91549.c653463453@nixpkgs.nixlore.dev>
+In-Reply-To: <91549@nixpkgs.nixlore.dev>
+References: <91549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r449414993
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91549#issuecomment-653463453
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnsmasq/makefile-defaults.patch b/pkgs/tools/networking/dnsmasq/makefile-defaults.patch
-> @@ -0,0 +1,55 @@
-> [...]
-> ++XGETTEXT   ?= xgettext
-> + 
-> +-SRC = src
-> +-PO  = po
-> +-MAN = man
-> ++SRC ?= src
-> ++PO  ?= po
-> ++MAN ?= man
-
-i sent it twice, tried to register twice nothing worked :/ i guess i have to contact simon kelly directly :/
+I have a local checkout with some edits that allow me to build netdata with cloud support. Unfortunately they also require a change in the libwebsockets build expression. Should I open a PR to integrate my changes into nixpkgs?
