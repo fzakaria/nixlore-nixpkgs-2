@@ -1,35 +1,54 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpic: cleanup derivation, install man pages
-Date: Fri, 03 Jul 2020 12:08:50 +0000
-Message-ID: <92171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpic: cleanup derivation, install man pages
+Date: Fri, 03 Jul 2020 12:08:51 +0000
+Message-ID: <92171.patch.f3e951814972@nixpkgs.nixlore.dev>
+In-Reply-To: <92171@nixpkgs.nixlore.dev>
+References: <92171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92171/commits/f3e951814972f05b0ab9c1ee0ee7cbfa7c12e8a4
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 - Use configure, since upstream provides it.
 - Rely on `make install` to install dpic.
 - This also installs the man pages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92171
-base-commit: 5e66afd6711f66a88185fa08fec6e1f20da74bbf
+ pkgs/tools/graphics/dpic/default.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/graphics/dpic/default.nix b/pkgs/tools/graphics/dpic/default.nix
+index 0bcac70e4b7f..7b7eea3d5095 100644
+--- a/pkgs/tools/graphics/dpic/default.nix
++++ b/pkgs/tools/graphics/dpic/default.nix
+@@ -9,21 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1gbkpbjwjaaifxff8amm9b47dynq4l4698snjdgnn4flndw62q88";
+   };
+ 
+-  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
++  # The prefix passed to configure is not used.
++  makeFlags = [ "DESTDIR=$(out)" ];
+ 
+-  makeFlags = [ "CC=${stdenv.cc.outPath}/bin/cc" ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp -fv dpic $out/bin
+-  '';
+-
+-  meta = {
+-    homepage = "https://ece.uwaterloo.ca/~aplevich/dpic/";
++  meta = with stdenv.lib; {
+     description = "An implementation of the pic little language for creating drawings";
+-    license = stdenv.lib.licenses.bsd2;
+-    maintainers = [ stdenv.lib.maintainers.aespinosa ];
+-    platforms = stdenv.lib.platforms.all;
++    homepage = "https://ece.uwaterloo.ca/~aplevich/dpic/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ aespinosa ];
++    platforms = platforms.all;
+   };
+ }
+ 
