@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jc: 1.11.6 -> 1.11.8
-Date: Fri, 03 Jul 2020 19:54:01 +0000
-Message-ID: <92218.patch.caa5a63f37cc@nixpkgs.nixlore.dev>
-In-Reply-To: <92218@nixpkgs.nixlore.dev>
-References: <92218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sparse: fix tests
+Date: Fri, 03 Jul 2020 19:55:29 +0000
+Message-ID: <92216.c653663893@nixpkgs.nixlore.dev>
+In-Reply-To: <92216@nixpkgs.nixlore.dev>
+References: <92216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92218/commits/caa5a63f37cc43386e7101f372dad6ea0eb50ede
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92216#issuecomment-653663893
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index e48fec89b9d7..027ae8000b96 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.11.6";
-+  version = "1.11.8";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = "jc";
-     rev = "v${version}";
--    sha256 = "0jyygq7zmam7yriiv5j4d6mpjdi2p3p7d53bn3qwfzkh4ifsbfan";
-+    sha256 = "0rkckbgm04ql4r48wjgljfiqvsz36n99yqcpcyna8lvlm8h4nmwa";
-   };
- 
-   propagatedBuildInputs = [ ruamel_yaml xmltodict pygments ];
+```
+https://github.com/NixOS/nixpkgs/pull/92216
+4 packages built:
+python37Packages.sparse python37Packages.tensorly python38Packages.sparse python38Packages.tensorly
+```
