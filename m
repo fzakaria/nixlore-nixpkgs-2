@@ -1,42 +1,36 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iagno: 3.36.3 -> 3.36.4
-Date: Fri, 03 Jul 2020 19:52:27 +0000
-Message-ID: <92217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iagno: 3.36.3 -> 3.36.4
+Date: Fri, 03 Jul 2020 19:52:28 +0000
+Message-ID: <92217.patch.c6720a05f6d8@nixpkgs.nixlore.dev>
+In-Reply-To: <92217@nixpkgs.nixlore.dev>
+References: <92217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92217/commits/c6720a05f6d84da34da21b84a914700655c7d522
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for iagno.
-```
-3.36.4 – July 4, 2020
-=============================
-
-Try to fix the symbolic icon.
-
-Translations updated:
-  French: Charles Monzat
-  Kazakh: Baurzhan Muftakhidinov
-  Ukrainian: Yuri Chornoivan
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92217
-base-commit: b9fd42db62990701a69969bcbce46eac1764796a
+ pkgs/desktops/gnome-3/games/iagno/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/games/iagno/default.nix b/pkgs/desktops/gnome-3/games/iagno/default.nix
+index 3b4fca5f364e..0263de1c9b02 100644
+--- a/pkgs/desktops/gnome-3/games/iagno/default.nix
++++ b/pkgs/desktops/gnome-3/games/iagno/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iagno";
+-  version = "3.36.3";
++  version = "3.36.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/iagno/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0cid9fag8irlq0cywyqaj402vb60l8f66ld1zj7a023rg0khqnbb";
++    sha256 = "1fh2cvyqbz8saf2wij0bz2r9bja2k4gy6fqvbvig4gv0lx66gl29";
+   };
+ 
+   nativeBuildInputs = [
