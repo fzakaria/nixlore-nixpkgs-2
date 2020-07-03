@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
-Date: Thu, 02 Jul 2020 23:02:57 +0000
-Message-ID: <91422.rc449302285@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 07:11:46 +0000
+Message-ID: <91422.rc449414993@nixpkgs.nixlore.dev>
 In-Reply-To: <91422.rc447607364@nixpkgs.nixlore.dev>
 References: <91422@nixpkgs.nixlore.dev> <91422.rc447607364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r449302285
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r449414993
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++PO  ?= po
 > ++MAN ?= man
 
-Hmm http://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/ @betaboon's message didn't seem to pop up yet. Maybe it is awaiting moderation?
+i sent it twice, tried to register twice nothing worked :/ i guess i have to contact simon kelly directly :/
