@@ -1,27 +1,17 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arpack fails to build with exit code 2
-Date: Fri, 03 Jul 2020 09:52:46 +0000
-Message-ID: <89215.c653459841@nixpkgs.nixlore.dev>
-In-Reply-To: <89215@nixpkgs.nixlore.dev>
-References: <89215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qv2ray: Init at 2.6.3
+Date: Fri, 03 Jul 2020 15:41:28 +0000
+Message-ID: <89322.c653601554@nixpkgs.nixlore.dev>
+In-Reply-To: <89322@nixpkgs.nixlore.dev>
+References: <89322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89215#issuecomment-653459841
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322#issuecomment-653601554
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I was able to work around this issue by creating a `~/.config/nixpkgs/overlays/arpack.nix` to disable the checks in arpack:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-self: super:
-
-{
-  arpack = super.arpack.overrideAttrs(oldAttrs: rec {
-    doCheck = false;
-  });
-}
-```
-
-I was able to build octave successfully with that.  I had to hack around a runtime issue finding libamd.2.dylib, will log that as a  separate issue.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/213
