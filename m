@@ -1,15 +1,30 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
-Date: Fri, 03 Jul 2020 18:53:23 +0000
-Message-ID: <91238.c653648947@nixpkgs.nixlore.dev>
-In-Reply-To: <91238@nixpkgs.nixlore.dev>
-References: <91238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emu2: init at unstable-2020-06-04
+Date: Fri, 03 Jul 2020 19:13:41 +0000
+Message-ID: <91193.r442539714@nixpkgs.nixlore.dev>
+In-Reply-To: <91193@nixpkgs.nixlore.dev>
+References: <91193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#issuecomment-653648947
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91193#pullrequestreview-442539714
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to not understand what this PR is achieving on my system: I'm now getting the intended warning for a `hashedPassword == "!"`... which is exactly what I expect `users.users.root.hashedPasswords` to be. Am I expected (and doomed) to ignore a warning on every rebuild until the end of times?
+Approved.
+
+LGTM.
+
+Result of `nixpkgs-review pr 91193` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- emu2
+
+Binary runs as expected.
+
+For a future update, you may want to check if Darwin works as well. It seems that upstream made some changes to accommodate Darwin:
+
+https://github.com/dmsc/emu2/pull/4
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
