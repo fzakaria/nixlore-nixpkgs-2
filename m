@@ -1,83 +1,32 @@
-From: "Chuck" <chuck@intelligence.org>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/qemu-vm: Don't assume boot drive is always vdb
-Date: Fri, 03 Jul 2020 18:34:59 +0000
-Message-ID: <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
-In-Reply-To: <92205@nixpkgs.nixlore.dev>
-References: <92205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.zstandard: 0.13.0 -> 0.14.0
+Date: Fri, 03 Jul 2020 18:36:45 +0000
+Message-ID: <92206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205/commits/e74755c422180bfa0ca2f74eb11f32e20d4030ee
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92206
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/qemu-vm.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Version 0.14.0 includes a new version of the zstd library that features a faster decompression implementation.
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 7507db40578e..5a502c361808 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -46,6 +46,13 @@ let
-         description = "Extra options passed to device flag.";
-       };
- 
-+      name = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description =
-+          "A name for the drive. Must be unique in the drives list. Not passed to qemu.";
-+      };
-+
-     };
- 
-   };
-@@ -84,6 +91,14 @@ let
-     else
-       "/dev/vd${letter}";
- 
-+  lookupDriveDeviceName = driveName: driveList:
-+    (findSingle (drive: drive.name == driveName)
-+      (throw "Drive ${driveName} not found")
-+      (throw "Multiple drives named ${driveName}") driveList).device;
-+
-+  addDeviceNames =
-+    imap1 (idx: drive: drive // { device = driveDeviceName idx; });
-+
-   # Shell script to start the VM.
-   startVM =
-     ''
-@@ -406,6 +421,7 @@ in
-         mkOption {
-           type = types.listOf (types.submodule driveOpts);
-           description = "Drives passed to qemu.";
-+          apply = addDeviceNames;
-         };
- 
-       diskInterface =
-@@ -552,12 +568,14 @@ in
- 
-     virtualisation.qemu.drives = mkMerge [
-       [{
-+        name = "root";
-         file = "$NIX_DISK_IMAGE";
-         driveExtraOpts.cache = "writeback";
-         driveExtraOpts.werror = "report";
-       }]
-       (mkIf cfg.useBootLoader [
-         {
-+          name = "boot";
-           file = "$TMPDIR/disk.img";
-           driveExtraOpts.media = "disk";
-           deviceExtraOpts.bootindex = "1";
-@@ -610,7 +628,7 @@ in
-           };
-       } // optionalAttrs cfg.useBootLoader
-       { "/boot" =
--          { device = "${driveDeviceName 1}2";
-+          { device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2";
-             fsType = "vfat";
-             options = [ "ro" ];
-             noCheck = true; # fsck fails on a r/o filesystem
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92206
+base-commit: 6ab9c60bbe4063649729a07d9fbf38ea6f08e9a2
