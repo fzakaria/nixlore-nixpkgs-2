@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transformers: 2.2.1 -> 3.0.1
-Date: Fri, 03 Jul 2020 16:18:36 +0000
-Message-ID: <91915.c653612943@nixpkgs.nixlore.dev>
-In-Reply-To: <91915@nixpkgs.nixlore.dev>
-References: <91915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
+Date: Fri, 03 Jul 2020 16:28:39 +0000
+Message-ID: <92009.c653615722@nixpkgs.nixlore.dev>
+In-Reply-To: <92009@nixpkgs.nixlore.dev>
+References: <92009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91915#issuecomment-653612943
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92009#issuecomment-653615722
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to transformers 3.0.1.
+> Hmm looks like I forgot to put homepage in quotes as is required according to rfc.
+
+Yes, I did comment on it, but was not sure if it is already in RFC. :)
