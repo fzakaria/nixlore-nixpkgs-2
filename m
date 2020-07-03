@@ -1,36 +1,73 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] automake115x: 1.15 -> 1.15.1
-Date: Fri, 03 Jul 2020 04:16:11 +0000
-Message-ID: <92128.patch.57f3c834bc89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gd: fix "Error: Problem doing text layout"
+Date: Fri, 03 Jul 2020 04:16:12 +0000
+Message-ID: <92128.patch.10ad3f66f56b@nixpkgs.nixlore.dev>
 In-Reply-To: <92128@nixpkgs.nixlore.dev>
 References: <92128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92128/commits/57f3c834bc890a2da361a437adc8755feff3d12c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92128/commits/10ad3f66f56b651505511c348c6afe890dd9a422
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This backport allows the Wayland documentation to be successfully
+built.
 ---
- pkgs/development/tools/misc/automake/automake-1.15.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gd/default.nix | 21 ++++++++++++++++++---
+ pkgs/top-level/all-packages.nix           |  1 +
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/automake/automake-1.15.x.nix b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
-index 858cb9a4f223..bf0967e9ddb4 100644
---- a/pkgs/development/tools/misc/automake/automake-1.15.x.nix
-+++ b/pkgs/development/tools/misc/automake/automake-1.15.x.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, autoconf }:
- 
- stdenv.mkDerivation rec {
--  name = "automake-1.15";
-+  name = "automake-1.15.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/automake/${name}.tar.xz";
--    sha256 = "0dl6vfi2lzz8alnklwxzfz624b95hb1ipjvd3mk177flmddcf24r";
-+    sha256 = "1bzd9g32dfm4rsbw93ld9x7b5nc1y6i4m6zp032qf1i28a8s6sxg";
+diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+index 4a0d918cabea..3b4533890a76 100644
+--- a/pkgs/development/libraries/gd/default.nix
++++ b/pkgs/development/libraries/gd/default.nix
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchurl
+-, pkgconfig
++{ stdenv, fetchurl, fetchpatch
++, autoconf
++, automake
++, pkg-config
+ , zlib
+ , libpng
+ , libjpeg ? null
+@@ -20,11 +22,24 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ autoconf perl ];
+   hardeningDisable = [ "format" ];
++  patches = [
++    # Fixes an issue where some other packages would fail to build
++    # their documentation with an error like:
++    # "Error: Problem doing text layout"
++    #
++    # Can be removed if Wayland can still be built successfully with
++    # documentation.
++    (fetchpatch {
++      url = "https://github.com/libgd/libgd/commit/3dd0e308cbd2c24fde2fc9e9b707181252a2de95.patch";
++      excludes = [ "tests/gdimagestringft/.gitignore" ];
++      sha256 = "12iqlanl9czig9d7c3rvizrigw2iacimnmimfcny392dv9iazhl1";
++    })
++  ];
+ 
+   # -pthread gets passed to clang, causing warnings
+   configureFlags = stdenv.lib.optional stdenv.isDarwin "--enable-werror=no";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ autoconf automake pkg-config ];
+ 
+   buildInputs = [ zlib fontconfig freetype ];
+   propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c5b03826a8de..69f53ec2540b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11911,6 +11911,7 @@ in
+   gf2x = callPackage ../development/libraries/gf2x {};
+ 
+   gd = callPackage ../development/libraries/gd {
++    automake = automake115x;
+     libtiff = null;
+     libXpm = null;
+   };
