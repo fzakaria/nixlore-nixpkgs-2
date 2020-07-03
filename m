@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spleen: 1.7.0 -> 1.8.0
-Date: Fri, 03 Jul 2020 09:41:49 +0000
-Message-ID: <92154.patch.a58250a51636@nixpkgs.nixlore.dev>
-In-Reply-To: <92154@nixpkgs.nixlore.dev>
-References: <92154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ferdi: init at 5.5.0; franz: 5.4.1 -> 5.5.0
+Date: Fri, 03 Jul 2020 09:45:57 +0000
+Message-ID: <92155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92154/commits/a58250a51636a4b2528bada326519ef05308c53b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92155
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/spleen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add a package for [Ferdi](https://github.com/getferdi/ferdi/), a fork of [Franz](https://github.com/meetfranz/franz) which is already packaged. In addition, this updates Franz to the most recent release, 5.5.0.
 
-diff --git a/pkgs/data/fonts/spleen/default.nix b/pkgs/data/fonts/spleen/default.nix
-index 6994b7d4a720..ace317bf35c5 100644
---- a/pkgs/data/fonts/spleen/default.nix
-+++ b/pkgs/data/fonts/spleen/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "spleen";
--  version = "1.7.0";
-+  version = "1.8.0";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/fcambus/spleen/releases/download/${version}/spleen-${version}.tar.gz";
-@@ -19,7 +19,7 @@ in fetchurl {
-     # create fonts.dir so NixOS xorg module adds to fp
-     ${mkfontscale}/bin/mkfontdir "$d"
-   '';
--  sha256 = "17dn6spfr8wv63sy009djb4q12q635m13wsyirzn074qabhr9ggg";
-+  sha256 = "0vaawnav4k2gpwsgxn5rmkd8wyxnwsrbd0ksp749sb7rwfd3nphc";
- 
-   meta = with lib; {
-     description = "Monospaced bitmap fonts";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92155
+base-commit: cefa2ad525a9096f220dffca00202ef9aad6a77a
