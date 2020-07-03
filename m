@@ -1,27 +1,33 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
-Date: Fri, 03 Jul 2020 18:51:52 +0000
-Message-ID: <92122.rc449682094@nixpkgs.nixlore.dev>
-In-Reply-To: <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
-References: <92122@nixpkgs.nixlore.dev> <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.denonavr: 0.8.1 -> 0.9.3
+Date: Fri, 03 Jul 2020 18:53:37 +0000
+Message-ID: <92208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#discussion_r449682094
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92208
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -528,6 +567,8 @@ in
->  
->      virtualisation.qemu.drives = mkMerge [
->        (mkIf cfg.useBootLoader [
-> +        # The order of this list determines the device names, see
+###### Motivation for this change
 
-I fixed this brittle order-determining-device-names thing as part of #72354.  Sorry that I didn't aggressively enough pursue reviewers to get that merged to make this change easier.  I've split out the cleanup and refactor parts into the separate PR #92205 that can hopefully be reviewed and merged faster.
+Update to latest stable, in attempt to fix `denonavr` integration in home-assistant `0.112.x`.
 
-I think it'd be great if we could have fewer "/dev/..." strings flying around in here, and just one `diskInterface == "scsi"
-` test about device names.
+###### Things done
 
-Consider reviewing #92205?  (Rebasing this atop #92205 would be an excellent way to review #92205!)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92208
+base-commit: f7c7509ecd0a49a2a7402cebb89351166bb136d2
