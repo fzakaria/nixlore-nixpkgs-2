@@ -1,36 +1,85 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gimp: Fix plug-in interpreter paths
-Date: Fri, 03 Jul 2020 21:52:25 +0000
-Message-ID: <92228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gimp: Fix interpreter path
+Date: Fri, 03 Jul 2020 21:52:26 +0000
+Message-ID: <92228.patch.3b701aa4b6c0@nixpkgs.nixlore.dev>
+In-Reply-To: <92228@nixpkgs.nixlore.dev>
+References: <92228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92228/commits/3b701aa4b6c0f9edd1059d25cecefdd4379212fe
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/60937#issuecomment-653652093 and https://github.com/NixOS/nixpkgs/issues/87883
+GIMP uses python interpreter specified in pygimp.interp file for running Python plug-ins,
+so any Python related wrapping is useless. It will pick up and use the python from build PATH.
 
-I can confirm that the warnings are no longer shown and _Filter_ → _Enhance_ → _Heal selection_ opens the dialogue.
+Let’s use a python environment containing pygtk, which is needed by many plug-ins.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @jluttine, @rkoe, @shirona
-
+Closes: https://github.com/NixOS/nixpkgs/issues/87883
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92228
-base-commit: 109ec6fc252348e9c8603f38ec422b51511e1012
+ pkgs/applications/graphics/gimp/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 9e448fa23a43..1eee37223f1c 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -28,9 +28,10 @@
+ , ghostscript
+ , aalib
+ , shared-mime-info
+-, python2Packages
++, python2
+ , libexif
+ , gettext
++, makeWrapper
+ , xorg
+ , glib-networking
+ , libmypaint
+@@ -47,7 +48,7 @@
+ }:
+ 
+ let
+-  inherit (python2Packages) pygtk wrapPython python;
++  python = python2.withPackages (pp: [ pp.pygtk ]);
+ in stdenv.mkDerivation rec {
+   pname = "gimp";
+   version = "2.10.20";
+@@ -63,7 +64,7 @@ in stdenv.mkDerivation rec {
+     pkgconfig
+     intltool
+     gettext
+-    wrapPython
++    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -97,7 +98,6 @@ in stdenv.mkDerivation rec {
+     libwebp
+     libheif
+     python
+-    pygtk
+     libexif
+     xorg.libXpm
+     glib-networking
+@@ -116,8 +116,6 @@ in stdenv.mkDerivation rec {
+     gegl
+   ];
+ 
+-  pythonPath = [ pygtk ];
+-
+   # Check if librsvg was built with --disable-pixbuf-loader.
+   PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${librsvg}/${gdk-pixbuf.moduleDir}";
+ 
+@@ -136,9 +134,7 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   postFixup = ''
+-    wrapPythonProgramsIn $out/lib/gimp/${passthru.majorVersion}/plug-ins/
+     wrapProgram $out/bin/gimp-${lib.versions.majorMinor version} \
+-      --prefix PYTHONPATH : "$PYTHONPATH" \
+       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+   '';
+ 
