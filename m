@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Fri, 03 Jul 2020 17:14:32 +0000
-Message-ID: <91930.c653627288@nixpkgs.nixlore.dev>
-In-Reply-To: <91930@nixpkgs.nixlore.dev>
-References: <91930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.gi-webkit2: Fix build
+Date: Fri, 03 Jul 2020 18:16:16 +0000
+Message-ID: <91755.merged.1593800176@nixpkgs.nixlore.dev>
+In-Reply-To: <91755@nixpkgs.nixlore.dev>
+References: <91755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-653627288
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91755
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back when Julia tests were not so messed up, I think there was often 1 previous version.
-
-I guess with 1.3 needing overriding to no tests, it is fine to just have julia-1-lts and Julia 1.4 as julia once Julia 1.4 gets built fine with some tests.
+Merged into haskell-updates as 3c9eb1b1d2c6e061a0dba9b601b34896e3470e7d.
