@@ -1,37 +1,24 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromaprint: use latest ffmpeg
-Date: Fri, 03 Jul 2020 11:42:53 +0000
-Message-ID: <92166.patch.598f2a7075d4@nixpkgs.nixlore.dev>
-In-Reply-To: <92166@nixpkgs.nixlore.dev>
-References: <92166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpic: 2020.03.01 -> 2020.06.01
+Date: Fri, 03 Jul 2020 11:55:11 +0000
+Message-ID: <92134.r442362298@nixpkgs.nixlore.dev>
+In-Reply-To: <92134@nixpkgs.nixlore.dev>
+References: <92134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92166/commits/598f2a7075d4ce3810e23df51283ce55419085ba
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92134#pullrequestreview-442362298
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/chromaprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
-index 9da5a80f6205..4702d67a01f2 100644
---- a/pkgs/development/libraries/chromaprint/default.nix
-+++ b/pkgs/development/libraries/chromaprint/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, boost, ffmpeg_3 }:
-+{ stdenv, fetchurl, cmake, boost, ffmpeg }:
- 
- stdenv.mkDerivation rec {
-   pname = "chromaprint";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ boost ffmpeg_3 ];
-+  buildInputs = [ boost ffmpeg ];
- 
-   cmakeFlags = [ "-DBUILD_EXAMPLES=ON" "-DBUILD_TOOLS=ON" ];
- 
+Result of `nixpkgs-review pr 92134` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- dpic
+
+Checked that it works with a pic file.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
