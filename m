@@ -1,29 +1,53 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qemu-vm device name cleanup
-Date: Fri, 03 Jul 2020 18:34:56 +0000
-Message-ID: <92205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/qemu-vm: Refactor: Combine duplicate disk definitions
+Date: Fri, 03 Jul 2020 18:34:57 +0000
+Message-ID: <92205.patch.800639f287b2@nixpkgs.nixlore.dev>
+In-Reply-To: <92205@nixpkgs.nixlore.dev>
+References: <92205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205/commits/800639f287b2e51834db898c2d6a46406f9e5c39
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is just the cleanup & refactor pieces from #72354 as a separate PR so that #92122 can build atop them without waiting for #72354 to be merged.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92205
-base-commit: a9ed5b77299b1d81a9b34bbb69c900e5a14ea35f
+ nixos/modules/virtualisation/qemu-vm.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index be06d6feb11f..a9f8e327e424 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -542,25 +542,18 @@ in
+     ];
+ 
+     virtualisation.qemu.drives = mkMerge [
++      [{
++        file = "$NIX_DISK_IMAGE";
++        driveExtraOpts.cache = "writeback";
++        driveExtraOpts.werror = "report";
++      }]
+       (mkIf cfg.useBootLoader [
+-        {
+-          file = "$NIX_DISK_IMAGE";
+-          driveExtraOpts.cache = "writeback";
+-          driveExtraOpts.werror = "report";
+-        }
+         {
+           file = "$TMPDIR/disk.img";
+           driveExtraOpts.media = "disk";
+           deviceExtraOpts.bootindex = "1";
+         }
+       ])
+-      (mkIf (!cfg.useBootLoader) [
+-        {
+-          file = "$NIX_DISK_IMAGE";
+-          driveExtraOpts.cache = "writeback";
+-          driveExtraOpts.werror = "report";
+-        }
+-      ])
+       (imap0 (idx: _: {
+         file = "$(pwd)/empty${toString idx}.qcow2";
+         driveExtraOpts.werror = "report";
