@@ -1,36 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.64.3 -> 2.64.4
-Date: Fri, 03 Jul 2020 12:59:26 +0000
-Message-ID: <92175.patch.f426bc6e72d7@nixpkgs.nixlore.dev>
-In-Reply-To: <92175@nixpkgs.nixlore.dev>
-References: <92175@nixpkgs.nixlore.dev>
+Subject: gnome-subtitles: package request
+Date: Fri, 03 Jul 2020 13:05:02 +0000
+Message-ID: <92176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92175/commits/f426bc6e72d7b6f122b444f69610c4817c90ff0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92176
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Gnome Subtitles is a subtitle editor for the GNOME desktop.
+It supports the most common text-based subtitle formats, video previewing, timings synchronization and subtitle translation. 
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 47e372cf9a36..f7b0667741d3 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -48,11 +48,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.64.3";
-+  version = "2.64.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "08pbgiv5m3rica4ydvwvpq5mrxbyswx7l1jzjc2ch52xjabvr77y";
-+    sha256 = "0l6fggcgdnjif9kzy4crq7520f43bbrgzxz0c821ya3jn8jv7q7p";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+**Metadata**
+
+* homepage URL: gnomesubtitles.org
+* source URL: https://gitlab.gnome.org/GNOME/gnome-subtitles
+* license: gpl2
+* platforms: linux
+
+
+I would add some initial code to begin with:
+```
+{ stdenv, fetchFromGitLab, pkg-config, intltool, autoconf, automake, libtool, yelp-tools,
+mono, gstreamer, enchant, gtkspell3, }:
+
+let
+  version = "1.6";
+in stdenv.mkDerivation {
+  pname = "gcolor3";
+  inherit version;
+
+  src = fetchFromGitLab {
+    domain = "gitlab.gnome.org";
+    owner = "GNOME";
+    repo = "gnome-subtitles";
+    rev = "gnome-subtitles-${version}";
+    sha256 = "1crmmcx32i6ca7dlr3xhnc7vgv9jhlpwh6hxhv2fl1x1zbasf42z";
+  };
+
+  nativeBuildInputs = [ intltool pkg-config automake automake libtool yelp-tools ];
+
+  buildInputs = [ mono gstreamer enchant gtkspell3];
+
+  installPhase = ''
+    make install
+  '';
+
+  meta = with stdenv.lib; {
+    description = "Gnome Subtitles is a subtitle editor for the GNOME desktop.";
+    homepage = "http://gnomesubtitles.org/";
+    license = licenses.gpl2;
+    maintainers = with maintainers; [ dasj19 ];
+    platforms = platforms.unix;
+  };
+}
+```
+As I'll get more experienced with packaging for NixOS I'll add to the upper non-working code.... but until then this is what I have so far
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92176
