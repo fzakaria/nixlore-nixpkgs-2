@@ -1,19 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaggle: init at 1.5.6
-Date: Fri, 03 Jul 2020 13:15:56 +0000
-Message-ID: <92147.r442406048@nixpkgs.nixlore.dev>
-In-Reply-To: <92147@nixpkgs.nixlore.dev>
-References: <92147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adns: 1.5.1 -> 1.5.2
+Date: Fri, 03 Jul 2020 13:25:19 +0000
+Message-ID: <92178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92147#pullrequestreview-442406048
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92178
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Passes `nixpkgs-review` build and `--help` test. But certainly that ugly error message you mentioned is brought up unless an api key is located at `~/.kaggle/kaggle.json`.
+Security update which fixes various CVEs:
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+CVE-2017-9103
+CVE-2017-9104
+CVE-2017-9109
+CVE-2017-9105
+CVE-2017-9106
+CVE-2017-9107
+CVE-2017-9108
+
+Closes #91310
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Ubuntu)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92178
+base-commit: b81594a300cbde7e1fc500e73ce4edda3b94a2a1
