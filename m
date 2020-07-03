@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cozette: 1.5.1 -> 1.8.3
-Date: Fri, 03 Jul 2020 12:58:14 +0000
-Message-ID: <92132.merged.1593781094@nixpkgs.nixlore.dev>
-In-Reply-To: <92132@nixpkgs.nixlore.dev>
-References: <92132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 4.5.6 -> 4.6.0
+Date: Fri, 03 Jul 2020 12:59:11 +0000
+Message-ID: <92169.merged.1593781151@nixpkgs.nixlore.dev>
+In-Reply-To: <92169@nixpkgs.nixlore.dev>
+References: <92169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92169
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d16b7018b1794a31b62af7c40366db86009c6a88.
+Merged into master as 212b0d32cad3fae86651ab73e74555861ebb7212.
