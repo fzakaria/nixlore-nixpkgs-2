@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcWithPackages: fix for GHC 8.10
-Date: Fri, 03 Jul 2020 10:41:19 +0000
-Message-ID: <91999.c653481114@nixpkgs.nixlore.dev>
-In-Reply-To: <91999@nixpkgs.nixlore.dev>
-References: <91999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
+Date: Fri, 03 Jul 2020 10:48:04 +0000
+Message-ID: <92009.c653484048@nixpkgs.nixlore.dev>
+In-Reply-To: <92009@nixpkgs.nixlore.dev>
+References: <92009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91999#issuecomment-653481114
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92009#issuecomment-653484048
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll get all that sorted now. This is indeed just a cherry pick of the commit as is in master with no changes
+Tested, works fine, thank you.
