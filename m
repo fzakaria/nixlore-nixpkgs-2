@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeef: 1.8.3 -> 1.8.4
-Date: Fri, 03 Jul 2020 08:04:13 +0000
-Message-ID: <92142.patch.bc74a5aa0358@nixpkgs.nixlore.dev>
-In-Reply-To: <92142@nixpkgs.nixlore.dev>
-References: <92142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
+Date: Fri, 03 Jul 2020 08:07:16 +0000
+Message-ID: <92106.rc449440354@nixpkgs.nixlore.dev>
+In-Reply-To: <92106.patch.2a49db6a89ef@nixpkgs.nixlore.dev>
+References: <92106@nixpkgs.nixlore.dev> <92106.patch.2a49db6a89ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92142/commits/bc74a5aa0358bfe23beea188a0ad51117d9c17ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449440354
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -5,48 +5,49 @@ with lib;
+> [...]
+> +            download-dir   = makeAbsolute cfg.home super.download-dir;
+> +            incomplete-dir = makeAbsolute cfg.home super.incomplete-dir;
+> +          };
+>          default =
+>            {
+> -            download-dir = downloadDir;
+> -            incomplete-dir = incompleteDir;
+> +            download-dir = "${cfg.home}/Downloads";
 
-diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-index c88b884444ef..6b92d1263e33 100644
---- a/pkgs/applications/audio/deadbeef/default.nix
-+++ b/pkgs/applications/audio/deadbeef/default.nix
-@@ -59,13 +59,13 @@ assert remoteSupport -> curl != null;
- 
- stdenv.mkDerivation rec {
-   pname = "deadbeef";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "DeaDBeeF-Player";
-     repo = "deadbeef";
-     rev = version;
--    sha256 = "0n0q7zfl56gnadcqqp5rg7sbh1xvfcmp7cvmh2ax07037b346qig";
-+    sha256 = "161b0ll8v4cjgwwmk137hzvh0jidlkx56vjkpnr70f0x4jzv2nll";
-   };
- 
-   buildInputs = with stdenv.lib; [ jansson ]
+I personally would have preferred it to be `downloads` - lower case, but since that was the default from before I guess it'll be better to keep it that way? Not sure what would be best here...
