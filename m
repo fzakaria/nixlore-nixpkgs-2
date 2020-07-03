@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: 1.5.0 -> 1.5.1
-Date: Fri, 03 Jul 2020 05:32:03 +0000
-Message-ID: <91808.c653358735@nixpkgs.nixlore.dev>
-In-Reply-To: <91808@nixpkgs.nixlore.dev>
-References: <91808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml=5Fgettext:_0.4.1_=E2=86=92_?= =?utf-8?q?0.4.2?=
+Date: Fri, 03 Jul 2020 07:01:11 +0000
+Message-ID: <91563.merged.1593759671@nixpkgs.nixlore.dev>
+In-Reply-To: <91563@nixpkgs.nixlore.dev>
+References: <91563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91808#issuecomment-653358735
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91563
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/211
+Merged into master as b1aefc40bf838aa113d7f736389c12cfcd3e50ca.
