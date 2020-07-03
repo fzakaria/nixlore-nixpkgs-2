@@ -1,25 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emu2: init at unstable-2020-06-04
-Date: Fri, 03 Jul 2020 18:51:05 +0000
-Message-ID: <91193.rc449681966@nixpkgs.nixlore.dev>
-In-Reply-To: <91193.rc449385869@nixpkgs.nixlore.dev>
-References: <91193@nixpkgs.nixlore.dev> <91193.rc449385869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
+Date: Fri, 03 Jul 2020 18:53:23 +0000
+Message-ID: <91238.c653648947@nixpkgs.nixlore.dev>
+In-Reply-To: <91238@nixpkgs.nixlore.dev>
+References: <91238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91193#discussion_r449681966
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#issuecomment-653648947
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/emu2/default.nix b/pkgs/misc/emulators/emu2/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, lib, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "emu2";
-> +  version = "unstable-2020-06-04";
-
-Maybe they'll start doing releases if enough people ask ;).
-
-If you could squash the commits into one, I'll re-review the PR.
+I seem to not understand what this PR is achieving on my system: I'm now getting the intended warning for a `hashedPassword == "!"`... which is exactly what I expect `users.users.root.hashedPasswords` to be. Am I expected (and doomed) to ignore a warning on every rebuild until the end of times?
