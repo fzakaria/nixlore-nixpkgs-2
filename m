@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Fri, 03 Jul 2020 08:42:39 +0000
-Message-ID: <92106.r442225830@nixpkgs.nixlore.dev>
-In-Reply-To: <92106@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.coq-extensible-records: remove at 1.2.0
+Date: Fri, 03 Jul 2020 08:45:22 +0000
+Message-ID: <92139.c653430400@nixpkgs.nixlore.dev>
+In-Reply-To: <92139@nixpkgs.nixlore.dev>
+References: <92139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#pullrequestreview-442225830
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92139#issuecomment-653430400
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Do you think that there are users of this library that would be pleased to have it packaged here? If not, then let’s remove it.
