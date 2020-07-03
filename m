@@ -1,19 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcWithPackages: fix for GHC 8.10
-Date: Fri, 03 Jul 2020 01:10:36 +0000
-Message-ID: <91999.c653279847@nixpkgs.nixlore.dev>
-In-Reply-To: <91999@nixpkgs.nixlore.dev>
-References: <91999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.9.4 -> 1.9.6
+Date: Fri, 03 Jul 2020 01:28:12 +0000
+Message-ID: <92001.rc449333524@nixpkgs.nixlore.dev>
+In-Reply-To: <92001.rc449077861@nixpkgs.nixlore.dev>
+References: <92001@nixpkgs.nixlore.dev> <92001.rc449077861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91999#issuecomment-653279847
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92001#discussion_r449333524
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ocharles This is just a backport of https://github.com/NixOS/nixpkgs/commit/abc4f961b4fc36715c73a984b3948657952c16dd to 20.03, right?
+> diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+> @@ -19,6 +24,9 @@ python3Packages.buildPythonApplication rec {
+>      pytest-flake8
+>    ];
+>  
+> +  # indirect dependency ZConfig (from ZODB) does not support Python 3.8
+> +  disabled = python.passthru.pythonAtLeast "3.8";
 
-1. Could you rebase this on the `release-20.03` branch instead of `nixos-20.03`.  I know the names sound like they should be opposite, but `release-20.03` is the actual branch that things should be backported to.  The `nixos-20.03` branch just directly tracks the 20.03 channel.  It is not possible to merge PRs into it.
-
-1. When backporting changes, can you make sure to use `git cherry-pick -x`?  This makes it easier to track where cherry-picks came from for anyone looking through the history.
+to make it even simpler:
+```
+disabled = python3Packages.pythonAtLeast "3.8";
+```
