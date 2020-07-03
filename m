@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "dominikh" <dominikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Fri, 03 Jul 2020 16:35:52 +0000
-Message-ID: <91758.c653617611@nixpkgs.nixlore.dev>
-In-Reply-To: <91758@nixpkgs.nixlore.dev>
-References: <91758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmiview: 2.16.0 -> 2.17.0
+Date: Fri, 03 Jul 2020 17:05:24 +0000
+Message-ID: <92053.c653625127@nixpkgs.nixlore.dev>
+In-Reply-To: <92053@nixpkgs.nixlore.dev>
+References: <92053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#issuecomment-653617611
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92053#issuecomment-653625127
+X-GitHub-Login: dominikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with bloop 1.4.3
+PTAL
