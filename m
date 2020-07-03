@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: execute a single lego command
-Date: Fri, 03 Jul 2020 11:51:00 +0000
-Message-ID: <91042.c653510600@nixpkgs.nixlore.dev>
-In-Reply-To: <91042@nixpkgs.nixlore.dev>
-References: <91042@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: terraform-0.12.26: 1 advisory [9.8]
+Date: Fri, 03 Jul 2020 14:06:07 +0000
+Message-ID: <90986.closed.1593785167@nixpkgs.nixlore.dev>
+In-Reply-To: <90986@nixpkgs.nixlore.dev>
+References: <90986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91042#issuecomment-653510600
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90986
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test acme
+Closed.
