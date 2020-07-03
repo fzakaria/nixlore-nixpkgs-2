@@ -1,42 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydroxide: 0.2.14 -> 0.2.15
-Date: Fri, 03 Jul 2020 17:14:43 +0000
-Message-ID: <92193.patch.a277f1d54e22@nixpkgs.nixlore.dev>
-In-Reply-To: <92193@nixpkgs.nixlore.dev>
-References: <92193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-builder: 3.36.0 -> 3.36.1
+Date: Fri, 03 Jul 2020 17:15:58 +0000
+Message-ID: <92194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92193/commits/a277f1d54e22c4a4b915c45f6a9a55ca1ef20262
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92194
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/hydroxide/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
-index 4753cd464b13..318867922c4e 100644
---- a/pkgs/applications/networking/hydroxide/default.nix
-+++ b/pkgs/applications/networking/hydroxide/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hydroxide";
--  version = "0.2.14";
-+  version = "0.2.15";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0d8wjyzmw89yhrszz487f7i19rcz7xlx4w2wd4c69k5nsdrs6dys";
-+    sha256 = "0r91cq39n89hfy8sbdy5vjzqfrsfd7cdhd41gwszpayq65qhbsyp";
-   };
- 
--  vendorSha256 = "0d8yfmsl8rycbq8gjnvc657j14644lq0zmr9l88ik360szw6v6gc";
-+  vendorSha256 = "1r5qg5cx48yw1l5nil28y4a82fc7g52jmy9pckaxygppmmn539pc";
- 
-   subPackages = [ "cmd/hydroxide" ];
- 
+Update of the gnome-builder package to its latest release
+```
+==============
+Version 3.36.1
+==============
+
+ • Numerous bug fixes
+ • Updated templates including Rust
+ • Improved C++ detection and usage in clang support
+ • LSP improvements
+ • Snippets improvemnts
+ • Improve fusermount support
+ • Improve bubble drawing in editor
+ • Fix buffer management when renaming files
+ • Use :: as a trigger for completion in C++
+ • Scroll to insert location after reloading a file
+ • Improve support for project directories outside of $HOME
+ • Translation updates
+
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92194
+base-commit: 5252a22e416297bbc1ead52c78ca197cb8e47817
