@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.4.13 -> 3.4.14
-Date: Fri, 03 Jul 2020 10:57:08 +0000
-Message-ID: <91772.merged.1593773828@nixpkgs.nixlore.dev>
-In-Reply-To: <91772@nixpkgs.nixlore.dev>
-References: <91772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: split outputs to reduce closure size
+Date: Fri, 03 Jul 2020 11:36:00 +0000
+Message-ID: <91596.closed.1593776160@nixpkgs.nixlore.dev>
+In-Reply-To: <91596@nixpkgs.nixlore.dev>
+References: <91596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91772
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91596
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as e497cff1c5d51e473329a3490b2205d74f470d46.
+Closed without merging.
