@@ -1,33 +1,31 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: added ro locale.
-Date: Fri, 03 Jul 2020 16:52:15 +0000
-Message-ID: <92192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: added ro locale.
+Date: Fri, 03 Jul 2020 16:52:16 +0000
+Message-ID: <92192.patch.ddee83bcb562@nixpkgs.nixlore.dev>
+In-Reply-To: <92192@nixpkgs.nixlore.dev>
+References: <92192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92192/commits/ddee83bcb562db4257c7662a758ef04390f77eeb
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added Romanian localization for libreoffice, as it was missing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92192
-base-commit: 4855aa62fa13052fb1a3daea68971503ab07a744
+ pkgs/applications/office/libreoffice/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 66e12b221734..823f2b96b929 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -13,7 +13,7 @@
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+ , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , gnome3, glib, ncurses, epoxy, gpgme
+-, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ru" "sl" "zh-CN" ]
++, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ro" "ru" "sl" "zh-CN" ]
+ , withHelp ? true
+ , kdeIntegration ? false, mkDerivation ? null, qtbase ? null, qtx11extras ? null
+ , ki18n ? null, kconfig ? null, kcoreaddons ? null, kio ? null, kwindowsystem ? null
