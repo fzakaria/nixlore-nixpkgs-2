@@ -1,19 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sparse: fix tests
-Date: Fri, 03 Jul 2020 19:55:29 +0000
-Message-ID: <92216.c653663893@nixpkgs.nixlore.dev>
-In-Reply-To: <92216@nixpkgs.nixlore.dev>
-References: <92216@nixpkgs.nixlore.dev>
+Subject: NixOS Blender OpenCL GPU acceleration?
+Date: Fri, 03 Jul 2020 19:57:18 +0000
+Message-ID: <92219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92216#issuecomment-653663893
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92219
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/92216
-4 packages built:
-python37Packages.sparse python37Packages.tensorly python38Packages.sparse python38Packages.tensorly
-```
+**Project description**
+
+Nixpkgs includes Blender but I haven't found any instructions for enabling OpenCL GPU acceleration for use with AMD Radeon hardware. Is this supported in any way by the nixpkgs Blender package and/or NixOS?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92219
