@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.vim-monokai: init at 2020-06-17
-Date: Fri, 03 Jul 2020 23:40:48 +0000
-Message-ID: <92237.rc449720025@nixpkgs.nixlore.dev>
-In-Reply-To: <92237.patch.ae020c62b2d4@nixpkgs.nixlore.dev>
-References: <92237@nixpkgs.nixlore.dev> <92237.patch.ae020c62b2d4@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 23:41:36 +0000
+Message-ID: <92237.rc449720080@nixpkgs.nixlore.dev>
+In-Reply-To: <92237.rc449720025@nixpkgs.nixlore.dev>
+References: <92237@nixpkgs.nixlore.dev> <92237.rc449720025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92237#discussion_r449720025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92237#discussion_r449720080
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    meta.homepage = "https://github.com/mtikekar/vim-bsv/";
 > +  };
 
-this addition looks accidental
+nevermind, it just got re-ordered.... not sure why it was the way it was before
