@@ -1,15 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epiphany: 3.36.2 -> 3.36.3
-Date: Fri, 03 Jul 2020 19:49:39 +0000
-Message-ID: <92210.c653662953@nixpkgs.nixlore.dev>
-In-Reply-To: <92210@nixpkgs.nixlore.dev>
-References: <92210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iagno: 3.36.3 -> 3.36.4
+Date: Fri, 03 Jul 2020 19:52:27 +0000
+Message-ID: <92217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92210#issuecomment-653662953
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92217
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+###### Motivation for this change
+Version bump for iagno.
+```
+3.36.4 – July 4, 2020
+=============================
+
+Try to fix the symbolic icon.
+
+Translations updated:
+  French: Charles Monzat
+  Kazakh: Baurzhan Muftakhidinov
+  Ukrainian: Yuri Chornoivan
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92217
+base-commit: b9fd42db62990701a69969bcbce46eac1764796a
