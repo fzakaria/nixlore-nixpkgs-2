@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepalived: 2.0.20 -> 2.1.3
-Date: Fri, 03 Jul 2020 21:08:02 +0000
-Message-ID: <92227.patch.0f099965bb10@nixpkgs.nixlore.dev>
-In-Reply-To: <92227@nixpkgs.nixlore.dev>
-References: <92227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iagno: 3.36.3 -> 3.36.4
+Date: Fri, 03 Jul 2020 21:25:35 +0000
+Message-ID: <92217.c653680483@nixpkgs.nixlore.dev>
+In-Reply-To: <92217@nixpkgs.nixlore.dev>
+References: <92217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92227/commits/0f099965bb10e472d4393771e7f61e5b8eb976c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92217#issuecomment-653680483
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes look okay:
+https://ftp.gnome.org/pub/GNOME/sources/iagno/3.36/iagno-3.36.4.news
 
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index 076953161a33..11ebe228be88 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepalived";
--  version = "2.0.20";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "acassen";
-     repo = "keepalived";
-     rev = "v${version}";
--    sha256 = "0ijzw56hbac24dhrgjd0hjgf45072imyzq3mcgsirdl3xqjc6x12";
-+    sha256 = "1zdfvicpll7a5iw6p12pmdcg8y30mr0j5miycn0nhjp8yzi9hdc5";
-   };
- 
-   buildInputs = [
+On Fri, 3 Jul, 2020 at 13:02, ofborg[bot] <notifications@github.com>
+wrote:
+> @ofborg[bot] requested your review on: #92217 iagno: 3.36.3 -> 3.36.4.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+>
