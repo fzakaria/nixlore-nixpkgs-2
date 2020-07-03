@@ -1,40 +1,36 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: fixup awk references
-Date: Fri, 03 Jul 2020 21:56:08 +0000
-Message-ID: <92229.patch.b45a76916ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <92229@nixpkgs.nixlore.dev>
-References: <92229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] teams: 1.3.00.958 -> 1.3.00.16851
+Date: Fri, 03 Jul 2020 22:03:41 +0000
+Message-ID: <92230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92229/commits/b45a76916ee72ce78484f95d0d54069870043655
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92230
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 7cd31f14abdb..3faa7f996575 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -7,6 +7,7 @@
- , gnused
- , gnugrep
- , groff
-+, gawk
- , man-db
- , getent
- , libiconv
-@@ -165,6 +166,9 @@ let
-           -i $out/share/fish/functions/{__fish_config_interactive.fish,fish_config.fish,fish_update_completions.fish}
-       sed -i "s|/usr/local/sbin /sbin /usr/sbin||"         \
-              $out/share/fish/completions/{sudo.fish,doas.fish}
-+      sed -e "s| awk | ${gawk}/bin/awk |"                  \
-+          -i $out/share/fish/functions/{__fish_print_packages.fish,__fish_print_addresses.fish,__fish_describe_command.fish,__fish_complete_man.fish,__fish_complete_convert_options.fish} \
-+             $out/share/fish/completions/{cwebp,adb,ezjail-admin,grunt,helm,heroku,lsusb,make,p4,psql,rmmod,vim-addons}.fish
- 
-       cat > $out/share/fish/functions/__fish_anypython.fish <<EOF
-       function __fish_anypython
+- because of electron and since it depends on external services, we should backport applications
+  such as teams
+
+cc @devhell @liff
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92230
+base-commit: f761c14fd2f198f64cc5483ebf9f83222f9214aa
