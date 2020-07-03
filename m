@@ -1,32 +1,36 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.zstandard: 0.13.0 -> 0.14.0
-Date: Fri, 03 Jul 2020 18:36:45 +0000
-Message-ID: <92206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.zstandard: 0.13.0 -> 0.14.0
+Date: Fri, 03 Jul 2020 18:36:46 +0000
+Message-ID: <92206.patch.8b8875cf0a55@nixpkgs.nixlore.dev>
+In-Reply-To: <92206@nixpkgs.nixlore.dev>
+References: <92206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92206/commits/8b8875cf0a55e107b5749ce6ddb22151972dcbe3
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version 0.14.0 includes a new version of the zstd library that features a faster decompression implementation.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92206
-base-commit: 6ab9c60bbe4063649729a07d9fbf38ea6f08e9a2
+ pkgs/development/python-modules/zstandard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zstandard/default.nix b/pkgs/development/python-modules/zstandard/default.nix
+index 760593904be3..a0c7ccd438d4 100755
+--- a/pkgs/development/python-modules/zstandard/default.nix
++++ b/pkgs/development/python-modules/zstandard/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "zstandard";
+-  version = "0.13.0";
++  version = "0.14.0";
+   
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e5cbd8b751bd498f275b0582f449f92f14e64f4e03b5bf51c571240d40d43561";
++    sha256 = "0lkn7n3bfp7zip6hkqwkqwc8pxmhhs4rr699k77h51rfln6kjllh";
+   };
+   
+   propagatedBuildInputs = [ cffi ];
