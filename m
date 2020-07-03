@@ -1,17 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages: don't recurseIntoAttrs
-Date: Fri, 03 Jul 2020 23:14:18 +0000
-Message-ID: <92099.c653693676@nixpkgs.nixlore.dev>
-In-Reply-To: <92099@nixpkgs.nixlore.dev>
-References: <92099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu-vm device name cleanup
+Date: Fri, 03 Jul 2020 23:17:33 +0000
+Message-ID: <92205.rc449718160@nixpkgs.nixlore.dev>
+In-Reply-To: <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
+References: <92205@nixpkgs.nixlore.dev> <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92099#issuecomment-653693676
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205#discussion_r449718160
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For applications which use python2, some of the package set will still be built. The major changes is that not all of the python2 packages will be built. 
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -74,6 +80,20 @@ let
+>  
+>    drivesCmdLine = drives: concatStringsSep " " (imap1 driveCmdline drives);
+>  
+> +  driveDeviceName = idx:
 
-I'm not a fan of spending much time to extend python2's usage, which is why I opened this PR :). So I don't see python2 packages when doing `nixpkgs-review`. But I will still see top-level attributes still.
+Add docs:
+
+```suggestion
+  # Creates a device name from a 0-based a numerical index, e.g.
+  # * `driveDeviceName 0` -> `/dev/vda`
+  # * `driveDeviceName 1` -> `/dev/vdb`
+  driveDeviceName = idx:
+```
