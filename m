@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epiphany: 3.36.2 -> 3.36.3
-Date: Fri, 03 Jul 2020 06:26:34 +0000
-Message-ID: <92137.patch.b184040712f6@nixpkgs.nixlore.dev>
-In-Reply-To: <92137@nixpkgs.nixlore.dev>
-References: <92137@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: php-7.2.31: 1 advisory [7.5]
+Date: Fri, 03 Jul 2020 06:27:43 +0000
+Message-ID: <92065.c653376254@nixpkgs.nixlore.dev>
+In-Reply-To: <92065@nixpkgs.nixlore.dev>
+References: <92065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92137/commits/b184040712f6ab1e3592389656c91994855772bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92065#issuecomment-653376254
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-index 5cffe4187ca6..77d00cafe96a 100644
---- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "3.36.2";
-+  version = "3.36.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/epiphany/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0ppvzfv98031y884cgy5agr90a0q3m37x2kybsd804g21ym7drn2";
-+    sha256 = "0vz1j6yrjv0nmf5lk8prkkm10fbcmd35khy9zsd7d4a86wk5c6v2";
-   };
- 
-   # Tests need an X display
+Duplicate of #92039
