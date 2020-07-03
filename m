@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qv2ray: Init at 2.6.3
-Date: Fri, 03 Jul 2020 15:41:28 +0000
-Message-ID: <89322.c653601554@nixpkgs.nixlore.dev>
-In-Reply-To: <89322@nixpkgs.nixlore.dev>
-References: <89322@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 19:35:39 +0000
+Message-ID: <89322.rc449689647@nixpkgs.nixlore.dev>
+In-Reply-To: <89322.rc433448514@nixpkgs.nixlore.dev>
+References: <89322@nixpkgs.nixlore.dev> <89322.rc433448514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322#issuecomment-653601554
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322#discussion_r449689647
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/qv2ray/default.nix b/pkgs/applications/networking/qv2ray/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    qmake
+> +    qttools
+> +    wrapQtAppsHook
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An GUI frontend to v2ray";
+> +    homepage = https://qv2ray.github.io/en/;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/213
+this is still relevant
