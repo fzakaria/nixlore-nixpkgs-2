@@ -1,36 +1,37 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awkward1: 0.2.23 -> 0.2.24
-Date: Fri, 03 Jul 2020 02:44:13 +0000
-Message-ID: <92123.patch.3d10e1a9c9ac@nixpkgs.nixlore.dev>
-In-Reply-To: <92123@nixpkgs.nixlore.dev>
-References: <92123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/g810-led: init
+Date: Fri, 03 Jul 2020 02:44:27 +0000
+Message-ID: <92124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92123/commits/3d10e1a9c9aca437f7ce498fd4405abdcd755d68
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92124
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add g810-led module. This module allows for setting a custom color profile via nixos configuration.
 
-diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
-index e3549e0a4a85..3b53dd0eeb7b 100644
---- a/pkgs/development/python-modules/awkward1/default.nix
-+++ b/pkgs/development/python-modules/awkward1/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "awkward1";
--  version = "0.2.23";
-+  version = "0.2.24";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d7458b499959af66e0a640e29e6b676a39cc9614cd504e5a2e8f8d0c7f546597";
-+    sha256 = "d2f4c9e3153ba18e3ef867c4804e3f17aefd0cc32b5174b38718d06ada4503e9";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+g810-led is an LED controller for Logitech keyboards and can be used to set custom colors for any keys and also supports multiple animated effects.
+
+###### Things done
+Built and tested with Logitech G910.
+
+Depends on #92119
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92124
+base-commit: 2807aa9672e7182a3a60f6dd41c77b6e6c775368
