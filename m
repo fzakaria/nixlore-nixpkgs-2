@@ -1,39 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vokoscreen: use latest ffmpeg
-Date: Fri, 03 Jul 2020 11:34:28 +0000
-Message-ID: <92163.patch.4b9dca0f4598@nixpkgs.nixlore.dev>
-In-Reply-To: <92163@nixpkgs.nixlore.dev>
-References: <92163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.zconfig: fix build
+Date: Fri, 03 Jul 2020 11:34:32 +0000
+Message-ID: <92164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92163/commits/4b9dca0f4598eb27eeba363c3af6a73d60a00ea9
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92164
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vokoscreen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/vokoscreen/default.nix b/pkgs/applications/video/vokoscreen/default.nix
-index 0cd3c814b173..94d0de20ccf7 100644
---- a/pkgs/applications/video/vokoscreen/default.nix
-+++ b/pkgs/applications/video/vokoscreen/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, mkDerivation
- , pkgconfig, qtbase, qttools, qmake, qtmultimedia, qtx11extras, alsaLib, libv4l, libXrandr
--, ffmpeg_3
-+, ffmpeg
- }:
- 
- mkDerivation rec {
-@@ -35,7 +35,7 @@ mkDerivation rec {
-   '';
- 
-   postConfigure = ''
--    substituteInPlace settings/QvkSettings.cpp --subst-var-by ffmpeg ${ffmpeg_3}
-+    substituteInPlace settings/QvkSettings.cpp --subst-var-by ffmpeg ${ffmpeg}
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+
+  vulnix doesn't build, but that seems separate.
+
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92164
+base-commit: 1085c056376041af71e8f1cf72c1ed4a4db01dc6
