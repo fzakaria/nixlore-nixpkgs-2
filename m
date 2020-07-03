@@ -1,43 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 5.6.4 -> 6.5.1
-Date: Fri, 03 Jul 2020 15:40:50 +0000
-Message-ID: <92103.rc449638952@nixpkgs.nixlore.dev>
-In-Reply-To: <92103.patch.c1a3a55fe6ef@nixpkgs.nixlore.dev>
-References: <92103@nixpkgs.nixlore.dev> <92103.patch.c1a3a55fe6ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hepmc3: 3.2.0 -> 3.2.2
+Date: Fri, 03 Jul 2020 15:46:55 +0000
+Message-ID: <92078.c653603381@nixpkgs.nixlore.dev>
+In-Reply-To: <92078@nixpkgs.nixlore.dev>
+References: <92078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92103#discussion_r449638952
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078#issuecomment-653603381
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -51,7 +51,17 @@ rec {
-> [...]
-> +  gradle_latest = gradle_6_5;
-> +
-> +  gradle_6_5 = gradleGen rec {
-> +    name = "gradle-6.5.1";
-> +    nativeVersion = "0.22";
-> +
-> +    src = fetchurl {
-> +      url = "http://services.gradle.org/distributions/${name}-bin.zip";
+>  I would really like some clarification on what is our stance on interpreter propagation before starting changing things back and forth.
 
-```suggestion
-      url = "https://services.gradle.org/distributions/${name}-bin.zip";
-```
+You can never expect `nix-shell -p python37Packages.numpy` to work because Python packages don't necessarily propagate the interpreter. In a build it means explicitly adding `python37` to `buildInputs`or, in case of `nix-shell`, adding the corresponding `-p python37`. Having said that, that's still an unsupported way of working.
 
-I get a 403 for that URL as well, but if I change this to use HTTPS it works:
+About the propagation one can say it's bad either way. If we propagate, packages may get `numpy` when they don't want it (hence we should avoid propagation altogether), however, if we don't, we break Python packages that depend on this package requiring `numpy`. Clearly, this issue should be fixed in a proper way and it's on the todo list (the `passthru` idea with a custom propagation logic).
 
-```
-❯ nix-prefetch-url http://services.gradle.org/distributions/gradle-6.5.1-bin.zip 
-[0.0 MiB DL]
-error: unable to download 'http://services.gradle.org/distributions/gradle-6.5.1-bin.zip': HTTP error 403
-❯ nix-prefetch-url https://services.gradle.org/distributions/gradle-6.5.1-bin.zip
-[97.6 MiB DL]
-path is '/nix/store/fk10bkypfhjnsgsc2b2lyxxpnqpghs31-gradle-6.5.1-bin.zip'
-0jmmipjh4fbsn92zpifa5cqg5ws2a4ha0s4jzqhrg4zs542x79sh
-```
+> If I had the following shell.nix:
+> ....
+> I would expect to have python37 as my python interpreter, and for root to not bleed into my environment.
 
-```
+That is something you cannot expect because `nix-shell` and `mkShell` run setup hooks, it's a tool for reproducing a build environment after all. I don't think we should be optimizing for that type of use, despite it being very common.
+
+Now I don't know how these tools use `numpy`, but from what I understood I think it makes sense to ensure they both get build with the same interpreter version. But not propagating `numpy` is something I have a mixed opinion on.
