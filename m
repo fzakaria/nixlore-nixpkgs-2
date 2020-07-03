@@ -1,15 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: kitty-0.18.1: 1 advisory [9.8]
-Date: Fri, 03 Jul 2020 08:39:18 +0000
-Message-ID: <92038.c653427709@nixpkgs.nixlore.dev>
-In-Reply-To: <92038@nixpkgs.nixlore.dev>
-References: <92038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper: init at 2.0.1
+Date: Fri, 03 Jul 2020 08:49:44 +0000
+Message-ID: <91647.rc449461406@nixpkgs.nixlore.dev>
+In-Reply-To: <91647.patch.313959727797@nixpkgs.nixlore.dev>
+References: <91647@nixpkgs.nixlore.dev> <91647.patch.313959727797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92038#issuecomment-653427709
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91647#discussion_r449461406
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Yeah, working on it. I've been collecting data in https://github.com/flyingcircusio/vulnix/issues/62. I think now I'm seeing the patterns clearly enough to be able to come up with some easy to use code.
+> diff --git a/pkgs/applications/science/biology/whisper/default.nix b/pkgs/applications/science/biology/whisper/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = with stdenv.lib; {
+> +    description = "Short read sequence mapper";
+> +    license = licenses.gpl3;
+> +    homepage = "https://github.com/refresh-bio/whisper";
+> +    maintainers = with maintainers; [ jbedo ];
+> +    platforms = platforms.linux;
+> +  };
+> +
+
+Excess newline.
