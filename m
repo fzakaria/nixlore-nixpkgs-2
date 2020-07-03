@@ -1,32 +1,36 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unifiStable: 5.13.29 -> 5.13.32
-Date: Fri, 03 Jul 2020 20:34:47 +0000
-Message-ID: <92225.patch.2a9765e26522@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/unifi: restart service on package update
+Date: Fri, 03 Jul 2020 20:34:48 +0000
+Message-ID: <92225.patch.3e7d650bcca2@nixpkgs.nixlore.dev>
 In-Reply-To: <92225@nixpkgs.nixlore.dev>
 References: <92225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92225/commits/2a9765e26522900f5c2e0a97a93d7284b9a38c52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92225/commits/3e7d650bcca2fb18cc05468878cbccfb06096f7b
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently the service doesn't detect if on of the packages is updated
+and doesn't restart.
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index a6e055dd0630..29975ef5ba87 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -49,7 +49,7 @@ in {
-   };
+By manually adding a trigger we make sure the service restarts if any of
+the involved packages update.
+---
+ nixos/modules/services/networking/unifi.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 4bdfa8143dce..62bcf7a14972 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -162,6 +162,8 @@ in
+       unitConfig.RequiresMountsFor = stateDir;
+       # This a HACK to fix missing dependencies of dynamic libs extracted from jars
+       environment.LD_LIBRARY_PATH = with pkgs.stdenv; "${cc.cc.lib}/lib";
++      # Make sure package upgrades trigger a service restart
++      restartTriggers = [ cfg.unifiPackage cfg.mongodbPackage ];
  
-   unifiStable = generic {
--    version = "5.13.29";
--    sha256 = "0j1spid9q41l57gyphg8smn92iy52z4x4wy236a2a15p731gllh8";
-+    version = "5.13.32";
-+    sha256 = "0r1lz73hn4pl5jygmmfngr8sr0iybirsqlkcdkq31a36vcr567i8";
-   };
- }
+       serviceConfig = {
+         Type = "simple";
