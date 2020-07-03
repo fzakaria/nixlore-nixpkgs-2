@@ -1,32 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sparse: fix tests
-Date: Fri, 03 Jul 2020 19:45:41 +0000
-Message-ID: <92216.c653662270@nixpkgs.nixlore.dev>
-In-Reply-To: <92216@nixpkgs.nixlore.dev>
-References: <92216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epiphany: 3.36.2 -> 3.36.3
+Date: Fri, 03 Jul 2020 19:49:22 +0000
+Message-ID: <92210.c653662912@nixpkgs.nixlore.dev>
+In-Reply-To: <92210@nixpkgs.nixlore.dev>
+References: <92210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92216#issuecomment-653662270
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92210#issuecomment-653662912
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-______________ ERROR collecting sparse/tests/test_dask_interop.py ______________
-sparse/tests/test_dask_interop.py:1: in <module>
-    from dask.base import tokenize
-E   ModuleNotFoundError: No module named 'dask'
-______________ ERROR collecting sparse/tests/test_dask_interop.py ______________
-ImportError while importing test module '/build/sparse-0.10.0/sparse/tests/test_dask_interop.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-sparse/tests/test_dask_interop.py:1: in <module>
-    from dask.base import tokenize
-E   ModuleNotFoundError: No module named 'dask'
-=========================== short test summary info ============================
-ERROR sparse/tests/test_dask_interop.py - ModuleNotFoundError: No module name...
-ERROR sparse/tests/test_dask_interop.py
-!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
-============================== 2 errors in 11.42s ==============================
-```
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/epiphany/3.36/epiphany-3.36.3.news) look okay:
+
+> 3.36.3 - July 2, 2020
+> =====================
+> 
+>  * Fix insecure form focused warning ([#1186](https://gitlab.gnome.org/GNOME/epiphany/issues/1186))
+>  * Fix serif font setting not working properly ([#1231](https://gitlab.gnome.org/GNOME/epiphany/issues/1231))
+>  * Disable set image as wallpaper under flatpak ([!679](https://gitlab.gnome.org/GNOME/epiphany/merge_requests/679), Vanadiae)
