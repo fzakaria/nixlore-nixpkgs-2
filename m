@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpic: 2020.03.01 -> 2020.06.01
-Date: Fri, 03 Jul 2020 05:40:52 +0000
-Message-ID: <92134.patch.5ace185aa21f@nixpkgs.nixlore.dev>
-In-Reply-To: <92134@nixpkgs.nixlore.dev>
-References: <92134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
+Date: Fri, 03 Jul 2020 05:57:51 +0000
+Message-ID: <92122.r442162705@nixpkgs.nixlore.dev>
+In-Reply-To: <92122@nixpkgs.nixlore.dev>
+References: <92122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92134/commits/5ace185aa21f0340be9624629856a06587221571
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#pullrequestreview-442162705
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/dpic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/graphics/dpic/default.nix b/pkgs/tools/graphics/dpic/default.nix
-index 0621d885694d..0bcac70e4b7f 100644
---- a/pkgs/tools/graphics/dpic/default.nix
-+++ b/pkgs/tools/graphics/dpic/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpic";
--  version = "2020.03.01";
-+  version = "2020.06.01";
- 
-   src = fetchurl {
-     url = "https://ece.uwaterloo.ca/~aplevich/dpic/${pname}-${version}.tar.gz";
--    sha256 = "1wa1b8m98wdyryf0czn5g3g50znrjcdhsrzpqp6zgwr5w4a086mj";
-+    sha256 = "1gbkpbjwjaaifxff8amm9b47dynq4l4698snjdgnn4flndw62q88";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
+LGTM but I very rarely use this -- someone else might have a more educated opinion :smile:
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
