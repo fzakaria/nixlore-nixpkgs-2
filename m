@@ -1,25 +1,15 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sile: 0.10.4 -> 0.10.9
-Date: Fri, 03 Jul 2020 10:56:35 +0000
-Message-ID: <92152.rc449521760@nixpkgs.nixlore.dev>
-In-Reply-To: <92152.rc449515623@nixpkgs.nixlore.dev>
-References: <92152@nixpkgs.nixlore.dev> <92152.rc449515623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.14.1 -> 1.14.2
+Date: Fri, 03 Jul 2020 10:58:25 +0000
+Message-ID: <92158.merged.1593773905@nixpkgs.nixlore.dev>
+In-Reply-To: <92158@nixpkgs.nixlore.dev>
+References: <92158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92152#discussion_r449521760
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92158
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-> @@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
->      ];
->    };
->  
-> -  # TODO: needs to tweak Makefile-fonts to avoid download fonts
-> -  doCheck = false; /*stdenv.targetPlatform == stdenv.hostPlatform
-> +  /*
-> +  stdenv.targetPlatform == stdenv.hostPlatform
-
-I assumed this was only being set at all because the default was true. I'll correct that.
+Merged into master as ed7d6f2057d2bc1cfe57d58a5ee060282e57a8f3.
