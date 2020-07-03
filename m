@@ -1,10 +1,12 @@
-From: "AshyIsMe" <AshyIsMe@users.noreply.github.com>
+From: "Aaron Ash" <aaron.ash@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paraview: Fix dataset filtering
-Date: Fri, 03 Jul 2020 00:46:00 +0000
-Message-ID: <92113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paraview: Fix dataset filtering
+Date: Fri, 03 Jul 2020 00:46:01 +0000
+Message-ID: <92113.patch.25865306f08f@nixpkgs.nixlore.dev>
+In-Reply-To: <92113@nixpkgs.nixlore.dev>
+References: <92113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92113/commits/25865306f08f3d87e390c41065cf7db2f19323e0
 X-GitHub-Login: AshyIsMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,30 @@ Content-Transfer-Encoding: 8bit
 Paraview requires python and numpy to be available at runtime not just
 build time.  Filtering a csv dataset uses numpy and throws an error
 without python and numpy being available in the propagatedBuildInputs.
-
-###### Motivation for this change
-
-Paraview requires python and numpy to be available at runtime not just
-build time.  Filtering a csv dataset uses numpy and throws an error
-without python and numpy being available in the propagatedBuildInputs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92113
-base-commit: a2cdd1464b72082c45277c9d9f502c684668f510
+ pkgs/applications/graphics/paraview/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
+index b201f9dbf0da..d0c8d1c9ee94 100644
+--- a/pkgs/applications/graphics/paraview/default.nix
++++ b/pkgs/applications/graphics/paraview/default.nix
+@@ -66,7 +66,6 @@ mkDerivation rec {
+     libGLU libGL
+     libXt
+     openmpi
+-    (python3.withPackages (ps: with ps; [ numpy matplotlib mpi4py ]))
+     tbb
+     boost
+     ffmpeg
+@@ -78,6 +77,10 @@ mkDerivation rec {
+     qtsvg
+   ];
+ 
++  propagatedBuildInputs = [
++    (python3.withPackages (ps: with ps; [ numpy matplotlib mpi4py ]))
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = "https://www.paraview.org/";
+     description = "3D Data analysis and visualization application";
