@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss: 3.52.1 -> 3.54
-Date: Fri, 03 Jul 2020 09:57:42 +0000
-Message-ID: <91746.c653462049@nixpkgs.nixlore.dev>
-In-Reply-To: <91746@nixpkgs.nixlore.dev>
-References: <91746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.5.3 -> 3.5.4
+Date: Fri, 03 Jul 2020 10:15:50 +0000
+Message-ID: <91768.merged.1593771350@nixpkgs.nixlore.dev>
+In-Reply-To: <91768@nixpkgs.nixlore.dev>
+References: <91768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91746#issuecomment-653462049
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91768
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I just tried building these atop current staging-next (x86_64 NixOS).  Firefox 77 and 78 (#92043) both started up and showed some pages OK.
+Merged into master as 2b54a7ed515fda320421ee98cd8129edd06a1072.
