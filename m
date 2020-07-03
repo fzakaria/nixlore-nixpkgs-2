@@ -1,26 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulnix: 1.9.4 -> 1.9.6
-Date: Fri, 03 Jul 2020 01:28:12 +0000
-Message-ID: <92001.rc449333524@nixpkgs.nixlore.dev>
-In-Reply-To: <92001.rc449077861@nixpkgs.nixlore.dev>
-References: <92001@nixpkgs.nixlore.dev> <92001.rc449077861@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2020 01:35:21 +0000
+Message-ID: <92001.rc449334986@nixpkgs.nixlore.dev>
+In-Reply-To: <92001.patch.9c81792dbe31@nixpkgs.nixlore.dev>
+References: <92001@nixpkgs.nixlore.dev> <92001.patch.9c81792dbe31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92001#discussion_r449333524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92001#discussion_r449334986
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
-> @@ -19,6 +24,9 @@ python3Packages.buildPythonApplication rec {
->      pytest-flake8
->    ];
->  
-> +  # indirect dependency ZConfig (from ZODB) does not support Python 3.8
-> +  disabled = python.passthru.pythonAtLeast "3.8";
+> @@ -1,12 +1,17 @@
+> -{ stdenv, python3Packages, nix, ronn }:
+> +{ stdenv
+> +, python
 
-to make it even simpler:
-```
-disabled = python3Packages.pythonAtLeast "3.8";
+not needed, not to mention it would bring in python2
+```suggestion
 ```
