@@ -1,32 +1,15 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] PortfolioPerformance: 0.46.3 -> 0.46.6
-Date: Fri, 03 Jul 2020 12:12:40 +0000
-Message-ID: <92173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entr: 4.5 -> 4.6
+Date: Fri, 03 Jul 2020 12:17:13 +0000
+Message-ID: <92136.merged.1593778633@nixpkgs.nixlore.dev>
+In-Reply-To: <92136@nixpkgs.nixlore.dev>
+References: <92136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92173
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92136
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change 
-Update of portfolio performance to 0.46.6
-
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/92173
-base-commit: 17e92908ec60134290b6c8cbe230a67c6e31db33
+Merged into master as 6e1393654240cca71efe1c7712c870aad1ab0792.
