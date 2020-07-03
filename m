@@ -1,83 +1,27 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.32.2 -> 3.32.3
-Date: Fri, 03 Jul 2020 10:33:33 +0000
-Message-ID: <92160.patch.a7ce72418ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <92160@nixpkgs.nixlore.dev>
-References: <92160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sile: 0.10.4 -> 0.10.9
+Date: Fri, 03 Jul 2020 10:42:08 +0000
+Message-ID: <92152.rc449515623@nixpkgs.nixlore.dev>
+In-Reply-To: <92152.patch.ae9f5534bccd@nixpkgs.nixlore.dev>
+References: <92152@nixpkgs.nixlore.dev> <92152.patch.ae9f5534bccd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92160/commits/a7ce72418ba1083ee06d7c9ba56bac518fb8f036
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92152#discussion_r449515623
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -39,8 +39,8 @@ stdenv.mkDerivation rec {
+>      ];
+>    };
+>  
+> -  # TODO: needs to tweak Makefile-fonts to avoid download fonts
+> -  doCheck = false; /*stdenv.targetPlatform == stdenv.hostPlatform
+> +  /*
+> +  stdenv.targetPlatform == stdenv.hostPlatform
 
-CVE-2019-19242
-CVE-2019-19244
-CVE-2019-19317
-CVE-2019-19603
-CVE-2019-19645
-CVE-2019-19646
-CVE-2019-19880
-CVE-2019-19923
-CVE-2019-19924
-CVE-2019-19925
-CVE-2019-19926
-CVE-2019-19959
-CVE-2019-20218
-CVE-2020-9327
-CVE-2020-11655
-CVE-2020-11656
-CVE-2020-13434
-CVE-2020-13435
-CVE-2020-13630
-CVE-2020-13631
-CVE-2020-13632
-CVE-2020-13871
-CVE-2020-15358
+This change is surprising. The comment was a previous value of the `doCheck` attribute. Now it becomes very mysterious.
 
-Re #92072, #90989, #88403, #88401, #88400, #77944, #92063, #90990
----
- pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
- pkgs/development/libraries/sqlite/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-index 1190ba8a3673..56eef21ac148 100644
---- a/pkgs/development/libraries/sqlite/analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/analyzer.nix
-@@ -6,11 +6,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite-analyzer";
--  version = "3.32.2";
-+  version = "3.32.3";
- 
-   src = assert version == sqlite.version; fetchurl {
-     url = "https://sqlite.org/2020/sqlite-src-${archiveVersion version}.zip";
--    sha256 = "1jqhs896cvp9l399mjpbv1x2qbfvq875l1vrgnl3zc4ffdjxs9z0";
-+    sha256 = "1fgmslzf013ry3a7g2vms7zyg24gs53gfj308r6ki4inbn3g04lk";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 1255985b6b26..ba938ebedafa 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite";
--  version = "3.32.2";
-+  version = "3.32.3";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "1130bcd70s2vlsq0d638pb5qrw9kwqvjswnp2dfypghx9hjz3gid";
-+    sha256 = "0rlbaq177gcgk5dswd3akbhv2nvvzljrbhgy18hklbhw7h90f5d3";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+If you want to enable the check, you should state `doCheck = true;` and maybe fix the `checkTarget` value (and add `poppler` to the `checkInputs`).
