@@ -1,19 +1,52 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 3.7.0 -> 3.8.0
-Date: Fri, 03 Jul 2020 23:19:32 +0000
-Message-ID: <92233.r442573371@nixpkgs.nixlore.dev>
-In-Reply-To: <92233@nixpkgs.nixlore.dev>
-References: <92233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu-vm device name cleanup
+Date: Fri, 03 Jul 2020 23:21:29 +0000
+Message-ID: <92205.rc449718476@nixpkgs.nixlore.dev>
+In-Reply-To: <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
+References: <92205@nixpkgs.nixlore.dev> <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92233#pullrequestreview-442573371
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205#discussion_r449718476
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -74,6 +80,20 @@ let
+> [...]
+> +      "/dev/sd${letter}"
+> +    else
+> +      "/dev/vd${letter}";
+> +
+> +  lookupDriveDeviceName = driveName: driveList:
+> +    (findSingle (drive: drive.name == driveName)
+> +    (throw "Drive ${driveName} not found")
+> +    (throw "Multilple drives named ${driveName}") driveList).device;
 
-Hm, the hook on the run command is interesting, not sure if it will help us though. Changelog looks fine otherwise. I'll rebase and test in #91121
+Please reformat so that it's clearer what the arguments are, e.g.
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+```suggestion
+  lookupDriveDeviceName = driveName: driveList: (
+    findSingle
+      (drive: drive.name == driveName)
+      (throw "Drive ${driveName} not found")
+      (throw "Multilple drives named ${driveName}")
+      driveList
+    ).device;
+```
+
+or
+
+```suggestion
+  lookupDriveDeviceName = driveName: driveList:
+    let 
+      drive = 
+        findSingle
+          (drive: drive.name == driveName)
+          (throw "Drive ${driveName} not found")
+          (throw "Multilple drives named ${driveName}")
+          driveList;
+    in
+      drive.device;
+```
