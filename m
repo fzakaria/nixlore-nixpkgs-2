@@ -1,15 +1,15 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
-Date: Fri, 03 Jul 2020 23:22:09 +0000
-Message-ID: <91084.c653694488@nixpkgs.nixlore.dev>
-In-Reply-To: <91084@nixpkgs.nixlore.dev>
-References: <91084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/users-groups: do not check validity of special hashes
+Date: Fri, 03 Jul 2020 23:51:05 +0000
+Message-ID: <91238.c653697208@nixpkgs.nixlore.dev>
+In-Reply-To: <91238@nixpkgs.nixlore.dev>
+References: <91238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-653694488
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91238#issuecomment-653697208
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu Sorry about that, I think I know the reason; it looks like the code currently assumes all the top level store paths are directories, which is obviously not always the case. I'll fix it this weekend.
+Confirming that commit 470ce4784e825663dd3357c4e8de07b8012e354f triggers a spurious warning, e.g. for `users.extraUsers.root.password = "";` or `users.extraUsers.root.password = "a";` (i came here via bisection of it).
