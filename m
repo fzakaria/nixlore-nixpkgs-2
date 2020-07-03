@@ -1,38 +1,27 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-calendar: 3.36.1 -> 3.36.2
-Date: Fri, 03 Jul 2020 18:46:12 +0000
-Message-ID: <92207.patch.ee3db59deaad@nixpkgs.nixlore.dev>
-In-Reply-To: <92207@nixpkgs.nixlore.dev>
-References: <92207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
+Date: Fri, 03 Jul 2020 18:51:52 +0000
+Message-ID: <92122.rc449682094@nixpkgs.nixlore.dev>
+In-Reply-To: <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
+References: <92122@nixpkgs.nixlore.dev> <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92207/commits/ee3db59deaad8a3929e27fbf37d4e794c57e9d40
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#discussion_r449682094
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -528,6 +567,8 @@ in
+>  
+>      virtualisation.qemu.drives = mkMerge [
+>        (mkIf cfg.useBootLoader [
+> +        # The order of this list determines the device names, see
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-index 88284c540e3b..988cb1ed2a33 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-@@ -4,13 +4,13 @@
- 
- let
-   pname = "gnome-calendar";
--  version = "3.36.1";
-+  version = "3.36.2";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0ql3f509bj17riqs0jfpp434s97dzjgkjcd978i4m4y80nq2131v";
-+    sha256 = "07sc1kn65dzxsxpv0vl5dj1a5awljjsfl9jldrg0hnjmq12m7c6h";
-   };
- 
-   passthru = {
+I fixed this brittle order-determining-device-names thing as part of #72354.  Sorry that I didn't aggressively enough pursue reviewers to get that merged to make this change easier.  I've split out the cleanup and refactor parts into the separate PR #92205 that can hopefully be reviewed and merged faster.
+
+I think it'd be great if we could have fewer "/dev/..." strings flying around in here, and just one `diskInterface == "scsi"
+` test about device names.
+
+Consider reviewing #92205?  (Rebasing this atop #92205 would be an excellent way to review #92205!)
