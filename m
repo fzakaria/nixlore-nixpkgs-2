@@ -1,36 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] teams: 1.3.00.958 -> 1.3.00.16851
-Date: Fri, 03 Jul 2020 22:03:41 +0000
-Message-ID: <92230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams: 1.3.00.958 -> 1.3.00.5153
+Date: Fri, 03 Jul 2020 22:03:42 +0000
+Message-ID: <92230.patch.5f739b6131e7@nixpkgs.nixlore.dev>
+In-Reply-To: <92230@nixpkgs.nixlore.dev>
+References: <92230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92230/commits/5f739b6131e7312c16f7519972adbd4d03d8716e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- because of electron and since it depends on external services, we should backport applications
-  such as teams
-
-cc @devhell @liff
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 898a3bf0063323d7ce682cd8cae6a74f5adec36d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92230
-base-commit: f761c14fd2f198f64cc5483ebf9f83222f9214aa
+ .../networking/instant-messengers/teams/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index 0382af14d42e..6b5acd8344a8 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+-  version = "1.3.00.958";
++  version = "1.3.00.5153";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
+-    sha256 = "015awxgbwk4j973jnxj7q3i8csx7wnwpwp5g4jlmn7z8fxwy83d5";
++    sha256 = "13c7fmij0gcg6mrjjj2mhs21q7fzdssscwhihzyrmbmj64cd0a69";
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
