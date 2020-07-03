@@ -1,38 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evince: 3.36.5 -> 3.36.6
-Date: Fri, 03 Jul 2020 08:39:58 +0000
-Message-ID: <92145.patch.5d356886bbc0@nixpkgs.nixlore.dev>
-In-Reply-To: <92145@nixpkgs.nixlore.dev>
-References: <92145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
+Date: Fri, 03 Jul 2020 08:42:11 +0000
+Message-ID: <92106.rc449457579@nixpkgs.nixlore.dev>
+In-Reply-To: <92106.patch.2a49db6a89ef@nixpkgs.nixlore.dev>
+References: <92106@nixpkgs.nixlore.dev> <92106.patch.2a49db6a89ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92145/commits/5d356886bbc004a7a551f3212e8484980987de45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449457579
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/evince/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -104,47 +99,79 @@ in
+> [...]
+> +
+> +      serviceConfig = {
+> +        WorkingDirectory = cfg.home;
+> +        ExecStart = "${pkgs.transmission}/bin/transmission-daemon -f --config-dir ${settingsDir}";
+> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        UMask = "0002";
 
-diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-index d9d9f916d46d..d1047b37a727 100644
---- a/pkgs/desktops/gnome-3/core/evince/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evince/default.nix
-@@ -43,13 +43,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evince";
--  version = "3.36.5";
-+  version = "3.36.6";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evince/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0z79jl0j9xq9wgwkfr0d1w1qrdy4447y8shs407n5srr0vixc3bg";
-+    sha256 = "1c4ddlx12jm2cq0h0kfqwqncq3d8grvqhvpb29z86z7wqqhrpklm";
-   };
- 
-   postPatch = ''
+I don't know the implications of all the hardening options you add, and the umask as well, but here's how upstream's systemd service looks like:
+
+```
+[Unit]
+Description=Transmission BitTorrent Daemon
+After=network.target
+
+[Service]
+User=transmission
+Type=notify
+ExecStart=/usr/bin/transmission-daemon -f --log-error
+ExecReload=/bin/kill -s HUP $MAINPID
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+I think we should stick to what upstream suggests.
+
+P.S, our build of this package doesn't include this file, because we don't [do this](https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/transmission#n50).
