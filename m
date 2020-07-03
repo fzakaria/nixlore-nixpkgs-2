@@ -1,32 +1,36 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epiphany: 3.36.2 -> 3.36.3
-Date: Fri, 03 Jul 2020 19:03:50 +0000
-Message-ID: <92210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epiphany: 3.36.2 -> 3.36.3
+Date: Fri, 03 Jul 2020 19:03:51 +0000
+Message-ID: <92210.patch.75f8c1a0b96b@nixpkgs.nixlore.dev>
+In-Reply-To: <92210@nixpkgs.nixlore.dev>
+References: <92210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92210/commits/75f8c1a0b96b0c9b28a606b77529cb5b3b67a0b0
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for epiphany.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92210
-base-commit: 06c7787be7e49990d4f3a37a681cb7d0fed6cb88
+ pkgs/desktops/gnome-3/core/epiphany/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+index 5cffe4187ca6..77d00cafe96a 100644
+--- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+@@ -35,11 +35,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "epiphany";
+-  version = "3.36.2";
++  version = "3.36.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/epiphany/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ppvzfv98031y884cgy5agr90a0q3m37x2kybsd804g21ym7drn2";
++    sha256 = "0vz1j6yrjv0nmf5lk8prkkm10fbcmd35khy9zsd7d4a86wk5c6v2";
+   };
+ 
+   # Tests need an X display
