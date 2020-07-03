@@ -1,20 +1,18 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] sqlite: 3.32.2 -> 3.32.3
-Date: Fri, 03 Jul 2020 10:33:32 +0000
-Message-ID: <92160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.32.2 -> 3.32.3
+Date: Fri, 03 Jul 2020 10:33:33 +0000
+Message-ID: <92160.patch.a7ce72418ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <92160@nixpkgs.nixlore.dev>
+References: <92160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92160/commits/a7ce72418ba1083ee06d7c9ba56bac518fb8f036
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cherry pick 8b5bb18a9e77273e87dcb279b4299302377652b7
-
-Fixes various security issues:
+Fixes:
 
 CVE-2019-19242
 CVE-2019-19244
@@ -41,21 +39,45 @@ CVE-2020-13871
 CVE-2020-15358
 
 Re #92072, #90989, #88403, #88401, #88400, #77944, #92063, #90990
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92160
-base-commit: 3f21f10818e16ed26c1972512d70465973280e71
+ pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
+ pkgs/development/libraries/sqlite/default.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+index 1190ba8a3673..56eef21ac148 100644
+--- a/pkgs/development/libraries/sqlite/analyzer.nix
++++ b/pkgs/development/libraries/sqlite/analyzer.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite-analyzer";
+-  version = "3.32.2";
++  version = "3.32.3";
+ 
+   src = assert version == sqlite.version; fetchurl {
+     url = "https://sqlite.org/2020/sqlite-src-${archiveVersion version}.zip";
+-    sha256 = "1jqhs896cvp9l399mjpbv1x2qbfvq875l1vrgnl3zc4ffdjxs9z0";
++    sha256 = "1fgmslzf013ry3a7g2vms7zyg24gs53gfj308r6ki4inbn3g04lk";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 1255985b6b26..ba938ebedafa 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -10,12 +10,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite";
+-  version = "3.32.2";
++  version = "3.32.3";
+ 
+   # NB! Make sure to update analyzer.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "1130bcd70s2vlsq0d638pb5qrw9kwqvjswnp2dfypghx9hjz3gid";
++    sha256 = "0rlbaq177gcgk5dswd3akbhv2nvvzljrbhgy18hklbhw7h90f5d3";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
