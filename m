@@ -1,15 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipgrab: 3.8.12 -> 3.8.13
-Date: Fri, 03 Jul 2020 07:10:04 +0000
-Message-ID: <92129.merged.1593760204@nixpkgs.nixlore.dev>
-In-Reply-To: <92129@nixpkgs.nixlore.dev>
-References: <92129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Docker cross compile fixes v2
+Date: Fri, 03 Jul 2020 07:23:25 +0000
+Message-ID: <92140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92129
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92140
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdac777becdbb8780c35be4f552c9d4518fe0bdb.
+#### Motivation for this change
+#68900
+
+cross-compiling docker on armv7l is still blocked by #50925 (btrfs-progs fails to cross-compile)
+you can cross-compile docker for armv7l by overriding `btrfs-progs = null`.
+
+cc @nspin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92140
+base-commit: 2de48c3533ef88c07c745eec133fde245f0acad1
