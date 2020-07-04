@@ -1,59 +1,78 @@
-From: "Scott Hamilton" <sgn.hamilton@protonmail.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi: NixOS drun desktop entry paths fixed
-Date: Sat, 04 Jul 2020 12:12:10 +0000
-Message-ID: <92264.patch.87938f8a85b0@nixpkgs.nixlore.dev>
-In-Reply-To: <92264@nixpkgs.nixlore.dev>
-References: <92264@nixpkgs.nixlore.dev>
+Subject: GNOME Shell extensions: gsettings does not find the schema.
+Date: Sat, 04 Jul 2020 12:17:56 +0000
+Message-ID: <92265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92264/commits/87938f8a85b01212476acf061ad51a70fdc7cb26
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92265
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index bce4b297cda6..048c355e0930 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -19,6 +19,7 @@
- , flex
- , librsvg
- , check
-+, makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-@@ -39,7 +40,7 @@ stdenv.mkDerivation rec {
-     sed -i 's/~root/~nobody/g' test/helper-expand.c
-   '';
- 
--  nativeBuildInputs = [ meson ninja pkg-config ];
-+  nativeBuildInputs = [ meson ninja pkg-config makeWrapper ];
-   buildInputs = [
-     libxkbcommon
-     pango
-@@ -58,13 +59,18 @@ stdenv.mkDerivation rec {
-     which
+On NixOS (20.03), `gsettings` tool cannot be used to configure parameters of GNOME Shell extensions, even when they are installed in system profile.
+
+An example with [`caffeine`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/extensions/caffeine/default.nix):
+```console
+$ gsettings set org.gnome.shell.extensions.caffeine show-indicator false
+No such schema “org.gnome.shell.extensions.caffeine”
+```
+This seems to be a common problem for all extensions.
+
+**To Reproduce**
+
+1. Install some GNOME Shell extension in system profile. An example for `caffeine`:
+  ```nix
+ # /etc/nixos/configuration.nix
+ { config, pkgs, ... }:
+ { # ...
+   environment.systemPackages = [ #...
+     pkgs.gnomeExtensions.caffeine
    ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/rofi \
-+      --run 'export XDG_DATA_DIRS="$(sed "s| |/share:|g" < <(echo $NIX_PROFILES))/share:$XDG_DATA_DIRS"'
-+  '';
-+
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "Window switcher, run dialog and dmenu replacement";
-     homepage = "https://github.com/davatorium/rofi";
-     license = licenses.mit;
--    maintainers = with maintainers; [ bew ];
-+    maintainers = with maintainers; [ bew shamilton ];
-     platforms = with platforms; linux;
-   };
  }
+  ```
+2. Log in with GNOME 3 desktop.
+
+3. Activate GNOME Shell extensions in Gnome Tweaks. (Not sure if this step is important.)
+
+4. Try to change parameters of some extensions using `gsettings`. An example with `caffeine`:
+  ```console
+  $ gsettings set org.gnome.shell.extensions.caffeine show-indicator false
+  No such schema “org.gnome.shell.extensions.caffeine”
+  ```
+**Expected behavior**
+
+`gsettings` should change parameters as requested. Required schema should be found automatically.
+
+**Additional context**
+
+ 1. On Ubuntu (20.04), `gsettings` automatically finds the schema for extensions installed system-wide (with `apt`).
+
+ 2. Apparently, `gsettings` is expected not to find the schema for extensions installed into user directory automatically: [No such schema “org.gnome.shell.extensions.dash-to-dock”](https://github.com/micheleg/dash-to-dock/issues/871).
+
+**Notify maintainers**
+
+**Metadata**
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.50-hardened, NixOS, 20.03.2437.d6260a33e43 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(alexey): `""`
+ - channels(root): `"nixos-20.03.2437.d6260a33e43"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92265
