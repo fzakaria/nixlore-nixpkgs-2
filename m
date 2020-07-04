@@ -1,27 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
-Date: Sat, 04 Jul 2020 11:23:41 +0000
-Message-ID: <92122.rc449764813@nixpkgs.nixlore.dev>
-In-Reply-To: <92122.rc449730791@nixpkgs.nixlore.dev>
-References: <92122@nixpkgs.nixlore.dev> <92122.rc449730791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python updates
+Date: Sat, 04 Jul 2020 11:28:25 +0000
+Message-ID: <92260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#discussion_r449764813
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92260
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -478,7 +493,27 @@ in
-> [...]
-> +    #   Their order makes them appear as devices `a`, `b`, etc.
-> +    # * `fileSystems."/boot"` is adjusted to be on device `b`.
-> +
-> +    # If `useBootLoader`, GRUB goes to the second disk, see
-> +    # note [Disk layout with `useBootLoader`].
-> +    boot.loader.grub.device = mkVMOverride (
-> +      if cfg.useBootLoader
-> +        then driveDeviceName 1 # second disk
+###### Motivation for this change
 
-@chkno Personally I think 0-based indices are also fine; I'd put this comment in anyway, to align with the `GRUB goes to the second disk` comment further up, so that it's really clear that this is where that's done.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92260
+base-commit: b81594a300cbde7e1fc500e73ce4edda3b94a2a1
