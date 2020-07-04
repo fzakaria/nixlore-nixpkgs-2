@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stale-bot: Make its message more instructive
-Date: Sat, 04 Jul 2020 20:11:11 +0000
-Message-ID: <92254.rc449802106@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2020 20:13:44 +0000
+Message-ID: <92254.rc449802246@nixpkgs.nixlore.dev>
 In-Reply-To: <92254.rc449801537@nixpkgs.nixlore.dev>
 References: <92254@nixpkgs.nixlore.dev> <92254.rc449801537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92254#discussion_r449802106
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92254#discussion_r449802246
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    The community will appreciate your effort, if you'd recheck the issue, and hopefully close it if you see it is no longer valid.
 
-That's kind of clunky though, maybe better as two sentences:
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+That's better.
