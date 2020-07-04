@@ -1,15 +1,18 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: (g)feeds
-Date: Sat, 04 Jul 2020 16:31:30 +0000
-Message-ID: <91370.c653786274@nixpkgs.nixlore.dev>
-In-Reply-To: <91370@nixpkgs.nixlore.dev>
-References: <91370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
+Date: Sat, 04 Jul 2020 16:39:29 +0000
+Message-ID: <91504.c653787026@nixpkgs.nixlore.dev>
+In-Reply-To: <91504@nixpkgs.nixlore.dev>
+References: <91504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91370#issuecomment-653786274
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#issuecomment-653787026
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan I haven't run into any problems using your expression, are you planning on creating a pull request for this?
+> Looks like you missed some underscores:
+
+
+Nice found. Now it compiles, and I need to look into letting evolution read from the install path of evolution-ews.
