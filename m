@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu-vm device name cleanup
-Date: Sat, 04 Jul 2020 12:41:16 +0000
-Message-ID: <92205.rc449770139@nixpkgs.nixlore.dev>
-In-Reply-To: <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
-References: <92205@nixpkgs.nixlore.dev> <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2020 12:42:30 +0000
+Message-ID: <92205.rc449770214@nixpkgs.nixlore.dev>
+In-Reply-To: <92205.rc449770139@nixpkgs.nixlore.dev>
+References: <92205@nixpkgs.nixlore.dev> <92205.rc449770139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205#discussion_r449770139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205#discussion_r449770214
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (throw "Drive ${driveName} not found")
 > +      (throw "Multilple drives named ${driveName}") driveList).device;
 
-`Multiple` typo pointed out by https://github.com/NixOS/nixpkgs/pull/92122#pullrequestreview-442590646
+I have force-pushed a fix to this into your PR (top commit).
