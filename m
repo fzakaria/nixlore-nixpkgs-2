@@ -1,19 +1,40 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Blender OpenCL GPU acceleration?
-Date: Sat, 04 Jul 2020 09:58:21 +0000
-Message-ID: <92219.c653746421@nixpkgs.nixlore.dev>
-In-Reply-To: <92219@nixpkgs.nixlore.dev>
-References: <92219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dockerTools: Support files directly under /nix/store
+Date: Sat, 04 Jul 2020 10:06:40 +0000
+Message-ID: <92255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92219#issuecomment-653746421
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92255
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @acowley has packaged the ROCm stack
+###### Motivation for this change
 
-Thanks for pointing that out. This packaging works for me. Blender system settings then offers blender "Navi 10" under "Cycles Render Devices -> OpenCL."
+See: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-653496223
 
-Can also be that I've already been experiencing GPU-accelerated Blender via the Eevee renderer using OpenGL and that OpenCL is only needed for the Cycles rendering backend. I should do some research on this! Meanwhile thanks again I'm glad to have all drivers working (albeit with seemingly many segfault crashes in the first minutes playing with OpenCL/Cycles and the overlay...)
+Previosly, stream_layered_iamge.py was assuming that all the paths under
+/nix/store were directories, which is clearly wrong. This PR adds a test
+for that and fixes the issue.
+
+Also makes sure that the files inside a layer added in a sorted order
+to make the results more deterministic.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92255
+base-commit: b2aa673d5ac626c429417ef4cb4ff9c866ff74f4
