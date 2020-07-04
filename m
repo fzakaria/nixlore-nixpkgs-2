@@ -1,15 +1,37 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Compton: Init at 0.1_beta2
-Date: Sat, 04 Jul 2020 14:30:15 +0000
-Message-ID: <92268.c653772890@nixpkgs.nixlore.dev>
-In-Reply-To: <92268@nixpkgs.nixlore.dev>
-References: <92268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiorun: fix build
+Date: Sat, 04 Jul 2020 14:32:45 +0000
+Message-ID: <92273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92268#issuecomment-653772890
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92273
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think compton is available in nixpkgs under the new name picom
+###### Motivation for this change
+noticed it was broken when reviewing #91488
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/92273
+2 packages built:
+python37Packages.aiorun python38Packages.aiorun
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92273
+base-commit: d3a40e7cfccba5f7362a5d14a2eedb5bfae3a661
