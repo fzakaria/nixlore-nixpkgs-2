@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.debugpy: init at 1.0.0b12
-Date: Fri, 03 Jul 2020 19:11:59 +0000
-Message-ID: <91448.c653654127@nixpkgs.nixlore.dev>
-In-Reply-To: <91448@nixpkgs.nixlore.dev>
-References: <91448@nixpkgs.nixlore.dev>
+Subject: Re: netdata: cloud streaming support
+Date: Sat, 04 Jul 2020 02:43:00 +0000
+Message-ID: <91549.c653711264@nixpkgs.nixlore.dev>
+In-Reply-To: <91549@nixpkgs.nixlore.dev>
+References: <91549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91448#issuecomment-653654127
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91549#issuecomment-653711264
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this looks good for now, most of my issues are with upstream not having an "entry_point" in their setup.py.
+Yeah, that seems to fall in line with the various `withXXX` flags present in other packages
