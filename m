@@ -1,33 +1,48 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.pyls-black: 0.4.4 -> 0.4.6
-Date: Sat, 04 Jul 2020 16:07:23 +0000
-Message-ID: <92283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.pyls-black: 0.4.4 -> 0.4.6
+Date: Sat, 04 Jul 2020 16:07:24 +0000
+Message-ID: <92283.patch.f8e612999032@nixpkgs.nixlore.dev>
+In-Reply-To: <92283@nixpkgs.nixlore.dev>
+References: <92283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92283/commits/f8e6129990320b3d344a60d166e8231d798b4b31
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92283
-base-commit: f0c7019005d2227532c8813c250b5f2450c080a4
+ pkgs/development/python-modules/pyls-black/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyls-black/default.nix b/pkgs/development/python-modules/pyls-black/default.nix
+index 478b08b26471..c59a67606ee6 100644
+--- a/pkgs/development/python-modules/pyls-black/default.nix
++++ b/pkgs/development/python-modules/pyls-black/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyls-black";
+-  version = "0.4.4";
++  version = "0.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rupert";
+     repo = "pyls-black";
+     rev = "v${version}";
+-    sha256 = "1ynynay9g6yma39szbzf15ypq3c72fg1i0kjmq1dwxarj68i2gf9";
++    sha256 = "0cjf0mjn156qp0x6md6mncs31hdpzfim769c2lixaczhyzwywqnj";
+   };
+ 
+   disabled = !isPy3k;
+@@ -27,9 +27,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/rupert/pyls-black";
+     description = "Black plugin for the Python Language Server";
+     license = licenses.mit;
+-    # Not compatible with 0.33.1
+-    # https://github.com/rupert/pyls-black/issues/24
+-    broken = true; # since 2020-06-16
+     maintainers = [ maintainers.mic92 ];
+   };
+ }
