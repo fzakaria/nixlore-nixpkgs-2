@@ -1,29 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numpy: fix distutils patch for 1.19.0
-Date: Sat, 04 Jul 2020 12:33:32 +0000
-Message-ID: <92112.rc449769647@nixpkgs.nixlore.dev>
-In-Reply-To: <92112.patch.bafc8e1fd535@nixpkgs.nixlore.dev>
-References: <92112@nixpkgs.nixlore.dev> <92112.patch.bafc8e1fd535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Compton: Init at 0.1_beta2
+Date: Sat, 04 Jul 2020 12:33:44 +0000
+Message-ID: <92268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92112#discussion_r449769647
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92268
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/numpy-distutils-C++.patch b/pkgs/development/python-modules/numpy/numpy-distutils-C++.patch
-> @@ -26,6 +25,6 @@ index 6ed5eec..82a88b5 100644
->  +            self.spawn(self.compiler_so + cc_args + [src, '-o', obj] + deps +
->  +                       extra_postargs, display = display)
->  +
-> -     except DistutilsExecError:
-> -         msg = str(get_exception())
-> +     except DistutilsExecError as e:
+###### Motivation for this change
+Needed Compton for a rice.
 
-hope they don't run pylint as part of the tests because pylint doesn't like variables this short ;)
+###### Things done
+Packaged Compton 0.1_beta2, couldn't build the doc.
 
-```py
-except DistUtilsExecError as exc:
-    raise CompileError from exc
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92268
+base-commit: d3a40e7cfccba5f7362a5d14a2eedb5bfae3a661
