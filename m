@@ -1,80 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst-plugins-base: mark as broken
-Date: Sat, 04 Jul 2020 16:03:01 +0000
-Message-ID: <92261.c653783170@nixpkgs.nixlore.dev>
-In-Reply-To: <92261@nixpkgs.nixlore.dev>
-References: <92261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.71.0 -> 7.71.1
+Date: Sat, 04 Jul 2020 16:04:17 +0000
+Message-ID: <92282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92261#issuecomment-653783170
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92282
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the list got much shorter (63):
-<pre>
-amuleDaemon.x86_64-linux
-amuleGui.x86_64-linux
-amule.x86_64-linux
-appimage-run.x86_64-linux
-asc.x86_64-linux
-bochs.x86_64-linux
-codeblocksFull.x86_64-linux
-codeblocks.x86_64-linux
-comical.x86_64-linux
-deltachat-electron.x86_64-linux
-devdocs-desktop.x86_64-linux
-espeakedit.x86_64-linux
-fsg.x86_64-linux
-gnonlin.x86_64-darwin
-gnonlin.x86_64-linux
-gst-plugins-bad.x86_64-linux
-gst-plugins-base.x86_64-darwin
-gst-plugins-base.x86_64-linux
-gst-plugins-good.x86_64-darwin
-gst-plugins-good.x86_64-linux
-gst-plugins-ugly.x86_64-darwin
-gst-plugins-ugly.x86_64-linux
-gst-python.x86_64-darwin
-gst-python.x86_64-linux
-gstreamermm.x86_64-darwin
-gstreamermm.x86_64-linux
-irccloud.x86_64-linux
-joplin-desktop.x86_64-linux
-kicad-small.x86_64-linux
-kicad-unstable-small.x86_64-linux
-ledger-live-desktop.x86_64-linux
-mail-notification.x86_64-linux
-marktext.x86_64-linux
-mavproxy.x86_64-linux
-mediainfo-gui.x86_64-linux
-megaglest.x86_64-linux
-python27Packages.wxPython_4_0.x86_64-linux
-python37Packages.kicad.x86_64-linux
-python37Packages.wxPython_4_0.x86_64-linux
-python38Packages.kicad.x86_64-linux
-python38Packages.wxPython_4_0.x86_64-linux
-rapidsvn.x86_64-linux
-scorched3d.x86_64-linux
-soundOfSorting.x86_64-linux
-ssb-patchwork.x86_64-linux
-standardnotes.x86_64-linux
-station.x86_64-linux
-steam-run-native.x86_64-linux
-swfdec.x86_64-linux
-Sylk.x86_64-linux
-tqsl.x86_64-linux
-trustedqsl.x86_64-linux
-tusk.x86_64-linux
-wootility.x86_64-linux
-wxcam.x86_64-linux
-wxGTK28.x86_64-linux
-wxGTK29.x86_64-linux
-wxGTK.x86_64-linux
-wxmupen64plus.x86_64-linux
-xfce.xfce4-volumed.x86_64-linux
-xfce.xfce4volumed.x86_64-linux
-xmlcopyeditor.x86_64-linux
-zulip.x86_64-linux
-</pre>
+###### Motivation for this change
+
+Version bump for curl.
+Changelog here: https://curl.haxx.se/changes.html
+
+CC @lovek323
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92282
+base-commit: b8aa90c5f48656a8f5677a13d02236fb945a4881
