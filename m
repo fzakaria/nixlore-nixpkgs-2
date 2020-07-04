@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tendermint: 0.33.5 -> 0.33.6
-Date: Sat, 04 Jul 2020 10:53:28 +0000
-Message-ID: <92258.patch.5a4fe405d34b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tendermint: use subPackages
+Date: Sat, 04 Jul 2020 10:53:29 +0000
+Message-ID: <92258.patch.82106e0c3b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <92258@nixpkgs.nixlore.dev>
 References: <92258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92258/commits/5a4fe405d34b32540ea149c0699be20a2f22c6d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92258/commits/82106e0c3b2cee0a976e62744bc4a1e7c03d47b5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/tendermint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/tendermint/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/tendermint/default.nix b/pkgs/tools/networking/tendermint/default.nix
-index 4c0f87efbc4e..12e89ac6065a 100644
+index 12e89ac6065a..31cbd1515d8d 100644
 --- a/pkgs/tools/networking/tendermint/default.nix
 +++ b/pkgs/tools/networking/tendermint/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tendermint";
--  version = "0.33.5";
-+  version = "0.33.6";
- 
-   src = fetchFromGitHub {
-     owner = "tendermint";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0a6wm1gnr75mdfhzb9cgg4an655vln525slgp10r5abg9j3l8202";
-+    sha256 = "17zy18s9373f3fp6bqjgj02irzasfv3b6axi84kw7da17mq68vnv";
-   };
+@@ -13,6 +13,10 @@ buildGoModule rec {
  
    vendorSha256 = "0i0n89lal99fqnzva51kp9f7wzqsfmncpshwxhq26kvykp7ji7sw";
+ 
++  subPackages = [ "cmd/tendermint" ];
++
++  buildFlagsArray = [ "-ldflags=-s -w -X github.com/tendermint/tendermint/version.GitCommit=${src.rev}" ];
++
+   meta = with stdenv.lib; {
+     description = "Byzantine-Fault Tolerant State Machines. Or Blockchain, for short.";
+     homepage = "https://tendermint.com/";
+@@ -20,4 +24,4 @@ buildGoModule rec {
+     maintainers = with maintainers; [ alexfmpe ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+-}
+\ No newline at end of file
++}
