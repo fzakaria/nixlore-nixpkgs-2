@@ -1,26 +1,15 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] facter: enable on darwin
-Date: Sat, 04 Jul 2020 20:50:18 +0000
-Message-ID: <92290.c653810723@nixpkgs.nixlore.dev>
-In-Reply-To: <92290@nixpkgs.nixlore.dev>
-References: <92290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: NixOS drun desktop entry paths fixed
+Date: Sat, 04 Jul 2020 20:50:35 +0000
+Message-ID: <92264.c653810745@nixpkgs.nixlore.dev>
+In-Reply-To: <92264@nixpkgs.nixlore.dev>
+References: <92264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92290#issuecomment-653810723
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92264#issuecomment-653810745
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on Darwin 19.5.0
-- [x] executables tested on Darwin 19.5.0
-- [ ] all depending packages build
-
-##### Possible improvements
-
-##### Comments
+Added <nix_every_profile>/share/pixmaps> (to make it work with discord and maybe other apps).
