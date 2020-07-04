@@ -1,29 +1,29 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Sat, 04 Jul 2020 17:54:45 +0000
-Message-ID: <92106.rc449792596@nixpkgs.nixlore.dev>
-In-Reply-To: <92106.rc449457579@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev> <92106.rc449457579@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2020 17:58:55 +0000
+Message-ID: <92106.rc449792890@nixpkgs.nixlore.dev>
+In-Reply-To: <92106.rc449707492@nixpkgs.nixlore.dev>
+References: <92106@nixpkgs.nixlore.dev> <92106.rc449707492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449792596
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449792890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -104,47 +99,79 @@ in
+> @@ -66,21 +67,15 @@ in
 > [...]
-> +
-> +      serviceConfig = {
-> +        WorkingDirectory = cfg.home;
-> +        ExecStart = "${pkgs.transmission}/bin/transmission-daemon -f --config-dir ${settingsDir}";
-> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        UMask = "0002";
+>          description = ''
+>            The permissions to set for download-dir and incomplete-dir.
+> -          They will be applied on every service start.
+> +          If not null, they will be applied on every service start.
+>          '';
+>        };
+>  
+> -      port = mkOption {
 
-IMHO, hardening (especially network facing) services is important, and it's already done for a few services in Nixpkgs, like:
-- `iodine`: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/iodine.nix#L140
-- or `pppd`: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/pppd.nix#L90
+Well, right now `rpc-port` is promoted as replacement for `port`. So why not setting `rpc-port` to `port` using `mkDefault` if `port` is declared?
+
+Usually, the `settings` can be used to override values. See https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md#an-example for that.
