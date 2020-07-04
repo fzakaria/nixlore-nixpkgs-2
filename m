@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 20.06 -> 20.07
-Date: Sat, 04 Jul 2020 22:53:58 +0000
-Message-ID: <92002.c653820603@nixpkgs.nixlore.dev>
-In-Reply-To: <92002@nixpkgs.nixlore.dev>
-References: <92002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper: init at 2.0.1
+Date: Sat, 04 Jul 2020 23:22:31 +0000
+Message-ID: <91647.c653822404@nixpkgs.nixlore.dev>
+In-Reply-To: <91647@nixpkgs.nixlore.dev>
+References: <91647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92002#issuecomment-653820603
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91647#issuecomment-653822404
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #92295
+Updated for x86_64 only.
