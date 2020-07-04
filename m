@@ -1,29 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst-plugins-base: mark as broken
-Date: Sat, 04 Jul 2020 16:08:57 +0000
-Message-ID: <92261.c653783900@nixpkgs.nixlore.dev>
-In-Reply-To: <92261@nixpkgs.nixlore.dev>
-References: <92261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazpaint: init at 7.1.3
+Date: Sat, 04 Jul 2020 16:10:47 +0000
+Message-ID: <92284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92261#issuecomment-653783900
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92284
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quickly hacked the in-tree tool (from which the OfBorg rebuild counts got derived) to show just "disappearing" attribute names
-```diff
---- a/maintainers/scripts/rebuild-amount.sh
-+++ b/maintainers/scripts/rebuild-amount.sh
-@@ -85 +85 @@ newPkgs() {
--               nix-env -f "$expr" -qaP --no-name --out-path --show-trace $3 \
-+               nix-env -f "$expr" -qaP --no-name --show-trace $3 \
-@@ -94 +94 @@ newPkgs() {
--       comm -13 "${list[@]}"
-+       comm -23 "${list[@]}"
-```
-and then
-```
-$ ./maintainers/scripts/rebuild-amount.sh --print $(git merge-base origin/staging-next HEAD)
-```
+###### Motivation for this change
+
+LazPaint is a raster image editor with layers created with Lazarus. It can interoperate with other layered editors via OpenRaster format. It also imports Paint.NET files (with their layer structure). Also, it can import 3d objects in Wavefront (.obj) format.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92284
+base-commit: 6eeb612a9b6160df2e110021d93bef3e6e538b9a
