@@ -1,35 +1,22 @@
-From: "Tamer Abdulradi" <tamer@abdulradi.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Rename coursier to launcher to cs
-Date: Sat, 04 Jul 2020 14:54:37 +0000
-Message-ID: <92276.patch.72293ae7691c@nixpkgs.nixlore.dev>
-In-Reply-To: <92276@nixpkgs.nixlore.dev>
-References: <92276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awkward1: 0.2.23 -> 0.2.24
+Date: Sat, 04 Jul 2020 14:55:08 +0000
+Message-ID: <92123.r442614219@nixpkgs.nixlore.dev>
+In-Reply-To: <92123@nixpkgs.nixlore.dev>
+References: <92123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92276/commits/72293ae7691c05e376f69364855982e9f6579a85
-X-GitHub-Login: tabdulradi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92123#pullrequestreview-442614219
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/coursier/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
-index b54a831e9556..ec4410d15f08 100644
---- a/pkgs/development/tools/coursier/default.nix
-+++ b/pkgs/development/tools/coursier/default.nix
-@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper ];
- 
-   buildCommand = ''
--    install -Dm555 $src $out/bin/coursier
--    patchShebangs $out/bin/coursier
--    wrapProgram $out/bin/coursier --prefix PATH ":" ${jre}/bin
-+    install -Dm555 $src $out/bin/cs
-+    patchShebangs $out/bin/cs
-+    wrapProgram $out/bin/cs --prefix PATH ":" ${jre}/bin
- 
-     # copy zsh completion
-     install -Dm755 ${zshCompletion version} $out/share/zsh/site-functions/_coursier
+LGTM
+
+Result of nixpkgs-review pr 92123 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.awkward1  - python38Packages.awkward1
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
