@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jnoortheen" <jnoortheen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 5.6.4 -> 6.5.1
-Date: Sat, 04 Jul 2020 21:56:07 +0000
-Message-ID: <92103.r442633312@nixpkgs.nixlore.dev>
-In-Reply-To: <92103@nixpkgs.nixlore.dev>
-References: <92103@nixpkgs.nixlore.dev>
+Subject: Re: nixos manuals are way too big and hard to navigate
+Date: Sat, 04 Jul 2020 22:00:47 +0000
+Message-ID: <92272.c653817093@nixpkgs.nixlore.dev>
+In-Reply-To: <92272@nixpkgs.nixlore.dev>
+References: <92272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92103#pullrequestreview-442633312
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92272#issuecomment-653817093
+X-GitHub-Login: jnoortheen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-```
-https://github.com/NixOS/nixpkgs/pull/92103
-4 packages built:
-frostwire gradle jadx mxisd
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Oh I see. It is sad that there doesn't seems to be any decision made yet. The RFCs are rejected.
