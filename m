@@ -1,67 +1,38 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dockerTools: Verify nix-store contents on buildLayeredImage test
-Date: Sat, 04 Jul 2020 10:06:43 +0000
-Message-ID: <92255.patch.06db3319226b@nixpkgs.nixlore.dev>
-In-Reply-To: <92255@nixpkgs.nixlore.dev>
-References: <92255@nixpkgs.nixlore.dev>
+Subject: [20.03] lambdabot-core prevents nixpkgs-review from enumerating outputs
+Date: Sat, 04 Jul 2020 10:10:39 +0000
+Message-ID: <92256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92255/commits/06db3319226b061d385521cdab74cd676254e9e9
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92256
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/docker-tools.nix           |  5 +++--
- pkgs/build-support/docker/examples.nix | 17 +++++++++++++----
- 2 files changed, 16 insertions(+), 6 deletions(-)
+**Describe the bug**
 
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 01f7d17f58f0..ad734a71f01f 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -179,10 +179,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         docker.succeed("docker run --rm no-store-paths ls /")
-         docker.fail("docker run --rm no-store-paths ls /nix/store")
- 
--    with subtest("Ensure buildLayeredImage supports files directly under /nix/store"):
-+    with subtest("Ensure buildLayeredImage does not change store path contents."):
-         docker.succeed(
-             "docker load --input='${pkgs.dockerTools.examples.filesInStore}'",
--            "docker run file-in-store |& grep 'some data'",
-+            "docker run --rm file-in-store nix-store --verify --check-contents",
-+            "docker run --rm file-in-store |& grep 'some data'",
-         )
-   '';
- })
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 8b77d6011d38..068daa8df722 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -337,12 +337,21 @@ rec {
- 
-   # 19. Support files in the store on buildLayeredImage
-   # See: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-653496223
--  filesInStore = pkgs.dockerTools.buildLayeredImage {
-+  filesInStore = pkgs.dockerTools.buildLayeredImageWithNixDb {
-     name = "file-in-store";
-     tag = "latest";
--    config.Cmd = [
--      "${pkgs.coreutils}/bin/cat"
--      (pkgs.writeText "somefile" "some data")
-+    contents = [
-+      pkgs.coreutils
-+      pkgs.nix
-+      (pkgs.writeScriptBin "myscript" ''
-+        #!${pkgs.runtimeShell}
-+        cat ${pkgs.writeText "somefile" "some data"}
-+      '')
-     ];
-+    config = {
-+      Cmd = [ "myscript" ];
-+      # For some reason 'nix-store --verify' requires this environment variable
-+      Env = [ "USER=root" ];
-+    };
-   };
- }
+Running nixpkgs-review without ofborg doesn't work on release-20.03 branch. This seems to have something to do with an override that refers to a non-existing `hslogger_1_3_0_0` attribute.
+
+**To Reproduce**
+
+```
+# nix-env -f channel:nixos-20.03 -qaP --xml --out-path --arg config '{ allowBroken = true; }' --show-trace 1>/dev/null
+unpacking 'https://nixos.org/channels/nixos-20.03/nixexprs.tar.xz'...
+error: while querying the derivation named 'lambdabot-5.2':
+while evaluating the attribute 'buildInputs' of the derivation 'lambdabot-5.2' at /nix/store/9yp59dk9f5jzqxbq38klv62yia5hszdg-nixexprs.tar.xz/pkgs/development/haskell-modules/generic-builder.nix:291:3:
+while evaluating the attribute 'propagatedBuildInputs' of the derivation 'lambdabot-core-5.2' at /nix/store/9yp59dk9f5jzqxbq38klv62yia5hszdg-nixexprs.tar.xz/pkgs/development/haskell-modules/generic-builder.nix:291:3:
+while evaluating 'getOutput' at /nix/store/9yp59dk9f5jzqxbq38klv62yia5hszdg-nixexprs.tar.xz/lib/attrsets.nix:464:23, called from undefined position:
+while evaluating anonymous function at /nix/store/9yp59dk9f5jzqxbq38klv62yia5hszdg-nixexprs.tar.xz/pkgs/stdenv/generic/make-derivation.nix:156:17, called from undefined position:
+attribute 'hslogger_1_3_0_0' missing, at /nix/store/9yp59dk9f5jzqxbq38klv62yia5hszdg-nixexprs.tar.xz/pkgs/development/haskell-modules/configuration-common.nix:1215:114
+```
+
+**Expected**
+
+```
+# nix-env -f channel:nixpkgs-unstable -qaP --xml --out-path --arg config '{ allowBroken = true; }' --show-trace 1>/dev/null
+unpacking 'https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz'...
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92256
