@@ -1,32 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soil: fix build
-Date: Sat, 04 Jul 2020 15:13:50 +0000
-Message-ID: <92278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soil: fix build
+Date: Sat, 04 Jul 2020 15:13:51 +0000
+Message-ID: <92278.patch.ee63ff7d4e7f@nixpkgs.nixlore.dev>
+In-Reply-To: <92278@nixpkgs.nixlore.dev>
+References: <92278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92278/commits/ee63ff7d4e7fda7d499e163297e1c7f1adea891d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92278
-base-commit: ff5aaa33e9844fe825bb12b031e61e3dc2b75f89
+ pkgs/development/libraries/soil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
+index 10a60c36987c..cf0896170c17 100644
+--- a/pkgs/development/libraries/soil/default.nix
++++ b/pkgs/development/libraries/soil/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, unzip, mesa, libX11 }:
++{ stdenv, fetchurl, unzip, mesa, libX11, libGL }:
+ 
+ stdenv.mkDerivation {
+   name = "soil";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+     sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
+   };
+ 
+-  buildInputs = [ unzip mesa libX11 ];
++  buildInputs = [ unzip mesa libGL libX11 ];
+ 
+   sourceRoot = "Simple OpenGL Image Library/projects/makefile";
+   preBuild   = "mkdir obj";
