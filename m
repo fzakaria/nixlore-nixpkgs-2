@@ -1,38 +1,27 @@
-From: "Leo Gaskin" <leo.gaskin@brg-feldkirchen.at>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwebsockets: Change default CMake flags for package
-Date: Sat, 04 Jul 2020 19:48:05 +0000
-Message-ID: <92291.patch.743672967f10@nixpkgs.nixlore.dev>
-In-Reply-To: <92291@nixpkgs.nixlore.dev>
-References: <92291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale-bot: Make its message more instructive
+Date: Sat, 04 Jul 2020 19:49:03 +0000
+Message-ID: <92254.c653804423@nixpkgs.nixlore.dev>
+In-Reply-To: <92254@nixpkgs.nixlore.dev>
+References: <92254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92291/commits/743672967f1092ec3eec6ed1082158e58401e59e
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92254#issuecomment-653804423
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libwebsockets package is now built with support for IPv6 and
-SOCKS5 in addition to general plugin support.
----
- pkgs/development/libraries/libwebsockets/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Thank you all for the reviews. Since we are taking this as the new _PR_ stale message, I hope it's OK to suggest while at it a better message for issues? @abathur I took inspiration from your proposal at https://github.com/NixOS/rfcs/pull/51#issuecomment-636921555 for the issues' message. In my last push, I addressed @bhipple  and @Ma27's comments, and added this issues message:
 
-diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
-index ff6fdeb53838..c56781931f3f 100644
---- a/pkgs/development/libraries/libwebsockets/default.nix
-+++ b/pkgs/development/libraries/libwebsockets/default.nix
-@@ -16,7 +16,12 @@ let
- 
-     nativeBuildInputs = [ cmake ];
- 
--    cmakeFlags = [ "-DLWS_WITH_PLUGINS=ON" ];
-+    cmakeFlags = [
-+      "-DLWS_WITH_PLUGINS=ON"
-+      "-DLWS_WITH_IPV6=ON"
-+      "-DLWS_WITH_SOCKS5=ON"
-+    ];
-+
-     NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isGNU "-Wno-error=unused-but-set-variable";
- 
-     meta = with stdenv.lib; {
+-----
+
+Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+
+To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
+
+The community will appreciate your effort, if you'd recheck the issue, and hopefully close it if you see it is no longer valid.
+
+If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+
+Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
