@@ -1,22 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyls-black: 0.4.4 -> 0.4.6
-Date: Sat, 04 Jul 2020 16:27:53 +0000
-Message-ID: <92283.r442619029@nixpkgs.nixlore.dev>
-In-Reply-To: <92283@nixpkgs.nixlore.dev>
-References: <92283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipdate: fix dependency management
+Date: Sat, 04 Jul 2020 16:29:58 +0000
+Message-ID: <92277.c653786104@nixpkgs.nixlore.dev>
+In-Reply-To: <92277@nixpkgs.nixlore.dev>
+References: <92277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92283#pullrequestreview-442619029
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92277#issuecomment-653786104
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 92277` [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  4 packages failed to build:
+- python37Packages.accupy
 
-Result of nixpkgs-review pr 92283 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.pyls-black  - python38Packages.pyls-black
+- python37Packages.perfplot
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python38Packages.accupy
+
+- python38Packages.perfplot
+
+  2 packages built:
+- python37Packages.pipdate
+
+- python38Packages.pipdate
