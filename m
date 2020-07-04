@@ -1,33 +1,45 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eid-mw: 4.4.16 -> 4.4.27
-Date: Sat, 04 Jul 2020 09:03:48 +0000
-Message-ID: <92252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eid-mw: 4.4.16 -> 4.4.27
+Date: Sat, 04 Jul 2020 09:03:49 +0000
+Message-ID: <92252.patch.40e7f275639e@nixpkgs.nixlore.dev>
+In-Reply-To: <92252@nixpkgs.nixlore.dev>
+References: <92252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92252/commits/40e7f275639ea3c044d522ebccf7374d331d721f
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92252
-base-commit: deb6137ff201095a47b2dbe089600165bce9f9de
+ pkgs/tools/security/eid-mw/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index cad5bb244f99..46dcec1a48ae 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eid-mw";
+-  version = "4.4.16";
++  version = "4.4.27";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1q82fw63xzrnrgh1wyh457hal6vfdl6swqfq7l6kviywiwlzx7kd"; 
+     rev = "v${version}";
++    sha256 = "17lw8iwp7h5cs3db80sysr84ffi333cf2vrhncs9l6hy6glfl2v1";
+     repo = "eid-mw";
+     owner = "Fedict";
+   };
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+     ln -s ${openssl.bin}/bin openssl
+     ln -s ${openssl.dev}/include openssl
+     export SSL_PREFIX=$(realpath openssl)
++    substituteInPlace plugins_tools/eid-viewer/Makefile.in \
++      --replace "c_rehash" "openssl rehash"
+     '';
+ 
+   postPatch = ''
