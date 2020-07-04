@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numpy: fix distutils patch for 1.19.0
-Date: Sat, 04 Jul 2020 11:13:22 +0000
-Message-ID: <92112.c653752870@nixpkgs.nixlore.dev>
-In-Reply-To: <92112@nixpkgs.nixlore.dev>
-References: <92112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgen-cli: 1.0.6 -> 1.0.7
+Date: Sat, 04 Jul 2020 11:17:54 +0000
+Message-ID: <92245.merged.1593861474@nixpkgs.nixlore.dev>
+In-Reply-To: <92245@nixpkgs.nixlore.dev>
+References: <92245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92112#issuecomment-653752870
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92245
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed target to staging-next for #91090
+Merged into master as d95bcae974fc88735c713cdb5058e011c97adbb3.
