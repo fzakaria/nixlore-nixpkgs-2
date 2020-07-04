@@ -1,34 +1,39 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sponsorblock-mpv-script: init at 2020-06-21
-Date: Sat, 04 Jul 2020 12:19:43 +0000
-Message-ID: <92266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add samuelgrf
+Date: Sat, 04 Jul 2020 12:19:44 +0000
+Message-ID: <92266.patch.6f942bc74607@nixpkgs.nixlore.dev>
+In-Reply-To: <92266@nixpkgs.nixlore.dev>
+References: <92266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92266/commits/6f942bc746071ef11eb7b2d140466d82847272e0
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-mpv_sponsorblock is an (or a?) mpv script that automatically skips sponsors on YouTube videos.
-
-###### Things done
-Successfully tested that mpv skips sponsors with the script installed.
-Rewrote the NixOS wiki entry to use overlays, since packageOverrides are deprecated.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92266
-base-commit: f0c7019005d2227532c8813c250b5f2450c080a4
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f6ef3b5443c4..baec1905c08b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6984,6 +6984,16 @@
+     githubId = 132835;
+     name = "Samuel Dionne-Riel";
+   };
++  samuelgrf = {
++    name = "Samuel Gräfenstein";
++    email = "git@samuelgrf.com";
++    github = "samuelgrf";
++    githubId = 67663538;
++    keys = [{
++      longkeyid = "rsa4096/0xEF76A063F15C63C8";
++      fingerprint = "FF24 5832 8FAF 4660 18C6  186E EF76 A063 F15C 63C8";
++    }];
++  };
+   samuelrivas = {
+     email = "samuelrivas@gmail.com";
+     github = "samuelrivas";
