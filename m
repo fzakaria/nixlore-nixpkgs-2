@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bettercap: 2.27.1 -> 2.28
-Date: Sat, 04 Jul 2020 00:05:35 +0000
-Message-ID: <92239.patch.c0148726b2b5@nixpkgs.nixlore.dev>
-In-Reply-To: <92239@nixpkgs.nixlore.dev>
-References: <92239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hepmc3: 3.2.0 -> 3.2.2
+Date: Sat, 04 Jul 2020 00:05:58 +0000
+Message-ID: <92078.rc449721941@nixpkgs.nixlore.dev>
+In-Reply-To: <92078.patch.bccf21e040e5@nixpkgs.nixlore.dev>
+References: <92078@nixpkgs.nixlore.dev> <92078.patch.bccf21e040e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92239/commits/c0148726b2b56e713dbc18e088a47875d7d00d97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92078#discussion_r449721941
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bettercap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/physics/hepmc3/default.nix b/pkgs/development/libraries/physics/hepmc3/default.nix
+> @@ -3,19 +3,21 @@
+>  let
+>    pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
+>    withPython = python != null;
+> +  # ensure that root is built with the same python interpreter, as it links against numpy
+> +  root_py = if withPython then root.override { inherit python; } else root;
 
-diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-index d3cc3c7cadbb..b6cec239f1e5 100644
---- a/pkgs/tools/security/bettercap/default.nix
-+++ b/pkgs/tools/security/bettercap/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "bettercap";
--  version = "2.27.1";
-+  version = "2.28";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0jb78c3s6p210mj28qg4aacd8ly6d6k5h9c48y88vmcyllzjvbhl";
-+    sha256 = "0aihinn3i3jj350l2rqph7nv3wy4nh4f8syidf77zybjcp9nmcys";
-   };
- 
--  vendorSha256 = "1j272w0zdndcz4fmh9fzbk2q8wmyfi70vn0p6d8cg0r0l231sbyx";
-+  vendorSha256 = "0yfs1f18d8frbkrshsajzzbj4wh2azd89g2h35wm6wqknvlipwr0";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libpcap libnfnetlink libnetfilter_queue libusb1 ];
+I don't think this makes a lot of sense to do this as HepMC doesn't interact with ROOT via any python API.
