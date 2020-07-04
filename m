@@ -1,27 +1,27 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
-Date: Sat, 04 Jul 2020 12:38:15 +0000
-Message-ID: <92122.rc449769936@nixpkgs.nixlore.dev>
-In-Reply-To: <92122.rc449730791@nixpkgs.nixlore.dev>
-References: <92122@nixpkgs.nixlore.dev> <92122.rc449730791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu-vm device name cleanup
+Date: Sat, 04 Jul 2020 12:41:16 +0000
+Message-ID: <92205.rc449770139@nixpkgs.nixlore.dev>
+In-Reply-To: <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
+References: <92205@nixpkgs.nixlore.dev> <92205.patch.e74755c42218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#discussion_r449769936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92205#discussion_r449770139
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -478,7 +493,27 @@ in
+> @@ -74,6 +81,24 @@ let
 > [...]
-> +    #   Their order makes them appear as devices `a`, `b`, etc.
-> +    # * `fileSystems."/boot"` is adjusted to be on device `b`.
+> +      "/dev/sd${letter}"
+> +    else
+> +      "/dev/vd${letter}";
 > +
-> +    # If `useBootLoader`, GRUB goes to the second disk, see
-> +    # note [Disk layout with `useBootLoader`].
-> +    boot.loader.grub.device = mkVMOverride (
-> +      if cfg.useBootLoader
-> +        then driveDeviceName 1 # second disk
+> +  lookupDriveDeviceName = driveName: driveList:
+> +    (findSingle (drive: drive.name == driveName)
+> +      (throw "Drive ${driveName} not found")
+> +      (throw "Multilple drives named ${driveName}") driveList).device;
 
-Updated by rebasing and switching to `driveDeviceName 2 # second disk`.
+`Multiple` typo pointed out by https://github.com/NixOS/nixpkgs/pull/92122#pullrequestreview-442590646
