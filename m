@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Sat, 04 Jul 2020 23:06:53 +0000
-Message-ID: <92220.rc449812490@nixpkgs.nixlore.dev>
-In-Reply-To: <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev> <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: 3.36.6 -> 3.36.7
+Date: Sat, 04 Jul 2020 23:13:06 +0000
+Message-ID: <92287.c653821837@nixpkgs.nixlore.dev>
+In-Reply-To: <92287@nixpkgs.nixlore.dev>
+References: <92287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#discussion_r449812490
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92287#issuecomment-653821837
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/molly-brown.nix b/nixos/modules/services/web-servers/molly-brown.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +
-> +    systemd.services.molly-brown = {
-> +      description = "Molly Brown gemini server";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        mkdir -p "${homeDir}" "${cfg.docBase}"
-> +      '' + (if cfg.certPath != null then
-
-See `optionalString`.
+@dasj19 👋
