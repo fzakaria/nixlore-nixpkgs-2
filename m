@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: 0.7.3 -> 0.7.4
-Date: Sat, 04 Jul 2020 05:52:56 +0000
-Message-ID: <92247.patch.883fdec768bb@nixpkgs.nixlore.dev>
-In-Reply-To: <92247@nixpkgs.nixlore.dev>
-References: <92247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crispy-doom: fixed CVE-2020-14983
+Date: Sat, 04 Jul 2020 06:06:18 +0000
+Message-ID: <92236.rc449743812@nixpkgs.nixlore.dev>
+In-Reply-To: <92236.patch.2d24b8b18796@nixpkgs.nixlore.dev>
+References: <92236@nixpkgs.nixlore.dev> <92236.patch.2d24b8b18796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92247/commits/883fdec768bb2eb5528054856737607602879d0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92236#discussion_r449743812
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
+> @@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1b6gn0dysv631jynh769whww9xcss1gms78sz3nrn855q1dsvcb4";
+>    };
+>  
+> +  patches = [ ./CVE-2020-14983.patch ];
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 44ff87d71a4a..ccb03c39a75f 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mill";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
--    sha256 = "10rjhkncxswbh30jsq7j4is5ngp1r737j45xdwl9z1frmwz6l67d";
-+    sha256 = "1zcl0yqy5sdy7p9d0b113mwv0f7fi0nhhgy9f0vyk12xjdj3kim5";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`fetchpatch` the upstream commits:
+
+https://github.com/chocolate-doom/chocolate-doom/commit/f1a8d991aa8a14afcb605cf2f65cd15fda204c56.diff
+https://github.com/chocolate-doom/chocolate-doom/commit/54fb12eeaa7d527defbe65e7e00e37d5feb7c597.diff
+
+And add a comment to the first patch that it fixes CVE-2020-14983. This makes it easy to see where the patches come from.
