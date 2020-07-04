@@ -1,47 +1,44 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.prawcore: disable on python2
-Date: Sat, 04 Jul 2020 15:34:14 +0000
-Message-ID: <92279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.prawcore: disable on python2
+Date: Sat, 04 Jul 2020 15:34:15 +0000
+Message-ID: <92279.patch.01f1f3d5d021@nixpkgs.nixlore.dev>
+In-Reply-To: <92279@nixpkgs.nixlore.dev>
+References: <92279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92279/commits/01f1f3d5d021c33ccef79dcd990f792c3c69f1c0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 no longer compatible with python2's urllib
+
 ```
   prawcore/exceptions.py:2: in <module>
       from urllib.parse import urlparse
   E   ImportError: No module named parse
   builder for '/nix/store/3l1rqygq58hbwyzn6fqx8x4djbmzgggh-python2.7-prawcore-1.4.0.drv' failed with exit code
 ```
-upstream PR: https://github.com/praw-dev/prawcore/pull/101
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-92279/nixpkgs -qaP --xml --out-path --show-trace --meta
-nix-b	2 packages removed:
-python2.7-praw (†6.3.1) python2.7-prawcore (†1.4.0)
-
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/92279
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-92279/shell.nix
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92279
-base-commit: f0c7019005d2227532c8813c250b5f2450c080a4
+ pkgs/development/python-modules/prawcore/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
+index aebe5766e9ce..39e3bb239c6a 100644
+--- a/pkgs/development/python-modules/prawcore/default.nix
++++ b/pkgs/development/python-modules/prawcore/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi
++{ stdenv, buildPythonPackage, fetchPypi, isPy27
+ , requests
+ , testfixtures, mock, requests_toolbelt
+ , betamax, betamax-serializers, betamax-matchers, pytest
+@@ -7,6 +7,7 @@
+ buildPythonPackage rec {
+   pname = "prawcore";
+   version = "1.4.0";
++  disabled = isPy27; # see https://github.com/praw-dev/prawcore/pull/101
+ 
+   src = fetchPypi {
+     inherit pname version;
