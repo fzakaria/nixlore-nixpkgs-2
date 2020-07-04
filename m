@@ -1,17 +1,29 @@
-From: "sycured" <sycured@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: impossible to link (ld / clang) liboping on macOS Big Sur 11 Beta
-Date: Sat, 04 Jul 2020 14:55:10 +0000
-Message-ID: <91748.c653775479@nixpkgs.nixlore.dev>
-In-Reply-To: <91748@nixpkgs.nixlore.dev>
-References: <91748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testfixtures: fix build (ignore failing tests)
+Date: Sat, 04 Jul 2020 15:27:04 +0000
+Message-ID: <91964.r442615803@nixpkgs.nixlore.dev>
+In-Reply-To: <91964@nixpkgs.nixlore.dev>
+References: <91964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91748#issuecomment-653775479
-X-GitHub-Login: sycured
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91964#pullrequestreview-442615803
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried your overlay on Catalina and it's not working in my case https://user-images.githubusercontent.com/60801403/86515089-410c4780-bddc-11ea-9014-a0e8e52e026c.png
+Approved.
 
-At each test, I obtain this error… @mroi have you an idea?
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/91964
+5 packages failed to build:
+python27Packages.praw python27Packages.prawcore python37Packages.sopel python38Packages.connexion python38Packages.sopel
+
+19 packages built:
+gitAndTools.bump2version python27Packages.testfixtures python37Packages.connexion python37Packages.django-simple-captcha python37Packages.praw python37Packages.prawcore python37Packages.scrapy python37Packages.scrapy-deltafetch python37Packages.scrapy-fake-useragent python37Packages.scrapy-splash python37Packages.testfixtures python38Packages.django-simple-captcha python38Packages.praw python38Packages.prawcore python38Packages.scrapy python38Packages.scrapy-deltafetch python38Packages.scrapy-fake-useragent python38Packages.scrapy-splash python38Packages.testfixtures
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
