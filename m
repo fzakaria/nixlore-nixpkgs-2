@@ -1,17 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crispy-doom: fixed CVE-2020-14983
-Date: Sat, 04 Jul 2020 06:07:21 +0000
-Message-ID: <92236.r442590129@nixpkgs.nixlore.dev>
-In-Reply-To: <92236@nixpkgs.nixlore.dev>
-References: <92236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hikari: 2.0.2 -> 2.0.4
+Date: Sat, 04 Jul 2020 06:09:45 +0000
+Message-ID: <92183.c653726882@nixpkgs.nixlore.dev>
+In-Reply-To: <92183@nixpkgs.nixlore.dev>
+References: <92183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92236#pullrequestreview-442590129
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92183#issuecomment-653726882
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Good bot
 
-Thanks for the fix. Please use `fetchpatch` to make the origin of the patches clear.
+Binary still runs (rebuilt this locally) on x86, this should be good to go as nothing major has changed in the build procedure between 2.0.2 and 2.0.4.
