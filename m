@@ -1,41 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiorun: fix build
-Date: Sat, 04 Jul 2020 14:32:46 +0000
-Message-ID: <92273.patch.1045b46f7807@nixpkgs.nixlore.dev>
-In-Reply-To: <92273@nixpkgs.nixlore.dev>
-References: <92273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typora: 0.9.73 -> 0.9.89
+Date: Sat, 04 Jul 2020 14:33:37 +0000
+Message-ID: <92274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92273/commits/1045b46f780731fe6d69ee99eb664e65eb3442a3
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92274
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiorun/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+The package is currently broken due to the 404-ed URL.
+This PR bumps the version and fixes the build.
 
-diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
-index 8eda59a9abf0..0cb7a441015e 100644
---- a/pkgs/development/python-modules/aiorun/default.nix
-+++ b/pkgs/development/python-modules/aiorun/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , isPy27
-+, pygments
- , pytest
- , pytestcov
- , uvloop
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     sha256 = "0wcj8prkijb889ic8n6varms7xkwy028hhw0imgkd1i0p64lm3m4";
-   };
- 
-+  propagatedBuildInputs = [
-+    pygments
-+  ];
-+
-   checkInputs = [
-     pytest
-     pytestcov
+Fixes #91838, fixes #89482 and fixes #76249.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - 558.5MiB (~220MiB from itself)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92274
+base-commit: d3a40e7cfccba5f7362a5d14a2eedb5bfae3a661
