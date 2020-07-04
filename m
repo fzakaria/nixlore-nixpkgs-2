@@ -1,26 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu-vm: Fix useBootLoader, remove `/boot` read-only restriction
-Date: Sat, 04 Jul 2020 06:20:06 +0000
-Message-ID: <92122.rc449744667@nixpkgs.nixlore.dev>
-In-Reply-To: <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
-References: <92122@nixpkgs.nixlore.dev> <92122.patch.5b16d4c9ce16@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] chocolateDoom: 2.3.0 -> 3.0.1 (CVE-2020-14983)
+Date: Sat, 04 Jul 2020 06:23:42 +0000
+Message-ID: <92248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92122#discussion_r449744667
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92248
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -139,6 +159,8 @@ let
->  
->    # Generate a hard disk image containing a /boot partition and GRUB
->    # in the MBR.  Used when the `useBootLoader' option is set.
-> +  # Uses `runInLinuxVM` to the image in a throwaway VM.
+###### Motivation for this change
 
-I think a verb is missing here:
+Fixes CVE-2020-14983:
 
-```suggestion
-  # Uses `runInLinuxVM` to create the image in a throwaway VM.
-```
+https://github.com/chocolate-doom/chocolate-doom/blob/539ef367c9982c5945f8608b63d2236eaecc929a/NEWS.md#301-2020-06-24
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92248
+base-commit: f761c14fd2f198f64cc5483ebf9f83222f9214aa
