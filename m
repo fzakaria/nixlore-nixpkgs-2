@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Sat, 04 Jul 2020 18:01:25 +0000
-Message-ID: <91504.c653794775@nixpkgs.nixlore.dev>
-In-Reply-To: <91504@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: (g)feeds
+Date: Sat, 04 Jul 2020 21:17:50 +0000
+Message-ID: <91370.c653813851@nixpkgs.nixlore.dev>
+In-Reply-To: <91370@nixpkgs.nixlore.dev>
+References: <91370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#issuecomment-653794775
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91370#issuecomment-653813851
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also you should add yourself to `maintainers/maintainer-list.nix` such that there are two commits:
-
-* maintainers: add dasj19
-* evolution-ews: init at 3.36.4
-
-This should fix the CI error.
+Glad you found it useful. And thank you for the reminder, I forgot about this (just stashed it into a local overlay) but will try and prepare a PR in the next couple of days.
