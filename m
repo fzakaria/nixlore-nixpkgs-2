@@ -1,34 +1,46 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "Ludovic Claude" <lclaude@sophiagenetics.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jd-gui: pin gradle to 5.X in build
-Date: Sat, 04 Jul 2020 20:17:59 +0000
-Message-ID: <92292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jd-gui: pin gradle to 5.X in build
+Date: Sat, 04 Jul 2020 20:18:00 +0000
+Message-ID: <92292.patch.76ebc6d5f87a@nixpkgs.nixlore.dev>
+In-Reply-To: <92292@nixpkgs.nixlore.dev>
+References: <92292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92292/commits/76ebc6d5f87ad4bc9a03caf4f3bdbd6eb4f251e7
 X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Pin version of Gradle in the build of jd-gui to enable gradle: 5.6.4 -> 6.5.1 #92103
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92292
-base-commit: ffbbdf247a14808307ef558d71afca4ac364c795
+ pkgs/tools/security/jd-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/jd-gui/default.nix b/pkgs/tools/security/jd-gui/default.nix
+index af88fd6270f4..c4b7706c266b 100644
+--- a/pkgs/tools/security/jd-gui/default.nix
++++ b/pkgs/tools/security/jd-gui/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, jre, jdk, gradle, makeDesktopItem, perl, writeText, runtimeShell }:
++{ stdenv, fetchFromGitHub, jre, jdk, gradle_5, makeDesktopItem, perl, writeText, runtimeShell }:
+ 
+ let
+   pname = "jd-gui";
+@@ -15,7 +15,7 @@ let
+     name = "${pname}-deps";
+     inherit src;
+ 
+-    nativeBuildInputs = [ jdk perl gradle ];
++    nativeBuildInputs = [ jdk perl gradle_5 ];
+ 
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d);
+@@ -71,7 +71,7 @@ in stdenv.mkDerivation rec {
+   inherit pname version src;
+   name = "${pname}-${version}";
+ 
+-  nativeBuildInputs = [ jdk gradle ];
++  nativeBuildInputs = [ jdk gradle_5 ];
+ 
+   buildPhase = ''
+     export GRADLE_USER_HOME=$(mktemp -d)
