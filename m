@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi: 2.1.0 -> 2.2.1, add kubernetes and postgresql providers
-Date: Fri, 03 Jul 2020 01:32:55 +0000
-Message-ID: <89721.merged.1593739975@nixpkgs.nixlore.dev>
-In-Reply-To: <89721@nixpkgs.nixlore.dev>
-References: <89721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: link binary inside .app on darwin
+Date: Sat, 04 Jul 2020 22:02:54 +0000
+Message-ID: <89737.c653817233@nixpkgs.nixlore.dev>
+In-Reply-To: <89737@nixpkgs.nixlore.dev>
+References: <89737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89721
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89737#issuecomment-653817233
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8346d9fe728663063daa8b9590df96c95e3a36be.
+addressed in https://github.com/NixOS/nixpkgs/commit/cb11ab3bf64
