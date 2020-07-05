@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: init module
-Date: Sun, 05 Jul 2020 11:08:46 +0000
-Message-ID: <91734.rc449864760@nixpkgs.nixlore.dev>
-In-Reply-To: <91734.rc446900808@nixpkgs.nixlore.dev>
-References: <91734@nixpkgs.nixlore.dev> <91734.rc446900808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.52.1 -> 3.54
+Date: Sun, 05 Jul 2020 14:10:51 +0000
+Message-ID: <91746.r442680474@nixpkgs.nixlore.dev>
+In-Reply-To: <91746@nixpkgs.nixlore.dev>
+References: <91746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91734#discussion_r449864760
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91746#pullrequestreview-442680474
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      extraFlags = mkOption {
-> +        description = "Extra flags to pass to the keycloak (standalone.sh) command.";
-> +        default = "";
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
+Approved.
 
-Sorry, I was thinking something else... :smile:
+I see no issue with this.  EDIT: looked at upstream release notes, too.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
