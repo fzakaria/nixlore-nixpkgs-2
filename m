@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Sun, 05 Jul 2020 16:15:24 +0000
-Message-ID: <91504.rc449893982@nixpkgs.nixlore.dev>
-In-Reply-To: <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev> <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add ufetch-nixos package
+Date: Sun, 05 Jul 2020 19:16:59 +0000
+Message-ID: <91428.rc449909528@nixpkgs.nixlore.dev>
+In-Reply-To: <91428.patch.5b0e5c956ceb@nixpkgs.nixlore.dev>
+References: <91428@nixpkgs.nixlore.dev> <91428.patch.5b0e5c956ceb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r449893982
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91428#discussion_r449909528
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/tools/misc/ufetch-nixos/default.nix b/pkgs/tools/misc/ufetch-nixos/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_ERRORDIR = "${placeholder "out"}/share/evolution/errors";
-> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_PRIVLIBDIR = "${placeholder "out"}/lib/evolution";
-> +  PKG_CONFIG_CAMEL_1_2_CAMEL_PROVIDERDIR = "${placeholder "out"}/lib/evolution-data-server/camel-providers";
-> +  PKG_CONFIG_LIBEDATA_BOOK_1_2_BACKENDDIR = "${placeholder "out"}/lib/evolution-data-server/addressbook-backends";
-> +  PKG_CONFIG_LIBEDATA_CAL_2_0_BACKENDDIR = "${placeholder "out"}/lib/evolution-data-server/calendar-backends";
-> +  PKG_CONFIG_LIBEBACKEND_1_2_MODULEDIR = "${placeholder "out"}/lib/evolution-data-server/registry-modules";
-> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_MODULEDIR = "${placeholder "out"}/lib/evolution/modules";
-> +  PKG_CONFIG_EVOLUTION_DATA_SERVER_1_2_PRIVDATADIR = "${placeholder "out"}/share/evolution-data-server";
+> +  installPhase = ''
+> +    mkdir -p $out
+> +    cp ${src} $out
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Tiny system info for NixOS";
+> +    homepage = "https://gitlab.com/jschx/-/blob/master/ufetch-nixos";
 
-Could you move this under `cmakeFlags`, I believe it fits there better as it also configures the build.
+That URL returns a 404, did you mean `"https://gitlab.com/jschx/ufetch"`?
