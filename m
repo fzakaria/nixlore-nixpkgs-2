@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.gdcm: 3.0.6 -> 3.0.7
-Date: Sun, 05 Jul 2020 21:28:05 +0000
-Message-ID: <92377.c653941360@nixpkgs.nixlore.dev>
-In-Reply-To: <92377@nixpkgs.nixlore.dev>
-References: <92377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy: 0.780 -> 0.782
+Date: Sun, 05 Jul 2020 21:31:10 +0000
+Message-ID: <92354.c653941649@nixpkgs.nixlore.dev>
+In-Reply-To: <92354@nixpkgs.nixlore.dev>
+References: <92354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92377#issuecomment-653941360
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92354#issuecomment-653941649
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for opening your first PR with nixpkgs @tfmoraes
+No worries, always happy to help level up tooling!
+
+It's [a small personal wrapper](https://github.com/bhipple/dotfiles/blob/master/bin/hydra) around [hydra-check](https://github.com/nix-community/hydra-check).
