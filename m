@@ -1,15 +1,15 @@
-From: "pepeiborra" <pepeiborra@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
-Date: Sun, 05 Jul 2020 10:11:10 +0000
-Message-ID: <91557.c653868839@nixpkgs.nixlore.dev>
-In-Reply-To: <91557@nixpkgs.nixlore.dev>
-References: <91557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper: init at 2.0.1
+Date: Sun, 05 Jul 2020 10:21:05 +0000
+Message-ID: <91647.c653869914@nixpkgs.nixlore.dev>
+In-Reply-To: <91647@nixpkgs.nixlore.dev>
+References: <91647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-653868839
-X-GitHub-Login: pepeiborra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91647#issuecomment-653869914
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good to merge now or are there any changes requested?
+Why is `buildPhase` set explicitly? If there is a reason, please respect `enableParallelBuilding` attribute.
