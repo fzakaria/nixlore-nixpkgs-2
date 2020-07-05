@@ -1,36 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.49.0 -> 3.50.0
-Date: Sun, 05 Jul 2020 18:13:02 +0000
-Message-ID: <92355.patch.d4f3a4013760@nixpkgs.nixlore.dev>
-In-Reply-To: <92355@nixpkgs.nixlore.dev>
-References: <92355@nixpkgs.nixlore.dev>
+Subject: Can't change display resolution in Virtualbox
+Date: Sun, 05 Jul 2020 18:15:56 +0000
+Message-ID: <92356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92355/commits/d4f3a40137604e20c05e14432ce6d8d9b9ebe76f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92356
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/iris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+when i change the display resolution in KDE in Virtualbox, the window changes for 0.5 sec. and changes back to 800x600
 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 5cc3a957d260..796812a9bd0e 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.49.0";
-+  version = "3.50.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0zddm7286iwx437gjz47m4g28s8gdcxnm2hmly9w1dzi08aa4fas";
-+    sha256 = "04miwf0dqb8jir9g7xkfnn3l62bdn74ap03kqzz2v3byg64f1p0g";
-   };
- 
-   propagatedBuildInputs = [
+it makes no difference if it is the live image or installed
+
+https://peertube.social/videos/watch/31518aaa-5363-4513-822e-e3e583819d1b
+
+it is not a problem with pantheon desktop
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+be able to changes display resolution
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.50, NixOS, 20.03.2425.9a3e34ae601 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92356
