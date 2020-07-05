@@ -1,31 +1,27 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/manual: Fix invalid link reference in release notes
-Date: Sun, 05 Jul 2020 16:22:43 +0000
-Message-ID: <92350.patch.de00fa10414d@nixpkgs.nixlore.dev>
-In-Reply-To: <92350@nixpkgs.nixlore.dev>
-References: <92350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feeds: init at 0.16.1
+Date: Sun, 05 Jul 2020 16:24:57 +0000
+Message-ID: <92339.rc449894744@nixpkgs.nixlore.dev>
+In-Reply-To: <92339.rc449887699@nixpkgs.nixlore.dev>
+References: <92339@nixpkgs.nixlore.dev> <92339.rc449887699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92350/commits/de00fa10414db552fd9061de0add1f8330c5cd12
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92339#discussion_r449894744
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/feedreaders/feeds/default.nix b/pkgs/applications/networking/feedreaders/feeds/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    };
+> +
+> +    propagatedBuildInputs = with python3.pkgs; [
+> +      requests
+> +      six
+> +    ];
+> +
+> +    doCheck = false;
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index a28ce4721fef..93238a5233fa 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -684,7 +684,7 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-    </listitem>
-    <listitem>
-     <para>
--     The <link linkend="opt-nix.buildMachine">nix.buildMachine</link> option is now type-checked.
-+     The <link linkend="opt-nix.buildMachines">nix.buildMachines</link> option is now type-checked.
-      There are no functional changes, however this may require updating some configurations to use correct types for all attributes.
-     </para>
-    </listitem>
+Default `checkPhase` doesn't seem to do anything (`Ran 0 tests..`). I'm not familiar with Python ecosystem at all, perhaps I'm just missing a `checkInputs` dependency but I simply don't know how to properly invoke the check phase so that tests are ran (the tests folder and its contents are present in the PyPI archive).
