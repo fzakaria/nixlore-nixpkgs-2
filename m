@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man: 2.9.2 -> 2.9.3
-Date: Sun, 05 Jul 2020 15:29:04 +0000
-Message-ID: <92345.patch.906c5604bf09@nixpkgs.nixlore.dev>
-In-Reply-To: <92345@nixpkgs.nixlore.dev>
-References: <92345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feeds: init at 0.16.1
+Date: Sun, 05 Jul 2020 15:29:48 +0000
+Message-ID: <92339.rc449889724@nixpkgs.nixlore.dev>
+In-Reply-To: <92339.rc449886751@nixpkgs.nixlore.dev>
+References: <92339@nixpkgs.nixlore.dev> <92339.rc449886751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92345/commits/906c5604bf09ae87f0eb6e024628c765c0d60fb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92339#discussion_r449889724
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/man-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/feedreaders/feeds/default.nix b/pkgs/applications/networking/feedreaders/feeds/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +      homepage = "https://github.com/kurtmckee/listparser";
+> +      license = licenses.lgpl3;
+> +      maintainers = [
+> +        maintainers.pbogdan
+> +      ];
+> +      platforms = platforms.linux;
+> +    };
+> +  };
 
-diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
-index f5cbef8b0226..68e1aaa4d613 100644
---- a/pkgs/tools/misc/man-db/default.nix
-+++ b/pkgs/tools/misc/man-db/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libpipeline, db, groff, libiconv, makeWrapper, buildPackages }:
- 
- stdenv.mkDerivation rec {
--  name = "man-db-2.9.2";
-+  name = "man-db-2.9.3";
- 
-   src = fetchurl {
-     url = "mirror://savannah/man-db/${name}.tar.xz";
--    sha256 = "0z04kwv5ymmd0pzadpaag696jfckg6rbz8x4jrgj09bmqqk3yf3v";
-+    sha256 = "1f4palf5bdyf3f8sa0981cqxn9cjcr2pz53ngrrsybb9n0da2nps";
-   };
- 
-   outputs = [ "out" "doc" ];
+Correction: It looks like the tests are included in the pypi package, so you might not need to pull the sources directly from the git repo.
+
+@worldofpeace You asked me to do this before for https://github.com/NixOS/nixpkgs/pull/64705. What do you suggest here?
