@@ -1,33 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feeds: init at 0.16.1
-Date: Sun, 05 Jul 2020 15:15:03 +0000
-Message-ID: <92339.rc449888498@nixpkgs.nixlore.dev>
-In-Reply-To: <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
-References: <92339@nixpkgs.nixlore.dev> <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update percona tools
+Date: Sun, 05 Jul 2020 15:16:32 +0000
+Message-ID: <92343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92339#discussion_r449888498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92343
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/feeds/default.nix b/pkgs/applications/networking/feedreaders/feeds/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +    sha256 = "0zq45arw0jnx4zq11bg5q8j7cmwh6bqv15xhpdid2fnwrs4x2m8r";
-> +  };
-> +
-> +  format = "other";
-> +
-> +  nativeBuildInputs = [
-> +    appstream
-> +    gobject-introspection
+###### Motivation for this change
+Update percona tools:
+- percona toolkit update to 3.2.0
+- percona-xtrabackup to 2.4.20
+- add percona-xtrabackup 8.0.13
 
-```suggestion
+###### Things done
 
-    glib # for glib-compile-schemas
-    gobject-introspection
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-glib is needed at build time as well: https://gitlab.gnome.org/World/gfeeds/-/blob/d8bd1edb496cb9c397094278527a58bd759460ac/meson_post_install.py#L14
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92343
+base-commit: c97af76d75751d86c2e92855b75a83d1a10e56d2
