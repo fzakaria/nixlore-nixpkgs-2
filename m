@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moodle: 3.8.3 -> 3.9
-Date: Sun, 05 Jul 2020 19:50:32 +0000
-Message-ID: <92368.patch.1a1f2b05923d@nixpkgs.nixlore.dev>
-In-Reply-To: <92368@nixpkgs.nixlore.dev>
-References: <92368@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.math-functions fails tests on darwin
+Date: Sun, 05 Jul 2020 19:52:08 +0000
+Message-ID: <92366.c653931411@nixpkgs.nixlore.dev>
+In-Reply-To: <92366@nixpkgs.nixlore.dev>
+References: <92366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92368/commits/1a1f2b05923d75353acc6b8fe9a753c6fbc8475d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92366#issuecomment-653931411
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 62de7620c5e4..ec3fa2287b95 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, writeText }:
- 
- let
--  version = "3.8.3";
-+  version = "3.9";
-   stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    sha256 = "1anjv4gvbb6833j04a1b4aaysnl4h0x96sr1hhm4nm5kq2fimjd1";
-+    sha256 = "1splsxdxzwf49zxrdb4q05fj60agqyzv0ikvk05gaf49qqd8rznz";
-   };
- 
-   phpConfig = writeText "config.php" ''
+Actually, the output is weird.  It's like... a tiny difference in float precision?  :thinking:  OK, filed upstream: https://github.com/bos/math-functions/issues/63
