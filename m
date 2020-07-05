@@ -1,19 +1,27 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
-Date: Sun, 05 Jul 2020 04:23:16 +0000
-Message-ID: <91973.c653840393@nixpkgs.nixlore.dev>
-In-Reply-To: <91973@nixpkgs.nixlore.dev>
-References: <91973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyscard: Fix build on Darwin
+Date: Sun, 05 Jul 2020 04:36:22 +0000
+Message-ID: <91717.rc449833245@nixpkgs.nixlore.dev>
+In-Reply-To: <91717.rc447190062@nixpkgs.nixlore.dev>
+References: <91717@nixpkgs.nixlore.dev> <91717.rc447190062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-653840393
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91717#discussion_r449833245
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just happened to read the documentation and found what you mean with the profile, so my answer is no, I do not.
+> diff --git a/pkgs/development/python-modules/pyscard/ignore-macos-bug.patch b/pkgs/development/python-modules/pyscard/ignore-macos-bug.patch
+> @@ -1,19 +1,18 @@
+> [...]
+> +-            version = version.split('-')[1]  # '10.14'
+> +-            major, minor = map(int, version.split('.'))  # (10, 14)
+> +-            if major == 10 and minor < 13:
+> +-                expected = "Unkown error: 0x00000001"
+> +-
+>  -        self.assertEqual(res, expected)
+>  +        macos_bug_expected = "Unkown error: 0x00000001"
+>  +        self.assertIn(res, [expected, macos_bug_expected])
 
-For those curious:
-- https://nixos.org/nixos/manual/index.html#sec-profile-hardened
-- https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/hardened.nix
+I agree with that. I'll make a pull request and propose the change.
