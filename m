@@ -1,26 +1,37 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nftables: 0.9.3 -> 0.9.6
-Date: Sun, 05 Jul 2020 20:42:17 +0000
-Message-ID: <92370.c653936759@nixpkgs.nixlore.dev>
-In-Reply-To: <92370@nixpkgs.nixlore.dev>
-References: <92370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy: 0.780 -> 0.782
+Date: Sun, 05 Jul 2020 20:46:52 +0000
+Message-ID: <92354.c653937246@nixpkgs.nixlore.dev>
+In-Reply-To: <92354@nixpkgs.nixlore.dev>
+References: <92354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92370#issuecomment-653936759
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92354#issuecomment-653937246
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+`zfs-replicate` is also failing on master
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64_linux
-- [x] executables tested on x86_64_linux
-- [x] all depending packages build
-- [x] license matches [upstream](https://netfilter.org/about.html#license)
+```
+$ hydra zfs-replicate                                                 
+********************************************************************************
+Unstable:
+Build Status for nixpkgs.zfs-replicate.x86_64-linux on unstable
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-26 - https://hydra.nixos.org/build/123239553
 
-##### Comments
-
-Maintainer is missing: @dtzWill @Izorkin You have touched the file quite often, would one of you become maintainer?
+Last Builds:
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-20 - https://hydra.nixos.org/build/122659639
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-19 - https://hydra.nixos.org/build/122617130
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-16 - https://hydra.nixos.org/build/122270327
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-11 - https://hydra.nixos.org/build/122060284
+✖ (Failed) zfs-replicate-1.1.14 from 2020-06-03 - https://hydra.nixos.org/build/120821203
+✔ zfs-replicate-1.1.14 from 2020-05-12 - https://hydra.nixos.org/build/119099638
+✔ zfs-replicate-1.1.14 from 2020-05-06 - https://hydra.nixos.org/build/118348726
+✔ zfs-replicate-1.1.14 from 2020-04-28 - https://hydra.nixos.org/build/117847378
+✔ zfs-replicate-1.1.14 from 2020-04-23 - https://hydra.nixos.org/build/117366734
+********************************************************************************
+Release 20.03:
+Build Status for nixpkgs.zfs-replicate.x86_64-linux on 20.03
+✔ zfs-replicate-1.1.14 from 2020-06-28 - https://hydra.nixos.org/build/123283264
