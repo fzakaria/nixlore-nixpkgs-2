@@ -1,15 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: add "fetchConfigured" for fetching only things required for the build
-Date: Sat, 04 Jul 2020 23:49:57 +0000
-Message-ID: <92302.c653824023@nixpkgs.nixlore.dev>
-In-Reply-To: <92302@nixpkgs.nixlore.dev>
-References: <92302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/molly-brown: init
+Date: Sun, 05 Jul 2020 00:46:16 +0000
+Message-ID: <92220.rc449817860@nixpkgs.nixlore.dev>
+In-Reply-To: <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
+References: <92220@nixpkgs.nixlore.dev> <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92302#issuecomment-653824023
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#discussion_r449817860
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gvisor python37Packages.dm-sonnet bazel-watcher python37Packages.tensorflow-probability python37Packages.tensorflow python37Packages.tensorflow-build_2
+> diff --git a/nixos/modules/services/web-servers/molly-brown.nix b/nixos/modules/services/web-servers/molly-brown.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    users.users.molly-brown = {
+> +      description = "molly-brown gemini server user";
+> +      group = "molly-brown";
+> +      home = homeDir;
+> +      createHome = true;
+
+Use `StateDirectory` to provision this directory instead.
