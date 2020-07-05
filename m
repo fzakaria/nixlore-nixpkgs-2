@@ -1,18 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Sun, 05 Jul 2020 09:53:03 +0000
-Message-ID: <91504.c653866961@nixpkgs.nixlore.dev>
-In-Reply-To: <91504@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] use latest protobuf (3.12), remove overrides where possible
+Date: Sun, 05 Jul 2020 10:27:58 +0000
+Message-ID: <91446.rc449861041@nixpkgs.nixlore.dev>
+In-Reply-To: <91446.rc449003170@nixpkgs.nixlore.dev>
+References: <91446@nixpkgs.nixlore.dev> <91446.rc449003170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#issuecomment-653866961
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#discussion_r449861041
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you rebase (`git rebase -i master`, `git push -f`) the branch so that there is only the relevant commit and no useless merges?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5212,7 +5210,7 @@ in {
+>    protobuf = callPackage ../development/python-modules/protobuf {
+>      disabled = isPyPy;
+>      doCheck = !isPy3k;
+> -    protobuf = pkgs.protobuf3_8;
+> +    protobuf = pkgs.protobuf3_12;
 
-I finally managed to get the commit history down to one commit but because I had an update merge in between, I triggered automatically a review request from all the maintainers who merged things into master. Sorry for that, I'll try to not do it again, I still struggle to squash things...
-I think I found an easier way that seems to work for me: https://stackoverflow.com/a/53336320/5073290
+My take is: let's get this into master/staging and fix breakages that might happen. If there are breakages, these should be fixed in upstream, but we'll never discover them if we stick to the old version of protobuf.
