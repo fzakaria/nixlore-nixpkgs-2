@@ -1,15 +1,22 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaggle: init at 1.5.6
-Date: Sun, 05 Jul 2020 01:49:17 +0000
-Message-ID: <92147.merged.1593913757@nixpkgs.nixlore.dev>
-In-Reply-To: <92147@nixpkgs.nixlore.dev>
-References: <92147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fixup awk references
+Date: Sun, 05 Jul 2020 01:55:54 +0000
+Message-ID: <92229.rc449821567@nixpkgs.nixlore.dev>
+In-Reply-To: <92229.patch.b45a76916ee7@nixpkgs.nixlore.dev>
+References: <92229@nixpkgs.nixlore.dev> <92229.patch.b45a76916ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92147
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92229#discussion_r449821567
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f233572fdc9730c967f4a378ebd760167385d302.
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -165,6 +166,8 @@ let
+>            -i $out/share/fish/functions/{__fish_config_interactive.fish,fish_config.fish,fish_update_completions.fish}
+>        sed -i "s|/usr/local/sbin /sbin /usr/sbin||"         \
+>               $out/share/fish/completions/{sudo.fish,doas.fish}
+> +      sed -e "s| awk | ${gawk}/bin/awk |" \
+
+Minor nit: I don't think `-e` is necessary.
