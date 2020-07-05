@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 19.12.27 -> 20.06.07
-Date: Sun, 05 Jul 2020 19:07:25 +0000
-Message-ID: <92363.patch.829e32b1048e@nixpkgs.nixlore.dev>
-In-Reply-To: <92363@nixpkgs.nixlore.dev>
-References: <92363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snes9x-gtk: fix GSettings crash when opening file picker
+Date: Sun, 05 Jul 2020 19:09:23 +0000
+Message-ID: <92364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92363/commits/829e32b1048e410005d148177440b9a4a60b4120
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92364
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 9cebdc331065..53c8e5399893 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "19.12.27";
-+  version = "20.06.07";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "0pjbi2g7wk8gyr4lvp8fvcb8z29kc3l6v19a45axgadnc609hqw7";
-+    sha256 = "0irib8qywc32cqxchb4z20p0vnyvlgxk8z4vqa5lzx7cd4xmflm1";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+###### Motivation for this change
+Without this, when pressing the "Open ROM Image" button, the application crashes:
+```
+(snes9x-gtk:30675): GLib-GIO-ERROR **: 21:05:41.941: No GSettings schemas are installed on the system
+zsh: trace trap (core dumped)  snes9x-gtk
+```
+Issue seems to have gotten introduced with [this commit](https://github.com/NixOS/nixpkgs/commit/d13a19cfbaf43b1ad2fcf835b1a05410c2f98bcb).
+
+This makes it impossible to pick a ROM, so the application is essentially useless. When adding `wrapGAppsHook` back as a `nativeBuildInput`, the issue doesn't seem to occur anymore. Not sure why this was removed in the first place.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92364
+base-commit: 6f1a37a4f1cdc86e03f98ed1508b1a93f246bf6e
