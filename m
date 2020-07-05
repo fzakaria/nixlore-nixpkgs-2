@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] help2man: 1.47.15 -> 1.47.16
-Date: Sun, 05 Jul 2020 01:13:44 +0000
-Message-ID: <92304.patch.0f9d8ce4c6f6@nixpkgs.nixlore.dev>
-In-Reply-To: <92304@nixpkgs.nixlore.dev>
-References: <92304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidoc: enable on darwin
+Date: Sun, 05 Jul 2020 01:18:23 +0000
+Message-ID: <92300.merged.1593911903@nixpkgs.nixlore.dev>
+In-Reply-To: <92300@nixpkgs.nixlore.dev>
+References: <92300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92304/commits/0f9d8ce4c6f64598a80bb0d9357d0c5ab600b87b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92300
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/help2man/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index e23ccf27323c..74ba7f55093d 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perlPackages, gettext }:
- 
- stdenv.mkDerivation rec {
--  name = "help2man-1.47.15";
-+  name = "help2man-1.47.16";
- 
-   src = fetchurl {
-     url = "mirror://gnu/help2man/${name}.tar.xz";
--    sha256 = "076dvc0z0qp73rpmg0c8bkpfh969h4gzzc442hv1bcyf1srkann2";
-+    sha256 = "1x586h7wvripcay35kdh2kvydx84y8yy93ffjah2rqw6bc65iy1y";
-   };
- 
-   nativeBuildInputs = [ gettext perlPackages.LocaleGettext ];
+Merged into master as c93e159e53aaa7f0feab35db6c3eb460d8197182.
