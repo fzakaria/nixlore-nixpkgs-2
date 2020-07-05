@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxcfs: 4.0.3 -> 4.0.4
-Date: Sun, 05 Jul 2020 14:56:44 +0000
-Message-ID: <92341.patch.e665ab6036c3@nixpkgs.nixlore.dev>
-In-Reply-To: <92341@nixpkgs.nixlore.dev>
-References: <92341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feeds: init at 0.16.1
+Date: Sun, 05 Jul 2020 15:05:21 +0000
+Message-ID: <92339.rc449887667@nixpkgs.nixlore.dev>
+In-Reply-To: <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
+References: <92339@nixpkgs.nixlore.dev> <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92341/commits/e665ab6036c33953424185c8d7a2693a40e61ecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92339#discussion_r449887667
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lxcfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/feedreaders/feeds/default.nix b/pkgs/applications/networking/feedreaders/feeds/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +, glib
+> +, gtk3
+> +, libhandy
+> +, webkitgtk
+> +, python3
+> +}:
+> +let
+> +  listparser = python3.pkgs.buildPythonPackage rec {
 
-diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
-index 4011b3885625..31e5306ca2ec 100644
---- a/pkgs/os-specific/linux/lxcfs/default.nix
-+++ b/pkgs/os-specific/linux/lxcfs/default.nix
-@@ -4,13 +4,13 @@
- 
- with stdenv.lib;
- stdenv.mkDerivation rec {
--  name = "lxcfs-4.0.3";
-+  name = "lxcfs-4.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "lxc";
-     repo = "lxcfs";
-     rev = name;
--    sha256 = "0v6c5vc3i1l4sy4iamzdqvwibj6xr1lna4w1hxkn3s6jggcbxwca";
-+    sha256 = "0m97h9mj23i2cb8r4bqpakhnz4a0bb7jxvr207pydq60railp7nm";
-   };
- 
-   nativeBuildInputs = [ pkgconfig help2man autoreconfHook ];
+Why not add this to python-packages?
