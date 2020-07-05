@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] padthv1: 0.9.14 -> 0.9.15
-Date: Sun, 05 Jul 2020 21:35:03 +0000
-Message-ID: <92379.patch.73c4c2fde3b6@nixpkgs.nixlore.dev>
-In-Reply-To: <92379@nixpkgs.nixlore.dev>
-References: <92379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Package.nibabel: 3.1.0 -> 3.1.1
+Date: Sun, 05 Jul 2020 21:36:16 +0000
+Message-ID: <92380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92379/commits/73c4c2fde3b6c203deadf666472b736cce3f6b30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92380
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/padthv1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/padthv1/default.nix b/pkgs/applications/audio/padthv1/default.nix
-index 19bd6ecc0c8a..9d6b7dcf7f1f 100644
---- a/pkgs/applications/audio/padthv1/default.nix
-+++ b/pkgs/applications/audio/padthv1/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "padthv1";
--  version = "0.9.14";
-+  version = "0.9.15";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/padthv1/${pname}-${version}.tar.gz";
--    sha256 = "079iwwlkl1gscyv70v9ambad8shxbs0ixdfp0vsl6dbh87b09qzh";
-+    sha256 = "18ma429kamifcvjmsv0hysxk7qn2r9br4fia929bvfccapck98y1";
-   };
- 
-   buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools fftw ];
+Update to 3.1.1 version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92380
+base-commit: d4cf52c414936c066c04f95b15f51e39fa68fbef
