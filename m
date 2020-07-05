@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.mirage-crypto:_0.8.0_=E2=86=92_0.?= =?utf-8?q?8.1,_tls:_0.12.2_=E2=86=92_0.12.3?=
-Date: Sun, 05 Jul 2020 11:03:27 +0000
-Message-ID: <92324.c653874159@nixpkgs.nixlore.dev>
-In-Reply-To: <92324@nixpkgs.nixlore.dev>
-References: <92324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add danish support
+Date: Sun, 05 Jul 2020 11:13:33 +0000
+Message-ID: <92311.r442668089@nixpkgs.nixlore.dev>
+In-Reply-To: <92311@nixpkgs.nixlore.dev>
+References: <92311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92324#issuecomment-653874159
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92311#pullrequestreview-442668089
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackline dune-release ocamlPackages.opium ocamlPackages.ocsigen-start ocamlPackages.irmin-unix
+Approved.
+
+Looks good. Curious what's the size increase of such change?
+
+Reviewed-by: mmilata <mmilata@users.noreply.github.com>
