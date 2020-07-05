@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hglib: re-enable test_merge_prompt_cb
-Date: Sun, 05 Jul 2020 07:03:58 +0000
-Message-ID: <92310.merged.1593932638@nixpkgs.nixlore.dev>
-In-Reply-To: <92310@nixpkgs.nixlore.dev>
-References: <92310@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Blender OpenCL GPU acceleration?
+Date: Sun, 05 Jul 2020 07:45:27 +0000
+Message-ID: <92219.c653854098@nixpkgs.nixlore.dev>
+In-Reply-To: <92219@nixpkgs.nixlore.dev>
+References: <92219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92310
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92219#issuecomment-653854098
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c453add934ed6e2a21da6ece4a192acb058fcd5.
+Thanks @acowley. Closing this issue since everything seems to be moving forward in NixOS/OpenCL-land.
