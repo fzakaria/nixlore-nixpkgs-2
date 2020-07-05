@@ -1,32 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.mockery: fix build on darwin
-Date: Sun, 05 Jul 2020 20:36:30 +0000
-Message-ID: <92374.patch.f25f7eb7f338@nixpkgs.nixlore.dev>
-In-Reply-To: <92374@nixpkgs.nixlore.dev>
-References: <92374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password: 1.1.1 -> 1.2.0
+Date: Sun, 05 Jul 2020 20:38:51 +0000
+Message-ID: <92375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92374/commits/f25f7eb7f3388e4998293e88142148aada9ae3f8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92375
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Another new 1password release. Release notes state that bash and zsh completion is added, though you have to manually enable it as per their help section. (`source <(op completion bash)` for bash, `eval "$(op _completion zsh)"; compdef _op op` for zsh). Not sure if we can automate this.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 19f7685f7860..5a5204c3db36 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -312,6 +312,9 @@ self: super: {
-   memcache = dontCheck super.memcache;
-   metrics = dontCheck super.metrics;
-   milena = dontCheck super.milena;
-+  mockery = if pkgs.stdenv.isDarwin
-+    then overrideCabal super.mockery (drv: { preCheck = "export TRAVIS=true"; }) # darwin doesn't have sub-second resolution https://github.com/hspec/mockery/issues/11
-+    else super.mockery;
-   modular-arithmetic = dontCheck super.modular-arithmetic; # tests require a very old Glob (0.7.*)
-   nats-queue = dontCheck super.nats-queue;
-   netpbm = dontCheck super.netpbm;
+Added myself as a maintainer as well, as i actively use this application a lot.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92375
+base-commit: 6fcb972b9e18f8adceba7872503eb0ed3cdc6d67
