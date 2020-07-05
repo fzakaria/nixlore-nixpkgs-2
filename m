@@ -1,27 +1,27 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia-designer: init at 2020.4.1
-Date: Sun, 05 Jul 2020 18:36:24 +0000
-Message-ID: <92093.rc449906136@nixpkgs.nixlore.dev>
-In-Reply-To: <92093.patch.506492df9cd2@nixpkgs.nixlore.dev>
-References: <92093@nixpkgs.nixlore.dev> <92093.patch.506492df9cd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
+Date: Sun, 05 Jul 2020 18:36:52 +0000
+Message-ID: <92106.rc449906152@nixpkgs.nixlore.dev>
+In-Reply-To: <92106.rc449321838@nixpkgs.nixlore.dev>
+References: <92106@nixpkgs.nixlore.dev> <92106.rc449321838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92093#discussion_r449906136
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449906152
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/insomnia/designer.nix b/pkgs/development/web/insomnia/designer.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -66,21 +67,15 @@ in
 > [...]
-> +  ];
-> +in stdenv.mkDerivation rec {
-> +  pname = "insomnia-designer";
-> +  version = "2020.2.2";
-> +
-> +  src = fetchurl {
-> +    url =
-> +      "https://github.com/Kong/insomnia/releases/download/designer@${version}/Insomnia.Designer-${version}.deb";
+> -        type = types.str;
+> +        type = types.nullOr types.str;
+>          default = "770";
+>          example = "775";
+>          description = ''
+>            The permissions to set for download-dir and incomplete-dir.
+> -          They will be applied on every service start.
+> +          If not null, they will be applied on every service start.
 
-Is there a reason why you are using the debian package instead of building from source?
+This remark is correct and I think the currently suggested description is better.
