@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "cmake: only set output paths with multiple outputs"
-Date: Sun, 05 Jul 2020 21:48:46 +0000
-Message-ID: <92298.merged.1593985726@nixpkgs.nixlore.dev>
-In-Reply-To: <92298@nixpkgs.nixlore.dev>
-References: <92298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.gdcm: 3.0.6 -> 3.0.7
+Date: Sun, 05 Jul 2020 21:50:33 +0000
+Message-ID: <92377.rc449922437@nixpkgs.nixlore.dev>
+In-Reply-To: <92377.rc449920182@nixpkgs.nixlore.dev>
+References: <92377@nixpkgs.nixlore.dev> <92377.rc449920182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92298
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92377#discussion_r449922437
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b01f3911536075d1ecffe4a18a87d446cc69b329.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -759,6 +759,8 @@ in {
+>  
+>    fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
+>  
+> +
+> +
+
+Removed these 2 blank lines
