@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Sun, 05 Jul 2020 16:14:25 +0000
-Message-ID: <91504.rc449893865@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2020 16:15:24 +0000
+Message-ID: <91504.rc449893982@nixpkgs.nixlore.dev>
 In-Reply-To: <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
 References: <91504@nixpkgs.nixlore.dev> <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r449893865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r449893982
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +    sqlite libgdata
-> +    gtk3 webkitgtk
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DWITH_MSPACK=OFF"
-> +    "-DCMAKE_BUILD_TYPE=Debug"
-> +  ];
+> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_ERRORDIR = "${placeholder "out"}/share/evolution/errors";
+> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_PRIVLIBDIR = "${placeholder "out"}/lib/evolution";
+> +  PKG_CONFIG_CAMEL_1_2_CAMEL_PROVIDERDIR = "${placeholder "out"}/lib/evolution-data-server/camel-providers";
+> +  PKG_CONFIG_LIBEDATA_BOOK_1_2_BACKENDDIR = "${placeholder "out"}/lib/evolution-data-server/addressbook-backends";
+> +  PKG_CONFIG_LIBEDATA_CAL_2_0_BACKENDDIR = "${placeholder "out"}/lib/evolution-data-server/calendar-backends";
+> +  PKG_CONFIG_LIBEBACKEND_1_2_MODULEDIR = "${placeholder "out"}/lib/evolution-data-server/registry-modules";
+> +  PKG_CONFIG_EVOLUTION_SHELL_3_0_MODULEDIR = "${placeholder "out"}/lib/evolution/modules";
+> +  PKG_CONFIG_EVOLUTION_DATA_SERVER_1_2_PRIVDATADIR = "${placeholder "out"}/share/evolution-data-server";
 
-It would be nicer to use https://github.com/NixOS/nixpkgs/blob/7b2bdbea75a202c416941798aeb9544e2596fa3d/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L92:
-
-```suggestion
-  ];
-
-  cmakeBuildType = "Debug";
-```
-
-But perhaps we should use the default release builds.
+Could you move this under `cmakeFlags`, I believe it fits there better as it also configures the build.
