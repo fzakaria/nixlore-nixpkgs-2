@@ -1,33 +1,38 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.repmgr 5.0.0 -> 5.1.0
-Date: Sun, 05 Jul 2020 19:02:43 +0000
-Message-ID: <92362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.repmgr 5.0.0 -> 5.1.0
+Date: Sun, 05 Jul 2020 19:02:44 +0000
+Message-ID: <92362.patch.953bc7ecebd9@nixpkgs.nixlore.dev>
+In-Reply-To: <92362@nixpkgs.nixlore.dev>
+References: <92362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92362/commits/953bc7ecebd9aac7a4ca50571ba6a1db6cf8789c
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Version bump to the latest stable version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92362
-base-commit: 6f1a37a4f1cdc86e03f98ed1508b1a93f246bf6e
+ pkgs/servers/sql/postgresql/ext/repmgr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+index 4ac74b2620bc..a2e319170bd4 100644
+--- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
++++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "repmgr";
+-  version = "5.0.0";
++  version = "5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "2ndQuadrant";
+     repo = "repmgr";
+     rev = "v${version}";
+-    sha256 = "0zrpv17zrgl8hynbzaaqj17qrchc8r9qwpqh8y10b0v3xdr22ayl";
++    sha256 = "1igcy98ggwyx8zg4g4kz7xb32b7vc3h668r5wbfk4w49x9v97f4m";
+   };
+ 
+   nativeBuildInputs = [ flex ];
