@@ -1,55 +1,50 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppx=5Ftools:_6.1_=E2=86=92_6.2?=
-Date: Sun, 05 Jul 2020 12:34:12 +0000
-Message-ID: <92328.patch.9d348b53f561@nixpkgs.nixlore.dev>
-In-Reply-To: <92328@nixpkgs.nixlore.dev>
-References: <92328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] roundcube: Added new option `maxAttachmentSize` to configure max attachment size
+Date: Sun, 05 Jul 2020 12:36:09 +0000
+Message-ID: <92329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92328/commits/9d348b53f5619eb7d3a32221517600de4dfaa943
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92329
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ppx_tools/default.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+###### Motivation for this change
+Previously the attachment size was fixed to 18MB.
 
-diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-index a8d438d3731d..5f3f0916178a 100644
---- a/pkgs/development/ocaml-modules/ppx_tools/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-@@ -1,6 +1,11 @@
- { stdenv, fetchFromGitHub, buildDunePackage, ocaml, findlib }:
- 
--let param = {
-+let param =
-+  let v6_2 = {
-+    version = "6.2";
-+    sha256 = "0qf4fwnn4hhk52kjw9frv21v23azqnn4mjvwf1hs0nxf7q4kacb5";
-+  }; in
-+{
-   "4.02" = {
-     version = "5.0+4.02.0";
-     sha256 = "16drjk0qafjls8blng69qiv35a84wlafpk16grrg2i3x19p8dlj8"; };
-@@ -20,15 +25,10 @@ let param = {
-   "4.07" = {
-     version = "5.1+4.06.0";
-     sha256 = "1ww4cspdpgjjsgiv71s0im5yjkr3544x96wsq1vpdacq7dr7zwiw"; };
--  "4.08" = {
--    version = "5.3+4.08.0";
--    sha256 = "0vdmhs3hpmh5iclx4lzgdpf362m4l35zprxs73r84z1yhr4jcr4m"; };
--  "4.09" = {
--    version = "6.0+4.08.0";
--    sha256 = "056cmdajap8mbb8k0raj0cq0y4jf7pf5x0hlivm92w2v7xxf59ns"; };
--  "4.10" = {
--    version = "6.1+4.10.0";
--    sha256 = "0ccx2g4zpwnv52bbzhgxji1nvzmn80jwiqalwwc4s60i9qg51llw"; };
-+  "4.08" = v6_2;
-+  "4.09" = v6_2;
-+  "4.10" = v6_2;
-+  "4.11" = v6_2;
- }.${ocaml.meta.branch};
- in
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+remote: Enumerating objects: 899, done.
+remote: Counting objects: 100% (504/504), done.
+remote: Compressing objects: 100% (113/113), done.
+remote: Total 261 (delta 187), reused 192 (delta 133), pack-reused 0
+Receiving objects: 100% (261/261), 46.02 KiB | 184.00 KiB/s, done.
+Resolving deltas: 100% (187/187), completed with 95 local objects.
+From https://github.com/NixOS/nixpkgs
+   cda41cf743f..e0f07f9b8d7  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/asbachb/.cache/nixpkgs-review/rev-a7fd1e090903ae4ebac97d5f9dd7e3d01467bffb-dirty/nixpkgs e0f07f9b8d737eff6d7f90847f8360afc79fb90a
+Preparing worktree (detached HEAD e0f07f9b8d7)
+Updating files: 100% (22040/22040), done.
+HEAD is now at e0f07f9b8d7 Merge pull request #63165 from CRTified/module/initrd-ovpn
+$ nix-env -f /home/asbachb/.cache/nixpkgs-review/rev-a7fd1e090903ae4ebac97d5f9dd7e3d01467bffb-dirty/nixpkgs -qaP --xml --out-path --show-trace
+No diff detected, stopping review...
+$ git worktree prune
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92329
+base-commit: 869dfc09c97cfcfbb0bce1890e10aeb17d033c39
