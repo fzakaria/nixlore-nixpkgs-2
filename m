@@ -1,56 +1,33 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] endgame-singularity: add option to disable the default music pack
-Date: Sun, 05 Jul 2020 15:50:30 +0000
-Message-ID: <92346.patch.c823b4c37459@nixpkgs.nixlore.dev>
-In-Reply-To: <92346@nixpkgs.nixlore.dev>
-References: <92346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: fix python2 build on darwin
+Date: Sun, 05 Jul 2020 15:51:30 +0000
+Message-ID: <92347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92346/commits/c823b4c374599508b3c95b3357da03e9f51f3221
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92347
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the heaviest part of the game. People may not want to have it take
-space or may want to use their own music.
----
- pkgs/games/endgame-singularity/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
-index c6355d05fa1f..4e855dbd053f 100644
---- a/pkgs/games/endgame-singularity/default.nix
-+++ b/pkgs/games/endgame-singularity/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , unzip
- , python3
-+, enableDefaultMusicPack ? true
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -16,18 +17,19 @@ python3.pkgs.buildPythonApplication rec {
-       rev = "v${version}";
-       sha256 = "0ndrnxwii8lag6vrjpwpf5n36hhv223bb46d431l9gsigbizv0hl";
-     })
--    (fetchurl {
-+  ] ++ stdenv.lib.optional enableDefaultMusicPack (
-+    fetchurl {
-       url = "http://www.emhsoft.com/singularity/endgame-singularity-music-007.zip";
-       sha256 = "0vf2qaf66jh56728pq1zbnw50yckjz6pf6c6qw6dl7vk60kkqnpb";
--    })
--  ];
-+    }
-+  );
-   sourceRoot = "source";
- 
-   nativeBuildInputs = [ unzip ]; # The music is zipped
-   propagatedBuildInputs = with python3.pkgs; [ pygame numpy polib ];
- 
-   # Add the music
--  postInstall = ''
-+  postInstall = stdenv.lib.optionalString enableDefaultMusicPack ''
-     cp -R "../endgame-singularity-music-007" \
-           "$(echo $out/lib/python*/site-packages/singularity)/music"
-           # ↑ we cannot glob on [...]/music, it doesn't exist yet
+Fixes #91414
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92347
+base-commit: fbf553ea2b02cef3962480ed1929573de4429b56
