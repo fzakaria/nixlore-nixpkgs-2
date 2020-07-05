@@ -1,64 +1,80 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] perlPackages.PerconaToolkit: 3.0.12 -> 3.2.0
-Date: Sun, 05 Jul 2020 15:16:33 +0000
-Message-ID: <92343.patch.3fef7f3e54cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] percona-xtrabackup 2.4: 2.4.12 -> 2.4.20
+Date: Sun, 05 Jul 2020 15:16:34 +0000
+Message-ID: <92343.patch.36e166f4fe74@nixpkgs.nixlore.dev>
 In-Reply-To: <92343@nixpkgs.nixlore.dev>
 References: <92343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92343/commits/3fef7f3e54cbfa9f1c95db053858d474f91615c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92343/commits/36e166f4fe7441ed999ffdad555137b0e93e6de3
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../perl-modules/Percona-Toolkit/default.nix  | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ .../backup/percona-xtrabackup/default.nix     | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-index 85feee36b508..b2c5437e3805 100644
---- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-+++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-@@ -1,24 +1,32 @@
--{ lib, fetchFromGitHub, buildPerlPackage, DBDmysql, DBI, IOSocketSSL, TermReadKey, shortenPerlShebang }:
-+{ stdenv, fetchFromGitHub, buildPerlPackage, shortenPerlShebang
-+, DBDmysql, DBI, IOSocketSSL, TermReadKey
-+}:
+diff --git a/pkgs/tools/backup/percona-xtrabackup/default.nix b/pkgs/tools/backup/percona-xtrabackup/default.nix
+index a610bb8e13a4..3f8c5e6e6591 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/default.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/default.nix
+@@ -1,37 +1,47 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig
+-, boost, bison, curl, ncurses, openssl, xxd
+-, libaio, libev, libgcrypt, libgpgerror, libtool, zlib
++{ stdenv, fetchFromGitHub, bison, boost, cmake, makeWrapper, pkgconfig
++, curl, cyrus_sasl, libaio, libedit, libev, libevent, libgcrypt, libgpgerror, lz4
++, ncurses, numactl, openssl, protobuf, valgrind, xxd, zlib
++, perlPackages
+ }:
  
--buildPerlPackage {
-+buildPerlPackage rec {
-   pname = "Percona-Toolkit";
--  version = "3.0.12";
-+  version = "3.2.0";
-+
+ stdenv.mkDerivation rec {
+   pname = "percona-xtrabackup";
+-  version = "2.4.12";
++  version = "2.4.20";
+ 
    src = fetchFromGitHub {
      owner = "percona";
-     repo = "percona-toolkit";
--    rev = "3.0.12";
--    sha256 = "0xk4h4dzl80kf97lbx0nznx9ajrb6kkg7k3iwca3rj6f3rqggv9y";
-+    rev = "v${version}";
-+    sha256 = "084ldpskvlfm32lfss5qqzm5y9b8hf029aa4i5pcnzgb53xaxkqx";
+     repo = "percona-xtrabackup";
+     rev = "${pname}-${version}";
+-    sha256 = "1w17v2c677b3vfnm81bs63kjbfiin7f12wl9fbgp83hfpyx5msan";
++    sha256 = "0awdpkcgvx2aq7pwxy8jyzkin6cyrrh3d576x9ldm851kis9n5ii";
    };
-+
-   outputs = [ "out" ];
-+
-   nativeBuildInputs = [ shortenPerlShebang ];
-+
-   buildInputs = [ DBDmysql DBI IOSocketSSL TermReadKey ];
-+
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ bison boost cmake makeWrapper pkgconfig ];
+ 
+   buildInputs = [
+-    boost bison curl ncurses openssl xxd
+-    libaio libev libgcrypt libgpgerror libtool zlib
+-  ];
++    curl cyrus_sasl libaio libedit libev libevent libgcrypt libgpgerror lz4
++    ncurses numactl openssl protobuf valgrind xxd zlib
++  ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
+ 
+   cmakeFlags = [
++    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
+     "-DBUILD_CONFIG=xtrabackup_release"
+     "-DINSTALL_MYSQLTESTDIR=OFF"
+     "-DWITH_BOOST=system"
++    "-DWITH_CURL=system"
++    "-DWITH_EDITLINE=system"
++    "-DWITH_LIBEVENT=system"
++    "-DWITH_LZ4=system"
++    "-DWITH_PROTOBUF=system"
++    "-DWITH_SASL=system"
+     "-DWITH_SSL=system"
+     "-DWITH_ZLIB=system"
++    "-DWITH_VALGRIND=ON"
+     "-DWITH_MAN_PAGES=OFF"
+-    "-DCMAKE_CXX_FLAGS=-std=gnu++03"
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # To run libmysql/libmysql_api_test during build.
+   ];
+ 
    postInstall = ''
-     shortenPerlShebang $(grep -l "/bin/env perl" $out/bin/*)
++    wrapProgram "$out"/bin/xtrabackup --prefix PERL5LIB : $PERL5LIB
+     rm -r "$out"/lib/plugin/debug
    '';
--  meta = {
-+
-+  meta = with stdenv.lib; {
-     description = ''Collection of advanced command-line tools to perform a variety of MySQL and system tasks.'';
--    homepage = "http://www.percona.com/software/percona-toolkit";
--    license = with lib.licenses; [ gpl2 ];
--    maintainers = with lib.maintainers; [ izorkin ];
-+    homepage = "https://www.percona.com/software/database-tools/percona-toolkit";
-+    license = with licenses; [ gpl2 ];
-+    maintainers = with maintainers; [ izorkin ];
-   };
- }
+ 
