@@ -1,18 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Activation script for binfmt fails
-Date: Sat, 04 Jul 2020 15:00:17 +0000
-Message-ID: <90683.c653775966@nixpkgs.nixlore.dev>
-In-Reply-To: <90683@nixpkgs.nixlore.dev>
-References: <90683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flutter stable (1.12.13+hotfix.9 -> 1.17.3), beta (1.15.17 -> 1.19.0-4.1.pre) and dev (1.17.0-dev.5.0 -> 1.20.0-0.0.pre) update
+Date: Sun, 05 Jul 2020 13:10:09 +0000
+Message-ID: <90681.c653887283@nixpkgs.nixlore.dev>
+In-Reply-To: <90681@nixpkgs.nixlore.dev>
+References: <90681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90683#issuecomment-653775966
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90681#issuecomment-653887283
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `interpreter` has ultimately come from here:
-https://github.com/NixOS/nixpkgs/blob/d3a40e7cfccba5f7362a5d14a2eedb5bfae3a661/lib/systems/default.nix#L114-L116
-
-I assume most places which use this interpreter aren't symlinking to it, so they don't run into this bug.
+Seems like version 1.17.5 etc has been release, I guess I'll update
