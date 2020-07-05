@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: fix clang build
-Date: Sun, 05 Jul 2020 15:52:44 +0000
-Message-ID: <91970.merged.1593964364@nixpkgs.nixlore.dev>
-In-Reply-To: <91970@nixpkgs.nixlore.dev>
-References: <91970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: update
+Date: Sun, 05 Jul 2020 15:55:35 +0000
+Message-ID: <92043.c653905448@nixpkgs.nixlore.dev>
+In-Reply-To: <92043@nixpkgs.nixlore.dev>
+References: <92043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91970
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92043#issuecomment-653905448
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2bdbea75a202c416941798aeb9544e2596fa3d.
+Again, most of this didn't need to wait for mass rebuilds, so I picked them to master and 20.03 (with like a minute of using for each combination).
