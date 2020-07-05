@@ -1,15 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: 1.25.900 -> 1.26.0
-Date: Sun, 05 Jul 2020 17:08:34 +0000
-Message-ID: <92332.merged.1593968914@nixpkgs.nixlore.dev>
-In-Reply-To: <92332@nixpkgs.nixlore.dev>
-References: <92332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdcat: 0.19.0 -> 0.20.0
+Date: Sun, 05 Jul 2020 17:09:52 +0000
+Message-ID: <92353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92332
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92353
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d8af01bea773184b01f0667c2e27249b9c544e74.
+###### Motivation for this change
+Upgrade to latest version of mdcat.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92353
+base-commit: ad12c123a21ff1579ac6f97a343ef5d88d9b14b4
