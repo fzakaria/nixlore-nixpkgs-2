@@ -1,27 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Sun, 05 Jul 2020 18:17:38 +0000
-Message-ID: <92106.rc449904625@nixpkgs.nixlore.dev>
-In-Reply-To: <92106.rc449707492@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev> <92106.rc449707492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim_configurable: Only run patchelf on gvim if gvim was built
+Date: Sun, 05 Jul 2020 18:17:58 +0000
+Message-ID: <92357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449904625
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92357
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -66,21 +67,15 @@ in
-> [...]
->          description = ''
->            The permissions to set for download-dir and incomplete-dir.
-> -          They will be applied on every service start.
-> +          If not null, they will be applied on every service start.
->          '';
->        };
->  
-> -      port = mkOption {
+###### Motivation for this change
 
-@Ma27, yes but knowing whether `port` is declared or not is the tricky part and why I was reluctant about using `null`, hopefully the same can be achieved with `options.services.transmission.port.isDefined` and removing `port`'s `default`, which is my current proposal. Note also that using `mkDefault` as in the RFC0042's example would not work because `settings` is currently of type `types.attrs` not `format.json.type`, hence `settings.rpc-port` is not actually a NixOS module option where `mkDefault` has a meaning.
+Previously, the vim_configurable derivation ran `patchelf` unconditionally on `$out/bin/vim` and `$out/bin/gvim`. At some point recently, this started to fail when Vim was being built without GUI support (in which case `$out/bin/gvim` does not exist). This PR adds a check so that `patchelf` is not run on `gvim` unless the file actually exists.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92357
+base-commit: 6f1a37a4f1cdc86e03f98ed1508b1a93f246bf6e
