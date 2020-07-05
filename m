@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feeds: init at 0.16.1
-Date: Sun, 05 Jul 2020 15:16:47 +0000
-Message-ID: <92339.rc449888656@nixpkgs.nixlore.dev>
-In-Reply-To: <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
-References: <92339@nixpkgs.nixlore.dev> <92339.patch.35c588addba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netsurf.libnsbmp: 0.1.5 -> 0.1.6
+Date: Sun, 05 Jul 2020 15:18:20 +0000
+Message-ID: <92316.merged.1593962300@nixpkgs.nixlore.dev>
+In-Reply-To: <92316@nixpkgs.nixlore.dev>
+References: <92316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92339#discussion_r449888656
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92316
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/feeds/default.nix b/pkgs/applications/networking/feedreaders/feeds/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An RSS/Atom feed reader for GNOME";
-> +    homepage = "https://gitlab.gnome.org/World/gfeeds";
-> +    license = licenses.gpl3;
-
-Looks like `gpl3Plus` too: https://gitlab.gnome.org/World/gfeeds/-/blob/d8bd1edb496cb9c397094278527a58bd759460ac/meson.build#L9
+Merged into master as c97af76d75751d86c2e92855b75a83d1a10e56d2.
