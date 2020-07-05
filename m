@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: Make it possible for it to not reference cc at all
-Date: Sun, 05 Jul 2020 15:19:55 +0000
-Message-ID: <90151.c653901519@nixpkgs.nixlore.dev>
-In-Reply-To: <90151@nixpkgs.nixlore.dev>
-References: <90151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neuron-vim: init at 2020-07-05
+Date: Sun, 05 Jul 2020 22:29:11 +0000
+Message-ID: <90427.c653946893@nixpkgs.nixlore.dev>
+In-Reply-To: <90427@nixpkgs.nixlore.dev>
+References: <90427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90151#issuecomment-653901519
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90427#issuecomment-653946893
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed a bit the release notes and the comment near the `JitSupport` flag.
+@jonringer can you take a look at this? Plugin is ready to go in nix now after fixing the above issue and ihsanturk/neuron.vim#22, so I've updated everything.
