@@ -1,23 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] use latest protobuf (3.12), remove overrides where possible
-Date: Sun, 05 Jul 2020 10:27:58 +0000
-Message-ID: <91446.rc449861041@nixpkgs.nixlore.dev>
-In-Reply-To: <91446.rc449003170@nixpkgs.nixlore.dev>
-References: <91446@nixpkgs.nixlore.dev> <91446.rc449003170@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build libxml2 in latest macos
+Date: Sun, 05 Jul 2020 12:35:45 +0000
+Message-ID: <91414.c653883603@nixpkgs.nixlore.dev>
+In-Reply-To: <91414@nixpkgs.nixlore.dev>
+References: <91414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91446#discussion_r449861041
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91414#issuecomment-653883603
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5212,7 +5210,7 @@ in {
->    protobuf = callPackage ../development/python-modules/protobuf {
->      disabled = isPyPy;
->      doCheck = !isPy3k;
-> -    protobuf = pkgs.protobuf3_8;
-> +    protobuf = pkgs.protobuf3_12;
+I've been getting this as well, since 2cd2e7267e5b9a960c2997756cb30e86f0958a6b.
 
-My take is: let's get this into master/staging and fix breakages that might happen. If there are breakages, these should be fixed in upstream, but we'll never discover them if we stick to the old version of protobuf.
+@lnl7 Any clue? I think this sort of thing has happened before, but I don't recall the details.
