@@ -1,62 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/zfs: add tests for samba
-Date: Sun, 05 Jul 2020 21:14:03 +0000
-Message-ID: <92378.patch.86b1feefbdd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update nixos/tests/zfs.nix
+Date: Sun, 05 Jul 2020 21:14:04 +0000
+Message-ID: <92378.patch.a4cb90bdbd57@nixpkgs.nixlore.dev>
 In-Reply-To: <92378@nixpkgs.nixlore.dev>
 References: <92378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92378/commits/86b1feefbdd51d57b5ca5be0050d992126dee411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92378/commits/a4cb90bdbd57eabb7ff93d179e687873ac3fafcb
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: jnetod <49963580+jnetod@users.noreply.github.com>
 ---
- nixos/tests/zfs.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ nixos/tests/zfs.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-index ba5eb7cd528e..5a6138c68d47 100644
+index 5a6138c68d47..d25090403e5f 100644
 --- a/nixos/tests/zfs.nix
 +++ b/nixos/tests/zfs.nix
-@@ -18,13 +18,29 @@ let
-         maintainers = [ adisbladis ];
-       };
- 
--      machine = { pkgs, lib, ... }: {
-+      machine = { pkgs, lib, ... }:
-+        let
-+          usersharePath = "/var/lib/samba/usershares";
-+        in {
-         virtualisation.emptyDiskImages = [ 4096 ];
-         networking.hostId = "deadbeef";
-         boot.kernelPackages = kernelPackage;
-         boot.supportedFilesystems = [ "zfs" ];
-         boot.zfs.enableUnstable = enableUnstable;
- 
-+        services.samba = {
-+          enable = true;
-+          extraConfig = ''
-+            registry shares = yes
-+            usershare path = ${usersharePath}
-+            usershare allow guests = yes
-+            usershare max shares = 100
-+            usershare owner only = no
-+          '';
-+        };
-+        systemd.services.samba-smbd.serviceConfig.ExecStartPre =
-+          "${pkgs.coreutils}/bin/mkdir -m +t -p ${usersharePath}";
-+
-         environment.systemPackages = [ pkgs.parted ];
- 
-         # Setup regular fileSystems machinery to ensure forceImportAll can be
-@@ -60,6 +76,8 @@ let
+@@ -74,10 +74,15 @@ let
+             "udevadm settle",
+             "zpool create rpool /dev/vdb1",
              "zfs create -o mountpoint=legacy rpool/root",
++            # shared datasets cannot have legacy mountpoint
++            "zfs create rpool/shared_smb",
              "mount -t zfs rpool/root /tmp/mnt",
              "udevadm settle",
-+            "zfs set sharesmb=on rpool/root",
-+            "smbclient -NL localhost",
+-            "zfs set sharesmb=on rpool/root",
+-            "smbclient -NL localhost",
++            # wait for samba services
++            "systemctl is-system-running --wait",
++            "zfs set sharesmb=on rpool/shared_smb",
++            "zfs share rpool/shared_smb",
++            "smbclient -gNL localhost | grep rpool_shared_smb",
              "umount /tmp/mnt",
              "zpool destroy rpool",
              "udevadm settle",
