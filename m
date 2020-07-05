@@ -1,33 +1,32 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.hglib: re-enable test_merge_prompt_cb
-Date: Sun, 05 Jul 2020 05:37:32 +0000
-Message-ID: <92310.patch.72f619f8a7c5@nixpkgs.nixlore.dev>
-In-Reply-To: <92310@nixpkgs.nixlore.dev>
-References: <92310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: add danish support
+Date: Sun, 05 Jul 2020 05:54:50 +0000
+Message-ID: <92311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92310/commits/72f619f8a7c5da2898d12f89b4fc8583e18c323b
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92311
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was resolved since ea18da4b ('mercurial: 5.3 -> 5.3.1')
----
- pkgs/development/python-modules/hglib/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Added danish language support for libreoffice since it was missing.
 
-diff --git a/pkgs/development/python-modules/hglib/default.nix b/pkgs/development/python-modules/hglib/default.nix
-index 14e5b4edcd7b..e96d7e228708 100644
---- a/pkgs/development/python-modules/hglib/default.nix
-+++ b/pkgs/development/python-modules/hglib/default.nix
-@@ -30,8 +30,7 @@ buildPythonPackage rec {
-   checkInputs = [ nose ];
- 
-   checkPhase = ''
--    ${python.interpreter} test.py --with-hg "${mercurial}/bin/hg" -v \
--      --exclude=test_merge_prompt_cb # https://bz.mercurial-scm.org/show_bug.cgi?id=6265
-+    ${python.interpreter} test.py --with-hg "${mercurial}/bin/hg" -v
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92311
+base-commit: 7e37c5ce99624e079ba597d70fd1a439febb9d20
