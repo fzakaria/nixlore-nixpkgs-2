@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pypubsub: init at 4.0.3
-Date: Sun, 05 Jul 2020 23:26:56 +0000
-Message-ID: <92385.rc449930349@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2020 23:27:06 +0000
+Message-ID: <92385.rc449930382@nixpkgs.nixlore.dev>
 In-Reply-To: <92385.patch.37a5f2452b62@nixpkgs.nixlore.dev>
 References: <92385@nixpkgs.nixlore.dev> <92385.patch.37a5f2452b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92385#discussion_r449930349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92385#discussion_r449930382
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pypubsub/default.nix b/pkgs/development/python-modules/pypubsub/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
+> +     Python  and works on Python 3.3+. It is centered on the notion of a topic;
 > +     senders publish messages of a given topic, and listeners subscribe to
 > +     messages of a given topic, all inside the same process. The package also
 > +     supports a variety of advanced features that facilitate debugging and
@@ -22,8 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +     applications.
 > +    '';
 > +    license = licenses.bsd2;
-> +    platforms = platforms.all;
 
-let buildPythonPackage determine platforms
-```suggestion
-```
+please add yourself as a maintainer
