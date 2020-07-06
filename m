@@ -1,35 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picolisp: 19.12 -> 20.6
-Date: Mon, 06 Jul 2020 04:06:01 +0000
-Message-ID: <92403.patch.9165adad4dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <92403@nixpkgs.nixlore.dev>
-References: <92403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubespy: init at 0.5.1
+Date: Mon, 06 Jul 2020 04:08:03 +0000
+Message-ID: <92197.rc449973661@nixpkgs.nixlore.dev>
+In-Reply-To: <92197.rc449965503@nixpkgs.nixlore.dev>
+References: <92197@nixpkgs.nixlore.dev> <92197.rc449965503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92403/commits/9165adad4dbfdd7d5e6fb63072c2d548963bb831
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92197#discussion_r449973661
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/picolisp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/kubespy/default.nix b/pkgs/applications/networking/cluster/kubespy/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+> +
+> +buildGoModule rec {
+> +  pname = "kubespy";
+> +  version = "0.5.1";
+> +
+> +  goPackagePath = "github.com/pulumi/kubespy";
 
-diff --git a/pkgs/development/interpreters/picolisp/default.nix b/pkgs/development/interpreters/picolisp/default.nix
-index c49437717c15..1511698c9215 100644
---- a/pkgs/development/interpreters/picolisp/default.nix
-+++ b/pkgs/development/interpreters/picolisp/default.nix
-@@ -3,10 +3,10 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "picoLisp";
--  version = "19.12";
-+  version = "20.6";
-   src = fetchurl {
-     url = "https://www.software-lab.de/${pname}-${version}.tgz";
--    sha256 = "10np0mhihr47r3201617zccrvzpkhdl1jwvz7zimk8kxpriydq2j";
-+    sha256 = "0l51x98bn1hh6kv40sdgp0x09pzg5i8yxbcjvm9n5bxsd6bbk5w2";
-   };
-   buildInputs = [makeWrapper openssl] ++ optional stdenv.is64bit jdk;
-   patchPhase = ''
+Thanks! Addressed and force-pushed.
