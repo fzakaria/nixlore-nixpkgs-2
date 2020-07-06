@@ -1,32 +1,50 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] include-what-you-use: 0.13 -> 0.14
-Date: Mon, 06 Jul 2020 21:06:01 +0000
-Message-ID: <92503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] include-what-you-use: 0.13 -> 0.14
+Date: Mon, 06 Jul 2020 21:06:02 +0000
+Message-ID: <92503.patch.92ca9d643fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <92503@nixpkgs.nixlore.dev>
+References: <92503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92503/commits/92ca9d643fb39dceef7c7a744a2d6a6fca14afa0
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/include-what-you-use/include-what-you-use/releases/tag/0.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92503
-base-commit: 101e302fd567823d226d7621f2d9581b917ae302
+ .../tools/analysis/include-what-you-use/default.nix           | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+index 6e19d89702ac..8bda0ac2223f 100644
+--- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
++++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
+@@ -3,10 +3,10 @@
+ stdenv.mkDerivation rec {
+   pname = "include-what-you-use";
+   # Also bump llvmPackages in all-packages.nix to the supported version!
+-  version = "0.13";
++  version = "0.14";
+ 
+   src = fetchurl {
+-    sha256 = "1jav4qf7d303by9iy6v08w73wfwzj76i54inh90w1s34m9q44aa9";
++    sha256 = "1vq0c8jqspvlss8hbazml44fi0mbslgnp2i9wcr0qrjpvfbl6623";
+     url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f9fecdb2ae8..35ad62548bc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10666,7 +10666,7 @@ in
+   };
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+-    llvmPackages = llvmPackages_8;
++    llvmPackages = llvmPackages_10;
+   };
+ 
+   indent = callPackage ../development/tools/misc/indent { };
