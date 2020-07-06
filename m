@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: print a traceback when testScript fails
-Date: Mon, 06 Jul 2020 21:29:41 +0000
-Message-ID: <92369.merged.1594070981@nixpkgs.nixlore.dev>
-In-Reply-To: <92369@nixpkgs.nixlore.dev>
-References: <92369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkBasalt: init at 0.3.2.2
+Date: Mon, 06 Jul 2020 21:30:17 +0000
+Message-ID: <92401.c654475568@nixpkgs.nixlore.dev>
+In-Reply-To: <92401@nixpkgs.nixlore.dev>
+References: <92401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92369
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92401#issuecomment-654475568
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f815cb6adf2beb6af83f4f6318ff6154ec33fb32.
+@jtonar Do you think the workaround I just added to support 32bit Vulkan applications is an acceptable approach?
