@@ -1,200 +1,164 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/39] haskellPackages.neuron: Fix build for 0.6.0 and deps
-Date: Mon, 06 Jul 2020 14:34:48 +0000
-Message-ID: <92461.patch.8b95d6de9cfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/39] haskellPackages.haskell-language-server: 0.2.0.0 -> 0.2.2.0
+Date: Mon, 06 Jul 2020 14:34:49 +0000
+Message-ID: <92461.patch.ccb418a3584e@nixpkgs.nixlore.dev>
 In-Reply-To: <92461@nixpkgs.nixlore.dev>
 References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/8b95d6de9cfa6628cde7a791c17c78cd3060511d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/ccb418a3584e9cc5b529a4559a5e3b09514160a2
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 62 ++++++++++++++++---
- .../configuration-hackage2nix.yaml            |  3 +-
- .../haskell-modules/hackage-packages.nix      | 56 +----------------
- 3 files changed, 56 insertions(+), 65 deletions(-)
+ .../haskell-modules/configuration-common.nix  |  2 +
+ .../haskell-language-server/default.nix       | 40 +++++++++----------
+ .../haskell-language-server/hls-ghcide.nix    | 29 +++++++-------
+ .../haskell/haskell-language-server/update.sh |  2 +-
+ 4 files changed, 37 insertions(+), 36 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 92838d772d94..dbfe67e3277f 100644
+index a8d1d01f9540..b4b743630d5a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1237,14 +1237,6 @@ self: super: {
+@@ -1370,6 +1370,8 @@ self: super: {
+       preCheck = ''
+         export PATH=$PATH:dist/build/haskell-language-server
+       '';
++      # The wrapper test does not work for now.
++      testTarget = "func-test";
  
-   # Requested version bump on upstream https://github.com/obsidiansystems/constraints-extras/issues/32
-   constraints-extras = doJailbreak super.constraints-extras;
--  # 2020-06-22: NOTE: > 0.10.0.0 => rm dhall override: https://github.com/srid/rib/issues/161
--  rib = doJailbreak (super.rib.override {
--    dhall = self.dhall_1_30_0;
--  });
--  # Necessary for neuron 0.4.0
--  neuron = super.neuron.override {
--    dhall = self.dhall_1_30_0;
--  };
+       # test needs the git tool
+       testToolDepends = old.testToolDepends
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/default.nix b/pkgs/development/tools/haskell/haskell-language-server/default.nix
+index c50a42fc8859..15f944e7133a 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/default.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/default.nix
+@@ -1,46 +1,44 @@
+-{ mkDerivation, aeson, async, base, base16-bytestring, binary
+-, blaze-markup, brittany, bytestring, cabal-helper, containers
+-, cryptohash-sha1, data-default, deepseq, Diff, directory, extra
+-, fetchgit, filepath, floskell, ghc, ghc-check, ghc-paths, ghcide
++{ mkDerivation, aeson, base, binary, blaze-markup, brittany
++, bytestring, containers, data-default, deepseq, Diff, directory
++, extra, fetchgit, filepath, floskell, ghc, ghc-paths, ghcide
+ , gitrev, hashable, haskell-lsp, haskell-lsp-types, hie-bios
+ , hslogger, hspec, hspec-core, hspec-expectations, lens, lsp-test
+ , optparse-applicative, optparse-simple, ormolu, process
+ , regex-tdfa, safe-exceptions, shake, stdenv, stm, stylish-haskell
+ , tasty, tasty-ant-xml, tasty-expected-failure, tasty-golden
+-, tasty-hunit, tasty-rerun, text, time, transformers, unix
+-, unordered-containers, yaml
++, tasty-hunit, tasty-rerun, temporary, text, time, transformers
++, unix, unordered-containers, yaml
+ }:
+ mkDerivation {
+   pname = "haskell-language-server";
+-  version = "0.2.0.0";
++  version = "0.2.2.0";
+   src = fetchgit {
+     url = "https://github.com/haskell/haskell-language-server.git";
+-    sha256 = "0nkfyb0zg57jwr2gry0f3fycvqvb4rkayx42m841dgd4phyvrfrq";
+-    rev = "35205ee3f95a8fbb4ef9a4ae4d9d82ac3d36d3f0";
++    sha256 = "0g9g2gyb0fidx16l741ky12djxh4cid9akvxa48105iq1gdihd8l";
++    rev = "12c0e4423263140e3d16e76681927ec69fe4929f";
+     fetchSubmodules = true;
+   };
+   isLibrary = true;
+   isExecutable = true;
+   libraryHaskellDepends = [
+-    aeson base binary brittany bytestring cabal-helper containers
+-    data-default deepseq Diff directory extra filepath floskell ghc
+-    ghcide gitrev hashable haskell-lsp hie-bios hslogger lens
+-    optparse-simple ormolu process regex-tdfa shake stylish-haskell
+-    text transformers unix unordered-containers
++    aeson base binary brittany bytestring containers data-default
++    deepseq Diff directory extra filepath floskell ghc ghcide gitrev
++    hashable haskell-lsp hie-bios hslogger lens optparse-simple ormolu
++    process regex-tdfa shake stylish-haskell temporary text time
++    transformers unix unordered-containers
+   ];
+   executableHaskellDepends = [
+-    aeson async base base16-bytestring binary bytestring containers
+-    cryptohash-sha1 data-default deepseq directory extra filepath ghc
+-    ghc-check ghc-paths ghcide gitrev hashable haskell-lsp hie-bios
+-    hslogger optparse-applicative process safe-exceptions shake text
+-    time unordered-containers
++    base binary containers data-default directory extra filepath ghc
++    ghc-paths ghcide gitrev hashable haskell-lsp hie-bios hslogger
++    optparse-applicative process safe-exceptions shake text time
++    unordered-containers
+   ];
+   testHaskellDepends = [
+     aeson base blaze-markup bytestring containers data-default
+     directory filepath haskell-lsp haskell-lsp-types hie-bios hslogger
+-    hspec hspec-core hspec-expectations lens lsp-test stm tasty
++    hspec hspec-core hspec-expectations lens lsp-test process stm tasty
+     tasty-ant-xml tasty-expected-failure tasty-golden tasty-hunit
+-    tasty-rerun text unordered-containers yaml
++    tasty-rerun temporary text transformers unordered-containers yaml
+   ];
+   testToolDepends = [ ghcide ];
+   homepage = "https://github.com/haskell/haskell-language-server#readme";
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
+index 08bed265e9ae..cafe01946a64 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
+@@ -17,27 +17,28 @@ mkDerivation {
+   pname = "ghcide";
+   version = "0.2.0";
+   src = fetchgit {
+-    url = "https://github.com/wz1000/ghcide";
+-    sha256 = "12hqqi2qf0bnl8ap6bvc7nzz4d6817qf0kpkj7iimhbsn73fkqkv";
+-    rev = "8530b980871f9bc4f6fc2e688a4620e5fe1a0340";
++    url = "https://github.com/bubba/ghcide";
++    sha256 = "1kj2i86mkaxgxlrbmv2d24mch7hywgcy2n61z8paj21chncs1j5w";
++    rev = "7e895cfa53260b41996df707baec496a8f2c75dc";
+     fetchSubmodules = true;
+   };
+   isLibrary = true;
+   isExecutable = true;
+   libraryHaskellDepends = [
+-    aeson array async base binary bytestring containers data-default
+-    deepseq directory extra filepath fuzzy ghc ghc-boot ghc-boot-th
+-    haddock-library hashable haskell-lsp haskell-lsp-types hslogger mtl
+-    network-uri opentelemetry prettyprinter prettyprinter-ansi-terminal
+-    regex-tdfa rope-utf16-splay safe-exceptions shake sorted-list stm
+-    syb text time transformers unix unordered-containers utf8-string
++    aeson array async base base16-bytestring binary bytestring
++    containers cryptohash-sha1 data-default deepseq directory extra
++    filepath fuzzy ghc ghc-boot ghc-boot-th ghc-check ghc-paths
++    haddock-library hashable haskell-lsp haskell-lsp-types hie-bios
++    hslogger mtl network-uri opentelemetry prettyprinter
++    prettyprinter-ansi-terminal regex-tdfa rope-utf16-splay
++    safe-exceptions shake sorted-list stm syb text time transformers
++    unix unordered-containers utf8-string
+   ];
+   executableHaskellDepends = [
+-    aeson async base base16-bytestring binary bytestring containers
+-    cryptohash-sha1 data-default deepseq directory extra filepath ghc
+-    ghc-check ghc-paths gitrev hashable haskell-lsp haskell-lsp-types
+-    hie-bios hslogger lsp-test optparse-applicative process
+-    safe-exceptions shake text time unordered-containers
++    aeson base bytestring containers data-default directory extra
++    filepath gitrev hashable haskell-lsp haskell-lsp-types hie-bios
++    lsp-test optparse-applicative process safe-exceptions text
++    unordered-containers
+   ];
+   testHaskellDepends = [
+     aeson base bytestring containers directory extra filepath ghc
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
+index 498859843c4d..6cf299683387 100755
+--- a/pkgs/development/tools/haskell/haskell-language-server/update.sh
++++ b/pkgs/development/tools/haskell/haskell-language-server/update.sh
+@@ -29,7 +29,7 @@ ghcide_new_version=$(curl --silent "https://api.github.com/repos/haskell/haskell
+ echo "Updating haskell-language-server from old version $ghcide_old_version to new version $ghcide_new_version."
+ echo "Running cabal2nix and outputting to ${ghcide_derivation_file}..."
  
-   # Necessary for stack
-   # x509-validation test suite hangs: upstream https://github.com/vincenthz/hs-certificate/issues/120
-@@ -1414,4 +1406,58 @@ self: super: {
-     sha256 = "1lzrcicvdg77hd8j2fg37z19amp5yna5xmw1fc06zi0j95csll4r";
-   });
+-cabal2nix --revision "$ghcide_new_version" "https://github.com/wz1000/ghcide" > "$ghcide_derivation_file"
++cabal2nix --revision "$ghcide_new_version" "https://github.com/bubba/ghcide" > "$ghcide_derivation_file"
  
-+  # Tests are broken because of missing files in hackage tarball.
-+  # https://github.com/jgm/commonmark-hs/issues/55
-+  commonmark-extensions = dontCheck super.commonmark-extensions;
-+
-+  # The overrides in the following lines all have the following causes:
-+  # * neuron needs commonmark-pandoc
-+  # * which needs a newer pandoc-types (>= 1.21)
-+  # * which means we need a newer pandoc (>= 2.10)
-+  # * which needs a newer hslua (1.1.2) and a newer jira-wiki-markup (1.3.2)
-+  # Then we need to apply those overrides to all transitive dependencies
-+  # All of this will be obsolete, when pandoc 2.10 hits stack lts.
-+  commonmark-pandoc = super.commonmark-pandoc.override {
-+    pandoc-types = self.pandoc-types_1_21;
-+  };
-+  reflex-dom-pandoc = super.reflex-dom-pandoc.override {
-+    pandoc-types = self.pandoc-types_1_21;
-+  };
-+  pandoc_2_10_1 = super.pandoc_2_10_1.override {
-+    pandoc-types = self.pandoc-types_1_21;
-+    hslua = self.hslua_1_1_2;
-+    texmath = self.texmath.override {
-+      pandoc-types = self.pandoc-types_1_21;
-+    };
-+    tasty-lua = self.tasty-lua.override {
-+      hslua = self.hslua_1_1_2;
-+    };
-+    hslua-module-text = self.hslua-module-text.override {
-+      hslua = self.hslua_1_1_2;
-+    };
-+    hslua-module-system = self.hslua-module-system.override {
-+      hslua = self.hslua_1_1_2;
-+    };
-+    jira-wiki-markup = self.jira-wiki-markup_1_3_2;
-+  };
-+
-+  # Apply version-bump patch that is not contained in released version yet.
-+  # Upstream PR: https://github.com/srid/neuron/pull/304
-+  neuron = (appendPatch super.neuron (pkgs.fetchpatch {
-+    url= "https://github.com/srid/neuron/commit/9ddcb7e9d63b8266d1372ef7c14c13b6b5277990.patch";
-+    sha256 = "01f9v3jnl05fnpd624wv3a0j5prcbnf62ysa16fbc0vabw19zv1b";
-+    excludes = [ "commonmark-hs/github.json" ];
-+    stripLen = 2;
-+    extraPrefix = "";
-+  }))
-+    # See comment about overrides above commonmark-pandoc
-+    .override {
-+    pandoc = self.pandoc_2_10_1;
-+    pandoc-types = self.pandoc-types_1_21;
-+    rib = super.rib.override {
-+      pandoc = self.pandoc_2_10_1;
-+      pandoc-types = self.pandoc-types_1_21;
-+    };
-+  };
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 9ac813052fd3..a60e1a6183ea 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2556,7 +2556,6 @@ extra-packages:
-   - dbus <1                             # for xmonad-0.26
-   - deepseq == 1.3.0.1                  # required to build Cabal with GHC 6.12.3
-   - dhall == 1.29.0                     # required for spago 0.14.0.
--  - dhall == 1.30.0                     # required for neuron 0.4.0.0.
-   - doctemplates == 0.8                 # required by pandoc-2.9.x
-   - generic-deriving == 1.10.5.*        # new versions don't compile with GHC 7.10.x
-   - ghc-check == 0.3.0.1                # only version compatible with ghcide 0.2.0
-@@ -2678,6 +2677,7 @@ package-maintainers:
-     - shh
-     - brittany
-     - hlint
-+    - neuron
-     - releaser
-     - taskwarrior
-   sorki:
-@@ -8016,7 +8016,6 @@ broken-packages:
-   - neural
-   - neural-network-blashs
-   - neural-network-hmatrix
--  - neuron
-   - newhope
-   - newports
-   - newsletter
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 246c967e6677..8bd36b668ac1 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -71534,59 +71534,6 @@ self: {
-        hydraPlatforms = stdenv.lib.platforms.none;
-      }) {};
  
--  "dhall_1_30_0" = callPackage
--    ({ mkDerivation, aeson, aeson-pretty, ansi-terminal, atomic-write
--     , base, bytestring, case-insensitive, cborg, cborg-json, containers
--     , contravariant, cryptonite, data-fix, deepseq, Diff, directory
--     , doctest, dotgen, either, exceptions, filepath, foldl, gauge
--     , generic-random, hashable, haskeline, http-client, http-client-tls
--     , http-types, lens-family-core, megaparsec, memory, mockery, mtl
--     , network-uri, optparse-applicative, parser-combinators, parsers
--     , pretty-simple, prettyprinter, prettyprinter-ansi-terminal
--     , profunctors, QuickCheck, quickcheck-instances, repline
--     , scientific, semigroups, serialise, special-values, spoon, tasty
--     , tasty-expected-failure, tasty-hunit, tasty-quickcheck
--     , template-haskell, text, th-lift-instances, transformers
--     , transformers-compat, turtle, unordered-containers, uri-encode
--     , vector
--     }:
--     mkDerivation {
--       pname = "dhall";
--       version = "1.30.0";
--       sha256 = "10aagimwa5ycrq15240ff2g7r0n995waa33vaz0h51nqvncrbgpj";
--       revision = "1";
--       editedCabalFile = "1pazhb3h1rabb80wxh29k5yfp915zqp1gmhcv4mx7ibzv9zw7miq";
--       isLibrary = true;
--       isExecutable = true;
--       libraryHaskellDepends = [
--         aeson aeson-pretty ansi-terminal atomic-write base bytestring
--         case-insensitive cborg cborg-json containers contravariant
--         cryptonite data-fix deepseq Diff directory dotgen either exceptions
--         filepath hashable haskeline http-client http-client-tls http-types
--         lens-family-core megaparsec memory mtl network-uri
--         optparse-applicative parser-combinators parsers pretty-simple
--         prettyprinter prettyprinter-ansi-terminal profunctors repline
--         scientific serialise template-haskell text th-lift-instances
--         transformers transformers-compat unordered-containers uri-encode
--         vector
--       ];
--       executableHaskellDepends = [ base ];
--       testHaskellDepends = [
--         base bytestring cborg containers data-fix deepseq directory doctest
--         either filepath foldl generic-random lens-family-core megaparsec
--         mockery prettyprinter QuickCheck quickcheck-instances scientific
--         semigroups serialise special-values spoon tasty
--         tasty-expected-failure tasty-hunit tasty-quickcheck text
--         transformers turtle unordered-containers vector
--       ];
--       benchmarkHaskellDepends = [
--         base bytestring containers directory gauge serialise text
--       ];
--       description = "A configuration language guaranteed to terminate";
--       license = stdenv.lib.licenses.bsd3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--     }) {};
--
-   "dhall" = callPackage
-     ({ mkDerivation, aeson, aeson-pretty, ansi-terminal, atomic-write
-      , base, bytestring, case-insensitive, cborg, cborg-json, containers
-@@ -179413,8 +179360,7 @@ self: {
-        ];
-        description = "Future-proof system for plain-text notes";
-        license = stdenv.lib.licenses.agpl3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-+       maintainers = with stdenv.lib.maintainers; [ maralorn ];
-      }) {};
- 
-   "newhope" = callPackage
+ # ===========================
