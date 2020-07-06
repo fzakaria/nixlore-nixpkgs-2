@@ -1,19 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.e1000e: 3.3.5.3 -> 3.8.4
-Date: Mon, 06 Jul 2020 10:24:44 +0000
-Message-ID: <91444.r442954200@nixpkgs.nixlore.dev>
-In-Reply-To: <91444@nixpkgs.nixlore.dev>
-References: <91444@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 10:25:45 +0000
+Message-ID: <91444.rc450129059@nixpkgs.nixlore.dev>
+In-Reply-To: <91444.rc450127479@nixpkgs.nixlore.dev>
+References: <91444@nixpkgs.nixlore.dev> <91444.rc450127479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91444#pullrequestreview-442954200
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91444#discussion_r450129059
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/e1000e/default.nix b/pkgs/os-specific/linux/e1000e/default.nix
+> @@ -4,19 +4,19 @@ assert stdenv.lib.versionOlder kernel.version "4.10";
+> [...]
+>  
+>    hardeningDisable = [ "pic" ];
+>  
+>    configurePhase = ''
+>      cd src
+>      kernel_version=${kernel.modDirVersion}
+> -    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile
+> +    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile common.mk
 
-Thank you for your first submission :+1: . Sorry that you have to wait so long for progress on this PR. I have added one suggested change.
-
-Feel free to re-request a review once you have made the changes.
+Right. Thanks for making me aware, I will amend and push shortly!
