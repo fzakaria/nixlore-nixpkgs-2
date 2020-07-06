@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmbim: 1.23.900 -> 1.24.0
-Date: Mon, 06 Jul 2020 02:35:31 +0000
-Message-ID: <92320.r442743131@nixpkgs.nixlore.dev>
-In-Reply-To: <92320@nixpkgs.nixlore.dev>
-References: <92320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add fuzzel
+Date: Mon, 06 Jul 2020 02:40:57 +0000
+Message-ID: <92390.rc449957688@nixpkgs.nixlore.dev>
+In-Reply-To: <92390.rc449950605@nixpkgs.nixlore.dev>
+References: <92390@nixpkgs.nixlore.dev> <92390.rc449950605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92320#pullrequestreview-442743131
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92390#discussion_r449957688
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "06gzq5iafc2jc7w765xrav1sdaqqsy76swyas941bryb07m8rmwq";
+> +  };
+> +
+> +  fcft = fetchgit {
+> +    url = "https://codeberg.org/dnkl/fcft.git";
+> +    rev = "0.4.3";
+> +    sha256 = "1r2k5726k6ps8ml2s1vqmpiggqxzq9pbzs7m0dsxk29mh8vg0psj";
+> +  };
 
-Added introspection support which was previously forgotten: https://lists.freedesktop.org/archives/libmbim-devel/2020-June/001105.html
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I didnt found anything else that uses these libraries. But sure can do
