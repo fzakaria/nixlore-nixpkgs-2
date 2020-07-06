@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkBasalt: init at 0.3.2.2
-Date: Mon, 06 Jul 2020 21:30:17 +0000
-Message-ID: <92401.c654475568@nixpkgs.nixlore.dev>
-In-Reply-To: <92401@nixpkgs.nixlore.dev>
-References: <92401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: Change default CMake flags for package
+Date: Mon, 06 Jul 2020 21:41:43 +0000
+Message-ID: <92291.c654480103@nixpkgs.nixlore.dev>
+In-Reply-To: <92291@nixpkgs.nixlore.dev>
+References: <92291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92401#issuecomment-654475568
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92291#issuecomment-654480103
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtonar Do you think the workaround I just added to support 32bit Vulkan applications is an acceptable approach?
+@jtojnar I've now removed the package options and just added the required CMake flags unconditionally.
