@@ -1,37 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ckcc-protocol: 1.0.1 -> 1.0.2
-Date: Mon, 06 Jul 2020 15:07:49 +0000
-Message-ID: <92465.patch.0b6a82ee6381@nixpkgs.nixlore.dev>
-In-Reply-To: <92465@nixpkgs.nixlore.dev>
-References: <92465@nixpkgs.nixlore.dev>
+Subject: singularity may be out-dated
+Date: Mon, 06 Jul 2020 15:09:04 +0000
+Message-ID: <92466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92465/commits/0b6a82ee63814e01b010020e0a4eefb8121f68b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92466
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ckcc-protocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+The current version singularity 3.2.1 may be out-dated, so that it work abnormally. Should be upgraded to 3.5.3
 
-diff --git a/pkgs/development/python-modules/ckcc-protocol/default.nix b/pkgs/development/python-modules/ckcc-protocol/default.nix
-index 01e2955d08ac..7f5311f45b00 100644
---- a/pkgs/development/python-modules/ckcc-protocol/default.nix
-+++ b/pkgs/development/python-modules/ckcc-protocol/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "ckcc-protocol";
--  version = "1.0.1";
-+  version = "1.0.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "13ihbhjgxyn1xvrbppjvnqm199q5fdwrljs0wm16iwyl56kf3wh3";
-+    sha256 = "0zpn3miyapskw6s71v614pmga5zfain9j085axm9v50b8r71xh1i";
-   };
- 
-   checkInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+```
+singularity shell <any sif file>
+```
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+Start a shell normally
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+```
+container creation failed: mount /proc/self/fd/3->/var/singularity/mnt/session/rootfs error: can't mount image /proc/self/fd/3: failed to mount squashfs filesystem: invalid argument
+```
+**Additional context**
+According to [this issue of singularity](https://github.com/hpcng/singularity/issues/5414#issue-651548186)
+This is because that the singularity 3.2.1 is out-dated,
+"This issue is due to a mount option passed, which is not ignored on newer kernels and leads to an error. Please use Singularity 3.5.3 to address this issue."
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.4.50, NixOS, 20.03.2447.afa9ca61924 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2447.afa9ca61924"`
+ - channels(astrojhgu): `"nixos-19.09beta317.88f32cca5a4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92466
