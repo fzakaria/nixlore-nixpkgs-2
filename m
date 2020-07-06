@@ -1,27 +1,27 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 4.4.16 -> 4.4.27
-Date: Mon, 06 Jul 2020 15:19:30 +0000
-Message-ID: <92252.rc450295890@nixpkgs.nixlore.dev>
-In-Reply-To: <92252.rc449908146@nixpkgs.nixlore.dev>
-References: <92252@nixpkgs.nixlore.dev> <92252.rc449908146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncpp: fix generated pkg-config file
+Date: Mon, 06 Jul 2020 15:23:26 +0000
+Message-ID: <92307.rc450298549@nixpkgs.nixlore.dev>
+In-Reply-To: <92307.patch.5b37e8cf1a96@nixpkgs.nixlore.dev>
+References: <92307@nixpkgs.nixlore.dev> <92307.patch.5b37e8cf1a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92252#discussion_r450295890
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92307#discussion_r450298549
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
-> @@ -8,29 +8,24 @@
+> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+> @@ -28,10 +28,16 @@ stdenv.mkDerivation rec {
 > [...]
-> -  src = fetchFromGitHub {
-> -    sha256 = "1q82fw63xzrnrgh1wyh457hal6vfdl6swqfq7l6kviywiwlzx7kd"; 
-> -    rev = "v${version}";
-> -    repo = "eid-mw";
-> -    owner = "Fedict";
-> +  src = fetchurl {
-> +    url = "https://dist.eid.belgium.be/continuous/sources/eid-mw-${version}-v${version}.tar.gz";
-> +    sha256 = "02dbwgnkzpxkc4avs7zcrrwbjn2v59g5ffpb6vcfi80ybimw9hm6";
+> -  nativeBuildInputs = [ cmake python ];
+> +  nativeBuildInputs = [ cmake python validatePkgConfig ];
+>  
+> -  # fix inverted sense in isAnyCharRequiredQuoting on arm. See: https://github.com/open-source-parsers/jsoncpp/pull/1120
+> -  patches = stdenv.lib.optionals (stdenv.isAarch64 || stdenv.isAarch32) [
+> +  patches = [
+> +    # Fix generation of pkg-config file (https://github.com/open-source-parsers/jsoncpp/pull/1199)
+> +    (fetchpatch {
 
-Sure, I'll edit it later tonight.
+Because this patch is not coming from the upstream project, please include it directly in Nixpkgs.
