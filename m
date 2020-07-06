@@ -1,15 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: 1.47.15 -> 1.47.16
-Date: Mon, 06 Jul 2020 01:57:54 +0000
-Message-ID: <92304.merged.1594000674@nixpkgs.nixlore.dev>
-In-Reply-To: <92304@nixpkgs.nixlore.dev>
-References: <92304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add fuzzel
+Date: Mon, 06 Jul 2020 02:01:49 +0000
+Message-ID: <92390.rc449950605@nixpkgs.nixlore.dev>
+In-Reply-To: <92390.patch.2c06cb3b8393@nixpkgs.nixlore.dev>
+References: <92390@nixpkgs.nixlore.dev> <92390.patch.2c06cb3b8393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92390#discussion_r449950605
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9beef71b32369804ec48f0a4d6a7ed49cd1920fa.
+> diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "06gzq5iafc2jc7w765xrav1sdaqqsy76swyas941bryb07m8rmwq";
+> +  };
+> +
+> +  fcft = fetchgit {
+> +    url = "https://codeberg.org/dnkl/fcft.git";
+> +    rev = "0.4.3";
+> +    sha256 = "1r2k5726k6ps8ml2s1vqmpiggqxzq9pbzs7m0dsxk29mh8vg0psj";
+> +  };
+
+Why not package these as separate packages?
