@@ -1,31 +1,61 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/39] git-annex: update SHA256 hash for the new 8.20200720.1 version
-Date: Mon, 06 Jul 2020 14:34:46 +0000
-Message-ID: <92461.patch.0351afda02af@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/39] haskelllPackages.dependent-sum-aeson-orphans: apply patch to fix build
+Date: Mon, 06 Jul 2020 14:34:47 +0000
+Message-ID: <92461.patch.698a614ea07f@nixpkgs.nixlore.dev>
 In-Reply-To: <92461@nixpkgs.nixlore.dev>
 References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/0351afda02afa77a509f6dff064b61d178c0e4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/698a614ea07fa930355b2da52a001e6a0fcf9398
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix.yaml         | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
+ 3 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 08364974add3..a8d1d01f9540 100644
+index a8d1d01f9540..92838d772d94 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -69,7 +69,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "1b5lb1h7pqfhmp54zzwha17ms20xvxai1dl7s6787m9asli4q406";
-+      sha256 = "vwKcY7Yk+R0YkaXjJ7xKyQWGjySTUPox0xIaurbQZk0=";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
+@@ -1407,4 +1407,11 @@ self: super: {
+   # The current LTS 15.x version has a bug in the test suite.
+   streaming-commons = self.streaming-commons_0_2_2_1;
+ 
++  # Version bumps have not been merged by upstream yet.
++  # https://github.com/obsidiansystems/dependent-sum-aeson-orphans/pull/5
++  dependent-sum-aeson-orphans = appendPatch super.dependent-sum-aeson-orphans (pkgs.fetchpatch {
++    url = "https://github.com/obsidiansystems/dependent-sum-aeson-orphans/commit/5a369e433ad7e3eef54c7c3725d34270f6aa48cc.patch";
++    sha256 = "1lzrcicvdg77hd8j2fg37z19amp5yna5xmw1fc06zi0j95csll4r";
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 76e1b780f62c..9ac813052fd3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4355,7 +4355,6 @@ broken-packages:
+   - dependent-hashmap
+   - dependent-monoidal-map
+   - dependent-state
+-  - dependent-sum-aeson-orphans
+   - depends
+   - dephd
+   - deptrack-core
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 15f0aeffc066..246c967e6677 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -70629,8 +70629,6 @@ self: {
+        ];
+        description = "JSON instances for DSum, DMap, and Some";
+        license = stdenv.lib.licenses.bsd3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "dependent-sum-template" = callPackage
