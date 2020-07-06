@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python3Packages.azure-mgmt-storage: 10.0.0 -> 11.1.0
-Date: Mon, 06 Jul 2020 17:50:49 +0000
-Message-ID: <92486.patch.5dcebec8f464@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python3Packages.azure-mgmt-subscription: 0.5.0 -> 0.6.0
+Date: Mon, 06 Jul 2020 17:50:50 +0000
+Message-ID: <92486.patch.45b6ae3a85e6@nixpkgs.nixlore.dev>
 In-Reply-To: <92486@nixpkgs.nixlore.dev>
 References: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/5dcebec8f464ebe9e68e4261002057233936b999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/45b6ae3a85e60056ea87ec686a845ef1e47867c7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-subscription/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index e3ac0961542b..8e101ef051ac 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
+index 92dcc7cd952a..6a429a056f45 100644
+--- a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
--  version = "10.0.0";
-+  version = "11.1.0";
-   pname = "azure-mgmt-storage";
+   pname = "azure-mgmt-subscription";
+-  version = "0.5.0";
++  version = "0.6.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "d1edead1ad36e957c9f9b605f547ad1ff7152f8f785fa03d3c7891bb428a68ef";
-+    sha256 = "ef23587c1b6dc0866ebf0e91e83ba05d7f7e4fea7951b704781b9cd9f5f27f1c";
+-    sha256 = "1w91zqi2icld76mcrz0kwq0adb1nr83yqdq6qp1p1445p914qjsh";
++    sha256 = "7448a322eceed3d300e181fde0f626c0e37df773f6c7297df2b73d98cb0936cf";
    };
  
-   propagatedBuildInputs = [ azure-mgmt-common ];
+   propagatedBuildInputs = [
