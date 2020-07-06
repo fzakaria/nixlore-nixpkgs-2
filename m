@@ -1,12 +1,12 @@
 From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.e1000e: 3.3.5.3 -> 3.8.4
-Date: Mon, 06 Jul 2020 10:25:45 +0000
-Message-ID: <91444.rc450129059@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 10:28:01 +0000
+Message-ID: <91444.rc450130254@nixpkgs.nixlore.dev>
 In-Reply-To: <91444.rc450127479@nixpkgs.nixlore.dev>
 References: <91444@nixpkgs.nixlore.dev> <91444.rc450127479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91444#discussion_r450129059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91444#discussion_r450130254
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile
 > +    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile common.mk
 
-Right. Thanks for making me aware, I will amend and push shortly!
+I included the suggested changes in 587bb6eace2. Please resolve this conversation if you like the new version.
