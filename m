@@ -1,33 +1,45 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwm-status: 1.7.0 -> 1.7.1
-Date: Mon, 06 Jul 2020 17:03:20 +0000
-Message-ID: <92476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dwm-status: 1.7.0 -> 1.7.1
+Date: Mon, 06 Jul 2020 17:03:21 +0000
+Message-ID: <92476.patch.c86837edae32@nixpkgs.nixlore.dev>
+In-Reply-To: <92476@nixpkgs.nixlore.dev>
+References: <92476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92476/commits/c86837edae32914b28bb28dbfc74a9d3bfba4546
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update my `dwm-status` package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92476
-base-commit: f650a8783e25f211b2f5182aa3d9742c8b058836
+ pkgs/applications/window-managers/dwm/dwm-status.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/dwm/dwm-status.nix b/pkgs/applications/window-managers/dwm/dwm-status.nix
+index 176c2a0ddff9..c7c72b4d4025 100644
+--- a/pkgs/applications/window-managers/dwm/dwm-status.nix
++++ b/pkgs/applications/window-managers/dwm/dwm-status.nix
+@@ -9,19 +9,19 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dwm-status";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Gerschtli";
+     repo = "dwm-status";
+     rev = version;
+-    sha256 = "1a3dpawxgi8d2a6w5jzvzm5q13rvqd656ris8mz77gj6f8qp7ddl";
++    sha256 = "172qkzbi37j6wx81pyqqffi9wxbg3bf8nis7d15ncn1yfd5r4gqh";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
+   buildInputs = [ dbus gdk-pixbuf libnotify xorg.libX11 ];
+ 
+-  cargoSha256 = "12b6fdhj13axhwf854n071dpiycg73g4kvl7igk1qn7l3gqwsfqn";
++  cargoSha256 = "041sd9zm1c3v6iihnwjcya2xg5yxb2y4biyxpjlfblz2srxa15dm";
+ 
+   postInstall = lib.optionalString (bins != [])  ''
+     wrapProgram $out/bin/dwm-status --prefix "PATH" : "${stdenv.lib.makeBinPath bins}"
