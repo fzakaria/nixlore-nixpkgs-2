@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] python3Packages.azure-mgmt-hdinsight: 1.5.0 -> 1.5.1
-Date: Mon, 06 Jul 2020 17:50:42 +0000
-Message-ID: <92486.patch.52489437f59e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] python3Packages.azure-mgmt-iotcentral: 3.0.0 -> 3.1.0
+Date: Mon, 06 Jul 2020 17:50:43 +0000
+Message-ID: <92486.patch.52f67f1ac0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <92486@nixpkgs.nixlore.dev>
 References: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/52489437f59e15c6f207f36286b5820a141c7921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/52f67f1ac0b4fe04a5b63f828e1dd4ef503a21d7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-hdinsight/default.nix           | 4 ++--
+ .../python-modules/azure-mgmt-iotcentral/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix b/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-index 8ca128dad87b..6713f24ca5cc 100644
---- a/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
+index 5ba25e11a89e..963d794d5505 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iotcentral/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
--  version = "1.5.0";
-+  version = "1.5.1";
-   pname = "azure-mgmt-hdinsight";
-   disabled = isPy27;
+   pname = "azure-mgmt-iotcentral";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d13088bb506700a7aecf59faf042cb48dc82c423082482b2f50cc2403ac43e55";
-+    sha256 = "76b94f3e43fdc6698023d79be731937dc645dc3178dc134854768528ecc0aea3";
      extension = "zip";
+-    sha256 = "f6dacf442ccae2f18f1082e80bcbdcaa8c0efa2ba92b48c5db6ee01d37240047";
++    sha256 = "c175f6642be514ad0efd3dc03d09e50d923596fd9e634381793dcc46bb8a57c7";
    };
  
+   propagatedBuildInputs = [
