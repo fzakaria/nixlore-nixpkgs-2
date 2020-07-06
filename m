@@ -1,32 +1,50 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "MetaDark" <kira.bruneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake-language-server: build with pygls 0.9.x
-Date: Mon, 06 Jul 2020 20:32:09 +0000
-Message-ID: <92498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake-language-server: build with pygls 0.9.x
+Date: Mon, 06 Jul 2020 20:32:10 +0000
+Message-ID: <92498.patch.2a852e4726aa@nixpkgs.nixlore.dev>
+In-Reply-To: <92498@nixpkgs.nixlore.dev>
+References: <92498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92498/commits/2a852e4726aa484d5c1a54eb833b5617dc27ba4f
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix building `cmake-language-server` after #92495
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92498
-base-commit: 711e47acfba7c9e4b1cbd190001b60693396a4d8
+ pkgs/development/tools/cmake-language-server/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                          | 4 +++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/cmake-language-server/default.nix b/pkgs/development/tools/cmake-language-server/default.nix
+index 135fdccd7c53..a01c0372ded9 100644
+--- a/pkgs/development/tools/cmake-language-server/default.nix
++++ b/pkgs/development/tools/cmake-language-server/default.nix
+@@ -15,6 +15,11 @@ buildPythonApplication rec {
+     sha256 = "0vz7bjxkk0phjhz3h9kj6yr7wnk3g7lqmkqraa0kw12mzcfck837";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'pygls = "^0.8.1"' 'pygls = "^0.9.0"'
++  '';
++
+   nativeBuildInputs = [ poetry ];
+   propagatedBuildInputs = [ pygls pyparsing ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ede249d1c37..70bc152f1890 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10330,7 +10330,9 @@ in
+ 
+   cmake-format = python3Packages.callPackage ../development/tools/cmake-format { };
+ 
+-  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server { };
++  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server {
++    inherit (pkgs) cmake;
++  };
+ 
+   # Does not actually depend on Qt 5
+   inherit (kdeFrameworks) extra-cmake-modules kapidox kdoctools;
