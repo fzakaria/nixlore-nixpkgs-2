@@ -1,35 +1,33 @@
-From: "pepeiborra" <pepeiborra@users.noreply.github.com>
+From: "bmilanov" <bmilanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
-Date: Mon, 06 Jul 2020 16:18:16 +0000
-Message-ID: <91557.c654334244@nixpkgs.nixlore.dev>
-In-Reply-To: <91557@nixpkgs.nixlore.dev>
-References: <91557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nxpmicro-mfgtools: init at 1.3.191
+Date: Mon, 06 Jul 2020 17:52:28 +0000
+Message-ID: <91634.rc450386373@nixpkgs.nixlore.dev>
+In-Reply-To: <91634.rc448773612@nixpkgs.nixlore.dev>
+References: <91634@nixpkgs.nixlore.dev> <91634.rc448773612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-654334244
-X-GitHub-Login: pepeiborra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91634#discussion_r450386373
+X-GitHub-Login: bmilanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 4131 failures, most of them caused by a parse error in the random-1.1 testsuite.
-> 
-> Now is the time to start fixing those failures ...
-> 
+> diff --git a/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix b/pkgs/applications/science/electronics/nxpmicro-mfgtools/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  libusb1,
+> +  libzip,
+> +  openssl,
+> +  pkg-config
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname   = "nxpmicro-mfgtools";
 
-Respectfully, we don't know how many failures there are, maintainers will be reluctant to cut a release just to change a comment in a test suite, and all that is wasted effort once !2377 is merged. 
+Hi, thanks for all the feedback!
 
-> > My view is that this is a bug in GHC.
-> 
-> Really? That doesn't look like a compiler bug to me at all. You just re-format the line
+I am not sure which way's better.
 
-There is no error message referencing the problematic markup, Haddock, or even the line that caused the error:
+Usually I would add the "nxpmicro-" as I don't know how many mfgtools can pop up in the future (doubt there will be any more), with the assumption that adding "namespaces" later would be harder. I am really tempted to make it only "mfgtools" as it's less text to write.
 
-```
-tests/T7936.hs:9:1: error: parse error on input ‘module’
-  |
-9 | module Main where
-  | ^^^^^^
-```
-
-The `-haddock` option is not mentioned in the GHC Users' guide and Cabal doesn't know about it, so even if we fixed all the problems in Hackage, it would only be a short matter of time before they appeared again. Imho the only viable way forward is waiting until !2377 is merged to enable the option.
+Your call. I can amend the commit based on what you decide.
