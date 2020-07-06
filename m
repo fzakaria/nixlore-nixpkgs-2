@@ -1,31 +1,54 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.MetaCPANClient: init at 2.026000
-Date: Mon, 06 Jul 2020 13:45:22 +0000
-Message-ID: <92455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MetaCPANClient: init at 2.026000
+Date: Mon, 06 Jul 2020 13:45:23 +0000
+Message-ID: <92455.patch.19f7be374bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <92455@nixpkgs.nixlore.dev>
+References: <92455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92455/commits/19f7be374bfb77ad792eef68d750a42e3af3a3d8
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `MetaCPAN::Client` Perl module
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92455
-base-commit: 8ff97e82b40079e53041493452dfc3f6994466d8
+ pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6520ee88a616..646d5ca07772 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -11685,6 +11685,31 @@ let
+     };
+   };
+ 
++  MetaCPANClient = buildPerlPackage {
++    pname = "MetaCPAN-Client";
++    version = "2.026000";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MICKEY/MetaCPAN-Client-2.026000.tar.gz";
++      sha256 = "ee711619d59655dac1bd2e4b894ffeb3171bd73b1ed38ba4b7b07d3690f94465";
++    };
++
++    # Most tests are online, so we only include offline tests
++    postPatch = ''
++      substituteInPlace Makefile.PL \
++         --replace '"t/*.t t/api/*.t"' \
++        '"t/00-report-prereqs.t t/api/_get.t t/api/_get_or_search.t t/api/_search.t t/entity.t t/request.t t/resultset.t"'
++    '';
++
++    buildInputs = [ LWPProtocolhttps TestFatal TestNeeds ];
++    propagatedBuildInputs = [ IOSocketSSL JSONMaybeXS Moo NetSSLeay RefUtil SafeIsa TypeTiny URI ];
++    meta = {
++      homepage = "https://github.com/metacpan/metacpan-client";
++      description = "A comprehensive, DWIM-featured client to the MetaCPAN API";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = with maintainers; [ sgo ];
++    };
++  };
++
+   MethodSignaturesSimple = buildPerlPackage {
+     pname = "Method-Signatures-Simple";
+     version = "1.07";
