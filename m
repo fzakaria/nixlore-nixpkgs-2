@@ -1,13 +1,13 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Mon, 06 Jul 2020 20:12:47 +0000
-Message-ID: <91424.rc450454905@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 20:39:16 +0000
+Message-ID: <91424.rc450467259@nixpkgs.nixlore.dev>
 In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
 References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450454905
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450467259
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +            option instead to specify secret values, which will take precedence
 > +            over options set here.
 
-I opened a question on their forums [here](https://forum.rclone.org/t/precedence-rules-for-config/17707) to confirm whether this is intended behavior. If it turns out I'm not supposed to do this (or that we shouldn't rely on it regardless), I can either
+https://rclone.org/docs/#environment-variables reads like environment variables should set the default, but not win over command line arguments or config files.
 
-1. Remove `rcloneConfig` and just have users use `rcloneConfigFile` on its own, or
-2. Keep both options, but add an assertion to the module that only one option can be used at a time. Users can use one option or the other, but not both.
+Given rclone also supports [config file encryption](https://rclone.org/docs/#configuration-encryption), we should definitely keep `rcloneConfigFile`.
 
-Which would be preferable?
+I'm not sure if we need both `rcloneConfig` and `rcloneOptions` (if they provide the same feature set). WDYT?
