@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s-tui: 1.0.0 -> 1.0.1
-Date: Mon, 06 Jul 2020 22:54:44 +0000
-Message-ID: <92524.patch.6788f32141f0@nixpkgs.nixlore.dev>
-In-Reply-To: <92524@nixpkgs.nixlore.dev>
-References: <92524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-office: 1014 -> 1016
+Date: Mon, 06 Jul 2020 22:58:12 +0000
+Message-ID: <92525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92524/commits/6788f32141f0b1d9bc2a0f22d52e2b0caa61bbb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92525
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/s-tui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/s-tui/default.nix b/pkgs/tools/system/s-tui/default.nix
-index 2875bca4a2ac..1192a1762632 100644
---- a/pkgs/tools/system/s-tui/default.nix
-+++ b/pkgs/tools/system/s-tui/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "s-tui";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0r5yhlsi5xiy7ii1w4kqkaxz9069v5bbfwi3x3xnxhk51yjfgr8n";
-+    sha256 = "1gqrb2xxii43j7kszy7kvv4f6hr8ac4p0m9q8i1xs5fhsqcx186i";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+The current hash worked for me previously,
+and is still installed on my system :).
+
+Update hash accordingly, dunno.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92525
+base-commit: e9e07d8c3cc9f886dfd43653663df15f1558b735
