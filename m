@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Mon, 06 Jul 2020 20:39:16 +0000
-Message-ID: <91424.rc450467259@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 20:55:50 +0000
+Message-ID: <91424.rc450475220@nixpkgs.nixlore.dev>
 In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
 References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450467259
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450475220
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +            option instead to specify secret values, which will take precedence
 > +            over options set here.
 
-https://rclone.org/docs/#environment-variables reads like environment variables should set the default, but not win over command line arguments or config files.
+Yeah, that wording in their docs wasn't the best. Hopefully they'll clear things up. I agree we should keep the `rcloneConfigFile` option.
 
-Given rclone also supports [config file encryption](https://rclone.org/docs/#configuration-encryption), we should definitely keep `rcloneConfigFile`.
-
-I'm not sure if we need both `rcloneConfig` and `rcloneOptions` (if they provide the same feature set). WDYT?
+`rcloneConfig` and `rcloneOptions` provide different things:
+- `rcloneOptions` was meant to control global rclone behavior, i.e. options that are listed at https://rclone.org/docs/#options. This is stuff like bandwidth limits, using checksums to compare files, etc.
+- `rcloneConfig` is used to configure specific remotes, e.g. S3 access credentials, etc, i.e. stuff available in the docs for specific remote types (for example, https://rclone.org/s3/#standard-options for S3 remotes).
