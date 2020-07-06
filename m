@@ -1,23 +1,20 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.1.1 -> 1.2.0
-Date: Mon, 06 Jul 2020 07:03:19 +0000
-Message-ID: <92375.c654053612@nixpkgs.nixlore.dev>
-In-Reply-To: <92375@nixpkgs.nixlore.dev>
-References: <92375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdupes: 1.6.1 -> 2.1.1
+Date: Mon, 06 Jul 2020 07:06:36 +0000
+Message-ID: <92314.rc450022879@nixpkgs.nixlore.dev>
+In-Reply-To: <92314.rc449991803@nixpkgs.nixlore.dev>
+References: <92314@nixpkgs.nixlore.dev> <92314.rc449991803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92375#issuecomment-654053612
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92314#discussion_r450022879
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another new 1password release. Release notes state that bash and zsh completion is added, though you have to manually enable it as per their help section. (`source <(op completion bash)` for bash, `eval "$(op _completion zsh)"; compdef _op op` for zsh). Not sure if we can automate this.
+> diff --git a/pkgs/tools/misc/fdupes/default.nix b/pkgs/tools/misc/fdupes/default.nix
+> @@ -1,17 +1,21 @@
+> -{ stdenv, fetchFromGitHub }:
+> +{ stdenv, fetchFromGitHub, autoconf, automake, ncurses, pcre2, autoreconfHook }:
 
-In `postInstall` do (untested):
-```
-$out/bin/op completion bash > op.bash
-$out/bin/op completion zsh > op.zsh
-installShellCompletion op.{bash,zsh}
-```
-To get `installShellCompletion`, put `installShellFiles` in `nativeBuildInputs`.
+Fixed, thanks
