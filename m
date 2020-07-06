@@ -1,29 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst-plugins-base: mark as broken
-Date: Mon, 06 Jul 2020 09:33:53 +0000
-Message-ID: <92261.c654125502@nixpkgs.nixlore.dev>
-In-Reply-To: <92261@nixpkgs.nixlore.dev>
-References: <92261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roundcube: Added new option `maxAttachmentSize` to configure max attachment size
+Date: Mon, 06 Jul 2020 10:36:29 +0000
+Message-ID: <92329.rc450134212@nixpkgs.nixlore.dev>
+In-Reply-To: <92329.patch.5bc22adb5aca@nixpkgs.nixlore.dev>
+References: <92329@nixpkgs.nixlore.dev> <92329.patch.5bc22adb5aca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92261#issuecomment-654125502
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92329#discussion_r450134212
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the build turned out to be rather easy to fix
-```diff
---- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
-@@ -2,3 +2,3 @@
- , libogg, libtheora, libvorbis, freetype, pango, liboil, glib, cairo, orc
--, libintl
-+, libintl, gnumake42
- , ApplicationServices
-@@ -37,2 +37,3 @@ stdenv.mkDerivation rec {
-   # TODO : v4l, libvisual
-+  nativeBuildInputs = [ gnumake42 ];
-   buildInputs =
-```
-but I expect we still want to keep it disabled by default (in some way)?
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -95,6 +95,14 @@ in
+>        '';
+>      };
+>  
+> +    maxAttachmentSize = mkOption {
+> +      type = types.int;
+> +      default = 18;
+> +      description = ''
+> +        The maximum attachment size in MB. Note: The value is not 100% accurate since rounducbe uses a percentage of php upload configuration.
+
+You should probably document the `* 1.3` calculation here to make it clear which value to set.
