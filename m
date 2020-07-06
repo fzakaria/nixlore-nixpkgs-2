@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.sortedcollections: 1.1.2 -> 1.2.1
-Date: Mon, 06 Jul 2020 18:09:27 +0000
-Message-ID: <92489.patch.9f3368ac758c@nixpkgs.nixlore.dev>
-In-Reply-To: <92489@nixpkgs.nixlore.dev>
-References: <92489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.azure*: bump
+Date: Mon, 06 Jul 2020 18:15:52 +0000
+Message-ID: <92486.c654390629@nixpkgs.nixlore.dev>
+In-Reply-To: <92486@nixpkgs.nixlore.dev>
+References: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92489/commits/9f3368ac758c892f8156002bc72c39fca9c605da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486#issuecomment-654390629
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sortedcollections/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sortedcollections/default.nix b/pkgs/development/python-modules/sortedcollections/default.nix
-index ffcf0bfeac04..3742c625205c 100644
---- a/pkgs/development/python-modules/sortedcollections/default.nix
-+++ b/pkgs/development/python-modules/sortedcollections/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "sortedcollections";
--  version = "1.1.2";
-+  version = "1.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12nkw69lnyvh9wy6rsd0ng4bcia81vkhj1rj1kj1k3vzppn0sgmr";
-+    sha256 = "0sihzm5aqz7r3irh4jn6rzicb7lf81d27z7vl6kaslnhwcsizhsq";
-   };
- 
-   propagatedBuildInputs = [ sortedcontainers ];
+with `azure-cli` bump
+```
+https://github.com/NixOS/nixpkgs/pull/92486
+45 packages built:
+azure-cli python27Packages.azure-mgmt-compute python27Packages.azure-mgmt-containerinstance python27Packages.azure-mgmt-containerservice python27Packages.azure-mgmt-datafactory python27Packages.azure-mgmt-iotcentral python27Packages.azure-mgmt-media python27Packages.azure-mgmt-network python27Packages.azure-mgmt-recoveryservicesbackup python27Packages.azure-mgmt-resource python27Packages.azure-mgmt-sql python27Packages.azure-mgmt-storage python27Packages.azure-mgmt-subscription python37Packages.azure-mgmt-appconfiguration python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-containerinstance python37Packages.azure-mgmt-containerservice python37Packages.azure-mgmt-datafactory python37Packages.azure-mgmt-hdinsight python37Packages.azure-mgmt-iotcentral python37Packages.azure-mgmt-media python37Packages.azure-mgmt-network python37Packages.azure-mgmt-recoveryservicesbackup python37Packages.azure-mgmt-resource python37Packages.azure-mgmt-sql python37Packages.azure-mgmt-storage python37Packages.azure-mgmt-subscription python37Packages.azure-multiapi-storage python37Packages.azure-storage-file-share python38Packages.azure-mgmt-appconfiguration python38Packages.azure-mgmt-compute python38Packages.azure-mgmt-containerinstance python38Packages.azure-mgmt-containerservice python38Packages.azure-mgmt-datafactory python38Packages.azure-mgmt-hdinsight python38Packages.azure-mgmt-iotcentral python38Packages.azure-mgmt-media python38Packages.azure-mgmt-network python38Packages.azure-mgmt-recoveryservicesbackup python38Packages.azure-mgmt-resource python38Packages.azure-mgmt-sql python38Packages.azure-mgmt-storage python38Packages.azure-mgmt-subscription python38Packages.azure-multiapi-storage python38Packages.azure-storage-file-share
+```
