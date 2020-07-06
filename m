@@ -1,37 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pyqtwebengine: 5.14.0 -> 5.15.0
-Date: Mon, 06 Jul 2020 20:45:34 +0000
-Message-ID: <92500.patch.903e02e83b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <92500@nixpkgs.nixlore.dev>
-References: <92500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] u-boot: v2020.04 -> v2020.07
+Date: Mon, 06 Jul 2020 20:48:10 +0000
+Message-ID: <92501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92500/commits/903e02e83b8acaf642840a96f6ac8b0f1db9817e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92501
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqtwebengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm a bit sad that they stopped doing changelogs.
 
-diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index 3c0ae904557a..c4e10910db84 100644
---- a/pkgs/development/python-modules/pyqtwebengine/default.nix
-+++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -10,12 +10,12 @@ let
- 
- in buildPythonPackage rec {
-   pname = "PyQtWebEngine";
--  version = "5.14.0";
-+  version = "5.15.0";
-   format = "other";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "14hw49akb35n9pgiw564x8ykmsifihn9p2ax2x4zmywb3w2ra5g1";
-+    sha256 = "0xdzhl07x3mzfnr5cf4d640168vxi7fyl0fz1pvpbgs0irl14237";
-   };
- 
-   outputs = [ "out" "dev" ];
+ * https://lists.denx.de/pipermail/u-boot/2020-July/418797.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Note that I have *only* tested it on the Pinebook Pro as of the moment the PR has been opened, but it was built for all the aarch64 boards locally.
+```
+nix-build --no-out-link -A pkgsCross.aarch64-multiplatform.ubootBananaPim64 -A pkgsCross.aarch64-multiplatform.ubootOdroidC2 -A pkgsCross.aarch64-multiplatform.ubootOrangePiZeroPlus2H5 -A pkgsCross.aarch64-multiplatform.ubootPine64 -A pkgsCross.aarch64-multiplatform.ubootPine64LTS -A pkgsCross.aarch64-multiplatform.ubootPinebook -A pkgsCross.aarch64-multiplatform.ubootQemuAarch64 -A pkgsCross.aarch64-multiplatform.ubootROCPCRK3399 -A pkgsCross.aarch64-multiplatform.ubootRaspberryPi3_64bit -A pkgsCross.aarch64-multiplatform.ubootRock64 -A pkgsCross.aarch64-multiplatform.ubootRockPro64 -A pkgsCross.aarch64-multiplatform.ubootSopine
+```
+Any regression is assumed to be an upstream regression here anyway, as we're pretty much only building the defconfig as they are.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92501
+base-commit: d986fccd9d8873131ff16eda16a17772e1488a16
