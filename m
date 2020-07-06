@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.mwclient: 0.10.0 -> 0.10.1
-Date: Mon, 06 Jul 2020 14:56:08 +0000
-Message-ID: <92462.patch.41beec510b24@nixpkgs.nixlore.dev>
-In-Reply-To: <92462@nixpkgs.nixlore.dev>
-References: <92462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insync: fix warning due to missing LD_LIBRARY_PATH
+Date: Mon, 06 Jul 2020 14:56:38 +0000
+Message-ID: <92463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92462/commits/41beec510b2494f4096a9e9523a748d5db5c6099
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92463
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mwclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+as reported [here](https://discourse.nixos.org/t/why-need-ld-library-path-for-insync-in-nixpkgs/7996/2), insync have an issue when it can't work without the appropriate LD_LIBRARY_PATH variable.
 
-diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
-index b26a3f948c8a..2744ff9a277c 100644
---- a/pkgs/development/python-modules/mwclient/default.nix
-+++ b/pkgs/development/python-modules/mwclient/default.nix
-@@ -4,14 +4,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.10.0";
-+  version = "0.10.1";
-   pname = "mwclient";
- 
-   src = fetchFromGitHub {
-     owner = "mwclient";
-     repo = "mwclient";
-     rev = "v${version}";
--    sha256 = "1c3q6lwmb05yqywc4ya98ca7hsl15niili8rccl4n1yqp77c103v";
-+    sha256 = "120snnsh9n5svfwkyj1w9jrxf99jnqm0jk282yypd3lpyca1l9hj";
-   };
- 
-   checkInputs = [ pytest pytestpep8 pytestcache pytestcov responses mock ];
+###### Things done
+I just set the LD_LIBRARY_PATH  to the variable. I doesn't display the warning anymore.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92463
+base-commit: 64949ae7c707d167df658cd4a8a8d04a639a0fa6
