@@ -1,33 +1,37 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insync: fix warning due to missing LD_LIBRARY_PATH
-Date: Mon, 06 Jul 2020 14:56:38 +0000
-Message-ID: <92463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insync: use autoPatchelfHook to fix warning
+Date: Mon, 06 Jul 2020 14:56:39 +0000
+Message-ID: <92463.patch.40e5c19f6219@nixpkgs.nixlore.dev>
+In-Reply-To: <92463@nixpkgs.nixlore.dev>
+References: <92463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92463/commits/40e5c19f6219c1c6b0d667f8c16091e666e32b80
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-as reported [here](https://discourse.nixos.org/t/why-need-ld-library-path-for-insync-in-nixpkgs/7996/2), insync have an issue when it can't work without the appropriate LD_LIBRARY_PATH variable.
-
-###### Things done
-I just set the LD_LIBRARY_PATH  to the variable. I doesn't display the warning anymore.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92463
-base-commit: 64949ae7c707d167df658cd4a8a8d04a639a0fa6
+ pkgs/applications/networking/insync/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
+index 773a07dd6c24..c864754403ca 100644
+--- a/pkgs/applications/networking/insync/default.nix
++++ b/pkgs/applications/networking/insync/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper }:
++{ stdenv, fetchurl, makeWrapper, autoPatchelfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "insync";
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ makeWrapper ];
+ 
++  nativeBuildInputs = [ autoPatchelfHook ];
++
+   postPatch = ''
+     patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" client/insync-portable
+   '';
