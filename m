@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 3.7.0 -> 3.8.0
-Date: Mon, 06 Jul 2020 07:01:05 +0000
-Message-ID: <92233.c654052575@nixpkgs.nixlore.dev>
-In-Reply-To: <92233@nixpkgs.nixlore.dev>
-References: <92233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.1.1 -> 1.2.0
+Date: Mon, 06 Jul 2020 07:03:19 +0000
+Message-ID: <92375.c654053612@nixpkgs.nixlore.dev>
+In-Reply-To: <92375@nixpkgs.nixlore.dev>
+References: <92375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92233#issuecomment-654052575
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92375#issuecomment-654053612
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp @m1cr0man is this good to merge?
+> Another new 1password release. Release notes state that bash and zsh completion is added, though you have to manually enable it as per their help section. (`source <(op completion bash)` for bash, `eval "$(op _completion zsh)"; compdef _op op` for zsh). Not sure if we can automate this.
+
+In `postInstall` do (untested):
+```
+$out/bin/op completion bash > op.bash
+$out/bin/op completion zsh > op.zsh
+installShellCompletion op.{bash,zsh}
+```
+To get `installShellCompletion`, put `installShellFiles` in `nativeBuildInputs`.
