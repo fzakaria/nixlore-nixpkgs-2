@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
-Date: Mon, 06 Jul 2020 20:26:15 +0000
-Message-ID: <89416.rc450461184@nixpkgs.nixlore.dev>
-In-Reply-To: <89416.patch.c9daa81eff92@nixpkgs.nixlore.dev>
-References: <89416@nixpkgs.nixlore.dev> <89416.patch.c9daa81eff92@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 20:39:35 +0000
+Message-ID: <89416.rc450467416@nixpkgs.nixlore.dev>
+In-Reply-To: <89416.rc450461184@nixpkgs.nixlore.dev>
+References: <89416@nixpkgs.nixlore.dev> <89416.rc450461184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r450461184
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r450467416
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else
 > +        [ "--flake ${cfg.flake}" ]);
 
-Does this also updates flakes automatically? I thought one has to use `nix flake update --update-input nixpkgs`?
+No, just updates from the flake Uri. So the lock file from the flake Uri is used as in `nixos-rebuild --flake <uri> switch`
