@@ -1,25 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{math-functions,mockery}: dontCheck
-Date: Mon, 06 Jul 2020 00:10:12 +0000
-Message-ID: <92374.c653957930@nixpkgs.nixlore.dev>
-In-Reply-To: <92374@nixpkgs.nixlore.dev>
-References: <92374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add fuzzel
+Date: Mon, 06 Jul 2020 00:12:43 +0000
+Message-ID: <92390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92374#issuecomment-653957930
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92390
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Thanks for sending these.
+###### Motivation for this change
+Adding fuzzel
 
-In general, these types of PRs should go to `haskell-updates`, but since this is a channel blocker, I guess it is okay in `master`.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-However, could you add some comments (and possibly report upstream?) why `dontCheck` is only needed on darwin?
-
-----------------------------
-
-_edit_: Oh, I see there is a link to an upstream issue for `math-functions`.  Could you add the same thing for `mockery`?
-
-After that, I'd be happy for this to be merged in.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92390
+base-commit: b580de9e1cd4d76a5856cff78daf0b37ccce59a4
