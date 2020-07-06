@@ -1,17 +1,27 @@
-From: "deluan" <deluan@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos: added navidrome service
-Date: Mon, 06 Jul 2020 13:47:41 +0000
-Message-ID: <91366.c654249551@nixpkgs.nixlore.dev>
-In-Reply-To: <91366@nixpkgs.nixlore.dev>
-References: <91366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
+Date: Mon, 06 Jul 2020 14:08:29 +0000
+Message-ID: <91424.rc450246039@nixpkgs.nixlore.dev>
+In-Reply-To: <91424.rc450016024@nixpkgs.nixlore.dev>
+References: <91424@nixpkgs.nixlore.dev> <91424.rc450016024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366#issuecomment-654249551
-X-GitHub-Login: deluan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450246039
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I saw that there exist toJSON but not toTOML: NixOS/nix#2967
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -31,6 +31,59 @@ in
+> [...]
+> +          example = {
+> +            bwlimit = "10M";
+> +            drive-use-trash = "true";
+> +          };
+> +        };
+> +
+> +        rcloneConfig = mkOption {
+> +          type = with types; nullOr (attrsOf (oneOf [ str bool ]));
 
-Hey @aciceri, Navidrome also supports JSON and YML config files, if it makes it easier for you. You just have to pass it as a parameter `--configfile /path/navidrome.json` or set it as an envvar `ND_CONFIGFILE=/path/navidrome.json`
+Yeah, I wasn't sure how to handle flags at first, so I kept going back and forth between using booleans and strings. I fixed this to use `lib.boolToString` when reading boolean values in both `rcloneConfig` and `rcloneOptions`.
