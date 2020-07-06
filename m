@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: init
-Date: Mon, 06 Jul 2020 21:38:19 +0000
-Message-ID: <92507.rc450493540@nixpkgs.nixlore.dev>
-In-Reply-To: <92507.rc450492245@nixpkgs.nixlore.dev>
-References: <92507@nixpkgs.nixlore.dev> <92507.rc450492245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: 0.73 -> 0.74
+Date: Mon, 06 Jul 2020 21:47:03 +0000
+Message-ID: <92413.merged.1594072023@nixpkgs.nixlore.dev>
+In-Reply-To: <92413@nixpkgs.nixlore.dev>
+References: <92413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#discussion_r450493540
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92413
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock.nix b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  dontBuild = true;
-> +
-> +  postPatch = let
-> +    # This plugin needs to write the assigned user ID and its blocklist somewhere.
-> +    # By default, it attempts to write those files at the location of the scripts,
-> +    # which isn't possible because the nix store is read-only.
-> +    dataDir = "/tmp";
-
-Maybe something worth mentioning and fixing upstream?
+Merged into master as c6dfbfe5fb310e1e8905a8849ff392641472938a.
