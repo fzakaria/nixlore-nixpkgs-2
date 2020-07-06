@@ -1,42 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jpas" <jpas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agave: 14 -> 15
-Date: Mon, 06 Jul 2020 22:48:15 +0000
-Message-ID: <92521.patch.bc49e1f7876a@nixpkgs.nixlore.dev>
-In-Reply-To: <92521@nixpkgs.nixlore.dev>
-References: <92521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: mark as broken
+Date: Mon, 06 Jul 2020 22:48:39 +0000
+Message-ID: <92522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92521/commits/bc49e1f7876acd209cc05a6785d37e08ad62463f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92522
+X-GitHub-Login: jpas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agarick/agave/releases/tag/v15
-(cherry picked from commit 14ac1cc7e2882a4a09584c58b08f015e94be32f3)
----
- pkgs/data/fonts/agave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
-index 585ab6b4292c..1a359c9f6cc4 100644
---- a/pkgs/data/fonts/agave/default.nix
-+++ b/pkgs/data/fonts/agave/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "agave";
--  version = "14";
-+  version = "15";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/agarick/agave/releases/download/v${version}/Agave-Regular.ttf";
-@@ -13,7 +13,7 @@ in fetchurl {
-     install -D $downloadedFile $out/share/fonts/truetype/Agave-Regular.ttf
-   '';
- 
--  sha256 = "14hr6cdn5xbfpszj4qyfqbwmjyrkmi83yl0g9j3y3jw561jwy27j";
-+  sha256 = "0xphr465qnwf1yhin3hml1nn9ypjk3n0i4bs38glx5b5swrhlmhk";
- 
-   meta = with lib; {
-     description = "truetype monospaced typeface designed for X environments";
+See #92518
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92522
+base-commit: 11eb84bb9fd92c3dbec7f769339c34c5624e0390
