@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.typeguard: 2.8.0 -> 2.9.1
-Date: Mon, 06 Jul 2020 17:48:33 +0000
-Message-ID: <92485.patch.f2de47df2fff@nixpkgs.nixlore.dev>
-In-Reply-To: <92485@nixpkgs.nixlore.dev>
-References: <92485@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] python3Packages.azure*: bump
+Date: Mon, 06 Jul 2020 17:50:37 +0000
+Message-ID: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92485/commits/f2de47df2fff6e39061ddaee2a4b6de69492c407
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typeguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed that a lot were out of date
 
-diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
-index 7541d717e8a9..2f0617731e10 100644
---- a/pkgs/development/python-modules/typeguard/default.nix
-+++ b/pkgs/development/python-modules/typeguard/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "typeguard";
--  version = "2.8.0";
-+  version = "2.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e718f493d805d596cba238a61aa83b874530a333783ca9d597fe5bf27143f042";
-+    sha256 = "123jnq7igm26a5347jf2j60bww9g84l80f208dzlbk49h7cg77jj";
-   };
- 
-   buildInputs = [ setuptools_scm ];
+closes: #92425 #92418 #92417 #92411 #92408
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92486
+base-commit: deb6137ff201095a47b2dbe089600165bce9f9de
