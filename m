@@ -1,49 +1,101 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/jitsi-meet: init
-Date: Mon, 06 Jul 2020 15:23:56 +0000
-Message-ID: <92468@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] jitsi-videobridge: init at 2.1-202-g5f9377b9
+Date: Mon, 06 Jul 2020 15:23:57 +0000
+Message-ID: <92468.patch.355e9d6b2510@nixpkgs.nixlore.dev>
+In-Reply-To: <92468@nixpkgs.nixlore.dev>
+References: <92468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468/commits/355e9d6b251020faf8b3c8829e52f4382346dd16
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-**Please Read: The previous PR exploded with feature requests and nitpicks. The goal of this PR is to provide a minimum viable product that can be merged into nixpkgs. Additional features and improvements can be added as followup PRs later.**
-
-A few friends and me are using the Jitsi Meet module by mmilata since a while and I want to get it merged into nixpkgs.
-However I don't have the resources to maintain Jitsi Meet in nixpkgs long-term. I am still looking for someone to help me with that.
-
-### TODO
-
-- [ ] Update packages
-- [ ] Let's Encrypt based shared certificates for prosody and the ji* services
-- [ ] Manual section / documentation on how to set up
-
-### Nice to have
-- [ ] One more extensive test would be good, at least with two clients joining the room
-
-### Out of scope for this PR
-
-- Build packages from source
-- Reliable OCR-based tests for video
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92468
-base-commit: 9b763e2e0912d1ec0b52e2d0b67767774d9203ea
+ pkgs/servers/jitsi-videobridge/default.nix    | 47 +++++++++++++++++++
+ .../logging.properties-journal                |  7 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/servers/jitsi-videobridge/default.nix
+ create mode 100644 pkgs/servers/jitsi-videobridge/logging.properties-journal
+
+diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
+new file mode 100644
+index 000000000000..242092056803
+--- /dev/null
++++ b/pkgs/servers/jitsi-videobridge/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, fetchurl, dpkg, jre_headless, nixosTests }:
++
++let
++  pname = "jitsi-videobridge2";
++  version = "2.1-202-g5f9377b9";
++  src = fetchurl {
++    url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
++    sha256 = "16xj4m6kz4di6y3vxrjkwajd7sfm92zzhrc6q9ljmrwiqnly5z0a";
++  };
++in
++stdenv.mkDerivation {
++  inherit pname version src;
++
++  dontBuild = true;
++
++  unpackCmd = "${dpkg}/bin/dpkg-deb -x $src debcontents";
++
++  installPhase = ''
++    substituteInPlace usr/share/jitsi-videobridge/jvb.sh \
++      --replace "exec java" "exec ${jre_headless}/bin/java"
++
++    mkdir -p $out/{bin,share/jitsi-videobridge,etc/jitsi/videobridge}
++    mv etc/jitsi/videobridge/logging.properties $out/etc/jitsi/videobridge/
++    cp ${./logging.properties-journal} $out/etc/jitsi/videobridge/logging.properties-journal
++    mv usr/share/jitsi-videobridge/* $out/share/jitsi-videobridge/
++    ln -s $out/share/jitsi-videobridge/jvb.sh $out/bin/jitsi-videobridge
++  '';
++
++  passthru.tests = {
++    single-host-smoke-test = nixosTests.jitsi-meet;
++  };
++
++  meta = with stdenv.lib; {
++    description = "A WebRTC compatible video router";
++    longDescription = ''
++      Jitsi Videobridge is an XMPP server component that allows for multiuser video communication.
++      Unlike the expensive dedicated hardware videobridges, Jitsi Videobridge does not mix the video
++      channels into a composite video stream, but only relays the received video channels to all call
++      participants. Therefore, while it does need to run on a server with good network bandwidth,
++      CPU horsepower is not that critical for performance.
++    '';
++    homepage = "https://github.com/jitsi/jitsi-videobridge";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/servers/jitsi-videobridge/logging.properties-journal b/pkgs/servers/jitsi-videobridge/logging.properties-journal
+new file mode 100644
+index 000000000000..915e32929122
+--- /dev/null
++++ b/pkgs/servers/jitsi-videobridge/logging.properties-journal
+@@ -0,0 +1,7 @@
++handlers = java.util.logging.ConsoleHandler
++java.util.logging.ConsoleHandler.level = ALL
++java.util.logging.ConsoleHandler.formatter = org.jitsi.utils.logging2.JitsiLogFormatter
++.level = INFO
++org.jitsi.videobridge.xmpp.ComponentImpl.level = FINE
++org.jitsi.impl.neomedia.MediaStreamImpl.level = WARNING
++org.jitsi.utils.logging2.JitsiLogFormatter.disableTimestamp = true
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd47b359681f..1b38740ede1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15949,6 +15949,8 @@ in
+ 
+   jetty = callPackage ../servers/http/jetty { };
+ 
++  jitsi-videobridge = callPackage ../servers/jitsi-videobridge { };
++
+   kapow = callPackage ../servers/kapow { };
+ 
+   keycloak = callPackage ../servers/keycloak { };
