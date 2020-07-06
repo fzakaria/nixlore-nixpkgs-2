@@ -1,17 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.phonenumbers: 8.12.5 -> 8.12.6
-Date: Mon, 06 Jul 2020 13:14:55 +0000
-Message-ID: <92449.r443063454@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 13:27:50 +0000
+Message-ID: <92449.merged.1594042070@nixpkgs.nixlore.dev>
 In-Reply-To: <92449@nixpkgs.nixlore.dev>
 References: <92449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92449#pullrequestreview-443063454
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92449
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+Merged into master as 8ff97e82b40079e53041493452dfc3f6994466d8.
