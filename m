@@ -1,15 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runc: 1.0.0-rc90 -> 1.0.0-rc91
-Date: Sun, 05 Jul 2020 23:39:19 +0000
-Message-ID: <91979.merged.1593992359@nixpkgs.nixlore.dev>
-In-Reply-To: <91979@nixpkgs.nixlore.dev>
-References: <91979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 1.4 -> 1.5
+Date: Mon, 06 Jul 2020 01:05:11 +0000
+Message-ID: <91646.c653966348@nixpkgs.nixlore.dev>
+In-Reply-To: <91646@nixpkgs.nixlore.dev>
+References: <91646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91979
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91646#issuecomment-653966348
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f688b2b4212cd82b4122a7076dafbdc9ac47b88e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/steps-towards-even-more-pr-automation/5634/18
