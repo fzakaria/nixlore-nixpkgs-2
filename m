@@ -1,61 +1,65 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/39] haskellPackages.splot: fix build
-Date: Mon, 06 Jul 2020 14:34:41 +0000
-Message-ID: <92461.patch.9d17ec40734b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/39] ghc 8.8.4, 8.10.1: disable profiled builds on aarch64 to avoid 2GB output limit
+Date: Mon, 06 Jul 2020 14:34:42 +0000
+Message-ID: <92461.patch.6d54b2f918cf@nixpkgs.nixlore.dev>
 In-Reply-To: <92461@nixpkgs.nixlore.dev>
 References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/9d17ec40734ba261bab39a39909c54958f72b66d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/6d54b2f918cf583ac7d909d6bf5ccd63d5be44b5
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also introduce the top-level `splot` package which only provides the
-statically linked `splot` binary.
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix.yaml           | 1 -
- pkgs/top-level/all-packages.nix                              | 2 ++
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/8.10.1.nix | 5 +++++
+ pkgs/development/compilers/ghc/8.8.4.nix  | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8cf0db998bde..cf32796c6e80 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1405,4 +1405,9 @@ self: super: {
-   # https://github.com/lehins/massiv/pull/104
-   massiv = dontCheck super.massiv;
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index c70efe1fdef3..bd7f17b53be3 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -23,6 +23,9 @@
+ , # If enabled, use -fPIC when compiling static libs.
+   enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
  
-+  # Upstream PR: https://github.com/jkff/splot/pull/9
-+  splot = appendPatch super.splot (pkgs.fetchpatch {
-+    url = "https://github.com/jkff/splot/commit/a6710b05470d25cb5373481cf1cfc1febd686407.patch";
-+    sha256 = "1c5ck2ibag2gcyag6rjivmlwdlp5k0dmr8nhk7wlkzq2vh7zgw63";
-+  });
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 13b693ddc9bd..76e1b780f62c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9769,7 +9769,6 @@ broken-packages:
-   - splines
-   - split-morphism
-   - splitter
--  - splot
-   - Spock
-   - Spock-api-ghcjs
-   - Spock-api-server
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a3e1da7c159..2c05589aae85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6873,6 +6873,8 @@ in
- 
-   speech-denoiser = callPackage ../applications/audio/speech-denoiser {};
- 
-+  splot = haskell.lib.justStaticExecutables haskellPackages.splot;
++  # aarch64 outputs otherwise exceed 2GB limit
++, enableProfiliedLibs ? !stdenv.targetPlatform.isAarch64
 +
-   squashfsTools = callPackage ../tools/filesystems/squashfs { };
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+   enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
+@@ -128,6 +131,8 @@ stdenv.mkDerivation (rec {
+     export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
++  '' + stdenv.lib.optionalString (!enableProfiliedLibs) ''
++    GhcLibWays = "v dyn"
+   '' + stdenv.lib.optionalString targetPlatform.useAndroidPrebuilt ''
+     sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
+   '' + stdenv.lib.optionalString targetPlatform.isMusl ''
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index cf74fbdd7413..02f1f85839ba 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -23,6 +23,9 @@
+ , # If enabled, use -fPIC when compiling static libs.
+   enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
  
-   squashfs-tools-ng = callPackage ../tools/filesystems/squashfs-tools-ng { };
++  # aarch64 outputs otherwise exceed 2GB limit
++, enableProfiliedLibs ? !stdenv.targetPlatform.isAarch64
++
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+   enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
+@@ -128,6 +131,8 @@ stdenv.mkDerivation (rec {
+     export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
++  '' + stdenv.lib.optionalString (!enableProfiliedLibs) ''
++    GhcLibWays = "v dyn"
+   '' + stdenv.lib.optionalString targetPlatform.useAndroidPrebuilt ''
+     sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
+   '' + stdenv.lib.optionalString targetPlatform.isMusl ''
