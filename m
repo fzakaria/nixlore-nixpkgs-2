@@ -1,36 +1,50 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpfshell: 0.8.1 -> unstable-2020-04-11
-Date: Mon, 06 Jul 2020 23:38:48 +0000
-Message-ID: <92531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpfshell: 0.8.1 -> unstable-2020-04-11
+Date: Mon, 06 Jul 2020 23:38:49 +0000
+Message-ID: <92531.patch.a931ec9cdf3a@nixpkgs.nixlore.dev>
+In-Reply-To: <92531@nixpkgs.nixlore.dev>
+References: <92531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92531/commits/a931ec9cdf3ada6c9cb45983b7fe1808b765e524
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to current git master.
-
-###### Motivation for this change
-
-* 0.8.1 is ~3 years old
-* master has fix for connecting to esp8266 boards via websockets wendlers/mpfshell#87
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92531
-base-commit: 4b210ca92afaba35a2f17bbd1db534f33ffa1d9f
+ pkgs/development/tools/mpfshell/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/mpfshell/default.nix b/pkgs/development/tools/mpfshell/default.nix
+index 69048acb5baf..efe2b397f952 100644
+--- a/pkgs/development/tools/mpfshell/default.nix
++++ b/pkgs/development/tools/mpfshell/default.nix
+@@ -1,20 +1,23 @@
+ { lib, python3Packages, fetchFromGitHub }:
+ 
+ python3Packages.buildPythonPackage rec {
+-  name = "mpfshell-${version}";
+-  version = "0.8.1";
++  pname = "mpfshell-unstable";
++  version = "2020-04-11";
+ 
+   src = fetchFromGitHub {
+     owner = "wendlers";
+     repo = "mpfshell";
+-    rev = version;
+-    sha256 = "1n4ap4yfii54y125f9n9krc0lc0drwg3hsq4z6g89xbswdx9sygr";
++    rev = "429469fcccbda770fddf7a4277f5db92b1217664";
++    sha256 = "0md6ih9vp65dacqy8gki3b2p4v76xb9ijqmxymk4b4f9z684x2m7";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+     pyserial colorama websocket_client
+   ];
+ 
++  doCheck = false;
++  pythonImportsCheck = [ "mp.mpfshell" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/wendlers/mpfshell";
+     description = "A simple shell based file explorer for ESP8266 Micropython based devices";
