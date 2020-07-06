@@ -1,31 +1,38 @@
-From: "samrose" <samrose@users.noreply.github.com>
+From: "samrose" <samuel.rose@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluent-bit: 1.3.6 -> 1.4.6
-Date: Mon, 06 Jul 2020 17:10:01 +0000
-Message-ID: <92478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluent-bit: 1.3.6 -> 1.4.6
+Date: Mon, 06 Jul 2020 17:10:02 +0000
+Message-ID: <92478.patch.023042cd26f6@nixpkgs.nixlore.dev>
+In-Reply-To: <92478@nixpkgs.nixlore.dev>
+References: <92478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92478/commits/023042cd26f6600b01776ba205a84434007a3118
 X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92478
-base-commit: 02203c195495aeb5fa1eeffea6cfa8a291de05a8
+ pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index 4e1a18efde4d..d882c6efb5e8 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fluent-bit";
+-  version = "1.3.6";
++  version = "1.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "fluent";
+     repo = "fluent-bit";
+     rev = "v${version}";
+-    sha256 = "0gkn5axjxaa52f3w2qxwwab4m46xrxymbkcpw1v1jihil34pxw7a";
++    sha256 = "0qxyjmgl85q7xk629l548bpzizma5n4j1r6nqbwh9j15ajvq7mq8";
+   };
+ 
+   nativeBuildInputs = [ cmake flex bison ];
