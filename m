@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{math-functions,mockery}: dontCheck
-Date: Mon, 06 Jul 2020 06:51:51 +0000
-Message-ID: <92374.c654049012@nixpkgs.nixlore.dev>
-In-Reply-To: <92374@nixpkgs.nixlore.dev>
-References: <92374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 3.7.0 -> 3.8.0
+Date: Mon, 06 Jul 2020 07:01:05 +0000
+Message-ID: <92233.c654052575@nixpkgs.nixlore.dev>
+In-Reply-To: <92233@nixpkgs.nixlore.dev>
+References: <92233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92374#issuecomment-654049012
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92233#issuecomment-654052575
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`math-functions` case [has been reported](https://github.com/NixOS/nixpkgs/issues/92366#issuecomment-653931411) upstream already; I don't think it's exactly clear why but different libc is probably what triggered this.
+@arianvp @m1cr0man is this good to merge?
