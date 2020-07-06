@@ -1,33 +1,40 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-wmiplus: 1.64 -> 1.65
-Date: Mon, 06 Jul 2020 08:19:46 +0000
-Message-ID: <92430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-wmiplus: 1.64 -> 1.65
+Date: Mon, 06 Jul 2020 08:19:47 +0000
+Message-ID: <92430.patch.bf1e753f1c0c@nixpkgs.nixlore.dev>
+In-Reply-To: <92430@nixpkgs.nixlore.dev>
+References: <92430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92430/commits/bf1e753f1c0c4db09d8e76fbc1051e88bdc61344
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92430
-base-commit: 581937d380aca9a3455687999f1bf14729278356
+ pkgs/servers/monitoring/plugins/wmiplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/plugins/wmiplus/default.nix b/pkgs/servers/monitoring/plugins/wmiplus/default.nix
+index 9a4e5d706e93..dacd4e2c5b7b 100644
+--- a/pkgs/servers/monitoring/plugins/wmiplus/default.nix
++++ b/pkgs/servers/monitoring/plugins/wmiplus/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "check-wmiplus";
+-  version = "1.64";
++  version = "1.65";
+ 
+   # We fetch from github.com instead of the proper upstream as nix-build errors
+   # out with 406 when trying to fetch the sources
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     owner = "speartail";
+     repo = "checkwmiplus";
+     rev = "v${version}";
+-    sha256 = "1m36rd2wnc5dk4mm9q4ch67w19144dl112p9s6lhc1sh6h25ln6r";
++    sha256 = "1as0iyhy4flpm37mb7lvah7rnd6ax88appjm1icwhy7iq03wi8pl";
+   };
+ 
+   patches = [
