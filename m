@@ -1,15 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20200602 -> 20200702
-Date: Mon, 06 Jul 2020 11:48:24 +0000
-Message-ID: <92249.merged.1594036104@nixpkgs.nixlore.dev>
-In-Reply-To: <92249@nixpkgs.nixlore.dev>
-References: <92249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fixup awk references
+Date: Mon, 06 Jul 2020 11:49:38 +0000
+Message-ID: <92229.c654185859@nixpkgs.nixlore.dev>
+In-Reply-To: <92229@nixpkgs.nixlore.dev>
+References: <92229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92249
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92229#issuecomment-654185859
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b05720652d7675c36a78dac6d5b3c531fe1028.
+Ok, just notices that all of these references are from `coreutils`, except for `perl` which is only needed by the completion for `ack` (which in turn has `perl` as a runtime dependency, so I guess that should be fine).
+Maybe we want to assume people have `coreutils` in their `PATH` when running fish (could also be enforced by the fish module on `nixos`)?
+
+Edit: or **put** `coreutils` into fish's `PATH` by wrapping.
