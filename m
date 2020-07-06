@@ -1,40 +1,15 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/39] haskellPackages.jsaddle-warp: Fix build
-Date: Mon, 06 Jul 2020 14:34:44 +0000
-Message-ID: <92461.patch.692715dc9578@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/39] Merge remote-tracking branch 'origin/master' into haskell-updates.
+Date: Mon, 06 Jul 2020 14:34:45 +0000
+Message-ID: <92461.patch.6acca641f919@nixpkgs.nixlore.dev>
 In-Reply-To: <92461@nixpkgs.nixlore.dev>
 References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/692715dc95788fa0aa1ee6f22e26037583f3a74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/6acca641f919d835a0af73cfc7c2f54f27399cae
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disables a patch that is applied on upstream because of new version.
----
- .../development/haskell-modules/configuration-common.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 50b68dbf9249..08364974add3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1323,15 +1323,8 @@ self: super: {
-     sha256 = "0v6kv1d4syjzgzc2s7a76c6k4vminlcq62n7jg3nn9xd00gwmmv7";
-   });
- 
--  # Picking fixed version constraint from upstream
--  # Issue: https://github.com/ghcjs/jsaddle/issues/115
-   # Tests disabled because they assume to run in the whole jsaddle repo and not the hackage tarbal of jsaddle-warp.
--  jsaddle-warp = dontCheck (appendPatch super.jsaddle-warp (pkgs.fetchpatch {
--    url = "https://github.com/ghcjs/jsaddle/commit/86b166033186c1724d4d52eeaf0935f0f29fe1ca.patch";
--    sha256 = "0j4g3hcqrandlnzr9n9mixygg86accdyk2nyj9hh9g4p7mrcyb7j";
--    stripLen = 2;
--    extraPrefix = "";
--  }));
-+  jsaddle-warp = dontCheck super.jsaddle-warp;
- 
-   # 2020-06-24: Jailbreaking because of restrictive test dep bounds
-   # Upstream issue: https://github.com/kowainik/trial/issues/62
+[nixlore: commit 6acca641f919d835a0af73cfc7c2f54f27399cae is a merge and has no patch of its own.]
