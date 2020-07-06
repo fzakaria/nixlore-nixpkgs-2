@@ -1,29 +1,33 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kops: 1.16.3 -> 1.16.4 1.17.0 -> 1.17.1
-Date: Mon, 06 Jul 2020 08:41:22 +0000
-Message-ID: <92433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kops_1_16: 1.16.3 -> 1.16.4
+Date: Mon, 06 Jul 2020 08:41:23 +0000
+Message-ID: <92433.patch.e680e3b96c91@nixpkgs.nixlore.dev>
+In-Reply-To: <92433@nixpkgs.nixlore.dev>
+References: <92433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92433/commits/e680e3b96c91ec320d32d73cb257c778e184ae21
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92433
-base-commit: abec9670c38c4a78efe9f4d6910cfdd626d49adf
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index e34f7e8412d7..033fe183ae03 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -57,8 +57,8 @@ in rec {
+   };
+ 
+   kops_1_16 = mkKops {
+-    version = "1.16.3";
+-    sha256 = "01j7r89vim12wgb2dv6p2pib8wj2daain179cawlyb5kjyyb3jnq";
++    version = "1.16.4";
++    sha256 = "0qi80hzd5wc8vn3y0wsckd7pq09xcshpzvcr7rl5zd4akxb0wl3f";
+   };
+ 
+   kops_1_17 = mkKops {
