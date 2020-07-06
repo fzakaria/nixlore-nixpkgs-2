@@ -1,17 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Staging next
-Date: Mon, 06 Jul 2020 09:35:34 +0000
-Message-ID: <91090.c654126337@nixpkgs.nixlore.dev>
-In-Reply-To: <91090@nixpkgs.nixlore.dev>
-References: <91090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minc-tools: actually build Nifti support
+Date: Mon, 06 Jul 2020 15:12:45 +0000
+Message-ID: <91071.rc450291319@nixpkgs.nixlore.dev>
+In-Reply-To: <91071.rc449931906@nixpkgs.nixlore.dev>
+References: <91071@nixpkgs.nixlore.dev> <91071.rc449931906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91090#issuecomment-654126337
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91071#discussion_r450291319
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Default `mono` [regressed](https://hydra.nixos.org/build/123524349) [...]
+> diff --git a/pkgs/applications/science/biology/minc-tools/default.nix b/pkgs/applications/science/biology/minc-tools/default.nix
+> @@ -14,15 +14,19 @@ stdenv.mkDerivation rec {
+>  
+>    patches = [ ./fix-netcdf-header.patch ];
+>  
+> +  postPatch = ''
+> +    # add missing CMake module to build NIFTI support
+> +    # (the maintainers normally build libminc and minc-tools in a meta-project)
 
-Now it builds, since bb9f138f.
+Fixed, thanks.
