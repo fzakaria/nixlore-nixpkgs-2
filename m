@@ -1,15 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "sycured" <sycured@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: setuid missing path
-Date: Mon, 06 Jul 2020 19:11:24 +0000
-Message-ID: <91980.merged.1594062684@nixpkgs.nixlore.dev>
-In-Reply-To: <91980@nixpkgs.nixlore.dev>
-References: <91980@nixpkgs.nixlore.dev>
+Subject: Re: impossible to link (ld / clang) liboping on macOS Big Sur 11 Beta
+Date: Mon, 06 Jul 2020 19:48:05 +0000
+Message-ID: <91748.c654431811@nixpkgs.nixlore.dev>
+In-Reply-To: <91748@nixpkgs.nixlore.dev>
+References: <91748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91980
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91748#issuecomment-654431811
+X-GitHub-Login: sycured
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb06300f01459155758a4fba05e45998a1d7da7.
+@mroi I tried `nix-env -i ansible`
+But it's the same with `nix-build -A ansible '<nixpkgs>'`
