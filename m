@@ -1,39 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "crinklywrappr" <crinklywrappr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.simpleparse: 2.2.0 -> 2.2.2
-Date: Mon, 06 Jul 2020 23:29:55 +0000
-Message-ID: <92528.patch.0b393dde821d@nixpkgs.nixlore.dev>
-In-Reply-To: <92528@nixpkgs.nixlore.dev>
-References: <92528@nixpkgs.nixlore.dev>
+Subject: fbterm freezes when scrolling in vim
+Date: Mon, 06 Jul 2020 23:34:07 +0000
+Message-ID: <92529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92528/commits/0b393dde821d51201965b7e6ea7e9502cd56baf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92529
+X-GitHub-Login: crinklywrappr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simpleparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+If I open a file [in vim] larger than the framebuffer height, press `G` and start scrolling up, fbterm freezes.  I am not able to switch VTs and have to forcibly shutdown.  I assume that fbterm is the culprit since it is essentially abandonware with lots of issues, and vim works fine in the VT and everywhere else I've used it.
 
-diff --git a/pkgs/development/python-modules/simpleparse/default.nix b/pkgs/development/python-modules/simpleparse/default.nix
-index acb071781173..d1117b3a9d89 100644
---- a/pkgs/development/python-modules/simpleparse/default.nix
-+++ b/pkgs/development/python-modules/simpleparse/default.nix
-@@ -6,14 +6,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.2.0";
-+  version = "2.2.2";
-   pname = "simpleparse";
-   disabled = isPy3k || isPyPy;
- 
-   src = fetchPypi {
-     pname = "SimpleParse";
-     inherit version;
--    sha256 = "18ccdc249bb550717af796af04a7d50aef523368901f64036a48eee5daca149d";
-+    sha256 = "010szm4mbqgfdksa2n4l9avj617rb0gkwrryc70mfjmyww0bd1m6";
-   };
- 
-   doCheck = false;  # weird error
+**To Reproduce**
+Steps to reproduce the behavior:
+1. vim large-file
+2. G
+3. scroll up
+
+**Expected behavior**
+Scrolling should not cause a freeze or crash.
+
+**Additional context**
+This could be due to some oddity on my personal setup.  I am running Artix with s6, which starts a userspace vt where fbterm is being executed.  I am using the Spleen bitmap font, also in nix, since TTF and OTF no longer render properly in fbterm for some time. Last, I am running in virtualbox *without* guest additions, which likely means no kms.
+
+**Notify maintainers**
+@OmnipotentEntity @Mic92 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.6-artix1-1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixpkgs-20.09pre232692.7db146538e4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92529
