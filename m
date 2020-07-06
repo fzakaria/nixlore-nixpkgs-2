@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: 24 -> 25
-Date: Mon, 06 Jul 2020 12:54:30 +0000
-Message-ID: <92422.merged.1594040070@nixpkgs.nixlore.dev>
-In-Reply-To: <92422@nixpkgs.nixlore.dev>
-References: <92422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.phonenumbers: 8.12.5 -> 8.12.6
+Date: Mon, 06 Jul 2020 12:58:13 +0000
+Message-ID: <92449.c654218599@nixpkgs.nixlore.dev>
+In-Reply-To: <92449@nixpkgs.nixlore.dev>
+References: <92449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92422
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92449#issuecomment-654218599
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cefb1f568e440c009540f7f60270f095b4a1d178.
+@GrahamcOfBorg test matrix-synapse
