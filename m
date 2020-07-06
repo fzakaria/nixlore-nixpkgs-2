@@ -1,33 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] python3Packages.azure*: bump
-Date: Mon, 06 Jul 2020 17:50:37 +0000
-Message-ID: <92486@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] python3Packages.azure-mgmt-appconfiguration: 0.4.0 -> 0.5.0
+Date: Mon, 06 Jul 2020 17:50:38 +0000
+Message-ID: <92486.patch.0594911d3766@nixpkgs.nixlore.dev>
+In-Reply-To: <92486@nixpkgs.nixlore.dev>
+References: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/0594911d37667635db64b8140b9bd740f9788981
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed that a lot were out of date
-
-closes: #92425 #92418 #92417 #92411 #92408
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92486
-base-commit: deb6137ff201095a47b2dbe089600165bce9f9de
+ .../python-modules/azure-mgmt-appconfiguration/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
+index 75c912dfe40c..e5879bd4e8c3 100644
+--- a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.4.0";
++  version = "0.5.0";
+   pname = "azure-mgmt-appconfiguration";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1dn5585nsizszjivx6lp677ka0mrg0ayqgag4yzfdz9ml8mj1xl5";
++    sha256 = "211527511d7616a383cc196956eaf2b7ee016f2367d367924b3715f2a41106da";
+     extension = "zip";
+   };
+ 
