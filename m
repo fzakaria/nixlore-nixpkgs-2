@@ -1,46 +1,32 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitolite creates directories through systemd.tmpfiles.rules
-Date: Mon, 06 Jul 2020 16:32:19 +0000
-Message-ID: <92473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mt-940: disable tests, no longer present
+Date: Mon, 06 Jul 2020 16:33:40 +0000
+Message-ID: <92474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92473
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92474
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+noticed it was failing during a review
 
-My server uses an encrypted filesystem /data that I have to mount manually after reboot.
-Gitolite is configured to use /data/gitolite.
-I have configured gitolite-init to only run once /data is mounted.
-Mounting of /data always fails, as gitolite uses systemd.tmpfiles.rules to generate directories and thus the mountpoint is not empty. Manual cleanup is required every time.
+###### Things done
 
-**Expected behavior**
-Gitolite should create its directories in gitolite-init.service.
-
-**Additional context**
-systemd-tmpfiles-setup.service runs before the system is fully initialized, so I cannot delay that service.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.50, NixOS, 20.03.2451.74f2559a69f (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2451.74f2559a69f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: gitolite
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/92473
+GitHub: https://github.com/NixOS/nixpkgs/pull/92474
+base-commit: 11f0e9d21da3862ea7eb85a597822465f19f449b
