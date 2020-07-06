@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roundcube: Added new option `maxAttachmentSize` to configure max attachment size
-Date: Mon, 06 Jul 2020 10:37:16 +0000
-Message-ID: <92329.rc450134555@nixpkgs.nixlore.dev>
-In-Reply-To: <92329.patch.5bc22adb5aca@nixpkgs.nixlore.dev>
-References: <92329@nixpkgs.nixlore.dev> <92329.patch.5bc22adb5aca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.1.1 -> 1.2.0
+Date: Mon, 06 Jul 2020 11:02:26 +0000
+Message-ID: <92375.c654165186@nixpkgs.nixlore.dev>
+In-Reply-To: <92375@nixpkgs.nixlore.dev>
+References: <92375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92329#discussion_r450134555
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92375#issuecomment-654165186
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -95,6 +95,14 @@ in
-> [...]
->      };
->  
-> +    maxAttachmentSize = mkOption {
-> +      type = types.int;
-> +      default = 18;
-> +      description = ''
-> +        The maximum attachment size in MB. Note: The value is not 100% accurate since rounducbe uses a percentage of php upload configuration.
-> +      '';
+> > Another new 1password release. Release notes state that bash and zsh completion is added, though you have to manually enable it as per their help section. (`source <(op completion bash)` for bash, `eval "$(op _completion zsh)"; compdef _op op` for zsh). Not sure if we can automate this.
+>
+> In `postInstall` do (untested):
+>
+> ```
+> $out/bin/op completion bash > op.bash
+> $out/bin/op completion zsh > op.zsh
+> installShellCompletion op.{bash,zsh}
+> ```
+>
+> To get `installShellCompletion`, put `installShellFiles` in `nativeBuildInputs`.
 
-How about adding `apply = x: "${toString (x * 1.3)}M";` here? Then you can always refer to `cfg.maxAttachmentize`.
+Thank you, was not aware this was a thing. Not sure how i can test this though, usually i just build my changes with `nix-build`, however this doesn't seem to enable the completion.
