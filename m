@@ -1,28 +1,29 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Mon, 06 Jul 2020 18:29:09 +0000
-Message-ID: <91504.rc450405533@nixpkgs.nixlore.dev>
-In-Reply-To: <91504.rc450389873@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev> <91504.rc450389873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
+Date: Mon, 06 Jul 2020 18:45:14 +0000
+Message-ID: <91424.rc450413373@nixpkgs.nixlore.dev>
+In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
+References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r450405533
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450413373
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -31,6 +31,59 @@ in
 > [...]
-> +  buildInputs = [
-> +    evolution-data-server gnome3.evolution
-> +    sqlite libgdata
-> +    gtk3 webkitgtk
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DWITH_MSPACK=OFF"
+> +            option names, use the "config" name specified in the docs.
+> +            For example, to set <literal>--b2-hard-delete</literal> for a B2
+> +            remote, use <literal>hard_delete = "true"</literal> in the
+> +            attribute set.
+> +            Warning: Secrets set in here will be world-readable in the Nix
+> +            store! Consider using the <literal>rcloneConfigFile</literal>
+> +            option instead to specify secret values, which will take precedence
+> +            over options set here.
 
-actually it is better to have mspack on according to https://wiki.gnome.org/Apps/Evolution/Building#Build_evolution-ews
-I had it off to get it to work in the first place
+Is this intended behaviour? I'd doubt. Maybe open a bug upstream and don't specify it here (or at least link to the bug).
+
+We shouldn't mark this as a feature, so people don't rely on it.
