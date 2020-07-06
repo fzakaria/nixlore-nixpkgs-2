@@ -1,31 +1,40 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalafmt: 2.5.2 -> 2.6.2
-Date: Mon, 06 Jul 2020 18:38:35 +0000
-Message-ID: <92492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalafmt: 2.5.2 -> 2.6.2
+Date: Mon, 06 Jul 2020 18:38:36 +0000
+Message-ID: <92492.patch.e8cb5d5d1456@nixpkgs.nixlore.dev>
+In-Reply-To: <92492@nixpkgs.nixlore.dev>
+References: <92492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92492/commits/e8cb5d5d1456530dc1081900426baf3ee50fbd1e
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92492
-base-commit: c7961b69dc1f39e53a679003a7e3e062de247b25
+ pkgs/development/tools/scalafmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
+index 0905c27d4c1c..c445026193b3 100644
+--- a/pkgs/development/tools/scalafmt/default.nix
++++ b/pkgs/development/tools/scalafmt/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   baseName = "scalafmt";
+-  version = "2.5.2";
++  version = "2.6.2";
+   deps = stdenv.mkDerivation {
+     name = "${baseName}-deps-${version}";
+     buildCommand = ''
+@@ -13,7 +13,7 @@ let
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "14sfpzhd7r8srl9qyrdfqwmgrircqsgrr5hwvg8h1vaiwakq7m00";
++    outputHash     = "1q2bsc6vqgbgzg8hcz8pn6vl3263ghjfbkn93vijvmz0ivc806j4";
+   };
+ in
+ stdenv.mkDerivation {
