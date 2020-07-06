@@ -1,39 +1,34 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: 2.2.3 -> 2.2.4
-Date: Mon, 06 Jul 2020 17:34:42 +0000
-Message-ID: <92482.patch.384586db9503@nixpkgs.nixlore.dev>
-In-Reply-To: <92482@nixpkgs.nixlore.dev>
-References: <92482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.43.0 -> 0.44.0
+Date: Mon, 06 Jul 2020 17:40:41 +0000
+Message-ID: <92483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92482/commits/384586db9503f3e6e88eda8a3805941b07aecc2f
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92483
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mixxxdj/mixxx/releases/tag/release-2.2.4
----
- pkgs/applications/audio/mixxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index f889d9e1e8d2..e1d1585cacc0 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -19,13 +19,13 @@ let
- in
- mkDerivation rec {
-   pname = "mixxx";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "mixxxdj";
-     repo = "mixxx";
-     rev = "release-${version}";
--    sha256 = "1h7q25fv62c5m74d4cn1m6mpanmqpbl2wqbch4qvn488jb2jw1dv";
-+    sha256 = "1dj9li8av9b2kbm76jvvbdmihy1pyrw0s4xd7dd524wfhwr1llxr";
-   };
- 
-   nativeBuildInputs = [ scons.py2 ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/hzdc2bj588x60v11c80fbiapyka7rs5k-starship-0.43.0	  40.2M
+/nix/store/xqr4azrk0ir7kvir3pzhzpzsg9xd4d9y-starship-0.44.0	  40.2M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92483
+base-commit: deb6137ff201095a47b2dbe089600165bce9f9de
