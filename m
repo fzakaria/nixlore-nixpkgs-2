@@ -1,32 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mt-940: disable tests, no longer present
-Date: Mon, 06 Jul 2020 16:33:40 +0000
-Message-ID: <92474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mt-940: disable tests, no longer present
+Date: Mon, 06 Jul 2020 16:33:41 +0000
+Message-ID: <92474.patch.922f46770370@nixpkgs.nixlore.dev>
+In-Reply-To: <92474@nixpkgs.nixlore.dev>
+References: <92474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92474/commits/922f467703704860e2094c6c9514aca74029ed93
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing during a review
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92474
-base-commit: 11f0e9d21da3862ea7eb85a597822465f19f449b
+ pkgs/development/python-modules/mt-940/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mt-940/default.nix b/pkgs/development/python-modules/mt-940/default.nix
+index d28cda99d748..01abd718c758 100644
+--- a/pkgs/development/python-modules/mt-940/default.nix
++++ b/pkgs/development/python-modules/mt-940/default.nix
+@@ -15,10 +15,14 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pyyaml pytest ];
+ 
++  # requires tests files that are not present
++  doCheck = false;
+   checkPhase = ''
+     py.test
+   '';
+ 
++  pythonImportsCheck = [ "mt940" ];
++
+   meta = with lib; {
+     description = "A library to parse MT940 files and returns smart Python collections for statistics and manipulation";
+     homepage = "https://github.com/WoLpH/mt940";
