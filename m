@@ -1,31 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix elfutils
-Date: Mon, 06 Jul 2020 05:53:57 +0000
-Message-ID: <92416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] argp-standalone: support all linux architectures
+Date: Mon, 06 Jul 2020 05:53:58 +0000
+Message-ID: <92416.patch.f2cafb162650@nixpkgs.nixlore.dev>
+In-Reply-To: <92416@nixpkgs.nixlore.dev>
+References: <92416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92416/commits/f2cafb162650204367a277d75bc4dc0f8a8580f5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92416
-base-commit: 9b53a835b4a02299a7b1c4ee642261df88a19b0d
+ pkgs/development/libraries/argp-standalone/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/argp-standalone/default.nix b/pkgs/development/libraries/argp-standalone/default.nix
+index 6544c4811875..f961c577aa7d 100644
+--- a/pkgs/development/libraries/argp-standalone/default.nix
++++ b/pkgs/development/libraries/argp-standalone/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
+     homepage = "https://www.lysator.liu.se/~nisse/misc/";
+     description = "Standalone version of arguments parsing functions from GLIBC";
+-    platforms = with platforms; darwin ++ [ "x86_64-linux" ];
++    platforms = with platforms; darwin ++ linux;
+     maintainers = with maintainers; [ amar1729 ];
+     license = licenses.gpl2;
+   };
