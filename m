@@ -1,19 +1,26 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubebox: init at 0.8.0
-Date: Mon, 06 Jul 2020 01:21:43 +0000
-Message-ID: <92243.c653969644@nixpkgs.nixlore.dev>
-In-Reply-To: <92243@nixpkgs.nixlore.dev>
-References: <92243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: 1.47.15 -> 1.47.16
+Date: Mon, 06 Jul 2020 01:55:15 +0000
+Message-ID: <92304.r442734775@nixpkgs.nixlore.dev>
+In-Reply-To: <92304@nixpkgs.nixlore.dev>
+References: <92304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92243#issuecomment-653969644
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92304#pullrequestreview-442734775
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ludovicc Thanks for your review, I suspect the results you obtained obey to unintended side effects of `(cd pkgs/development/node-packages && ./generate.sh)` - which is the textbook instruction of the node docs.
+Approved.
 
-I was wondering anyhow if generating such huge amount of side effects is a good thing, and this might and in a deadlock, since I've no idea how to tackle this.
+> help2man (1.47.16) unstable; urgency=medium
+>
+>   * Move table of contents to the top of the texi file so that it appears
+>     in the correct location in the html page (thanks to Michael Siegel).
+>   * Update debian/rules maint-prep warning about $version mismatch.
+>   * Update help2man.html.PL for new GNU boilerplate.
+>
+>  -- Brendan O'Dea <bod@debian.org>  Thu, 02 Jul 2020 23:21:58 +1000
 
-Looks like @Mic92 's judgment and opinion could help resolve this.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
