@@ -1,12 +1,12 @@
 From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Mon, 06 Jul 2020 20:55:50 +0000
-Message-ID: <91424.rc450475220@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 21:59:54 +0000
+Message-ID: <91424.rc450501883@nixpkgs.nixlore.dev>
 In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
 References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450475220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450501883
 X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            option instead to specify secret values, which will take precedence
 > +            over options set here.
 
-Yeah, that wording in their docs wasn't the best. Hopefully they'll clear things up. I agree we should keep the `rcloneConfigFile` option.
-
-`rcloneConfig` and `rcloneOptions` provide different things:
-- `rcloneOptions` was meant to control global rclone behavior, i.e. options that are listed at https://rclone.org/docs/#options. This is stuff like bandwidth limits, using checksums to compare files, etc.
-- `rcloneConfig` is used to configure specific remotes, e.g. S3 access credentials, etc, i.e. stuff available in the docs for specific remote types (for example, https://rclone.org/s3/#standard-options for S3 remotes).
+[Looks like this is intended behavior.](https://forum.rclone.org/t/precedence-rules-for-config/17707/2?u=i077) See linked post for the order of precedence. I think since they specified the order (and it seems like they plan on keeping that behavior around) we should keep both options and allow users to specify both simultaneously.
