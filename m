@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-applet-volumewin7mixer: 24 -> 25
-Date: Mon, 06 Jul 2020 06:47:07 +0000
-Message-ID: <92422.patch.3bc54d4c1055@nixpkgs.nixlore.dev>
-In-Reply-To: <92422@nixpkgs.nixlore.dev>
-References: <92422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flake.nix: add armv6l/armv7l systems
+Date: Mon, 06 Jul 2020 06:52:23 +0000
+Message-ID: <92423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92422/commits/3bc54d4c1055ef376253ee96d568290c8df3a651
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92423
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/plasma-applet-volumewin7mixer/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We built at least armv7l on hydra, therefor nixpkgs should also expose it.
 
-diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-index 3ecace18f924..15dd7222b285 100644
---- a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-+++ b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plasma-applet-volumewin7mixer";
--  version = "24";
-+  version = "25";
- 
-   src = fetchFromGitHub {
-     owner = "Zren";
-     repo = "plasma-applet-volumewin7mixer";
-     rev = "v${version}";
--    sha256 = "1pms71229y7fv3zs38a0l9mdcg5qkcdv9yrcvdm6xqpdyk21jbz2";
-+    sha256 = "1nvz0a06qb3pfk8dfh5n5vgf3psd6k0j3vms9pskr511qsxw0dfi";
-   };
- 
-   patches = [ ./cmake.patch ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92423
+base-commit: 1085c056376041af71e8f1cf72c1ed4a4db01dc6
