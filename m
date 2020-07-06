@@ -1,23 +1,17 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "deluan" <deluan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Mon, 06 Jul 2020 13:43:34 +0000
-Message-ID: <91424.rc450229497@nixpkgs.nixlore.dev>
-In-Reply-To: <91424.rc450015345@nixpkgs.nixlore.dev>
-References: <91424@nixpkgs.nixlore.dev> <91424.rc450015345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos: added navidrome service
+Date: Mon, 06 Jul 2020 13:47:41 +0000
+Message-ID: <91366.c654249551@nixpkgs.nixlore.dev>
+In-Reply-To: <91366@nixpkgs.nixlore.dev>
+References: <91366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450229497
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91366#issuecomment-654249551
+X-GitHub-Login: deluan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -170,11 +223,22 @@ in
->              ( resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts) )
->              ( resticCmd + " check" )
->            ];
-> +          # Helper functions for rclone remotes
-> +          isRcloneRemote = hasPrefix "rclone:";
+> I saw that there exist toJSON but not toTOML: NixOS/nix#2967
 
-Oops, that's a leftover from before I wrapped restic with rclone. Taking that out.
+Hey @aciceri, Navidrome also supports JSON and YML config files, if it makes it easier for you. You just have to pass it as a parameter `--configfile /path/navidrome.json` or set it as an envvar `ND_CONFIGFILE=/path/navidrome.json`
