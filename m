@@ -1,49 +1,49 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/jitsi-meet: allow more room names
-Date: Mon, 06 Jul 2020 15:24:05 +0000
-Message-ID: <92468.patch.5ff05249cfbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/jicofo: use ExecStart instead of script
+Date: Mon, 06 Jul 2020 15:24:06 +0000
+Message-ID: <92468.patch.d3a26a5ecd81@nixpkgs.nixlore.dev>
 In-Reply-To: <92468@nixpkgs.nixlore.dev>
 References: <92468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468/commits/5ff05249cfbcea7a31dc008b159371bcef0f613b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468/commits/d3a26a5ecd81e3aa1618679e05759083c9b5a9af
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/jitsi-meet.nix  | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ nixos/modules/services/networking/jicofo.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index d2cdbdc8ba1b..8b601910ba75 100644
---- a/nixos/modules/services/web-apps/jitsi-meet.nix
-+++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -277,18 +277,14 @@ in
-         enableACME = mkDefault true;
-         forceSSL = mkDefault true;
-         root = pkgs.jitsi-meet;
--        locations."~ ^/([a-zA-Z0-9=\\?]+)$" = {
--          extraConfig = ''
--            rewrite ^/(.*)$ / break;
--          '';
--        };
--        locations."/" = {
--          index = "index.html";
--          extraConfig = ''
--            ssi on;
--          '';
--        };
--        locations."/http-bind" = {
-+        extraConfig = ''
-+          ssi on;
+diff --git a/nixos/modules/services/networking/jicofo.nix b/nixos/modules/services/networking/jicofo.nix
+index 8c4926009443..2142d8f75917 100644
+--- a/nixos/modules/services/networking/jicofo.nix
++++ b/nixos/modules/services/networking/jicofo.nix
+@@ -105,17 +105,16 @@ in
+       ];
+       environment.JAVA_SYS_PROPS = concatStringsSep " " (mapAttrsToList (k: v: "${k}=${toString v}") jicofoProps);
+ 
+-      script = ''
+-        ${pkgs.jicofo}/bin/jicofo \
+-          --host=${cfg.xmppHost} \
+-          --domain=${if cfg.xmppDomain == null then cfg.xmppHost else cfg.xmppDomain} \
+-          --secret=$(cat ${cfg.componentPasswordFile}) \
+-          --user_name=${cfg.userName} \
+-          --user_domain=${cfg.userDomain} \
+-          --user_password=$(cat ${cfg.userPasswordFile})
+-      '';
+-
+       serviceConfig = {
++        ExecStart = ''
++          ${pkgs.jicofo}/bin/jicofo \
++            --host=${cfg.xmppHost} \
++            --domain=${if cfg.xmppDomain == null then cfg.xmppHost else cfg.xmppDomain} \
++            --secret=$(cat ${cfg.componentPasswordFile}) \
++            --user_name=${cfg.userName} \
++            --user_domain=${cfg.userDomain} \
++            --user_password=$(cat ${cfg.userPasswordFile})
 +        '';
-+        locations."@root_path".extraConfig = ''
-+          rewrite ^/(.*)$ / break;
-+        '';
-+        locations."~ ^/([^/\\?&:'\"]+)$".tryFiles = "$uri @root_path";
-+        locations."=/http-bind" = {
-           proxyPass = "http://localhost:5280/http-bind";
-           extraConfig = ''
-             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+         Type = "exec";
+ 
+         DynamicUser = true;
