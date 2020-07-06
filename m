@@ -1,28 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdupes: 1.6.1 -> 2.1.1
-Date: Mon, 06 Jul 2020 07:07:39 +0000
-Message-ID: <92314.rc450023289@nixpkgs.nixlore.dev>
-In-Reply-To: <92314.rc450000057@nixpkgs.nixlore.dev>
-References: <92314@nixpkgs.nixlore.dev> <92314.rc450000057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fixup awk references
+Date: Mon, 06 Jul 2020 07:23:26 +0000
+Message-ID: <92229.r442830594@nixpkgs.nixlore.dev>
+In-Reply-To: <92229@nixpkgs.nixlore.dev>
+References: <92229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92314#discussion_r450023289
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92229#pullrequestreview-442830594
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fdupes/default.nix b/pkgs/tools/misc/fdupes/default.nix
-> @@ -1,17 +1,21 @@
-> [...]
->    };
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  nativeBuildInputs = [ autoreconfHook autoconf automake ncurses pcre2 ];
-> +
-> +  configurePhase = ''
-> +    ./configure --prefix=${placeholder "out"}
-> +  '';
+Changes requested.
 
-Fixed. Now it is a lot more cleaner than in the start.
-Thanks
+The included completions still use global awk:
+
+```
+$ grep -r " awk" results/fish/share/fish/completions/ | tail -n3
+results/fish/share/fish/completions/heroku.fish:    heroku domains | awk '{if (NR>1) print $1}'
+results/fish/share/fish/completions/heroku.fish:    heroku ps | awk -F':' '{if (NR>1) print $1}'
+results/fish/share/fish/completions/heroku.fish:    heroku releases | awk '{if (NR>1) print $1}'
+```
