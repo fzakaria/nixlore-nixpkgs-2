@@ -1,38 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] python3Packages.azure-multiapi-storage: 0.3.2 -> 0.3.5
-Date: Mon, 06 Jul 2020 17:50:51 +0000
-Message-ID: <92486.patch.d10dd0324168@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] python3Packages.azure-storage-file-share: 12.1.1 -> 12.1.2
+Date: Mon, 06 Jul 2020 17:50:52 +0000
+Message-ID: <92486.patch.9734fcdf9795@nixpkgs.nixlore.dev>
 In-Reply-To: <92486@nixpkgs.nixlore.dev>
 References: <92486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/d10dd03241686eab1d79d0d1e0674f068346d322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92486/commits/9734fcdf9795963108d139411b45dbda3a225200
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-multiapi-storage/default.nix         | 4 ++--
+ .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-index d10045b41d78..17833940c9a6 100644
---- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
+index a4f8e161ba3b..fb4a94952d68 100644
+--- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
++++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
--  version = "0.3.2";
-+  version = "0.3.5";
-   pname = "azure-multiapi-storage";
-   disabled = isPy27;
+   pname = "azure-storage-file-share";
+-  version = "12.1.1";
++  version = "12.1.2";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c403a47e40e4a80d9c42c854993f5c07f12c2a75bd9a85ba8225985493a9b792";
-+    sha256 = "71c238c785786a159b3ffd587a5e7fa1d9a517b66b592ae277fed73a9fbfa2b0";
+     extension = "zip";
+-    sha256 = "661ed9669b9fbb3163899294d28f11f7c135336e1513aab6bd1ff9ef3c6febb3";
++    sha256 = "74422d241454d66fdc3184dbe52334997ebe4f9f9a0d88ec1a2ba6c602f8a332";
    };
  
    propagatedBuildInputs = [
