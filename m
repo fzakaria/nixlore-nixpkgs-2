@@ -1,15 +1,61 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/39] Merge pull request #93768 from maralorn/hls
-Date: Mon, 06 Jul 2020 14:34:51 +0000
-Message-ID: <92461.patch.359d2e689225@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/39] bluespec: Fix build without ghc 844
+Date: Mon, 06 Jul 2020 14:34:52 +0000
+Message-ID: <92461.patch.8605e1c404a4@nixpkgs.nixlore.dev>
 In-Reply-To: <92461@nixpkgs.nixlore.dev>
 References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/359d2e6892254e6b08b7056d38f089d151a0b51b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461/commits/8605e1c404a4115263383de40832a98341ae04c1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 359d2e6892254e6b08b7056d38f089d151a0b51b is a merge and has no patch of its own.]
+ghc 8.4.4 was only required before the merge of
+
+https://github.com/B-Lang-org/bsc/pull/42
+
+which actually is already contained in the commit we are using.
+---
+ pkgs/development/compilers/bluespec/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
+index aca207f06c62..09e76d63235c 100644
+--- a/pkgs/development/compilers/bluespec/default.nix
++++ b/pkgs/development/compilers/bluespec/default.nix
+@@ -6,7 +6,6 @@
+ , fontconfig
+ , gmp
+ , gperf
+-, haskell
+ , libX11
+ , libpoly
+ , perl
+@@ -14,16 +13,14 @@
+ , verilog
+ , xorg
+ , zlib
++, ghc
+ }:
+ 
+ let
+   # yices wants a libgmp.a and fails otherwise
+   gmpStatic = gmp.override { withStatic = true; };
+ 
+-  # Compiling PreludeBSV fails with more recent GHC versions
+-  # > imperative statement (not BVI context)
+-  # https://github.com/B-Lang-org/bsc/issues/20#issuecomment-583724030
+-  ghcWithPackages = haskell.packages.ghc844.ghc.withPackages (g: (with g; [old-time regex-compat syb]));
++  ghcWithPackages = ghc.withPackages (g: (with g; [old-time regex-compat syb]));
+ in stdenv.mkDerivation rec {
+   pname = "bluespec";
+   version = "unstable-2020.02.09";
+@@ -94,6 +91,5 @@ in stdenv.mkDerivation rec {
+     # darwin fails at https://github.com/B-Lang-org/bsc/pull/35#issuecomment-583731562
+     # aarch64 fails, as GHC fails with "ghc: could not execute: opt"
+     maintainers = with stdenv.lib.maintainers; [ flokli thoughtpolice ];
+-    broken = true;  # ghc-8.4.4 is gone from Nixpkgs
+   };
+ }
