@@ -1,13 +1,13 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Mon, 06 Jul 2020 14:32:34 +0000
-Message-ID: <91504.rc450263258@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2020 15:52:34 +0000
+Message-ID: <91504.rc450317957@nixpkgs.nixlore.dev>
 In-Reply-To: <91504.rc449893982@nixpkgs.nixlore.dev>
 References: <91504@nixpkgs.nixlore.dev> <91504.rc449893982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r450263258
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r450317957
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  PKG_CONFIG_EVOLUTION_SHELL_3_0_MODULEDIR = "${placeholder "out"}/lib/evolution/modules";
 > +  PKG_CONFIG_EVOLUTION_DATA_SERVER_1_2_PRIVDATADIR = "${placeholder "out"}/share/evolution-data-server";
 
-It does not build anymore if I move them to cmakeFlags. I end back here: https://github.com/NixOS/nixpkgs/pull/91504#issuecomment-653476825 when I try to move them to cmakeFlags
+Sorry, I meant moving them below/after `cmakeFlags` in the code, not inside.
