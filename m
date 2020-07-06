@@ -1,27 +1,23 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dfordivam" <dfordivam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdupes: 1.6.1 -> 2.1.1
-Date: Mon, 06 Jul 2020 06:04:35 +0000
-Message-ID: <92314.rc450000057@nixpkgs.nixlore.dev>
-In-Reply-To: <92314.patch.f7c4c5cf98e2@nixpkgs.nixlore.dev>
-References: <92314@nixpkgs.nixlore.dev> <92314.patch.f7c4c5cf98e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GHC / Haskell packages, wasm cross compilation support
+Date: Mon, 06 Jul 2020 06:21:18 +0000
+Message-ID: <92168.rc450005402@nixpkgs.nixlore.dev>
+In-Reply-To: <92168.rc449780077@nixpkgs.nixlore.dev>
+References: <92168@nixpkgs.nixlore.dev> <92168.rc449780077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92314#discussion_r450000057
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92168#discussion_r450005402
+X-GitHub-Login: dfordivam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fdupes/default.nix b/pkgs/tools/misc/fdupes/default.nix
-> @@ -1,17 +1,21 @@
-> [...]
->    };
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  nativeBuildInputs = [ autoreconfHook autoconf automake ncurses pcre2 ];
-> +
-> +  configurePhase = ''
-> +    ./configure --prefix=${placeholder "out"}
-> +  '';
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -133,7 +133,7 @@ let
+>        installPhase = ''
+>          export HOME="$TMP"
+>          mkdir -p "$out"
+> -        cabal2nix --compiler=${self.ghc.haskellCompilerName} --system=${hostPlatform.config} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
+> +        cabal2nix --compiler=${self.ghc.haskellCompilerName} ${stdenv.lib.optionalString (!hostPlatform.isWasm) "--system=${hostPlatform.config}"} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
 
-Forgot to add that this can also be removed. The generic builder already calls `configure` with `--prefix`.
+Got rid of this, on the latest nixpkgs things work fine without this change.
