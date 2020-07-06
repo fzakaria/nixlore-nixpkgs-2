@@ -1,27 +1,33 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pypubsub: init at 4.0.3
-Date: Mon, 06 Jul 2020 00:22:19 +0000
-Message-ID: <92385.rc449935996@nixpkgs.nixlore.dev>
-In-Reply-To: <92385.rc449930382@nixpkgs.nixlore.dev>
-References: <92385@nixpkgs.nixlore.dev> <92385.rc449930382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.pyright: init at 1.1.49
+Date: Mon, 06 Jul 2020 00:26:36 +0000
+Message-ID: <92391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92385#discussion_r449935996
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92391
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypubsub/default.nix b/pkgs/development/python-modules/pypubsub/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +     Python  and works on Python 3.3+. It is centered on the notion of a topic;
-> +     senders publish messages of a given topic, and listeners subscribe to
-> +     messages of a given topic, all inside the same process. The package also
-> +     supports a variety of advanced features that facilitate debugging and
-> +     maintaining topics and messages in larger desktop- or server-based
-> +     applications.
-> +    '';
-> +    license = licenses.bsd2;
+###### Motivation for this change
 
-Ok. Done, I added my user in maintainer-list
+Add `pyright`, a type-checker and language server for Python.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92391
+base-commit: 1c26e6baecd8a71e4d41ff0eb3c81ce3c05136c3
