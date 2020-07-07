@@ -1,36 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solr: 8.5.1 -> 8.5.2
-Date: Tue, 07 Jul 2020 17:02:26 +0000
-Message-ID: <92603.patch.41a81c4f046f@nixpkgs.nixlore.dev>
-In-Reply-To: <92603@nixpkgs.nixlore.dev>
-References: <92603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: Noto Mono -> Noto Sans Mono
+Date: Tue, 07 Jul 2020 17:08:30 +0000
+Message-ID: <92593.c655001490@nixpkgs.nixlore.dev>
+In-Reply-To: <92593@nixpkgs.nixlore.dev>
+References: <92593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92603/commits/41a81c4f046f515edecda3d17b49faa9a9e4d764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92593#issuecomment-655001490
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/solr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Yes it would, but the new defaults are only applied after restarting plasma.
+> It also shouldn't really cause any problems, since Noto Sans Mono is only meant as a fallback for characters that are unsupported by Hack, which comes first in 'fonts.fontconfig.defaultFonts.monospace', so this wouldn't make a difference for most text.
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 73aa349a517b..88a84dd61912 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solr";
--  version = "8.5.1";
-+  version = "8.5.2";
- 
-   src = fetchurl {
-     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
--    sha256 = "02sa0sldsfajryyfndv587qw69q8y8igfpimg98w1g3vndrq1dj7";
-+    sha256 = "1kvd0vfic9h3glhz8dz5c1n8mmb9yv339pz1878wlh9j4k3xcmy4";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Sounds good to me :+1:
