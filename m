@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyscard: Fix build on Darwin
-Date: Tue, 07 Jul 2020 03:07:48 +0000
-Message-ID: <91717.r443531698@nixpkgs.nixlore.dev>
-In-Reply-To: <91717@nixpkgs.nixlore.dev>
-References: <91717@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: chocolate-doom-3.0.0: 1 advisory [9.8]
+Date: Tue, 07 Jul 2020 07:24:41 +0000
+Message-ID: <92035.c654653343@nixpkgs.nixlore.dev>
+In-Reply-To: <92035@nixpkgs.nixlore.dev>
+References: <92035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91717#pullrequestreview-443531698
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92035#issuecomment-654653343
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+3.0.1 is in master now.
