@@ -1,100 +1,92 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/47] deepin.deepin-desktop-schemas: 3.13.9 -> 5.8.0.5
-Date: Tue, 07 Jul 2020 19:36:23 +0000
-Message-ID: <92625.patch.0f901bc4fefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/47] deepin.deepin-editor: 1.2.9.1 -> 5.6.28
+Date: Tue, 07 Jul 2020 19:36:24 +0000
+Message-ID: <92625.patch.0e95287f1394@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/0f901bc4fefa463f8eea79d5b78e6be0682a4810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/0e95287f1394a2fb67f397b31ba30831c56c0361
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/deepin-desktop-schemas/default.nix | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ .../desktops/deepin/deepin-editor/default.nix | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
-index 15f9498cf0db..b0f7b48b6548 100644
---- a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
-+++ b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
-@@ -1,6 +1,8 @@
+diff --git a/pkgs/desktops/deepin/deepin-editor/default.nix b/pkgs/desktops/deepin/deepin-editor/default.nix
+index 0124ca8cc9e2..2d446f2fbd06 100644
+--- a/pkgs/desktops/deepin/deepin-editor/default.nix
++++ b/pkgs/desktops/deepin/deepin-editor/default.nix
+@@ -1,10 +1,11 @@
  { stdenv
+ , mkDerivation
  , fetchFromGitHub
- , python3
-+, go
-+, go-lib
- , dconf
- , glib
- , deepin-gtk-theme
-@@ -12,17 +14,19 @@
+-, pkgconfig
++, pkg-config
+ , cmake
++, dbus
+ , deepin
+-, dtkcore
++, deepin-shortcut-viewer
+ , dtkwidget
+ , kcodecs
+ , qttools
+@@ -14,25 +15,26 @@
  
  stdenv.mkDerivation rec {
-   pname = "deepin-desktop-schemas";
--  version = "3.13.9";
-+  version = "5.8.0.5";
+   pname = "deepin-editor";
+-  version = "1.2.9.1";
++  version = "5.6.28";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "1c69j6s7561zb1hrd1j3ihji1nvpgfzfgnp6svsv8jd8dg8vs8l1";
-+    sha256 = "120fs6ca7znq79gjifa54j119b9bzlpann61mk2bxjl7bbcjw1na";
+-    sha256 = "0g7c3adqwn8i4ndxdrzibahr75dddz1fiqnsh3bjj1jjr86rv4ks";
++    sha256 = "1cvflsg56m3m699ihd3bkw4g5bcr8cky4ffyqv1f5vrmvgqw51zx";
    };
  
    nativeBuildInputs = [
-     python3
-+    go
-+    go-lib
-     glib.dev
+     cmake
+-    pkgconfig
++    pkg-config
+     qttools
+     wrapQtAppsHook
      deepin.setupHook
    ];
-@@ -40,30 +44,41 @@ stdenv.mkDerivation rec {
  
-     # fix default background url
-     sed -i -e 's,/usr/share/backgrounds/default_background.jpg,/usr/share/backgrounds/deepin/desktop.jpg,' \
--      overrides/common/com.deepin.wrap.gnome.desktop.override
-+      overrides/common/com.deepin.wrap.gnome.desktop.override \
-+      schemas/com.deepin.dde.appearance.gschema.xml
+   buildInputs = [
+-    dtkcore
++    dbus
++    deepin-shortcut-viewer
+     dtkwidget
+     kcodecs
+     syntax-highlighting
+@@ -47,17 +49,22 @@ stdenv.mkDerivation rec {
+       CMakeLists.txt \
+       dedit/main.cpp \
+       src/resources/settings.json \
+-      src/thememodule/themelistmodel.cpp
++      src/thememodule/themelistmodel.cpp \
++      src/window.cpp
  
-     fixPath ${deepin-wallpapers} /usr/share/backgrounds \
--      overrides/common/com.deepin.wrap.gnome.desktop.override
--
--    fixPath ${deepin-wallpapers} /usr/share/wallpapers/deepin \
-+      overrides/common/com.deepin.wrap.gnome.desktop.override \
-       schemas/com.deepin.dde.appearance.gschema.xml
+     substituteInPlace deepin-editor.desktop \
+       --replace "Exec=deepin-editor" "Exec=$out/bin/deepin-editor"
  
-+    substituteInPlace schemas/wrap/com.deepin.wrap.gnome.desktop.app-folders.gschema.xml \
-+      --replace /usr/share/desktop-directories \
-+                /run/current-system/sw/share/desktop-directories
+     substituteInPlace src/editwrapper.cpp \
+       --replace "appExec = \"deepin-editor\"" "appExec = \"$out/bin/deepin-editor\""
 +
-     # still hardcoded paths:
-     #   /etc/gnome-settings-daemon/xrandr/monitors.xml                                ? gnome3.gnome-settings-daemon
-+    #   /opt/google/chrome/chrome
-     #   /usr/share/backgrounds/gnome/adwaita-lock.jpg                                 ? gnome3.gnome-backgrounds
-     #   /usr/share/backgrounds/gnome/adwaita-timed.xml                                gnome3.gnome-backgrounds
--    #   /usr/share/desktop-directories
++    substituteInPlace src/dtextedit.cpp --replace dbus-send              ${dbus}/bin/dbus-send
++    substituteInPlace src/window.cpp    --replace dbus-send              ${dbus}/bin/dbus-send
++    substituteInPlace src/window.cpp    --replace deepin-shortcut-viewer ${deepin-shortcut-viewer}/bin/deepin-shortcut-viewer
    '';
  
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-   ];
- 
-+  preBuild = ''
-+    export GOPATH="$GOPATH:${go-lib}/share/go"
-+    export GOCACHE=$TMPDIR/go-cache
-+  '';
-+
-   doCheck = true;
-   checkTarget = "test";
- 
-   postInstall = ''
-     glib-compile-schemas --strict $out/share/glib-2.0/schemas
-+  '';
-+
-+  postFixup = ''
-     searchHardCodedPaths $out
+   postFixup = ''
+-    searchHardCodedPaths $out  # debugging
++    searchHardCodedPaths -a $out  # debugging
    '';
  
+   passthru.updateScript = deepin.updateScript { inherit pname version src; };
