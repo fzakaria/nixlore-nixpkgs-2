@@ -1,27 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Mon, 06 Jul 2020 21:59:54 +0000
-Message-ID: <91424.rc450501883@nixpkgs.nixlore.dev>
-In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
-References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 11.2.1 -> 12.0.3
+Date: Tue, 07 Jul 2020 02:57:39 +0000
+Message-ID: <91298.c654568857@nixpkgs.nixlore.dev>
+In-Reply-To: <91298@nixpkgs.nixlore.dev>
+References: <91298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r450501883
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91298#issuecomment-654568857
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -31,6 +31,59 @@ in
-> [...]
-> +            option names, use the "config" name specified in the docs.
-> +            For example, to set <literal>--b2-hard-delete</literal> for a B2
-> +            remote, use <literal>hard_delete = "true"</literal> in the
-> +            attribute set.
-> +            Warning: Secrets set in here will be world-readable in the Nix
-> +            store! Consider using the <literal>rcloneConfigFile</literal>
-> +            option instead to specify secret values, which will take precedence
-> +            over options set here.
-
-[Looks like this is intended behavior.](https://forum.rclone.org/t/precedence-rules-for-config/17707/2?u=i077) See linked post for the order of precedence. I think since they specified the order (and it seems like they plan on keeping that behavior around) we should keep both options and allow users to specify both simultaneously.
+Superceded by https://github.com/NixOS/nixpkgs/pull/91869.
