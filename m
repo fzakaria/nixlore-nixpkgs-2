@@ -1,15 +1,34 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "The Stanley Parable" don't start on Steam
-Date: Tue, 07 Jul 2020 20:49:40 +0000
-Message-ID: <92572.c655126067@nixpkgs.nixlore.dev>
-In-Reply-To: <92572@nixpkgs.nixlore.dev>
-References: <92572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin-abc: 0.21.5 -> 0.21.10
+Date: Tue, 07 Jul 2020 20:50:23 +0000
+Message-ID: <92640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92572#issuecomment-655126067
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92640
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend running it with `LD_DEBUG=libs` or `strace`, it may be failing to dynamically load a library.
+###### Motivation for this change
+noticed it was out of date in `r-ryantm` logs
+
+switch from autotools to cmake, as it was deprecated upstream
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92640
+base-commit: 564dec2f71c3c4dbe07bbea2f7564a521919136a
