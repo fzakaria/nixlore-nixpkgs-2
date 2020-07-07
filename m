@@ -1,38 +1,39 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] youtube-dl: 2020.06.06 -> 2020.06.16.1
-Date: Tue, 07 Jul 2020 20:33:50 +0000
-Message-ID: <92636.patch.dce9ef51057e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] microcodeIntel: 20200609 -> 20200616
+Date: Tue, 07 Jul 2020 20:33:51 +0000
+Message-ID: <92636.patch.c27866c855e2@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/dce9ef51057e2a1e5f78ec84cb0a8c3a3b218992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/c27866c855e241d71453cd0ee2b3db009b509705
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.06.16.1
-(cherry picked from commit 1ab1a027d5ef7fd0478cdd5f726717192e0084c0)
+(cherry picked from commit 77730556e070f73bdfecc46794a03b66a41647b7)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index dc2d3cf8a1e8..9e28e8785732 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.06.06";
-+  version = "2020.06.16.1";
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index cd6a328b1963..1106dc39a12b 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1qrrr14glv0jv377n61paq55b6k58jpnwbz2sp5xfl4wnxy5hqny";
-+    sha256 = "1q0080cvxpfakgbzigbnl9adnga3jz1sqig2rsiq52rarqbc01px";
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20200609";
++  version = "20200616";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "0vzsv0fqp44dhmvj6syjjab3cs1bc4r0g7g97lna8l91vj2yin9j";
++    sha256 = "13jrs8hwh7dhjjb9kncb8lk199afaxglkh1cfisl6zca1h36g563";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+   nativeBuildInputs = [ iucode-tool libarchive ];
