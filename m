@@ -1,62 +1,79 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] nextcloud19: init at 19.0.0
-Date: Tue, 07 Jul 2020 20:35:06 +0000
-Message-ID: <92636.patch.cdd1ecea80de@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] nixos/nextcloud: add occ internal option
+Date: Tue, 07 Jul 2020 20:35:07 +0000
+Message-ID: <92636.patch.6a99d5d6485b@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/cdd1ecea80de3dc813fc86c6827af2c9a6bb50e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/6a99d5d6485bf29f948bef0127b1a2904e1d7589
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/blog/nextcloud-hub-brings-productivity-to-home-office/
-(cherry picked from commit a2a5aa26349667be58dbf73520d2e78c9ea15a55)
+This option exposes the prefconfigured nextcloud-occ
+program. nextcloud-occ can then be used in other systemd services or
+added in environment.systemPackages.
+
+The nextcloud test shows how it can be add in
+environment.systemPackages.
+
+(cherry picked from commit 7d994ad445e4a0dac23c651ddcabbece51e76619)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 2 +-
- pkgs/servers/nextcloud/default.nix            | 5 +++++
- pkgs/top-level/all-packages.nix               | 2 +-
- 3 files changed, 7 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 8 ++++++++
+ nixos/tests/nextcloud/basic.nix               | 8 +++++++-
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 319de600ade9..e7ef9f3633b7 100644
+index e7ef9f3633b7..fc84889b0217 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -69,7 +69,7 @@ in {
-     package = mkOption {
-       type = types.package;
-       description = "Which package to use for the Nextcloud instance.";
--      relatedPackages = [ "nextcloud17" "nextcloud18" ];
-+      relatedPackages = [ "nextcloud17" "nextcloud18" "nextcloud19" ];
+@@ -303,6 +303,14 @@ in {
+         '';
+       };
      };
- 
-     maxUploadSize = mkOption {
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index c1a595b32024..8bec65757d7f 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -34,4 +34,9 @@ in {
-     version = "18.0.6";
-     sha256 = "1chmkg31jc1nr53y8r886mmd2jzb78094mrx7ggcfpjfkkv8b89s";
++    occ = mkOption {
++      type = types.package;
++      default = occ;
++      internal = true;
++      description = ''
++        The nextcloud-occ program preconfigured to target this Nextcloud instance.
++      '';
++    };
    };
+ 
+   config = mkIf cfg.enable (mkMerge [
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index 75862feb202d..255eda683f84 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -11,7 +11,9 @@ in {
+     # The only thing the client needs to do is download a file.
+     client = { ... }: {};
+ 
+-    nextcloud = { config, pkgs, ... }: {
++    nextcloud = { config, pkgs, ... }: let
++      cfg = config;
++    in {
+       networking.firewall.allowedTCPPorts = [ 80 ];
+ 
+       services.nextcloud = {
+@@ -27,6 +29,8 @@ in {
+           startAt = "20:00";
+         };
+       };
 +
-+  nextcloud19 = generic {
-+    version = "19.0.0";
-+    sha256 = "1bhazqj5f02sclh5pmifzqfahhhfqypixbvkgrnlgqy5ayb44gfj";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 484aea325865..4063e9772ab5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5282,7 +5282,7 @@ in
-   grocy = callPackage ../servers/grocy { };
++      environment.systemPackages = [ cfg.services.nextcloud.occ ];
+     };
+   };
  
-   inherit (callPackage ../servers/nextcloud {})
--    nextcloud17 nextcloud18;
-+    nextcloud17 nextcloud18 nextcloud19;
- 
-   nextcloud-client = libsForQt5.callPackage ../applications/networking/nextcloud-client { };
- 
+@@ -52,6 +56,8 @@ in {
+   in ''
+     start_all()
+     nextcloud.wait_for_unit("multi-user.target")
++    # This is just to ensure the nextcloud-occ program is working
++    nextcloud.succeed("nextcloud-occ status")
+     nextcloud.succeed("curl -sSf http://nextcloud/login")
+     nextcloud.succeed(
+         "${withRcloneEnv} ${copySharedFile}"
