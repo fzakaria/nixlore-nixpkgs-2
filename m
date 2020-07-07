@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepo: 1.11.3 -> 1.12.0
-Date: Mon, 06 Jul 2020 22:34:57 +0000
-Message-ID: <89637.c654497980@nixpkgs.nixlore.dev>
-In-Reply-To: <89637@nixpkgs.nixlore.dev>
-References: <89637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnd: 0.10.0 -> 0.10.3, enable same features as upstream
+Date: Tue, 07 Jul 2020 07:59:46 +0000
+Message-ID: <89668.c654671687@nixpkgs.nixlore.dev>
+In-Reply-To: <89668@nixpkgs.nixlore.dev>
+References: <89668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89637#issuecomment-654497980
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89668#issuecomment-654671687
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look trivial. There is new Apple support but let's see if someone wants that.
+lnd v0.10.3-beta out now. Compatible with bitcoind 0.20.
