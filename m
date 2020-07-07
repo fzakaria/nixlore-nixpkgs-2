@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adns: 1.5.1 -> 1.6.0
-Date: Tue, 07 Jul 2020 23:53:24 +0000
-Message-ID: <92656.c655199006@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 23:56:57 +0000
+Message-ID: <92656.c655199985@nixpkgs.nixlore.dev>
 In-Reply-To: <92656@nixpkgs.nixlore.dev>
 References: <92656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92656#issuecomment-655199006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92656#issuecomment-655199985
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
