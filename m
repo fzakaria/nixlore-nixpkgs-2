@@ -1,35 +1,47 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] xdg_utils: xdg-open: add $out to PATH
-Date: Tue, 07 Jul 2020 20:34:04 +0000
-Message-ID: <92636.patch.9e379117c459@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] matrix-synapse: 1.14.0 -> 1.15.1
+Date: Tue, 07 Jul 2020 20:34:05 +0000
+Message-ID: <92636.patch.73d7516c2571@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/9e379117c45975c78eda932521ef8cde48df6279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/73d7516c257120df2067250e21ce60edd19d6d78
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, xdg-open cannot call xdg-mime and this does not work:
-
-    "${pkgs.xdg_utils}/bin/xdg-open"
-
-(cherry picked from commit 4b5880f01563b1303d60da83c703742b713059f5)
+https://github.com/matrix-org/synapse/releases/tag/v1.15.0
+https://github.com/matrix-org/synapse/releases/tag/v1.15.1
+(cherry picked from commit 9fc60b36cbd5839d40571f0fba3b57824d2604bd)
 ---
- pkgs/tools/X11/xdg-utils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/matrix-synapse/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 99d5df2591ac..b0c46c72e9c6 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-     xset()  { ${xset}/bin/xset      "$@"; }\
-     perl()  { PERL5LIB=${perlPath} ${perlPackages.perl}/bin/perl "$@"; }\
-     mimetype() { ${perlPackages.FileMimeInfo}/bin/mimetype "$@"; }\
-+    PATH=$PATH:'"$out"'/bin\
-     &#' -i "$out"/bin/*
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index d4fc0d9fff90..455164b1f223 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -23,11 +23,11 @@ let
  
-     substituteInPlace $out/bin/xdg-open \
+ in buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.14.0";
++  version = "1.15.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09drdqcjvpk9s3hq5rx9yxsxq0wak5fg5gfaiqfnbnxav2c2v7kq";
++    sha256 = "1hfyqp5bzsqp002synxp9jcm9fwzw9p0gcklmycmv616x3flylkf";
+   };
+ 
+   patches = [
+@@ -73,6 +73,7 @@ in buildPythonApplication rec {
+     unpaddedbase64
+     typing-extensions
+     authlib
++    pyjwt
+   ] ++ lib.optional enableSystemd systemd;
+ 
+   checkInputs = [ mock parameterized openssl ];
