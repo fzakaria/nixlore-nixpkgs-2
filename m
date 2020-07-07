@@ -1,49 +1,34 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterhorn: remove from broken list
-Date: Tue, 07 Jul 2020 18:48:01 +0000
-Message-ID: <92618.patch.f78e3efb1992@nixpkgs.nixlore.dev>
-In-Reply-To: <92618@nixpkgs.nixlore.dev>
-References: <92618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gscan2pdf: add scanimage to PATH in wrapper
+Date: Tue, 07 Jul 2020 18:48:24 +0000
+Message-ID: <92619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92618/commits/f78e3efb1992b4d954bcc03c7bc4948336e56a5c
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92619
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also removes broken for the dependency Unique
----
- .../haskell-modules/configuration-hackage2nix.yaml            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 1eab99552b3e..700363adbd5e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2647,7 +2647,9 @@ package-maintainers:
-     # - pipes-mongodb
-     - streaming-wai
-   kiwi:
-+    - Unique
-     - glirc
-+    - matterhorn
-     - mattermost-api
-     - mattermost-api-qc
-   psibi:
-@@ -7590,7 +7592,6 @@ broken-packages:
-   - matrix-market
-   - matrix-sized
-   - matsuri
--  - matterhorn
-   - maude
-   - maxent
-   - maxent-learner-hw
-@@ -10620,7 +10621,6 @@ broken-packages:
-   - uniform-io
-   - union
-   - union-map
--  - Unique
-   - uniqueid
-   - uniquely-represented-sets
-   - units-attoparsec
+As suggested by @danieldk in https://github.com/NixOS/nixpkgs/pull/92471#pullrequestreview-443633639
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92619
+base-commit: 3b4e26b4e3881ecd3cde77b31818b48b27c55e75
