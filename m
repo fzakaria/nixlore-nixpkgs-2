@@ -1,36 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] postfix: 3.4.12 -> 3.4.13
-Date: Tue, 07 Jul 2020 20:33:38 +0000
-Message-ID: <92636.patch.4351ace9d09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Merge pull request #90498 from dotlambda/postfix-3.4.13
+Date: Tue, 07 Jul 2020 20:33:39 +0000
+Message-ID: <92636.patch.d46e0376920a@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/4351ace9d09f53342f44f27f5b51abe58f62ff4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/d46e0376920ae4d2e97db9c711f8a002a432759e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 04ad4551d5e0..98eee073ddb6 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.4.12";
-+  version = "3.4.13";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "1v2xhnhf0bj6p3g3cf7grmq2g7vgr1wr4yb7c3ksjllbms1m2m8q";
-+    sha256 = "1sg7bbfr44bk3pg4n6rbq5bnc4b9v6c9kx2pc7vdm2gzfv0qnxrr";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+[nixlore: commit d46e0376920ae4d2e97db9c711f8a002a432759e is a merge and has no patch of its own.]
