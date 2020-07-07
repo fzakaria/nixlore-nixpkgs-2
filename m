@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Tue, 07 Jul 2020 11:45:34 +0000
-Message-ID: <92220.c654799266@nixpkgs.nixlore.dev>
-In-Reply-To: <92220@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev>
+Subject: Re: syncthing is broken in stable
+Date: Tue, 07 Jul 2020 11:57:13 +0000
+Message-ID: <92271.c654805486@nixpkgs.nixlore.dev>
+In-Reply-To: <92271@nixpkgs.nixlore.dev>
+References: <92271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#issuecomment-654799266
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92271#issuecomment-654805486
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse thank you for the thorough review, I think I've fixed everything you found except for the systemd hardening. Since the server is running as an unprivileged user I hope its not an issue. I'm not comfortable throwing a systemd security salad at it, unless there were a set of re-usable rules that I could apply.
+> hmm, never thought about having a shared folder in /var/lib/syncthing. Is that a usecase? why not have it inside your HOME or some other place? maybe there is a way to change the default sync folder directory to something else.
+
+Which user are you running `syncthing` as in the case you have the shared folder in your HOME directory?
