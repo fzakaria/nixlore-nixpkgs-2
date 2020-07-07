@@ -1,33 +1,39 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "CRTified" <carl.schneider+github@ruhr-uni-bochum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-tool: Init at unstable-2020-05-19
-Date: Tue, 07 Jul 2020 22:48:05 +0000
-Message-ID: <92657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add CRTified
+Date: Tue, 07 Jul 2020 22:48:06 +0000
+Message-ID: <92657.patch.099fcb426d16@nixpkgs.nixlore.dev>
+In-Reply-To: <92657@nixpkgs.nixlore.dev>
+References: <92657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92657/commits/099fcb426d16461c2af8ff0c937a229bf4400eb2
 X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-cc-tool is a CLI tool to interface with Texas Instruments debugger, to e.g. flash a firmware onto Zigbee devices [like the CC2531](https://www.zigbee2mqtt.io/getting_started/flashing_the_cc2531.html), which is needed to prepare such a device for the usage with zigbee2mqtt (related PR: #72320).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92657
-base-commit: 61d1be7a88e1d8aad7d68950eb952d176113cd29
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f6ef3b5443c4..87e3a12ac3a8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1652,6 +1652,16 @@
+     githubId = 1222362;
+     name = "Matías Lang";
+   };
++  CRTified = {
++    email = "carl.schneider+nixos@rub.de";
++    github = "CRTified";
++    githubId = 2440581;
++    name = "Carl Richard Theodor Schneider";
++    keys = [{
++      longkeyid = "rsa4096/0x45BCC1E2709B1788";
++      fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788";
++    }];
++  };
+   cryptix = {
+     email = "cryptix@riseup.net";
+     github = "cryptix";
