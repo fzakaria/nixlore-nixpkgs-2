@@ -1,32 +1,35 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] Update .github/PULL_REQUEST_TEMPLATE.md
+Subject: [PATCH 0/1] perlPackages.YAMLSyck: fix darwin build
 Date: Tue, 07 Jul 2020 17:59:38 +0000
-Message-ID: <92612.patch.28ea62b81478@nixpkgs.nixlore.dev>
-In-Reply-To: <92612@nixpkgs.nixlore.dev>
-References: <92612@nixpkgs.nixlore.dev>
+Message-ID: <92613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612/commits/28ea62b814789d24bfdf6e9b6f0397927c04fde5
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92613
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
----
- .github/PULL_REQUEST_TEMPLATE.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes build for Darwin by adding `export LD=$CC` to the perlPreHook.
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 2ef00fa21a6b..7713656726b6 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -34,7 +34,7 @@ Requirements:
- <!-- more is better, reviewers might complement -->
-    - [ ] NixOS
-    - [ ] macOS
--   - [ ] other Linux (Ubuntu, Archlinux, Alpine, etc.).
-+   - [ ] other Linux distributions (Ubuntu, Arch Linux, Alpine, etc.).
- 
- - [ ] If available: tested via one or more NixOS test(s) `GITHUB_TOKEN=<YOUR_TOKEN> nixpkgs-review pr -p nixosTests.<test> <package> <pr-number>` (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)
- <!-- Note, that only few tests are available, if you'd want to write your own have a look at: https://github.com/NixOS/nixpkgs/issues/34987 and other tests throughout the source. -->
+It's probably also needed for i686, since this is commonly found elsewhere in perlPackages, but don't have an i686 available so feels wrong to include it without testing.
+
+This fix is required for quite a few perlPackages that fail to build on darwin. Is it doable to set `LD=$CC` in buildPerlPackage as a default for darwin (and perhaps i686)?
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92613
+base-commit: 7c162b09393c61386437b505162644a9a98c0cce
