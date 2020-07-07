@@ -1,21 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala: 0.48.1 -> 0.48.7
-Date: Tue, 07 Jul 2020 16:51:58 +0000
-Message-ID: <92592.r444077185@nixpkgs.nixlore.dev>
-In-Reply-To: <92592@nixpkgs.nixlore.dev>
-References: <92592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: Noto Mono -> Noto Sans Mono
+Date: Tue, 07 Jul 2020 16:55:54 +0000
+Message-ID: <92593.c654994063@nixpkgs.nixlore.dev>
+In-Reply-To: <92593@nixpkgs.nixlore.dev>
+References: <92593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92592#pullrequestreview-444077185
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92593#issuecomment-654994063
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-no testing
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Yes it would, but the new defaults are only applied after restarting plasma.
+It also shouldn't really cause any problems, since Noto Sans Mono is only meant as a fallback for characters that are unsupported by Hack, which comes first in 'fonts.fontconfig.defaultFonts.monospace', so this wouldn't make a difference for most text.
