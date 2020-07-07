@@ -1,33 +1,30 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] Update .github/PULL_REQUEST_TEMPLATE.md
+Subject: [PATCH 1/1] perlPackages.YAMLSyck: fix darwin build
 Date: Tue, 07 Jul 2020 17:59:39 +0000
-Message-ID: <92612.patch.ea56a6cf4b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <92612@nixpkgs.nixlore.dev>
-References: <92612@nixpkgs.nixlore.dev>
+Message-ID: <92613.patch.1891480e2376@nixpkgs.nixlore.dev>
+In-Reply-To: <92613@nixpkgs.nixlore.dev>
+References: <92613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612/commits/ea56a6cf4b1d07842d5b1d32799ec86f87734391
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92613/commits/1891480e2376d6238512eba8574ccf224462202c
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .github/PULL_REQUEST_TEMPLATE.md | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 7713656726b6..a6d0f952f1b0 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -39,8 +39,6 @@ Requirements:
- - [ ] If available: tested via one or more NixOS test(s) `GITHUB_TOKEN=<YOUR_TOKEN> nixpkgs-review pr -p nixosTests.<test> <package> <pr-number>` (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)
- <!-- Note, that only few tests are available, if you'd want to write your own have a look at: https://github.com/NixOS/nixpkgs/issues/34987 and other tests throughout the source. -->
- 
--- [ ] No documentation affected by this change
--
--- [ ] Or: ensured that relevant documentation is up to date
-+- [ ] Ensured that relevant documentation is up to date
- 
- - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4cc180498215..9b6ab94d9865 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21773,6 +21773,7 @@ let
+       url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.32.tar.gz";
+       sha256 = "1fz9r9vvsmjkzvcbznxw65b319vkmwzd0ck09q9nwip00gn907fv";
+     };
++    perlPreHook = stdenv.lib.optionalString stdenv.isDarwin "export LD=$CC";
+     meta = {
+       description = "Fast, lightweight YAML loader and dumper";
+       license = stdenv.lib.licenses.mit;
