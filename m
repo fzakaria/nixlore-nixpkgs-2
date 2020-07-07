@@ -1,15 +1,18 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-desktopitem: refactoring, documentation and improvement
-Date: Tue, 07 Jul 2020 11:48:28 +0000
-Message-ID: <91790.c654800895@nixpkgs.nixlore.dev>
-In-Reply-To: <91790@nixpkgs.nixlore.dev>
-References: <91790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Postman: fix and add libuuid as dependency
+Date: Tue, 07 Jul 2020 12:18:29 +0000
+Message-ID: <91933.c654815848@nixpkgs.nixlore.dev>
+In-Reply-To: <91933@nixpkgs.nixlore.dev>
+References: <91933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91790#issuecomment-654800895
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91933#issuecomment-654815848
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, this change does not break anything. The packages that don't build are either broken with compile errors, or broke because of #75729.
+Result of `nixpkgs-review pr 91933` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- postman
