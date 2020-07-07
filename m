@@ -1,15 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: 1.2.2 -> 1.2.3
-Date: Tue, 07 Jul 2020 14:31:48 +0000
-Message-ID: <92484.closed.1594132308@nixpkgs.nixlore.dev>
-In-Reply-To: <92484@nixpkgs.nixlore.dev>
-References: <92484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops: 1.16.3 -> 1.16.4 1.17.0 -> 1.17.1
+Date: Tue, 07 Jul 2020 14:57:53 +0000
+Message-ID: <92433.merged.1594133873@nixpkgs.nixlore.dev>
+In-Reply-To: <92433@nixpkgs.nixlore.dev>
+References: <92433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92484
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92433
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6a6c47a8234cd3d36e85a117cb1531d3e5e2926a.
