@@ -1,370 +1,256 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/47] deepin.dde-daemon: 5.0.0 -> 5.11.0.33
-Date: Tue, 07 Jul 2020 19:36:16 +0000
-Message-ID: <92625.patch.3017a536ae1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/47] deepin.dde-control-center: 5.0.0 -> 5.3.0.9
+Date: Tue, 07 Jul 2020 19:36:17 +0000
+Message-ID: <92625.patch.6bfd0cec397f@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/3017a536ae1c7218769e6626ede84c85b986b594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/6bfd0cec397f35c4be487e81c780dca5d281a1df
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-daemon/default.nix |  56 ++++++---
- pkgs/desktops/deepin/dde-daemon/deps.nix    | 119 ++++++++++++++++++--
- 2 files changed, 152 insertions(+), 23 deletions(-)
+ .../deepin/dde-control-center/default.nix     | 61 +++++++++++++++----
+ .../deepin/dde-control-center/fix-paths.patch | 52 ++++++++--------
+ 2 files changed, 75 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-daemon/default.nix b/pkgs/desktops/deepin/dde-daemon/default.nix
-index 586b0235ad1a..a1ac9a12db08 100644
---- a/pkgs/desktops/deepin/dde-daemon/default.nix
-+++ b/pkgs/desktops/deepin/dde-daemon/default.nix
-@@ -3,12 +3,15 @@
+diff --git a/pkgs/desktops/deepin/dde-control-center/default.nix b/pkgs/desktops/deepin/dde-control-center/default.nix
+index 850e39b93676..e3e02e3ee567 100644
+--- a/pkgs/desktops/deepin/dde-control-center/default.nix
++++ b/pkgs/desktops/deepin/dde-control-center/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv
+ , mkDerivation
  , fetchFromGitHub
- , fetchpatch
- , alsaLib
-+, dbus
-+, ddcutil
- , dde-api
+-, pkgconfig
++, fetchpatch
++, pkg-config
+ , cmake
  , deepin
+ , qttools
+@@ -9,7 +10,6 @@
+ , networkmanager
+ , qtsvg
+ , qtx11extras
+-, dtkcore
+ , dtkwidget
+ , geoip
+ , gsettings-qt
+@@ -24,34 +24,34 @@
+ , qt5integration
  , deepin-desktop-base
  , deepin-desktop-schemas
- , deepin-gettext-tools
- , deepin-wallpapers
-+, gdk-pixbuf-xlib
- , gettext
+-, dbus
+ , systemd
+ , dde-qt-dbus-factory
+ , qtmultimedia
+ , qtbase
  , glib
- , glibc
-@@ -16,6 +19,7 @@
- , go-dbus-factory
- , go-gir-generator
- , go-lib
-+, gobject-introspection
- , gtk3
- , hicolor-icon-theme
- , libgudev
-@@ -23,11 +27,12 @@
- , libnl
- , librsvg
- , linux-pam
-+, lshw
- , makeWrapper
- , networkmanager
- , pkg-config
- , pulseaudio
--, python3
-+, python3Packages
+ , gnome3
+-, which
+ , substituteAll
  , tzdata
++, udisks2-qt5
++, libpwquality
  , wrapGAppsHook
- , xkeyboard_config
-@@ -35,7 +40,7 @@
+ }:
  
- buildGoPackage rec {
-   pname = "dde-daemon";
+ mkDerivation rec {
+   pname = "dde-control-center";
 -  version = "5.0.0";
-+  version = "5.11.0.33";
++  version = "5.3.0.9";
  
-   goPackagePath = "pkg.deepin.io/dde/daemon";
- 
-@@ -43,14 +48,15 @@ buildGoPackage rec {
+   src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "08jri31bvzbaxaq78rpp46ndv0li2dij63hakvd9b9gs786srql1";
-+    sha256 = "0n4gmslyi3sfwa79h3zxlnnwmn84cnmjx8w9j0rvysir45fv3g76";
+-    sha256 = "10bx8bpvi3ib32a3l4nyb1j0iq3bch8jm9wfm6d5v0ym1zb92x3b";
++    sha256 = "19ahksgs4zjqg1g51rpfl8d9y27pdvjmwwbq4z9g7h3f3jl959c8";
    };
  
-   patches = [
-     # https://github.com/linuxdeepin/dde-daemon/issues/51
-     (fetchpatch {
--      url = "https://github.com/jouyouyun/tap-gesture-patches/raw/master/patches/dde-daemon_3.8.0.patch";
--      sha256 = "1ampdsp9zlg263flswdw9gj10n7gxh7zi6w6z9jgh29xlai05pvh";
-+      name = "dde-daemon_5.9.4.2.diff";
-+      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/dde-daemon_5.9.4.2.diff?h=packages/deepin-daemon";
-+      sha256 = "1ld2mb6nxwh4f41fdvlfa6pdb9sg8zcw9z4m03iqp6lrxg152gjg";
-     })
-   ];
- 
-@@ -60,20 +66,25 @@ buildGoPackage rec {
-     deepin-gettext-tools
+   nativeBuildInputs = [
+     cmake
      deepin.setupHook
-     gettext
-+    gobject-introspection
-     makeWrapper
-     networkmanager
-     networkmanager.dev
-     pkg-config
--    python3
-+    python3Packages.pygobject3
-+    python3Packages.python
+-    pkgconfig
++    pkg-config
      wrapGAppsHook
    ];
  
-   buildInputs = [
-     alsaLib
-+    dbus
-+    ddcutil
-     dde-api
+@@ -62,7 +62,6 @@ mkDerivation rec {
+     dde-qt-dbus-factory
      deepin-desktop-base
      deepin-desktop-schemas
-     deepin-wallpapers
-+    gdk-pixbuf-xlib
-     glib
-     go-dbus-factory
-     go-gir-generator
-@@ -85,6 +96,7 @@ buildGoPackage rec {
-     libnl
-     librsvg
-     linux-pam
-+    lshw
-     pulseaudio
-     tzdata
-     xkeyboard_config
-@@ -92,17 +104,28 @@ buildGoPackage rec {
+-    dtkcore
+     dtkwidget
+     fontconfig
+     freetype
+@@ -73,6 +72,7 @@ mkDerivation rec {
+     gnome3.networkmanager-openvpn
+     gnome3.networkmanager-vpnc
+     gsettings-qt
++    libpwquality
+     mtdev
+     networkmanager-qt
+     qt5integration
+@@ -82,6 +82,7 @@ mkDerivation rec {
+     qtsvg
+     qttools
+     qtx11extras
++    udisks2-qt5
+     xorg.libX11
+     xorg.libXext
+     xorg.libXrandr
+@@ -94,10 +95,18 @@ mkDerivation rec {
+   ];
  
-   postPatch = ''
-     searchHardCodedPaths  # debugging
-+
-     patchShebangs network/nm_generator/gen_nm_consts.py
+   patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/packages/deepin-control-center/trunk/deepin-control-center-no-user-experience.patch";
++      sha256 = "0n4kzk7vc5hai4fi9wga64756y4zms9hy504bddasvqsg8sw0mw7";
++    })
++    # (fetchpatch {
++    #   name = "deepin-control-center-build-fix.patch";
++    #   url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/deepin-control-center-build-fix.patch?h=packages/deepin-control-center";
++    #   sha256 = "09k0vlwwg9zsqhp1y0miagch39hf8s0r2yi98p11gjydkh8nm1cz";
++    # })
+     (substituteAll {
+       src = ./fix-paths.patch;
+       nmcli = "${networkmanager}/bin/nmcli";
+-      which = "${which}/bin/which";
+       # not packaged
+       # dman = "${deepin-manual}/bin/dman";
+       inherit tzdata;
+@@ -114,14 +123,40 @@ mkDerivation rec {
+     patchShebangs translate_generation.sh
+     patchShebangs translate_desktop2ts.sh
  
-     fixPath $out /usr/share/dde/data launcher/manager.go dock/dock_manager_init.go
-     fixPath $out /usr/share/dde-daemon launcher/manager.go gesture/config.go
-     fixPath ${networkmanager.dev} /usr/share/gir-1.0/NM-1.0.gir network/nm_generator/Makefile
-     fixPath ${glibc.bin} /usr/bin/getconf systeminfo/utils.go
--    fixPath ${deepin-desktop-base} /etc/deepin-version systeminfo/version.go accounts/deepinversion.go
-+    fixPath ${deepin-desktop-base} /etc/deepin-version systeminfo/version.go
-+    fixPath ${deepin-desktop-base} /etc/deepin-version accounts/deepinversion.go
-     fixPath ${tzdata} /usr/share/zoneinfo timedate/zoneinfo/zone.go
-     fixPath ${dde-api} /usr/lib/deepin-api grub2/modify_manger.go accounts/image_blur.go
-     fixPath ${deepin-wallpapers} /usr/share/wallpapers appearance/background/list.go accounts/user.go
-     fixPath ${xkeyboard_config} /usr/share/X11/xkb inputdevices/layout_list.go
-+    fixPath ${dbus} /usr/bin/dbus-send misc/udev-rules/80-deepin-fprintd.rules
+-    fixPath $out /usr dde-control-center-autostart.desktop \
++    fixPath $out /usr \
++      abrecovery/deepin-ab-recovery.desktop \
+       com.deepin.dde.ControlCenter.service \
+-      src/frame/widgets/utils.h
++      dde-control-center-autostart.desktop \
++      include/widgets/utils.h \
++      src/frame/window/mainwindow.cpp
 +
-+    substituteInPlace system/systeminfo/manager.go --replace \"lshw\" \"${lshw}/bin/lshw\"
++    fixPath ${tzdata} /usr/share/zoneinfo \
++      src/frame/modules/datetime/timezone_dialog/timezone.cpp
 +
-+    # TODO: kwin_no_scale is provided by dde-kwin, but adding it as a
-+    # dependence causes mutual recursion. For now assumes it can be
-+    # founded in $PATH:
++    fixPath ${dde-network-utils} /usr/share/dde-network-utils \
++      src/frame/main.cpp
 +
-+    substituteInPlace keybinding/utils.go --replace /usr/bin/kwin_no_scale kwin_no_scale
++    fixPath $out /usr/share/dde-control-center/translations \
++      abrecovery/main.cpp \
++      src/dialogs/main.cpp
++
++    substituteInPlace abrecovery/CMakeLists.txt \
++      --replace "DESTINATION /usr/bin" "DESTINATION $out/bin" \
++      --replace "DESTINATION /etc/xdg" "DESTINATION $out/etc/xdg"
  
-     # TODO: deepin-system-monitor comes from dde-extra
- 
-@@ -125,22 +148,29 @@ buildGoPackage rec {
+-    substituteInPlace dde-control-center.desktop \
+-      --replace "dbus-send" "${dbus}/bin/dbus-send"
+     substituteInPlace com.deepin.controlcenter.addomain.policy \
+       --replace "/bin/systemctl" "/run/current-system/sw/bin/systemctl"
++
++    substituteInPlace dde-control-center.desktop \
++      --replace Exec=dde-control-center Exec=$out/bin/dde-control-center
++
++    # remove after they obey -DDISABLE_SYS_UPDATE properly
++    sed -i '/new UpdateModule/d' src/frame/window/mainwindow.cpp
++  '';
++
++  postInstall = ''
++    rm $out/etc/xdg/autostart/deepin-ab-recovery.desktop
++    rmdir $out/etc/xdg/autostart $out/etc/xdg $out/etc
    '';
  
-   buildPhase = ''
--    export PAM_MODULE_DIR="$out/lib/security"
--    # compilation of the nm module is failing
--    #make -C go/src/${goPackagePath}/network/nm_generator gen-nm-code
-+    GOPATH="$GOPATH:${go-dbus-factory}/share/go"
-+    GOPATH="$GOPATH:${go-gir-generator}/share/go"
-+    GOPATH="$GOPATH:${go-lib}/share/go"
-+    GOPATH="$GOPATH:${dde-api}/share/go"
+   dontWrapQtApps = true;
+diff --git a/pkgs/desktops/deepin/dde-control-center/fix-paths.patch b/pkgs/desktops/deepin/dde-control-center/fix-paths.patch
+index 2c6e204d3437..54e42a890233 100644
+--- a/pkgs/desktops/deepin/dde-control-center/fix-paths.patch
++++ b/pkgs/desktops/deepin/dde-control-center/fix-paths.patch
+@@ -1,5 +1,17 @@
++From d6e868b933b63fc047b541c0ab69e0df02a7bfed Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
++Date: Fri, 12 Jun 2020 11:55:35 -0300
++Subject: [PATCH] fix build paths
 +
-+    make gen-nm-code \
-+      PYTHONPATH=${python3Packages.pygobject3}/${python3Packages.python.sitePackages}:$PYTHONPATH \
-+      -C go/src/${goPackagePath}/network/nm_generator
++---
++ src/frame/frame.cpp                                        | 2 +-
++ src/frame/modules/datetime/timezone_dialog/timezone.cpp    | 2 +-
++ src/frame/window/modules/network/connectionvpneditpage.cpp | 2 +-
++ src/frame/window/modules/network/vpnpage.cpp               | 2 +-
++ 4 files changed, 4 insertions(+), 4 deletions(-)
 +
-     make -C go/src/${goPackagePath}
-   '';
- 
-   installPhase = ''
--    make install PREFIX="$out" -C go/src/${goPackagePath}
-+    make install PREFIX="$out" PAM_MODULE_DIR="$out/lib/security" -C go/src/${goPackagePath}
-     remove-references-to -t ${go} $out/lib/deepin-daemon/*
--    searchHardCodedPaths $out
-   '';
- 
-   postFixup = ''
-     # wrapGAppsHook does not work with binaries outside of $out/bin or $out/libexec
-     for binary in $out/lib/deepin-daemon/*; do
--      wrapGApp "$binary"
-+      if [ -x $binary -a ! -d $binary ]; then
-+        wrapGApp "$binary"
-+      fi
-     done
- 
-     searchHardCodedPaths $out  # debugging
-diff --git a/pkgs/desktops/deepin/dde-daemon/deps.nix b/pkgs/desktops/deepin/dde-daemon/deps.nix
-index bcc5ab81808f..36f4cd14b8cb 100644
---- a/pkgs/desktops/deepin/dde-daemon/deps.nix
-+++ b/pkgs/desktops/deepin/dde-daemon/deps.nix
-@@ -36,6 +36,15 @@
-       sha256 = "18nyqv0ic35fs9fny8sj84c00vbxs8mnric6vr6yl42624fh5id6";
-     };
-   }
-+  {
-+    goPackagePath = "github.com/davecgh/go-spew";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/davecgh/go-spew";
-+      rev = "d8f796af33cc11cb798c1aaeb27a4ebc5099927d";
-+      sha256 = "19z27f306fpsrjdvkzd61w1bdazcdbczjyjck177g33iklinhpvx";
-+    };
-+  }
-   {
-     goPackagePath = "github.com/gosexy/gettext";
-     fetch = {
-@@ -45,13 +54,58 @@
-       sha256 = "0asphx8nd7zmp88wk6aakk5292np7yw73akvfdvlvs9q5r5ahkgi";
-     };
-   }
-+  {
-+    goPackagePath = "github.com/jinzhu/gorm";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/jinzhu/gorm";
-+      rev = "6f4358eeb5e3df768c182ae54d90ceacff0880a8";
-+      sha256 = "1nnbxs337238gx0d9rg643m5jwpz005ki91g5did7rwvk7bbsly9";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/jinzhu/inflection";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/jinzhu/inflection";
-+      rev = "970f05d9c0e1f5c179cedc3a0ad94010958733ab";
-+      sha256 = "15flpp2llgfxj52pl7zwv88pbb8h4k6dskvx7bckpijhyasrdlbv";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/kelvins/sunrisesunset";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kelvins/sunrisesunset";
-+      rev = "14f1915ad4b4fc68cdf3c144e39293993e21c67c";
-+      sha256 = "16w0hddnbmhdcdi9l4mc6q692ywvmpw749r9c2308rz8638wkdxx";
-+    };
-+  }
-   {
-     goPackagePath = "github.com/linuxdeepin/go-x11-client";
-     fetch = {
-       type = "git";
-       url = "https://github.com/linuxdeepin/go-x11-client";
--      rev = "b5b01565d224d5ccd5a4143d9099acceb23e182a";
--      sha256 = "1lnffjp8bqy6f8caw6drg1js6hny5w7432riqchcrcd4q85d94rs";
-+      rev = "ace666086b736674685a56d457a1426eecf16782";
-+      sha256 = "1mnsgshg9y7c8qsqkhqassxf6j8xd1xp4frh92ihbqmsk7c4v1j2";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/mattn/go-sqlite3";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mattn/go-sqlite3";
-+      rev = "4c2df3cc4614a8001c1afdebcbda0fcf6e045719";
-+      sha256 = "0zvrv64v8fifnfprvz2bqc6ws897crzwfxkv8m6sk8nhi4ldy1in";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/mozillazg/go-pinyin";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mozillazg/go-pinyin";
-+      rev = "9c8aa843ac77cadf021a7425bfeb838285f9164c";
-+      sha256 = "0fwf16c7in644ymi6bn8j5snzsxrym3si1kqi46bsvk3bljagq7c";
-     };
-   }
-   {
-@@ -59,8 +113,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/msteinert/pam";
--      rev = "f29b9f28d6f9a1f6c4e6fd5db731999eb946574b";
--      sha256 = "1v5z51mgyz2glm7v0mg60xs1as88wx6cqhys2khc5d3khkr8q0qp";
-+      rev = "913b8f8cdf8bd820401708cf4f5e50d423009577";
-+      sha256 = "14dyzanf517dplpy7di9qd1d2n176ff369rhz4sgqzgs45cmrmhi";
-     };
-   }
-   {
-@@ -72,13 +126,40 @@
-       sha256 = "005cpiwq28krbjf0zjwpfh63rp4s4is58700idn24fs3g7wdbwya";
-     };
-   }
-+  {
-+    goPackagePath = "github.com/rickb777/date";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/rickb777/date";
-+      rev = "6b66972b7ef2cb8830df566a59944ab2c5231819";
-+      sha256 = "1nyh9ysp6pscypf2yifw1621vz2n1xn46yr25m2bmiyhrz495xal";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/rickb777/plural";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/rickb777/plural";
-+      rev = "44251da1de76daab9ce0d4f0d2652e170daa5558";
-+      sha256 = "1phkmwfqx1dyqzyi8gxczlb6rkk2h85crvmkrxh5cl268hma9wir";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/teambition/rrule-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/teambition/rrule-go";
-+      rev = "5a7db71efe3ace8cf0dbdc225e590a716d027087";
-+      sha256 = "0aj1a01czswh5w331064fgvx2dr0g7kzgwa6vk6qjfsbxpvl47qc";
-+    };
-+  }
-   {
-     goPackagePath = "golang.org/x/image";
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/image";
--      rev = "e7c1f5e7dbb87d8921928a6d9fc52fb31ce73b24";
--      sha256 = "0czp897aicqw1dgybj0hc2zzwb20rhqkdqm7siqci3yk7yk9cymf";
-+      rev = "972c09e46d762a13c1a3c48b1fa9b87e2c537805";
-+      sha256 = "0r42mzrsgdhr64pv7zxnniaj8alpdraphcrp0l6qbs60l6gahjph";
-     };
-   }
-   {
-@@ -86,8 +167,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/net";
--      rev = "daa7c04131f568e31c51927b359a2d197a357058";
--      sha256 = "17gbfvb5iqyayzw0zd6q218zsbf7x74rflvn18wkxvsw95n1y54h";
-+      rev = "3edf25e44fccea9e11b919341e952fca722ef460";
-+      sha256 = "01iyxw6r5gb5lgdzs5sdkw4p31rjf2b14vvy45gryhjrcbg13r1a";
-     };
-   }
-   {
-@@ -95,8 +176,17 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/text";
--      rev = "4b67af870c6ffd08258ef1202f371aebccaf7b68";
--      sha256 = "01mhy1xs2dh18kp6wdk1xnb34lbzv2qkvdwj7w5ha2qgm5rrm4ik";
-+      rev = "23ae387dee1f90d29a23c0e87ee0b46038fbed0e";
-+      sha256 = "19pihqm3phyndmiw6i42pdv6z1rbvlqlsnhsyqf9gsnn0qnmqqlh";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/xerrors";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/xerrors";
-+      rev = "5ec99f83aff198f5fbd629d6c8d8eb38a04218ca";
-+      sha256 = "1dbzc3gmf2haazpv7cgmv97rq40g2xzwbglc17vas8dwhgwgwrzb";
-     };
-   }
-   {
-@@ -108,4 +198,13 @@
-       sha256 = "0mndnv3hdngr3bxp7yxfd47cas4prv98sqw534mx7vp38gd88n5r";
-     };
-   }
-+  {
-+    goPackagePath = "gopkg.in/yaml.v2";
-+    fetch = {
-+      type = "git";
-+      url = "https://gopkg.in/yaml.v2";
-+      rev = "0b1645d91e851e735d3e23330303ce81f70adbe3";
-+      sha256 = "1md0hlyd9s6myv3663i9l59y74n4xjazifmmyxn43g86fgkc5lzj";
-+    };
-+  }
- ]
+ diff --git a/src/frame/frame.cpp b/src/frame/frame.cpp
+-index 90d06f8..7cdad04 100644
++index 90d06f82a..7cdad0453 100644
+ --- a/src/frame/frame.cpp
+ +++ b/src/frame/frame.cpp
+ @@ -375,7 +375,7 @@ void Frame::keyPressEvent(QKeyEvent *e)
+@@ -12,7 +24,7 @@ index 90d06f8..7cdad04 100644
+      }
+  }
+ diff --git a/src/frame/modules/datetime/timezone_dialog/timezone.cpp b/src/frame/modules/datetime/timezone_dialog/timezone.cpp
+-index 3dd4aad..5f1b363 100644
++index 3dd4aade5..5f1b363da 100644
+ --- a/src/frame/modules/datetime/timezone_dialog/timezone.cpp
+ +++ b/src/frame/modules/datetime/timezone_dialog/timezone.cpp
+ @@ -46,7 +46,7 @@ namespace installer {
+@@ -24,11 +36,11 @@ index 3dd4aad..5f1b363 100644
+  
+  // Absolute path to backward timezone file.
+  const char kTimezoneAliasFile[] = "/timezone_alias";
+-diff --git a/src/frame/modules/network/connectionvpneditpage.cpp b/src/frame/modules/network/connectionvpneditpage.cpp
+-index e292865..95c5a2b 100644
+---- a/src/frame/modules/network/connectionvpneditpage.cpp
+-+++ b/src/frame/modules/network/connectionvpneditpage.cpp
+-@@ -215,7 +215,7 @@ void ConnectionVpnEditPage::exportConnConfig()
++diff --git a/src/frame/window/modules/network/connectionvpneditpage.cpp b/src/frame/window/modules/network/connectionvpneditpage.cpp
++index 6a287d629..7c0e45723 100644
++--- a/src/frame/window/modules/network/connectionvpneditpage.cpp
+++++ b/src/frame/window/modules/network/connectionvpneditpage.cpp
++@@ -247,7 +247,7 @@ void ConnectionVpnEditPage::exportConnConfig()
+      qDebug() << Q_FUNC_INFO << args;
+  
+      QProcess p;
+@@ -37,11 +49,11 @@ index e292865..95c5a2b 100644
+      p.waitForFinished();
+      qDebug() << p.readAllStandardOutput();
+      qDebug() << p.readAllStandardError();
+-diff --git a/src/frame/modules/network/vpnpage.cpp b/src/frame/modules/network/vpnpage.cpp
+-index 521a603..450d1a6 100644
+---- a/src/frame/modules/network/vpnpage.cpp
+-+++ b/src/frame/modules/network/vpnpage.cpp
+-@@ -224,7 +224,7 @@ void VpnPage::importVPN()
++diff --git a/src/frame/window/modules/network/vpnpage.cpp b/src/frame/window/modules/network/vpnpage.cpp
++index 1769e50dd..3aa3ccd16 100644
++--- a/src/frame/window/modules/network/vpnpage.cpp
+++++ b/src/frame/window/modules/network/vpnpage.cpp
++@@ -336,7 +336,7 @@ void VpnPage::importVPN()
+      qDebug() << args;
+  
+      QProcess p;
+@@ -50,16 +62,6 @@ index 521a603..450d1a6 100644
+      p.waitForFinished();
+      const auto stat = p.exitCode();
+      const QString output = p.readAllStandardOutput();
+-diff --git a/src/frame/modules/sync/syncworker.cpp b/src/frame/modules/sync/syncworker.cpp
+-index 3f929bf..6f240d9 100644
+---- a/src/frame/modules/sync/syncworker.cpp
+-+++ b/src/frame/modules/sync/syncworker.cpp
+-@@ -24,7 +24,7 @@ SyncWorker::SyncWorker(SyncModel *model, QObject *parent)
+- 
+-     m_model->setSyncIsValid(
+-         QProcess::execute(
+--            "which", QStringList() << "/usr/lib/deepin-sync-daemon/deepin-sync-daemon") ==
+-+            "@which@", QStringList() << "@deepin_sync@/lib/deepin-sync-daemon/deepin-sync-daemon") ==
+-             0 &&
+-         valueByQSettings<bool>(DCC_CONFIG_FILES, "CloudSync", "AllowCloudSync", false));
+- }
++-- 
++2.26.2
++
