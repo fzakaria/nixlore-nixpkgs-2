@@ -1,118 +1,69 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/47] deepin.dde-kwin: 5.0.0 -> 5.1.0.4
-Date: Tue, 07 Jul 2020 19:36:04 +0000
-Message-ID: <92625.patch.1418845173f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/47] deepin.go-lib: 5.4.5 -> 5.5.0.1
+Date: Tue, 07 Jul 2020 19:36:05 +0000
+Message-ID: <92625.patch.69bf57f4850a@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/1418845173f5f22e190231430142f57d793ad7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/69bf57f4850ab8f5d0f510b25f6afec095a2e2f3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-kwin/default.nix | 34 +++++++++++------------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ pkgs/desktops/deepin/go-lib/default.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-kwin/default.nix b/pkgs/desktops/deepin/dde-kwin/default.nix
-index ce1a1a8dda03..5fd8a4e2cfe8 100644
---- a/pkgs/desktops/deepin/dde-kwin/default.nix
-+++ b/pkgs/desktops/deepin/dde-kwin/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , mkDerivation
--, pkgconfig
-+, pkg-config
- , fetchFromGitHub
- , deepin
- , cmake
-@@ -11,10 +11,11 @@
- , kwindowsystem
- , kcoreaddons
- , kwin
--, dtkcore
-+, dtkgui
- , gsettings-qt
- , fontconfig
- , deepin-desktop-schemas
-+, deepin-wallpapers
+diff --git a/pkgs/desktops/deepin/go-lib/default.nix b/pkgs/desktops/deepin/go-lib/default.nix
+index 7129d912e30d..46e919ea9044 100644
+--- a/pkgs/desktops/deepin/go-lib/default.nix
++++ b/pkgs/desktops/deepin/go-lib/default.nix
+@@ -3,6 +3,8 @@
  , glib
- , libXrender
- , mtdev
-@@ -26,19 +27,18 @@
- , epoxy
- , qt5integration
- , dde-session-ui
--, dbus
- , wrapGAppsHook
- }:
+ , xorg
+ , gdk-pixbuf
++, glibc
++, isocodes
+ , pulseaudio
+ , mobile-broadband-provider-info
+ , deepin
+@@ -10,15 +12,19 @@
  
- mkDerivation rec {
-   pname = "dde-kwin";
--  version = "5.0.0";
-+  version = "5.1.0.4";
+ stdenv.mkDerivation rec {
+   pname = "go-lib";
+-  version = "5.4.5";
++  version = "5.5.0.1";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0bvkx9h5ygj46a0j76kfyq3gvk6zn4fx6clhrmcr40hbi2k33cbl";
-+    sha256 = "0jxa2r3ksgcfkwqwks3ylc61cip8659raq3bjn4p6prvnixww9ql";
+-    sha256 = "021sq7nzvfwsa5ccsb3vdjk53m7cf693xm4wkdkrkf8pja6vz94q";
++    sha256 = "128909as236yn6gf92dfwa08zpj5nl5j7wwk2ixfnqgfir66hnwh";
    };
  
-   nativeBuildInputs = [
-@@ -46,13 +46,14 @@ mkDerivation rec {
-     deepin-gettext-tools
-     deepin.setupHook
-     extra-cmake-modules
--    pkgconfig
-+    pkg-config
-     wrapGAppsHook
++  nativeBuildInputs = [
++    deepin.setupHook
++  ];
++
+   buildInputs = [
+     glib
+     xorg.libX11
+@@ -27,6 +33,15 @@ stdenv.mkDerivation rec {
+     mobile-broadband-provider-info
    ];
  
-   buildInputs = [
-     deepin-desktop-schemas
--    dtkcore
-+    deepin-wallpapers
-+    dtkgui
-     epoxy
-     fontconfig
-     glib
-@@ -97,19 +98,14 @@ mkDerivation rec {
- 
-     fixPath ${deepin-gettext-tools} /usr/bin/deepin-desktop-ts-convert translate_desktop2ts.sh translate_ts2desktop.sh
- 
--    fixPath $out /etc/xdg configures/CMakeLists.txt deepin-wm-dbus/deepinwmfaker.cpp
--
--    # TODO: Need environmental patch
--    fixPath /run/current-system/sw /usr/lib plugins/kwin-xcb/plugin/main.cpp
--
--    substituteInPlace configures/kwin-wm-multitaskingview.desktop \
--      --replace "dbus-send" "${dbus}/bin/dbus-send"
-+    fixPath $out /etc/xdg configures/CMakeLists.txt configures/kwin_no_scale.in deepin-wm-dbus/deepinwmfaker.cpp
- 
-     fixPath ${dde-session-ui} /usr/lib/deepin-daemon/dde-warning-dialog deepin-wm-dbus/deepinwmfaker.cpp
- 
--    # Correct qt plugin installation path to be within dde-kwin prefix.
--    substituteInPlace CMakeLists.txt \
--      --subst-var-by plugin_path "$out/$qtPluginPrefix"
-+    substituteInPlace plugins/kwineffects/multitasking/background.cpp --replace "/usr/share/backgrounds/default_background.jpg" "${deepin-wallpapers}/share/backgrounds/deepin/desktop.jpg"
++  postPatch = ''
++    searchHardCodedPaths  # debugging
 +
-+    # Correct qt plugin installation path to be within dde-kwin prefix
-+    substituteInPlace CMakeLists.txt --subst-var-by plugin_path "$out/$qtPluginPrefix"
-   '';
- 
-   postInstall = ''
-@@ -128,7 +124,9 @@ mkDerivation rec {
-     )
-   '';
- 
--  enableParallelBuilding = true;
-+  postFixup = ''
-+    searchHardCodedPaths $out  # debugging
++    fixPath ${glibc} /usr/share/locale/locale.alias locale/locale.go
++    fixPath ${isocodes} /usr/share/xml/iso-codes/iso_3166.xml iso/country.go
++
++    substituteInPlace iso/country.go --replace /usr/share/locale /run/current-system/sw/share/locale
 +  '';
- 
-   passthru.updateScript = deepin.updateScript { inherit pname version src; };
- 
++
+   installPhase = ''
+     mkdir -p $out/share/go/src/pkg.deepin.io/lib
+     cp -a * $out/share/go/src/pkg.deepin.io/lib
