@@ -1,19 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala: 0.48.1 -> 0.48.7
-Date: Tue, 07 Jul 2020 17:58:28 +0000
-Message-ID: <92592.r444125862@nixpkgs.nixlore.dev>
-In-Reply-To: <92592@nixpkgs.nixlore.dev>
-References: <92592@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] chore: modernize PR template
+Date: Tue, 07 Jul 2020 17:59:27 +0000
+Message-ID: <92612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92592#pullrequestreview-444125862
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also add links to <experimental> marvin labels.
+@Mic92 This is an _intention-aware_ refactoring/strip down according to your `nix-review` package.
 
-Do not see anything problematic in the change log.
+I also referenced @timokau 's marvin labels. They are unstable, so we should remember I put them here.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Follow up of #92244
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92612
+base-commit: 7c162b09393c61386437b505162644a9a98c0cce
