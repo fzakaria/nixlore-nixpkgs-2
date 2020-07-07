@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] homeassistant: 0.111.4 -> 0.112.3
-Date: Tue, 07 Jul 2020 08:56:05 +0000
-Message-ID: <91958.merged.1594112165@nixpkgs.nixlore.dev>
-In-Reply-To: <91958@nixpkgs.nixlore.dev>
-References: <91958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimplugins: update.py supports GitHub Access tokens; add completion-nvim, completion-treesitter
+Date: Tue, 07 Jul 2020 09:01:42 +0000
+Message-ID: <91656.rc450715622@nixpkgs.nixlore.dev>
+In-Reply-To: <91656.patch.a957776ee244@nixpkgs.nixlore.dev>
+References: <91656@nixpkgs.nixlore.dev> <91656.patch.a957776ee244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656#discussion_r450715622
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a6825fbe4f9522e369e0ba277320d1e22bbf211.
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -71,6 +70,15 @@ def f_retry(*args: Any, **kwargs: Any) -> Any:
+>  
+>      return deco_retry
+>  
+> +def mkreq(url: str) -> urllib.request.Request:
+
+```suggestion
+def makeRequest(url: str) -> urllib.request.Request:
+```
