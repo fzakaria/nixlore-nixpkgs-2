@@ -1,15 +1,17 @@
-From: "ngerstle-cognite" <ngerstle-cognite@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Postman: fix and add libuuid as dependency
-Date: Tue, 07 Jul 2020 12:20:32 +0000
-Message-ID: <91933.c654817007@nixpkgs.nixlore.dev>
-In-Reply-To: <91933@nixpkgs.nixlore.dev>
-References: <91933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimplugins: update.py supports GitHub Access tokens; add completion-nvim, completion-treesitter
+Date: Tue, 07 Jul 2020 16:01:11 +0000
+Message-ID: <91656.r444034924@nixpkgs.nixlore.dev>
+In-Reply-To: <91656@nixpkgs.nixlore.dev>
+References: <91656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91933#issuecomment-654817007
-X-GitHub-Login: ngerstle-cognite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656#pullrequestreview-444034924
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
