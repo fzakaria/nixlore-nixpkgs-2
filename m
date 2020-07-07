@@ -1,15 +1,35 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] chore: modernize PR template
-Date: Tue, 07 Jul 2020 18:10:03 +0000
-Message-ID: <92612.r444132806@nixpkgs.nixlore.dev>
-In-Reply-To: <92612@nixpkgs.nixlore.dev>
-References: <92612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] typora: 0.9.73 -> 0.9.89
+Date: Tue, 07 Jul 2020 18:12:51 +0000
+Message-ID: <92614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612#pullrequestreview-444132806
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92614
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some doubts ...
+(cherry picked from commit c886cb026cf7a5cce884719b45705dc1a1f7cc4a)
+
+###### Motivation for this change
+Backport of #92274
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - 543.2MiB
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92614
+base-commit: 6f7e39c768442fce08646c3fbccacb2808baff66
