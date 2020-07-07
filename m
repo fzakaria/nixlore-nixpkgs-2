@@ -1,69 +1,84 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/47] deepin.go-lib: 5.4.5 -> 5.5.0.1
-Date: Tue, 07 Jul 2020 19:36:05 +0000
-Message-ID: <92625.patch.69bf57f4850a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/47] deepin.dde-polkit-agent: 5.0.0 -> 5.2.0.7
+Date: Tue, 07 Jul 2020 19:36:06 +0000
+Message-ID: <92625.patch.fd7ddb0d3a20@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/69bf57f4850ab8f5d0f510b25f6afec095a2e2f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/fd7ddb0d3a20600f5101929bfb6cff5637d0f8e4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/go-lib/default.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ .../deepin/dde-polkit-agent/default.nix       | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/go-lib/default.nix b/pkgs/desktops/deepin/go-lib/default.nix
-index 7129d912e30d..46e919ea9044 100644
---- a/pkgs/desktops/deepin/go-lib/default.nix
-+++ b/pkgs/desktops/deepin/go-lib/default.nix
-@@ -3,6 +3,8 @@
- , glib
- , xorg
- , gdk-pixbuf
-+, glibc
-+, isocodes
- , pulseaudio
- , mobile-broadband-provider-info
+diff --git a/pkgs/desktops/deepin/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+index 1ca9a80abaf1..27ef225d3afe 100644
+--- a/pkgs/desktops/deepin/dde-polkit-agent/default.nix
++++ b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+@@ -1,29 +1,31 @@
+ { stdenv
+ , mkDerivation
+ , fetchFromGitHub
+-, pkgconfig
++, pkg-config
+ , qmake
+-, qttools
+-, polkit-qt
+-, dtkcore
+-, dtkwidget
+ , dde-qt-dbus-factory
++, dtkwidget
++, gsettings-qt
++, polkit-qt
++, qtmultimedia
++, qttools
++, qtx11extras
  , deepin
-@@ -10,15 +12,19 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "go-lib";
--  version = "5.4.5";
-+  version = "5.5.0.1";
+ mkDerivation rec {
+   pname = "dde-polkit-agent";
+-  version = "5.0.0";
++  version = "5.2.0.7";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "021sq7nzvfwsa5ccsb3vdjk53m7cf693xm4wkdkrkf8pja6vz94q";
-+    sha256 = "128909as236yn6gf92dfwa08zpj5nl5j7wwk2ixfnqgfir66hnwh";
+-    sha256 = "00p8syx6rfwhq7wdsk37hm9mvwd0kwj9h0s39hii892h1psd84q9";
++    sha256 = "076laqrnwr87dp459xl5ji51hisv1g3j4gsvx8bd31048rx3nfbn";
    };
  
-+  nativeBuildInputs = [
-+    deepin.setupHook
-+  ];
-+
+   nativeBuildInputs = [
+-    pkgconfig
++    pkg-config
+     qmake
+     qttools
+     deepin.setupHook
+@@ -31,15 +33,20 @@ mkDerivation rec {
+ 
    buildInputs = [
-     glib
-     xorg.libX11
-@@ -27,6 +33,15 @@ stdenv.mkDerivation rec {
-     mobile-broadband-provider-info
+     dde-qt-dbus-factory
+-    dtkcore
+     dtkwidget
++    gsettings-qt
+     polkit-qt
++    qtmultimedia
++    qtx11extras
    ];
  
-+  postPatch = ''
-+    searchHardCodedPaths  # debugging
+   postPatch = ''
+     searchHardCodedPaths
+     patchShebangs translate_generation.sh
+ 
++    # https://github.com/linuxdeepin/developer-center/issues/1721
++    substituteInPlace policykitlistener.cpp --replace 'bool is_deepin = true' 'bool is_deepin = false'
 +
-+    fixPath ${glibc} /usr/share/locale/locale.alias locale/locale.go
-+    fixPath ${isocodes} /usr/share/xml/iso-codes/iso_3166.xml iso/country.go
-+
-+    substituteInPlace iso/country.go --replace /usr/share/locale /run/current-system/sw/share/locale
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/share/go/src/pkg.deepin.io/lib
-     cp -a * $out/share/go/src/pkg.deepin.io/lib
+     fixPath $out /usr dde-polkit-agent.pro polkit-dde-authentication-agent-1.desktop
+     fixPath /run/current-system/sw /usr/lib/polkit-1-dde/plugins pluginmanager.cpp
+   '';
