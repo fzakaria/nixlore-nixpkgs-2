@@ -1,40 +1,40 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] gambit-unstable: 2020-05-15 -> 2020-07-29
-Date: Tue, 07 Jul 2020 14:03:05 +0000
-Message-ID: <92578.patch.cb06aefd3922@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] gerbil-unstable: 2020-05-17 -> 2020-08-02
+Date: Tue, 07 Jul 2020 14:03:06 +0000
+Message-ID: <92578.patch.0d99266e5ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <92578@nixpkgs.nixlore.dev>
 References: <92578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92578/commits/cb06aefd392267547396bf020b68b7e99a98b28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92578/commits/0d99266e5ef3dd77b34da9f7d33396cd3b449f9f
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gambit/unstable.nix | 8 ++++----
+ pkgs/development/compilers/gerbil/unstable.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
-index 3ac4f5363195..7284e5b531d8 100644
---- a/pkgs/development/compilers/gambit/unstable.nix
-+++ b/pkgs/development/compilers/gambit/unstable.nix
+diff --git a/pkgs/development/compilers/gerbil/unstable.nix b/pkgs/development/compilers/gerbil/unstable.nix
+index 9de6dc42907a..7b54438b5c9a 100644
+--- a/pkgs/development/compilers/gerbil/unstable.nix
++++ b/pkgs/development/compilers/gerbil/unstable.nix
 @@ -1,13 +1,13 @@
- { callPackage, fetchFromGitHub, gambit-support }:
+ { callPackage, fetchFromGitHub, gambit-unstable, gambit-support }:
  
- callPackage ./build.nix {
--  version = "unstable-2020-05-15";
--  git-version = "4.9.3-1109-g3c4d40de";
-+  version = "unstable-2020-07-29";
-+  git-version = "4.9.3-1232-gbba388b8";
+ callPackage ./build.nix rec {
+-  version = "unstable-2020-05-17";
+-  git-version = "0.16-1-g36a31050";
++  version = "unstable-2020-08-02";
++  git-version = "0.16-120-g3f248e13";
    src = fetchFromGitHub {
-     owner = "feeley";
-     repo = "gambit";
--    rev = "3c4d40de908ae03ca0e3d854edc2234ef401b36c";
--    sha256 = "1c9a6rys2kiiqb79gvw29nv3dwwk6hmi1q4jk1whcx7mds7q5dvr";
-+    rev = "bba388b80ca62a77883a8936d64b03316808696a";
-+    sha256 = "0iqlp1mvxz8g32kqrqm0phnnp1i5c4jrapqh2wqwa8fh1vgnizg1";
+     owner = "vyzo";
+     repo = "gerbil";
+-    rev = "36a31050f6c80e7e1a49dfae96a57b2ad0260698";
+-    sha256 = "0k3fypam9qx110sjxgzxa1mdf5b631w16s9p5v37cb8ll26vqfiv";
++    rev = "3f248e139dfa11be74284fc812253fbecafbaf31";
++    sha256 = "18v192cypj0nbmfcyflm8qnwp27qwy65m0a19ggs47wwbzhgvgqh";
    };
-   gambit-params = gambit-support.unstable-params;
- }
+   inherit gambit-support;
+   gambit = gambit-unstable;
