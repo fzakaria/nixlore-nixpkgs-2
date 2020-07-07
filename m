@@ -1,12 +1,12 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beamerpresenter: init at 0.1.1
-Date: Tue, 07 Jul 2020 16:24:30 +0000
-Message-ID: <92480.rc450990015@nixpkgs.nixlore.dev>
-In-Reply-To: <92480.rc450648085@nixpkgs.nixlore.dev>
-References: <92480@nixpkgs.nixlore.dev> <92480.rc450648085@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 16:24:54 +0000
+Message-ID: <92480.rc450990236@nixpkgs.nixlore.dev>
+In-Reply-To: <92480.rc450648833@nixpkgs.nixlore.dev>
+References: <92480@nixpkgs.nixlore.dev> <92480.rc450648833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92480#discussion_r450990015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92480#discussion_r450990236
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
 > @@ -0,0 +1,53 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "stiglers-eponym";
-> +    repo = "BeamerPresenter";
-> +    rev = "v${version}";
-> +    sha256 = "0j7wx3qqwhda33ig2464bi0j0a473y5p7ndy5f7f8x9cqdal1d01";
+> +    desktopName = "BeamerPresenter";
+> +    genericName = "Beamer presentation viewer";
+> +    comment = "Simple dual screen pdf presentation software";
+> +    icon = "beamerpresenter";
+> +    categories = "Office;";
+> +    exec = "beamerpresenter %F";
+> +    mimeType = "application/pdf;application/x-pdf;";
 > +  };
-> +
-> +  enableParallelBuilding = true;
 
-Removed and amended.
+Good idea; I opened a PR upstream: https://github.com/stiglers-eponym/BeamerPresenter/pull/4
