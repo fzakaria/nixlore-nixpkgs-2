@@ -1,77 +1,128 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/47] deepin.deepin-menu: 3.4.8 -> 5.0.1
-Date: Tue, 07 Jul 2020 19:35:53 +0000
-Message-ID: <92625.patch.e2601df0ac43@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/47] deepin.deepin-movie-reborn: 5.0.0 -> 5.7.6.29
+Date: Tue, 07 Jul 2020 19:35:54 +0000
+Message-ID: <92625.patch.42be6b7f240b@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/e2601df0ac438277b7a526f9f85253f67f7393f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/42be6b7f240bc7c600b28df991ab4bb317c4b5d5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/deepin-menu/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../deepin/deepin-movie-reborn/default.nix    | 48 +++++++++++++------
+ 1 file changed, 33 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-menu/default.nix b/pkgs/desktops/deepin/deepin-menu/default.nix
-index 983fe4e1c4d5..5caa7d474335 100644
---- a/pkgs/desktops/deepin/deepin-menu/default.nix
-+++ b/pkgs/desktops/deepin/deepin-menu/default.nix
-@@ -1,35 +1,41 @@
- { stdenv
- , mkDerivation
+diff --git a/pkgs/desktops/deepin/deepin-movie-reborn/default.nix b/pkgs/desktops/deepin/deepin-movie-reborn/default.nix
+index 68daffb0d157..baf4b186e4bd 100644
+--- a/pkgs/desktops/deepin/deepin-movie-reborn/default.nix
++++ b/pkgs/desktops/deepin/deepin-movie-reborn/default.nix
+@@ -3,46 +3,52 @@
  , fetchFromGitHub
+ , fetchpatch
+ , cmake
 -, pkgconfig
 +, pkg-config
- , qmake
- , dtkcore
-+, dtkgui
+ , qttools
+ , qtx11extras
+-, dtkcore
  , dtkwidget
- , qt5integration
-+, qtmultimedia
-+, qtx11extras
++, qt5integration
++, glib
+ , ffmpeg_3
+ , ffmpegthumbnailer
++, gsettings-qt
+ , mpv
+ , pulseaudio
+ , libdvdnav
+ , libdvdread
+ , xorg
  , deepin
++, wrapGAppsHook
  }:
  
  mkDerivation rec {
-   pname = "deepin-menu";
--  version = "3.4.8";
-+  version = "5.0.1";
+   pname = "deepin-movie-reborn";
+-  version = "5.0.0";
++  version = "5.7.6.29";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "09i0ybllymlj7s46pxma5py6x8nknfja4gxn5gj9kpf2c37qsqjc";
-+    sha256 = "0fqby41s0jph31g1hhq7v006k37z9q3q2xnd8aiy0rkriph7z5xd";
+-    sha256 = "0cly8q0514a58s3h3wsvx9yxar7flz6i2q8xkrkfjias22b3z7b0";
++    sha256 = "1780hazkgz4imiy3d8pl22laasvys46rddh7ijzwsvi8b5dx02wm";
    };
  
+   outputs = [ "out" "dev" ];
+ 
    nativeBuildInputs = [
+     cmake
 -    pkgconfig
 +    pkg-config
-     qmake
+     qttools
++    glib
++    wrapGAppsHook
      deepin.setupHook
    ];
  
    buildInputs = [
-     dtkcore
-+    dtkgui
+-    dtkcore
      dtkwidget
-     qt5integration
-+    qtmultimedia
-+    qtx11extras
++    qt5integration
+     ffmpeg_3
+     ffmpegthumbnailer
++    gsettings-qt
+     libdvdnav
+     libdvdread
+     mpv
+@@ -54,25 +60,37 @@ mkDerivation rec {
+     xorg.xcbproto
    ];
  
+-  patches = [
+-    # fix: build failed if cannot find dtk-settings tool
+-    (fetchpatch {
+-      url = "https://github.com/linuxdeepin/deepin-movie-reborn/commit/fbb307b.patch";
+-      sha256 = "0915za0khki0729rvcfpxkh6vxhqwc47cgcmjc90kfq1004221vx";
+-    })
+-  ];
+-
+   NIX_LDFLAGS = "-ldvdnav";
+ 
    postPatch = ''
-@@ -40,8 +46,6 @@ mkDerivation rec {
-       deepin-menu.pro
+     searchHardCodedPaths  # debugging
+ 
+-    sed -i src/libdmr/libdmr.pc.in -e "s,/usr,$out," -e 's,libdir=''${prefix}/,libdir=,'
++    substituteInPlace src/libdmr/libdmr.pc.in \
++      --replace /usr $out \
++      --replace 'libdir=''${prefix}/' 'libdir='
++
++    substituteInPlace src/CMakeLists.txt \
++      --replace /usr $out
+ 
+     substituteInPlace src/deepin-movie.desktop \
+       --replace "Exec=deepin-movie" "Exec=$out/bin/deepin-movie"
    '';
  
--  enableParallelBuilding = true;
--
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    glib-compile-schemas ${glib.makeSchemaPath "$out" "${pname}-${version}"}
++
++    gappsWrapperArgs+=(
++      "''${qtWrapperArgs[@]}"
++    )
++  '';
++
++  postFixup = ''
++    searchHardCodedPaths $out  # debugging
++    searchHardCodedPaths $dev  # debugging
++  '';
++
    passthru.updateScript = deepin.updateScript { inherit pname version src; };
  
    meta = with stdenv.lib; {
