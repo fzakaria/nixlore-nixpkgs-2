@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcstool: 0.2.7 -> 0.2.9
-Date: Tue, 07 Jul 2020 21:49:46 +0000
-Message-ID: <92650.patch.38c48e1a4228@nixpkgs.nixlore.dev>
-In-Reply-To: <92650@nixpkgs.nixlore.dev>
-References: <92650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nmigen: from unstable-2020-02-08 to unstable-2020-04-02
+Date: Tue, 07 Jul 2020 22:06:30 +0000
+Message-ID: <92651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92650/commits/38c48e1a4228240f4755ba765c34d392296c3141
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92651
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vcstool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes nmigen build due to pyvcd being bumped to v0.2.
 
-diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
-index c4a1cf739870..9657543e0c70 100644
---- a/pkgs/development/tools/vcstool/default.nix
-+++ b/pkgs/development/tools/vcstool/default.nix
-@@ -5,11 +5,11 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "vcstool";
--  version = "0.2.7";
-+  version = "0.2.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1mq8lmb1wh55cqdj7javq7qia4217h6vf5ljc99gsjyibi7g7d3k";
-+    sha256 = "1lb0j120sj76swi702ah6ryn770m1y7gh69237zxpyh897pn5paa";
-   };
- 
-   propagatedBuildInputs = [ pyyaml setuptools ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @emilazy for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92651
+base-commit: 59864f60bda18798ca5b9a3e2281f3c8d112e653
