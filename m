@@ -1,60 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sshuttle: fix build on darwin
-Date: Tue, 07 Jul 2020 19:03:43 +0000
-Message-ID: <92620.patch.aaf6cf74cef4@nixpkgs.nixlore.dev>
-In-Reply-To: <92620@nixpkgs.nixlore.dev>
-References: <92620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: added navidrome module
+Date: Tue, 07 Jul 2020 19:03:44 +0000
+Message-ID: <92621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92620/commits/aaf6cf74cef45c88c928c7cc18c7d9de434e2270
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92621
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sshuttle/default.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+I had to recreate this pull request since I deleted my fork, this was the old one: #91366
+I'll continue the discussion here.
 
-diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
-index d1605d3e2c9b..b5538d378152 100644
---- a/pkgs/tools/security/sshuttle/default.nix
-+++ b/pkgs/tools/security/sshuttle/default.nix
-@@ -1,5 +1,12 @@
--{ stdenv, python3Packages, fetchurl, makeWrapper
--, coreutils, iptables, nettools, openssh, procps }:
-+{ stdenv
-+, python3Packages
-+, makeWrapper
-+, coreutils
-+, iptables
-+, nettools
-+, openssh
-+, procps
-+}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sshuttle";
-@@ -13,17 +20,14 @@ python3Packages.buildPythonApplication rec {
-   patches = [ ./sudo.patch ];
- 
-   nativeBuildInputs = [ makeWrapper python3Packages.setuptools_scm ];
--  buildInputs =
--    [ coreutils openssh procps nettools ]
--    ++ stdenv.lib.optionals stdenv.isLinux [ iptables ];
- 
-   checkInputs = with python3Packages; [ mock pytest pytestcov pytestrunner flake8 ];
- 
--  postInstall = let
--    mapPath = f: x: stdenv.lib.concatStringsSep ":" (map f x);
--  in ''
--  wrapProgram $out/bin/sshuttle \
--    --prefix PATH : "${mapPath (x: "${x}/bin") buildInputs}" \
-+  runtimeDeps = [ coreutils openssh procps ] ++ stdenv.lib.optionals stdenv.isLinux [ iptables nettools ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/sshuttle \
-+      --prefix PATH : "${stdenv.lib.makeBinPath runtimeDeps}" \
-   '';
- 
-   meta = with stdenv.lib; {
+> I hate to make suggestions and not follow through.
+
+@aanderse don't worry, at the end with I solved generating a json instead of the a toml:
+
+> Navidrome also supports JSON and YML config files, if it makes it easier for you
+
+@deluan thank you, now it writes a `settings.json` file in `/etc/navidrome/settings.json`
+
+In conclusion the module options are:
+* `navidrome.enable`
+* `navidrome.user` and `navidrome.group` (defaults are `navidrome` both for user and group)
+* `navidrome.musicFolderPermissions` (default is `755`)
+* `navidrome.settings` that is if type `type.attrs` and reflects the official navidrome settings. I chose to always overwrite with defaults value for `DataFolder` and `ConfigFile`.
+
+I point out as it's impossible to build the derivation without `navidrome.settings.MusicFolder` and a error is thrown. I think this is ok as it wouldn't make any sense to execute `navidrome` without a music folder.
+
+In my opinion it should me mergeable now, I hope the commit comment is ok, I don't want to try a new rebase...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92621
+base-commit: fcd447bfed52b95d8e63314c0e8ab3c01649dfdc
