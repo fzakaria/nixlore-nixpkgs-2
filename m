@@ -1,15 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.YAMLSyck: fix darwin build
-Date: Tue, 07 Jul 2020 18:20:21 +0000
-Message-ID: <92613.merged.1594146021@nixpkgs.nixlore.dev>
-In-Reply-To: <92613@nixpkgs.nixlore.dev>
-References: <92613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (rustup): (add zlib to rpath in rustup libraries)
+Date: Tue, 07 Jul 2020 18:20:24 +0000
+Message-ID: <92615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92613
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92615
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a9dac0081a3fd2f1be3a1af86046bd27a51c8f9.
+
+###### Motivation for this change
+
+Stable backport of #91327
+
+I've check locally that:
+
+* `rustup` builds and works
+* nightly rust downloaded by rustup works ()
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92615
+base-commit: 6f7e39c768442fce08646c3fbccacb2808baff66
