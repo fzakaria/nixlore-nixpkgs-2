@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutris: fix for us keyboard layouts
-Date: Tue, 07 Jul 2020 19:49:56 +0000
-Message-ID: <92629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: fix for us keyboard layouts
+Date: Tue, 07 Jul 2020 19:49:57 +0000
+Message-ID: <92629.patch.7ad984fa9752@nixpkgs.nixlore.dev>
+In-Reply-To: <92629@nixpkgs.nixlore.dev>
+References: <92629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92629/commits/7ad984fa97521479d535e1107b772ff5a0c02032
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-may need to call `setxkbmap`
-
-https://github.com/lutris/lutris/blob/bb7565f14f748eea95fc3c3b4efd8e49099a832d/lutris/game.py#L635
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92629
-base-commit: 7587132c0af7eb7fe5380d20a049c965a5d80d29
+ pkgs/applications/misc/lutris/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index fccb6ef49a9a..2b0e8fd2648a 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -37,6 +37,7 @@
+ , wine
+ , fluidsynth
+ , xorgserver
++, xorg
+ }:
+ 
+ let
+@@ -55,6 +56,7 @@ let
+     wine
+     fluidsynth
+     xorgserver
++    xorg.setxkbmap
+   ];
+ 
+   gstDeps = with gst_all_1; [
