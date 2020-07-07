@@ -1,32 +1,33 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fontconfig: fix emojis with penultimate enabled
-Date: Tue, 07 Jul 2020 12:30:15 +0000
-Message-ID: <92571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fontconfig: fix emojis with penultimate enabled
+Date: Tue, 07 Jul 2020 12:30:16 +0000
+Message-ID: <92571.patch.ca95f3a9a117@nixpkgs.nixlore.dev>
+In-Reply-To: <92571@nixpkgs.nixlore.dev>
+References: <92571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92571/commits/ca95f3a9a117e4040127e9d385820b908d5dd98a
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes the 'fonts.fontconfig.defaultFonts.emoji' option not being applied when penultimate is enabled ('fonts.fontconfig.penultimate.enable' set to true).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes the 'fonts.fontconfig.defaultFonts.emoji' option not
+being applied when penultimate is enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92571
-base-commit: 8caac93be7297caee7d3667118d6ca8090391da0
+ nixos/modules/config/fonts/fontconfig-penultimate.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/config/fonts/fontconfig-penultimate.nix b/nixos/modules/config/fonts/fontconfig-penultimate.nix
+index 7e311a21acf6..2550d38cea37 100644
+--- a/nixos/modules/config/fonts/fontconfig-penultimate.nix
++++ b/nixos/modules/config/fonts/fontconfig-penultimate.nix
+@@ -153,6 +153,8 @@ let
+ 
+       ${genDefault cfg.defaultFonts.monospace "monospace"}
+ 
++      ${genDefault cfg.defaultFonts.emoji "emoji"}
++
+     </fontconfig>
+   '';
+ 
