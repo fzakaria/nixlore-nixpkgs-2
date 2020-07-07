@@ -1,22 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.xxhash: 1.4.3 -> 1.4.4
-Date: Tue, 07 Jul 2020 17:00:34 +0000
-Message-ID: <92552.r444083989@nixpkgs.nixlore.dev>
-In-Reply-To: <92552@nixpkgs.nixlore.dev>
-References: <92552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-language-server: build with pygls 0.9.x
+Date: Tue, 07 Jul 2020 17:28:36 +0000
+Message-ID: <92498.rc451028377@nixpkgs.nixlore.dev>
+In-Reply-To: <92498.rc450465347@nixpkgs.nixlore.dev>
+References: <92498@nixpkgs.nixlore.dev> <92498.rc450465347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92552#pullrequestreview-444083989
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92498#discussion_r451028377
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10330,7 +10330,9 @@ in
+>  
+>    cmake-format = python3Packages.callPackage ../development/tools/cmake-format { };
+>  
+> -  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server { };
+> +  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server {
+> +    inherit cmake;
 
-LGTM
-
-Result of nixpkgs-review pr 92552 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-- python27Packages.uproot  - python27Packages.xxhash  - python37Packages.uproot  - python37Packages.xxhash  - python38Packages.uproot  - python38Packages.xxhash
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+:+1: Will fix
