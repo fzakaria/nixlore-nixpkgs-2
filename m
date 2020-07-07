@@ -1,29 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-language-server: build with pygls 0.9.x
-Date: Tue, 07 Jul 2020 16:29:06 +0000
-Message-ID: <92498.rc450992860@nixpkgs.nixlore.dev>
-In-Reply-To: <92498.rc450465347@nixpkgs.nixlore.dev>
-References: <92498@nixpkgs.nixlore.dev> <92498.rc450465347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pygls: 0.8.1 -> 0.9.0
+Date: Tue, 07 Jul 2020 16:29:28 +0000
+Message-ID: <92495.r444058725@nixpkgs.nixlore.dev>
+In-Reply-To: <92495@nixpkgs.nixlore.dev>
+References: <92495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92498#discussion_r450992860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92495#pullrequestreview-444058725
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10330,7 +10330,9 @@ in
->  
->    cmake-format = python3Packages.callPackage ../development/tools/cmake-format { };
->  
-> -  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server { };
-> +  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server {
-> +    inherit cmake;
+Approved.
 
-you want
-```suggestion
-    inherit (pkgs) cmake;
+failures fixed by other PR
+```
+https://github.com/NixOS/nixpkgs/pull/92495
+1 package failed to build:
+cmake-language-server
+
+2 packages built:
+python37Packages.pygls python38Packages.pygls
 ```
 
-your code would still pull from self, which is pythonPackages in this case
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
