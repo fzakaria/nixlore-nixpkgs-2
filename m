@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch: create separate lib output
-Date: Tue, 07 Jul 2020 18:44:28 +0000
-Message-ID: <92617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch: create separate lib output
+Date: Tue, 07 Jul 2020 18:44:29 +0000
+Message-ID: <92617.patch.0bdc8357a579@nixpkgs.nixlore.dev>
+In-Reply-To: <92617@nixpkgs.nixlore.dev>
+References: <92617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92617/commits/0bdc8357a57910522365cf240832b8b7c08fc58c
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 At some point pytorch.dev was added to expose the libtorch headers and
 libraries to non-Python users of libtorch. However, this output
@@ -25,22 +25,43 @@ currently has two disadvantages:
 This change adds the `lib` output so that applications that only link
 against libtorch libraries have a small closure.
 
-Tested CUDA build :heavy_check_mark:
+Before this change, the libtorch dependency adds 746MiB:
 
-###### Things done
+% nix path-info -S `realpath result-dev`
+/nix/store/10rmy81bjk628sfpbj2szxlws6brq1xn-python3.8-pytorch-1.5.1-dev   782203848
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+With this change it is reduced to 196MiB:
 
+% nix path-info -S `realpath result-lib`
+/nix/store/bck65lf0z7gdhcf89w1zs5nz333lhgwa-python3.8-pytorch-1.5.1-lib   205865056
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92617
-base-commit: 6ca34e4e363b2106cffd462b8f2716b6234c849d
+ pkgs/development/python-modules/pytorch/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index a746d4c7dfb3..efe6400fcbda 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -110,7 +110,8 @@ in buildPythonPackage rec {
+ 
+   outputs = [
+     "out"   # output standard python package
+-    "dev"   # output libtorch only
++    "dev"   # output libtorch headers
++    "lib"   # output libtorch libraries
+   ];
+ 
+   src = fetchFromGitHub {
+@@ -239,9 +240,11 @@ in buildPythonPackage rec {
+   ];
+   postInstall = ''
+     mkdir $dev
+-    cp -r $out/${python.sitePackages}/torch/lib     $dev/lib
+     cp -r $out/${python.sitePackages}/torch/include $dev/include
+     cp -r $out/${python.sitePackages}/torch/share   $dev/share
++
++    mkdir $lib
++    cp -r $out/${python.sitePackages}/torch/lib     $lib/lib
+   '';
+ 
+   postFixup = stdenv.lib.optionalString stdenv.isDarwin ''
