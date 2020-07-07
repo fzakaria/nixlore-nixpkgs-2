@@ -1,36 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python.pkgs.pytest-sugar: 0.9.3 -> 0.9.4
-Date: Tue, 07 Jul 2020 13:11:36 +0000
-Message-ID: <92573.patch.2c78c6272c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python.pkgs.junit-xml: simplify tests
+Date: Tue, 07 Jul 2020 13:11:37 +0000
+Message-ID: <92573.patch.aace0bc56760@nixpkgs.nixlore.dev>
 In-Reply-To: <92573@nixpkgs.nixlore.dev>
 References: <92573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92573/commits/2c78c6272c50a42c69975f8c1a3fc2a9e250faa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92573/commits/aace0bc567609bcc1a9447fbaa05cea3792393de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-sugar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/junit-xml/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-sugar/default.nix b/pkgs/development/python-modules/pytest-sugar/default.nix
-index 9633ab70cf17..d1f271ea2bcb 100644
---- a/pkgs/development/python-modules/pytest-sugar/default.nix
-+++ b/pkgs/development/python-modules/pytest-sugar/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/junit-xml/default.nix b/pkgs/development/python-modules/junit-xml/default.nix
+index 84acd49792d2..c7133c206d84 100644
+--- a/pkgs/development/python-modules/junit-xml/default.nix
++++ b/pkgs/development/python-modules/junit-xml/default.nix
+@@ -2,8 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , six
+-, pytest
+-, pytest-sugar
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest-sugar";
--  version = "0.9.3";
-+  version = "0.9.4";
+@@ -21,11 +20,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1630b5b7ea3624919b73fde37cffb87965c5087a4afab8a43074ff44e0d810c4";
-+    sha256 = "b1b2186b0a72aada6859bea2a5764145e3aaa2c1cfbb23c3a19b5f7b697563d3";
-   };
+   propagatedBuildInputs = [ six ];
  
-   propagatedBuildInputs = [
+-  checkInputs = [ pytest pytest-sugar ];
+-
+-  checkPhase = ''
+-    pytest
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+     description = "Creates JUnit XML test result documents that can be read by tools such as Jenkins";
