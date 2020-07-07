@@ -1,39 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xarchiver: 0.5.4.14 -> 0.5.4.15
-Date: Tue, 07 Jul 2020 19:53:19 +0000
-Message-ID: <92630.patch.f0a099f68317@nixpkgs.nixlore.dev>
-In-Reply-To: <92630@nixpkgs.nixlore.dev>
-References: <92630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pytest-sugar: 0.9.3 -> 0.9.4
+Date: Tue, 07 Jul 2020 19:57:46 +0000
+Message-ID: <92573.r444206016@nixpkgs.nixlore.dev>
+In-Reply-To: <92573@nixpkgs.nixlore.dev>
+References: <92573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92630/commits/f0a099f6831728a2c56cb4d1d270bcabd3c6131a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92573#pullrequestreview-444206016
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/xarchiver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+not sure how many are failing on master, but from a quick glance, i would say at least half
+```
+https://github.com/NixOS/nixpkgs/pull/92573
+65 packages failed to build:
+mlflow-server python27Packages.cufflinks python27Packages.pytrends python27Packages.statsmodels python27Packages.trackpy python27Packages.vega python37Packages.altair python37Packages.caffe python37Packages.cnvkit python37Packages.dask-image python37Packages.dask-xgboost python37Packages.datashader python37Packages.flower python37Packages.google_cloud_automl python37Packages.heudiconv python37Packages.imbalanced-learn python37Packages.mlflow python37Packages.nipype python37Packages.optuna python37Packages.phik python37Packages.qasm2image python37Packages.qiskit python37Packages.qiskit-aer python37Packages.qiskit-aqua python37Packages.qiskit-ignis python37Packages.rl-coach python37Packages.rpy2 python37Packages.runway-python python37Packages.streamz python37Packages.sumo python37Packages.sunpy python37Packages.trackpy python37Packages.vega python37Packages.xgboost python38Packages.altair python38Packages.caffe python38Packages.cnvkit python38Packages.dask-image python38Packages.dask-jobqueue python38Packages.dask-ml python38Packages.dask-mpi python38Packages.dask-xgboost python38Packages.datashader python38Packages.distributed python38Packages.flower python38Packages.google_cloud_automl python38Packages.imbalanced-learn python38Packages.mlflow python38Packages.nipype python38Packages.phik python38Packages.qasm2image python38Packages.qiskit python38Packages.qiskit-aer python38Packages.qiskit-aqua python38Packages.qiskit-ignis python38Packages.rpy2 python38Packages.runway-python python38Packages.streamz python38Packages.stumpy python38Packages.sumo python38Packages.sunpy python38Packages.trackpy python38Packages.vega python38Packages.xgboost streamlit
 
-diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
-index fd53cd9b54bb..4be9a8b558ac 100644
---- a/pkgs/tools/archivers/xarchiver/default.nix
-+++ b/pkgs/tools/archivers/xarchiver/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, gtk3, pkgconfig, intltool, libxslt }:
- 
- stdenv.mkDerivation rec {
--  version = "0.5.4.14";
-+  version = "0.5.4.15";
-   pname = "xarchiver";
- 
-   src = fetchFromGitHub {
-     owner = "ib";
-     repo = "xarchiver";
-     rev = version;
--    sha256 = "1iklwgykgymrwcc5p1cdbh91v0ih1m58s3w9ndl5kyd44bwlb7px";
-+    sha256 = "0a3y54r5zp2c0cqm77r07qrl1vh200wvqmbhm35diy22fvkq5mwc";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+228 packages built:
+apache-airflow buildbot buildbot-full buildbot-ui cq-editor csvs-to-sqlite cura octoprint poretools python27Packages.amqp python27Packages.awkward python27Packages.bkcharts python27Packages.cfn-lint python27Packages.drms python27Packages.duckdb python27Packages.flammkuchen python27Packages.imbalanced-learn python27Packages.junit-xml python27Packages.mapsplotlib python27Packages.moto python27Packages.pandas python27Packages.pytest-sugar python27Packages.seaborn python27Packages.uproot python27Packages.uproot-methods python27Packages.vega_datasets python27Packages.vidstab python27Packages.wordcloud python37Packages.Quandl python37Packages.acoustics python37Packages.amqp python37Packages.aplpy python37Packages.apptools python37Packages.arviz python37Packages.atomman python37Packages.awkward python37Packages.batchgenerators python37Packages.bkcharts python37Packages.buildbot python37Packages.buildbot-full python37Packages.buildbot-ui python37Packages.celery python37Packages.cfn-lint python37Packages.cirq python37Packages.colorcet python37Packages.csvs-to-sqlite python37Packages.cufflinks python37Packages.dask python37Packages.dask-glm python37Packages.dask-jobqueue python37Packages.dask-ml python37Packages.dask-mpi python37Packages.dftfit python37Packages.distributed python37Packages.django-raster python37Packages.djmail python37Packages.drms python37Packages.duckdb python37Packages.entrance python37Packages.entrance-with-router-features python37Packages.envisage python37Packages.fastparquet python37Packages.flammkuchen python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_bigquery python37Packages.google_cloud_monitoring python37Packages.graspy python37Packages.hickle python37Packages.holoviews python37Packages.hvplot python37Packages.ibis-framework python37Packages.ics python37Packages.image-match python37Packages.imagecorruptions python37Packages.imgaug python37Packages.intake python37Packages.ipydatawidgets python37Packages.junit-xml python37Packages.kombu python37Packages.lammps-cython python37Packages.mask-rcnn python37Packages.mayavi python37Packages.mesa python37Packages.moto python37Packages.nbsmoke python37Packages.nilearn python37Packages.osmnx python37Packages.osmpythontools python37Packages.pandas python37Packages.partd python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.pymc3 python37Packages.pytest-sugar python37Packages.pytrends python37Packages.pywick python37Packages.qiskit-ibmq-provider python37Packages.qiskit-terra python37Packages.sanic python37Packages.sanic-auth python37Packages.scikit-bio python37Packages.scikitimage python37Packages.seaborn python37Packages.sentry-sdk python37Packages.skorch python37Packages.sparse python37Packages.spectral-cube python37Packages.spyder-kernels_0_5 python37Packages.spyder_3 python37Packages.statsmodels python37Packages.stumpy python37Packages.stytra python37Packages.tablib python37Packages.tensorboardx python37Packages.tensorly python37Packages.traittypes python37Packages.uproot python37Packages.uproot-methods python37Packages.vega_datasets python37Packages.vidstab python37Packages.wordcloud python37Packages.wrf-python python37Packages.xarray python38Packages.Quandl python38Packages.acoustics python38Packages.amqp python38Packages.aplpy python38Packages.apptools python38Packages.atomman python38Packages.awkward python38Packages.batchgenerators python38Packages.bkcharts python38Packages.celery python38Packages.cfn-lint python38Packages.cirq python38Packages.colorcet python38Packages.cufflinks python38Packages.dask python38Packages.dask-glm python38Packages.dftfit python38Packages.django-raster python38Packages.djmail python38Packages.drms python38Packages.duckdb python38Packages.entrance python38Packages.entrance-with-router-features python38Packages.envisage python38Packages.fastparquet python38Packages.flammkuchen python38Packages.geopandas python38Packages.glymur python38Packages.google_cloud_bigquery python38Packages.google_cloud_monitoring python38Packages.graspy python38Packages.hickle python38Packages.holoviews python38Packages.hvplot python38Packages.ics python38Packages.image-match python38Packages.imagecorruptions python38Packages.imgaug python38Packages.intake python38Packages.ipydatawidgets python38Packages.junit-xml python38Packages.kombu python38Packages.lammps-cython python38Packages.mayavi python38Packages.mesa python38Packages.moto python38Packages.nbsmoke python38Packages.nilearn python38Packages.osmnx python38Packages.osmpythontools python38Packages.pandas python38Packages.partd python38Packages.pims python38Packages.pvlib python38Packages.pyarrow python38Packages.pybids python38Packages.pyfftw python38Packages.pymatgen python38Packages.pymatgen-lammps python38Packages.pytest-sugar python38Packages.pytrends python38Packages.pywick python38Packages.qiskit-ibmq-provider python38Packages.qiskit-terra python38Packages.sanic python38Packages.sanic-auth python38Packages.scikit-bio python38Packages.scikitimage python38Packages.seaborn python38Packages.sentry-sdk python38Packages.skorch python38Packages.sparse python38Packages.spectral-cube python38Packages.spyder-kernels_0_5 python38Packages.spyder_3 python38Packages.statsmodels python38Packages.stytra python38Packages.tablib python38Packages.tensorboardx python38Packages.tensorly python38Packages.traittypes python38Packages.uproot python38Packages.uproot-methods python38Packages.vega_datasets python38Packages.vidstab python38Packages.wordcloud python38Packages.wrf-python python38Packages.xarray sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht tebreak visidata
+```
