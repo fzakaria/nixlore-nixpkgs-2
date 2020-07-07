@@ -1,34 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pytest-sugar: 0.9.3 -> 0.9.4
-Date: Tue, 07 Jul 2020 13:11:34 +0000
-Message-ID: <92573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python.pkgs.pytest-sugar: run tests
+Date: Tue, 07 Jul 2020 13:11:35 +0000
+Message-ID: <92573.patch.ceb5566f51f8@nixpkgs.nixlore.dev>
+In-Reply-To: <92573@nixpkgs.nixlore.dev>
+References: <92573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92573/commits/ceb5566f51f88fc04c1561c0ed28bccf8984c73b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package and remove some useless checkInputs.
-
-@FRidh I wasn't able to get `pytestCheckHook` running for wordcloud.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92573
-base-commit: 9b0000f5d09b3e19d668632095df4666f34742a9
+ pkgs/development/python-modules/pytest-sugar/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pytest-sugar/default.nix b/pkgs/development/python-modules/pytest-sugar/default.nix
+index cb5b7bf099f1..9633ab70cf17 100644
+--- a/pkgs/development/python-modules/pytest-sugar/default.nix
++++ b/pkgs/development/python-modules/pytest-sugar/default.nix
+@@ -4,6 +4,7 @@
+ , termcolor
+ , pytest
+ , packaging
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     packaging
+   ];
+ 
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   meta = with lib; {
+     description = "A plugin that changes the default look and feel of py.test";
+     homepage = "https://github.com/Frozenball/pytest-sugar";
