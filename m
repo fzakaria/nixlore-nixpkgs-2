@@ -1,17 +1,24 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "tcztzy" <tcztzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-airscan: 0.99.3 -> 0.99.8
-Date: Tue, 07 Jul 2020 10:38:30 +0000
-Message-ID: <92563.r443769664@nixpkgs.nixlore.dev>
-In-Reply-To: <92563@nixpkgs.nixlore.dev>
-References: <92563@nixpkgs.nixlore.dev>
+Subject: vscode insiders is not actually insiders version.
+Date: Tue, 07 Jul 2020 10:40:19 +0000
+Message-ID: <92565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92563#pullrequestreview-443769664
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92565
+X-GitHub-Login: tcztzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+https://github.com/NixOS/nixpkgs/blob/fc553c0bc5411478e2448a707f74369ae9351e96/pkgs/applications/editors/vscode/vscode.nix#L27-L35
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://code.visualstudio.com/
+* source URL: https://vscode-update.azurewebsites.net/${version}/${plat}/insiders
+* license: nofree
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92565
