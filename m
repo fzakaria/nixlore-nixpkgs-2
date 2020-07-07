@@ -1,27 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Tue, 07 Jul 2020 19:10:12 +0000
-Message-ID: <90245.rc451083811@nixpkgs.nixlore.dev>
-In-Reply-To: <90245.rc450947849@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev> <90245.rc450947849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: error out if $mountPoint has bad permissions
+Date: Tue, 07 Jul 2020 22:36:50 +0000
+Message-ID: <90431.c655172285@nixpkgs.nixlore.dev>
+In-Reply-To: <90431@nixpkgs.nixlore.dev>
+References: <90431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#discussion_r451083811
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90431#issuecomment-655172285
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/alegreya-sans/default.nix b/pkgs/data/fonts/alegreya-sans/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = "Alegreya-Sans";
-> +    rev = "v${version}";
-> +    sha256 = "0xz5lq9fh0pj02ifazhddzh792qkxkz1z6ylj26d93wshc90jl5g";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share
-> +    cp -r fonts $out/share/
-
-Can't hurt to be explicit about what goes where :+1:
+If I'm not mistaken, this broke nixos-unstable: https://hydra.nixos.org/build/123682920 (https://hydra.nixos.org/build/123683808). Seems like something needs to be fixed in the ova or ova builder.
