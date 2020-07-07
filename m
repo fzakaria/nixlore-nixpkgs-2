@@ -1,77 +1,45 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Don't enable nix-bash-completions when using Nix 2.4
-Date: Tue, 07 Jul 2020 20:34:00 +0000
-Message-ID: <92636.patch.583ccf8c6387@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] fwupd: add patch for CVE-2020-10759
+Date: Tue, 07 Jul 2020 20:34:01 +0000
+Message-ID: <92636.patch.80b50f32eabc@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/583ccf8c638779279d1f25001a034726b4922a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/80b50f32eabc123488c4d00d1eadba2273cb1849
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.4 has its own completion script which collides with
-nix-bash-completions.
-
-(cherry picked from commit bbfc47326b393daf26c7227bfa2cfc235e812251)
+Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-10759
+See also: https://github.com/justinsteven/advisories/blob/master/2020_fwupd_dangling_s3_bucket_and_CVE-2020-10759_signature_verification_bypass.md
 ---
- nixos/modules/config/system-path.nix       | 4 +---
- nixos/modules/programs/bash/bash.nix       | 3 ---
- nixos/modules/services/misc/nix-daemon.nix | 6 ++++++
- 3 files changed, 7 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/firmware/fwupd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index aba9bc0945b1..3e33d34ccd45 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -8,8 +8,7 @@ with lib;
- let
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+index e2650ce26d50..9536469c6c15 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+@@ -2,6 +2,7 @@
  
-   requiredPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
--    [ config.nix.package
--      pkgs.acl
-+    [ pkgs.acl
-       pkgs.attr
-       pkgs.bashInteractive # bash with ncurses support
-       pkgs.bzip2
-@@ -33,7 +32,6 @@ let
-       pkgs.nano
-       pkgs.ncurses
-       pkgs.netcat
--      pkgs.nix-info
-       config.programs.ssh.package
-       pkgs.perl
-       pkgs.procps
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index be964ce7f3f9..1b3254b54a59 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -238,9 +238,6 @@ in
-       "/share/bash-completion"
-     ];
- 
--    environment.systemPackages = optional cfg.enableCompletion
--      pkgs.nix-bash-completions;
--
-     environment.shells =
-       [ "/run/current-system/sw/bin/bash"
-         "/run/current-system/sw/bin/sh"
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 786cda382537..a2abaa70ca70 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -441,6 +441,12 @@ in
-     nix.binaryCachePublicKeys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
-     nix.binaryCaches = [ "https://cache.nixos.org/" ];
- 
-+    environment.systemPackages =
-+      [ nix
-+        pkgs.nix-info
-+      ]
-+      ++ optional (config.programs.bash.enableCompletion && !versionAtLeast nixVersion "2.4pre") pkgs.nix-bash-completions;
+ { stdenv
+ , fetchurl
++, fetchpatch
+ , substituteAll
+ , gtk-doc
+ , pkgconfig
+@@ -162,6 +163,12 @@ stdenv.mkDerivation rec {
+       # needs a different set of modules than po/make-images
+       inherit installedTestsPython;
+     })
 +
-     environment.etc."nix/nix.conf".source = nixConf;
++    (fetchpatch {
++      name = "CVE-2020-10759.patch";
++      url = "https://github.com/fwupd/fwupd/commit/21f2d12fccef63b8aaa99ec53278ce18250b0444.patch";
++      sha256 = "1lgfm1k8723i1dawg71nv21lgmbbyzlm8hxkra8xpf73qmpxygnk";
++    })
+   ];
  
-     environment.etc."nix/registry.json".text = builtins.toJSON {
+   postPatch = ''
