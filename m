@@ -1,15 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] EFI improvements for qemu-vm.nix
-Date: Mon, 06 Jul 2020 20:04:28 +0000
-Message-ID: <90280.merged.1594065868@nixpkgs.nixlore.dev>
-In-Reply-To: <90280@nixpkgs.nixlore.dev>
-References: <90280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: add screen backend
+Date: Tue, 07 Jul 2020 01:09:25 +0000
+Message-ID: <90430.c654540381@nixpkgs.nixlore.dev>
+In-Reply-To: <90430@nixpkgs.nixlore.dev>
+References: <90430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90280
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430#issuecomment-654540381
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12ad780bf447ee00b1f85904d9189f9d8dff22c.
+Thanks for the comments @FRidh.
+I merged the patches from #22774.
+
+The `pythonEnv` does not seem to have the newt snack package in it. I've looked at many python packages that exported a python library and I still don't understand why the snack package is not picked up.
