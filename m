@@ -1,81 +1,38 @@
-From: "CRTified" <carl.schneider+github@ruhr-uni-bochum.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cc-tool: init at unstable-2020-05-19
+Subject: [PATCH 1/2] victoriametrics: 1.37.0 -> 1.37.4
 Date: Tue, 07 Jul 2020 22:48:07 +0000
-Message-ID: <92657.patch.cc1fadf581a0@nixpkgs.nixlore.dev>
-In-Reply-To: <92657@nixpkgs.nixlore.dev>
-References: <92657@nixpkgs.nixlore.dev>
+Message-ID: <92658.patch.bca87facaddb@nixpkgs.nixlore.dev>
+In-Reply-To: <92658@nixpkgs.nixlore.dev>
+References: <92658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92657/commits/cc1fadf581a027e0fdcafa97212782d83895c35b
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92658/commits/bca87facaddb42b4e3c77490e04e44911d9ee4bf
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/cc-tool/default.nix            | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/tools/misc/cc-tool/default.nix
+ pkgs/servers/nosql/victoriametrics/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/cc-tool/default.nix b/pkgs/development/tools/misc/cc-tool/default.nix
-new file mode 100644
-index 000000000000..6be0ab2acb50
---- /dev/null
-+++ b/pkgs/development/tools/misc/cc-tool/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, boost
-+, libusb1
-+, pkg-config
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cc-tool";
-+  version = "unstable-2020-05-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "dashesy";
-+    repo = pname;
-+    rev = "19e707eafaaddee8b996ad27a9f3e1aafcb900d2";
-+    hash = "sha256:1f78j498fdd36xbci57jkgh25gq14g3b6xmp76imdpar0jkpyljv";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  buildInputs = [ boost libusb1 ];
-+
-+  postPatch = ''
-+    substituteInPlace udev/90-cc-debugger.rules \
-+      --replace 'MODE="0666"' 'MODE="0660", GROUP="plugdev", TAG+="uaccess"'
-+  '';
-+
-+  postInstall = ''
-+    install -D udev/90-cc-debugger.rules $out/lib/udev/rules.d/90-cc-debugger.rules
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Command line tool for the Texas Instruments CC Debugger";
-+    longDescription = ''
-+      cc-tool provides support for Texas Instruments CC Debugger
-+    '';
-+    homepage = "https://github.com/dashesy/cc-tool";
-+    license = licenses.gpl2;
-+    platforms = with platforms; linux ++ darwin;
-+    maintainers = [ maintainers.CRTified ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 462989e6fc69..493dcbc0da38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10217,6 +10217,8 @@ in
+diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
+index 68f86f4c190c..ae05f1e13018 100644
+--- a/pkgs/servers/nosql/victoriametrics/default.nix
++++ b/pkgs/servers/nosql/victoriametrics/default.nix
+@@ -2,13 +2,13 @@
  
-   cbrowser = callPackage ../development/tools/misc/cbrowser { };
+ buildGoPackage rec {
+   pname = "VictoriaMetrics";
+-  version = "1.37.0";
++  version = "1.37.4";
  
-+  cc-tool = callPackage ../development/tools/misc/cc-tool { };
-+
-   ccache = callPackage ../development/tools/misc/ccache { };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0p8fk73ydnhrdxgxr4b4xl84729rkkki38227xvxspx84j2fbhci";
++    sha256 = "02jr0qz130jz7ncfch1jry0prd00669j53mlmpb6ky0xiz5y2zq1";
+   };
  
-   # Wrapper that works as gcc or g++
+   goPackagePath = "github.com/VictoriaMetrics/VictoriaMetrics";
