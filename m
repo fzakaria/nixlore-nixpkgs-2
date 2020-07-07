@@ -1,27 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Blas/Lapack cross fixes
-Date: Tue, 07 Jul 2020 17:36:42 +0000
-Message-ID: <92412.rc451033018@nixpkgs.nixlore.dev>
-In-Reply-To: <92412.patch.f42aa7e1d7ac@nixpkgs.nixlore.dev>
-References: <92412@nixpkgs.nixlore.dev> <92412.patch.f42aa7e1d7ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamerpresenter: init at 0.1.1
+Date: Tue, 07 Jul 2020 17:54:09 +0000
+Message-ID: <92480.r444122664@nixpkgs.nixlore.dev>
+In-Reply-To: <92480@nixpkgs.nixlore.dev>
+References: <92480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92412#discussion_r451033018
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92480#pullrequestreview-444122664
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/fortran-hook.sh b/pkgs/build-support/cc-wrapper/fortran-hook.sh
-> @@ -0,0 +1,11 @@
-> [...]
-> +getTargetRoleWrapper
-> +
-> +export FC${role_post}=@named_fc@
-> +
-> +# If unset, assume the default hardening flags.
-> +# These are different for fortran.
-> +: ${NIX_HARDENING_ENABLE="stackprotector pic strictoverflow relro bindnow"}
-> +export NIX_HARDENING_ENABLE
+Approved.
 
-Is this fortran-specific?
+Result of `nixpkgs-review pr 92480` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- beamerpresenter
+
+Thanks a lot for making the changes!
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
