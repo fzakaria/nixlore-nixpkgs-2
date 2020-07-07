@@ -1,37 +1,76 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] mutt: patch for CVE-2020-14093
-Date: Tue, 07 Jul 2020 20:34:48 +0000
-Message-ID: <92636.patch.fd8bbb8ba371@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] monero: 0.15.0.1 -> 0.16.0.0
+Date: Tue, 07 Jul 2020 20:34:49 +0000
+Message-ID: <92636.patch.0a29dda8f884@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/fd8bbb8ba371d1ca09d81a0e47d2190d050369a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/0a29dda8f884fc8e3e2c7ddbcf6c11a54a975273
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a31103196e6c572412524db7b4bbfec7ee025e9a)
 ---
- pkgs/applications/networking/mailreaders/mutt/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/blockchains/monero/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix                  | 1 +
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index b7bf5eb329ca..cf00c40684f7 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -34,7 +34,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0y3ks10mc7m8c7pd4c4j8pj7n5rqcvzrjs8mzldv7z7jnlb30hkq";
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index c942197006c4..c53344b33c97 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , cmake, pkgconfig
+-, boost, miniupnpc, openssl, unbound, cppzmq
++, boost, miniupnpc, openssl, unbound
+ , zeromq, pcsclite, readline, libsodium, hidapi
+ , pythonProtobuf, randomx, rapidjson, libusb
+ , CoreData, IOKit, PCSC
+@@ -10,13 +10,13 @@ assert stdenv.isDarwin -> IOKit != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero";
+-  version = "0.15.0.1";
++  version = "0.16.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    sha256 = "0sypa235lf2bbib4b71xpaw39h9304slgsvnsz8wmy9fq1zx009m";
++    sha256 = "0x74h5z0nxxxip97ibc854pqmrgd8r4d6w62m424f66i8gbzfskh";
+     fetchSubmodules = true;
    };
  
--  patches = optional smimeSupport (fetchpatch {
-+  patches = [
-+    # patch for CVE-2020-14093
-+    (fetchpatch {
-+      url = "https://github.com/muttmua/mutt/commit/3e88866dc60b5fa6aaba6fd7c1710c12c1c3cd01.patch";
-+      sha256 = "1md4krh76kjbg6nkyvbpjn6iz17c7m7xvdj6gjvjr7akqjhfw48h";
-+    })
-+  ] ++ optional smimeSupport (fetchpatch {
-     url = "https://salsa.debian.org/mutt-team/mutt/raw/debian/1.10.1-2/debian/patches/misc/smime.rc.patch";
-     sha256 = "0b4i00chvx6zj9pcb06x2jysmrcb2znn831lcy32cgfds6gr3nsi";
-   });
+@@ -24,13 +24,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     boost miniupnpc openssl unbound
+-    cppzmq zeromq pcsclite readline
++    zeromq pcsclite readline
+     libsodium hidapi randomx rapidjson
+     pythonProtobuf libusb
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
+ 
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
++    "-DUSE_DEVICE_TREZOR=ON"
+     "-DBUILD_GUI_DEPS=ON"
+     "-DReadline_ROOT_DIR=${readline.dev}"
+   ] ++ stdenv.lib.optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8af372e35768..adf93b725561 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22779,6 +22779,7 @@ in
+ 
+   monero = callPackage ../applications/blockchains/monero {
+     inherit (darwin.apple_sdk.frameworks) CoreData IOKit PCSC;
++    boost = boost17x;
+     pythonProtobuf = python3Packages.protobuf.override { protobuf = protobuf3_10; };
+   };
+ 
