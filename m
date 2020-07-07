@@ -1,41 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] pantheon.elementary-code: 3.4.0 -> 3.4.1
-Date: Tue, 07 Jul 2020 20:34:19 +0000
-Message-ID: <92636.patch.87cde1cfd3e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/sudo: default rule should be first
+Date: Tue, 07 Jul 2020 20:34:20 +0000
+Message-ID: <92636.patch.30c703cb4591@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/87cde1cfd3e7fffc3b9b299badf72ecd3ae417a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/30c703cb45916a5f12e87b26d21f2e3e5ba4b968
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7003d6ebf30391d24fcf05bb0929d6793b452413)
----
- pkgs/desktops/pantheon/apps/elementary-code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In /etc/sudoers, the last-matched rule will override all
+previously-matched rules. Thus, make the default rule show up first (but
+still allow some wiggle room for a user to `mkBefore` it), before any
+user-defined rules.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-index e77d94c22fde..69a49b3e7936 100644
---- a/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-@@ -27,7 +27,7 @@
+(cherry picked from commit 13e2c75c932adac6a198e35b04e2cb9a1eaf86cf)
+---
+ nixos/modules/security/sudo.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index e3e43177def3..1ed5269c5ae7 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -173,7 +173,9 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "elementary-code";
--  version = "3.4.0";
-+  version = "3.4.1";
+   config = mkIf cfg.enable {
  
-   repoName = "code";
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "0b1vdgb1xvh5lqbral3r0qaq05zd5q5ywxw02fggpyy8nyxs3z8f";
-+    sha256 = "158zrzyyy507rxcbsb5am9768zbakpwrl61ixab57zla7z51l0g0";
-   };
- 
-   passthru = {
+-    security.sudo.extraRules = [
++    # We `mkOrder 600` so that the default rule shows up first, but there is
++    # still enough room for a user to `mkBefore` it.
++    security.sudo.extraRules = mkOrder 600 [
+       { groups = [ "wheel" ];
+         commands = [ { command = "ALL"; options = (if cfg.wheelNeedsPassword then [ "SETENV" ] else [ "NOPASSWD" "SETENV" ]); } ];
+       }
