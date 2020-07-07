@@ -1,39 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python35Packages.vega: disable python{2,35}, abandonded
-Date: Tue, 07 Jul 2020 20:06:57 +0000
-Message-ID: <92632.patch.159b4eddb4ac@nixpkgs.nixlore.dev>
-In-Reply-To: <92632@nixpkgs.nixlore.dev>
-References: <92632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.statsmodels: disable py2, abandonded
+Date: Tue, 07 Jul 2020 20:13:23 +0000
+Message-ID: <92633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92632/commits/159b4eddb4acb1e917b9642b5dbe3ceae5646338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92633
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
 ```
-  Processing ./vega-3.4.0-py2-none-any.whl
-  ERROR: Package 'vega' requires a different Python: 2.7.18 not in '>=3.6.1'
-  builder for '/nix/store/l6f04q9sk1a3n8rl4rscaz2w8xinygfr-python2.7-vega-3.4.0.drv' failed with exit code 1
+  Processing ./statsmodels-0.11.1-cp27-cp27mu-linux_x86_64.whl
+  ERROR: Package 'statsmodels' requires a different Python: 2.7.18 not in '>=3.5'
 ```
----
- pkgs/development/python-modules/vega/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
-index 6f445e9474e4..b193ee27d54d 100644
---- a/pkgs/development/python-modules/vega/default.nix
-+++ b/pkgs/development/python-modules/vega/default.nix
-@@ -1,9 +1,10 @@
--{ stdenv, buildPythonPackage , fetchPypi
-+{ stdenv, buildPythonPackage , fetchPypi, pythonOlder
- , pytest, jupyter_core, pandas, ipywidgets }:
- 
- buildPythonPackage rec {
-   pname = "vega";
-   version = "3.4.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92633
+base-commit: 1d8018068278a717771e9ec4054dff1ebd3252b0
