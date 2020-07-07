@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring-boot-cli: 2.3.0 -> 2.3.1
-Date: Tue, 07 Jul 2020 16:51:26 +0000
-Message-ID: <92597.r444076756@nixpkgs.nixlore.dev>
-In-Reply-To: <92597@nixpkgs.nixlore.dev>
-References: <92597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: 0.48.1 -> 0.48.7
+Date: Tue, 07 Jul 2020 16:51:58 +0000
+Message-ID: <92592.r444077185@nixpkgs.nixlore.dev>
+In-Reply-To: <92592@nixpkgs.nixlore.dev>
+References: <92592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92597#pullrequestreview-444076756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92592#pullrequestreview-444077185
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,9 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+diff LGTM
 
-Result of nixpkgs-review pr 92597 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- spring-boot-cli
+no testing
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
