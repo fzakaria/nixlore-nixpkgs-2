@@ -1,34 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] homeassistant: 0.111.4 -> 0.112.3
-Date: Tue, 07 Jul 2020 00:16:45 +0000
-Message-ID: <91958.c654526714@nixpkgs.nixlore.dev>
-In-Reply-To: <91958@nixpkgs.nixlore.dev>
-References: <91958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyscard: Fix build on Darwin
+Date: Tue, 07 Jul 2020 00:31:12 +0000
+Message-ID: <91717.rc450547466@nixpkgs.nixlore.dev>
+In-Reply-To: <91717.rc450451266@nixpkgs.nixlore.dev>
+References: <91717@nixpkgs.nixlore.dev> <91717.rc450451266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91958#issuecomment-654526714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91717#discussion_r450547466
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 91958` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+> @@ -30,6 +30,16 @@ buildPythonPackage rec {
+> [...]
+> +  # Since Nix reports a constant host version, but proxies to the
+> +  # underlying library, it's not possible to determine the correct
+> +  # expected error message.  This patch allows both errors to be
+> +  # accepted.
+> +  # See: https://github.com/LudovicRousseau/pyscard/issues/77
+> +  # Building with python from nix on macOS version 10.13 or
+> +  # greater still causes this issue to occur.
+> +  patches = optionals withApplePCSC [ ./ignore-macos-bug.patch ];
 
-  9 packages built:
-- home-assistant
-
-- python37Packages.graphql-core
-
-- python37Packages.graphql-server-core
-
-- python37Packages.influxdb-client
-
-- python37Packages.rx
-
-- python38Packages.graphql-core
-
-- python38Packages.graphql-server-core
-
-- python38Packages.influxdb-client
-
-- python38Packages.rx
+Thanks! I made this change, removed the patch file, and squished it all into the original commit.
