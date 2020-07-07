@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing is broken in stable
-Date: Tue, 07 Jul 2020 10:47:10 +0000
-Message-ID: <92271.c654768237@nixpkgs.nixlore.dev>
-In-Reply-To: <92271@nixpkgs.nixlore.dev>
-References: <92271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapmap: 0.6.1 -> 0.6.2
+Date: Tue, 07 Jul 2020 10:53:17 +0000
+Message-ID: <92349.r443778839@nixpkgs.nixlore.dev>
+In-Reply-To: <92349@nixpkgs.nixlore.dev>
+References: <92349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92271#issuecomment-654768237
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92349#pullrequestreview-443778839
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, never thought about having a shared folder in /var/lib/syncthing. Is that a usecase? why not have it inside your HOME or some other place? maybe there is a way to change the default sync folder directory to something else.
+Approved.
+
+Builds for me, but remains broken at run time. Let's merge this so @r-ryantm doesn't create a new PR once in a while.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
