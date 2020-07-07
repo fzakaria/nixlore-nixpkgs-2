@@ -1,27 +1,31 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] chore: modernize PR template
-Date: Tue, 07 Jul 2020 23:47:27 +0000
-Message-ID: <92612.rc451204778@nixpkgs.nixlore.dev>
-In-Reply-To: <92612.rc451195521@nixpkgs.nixlore.dev>
-References: <92612@nixpkgs.nixlore.dev> <92612.rc451195521@nixpkgs.nixlore.dev>
+Subject: Re: "The Stanley Parable" don't start on Steam
+Date: Tue, 07 Jul 2020 23:56:54 +0000
+Message-ID: <92572.c655199973@nixpkgs.nixlore.dev>
+In-Reply-To: <92572@nixpkgs.nixlore.dev>
+References: <92572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612#discussion_r451204778
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92572#issuecomment-655199973
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -13,16 +17,30 @@ Reviewing guidelines: https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/do
-> [...]
->     - [ ] macOS
-> -   - [ ] other Linux distributions
-> -- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-> -- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-> -- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-> -- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-> -- [ ] Ensured that relevant documentation is up to date
-> +   - [ ] other Linux (Ubuntu, Archlinux, Alpine, etc.).
+Changing the game wrapper / launcher like this:
 
-It came up as a question in the discussion, let's keep it. Eventually we might ask for the distribution,a s well: glibc vs musllib and stuff...
+```diff
+--- stanley.orig        2020-07-08 00:52:39.788990496 +0100
++++ stanley     2020-07-08 00:52:57.754132002 +0100
+@@ -15,7 +15,7 @@
+    export DYLD_LIBRARY_PATH="${GAMEROOT}"/bin:$DYLD_LIBRARY_PATH
+ elif [ "$UNAME" == "Linux" ]; then
+    # prepend our lib path to LD_LIBRARY_PATH
+-   export LD_LIBRARY_PATH="${GAMEROOT}"/bin:$LD_LIBRARY_PATH
++   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:"${GAMEROOT}"/bin
+ fi
+
+ if [ -z $GAMEEXE ]; then
+```
+
+fixed it for me when trying out the demo though the game spat out few more errors (related to OpenGL drivers) than what's in your output so not sure if that will work for you and I can't say I'm particularly inclined to debug this any further.
