@@ -1,132 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pantheon.elementary-session-settings: 2019-11-12 -> 2020-06-11
-Date: Tue, 07 Jul 2020 14:36:27 +0000
-Message-ID: <92587.patch.0a392fa7c2d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pantheon.elementary-calendar: 5.0.5 -> 5.0.6
+Date: Tue, 07 Jul 2020 14:36:28 +0000
+Message-ID: <92587.patch.efb60ca5cc88@nixpkgs.nixlore.dev>
 In-Reply-To: <92587@nixpkgs.nixlore.dev>
 References: <92587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92587/commits/0a392fa7c2d368e07cc468860b350613641822cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92587/commits/efb60ca5cc88f9efb824be331c62a5d5ef375b80
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/elementary/calendar/releases/tag/5.0.6
 ---
- .../elementary-session-settings/default.nix   | 51 +++++++------------
- 1 file changed, 18 insertions(+), 33 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-calendar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-index 089c9188d6cd..304009aa9b84 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-@@ -1,7 +1,8 @@
- { stdenv
- , fetchFromGitHub
--, fetchpatch
- , substituteAll
-+, desktop-file-utils
-+, pkg-config
- , writeScript
- , pantheon
- , gnome-keyring
-@@ -16,7 +17,6 @@
- , writeText
- , meson
- , ninja
--, pkg-config
- }:
- 
- let
-@@ -69,53 +69,43 @@ let
- in
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 2f29d803b250..adaec2498b86 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -25,7 +25,7 @@
  
  stdenv.mkDerivation rec {
--  pname = "elementary-session-settings";
--  version = "unstable-2019-11-12";
-+  pname = "elementary-session-settings-unstable";
-+  version = "2020-06-11";
+   pname = "elementary-calendar";
+-  version = "5.0.5";
++  version = "5.0.6";
  
-   repoName = "session-settings";
+   repoName = "calendar";
  
-   src = fetchFromGitHub {
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
--    rev = "f9d5afed16ce447cf6ae3c2d1c1db5eece84daca";
--    sha256 = "0n1m41aapr58rb1ffvfkjq6c6w3f0ynjzzhja50s4di98p4m7y0q";
-+    rev = "130c9ae221913032ed18bcf6d21e3dcdba3c4209";
-+    sha256 = "0bzg9vbq0ssnxgcb2vxpx6x9zv8ngkm9r3ki5q83m9al9919n0pr";
+     rev = version;
+-    sha256 = "1dn2h7riajrn619z69626qnr8w6lp62dnm3d4pjkr0g5l4dp1cdb";
++    sha256 = "0lmadk4yzf1kiiqshwqcxzcyia1haq1avv6pyzvsaywxhqwdsini";
    };
- 
--  patches = [
--    # Map Pantheon required components by g-s-d versions
--    # https://github.com/elementary/session-settings/pull/23
--    (fetchpatch {
--      url = "https://github.com/elementary/session-settings/commit/39918f4ec64fa9ed5affa109d6a692b97ae4ff01.patch";
--      sha256 = "0v2kqcsibymnslnnw4v67yh098znsrhrcycgxkw8vymvwlinc502";
--    })
--  ];
--
-   nativeBuildInputs = [
-+    desktop-file-utils
-     meson
-     ninja
-     pkg-config
-   ];
- 
-   buildInputs = [
--    elementary-settings-daemon
-+    pantheon.elementary-settings-daemon
-+    gnome-keyring
-+    onboard
-+    orca
-   ];
- 
-   mesonFlags = [
--    "-Ddefaults-list=false"
--    "-Dpatched-gsd-autostarts=false"
--    "-Dpatched-ubuntu-autostarts=false"
-+    "-Dmimeapps-list=false"
-     "-Dfallback-session=GNOME"
-+    "-Ddetect-program-prefixes=true"
-+    "--sysconfdir=${placeholder "out"}/etc"
-   ];
- 
-   postInstall = ''
-     mkdir -p $out/share/applications
-     cp -av ${./pantheon-mimeapps.list} $out/share/applications/pantheon-mimeapps.list
- 
--    mkdir -p $out/etc/xdg/autostart
--    for package in ${gnome-keyring} ${orca} ${onboard} ${at-spi2-core}; do
--      cp -av $package/etc/xdg/autostart/* $out/etc/xdg/autostart
--    done
--
-     cp "${dockitemAutostart}" $out/etc/xdg/autostart/default-elementary-dockitems.desktop
- 
-     mkdir -p $out/libexec
-@@ -127,21 +117,16 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/share/xsessions/pantheon.desktop \
-       --replace "gnome-session --session=pantheon" "$out/libexec/pantheon" \
-       --replace "wingpanel" "${wingpanel}/bin/wingpanel"
--
--    for f in $out/etc/xdg/autostart/*; do mv "$f" "''${f%.desktop}-pantheon.desktop"; done
--
--    for autostart in $(grep -rl "OnlyShowIn=GNOME;" $out/etc/xdg/autostart)
--    do
--      echo "Patching OnlyShowIn to Pantheon in: $autostart"
--      sed -i "s,OnlyShowIn=GNOME;,OnlyShowIn=Pantheon;," $autostart
--    done
-   '';
  
    passthru = {
-     updateScript = pantheon.updateScript {
-       attrPath = "pantheon.${pname}";
-     };
--    providedSessions = [ "pantheon" ];
-+
-+    providedSessions = [
-+      "pantheon"
-+    ];
-   };
- 
-   meta = with stdenv.lib; {
