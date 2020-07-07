@@ -1,32 +1,41 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/make-ext4-fs: fix nixos.sd_image_raspberrypi4.aarch64-linux build
-Date: Tue, 07 Jul 2020 09:19:41 +0000
-Message-ID: <92558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/make-ext4-fs: fix nixos.sd_image_raspberrypi4.aarch64-linux build
+Date: Tue, 07 Jul 2020 09:19:42 +0000
+Message-ID: <92558.patch.447ea51a6ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <92558@nixpkgs.nixlore.dev>
+References: <92558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92558/commits/447ea51a6ecb9f526daf5f37199be337312f9471
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/123477191#tabs-summary
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92558
-base-commit: fc553c0bc5411478e2448a707f74369ae9351e96
+ nixos/lib/make-ext4-fs.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+index 74a6c134e64c..e761248fc103 100644
+--- a/nixos/lib/make-ext4-fs.nix
++++ b/nixos/lib/make-ext4-fs.nix
+@@ -39,15 +39,12 @@ pkgs.stdenv.mkDerivation {
+ 
+       echo "Preparing store paths for image..."
+ 
+-      # Create nix/store before copying path
++      mv ./files ./rootImage
++
++      # Create nix/store before copying paths
+       mkdir -p ./rootImage/nix/store
+ 
+       xargs -I % cp -a --reflink=auto % -t ./rootImage/nix/store/ < ${sdClosureInfo}/store-paths
+-      (
+-        GLOBIGNORE=".:.."
+-        shopt -u dotglob
+-        cp -a --reflink=auto ./files/* -t ./rootImage/
+-      )
+ 
+       # Also include a manifest of the closures in a format suitable for nix-store --load-db
+       cp ${sdClosureInfo}/registration ./rootImage/nix-path-registration
