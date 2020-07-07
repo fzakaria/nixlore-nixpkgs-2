@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.12.3 -> 4.12.5
-Date: Tue, 07 Jul 2020 12:03:43 +0000
-Message-ID: <92570.patch.5de4c73f41c8@nixpkgs.nixlore.dev>
-In-Reply-To: <92570@nixpkgs.nixlore.dev>
-References: <92570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontconfig: fix emojis with penultimate enabled
+Date: Tue, 07 Jul 2020 12:30:15 +0000
+Message-ID: <92571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92570/commits/5de4c73f41c85f33f65c81846f808654a23d4f58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92571
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This fixes the 'fonts.fontconfig.defaultFonts.emoji' option not being applied when penultimate is enabled ('fonts.fontconfig.penultimate.enable' set to true).
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 0aae779106a5..8950a5dd2f60 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -43,11 +43,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.12.3";
-+  version = "4.12.5";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "09w7aap1cjc41ayhaksm1igc7p7gl40fad4a1l6q4ds9a2jbrb9z";
-+    sha256 = "05dqj5l3spa8ggw0agxa5rf8fwgiizbmbfjms46y5jla6z31rd2l";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92571
+base-commit: 8caac93be7297caee7d3667118d6ca8090391da0
