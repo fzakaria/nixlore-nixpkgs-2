@@ -1,15 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (rustup): (add zlib to rpath in rustup libraries)
-Date: Tue, 07 Jul 2020 19:33:05 +0000
-Message-ID: <92615.merged.1594150385@nixpkgs.nixlore.dev>
-In-Reply-To: <92615@nixpkgs.nixlore.dev>
-References: <92615@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] deepin: update packages and add desktop module
+Date: Tue, 07 Jul 2020 19:35:45 +0000
+Message-ID: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92615
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as e0e2e4f2bc2b43ca5900f0555833f521f6c3fa67.
+###### Motivation for this change
+
+Update Deepin Desktop Environment.
+
+Add the deepin desktop module.
+
+Many packages have been rewritten upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92625
+base-commit: f8e229a09608ff29f0dd95d8715b418a38bff3fc
