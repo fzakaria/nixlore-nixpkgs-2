@@ -1,13 +1,13 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
-Date: Tue, 07 Jul 2020 09:17:03 +0000
-Message-ID: <89416.rc450724548@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 09:19:51 +0000
+Message-ID: <89416.rc450726171@nixpkgs.nixlore.dev>
 In-Reply-To: <89416.rc450461184@nixpkgs.nixlore.dev>
 References: <89416@nixpkgs.nixlore.dev> <89416.rc450461184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r450724548
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r450726171
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else
 > +        [ "--flake ${cfg.flake}" ]);
 
-If you're using a local repo, you can probably set `system.autoUpgrade.flags = [ "--update-input" "nixpkgs" "--commit-lock-file" ]` to update Nixpkgs.
+Ok. Would it not make sense to make this the default or at least add it to examples?
