@@ -1,33 +1,44 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.transformers: 3.0.1 -> 3.0.2
-Date: Tue, 07 Jul 2020 05:26:41 +0000
-Message-ID: <92546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tokenizers: 0.8.0 -> 0.8.1.rc1
+Date: Tue, 07 Jul 2020 05:26:42 +0000
+Message-ID: <92546.patch.918d5cfb33b9@nixpkgs.nixlore.dev>
+In-Reply-To: <92546@nixpkgs.nixlore.dev>
+References: <92546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92546/commits/918d5cfb33b99874cf5849ee1e9b226c43ec5b69
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a bugfix release, also requires an update to tokenizers (which is included in this PR as a separate commit).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/huggingface/tokenizers/releases/tag/python-v0.8.1.rc1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92546
-base-commit: f6e07b3c5df3589a27005e90bacb4a1851ec23cf
+ pkgs/development/python-modules/tokenizers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index 348df4ae95e8..e3578cbf8d2a 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -32,16 +32,16 @@ let
+   };
+ in rustPlatform.buildRustPackage rec {
+   pname = "tokenizers";
+-  version = "0.8.0";
++  version = "0.8.1.rc1";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "python-v${version}";
+-    sha256 = "0f5r1wm5ybyk3jvihj1g98y7ihq0iklg0pwkaa11pk1gv0k869w3";
++    sha256 = "1bzvfffnjjskx8zlq1qsqfd47570my2wnbq4ip8i1hkz10q900qv";
+   };
+ 
+-  cargoSha256 = "131bvf35q5n65mq6zws1rp5fn2qkfwfg9sbxi5y6if24n8fpdz4m";
++  cargoSha256 = "0s5z3g1njb7wlyb32ba6xas4zc62c3zhmp1mrvghmaxpvljp6k7b";
+ 
+   sourceRoot = "source/bindings/python";
+ 
