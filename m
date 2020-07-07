@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: 4.11 -> 4.12
-Date: Tue, 07 Jul 2020 17:50:36 +0000
-Message-ID: <92609.patch.d795682e5a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <92609@nixpkgs.nixlore.dev>
-References: <92609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] nixos/plasma5: Noto Mono -> Noto Sans Mono
+Date: Tue, 07 Jul 2020 17:56:05 +0000
+Message-ID: <92610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92609/commits/d795682e5a3bbf05c9252bb875e13fdca4788d34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92610
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/squid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The font has been renamed. See https://github.com/googlefonts/noto-fonts/pull/1029
 
-diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
-index 3e292d8740cf..d14252da999f 100644
---- a/pkgs/servers/squid/default.nix
-+++ b/pkgs/servers/squid/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "squid";
--  version = "4.11";
-+  version = "4.12";
- 
-   src = fetchurl {
-     url = "http://www.squid-cache.org/Versions/v4/${pname}-${version}.tar.xz";
--    sha256 = "0z986kykx539wjqd7mr8y0abf3z6hz8byf8fmmbky9hh4ihlgnaf";
-+    sha256 = "05z34ysy2zn7as11vd365xxhh36bm1ysiwcbr0i0f0nwng406apl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+(cherry picked from commit 82cf1d9dcd56c1571c3cd682ef3cfb269de69f6d)
+Original pull request: https://github.com/NixOS/nixpkgs/pull/92593
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92610
+base-commit: 6f7e39c768442fce08646c3fbccacb2808baff66
