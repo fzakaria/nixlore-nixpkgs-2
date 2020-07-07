@@ -1,124 +1,78 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/47] deepin.deepin-desktop-base: 2019.07.10 -> 2020.07.31
-Date: Tue, 07 Jul 2020 19:36:10 +0000
-Message-ID: <92625.patch.bc3dfbc476ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/47] deepin.deepin-icon-theme: 2020.05.21 -> 2020.07.24
+Date: Tue, 07 Jul 2020 19:36:11 +0000
+Message-ID: <92625.patch.6c9ccb506fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/bc3dfbc476ae0ae9f2acca5e69ba965c6a61485e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/6c9ccb506fe7964470df843196c844f118fdf212
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/deepin-desktop-base/default.nix    | 59 +++++++++++--------
- 1 file changed, 36 insertions(+), 23 deletions(-)
+ .../deepin/deepin-icon-theme/default.nix      | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-desktop-base/default.nix b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-index 74fa53b715d0..0df402aa92ae 100644
---- a/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-+++ b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-@@ -1,18 +1,18 @@
- { stdenv
- , fetchFromGitHub
--, deepin-wallpapers
- , deepin
-+, nixos-icons
- }:
+diff --git a/pkgs/desktops/deepin/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
+index b56b219faffa..08f3a419adbd 100644
+--- a/pkgs/desktops/deepin/deepin-icon-theme/default.nix
++++ b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "deepin-desktop-base";
--  version = "2019.07.10";
-+  version = "2020.07.31";
+   pname = "deepin-icon-theme";
+-  version = "2020.05.21";
++  version = "2020.07.24";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0rs7bjy35k5gc5nbba1cijhdz16zny30lgmcf2ckx1pkdszk2vra";
-+    sha256 = "1sk8sy9hbkncmqzi9j93ww6abavx7s1l2k4ix60kmrfx16lpliyx";
+-    sha256 = "0b1s6kf0q804zbbghly981wzacy1spi8168shf3x8w95rqj6463p";
++    sha256 = "1549h0jj7l32v1cn1xjxniir52qn2ssi5lnq8pm5k3x8qclihzhq";
    };
  
    nativeBuildInputs = [
-@@ -20,46 +20,59 @@ stdenv.mkDerivation rec {
-   ];
+@@ -30,27 +30,33 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
--    deepin-wallpapers
-+    nixos-icons
-   ];
+   dontDropIconThemeCache = true;
  
--  # TODO: Fedora recommended dependencies:
--  #   deepin-wallpapers
--  #   plymouth-theme-deepin
+-  buildTargets = "all hicolor-links";
 -
    postPatch = ''
-     searchHardCodedPaths
+     # fix: hicolor links should follow the deepin -> bloom naming change
+     # https://github.com/linuxdeepin/deepin-icon-theme/pull/24
+     substituteInPlace tools/hicolor.links --replace deepin bloom
  
-     fixPath $out /etc Makefile
-     fixPath $out /usr Makefile
-+    fixPath $out /var Makefile
-+  '';
- 
-+  postInstall = ''
-     # Remove Deepin distro's lsb-release
-+    rm $out/etc/lsb-release
-+
-     # Don't override systemd timeouts
-+    rm -r $out/etc/systemd
-+
-+    # Remove UOS logo
-+    # TODO: Fix reference to uos_logo.svg in share/deepin/dde-desktop-watermask.json
-+    rm $out/share/deepin/uos_logo.svg
-+
-+    # Remove UOS license
-+    rm $out/var/uos/os-license
-+    rmdir $out/var/uos
-+    rmdir $out/var
-+
-     # Remove apt-specific templates
--    echo ----------------------------------------------------------------
--    echo grep --color=always -E 'lsb-release|systemd|python-apt|backgrounds' Makefile
--    grep --color=always -E 'lsb-release|systemd|python-apt|backgrounds' Makefile
--    echo ----------------------------------------------------------------
--    sed -i -E '/lsb-release|systemd|python-apt|backgrounds/d' Makefile
--  '';
-+    rm -r $out/share/python-apt
- 
--  postInstall = ''
-     # Make a symlink for deepin-version
-     ln -s ../lib/deepin/desktop-version $out/etc/deepin-version
-+
-+    # Install distribution.info
-+    cat > $out/share/deepin/distribution.info <<EOF
-+    [Distribution]
-+    Name=NixOS
-+    WebsiteName=nixos.org
-+    Website=https://nixos.org
-+    Logo=${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg
-+    LogoLight=${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg
-+    LogoTransparent=${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg
-+    EOF
-+  '';
-+
-+  postFixup = ''
-+    searchHardCodedPaths $out  # debugging
+-    substituteInPlace Sea/index.theme --replace Inherits=deepin Inherits=bloom
++    # fix: update the parent theme name
++    for f in Sea/index.theme bloom-{dark,fantacy}/cursor.theme ; do
++      substituteInPlace $f --replace Inherits=deepin Inherits=bloom
++    done
    '';
  
-   passthru.updateScript = deepin.updateScript { inherit pname version src; };
+   installPhase = ''
+     runHook preInstall
  
-   meta = with stdenv.lib; {
-     description = "Base assets and definitions for Deepin Desktop Environment";
--    # TODO: revise
--    longDescription = ''
--      This package provides some components for Deepin desktop environment.
--      - deepin logo
--      - deepin desktop version
--      - login screen background image
--      - language information
--    '';
-     homepage = "https://github.com/linuxdeepin/deepin-desktop-base";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
+     mkdir -p $out/share/icons
+-    cp -vai bloom* Sea $out/share/icons
++    cp -a bloom* Sea $out/share/icons
++
++    # TODO: bloom-classic fails building the cache
++    rm -rf $out/share/icons/bloom-classic
+ 
+-    for theme in $out/share/icons/*; do
++    #for theme in $out/share/icons/{bloom{,-dark,-classic,-classic-dark},Sea}; do
++    for theme in $out/share/icons/{bloom{,-dark,-classic-dark},Sea}; do
++      echo ========= $theme
+       gtk-update-icon-cache $theme
+     done
+ 
+-    cp -vai usr/share/icons/hicolor $out/share/icons
++    cp -a usr/share/icons/hicolor $out/share/icons
+ 
+     runHook postInstall
+   '';
