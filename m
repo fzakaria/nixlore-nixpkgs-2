@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] byobu: add screen backend
-Date: Tue, 07 Jul 2020 01:30:31 +0000
-Message-ID: <90430.rc450562197@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 01:31:41 +0000
+Message-ID: <90430.rc450562512@nixpkgs.nixlore.dev>
 In-Reply-To: <90430.rc450558460@nixpkgs.nixlore.dev>
 References: <90430@nixpkgs.nixlore.dev> <90430.rc450558460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430#discussion_r450562197
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430#discussion_r450562512
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    #    --prefix PATH : ${binPath}
 > +    #done
 
-you don't have to use `wrapProgram` which by default makes a `.<name>-wrapped`, you can also just do `makeWrapper` and explicitly set what the target filename will be
+Yes, though wrapProgram already sets the expected filename.
+I belive the problem is that one `makeWrapper` is calling another.
