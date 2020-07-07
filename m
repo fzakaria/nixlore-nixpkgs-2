@@ -1,22 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "celestefox" <celestefox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.netdisco: 2.7.0 -> 2.7.1
-Date: Tue, 07 Jul 2020 03:23:46 +0000
-Message-ID: <92454.r443536058@nixpkgs.nixlore.dev>
-In-Reply-To: <92454@nixpkgs.nixlore.dev>
-References: <92454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openldap: add bootstrapContents option
+Date: Tue, 07 Jul 2020 04:56:48 +0000
+Message-ID: <92544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92454#pullrequestreview-443536058
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92544
+X-GitHub-Login: celestefox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Currently, you cannot start openldap without an existing database, because of slaptest being run in preStart, but cannot easily create an empty database without running slapd/slapadd manually, creating directories, fixing permissions, etc. This adds a bootstrapFile, which can be used to accomplish this.
 
-Result of nixpkgs-review pr 92454 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- home-assistant  - home-assistant-cli  - python37Packages.netdisco  - python38Packages.netdisco
+Note: the existing test does not test this addition, but it has been tested in practice with Nixops, as well, albeit on 20.03. This may not be the best way to do any of this, but if so, I don't know what is.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92544
+base-commit: 6e673204e8c7c9809ceb3080b67b085c0e9d7e34
