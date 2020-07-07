@@ -1,54 +1,42 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] system-config-printer: Fix ABRT: free(): invalid pointer
-Date: Tue, 07 Jul 2020 20:33:40 +0000
-Message-ID: <92636.patch.db0200e52c67@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pycurl: Exclude another flaky test. Fixes #77304
+Date: Tue, 07 Jul 2020 20:33:41 +0000
+Message-ID: <92636.patch.ae27952d7ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/db0200e52c673277899516ca5d281e4dfc339182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/ae27952d7ff1cd47a07ae9245504a1d95656abe6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply patches picked from upstream as done on debian.
-Will be included in next upstream release.
-
-(cherry picked from commit fcecf15dc4105663f1dec7d954249824d3e555e8)
+(cherry picked from commit d29a4e46156b994b00461f8f36233691a26b72ba)
 ---
- .../misc/system-config-printer/default.nix      | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pycurl/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index e9ee91de6776..8a0c881a277b 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, udev, intltool, pkgconfig, glib, xmlto, wrapGAppsHook
-+{ stdenv, fetchFromGitHub, fetchpatch, udev, intltool, pkgconfig, glib, xmlto, wrapGAppsHook
- , docbook_xml_dtd_412, docbook_xsl
- , libxml2, desktop-file-utils, libusb1, cups, gdk-pixbuf, pango, atk, libnotify
- , gobject-introspection, libsecret, packagekit
-@@ -24,7 +24,20 @@ stdenv.mkDerivation rec {
-     substituteInPlace Makefile.am --replace /bin/bash ${bash}/bin/bash
+diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
+index 36e5b96319e3..fb59c1c8267f 100644
+--- a/pkgs/development/python-modules/pycurl/default.nix
++++ b/pkgs/development/python-modules/pycurl/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+   ];
+ 
+   # skip impure or flakey tests
++  # See also:
++  #   * https://github.com/NixOS/nixpkgs/issues/77304
+   checkPhase = ''
+     HOME=$TMPDIR pytest tests -k "not test_ssl_in_static_libs \
+                      and not test_keyfunction \
+@@ -44,7 +46,8 @@ buildPythonPackage rec {
+                      and not test_libcurl_ssl_nss \
+                      and not test_libcurl_ssl_openssl" \
+                  --ignore=tests/getinfo_test.py \
+-                 --ignore=tests/memory_mgmt_test.py
++                 --ignore=tests/memory_mgmt_test.py \
++                 --ignore=tests/multi_memory_mgmt_test.py
    '';
  
--  patches = [ ./detect_serverbindir.patch ];
-+  patches = [
-+    ./detect_serverbindir.patch
-+
-+    # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=958104
-+    # (Fixes will be included in next upstream release.)
-+    (fetchpatch {
-+      url = "https://github.com/OpenPrinting/system-config-printer/commit/cf9903466c1a2d18a701f3b5e8c7e03483e1244d.patch";
-+      sha256 = "03gpav618w50q90m2kdkgwclc7fv17m493fgjd633zfavb5kqr3n";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/OpenPrinting/system-config-printer/commit/b9289dfe105bdb502f183f0afe7a115ecae5f2af.patch";
-+      sha256 = "12w47hy3ly4phh8jcqxvdnd5sgbnbp8dnscjd7d5y2i43kxj7b23";
-+    })
-+  ];
- 
-   buildInputs = [
-     glib udev libusb1 cups
+   preConfigure = ''
