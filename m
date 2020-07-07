@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reiser4progs: 2.0.0 -> 2.0.1
-Date: Tue, 07 Jul 2020 08:17:56 +0000
-Message-ID: <92556.patch.83de4aeeb3a6@nixpkgs.nixlore.dev>
-In-Reply-To: <92556@nixpkgs.nixlore.dev>
-References: <92556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] b3sum: 0.1.3 -> 0.3.4
+Date: Tue, 07 Jul 2020 09:19:32 +0000
+Message-ID: <92557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92556/commits/83de4aeeb3a6351323fe282099fb9e6975ea2d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92557
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/reiser4progs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/reiser4progs/default.nix b/pkgs/tools/filesystems/reiser4progs/default.nix
-index 896d472b8329..158097d38129 100644
---- a/pkgs/tools/filesystems/reiser4progs/default.nix
-+++ b/pkgs/tools/filesystems/reiser4progs/default.nix
-@@ -1,13 +1,13 @@
- {stdenv, fetchurl, libaal}:
- 
--let version = "2.0.0"; in
-+let version = "2.0.1"; in
- stdenv.mkDerivation rec {
-   pname = "reiser4progs";
-   inherit version;
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/reiser4/reiser4-utils/${pname}-${version}.tar.gz";
--    sha256 = "00kx9prz3d5plp1hn4xdkkd99cw42sanlsjnjhj0fsrlmi9yfs8n";
-+    sha256 = "1r7m95mnp6xmp1j5k99jhmz6g9y2qq7cghlmdxsfbr3xviqfs45d";
-   };
- 
-   buildInputs = [libaal];
+https://github.com/BLAKE3-team/BLAKE3/releases/tag/0.3.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92557
+base-commit: fc553c0bc5411478e2448a707f74369ae9351e96
