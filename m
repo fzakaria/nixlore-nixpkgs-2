@@ -1,17 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix #91570 cassandra driver
-Date: Tue, 07 Jul 2020 09:23:05 +0000
-Message-ID: <91662.c654720857@nixpkgs.nixlore.dev>
-In-Reply-To: <91662@nixpkgs.nixlore.dev>
-References: <91662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimplugins: update.py supports GitHub Access tokens; add completion-nvim, completion-treesitter
+Date: Tue, 07 Jul 2020 09:24:26 +0000
+Message-ID: <91656.c654721740@nixpkgs.nixlore.dev>
+In-Reply-To: <91656@nixpkgs.nixlore.dev>
+References: <91656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662#issuecomment-654720857
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656#issuecomment-654721740
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau, I think I disagree, if I understood the PR workflow correctly. I need help on this PR because I'm stuck.
-
-@jonringer do you have time to work with me on this or should I look for someone else?
+@Mic92 I don't know. I didn't want to make a "breaking change" if i I didn't have to. It *does* update with `-p 1`, it's just slow. I'd rather leave it to another PR, to be frank. (I went ahead and did this next round of fixups and rebased/pushed.)
