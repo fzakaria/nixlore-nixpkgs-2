@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: 1.16.3 -> 1.16.4 1.17.0 -> 1.17.1
-Date: Tue, 07 Jul 2020 14:57:53 +0000
-Message-ID: <92433.merged.1594133873@nixpkgs.nixlore.dev>
-In-Reply-To: <92433@nixpkgs.nixlore.dev>
-References: <92433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamerpresenter: init at 0.1.1
+Date: Tue, 07 Jul 2020 16:24:19 +0000
+Message-ID: <92480.rc450989886@nixpkgs.nixlore.dev>
+In-Reply-To: <92480.rc450646726@nixpkgs.nixlore.dev>
+References: <92480@nixpkgs.nixlore.dev> <92480.rc450646726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92433
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92480#discussion_r450989886
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a6c47a8234cd3d36e85a117cb1531d3e5e2926a.
+> diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      substituteInPlace $f --replace '#include <poppler-' '#include <poppler/qt5/poppler-'
+> +    done
+> +  '';
+> +
+> +  installPhase = ''
+> +    install -m755 beamerpresenter -Dt $out/bin/
+> +    install -m644 man/beamerpresenter.1 -Dt $out/share/man/man1/
+> +    install -m644 man/beamerpresenter.conf.5 -Dt $out/share/man/man5/
+
+Replaced and amended.
