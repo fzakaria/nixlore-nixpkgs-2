@@ -1,117 +1,38 @@
-From: "Jade Harley" <jade@bytes.moe>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] (rustup): (add zlib to rpath in rustup libraries)
-Date: Tue, 07 Jul 2020 18:20:25 +0000
-Message-ID: <92615.patch.7fb99d675a10@nixpkgs.nixlore.dev>
-In-Reply-To: <92615@nixpkgs.nixlore.dev>
-References: <92615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ovito: mark broken
+Date: Tue, 07 Jul 2020 18:21:52 +0000
+Message-ID: <92616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92615/commits/7fb99d675a10db65962fb7387920486341ba6080
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92616
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Rust now has a dynamic library dependence on zlib. (see https://github.com/rust-lang/rust/pull/72696))
----
- .../0001-dynamically-patchelf-binaries.patch  | 27 ++++++++++---------
- .../development/tools/rust/rustup/default.nix | 15 ++++++++---
- 2 files changed, 25 insertions(+), 17 deletions(-)
+###### Motivation for this change
+It has likely been broken for over a year since the Qt changes
+```
+    Add the installation prefix of "Qt5Core" to CMAKE_PREFIX_PATH or set
+    "Qt5Core_DIR" to a directory containing one of the above files.  If
+    "Qt5Core" provides a separate development package or SDK, be sure it has
+    been installed.
+```
+hydra is specifically not building this package, so there's no hydra build history
+###### Things done
 
-diff --git a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-index d46ad59109e9..13649b387a3e 100644
---- a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-@@ -1,30 +1,24 @@
- diff --git a/src/dist/component/package.rs b/src/dist/component/package.rs
--index 4b432785..fa45e87e 100644
-+index 3beddf54..0f859b8d 100644
- --- a/src/dist/component/package.rs
- +++ b/src/dist/component/package.rs
--@@ -109,10 +109,11 @@ impl Package for DirectoryPackage {
--             match &*part.0 {
--                 "file" => {
--                     if self.copy {
---                        builder.copy_file(path.clone(), &src_path)?
--+                        builder.copy_file(path.clone(), &src_path)?;
-+@@ -113,6 +113,7 @@ impl Package for DirectoryPackage {
-                      } else {
---                        builder.move_file(path.clone(), &src_path)?
--+                        builder.move_file(path.clone(), &src_path)?;
-+                         builder.move_file(path.clone(), &src_path)?
-                      }
- +                    nix_patchelf_if_needed(&target.prefix().path().join(path.clone()), &src_path)
-                  }
-                  "dir" => {
-                      if self.copy {
--@@ -135,6 +136,22 @@ impl Package for DirectoryPackage {
-+@@ -135,6 +136,29 @@ impl Package for DirectoryPackage {
-      }
-  }
-  
- +fn nix_patchelf_if_needed(dest_path: &Path, src_path: &Path) {
--+    let is_bin = if let Some(p) = src_path.parent() {
--+        p.ends_with("bin")
-++    let (is_bin, is_lib) = if let Some(p) = src_path.parent() {
-++        (p.ends_with("bin"), p.ends_with("lib"))
- +    } else {
--+        false
-++        (false, false)
- +    };
- +
- +    if is_bin {
-@@ -34,6 +28,13 @@ index 4b432785..fa45e87e 100644
- +            .arg(dest_path)
- +            .output();
- +    }
-++    else if is_lib {
-++        let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
-++            .arg("--set-rpath")
-++            .arg("@libPath@")
-++            .arg(dest_path)
-++            .output();
-++    }
- +}
- +
-  #[derive(Debug)]
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index ffae05f1c744..b442471015bc 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, runCommand, patchelf
- , fetchFromGitHub, rustPlatform
--, pkgconfig, curl, Security, CoreServices }:
-+, pkgconfig, curl, zlib, Security, CoreServices }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustup";
-@@ -18,18 +18,25 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkgconfig ];
- 
-   buildInputs = [
--    curl
-+    curl zlib
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security ];
- 
-   cargoBuildFlags = [ "--features no-self-update" ];
- 
-   patches = lib.optionals stdenv.isLinux [
--    (runCommand "0001-dynamically-patchelf-binaries.patch" { CC=stdenv.cc; patchelf = patchelf; } ''
-+    (let
-+      libPath = lib.makeLibraryPath [
-+        zlib # libz.so.1
-+      ];
-+    in
-+      (runCommand "0001-dynamically-patchelf-binaries.patch" { CC=stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
-        export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
-        substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
-          --subst-var patchelf \
--         --subst-var dynamicLinker
-+         --subst-var dynamicLinker \
-+         --subst-var libPath
-     '')
-+    )
-   ];
- 
-   doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92616
+base-commit: 4a9dac0081a3fd2f1be3a1af86046bd27a51c8f9
