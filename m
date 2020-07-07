@@ -1,36 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sshuttle: 0.78.5 -> 1.0.2
-Date: Tue, 07 Jul 2020 19:03:42 +0000
-Message-ID: <92620.patch.1ba6cedad18f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sshuttle: fix build on darwin
+Date: Tue, 07 Jul 2020 19:03:43 +0000
+Message-ID: <92620.patch.aaf6cf74cef4@nixpkgs.nixlore.dev>
 In-Reply-To: <92620@nixpkgs.nixlore.dev>
 References: <92620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92620/commits/1ba6cedad18f4f429fe0cc82929142c038c785dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92620/commits/aaf6cf74cef45c88c928c7cc18c7d9de434e2270
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sshuttle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/sshuttle/default.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
-index 4d0ae5e051d0..d1605d3e2c9b 100644
+index d1605d3e2c9b..b5538d378152 100644
 --- a/pkgs/tools/security/sshuttle/default.nix
 +++ b/pkgs/tools/security/sshuttle/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,5 +1,12 @@
+-{ stdenv, python3Packages, fetchurl, makeWrapper
+-, coreutils, iptables, nettools, openssh, procps }:
++{ stdenv
++, python3Packages
++, makeWrapper
++, coreutils
++, iptables
++, nettools
++, openssh
++, procps
++}:
  
  python3Packages.buildPythonApplication rec {
    pname = "sshuttle";
--  version = "0.78.5";
-+  version = "1.0.2";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0vp13xwrhx4m6zgsyzvai84lkq9mzkaw47j58dk0ll95kaymk2x8";
-+    sha256 = "02c3r27alch7dfy39v40n9g7mccsrj5hwnb1s0gkw4iwxkx2lzg1";
-   };
- 
+@@ -13,17 +20,14 @@ python3Packages.buildPythonApplication rec {
    patches = [ ./sudo.patch ];
+ 
+   nativeBuildInputs = [ makeWrapper python3Packages.setuptools_scm ];
+-  buildInputs =
+-    [ coreutils openssh procps nettools ]
+-    ++ stdenv.lib.optionals stdenv.isLinux [ iptables ];
+ 
+   checkInputs = with python3Packages; [ mock pytest pytestcov pytestrunner flake8 ];
+ 
+-  postInstall = let
+-    mapPath = f: x: stdenv.lib.concatStringsSep ":" (map f x);
+-  in ''
+-  wrapProgram $out/bin/sshuttle \
+-    --prefix PATH : "${mapPath (x: "${x}/bin") buildInputs}" \
++  runtimeDeps = [ coreutils openssh procps ] ++ stdenv.lib.optionals stdenv.isLinux [ iptables nettools ];
++
++  postInstall = ''
++    wrapProgram $out/bin/sshuttle \
++      --prefix PATH : "${stdenv.lib.makeBinPath runtimeDeps}" \
+   '';
+ 
+   meta = with stdenv.lib; {
