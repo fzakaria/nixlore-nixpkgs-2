@@ -1,47 +1,79 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] json_c: add patch for CVE-2020-12762
-Date: Tue, 07 Jul 2020 20:34:22 +0000
-Message-ID: <92636.patch.5e1de952b0e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] go: stop setting GOPATH
+Date: Tue, 07 Jul 2020 20:34:23 +0000
+Message-ID: <92636.patch.6cd67ec48f22@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/5e1de952b0e32a26702f4ae40a71e1bd210145d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/6cd67ec48f22a1c4fd58a6fe92da7d91d32911c7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2020-12762
+The compiler does not need it anymore, has not needed it for many years
+iirc. This just goes in and pollutes the environment overriding the
+users GOPATH and causing grief.
 
-(cherry picked from commit d3e1b77ac3d3dcf7686108c489c1c2c615790232)
+Go even warns about it itself, without vs with this commit:
+
+```sh
+~> go env GOPATH
+/home/manny/go
+~> nix-shell -p go
+~> go env GOPATH
+warning: GOPATH set to GOROOT (/nix/store/gvw1mfpdrk7i82884yhxf9lf5j3c12zm-go-1.14.1/share/go) has no effect
+/nix/store/gvw1mfpdrk7i82884yhxf9lf5j3c12zm-go-1.14.1/share/go
+~> exit
+~> nix-shell -I nixpkgs=cloned/NixOS/nixpkgs -p go
+~> go env GOPATH
+/home/manny/go
+~> exit
+```
+
+(cherry picked from commit a1e13f6140a568b73c1c36bb9ef79d7876ccaae3)
 ---
- pkgs/development/libraries/json-c/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/go/1.14.nix      | 2 --
+ pkgs/development/compilers/go/1.4.nix       | 2 --
+ pkgs/development/compilers/go/setup-hook.sh | 5 -----
+ 3 files changed, 9 deletions(-)
+ delete mode 100644 pkgs/development/compilers/go/setup-hook.sh
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index 27d1b701f054..0dc191f2885e 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoconf }:
-+{ stdenv, fetchurl, fetchpatch, autoconf }:
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index b11bb61c6379..07d2450eccea 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -230,8 +230,6 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
- stdenv.mkDerivation rec {
-   name = "json-c-0.13.1";
-@@ -7,6 +7,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0ch1v18wk703bpbyzj7h1mkwvsw4rw4qdwvgykscypvqq10678ll";
-   };
+-  setupHook = ./setup-hook.sh;
+-
+   disallowedReferences = [ goBootstrap ];
  
-+  patches = [
-+    # https://nvd.nist.gov/vuln/detail/CVE-2020-12762
-+    (fetchpatch {
-+      name = "CVE-2020-12762.patch";
-+      url = "https://github.com/json-c/json-c/commit/865b5a65199973bb63dff8e47a2f57e04fec9736.patch";
-+      sha256 = "1g5afk4khhm1sb70xrva1pyznshcw3ipzp1g5z60dpzxy303pp6h";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" ];
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+index 0dd852a1ef16..7f0b2ba9ceb8 100644
+--- a/pkgs/development/compilers/go/1.4.nix
++++ b/pkgs/development/compilers/go/1.4.nix
+@@ -151,8 +151,6 @@ stdenv.mkDerivation rec {
+     ./all.bash
+   '';
  
-   nativeBuildInputs = [ autoconf ];  # for autoheader
+-  setupHook = ./setup-hook.sh;
+-
+   meta = with stdenv.lib; {
+     branch = "1.4";
+     homepage = http://golang.org/;
+diff --git a/pkgs/development/compilers/go/setup-hook.sh b/pkgs/development/compilers/go/setup-hook.sh
+deleted file mode 100644
+index 7dce15eeb102..000000000000
+--- a/pkgs/development/compilers/go/setup-hook.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-addToGoPath() {
+-    addToSearchPath GOPATH $1/share/go
+-}
+-
+-addEnvHooks "$targetOffset" addToGoPath
