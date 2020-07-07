@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qastools: 0.22.0 -> 0.23.0
-Date: Tue, 07 Jul 2020 05:27:43 +0000
-Message-ID: <92547.patch.e7d132b49e62@nixpkgs.nixlore.dev>
-In-Reply-To: <92547@nixpkgs.nixlore.dev>
-References: <92547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B21_=E2=86=92_4.11.0+=CE=B22?=
+Date: Tue, 07 Jul 2020 05:37:47 +0000
+Message-ID: <92548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92547/commits/e7d132b49e6276625ba196d596b760c5fd6d9a41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92548
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/qastools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/audio/qastools/default.nix b/pkgs/tools/audio/qastools/default.nix
-index 86ef7f050b23..55dbba007f87 100644
---- a/pkgs/tools/audio/qastools/default.nix
-+++ b/pkgs/tools/audio/qastools/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "qastools";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitLab {
-     owner = "sebholt";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0px4fcn8dagivq5fyi5gy84yj86f6x0lk805mc4ry58d0wsbn68v";
-+    sha256 = "19hn64hnvryfmrkdg6rqyzahdbqf1s5y3dcca389jj6sdx93b3ip";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://inbox.ocaml.org/caml-list/20200706210536.GA44983@prajna.paris.inria.fr/T/#u
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92548
+base-commit: 7ae0fa1167aa5ef44484ee3148c696015fd17584
