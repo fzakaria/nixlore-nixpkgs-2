@@ -1,27 +1,29 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamerpresenter: init at 0.1.1
-Date: Tue, 07 Jul 2020 16:24:54 +0000
-Message-ID: <92480.rc450990236@nixpkgs.nixlore.dev>
-In-Reply-To: <92480.rc450648833@nixpkgs.nixlore.dev>
-References: <92480@nixpkgs.nixlore.dev> <92480.rc450648833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-language-server: build with pygls 0.9.x
+Date: Tue, 07 Jul 2020 16:29:06 +0000
+Message-ID: <92498.rc450992860@nixpkgs.nixlore.dev>
+In-Reply-To: <92498.rc450465347@nixpkgs.nixlore.dev>
+References: <92498@nixpkgs.nixlore.dev> <92498.rc450465347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92480#discussion_r450990236
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92498#discussion_r450992860
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    desktopName = "BeamerPresenter";
-> +    genericName = "Beamer presentation viewer";
-> +    comment = "Simple dual screen pdf presentation software";
-> +    icon = "beamerpresenter";
-> +    categories = "Office;";
-> +    exec = "beamerpresenter %F";
-> +    mimeType = "application/pdf;application/x-pdf;";
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10330,7 +10330,9 @@ in
+>  
+>    cmake-format = python3Packages.callPackage ../development/tools/cmake-format { };
+>  
+> -  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server { };
+> +  cmake-language-server = python3Packages.callPackage ../development/tools/cmake-language-server {
+> +    inherit cmake;
 
-Good idea; I opened a PR upstream: https://github.com/stiglers-eponym/BeamerPresenter/pull/4
+you want
+```suggestion
+    inherit (pkgs) cmake;
+```
+
+your code would still pull from self, which is pythonPackages in this case
