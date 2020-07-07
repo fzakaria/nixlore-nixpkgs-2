@@ -1,42 +1,44 @@
-From: "Valentin Lorentz" <progval+git@progval.net>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] vlc: 3.0.8 -> 3.0.11 (security)
-Date: Tue, 07 Jul 2020 20:33:58 +0000
-Message-ID: <92636.patch.c5fd298d6706@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] haskellPackages.geojson: Unmark as broken
+Date: Tue, 07 Jul 2020 20:33:59 +0000
+Message-ID: <92636.patch.bb4fd7eb9e01@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/c5fd298d67068f2840b4202f44db18c6fd8a5642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/bb4fd7eb9e017031baa880bde35fc604d9e8fb65
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a security fix for CVE-2020-13428.
-
-improved security for stored passwords (from 3.0.9)
-multiple security fixes, including microdns (from 3.0.9.1)
-
-(cherry picked from commit 745245a62a78ec3b13040b9fc947b3943ecc9838)
 ---
- pkgs/applications/video/vlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 2396a224d451..23e62a856ce8 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -25,11 +25,11 @@ assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wra
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index b8d8bfc627fc..bfca199fa05e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5015,7 +5015,6 @@ broken-packages:
+   - GeocoderOpenCage
+   - geodetic
+   - geodetic-types
+-  - geojson
+   - geojson-types
+   - geolite-csv
+   - geom2d
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 84981e2083cd..57157d6d221e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -94274,8 +94274,6 @@ self: {
+        ];
+        description = "A thin GeoJSON Layer above the aeson library";
+        license = stdenv.lib.licenses.bsd3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
- stdenv.mkDerivation rec {
-   pname = "vlc";
--  version = "3.0.8";
-+  version = "3.0.11";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/vlc/${version}/${pname}-${version}.tar.xz";
--    sha256 = "e0149ef4a20a19b9ecd87309c2d27787ee3f47dfd47c6639644bc1f6fd95bdf6";
-+    sha256 = "06a9hfl60f6l0fs5c9ma5s8np8kscm4ala6m2pdfji9lyfna351y";
-   };
- 
-   # VLC uses a *ton* of libraries for various pieces of functionality, many of
+   "geojson-types" = callPackage
