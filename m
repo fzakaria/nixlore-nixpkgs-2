@@ -1,31 +1,39 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "Thomas Depierre" <depierre.thomas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] credstash: fix nativeBuildInputs
-Date: Tue, 07 Jul 2020 09:58:26 +0000
-Message-ID: <92561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.credstash: fix nativeBuildInputs
+Date: Tue, 07 Jul 2020 09:58:27 +0000
+Message-ID: <92561.patch.ca396836c6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <92561@nixpkgs.nixlore.dev>
+References: <92561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561/commits/ca396836c6d0701c2d2ff62ef95f4f29bd40f50f
 X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Version 1.17.0 replaced nose by pytest. You could not build credstash anymore due to that change.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92561
-base-commit: 706fdae2861a1ea42cb9b1d36d4d503665d09b46
+ pkgs/development/python-modules/credstash/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/credstash/default.nix b/pkgs/development/python-modules/credstash/default.nix
+index 1abd3f4ed203..1f9b4b28f294 100644
+--- a/pkgs/development/python-modules/credstash/default.nix
++++ b/pkgs/development/python-modules/credstash/default.nix
+@@ -1,6 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, cryptography, boto3, pyyaml, docutils, nose
+-, fetchpatch
+-}:
++{ stdenv, buildPythonPackage, fetchPypi, cryptography, boto3, pyyaml, docutils, pytest, fetchpatch }:
+ 
+ buildPythonPackage rec {
+   pname = "credstash";
+@@ -25,7 +23,7 @@ buildPythonPackage rec {
+   # file ensures that Python imports the module from site-packages library.
+   postInstall = "rm $out/bin/credstash.py";
+ 
+-  nativeBuildInputs = [ nose ];
++  nativeBuildInputs = [ pytest ];
+ 
+   propagatedBuildInputs = [ cryptography boto3 pyyaml docutils ];
+ 
