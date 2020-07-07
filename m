@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] chore: modernize PR template
-Date: Tue, 07 Jul 2020 21:17:17 +0000
-Message-ID: <92612.c655139875@nixpkgs.nixlore.dev>
-In-Reply-To: <92612@nixpkgs.nixlore.dev>
-References: <92612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: fix for us keyboard layouts
+Date: Tue, 07 Jul 2020 21:18:01 +0000
+Message-ID: <92629.rc451149008@nixpkgs.nixlore.dev>
+In-Reply-To: <92629.patch.7ad984fa9752@nixpkgs.nixlore.dev>
+References: <92629@nixpkgs.nixlore.dev> <92629.patch.7ad984fa9752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612#issuecomment-655139875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92629#discussion_r451149008
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+> @@ -55,6 +56,7 @@ let
+>      wine
+>      fluidsynth
+>      xorgserver
+> +    xorg.xkbcomp
 
-https://discourse.nixos.org/t/making-the-pull-request-template-more-beginner-friendly-nixpkgs/388/5
+```suggestion
+    xorg.setxkbmap 
+```
