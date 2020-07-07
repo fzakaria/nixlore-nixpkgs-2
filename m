@@ -1,13 +1,13 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Alegreya
-Date: Tue, 07 Jul 2020 18:45:51 +0000
-Message-ID: <90245.rc451071169@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 19:10:12 +0000
+Message-ID: <90245.rc451083811@nixpkgs.nixlore.dev>
 In-Reply-To: <90245.rc450947849@nixpkgs.nixlore.dev>
 References: <90245@nixpkgs.nixlore.dev> <90245.rc450947849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#discussion_r451071169
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245#discussion_r451083811
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share
 > +    cp -r fonts $out/share/
 
-It actually needs more lines, as each of the font file type subdirectories needs to be handled separately, but it should produce a slightly neater result in terms of directories and permissions, so I've done it anyway.
+Can't hurt to be explicit about what goes where :+1:
