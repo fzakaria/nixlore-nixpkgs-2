@@ -1,15 +1,28 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mario: init at version 0.0.155
-Date: Tue, 07 Jul 2020 23:10:58 +0000
-Message-ID: <90695.c655185329@nixpkgs.nixlore.dev>
-In-Reply-To: <90695@nixpkgs.nixlore.dev>
-References: <90695@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2020 23:15:16 +0000
+Message-ID: <90695.rc451195003@nixpkgs.nixlore.dev>
+In-Reply-To: <90695.patch.83d978c71bfc@nixpkgs.nixlore.dev>
+References: <90695@nixpkgs.nixlore.dev> <90695.patch.83d978c71bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90695#issuecomment-655185329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90695#discussion_r451195003
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Poetry2nix only uses IFD [if `builtins.fromTOML` isn't available](https://github.com/nix-community/poetry2nix/blob/e04e78308a11d7ca88ae52d3594f0c61117e8d67/lib.nix#L50-L69), see . And `builtins.fromTOML` has been [available since Nix 2.1](https://nixos.org/nix/manual/#ssec-relnotes-2.1). Recently the minimum required Nix version for nixpkgs [has been bumped to 2.2](https://github.com/NixOS/nixpkgs/pull/89476), so using poetry2nix should be allowed. I think ofborg just uses an older Nix version for the evaluation (cc @grahamc)
+> diff --git a/pkgs/applications/misc/mario/default.nix b/pkgs/applications/misc/mario/default.nix
+> @@ -0,0 +1,54 @@
+> +{ lib, poetry2nix, fetchFromGitHub, python3Packages }:
+> +
+> +poetry2nix.mkPoetryApplication rec {
+> +  src = python3Packages.fetchPypi {
+> +    pname = "mario";
+> +    version = "v0.0.155";
+> +    sha256 = "0ks95wchym32bv6h8cdqzzx67z5f46gxhc1k704w58i74vygm8p1";
+> +  };
+
+Wait no, false diagnosis. The problem is that poetry2nix can't use `builtins.fromTOML` without IFD if the file it needs to read is built from a derivation, which is what is done here.
+
+So instead what you need to do is copy the `pyproject.toml` and `poetry.lock` files into the `mario` directory, then assigning `projectDir = ./.`, so those files are used instead. Then no IFD is needed. This is also how poetry itself is packaged in nixpkgs, see https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry for an example.
