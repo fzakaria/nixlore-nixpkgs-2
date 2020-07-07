@@ -1,108 +1,88 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/47] deepin.deepin-image-viewer: 5.0.0 -> 5.6.3.2
-Date: Tue, 07 Jul 2020 19:35:57 +0000
-Message-ID: <92625.patch.79a9d3e955b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/47] deepin.gio-qt: init at 0.0.9
+Date: Tue, 07 Jul 2020 19:35:58 +0000
+Message-ID: <92625.patch.6f42fddce20d@nixpkgs.nixlore.dev>
 In-Reply-To: <92625@nixpkgs.nixlore.dev>
 References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/79a9d3e955b1051796a797bd774ab71d06e2f6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625/commits/6f42fddce20d44a183dd390240b67877f363337c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/deepin-image-viewer/default.nix    | 41 ++++++++++++-------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ pkgs/desktops/deepin/default.nix        |  1 +
+ pkgs/desktops/deepin/gio-qt/default.nix | 50 +++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/gio-qt/default.nix
 
-diff --git a/pkgs/desktops/deepin/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/deepin-image-viewer/default.nix
-index 43c18c85abcb..2a76f29ce84c 100644
---- a/pkgs/desktops/deepin/deepin-image-viewer/default.nix
-+++ b/pkgs/desktops/deepin/deepin-image-viewer/default.nix
-@@ -1,58 +1,71 @@
- { stdenv
- , mkDerivation
- , fetchFromGitHub
--, pkgconfig
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index b177b2ccf356..db75e9d89ed7 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -47,6 +47,7 @@ let
+     dtkcore = callPackage ./dtkcore { };
+     dtkwidget = callPackage ./dtkwidget { };
+     dtkwm = callPackage ./dtkwm { };
++    gio-qt = callPackage ./gio-qt { };
+     go-dbus-factory = callPackage ./go-dbus-factory { };
+     go-gir-generator = callPackage ./go-gir-generator { };
+     go-lib = callPackage ./go-lib { };
+diff --git a/pkgs/desktops/deepin/gio-qt/default.nix b/pkgs/desktops/deepin/gio-qt/default.nix
+new file mode 100644
+index 000000000000..035593dbe549
+--- /dev/null
++++ b/pkgs/desktops/deepin/gio-qt/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv
++, mkDerivation
++, fetchFromGitHub
++, cmake
 +, pkg-config
- , qmake
--, qttools
--, qtsvg
--, qtx11extras
- , dtkcore
-+, dtkgui
- , dtkwidget
--, qt5integration
- , freeimage
--, libraw
-+, gio-qt
- , libexif
-+, libraw
-+, qtmultimedia
-+, qtsvg
-+, qttools
-+, qtx11extras
-+, udisks2-qt5
- , deepin
- }:
- 
- mkDerivation rec {
-   pname = "deepin-image-viewer";
--  version = "5.0.0";
-+  version = "5.6.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "01524hfdy3wvdf07n9b3qb8jdpxzg2hwjpl4gxvr68qws5nbnb3c";
-+    sha256 = "02b5dkm9hcjhafvp0s7ssr7zal63xy8z0b8ax466b3dpsmrps851";
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig
++, glibmm
++, qtbase
++, deepin
++}:
++
++mkDerivation rec {
++  pname = "gio-qt";
++  version = "0.0.9";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "1v0bg0r0clfdlp10n6hb4kh7wyszama6mb8q91qhqd741bv0r4m9";
++  };
++
++  nativeBuildInputs = [
++    cmake
 +    pkg-config
-     qmake
-     qttools
-     deepin.setupHook
-   ];
- 
-   buildInputs = [
--    qtsvg
--    qtx11extras
-     dtkcore
-+    dtkgui
-     dtkwidget
--    qt5integration
-     freeimage
--    libraw
-+    gio-qt
-     libexif
-+    libraw
-+    qtmultimedia
-+    qtsvg
-+    qtx11extras
-+    udisks2-qt5
-   ];
- 
-   postPatch = ''
--    searchHardCodedPaths
++    deepin.setupHook
++  ];
++
++  propagatedBuildInputs = [
++    glibmm
++    qtbase
++  ];
++
++  postPatch = ''
 +    searchHardCodedPaths  # debugging
-+
-     patchShebangs viewer/generate_translations.sh
-+
-     fixPath $out /usr viewer/com.deepin.ImageViewer.service
-+
-     sed -i qimage-plugins/freeimage/freeimage.pro \
-            qimage-plugins/libraw/libraw.pro \
-       -e "s,\$\$\[QT_INSTALL_PLUGINS\],$out/$qtPluginPrefix,"
-   '';
- 
-+  postFixup = ''
-+    searchHardCodedPaths $out  # debugging
 +  '';
 +
-   passthru.updateScript = deepin.updateScript { inherit pname version src; };
- 
-   meta = with stdenv.lib; {
++  cmakeFlags = [
++    "-DBUILD_DOCS=OFF"
++  ];
++
++  passthru.updateScript = deepin.updateScript { inherit pname version src; };
++
++  meta = with stdenv.lib; {
++    description = "Qt wrapper library of Gio";
++    homepage = "https://github.com/linuxdeepin/gio-qt";
++    license = licenses.lgpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
