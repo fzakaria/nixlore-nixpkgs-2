@@ -1,37 +1,32 @@
-From: "Tethys Svensson" <freaken@freaken.dk>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] busybox: Use fetchzip instead of fetchTarball to get the dispatcher script
-Date: Tue, 07 Jul 2020 14:09:34 +0000
-Message-ID: <92581.patch.b657c899d6fd@nixpkgs.nixlore.dev>
-In-Reply-To: <92581@nixpkgs.nixlore.dev>
-References: <92581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plantuml-server: init at 1.2020.14
+Date: Tue, 07 Jul 2020 14:13:29 +0000
+Message-ID: <92582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92581/commits/b657c899d6fd5a09c3619302a20b63683a66f0f2
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92582
+X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/busybox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add PlantUML server package and service module. https://plantuml.com/server
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index f1b008b21032..60b4a582d528 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPackages, fetchurl
-+{ stdenv, lib, buildPackages, fetchurl, fetchzip
- , enableStatic ? false
- , enableMinimal ? false
- # Allow forcing musl without switching stdenv itself, e.g. for our bootstrapping:
-@@ -33,7 +33,7 @@ let
-   '';
- 
-   debianName = "busybox_1.30.1-5";
--  debianTarball = fetchTarball {
-+  debianTarball = fetchzip {
-     url = "http://deb.debian.org/debian/pool/main/b/busybox/${debianName}.debian.tar.xz";
-     sha256 = "03m4rvs2pd0hj0mdkdm3r4m1gh0bgwr0cvnqds297xnkfi5s01nx";
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92582
+base-commit: da09e0ebcd2dcd0d838761ac31cc33083c99b0b4
