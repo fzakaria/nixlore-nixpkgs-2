@@ -1,31 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] victoriametrics: add ldflags
-Date: Tue, 07 Jul 2020 22:48:08 +0000
-Message-ID: <92658.patch.cf5467dfa4af@nixpkgs.nixlore.dev>
-In-Reply-To: <92658@nixpkgs.nixlore.dev>
-References: <92658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnetCorePackages.sdk_3_1: 3.1.103 -> 3.1.301
+Date: Tue, 07 Jul 2020 22:53:46 +0000
+Message-ID: <92659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92658/commits/cf5467dfa4af073fc2f1dc3d628be5f68cd0839e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92659
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/victoriametrics/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
-index ae05f1e13018..c470dcf1fd09 100644
---- a/pkgs/servers/nosql/victoriametrics/default.nix
-+++ b/pkgs/servers/nosql/victoriametrics/default.nix
-@@ -13,6 +13,8 @@ buildGoPackage rec {
- 
-   goPackagePath = "github.com/VictoriaMetrics/VictoriaMetrics";
- 
-+  buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/lib/buildinfo.Version=${version}" ];
-+
-   meta = with lib; {
-     homepage = "https://victoriametrics.com/";
-     description = "fast, cost-effective and scalable time series database, long-term remote storage for Prometheus";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92659
+base-commit: 869dfc09c97cfcfbb0bce1890e10aeb17d033c39
