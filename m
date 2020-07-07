@@ -1,22 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.srsly: 2.0.1 -> 2.2.0
-Date: Tue, 07 Jul 2020 01:11:07 +0000
-Message-ID: <92504.r443497223@nixpkgs.nixlore.dev>
-In-Reply-To: <92504@nixpkgs.nixlore.dev>
-References: <92504@nixpkgs.nixlore.dev>
+Subject: Re: Atom crashes when opening the "select file" modal
+Date: Tue, 07 Jul 2020 01:53:42 +0000
+Message-ID: <92487.c654552010@nixpkgs.nixlore.dev>
+In-Reply-To: <92487@nixpkgs.nixlore.dev>
+References: <92487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92504#pullrequestreview-443497223
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92487#issuecomment-654552010
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I meant that you should check `/bin/atom` in the atom package.
 
-LGTM
+But now I looked into it and the issue is that Atom does not use the generic builder, which all setup hooks depend on, but does its own thing:
 
-Result of nixpkgs-review pr 92504 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-- python37Packages.spacy  - python37Packages.srsly  - python37Packages.textacy  - python37Packages.thinc  - python38Packages.spacy  - python38Packages.srsly  - python38Packages.textacy  - python38Packages.thinc
+https://github.com/NixOS/nixpkgs/blob/7403a99091311e09add64ef591d3f6503b223b46/pkgs/applications/editors/atom/default.nix#L44-L73
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+In particular, it does not run `preFixupPhases`, which is necessary for `wrapGAppsHook` to work.
+
+cc Atom maintainers @offlinehacker @nequissimus @ysndr
