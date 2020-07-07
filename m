@@ -1,34 +1,51 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.statsmodels: disable py2, abandonded
-Date: Tue, 07 Jul 2020 20:13:23 +0000
-Message-ID: <92633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.statsmodels: disable py2, abandonded
+Date: Tue, 07 Jul 2020 20:13:24 +0000
+Message-ID: <92633.patch.82f2f1bd78da@nixpkgs.nixlore.dev>
+In-Reply-To: <92633@nixpkgs.nixlore.dev>
+References: <92633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92633/commits/82f2f1bd78dafbf6874ab7cfcd627e0b5407a6c0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 ```
   Processing ./statsmodels-0.11.1-cp27-cp27mu-linux_x86_64.whl
   ERROR: Package 'statsmodels' requires a different Python: 2.7.18 not in '>=3.5'
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92633
-base-commit: 1d8018068278a717771e9ec4054dff1ebd3252b0
+ pkgs/development/python-modules/statsmodels/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
+index c65fb0990f0f..697bb624fe79 100644
+--- a/pkgs/development/python-modules/statsmodels/default.nix
++++ b/pkgs/development/python-modules/statsmodels/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+-, self
+ , buildPythonPackage
+ , fetchPypi
++, isPy27
+ , nose
+ , numpy
+ , scipy
+@@ -20,11 +20,13 @@ buildPythonPackage rec {
+     sha256 = "5bde3fa0a35a91b45dba7cbc28270b5b649ff1d721c89290883f6e831672d5f0";
+   };
+ 
+-  checkInputs = with self; [ nose ];
+-  propagatedBuildInputs = with self; [numpy scipy pandas patsy cython matplotlib];
++  nativeBuildInputs = [ cython ];
++  checkInputs = [ nose ];
++  propagatedBuildInputs = [ numpy scipy pandas patsy matplotlib ];
+ 
+   # Huge test suites with several test failures
+   doCheck = false;
++  pythonImportsCheck = [ "statsmodels" ];
+ 
+   meta = {
+     description = "Statistical computations and models for use with SciPy";
