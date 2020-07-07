@@ -1,33 +1,40 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Phil Wetzel" <phil@audido.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pycurl: Exclude flaky multi_timer_test. Fixes #77304
-Date: Tue, 07 Jul 2020 20:33:42 +0000
-Message-ID: <92636.patch.a84b797b28eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] mesa: 19.3.3 -> 19.3.5
+Date: Tue, 07 Jul 2020 20:33:43 +0000
+Message-ID: <92636.patch.580abb251dea@nixpkgs.nixlore.dev>
 In-Reply-To: <92636@nixpkgs.nixlore.dev>
 References: <92636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/a84b797b28eb104db758b5cb2b61ba8face6744b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92636/commits/580abb251deabbe7bd77dc58399b71c126f763d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6df4a98911e0cf1be889d5e7641494f9f4dad55)
 ---
- pkgs/development/python-modules/pycurl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index fb59c1c8267f..1b8961e82fcc 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -47,7 +47,8 @@ buildPythonPackage rec {
-                      and not test_libcurl_ssl_openssl" \
-                  --ignore=tests/getinfo_test.py \
-                  --ignore=tests/memory_mgmt_test.py \
--                 --ignore=tests/multi_memory_mgmt_test.py
-+                 --ignore=tests/multi_memory_mgmt_test.py \
-+                 --ignore=tests/multi_timer_test.py
-   '';
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 4e95e4771736..ff3351c6a2ae 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -27,7 +27,7 @@
+ with stdenv.lib;
  
-   preConfigure = ''
+ let
+-  version = "19.3.3";
++  version = "19.3.5";
+   branch  = versions.major version;
+ in
+ 
+@@ -42,7 +42,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "02czqdqf64i3az5p1allnxycyjad3x35cj0hz0017mi5pc84ikl1";
++    sha256 = "1dn6975sj25kx6a6x5054ql27lqlshkp5m8cg8nwhwdranq9b600";
+   };
+ 
+   prePatch = "patchShebangs .";
