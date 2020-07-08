@@ -1,23 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credstash: fix nativeBuildInputs
-Date: Wed, 08 Jul 2020 12:31:49 +0000
-Message-ID: <92561.rc451507998@nixpkgs.nixlore.dev>
-In-Reply-To: <92561.rc450990461@nixpkgs.nixlore.dev>
-References: <92561@nixpkgs.nixlore.dev> <92561.rc450990461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleft: 1.41.0 -> 1.45.3
+Date: Wed, 08 Jul 2020 13:04:19 +0000
+Message-ID: <92567.merged.1594213459@nixpkgs.nixlore.dev>
+In-Reply-To: <92567@nixpkgs.nixlore.dev>
+References: <92567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561#discussion_r451507998
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92567
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/credstash/default.nix b/pkgs/development/python-modules/credstash/default.nix
-> @@ -17,7 +17,7 @@ buildPythonPackage rec {
->    # file ensures that Python imports the module from site-packages library.
->    postInstall = "rm $out/bin/credstash.py";
->  
-> -  nativeBuildInputs = [ nose ];
-> +  nativeBuildInputs = [ pytest ];
-
-Should be good now. Strange it worked locally oO
+Merged into master as a07dbbee1bf7416651289d816c88dc2a77123b1e.
