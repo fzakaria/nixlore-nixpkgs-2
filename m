@@ -1,55 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish and motd options conflicting
-Date: Wed, 08 Jul 2020 06:48:37 +0000
-Message-ID: <92639.c655323604@nixpkgs.nixlore.dev>
-In-Reply-To: <92639@nixpkgs.nixlore.dev>
-References: <92639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: add scanimage to PATH in wrapper
+Date: Wed, 08 Jul 2020 07:03:36 +0000
+Message-ID: <92619.r444463761@nixpkgs.nixlore.dev>
+In-Reply-To: <92619@nixpkgs.nixlore.dev>
+References: <92619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92639#issuecomment-655323604
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92619#pullrequestreview-444463761
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I have checked and here are the results.
+Approved.
 
- 
-```
-  users.defaultUserShell = pkgs.bash;
-```
+Thanks a lot for making this change. I usually review applications by running them in a [bubblewrap](https://github.com/containers/bubblewrap). Since this doesn't expose environment variables and reveals only part of the filesystem, it helps finding implicit dependencies. With this change gscan2pdf runs without errors in the sandbox as well :tada:
 
-`bash` and login with `su` = nothing appears
-`bash` and login via `ssh` = motd appears
-`bash` and login in tty = motd appears
-`bash` and login via UI (gnome) = motd appears under the username box
+Result of `nixpkgs-review pr 92619` [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-  programs.fish.enable = true;
-  users.defaultUserShell = pkgs.fish;
-```
+  1 package built:
+- gscan2pdf
 
-`fish` and login with `su` = only fish welcome message appears
-`fish` and login with `ssh`= motd + fish welcome message appears
-`fish` and login with tty = motd + fish welcome message appears
-`fish` and login via UI (gnome) = motd appears under the username box
-
-
-```
-  programs.zsh.enable = true;
-  users.defaultUserShell = pkgs.zsh;
-```
-
-`zsh` and login with `su` = nothing appears
-`zsh` and login with `ssh` = motd appears
-`zsh` and login in tty = motd appears
-`zsh` and login via UI (gnome) = motd appears under the username box
-
-
-Conclusion:
-The motd message does not appear at all when logging in with the `su` command
-
-Edit:
-After reading https://www.unix.com/unix-for-dummies-questions-and-answers/216885-why-doesnt-motd-show-up-when-i-su-root.html & https://community.hpe.com/t5/system-administration/disable-motd-for-quot-su-quot-commands/td-p/4350791
-
-I guess that is for the better not to have motd when switching users with `su`. So hereby I close this issue as it asks for some behaviour not to be desired.
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
