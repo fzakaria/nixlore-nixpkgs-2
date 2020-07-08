@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liburing: bump version and fix cross compilation
-Date: Wed, 08 Jul 2020 04:09:10 +0000
-Message-ID: <91079.closed.1594181350@nixpkgs.nixlore.dev>
-In-Reply-To: <91079@nixpkgs.nixlore.dev>
-References: <91079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlykey: fix typo
+Date: Wed, 08 Jul 2020 06:59:22 +0000
+Message-ID: <91296.r444461431@nixpkgs.nixlore.dev>
+In-Reply-To: <91296@nixpkgs.nixlore.dev>
+References: <91296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91296#pullrequestreview-444461431
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
