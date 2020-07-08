@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earlyoom: 1.6 -> 1.6.1
-Date: Wed, 08 Jul 2020 05:28:59 +0000
-Message-ID: <92685.patch.2104aaaf51ea@nixpkgs.nixlore.dev>
-In-Reply-To: <92685@nixpkgs.nixlore.dev>
-References: <92685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.spacy: 2.3.0 -> 2.3.1
+Date: Wed, 08 Jul 2020 06:07:30 +0000
+Message-ID: <92686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92685/commits/2104aaaf51ea444dadef31edf324d8f6c63c0e53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92686
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/earlyoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-index 8233c065c2b4..575da8aca732 100644
---- a/pkgs/os-specific/linux/earlyoom/default.nix
-+++ b/pkgs/os-specific/linux/earlyoom/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "earlyoom";
--  version = "1.6";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = "earlyoom";
-     rev = "v${version}";
--    sha256 = "0g2bjsvnqq5h4g1k3a0x6ixb334wpzbm2gafl78b6ic6j45smwcs";
-+    sha256 = "1cn0bgbgiq69i8mk8zxly1f7j01afm82g672qzccz6swsi2637j4";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals withManpage [ pandoc installShellFiles ];
+Changelog:
+
+https://github.com/explosion/spaCy/releases/tag/v2.3.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92686
+base-commit: 20e6d74a60fdbff8ffcf1b992c727543ea4e64d6
