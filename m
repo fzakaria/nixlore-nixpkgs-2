@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlantis: 0.13.0 -> 0.14.0
-Date: Wed, 08 Jul 2020 02:54:02 +0000
-Message-ID: <92674.patch.e3bf856f1912@nixpkgs.nixlore.dev>
-In-Reply-To: <92674@nixpkgs.nixlore.dev>
-References: <92674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-lsp: init at 2020-07-07
+Date: Wed, 08 Jul 2020 02:55:48 +0000
+Message-ID: <92675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92674/commits/e3bf856f1912ac578b58ecf0e51175243133d448
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92675
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/atlantis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add https://github.com/ocaml/ocaml-lsp
 
-diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
-index 0152f80afbf3..19a62c1dc17a 100644
---- a/pkgs/applications/networking/cluster/atlantis/default.nix
-+++ b/pkgs/applications/networking/cluster/atlantis/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "atlantis";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "runatlantis";
-     repo = "atlantis";
-     rev = "v${version}";
--    sha256 = "1ymixbix9sxhzmixqm9yjm9181aqnwnllqnswr0fq0nljw4018dn";
-+    sha256 = "1g1bh1v3yd3dz80ckjrhspmsf78nw8hc907hh9jzbq62psqg4459";
-   };
- 
-   vendorSha256 = null;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92675
+base-commit: 0305468b9d1bcfdba070105ffa13405d4914da01
