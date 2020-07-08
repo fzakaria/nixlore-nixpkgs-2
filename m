@@ -1,39 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libinput: Fix commands
-Date: Wed, 08 Jul 2020 16:21:03 +0000
-Message-ID: <92715.r444928946@nixpkgs.nixlore.dev>
-In-Reply-To: <92715@nixpkgs.nixlore.dev>
-References: <92715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k9s: 0.19.4 -> 0.21.2
+Date: Wed, 08 Jul 2020 16:22:33 +0000
+Message-ID: <92725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92715#pullrequestreview-444928946
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92725
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update `k9` (https://github.com/derailed/k9s) to the latest version.  Changelogs can be found here: https://github.com/derailed/k9s/blob/master/change_logs/
 
-I tested the following
-```
-❯ sudo ./result-bin/bin/libinput measure touchpad-tap                                                                                        
-Touchpad: /dev/input/event15
+###### Things done
 
-Ready for recording data.
-Tap the touchpad multiple times with a single finger only.
-For useful data we recommend at least 20 taps.
-Ctrl+C to exit
-Touch sequences detected: 20
-^C
-Time: 
-  Max delta: 96ms
-  Min delta: 55ms
-  Average delta: 71ms
-  Median delta: 69ms
-  90th percentile: 91ms
-  95th percentile: 96ms
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-No issues.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92725
+base-commit: e0499e489c79d943acc3219086d5164aa4c31e40
