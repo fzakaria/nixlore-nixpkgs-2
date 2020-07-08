@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
-Date: Wed, 08 Jul 2020 14:41:59 +0000
-Message-ID: <89444.c655563154@nixpkgs.nixlore.dev>
-In-Reply-To: <89444@nixpkgs.nixlore.dev>
-References: <89444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
+Date: Wed, 08 Jul 2020 21:17:55 +0000
+Message-ID: <89416.rc451830890@nixpkgs.nixlore.dev>
+In-Reply-To: <89416.patch.c9daa81eff92@nixpkgs.nixlore.dev>
+References: <89416@nixpkgs.nixlore.dev> <89416.patch.c9daa81eff92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#issuecomment-655563154
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r451830890
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python packaging LGTM
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -35,10 +45,20 @@ let cfg = config.system.autoUpgrade; in
+> [...]
+> +          "extra-binary-caches"
+> +          "http://my-cache.example.org/"
+> +        ];
+>          description = ''
+>            Any additional flags passed to <command>nixos-rebuild</command>.
+> +
+> +          If you are using flakes and use a local repo you can add
+> +          <command>[ --update-input" "nixpkgs" "--commit-lock-file" ]</command>
 
-@jonringer Except the package is empty, see https://github.com/NixOS/nixpkgs/pull/89444#issuecomment-647064784.
+```suggestion
+          <command>[ "--update-input" "nixpkgs" "--commit-lock-file" ]</command>
+```
