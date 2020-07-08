@@ -1,27 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Wed, 08 Jul 2020 21:43:52 +0000
-Message-ID: <91424.rc451842322@nixpkgs.nixlore.dev>
-In-Reply-To: <91424.rc450016667@nixpkgs.nixlore.dev>
-References: <91424@nixpkgs.nixlore.dev> <91424.rc450016667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
+Date: Wed, 08 Jul 2020 22:32:52 +0000
+Message-ID: <91504.merged.1594247572@nixpkgs.nixlore.dev>
+In-Reply-To: <91504@nixpkgs.nixlore.dev>
+References: <91504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424#discussion_r451842322
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -31,6 +31,59 @@ in
-> [...]
-> +            option names, use the "config" name specified in the docs.
-> +            For example, to set <literal>--b2-hard-delete</literal> for a B2
-> +            remote, use <literal>hard_delete = "true"</literal> in the
-> +            attribute set.
-> +            Warning: Secrets set in here will be world-readable in the Nix
-> +            store! Consider using the <literal>rcloneConfigFile</literal>
-> +            option instead to specify secret values, which will take precedence
-> +            over options set here.
-
-@flokli if you're good with keeping both options, I'm going to resolve this thread.
+Merged into master as c57c9362815e48681e9a52ec86cf81e38fe1ce6c.
