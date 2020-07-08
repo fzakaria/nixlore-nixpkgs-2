@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnsl: 1.2.0 -> 1.3.0
-Date: Wed, 08 Jul 2020 09:44:02 +0000
-Message-ID: <92693.patch.248163c0b364@nixpkgs.nixlore.dev>
-In-Reply-To: <92693@nixpkgs.nixlore.dev>
-References: <92693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clickhouse: 19.17.9.60 -> 20.5.2.7
+Date: Wed, 08 Jul 2020 09:45:29 +0000
+Message-ID: <92694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92693/commits/248163c0b3648dc9c6439c94340f64efa654d6a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92694
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libnsl/default.nix b/pkgs/development/libraries/libnsl/default.nix
-index 1e925eb7b476..76aa3c99e335 100644
---- a/pkgs/development/libraries/libnsl/default.nix
-+++ b/pkgs/development/libraries/libnsl/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnsl";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "thkukuk";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1chzqhcgh0yia9js8mh92cmhyka7rh32ql6b3mgdk26n94dqzs8b";
-+    sha256 = "1dayj5i4bh65gn7zkciacnwv2a0ghm6nn58d78rsi4zby4lyj5w5";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Implements #90354
+
+~~I tried the nixpkgs-review command, but I'm not sure if it worked - I got `No diff detected, stopping review...` which seems wrong~~
+nixpkgs-review builds only clickhouse and gives it a clean chit
+
+llvm was bumped from 7 to 9 to match what Clickhouse recommends
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92694
+base-commit: cefa2ad525a9096f220dffca00202ef9aad6a77a
