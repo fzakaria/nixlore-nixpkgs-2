@@ -1,52 +1,38 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutter: 3.36.3 -> 3.36.4
-Date: Wed, 08 Jul 2020 10:52:15 +0000
-Message-ID: <92699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutter: 3.36.3 -> 3.36.4
+Date: Wed, 08 Jul 2020 10:52:16 +0000
+Message-ID: <92699.patch.d763e8ec81f7@nixpkgs.nixlore.dev>
+In-Reply-To: <92699@nixpkgs.nixlore.dev>
+References: <92699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92699/commits/d763e8ec81f7940687f949f2490cacf662e20b6b
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for mutter.
-```
-3.36.4
-======
-* Fix crash on area screenshots with fractional scaling [Sebastian; !1320]
-* Do not paint textures of fully obscured windows [Robert; !1326]
-* Turn off CRTCs as well when enabling DPMS [Michel; !1240]
-* Improve selection support
-  [Robert, Carlos, Sebastian; !1330, !1193, !1253, !1255, !1293, !1350]
-* Use a more appropriate combine function on opaque areas [Daniel; !1331]
-* Fix remote desktop being broken without screencast session [Olivier; #1307]
-* Fix popovers disappearing on wayland and HiDPI [Robert; #1312]
-* Fixed crashes [Jonas Å.; !1317]
-* Plugged memory leaks [Jonas Å.; !1283]
-* Misc. bug fixes and cleanups
-  [Corentin, Sebastian, Jonas Å., Jonas D.; !1314, !1321, !1295, !1333]
-
-Contributors:
-  Jonas Dreßler, Michel Dänzer, Olivier Fourdan, Carlos Garnacho,
-  Sebastian Keller, Robert Mader, Corentin Noël, Daniel van Vugt, Jonas Ådahl
-
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92699
-base-commit: 36eb2d22e7310fdd35be926e3945da23bf3c8699
+ pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index 42697911bd48..569bde9b3397 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -44,13 +44,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutter";
+-  version = "3.36.3";
++  version = "3.36.4";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1lpf7anlm073npmfqc5n005kyj12j0ym8y9dqg9q7448ilp79kka";
++    sha256 = "0p3jglw6f2h67kwk89qz1rz23y25lip8m2mp2xshf2vrg4a930as";
+   };
+ 
+   mesonFlags = [
