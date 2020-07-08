@@ -1,27 +1,35 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: create separate lib output
-Date: Wed, 08 Jul 2020 05:21:28 +0000
-Message-ID: <92617.c655292642@nixpkgs.nixlore.dev>
-In-Reply-To: <92617@nixpkgs.nixlore.dev>
-References: <92617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterhorn: fix build
+Date: Wed, 08 Jul 2020 06:05:53 +0000
+Message-ID: <92618.rc451303303@nixpkgs.nixlore.dev>
+In-Reply-To: <92618.rc451237255@nixpkgs.nixlore.dev>
+References: <92618@nixpkgs.nixlore.dev> <92618.rc451237255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92617#issuecomment-655292642
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92618#discussion_r451303303
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. I have amended the commit message with the following:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -930,6 +930,9 @@ self: super: {
+>    cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
+>    stack = generateOptparseApplicativeCompletion "stack" super.stack;
+>  
+> +  # matterhorn needs this
+> +  Unique = doJailbreak super.Unique;
 
-```
-Before this change, the libtorch dependency adds 746MiB:
+@Kiwi I'm sorry that you end up having to keep fixing this.
 
-% nix path-info -S `realpath result-dev`
-/nix/store/10rmy81bjk628sfpbj2szxlws6brq1xn-python3.8-pytorch-1.5.1-dev   782203848
+The nixpkgs haskell packages generally follow Stackage, which has major updates about every 3 to 6 months.  For packages that are in stackage, nixpkgs generally has good support, and you don't end up having to fix things too often.
 
-With this change it is reduced to 196MiB:
+For packages not in Stackage, it needs a lot more work from the nixpkgs maintainers to make sure everything compiles together.  You are much more likely to see packages failing that are not in stackage.
 
-% nix path-info -S `realpath result-lib`
-/nix/store/bck65lf0z7gdhcf89w1zs5nz333lhgwa-python3.8-pytorch-1.5.1-lib   205865056
-```
+Also, users will sometimes go through and remove things like `doJailbreak` when they are no longer needed.  My guess is that at some point `Unique` was compiling correctly without `doJailbreak`, so someone removed.  Then possibly with a future update of `Unique` or stackage, version bounds were incorrect again, so it needs to be fixed again.
+
+The easiest solution here is to get `Unique` (and possibly `matterhorn`) into Stackage.
+
+If you don't want to do that, then possibly create issues upstream and urge the maintainers to make new releases that fix versioning problems.  Many packages have versions that are too strict, and really require frequent updates from their maintainers.  For maintainers that don't want to do this, they should use versions that are not as strict.
+
+If upstream is not responsive, then we generally use `doJailbreak` here in nixpkgs, but it is the nixpkgs users responsibility to be vigilant when the package ends up breaking again.
