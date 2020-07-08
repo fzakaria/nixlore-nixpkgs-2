@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-way: 0.3.2 -> 0.4.0
-Date: Wed, 08 Jul 2020 17:00:26 +0000
-Message-ID: <92730.patch.b9d29dad1346@nixpkgs.nixlore.dev>
-In-Reply-To: <92730@nixpkgs.nixlore.dev>
-References: <92730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.west: init at 0.7.2
+Date: Wed, 08 Jul 2020 17:08:44 +0000
+Message-ID: <92713.rc451698569@nixpkgs.nixlore.dev>
+In-Reply-To: <92713.patch.cb5a1a1f5e59@nixpkgs.nixlore.dev>
+References: <92713@nixpkgs.nixlore.dev> <92713.patch.cb5a1a1f5e59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92730/commits/b9d29dad13468b928b9623d3ddf9834e39612d8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92713#discussion_r451698569
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/the-way/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/west/default.nix b/pkgs/development/python-modules/west/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    pyyaml
+> +    pykwalify
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +  ];
+> +
 
-diff --git a/pkgs/development/tools/the-way/default.nix b/pkgs/development/tools/the-way/default.nix
-index 99b0e4cd1897..dc859347899f 100644
---- a/pkgs/development/tools/the-way/default.nix
-+++ b/pkgs/development/tools/the-way/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "the-way";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "out-of-cheese-error";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "02aa4iwwi89r6sj1q5sj74n2cy1rj94yfh39cp97zlx4lam9pj6b";
-+    sha256 = "0q7yg90yxnpaafg6sg7mqkh86qkn43kxy73p9nqkkgrikdnrjh5a";
-   };
- 
--  cargoSha256 = "09d9gaa83djfkfdx3m4d3kkq550q8y67wb292mrj4xb0kcfrhnpq";
-+  cargoSha256 = "1a747bmc6s007ram0w4xf1y2nb3pphvqnlx59098lr3v7gllp7x3";
-   checkFlags = "--test-threads=1";
- 
-   meta = with stdenv.lib; {
+There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors.
+
+```
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+```
