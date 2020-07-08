@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-tool: Init at unstable-2020-05-19
-Date: Wed, 08 Jul 2020 06:39:55 +0000
-Message-ID: <92657.rc451315740@nixpkgs.nixlore.dev>
-In-Reply-To: <92657.patch.cc1fadf581a0@nixpkgs.nixlore.dev>
-References: <92657@nixpkgs.nixlore.dev> <92657.patch.cc1fadf581a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [20.03] Pantheon updates 2020-07-07
+Date: Wed, 08 Jul 2020 06:40:51 +0000
+Message-ID: <92684.merged.1594190451@nixpkgs.nixlore.dev>
+In-Reply-To: <92684@nixpkgs.nixlore.dev>
+References: <92684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92657#discussion_r451315740
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92684
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/cc-tool/default.nix b/pkgs/development/tools/misc/cc-tool/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    owner = "dashesy";
-> +    repo = "cc-tool";
-> +    rev = "19e707eafaaddee8b996ad27a9f3e1aafcb900d2";
-> +    sha256 = "1f78j498fdd36xbci57jkgh25gq14g3b6xmp76imdpar0jkpyljv";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ libusb1 boost autoconf libtool automake ];
-
-`autoconf`, `libtool`, and `automake` should be in `nativeBuildInputs`. But see my comment about `autoreconfHook`.
+Merged into release-20.03 as 0cfa467f8771ca585b3e122806c8337f5025bd92.
