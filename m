@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
-Date: Wed, 08 Jul 2020 05:16:43 +0000
-Message-ID: <89444.r444419003@nixpkgs.nixlore.dev>
-In-Reply-To: <89444@nixpkgs.nixlore.dev>
-References: <89444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
+Date: Wed, 08 Jul 2020 07:00:57 +0000
+Message-ID: <89416.rc451324556@nixpkgs.nixlore.dev>
+In-Reply-To: <89416.rc450723425@nixpkgs.nixlore.dev>
+References: <89416@nixpkgs.nixlore.dev> <89416.rc450723425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#pullrequestreview-444419003
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r451324556
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -82,11 +98,23 @@ let cfg = config.system.autoUpgrade; in
+> [...]
+> -      [ "--no-build-output" ]
+> -      ++ (if cfg.channel == null
+> -          then [ "--upgrade" ]
+> -          else [ "-I" "nixpkgs=${cfg.channel}/nixexprs.tar.xz" ]);
+> +    assertions = [{
+> +      assertion = !((cfg.channel != null) && (cfg.flake != null));
+> +      message = ''
+> +        Updating nixos with the use of flakes cannot use channels.
 
-python packaging LGTM
-
-not sure about service/test
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+used your example
