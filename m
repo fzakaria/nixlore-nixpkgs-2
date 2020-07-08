@@ -1,48 +1,56 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-tool: Init at unstable-2020-05-19
-Date: Wed, 08 Jul 2020 11:02:05 +0000
-Message-ID: <92657.rc451458718@nixpkgs.nixlore.dev>
-In-Reply-To: <92657.rc451358134@nixpkgs.nixlore.dev>
-References: <92657@nixpkgs.nixlore.dev> <92657.rc451358134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-shell: 3.36.3 -> 3.36.4
+Date: Wed, 08 Jul 2020 11:03:32 +0000
+Message-ID: <92701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92657#discussion_r451458718
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92701
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/cc-tool/default.nix b/pkgs/development/tools/misc/cc-tool/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meta = with stdenv.lib; {
-> +    description = "Command line tool for the Texas Instruments CC Debugger";
-> +    longDescription = ''
-> +      cc-tool provides support for Texas Instruments CC Debugger
-> +    '';
-> +    homepage = "https://github.com/dashesy/cc-tool";
-> +    license = licenses.gpl2;
-> +    platforms = with platforms; linux;
-
-It compiles fine on macOS :+1: . This looks almost good to go. My only worry is that the udev rules make the device world-writable, which is not nice from a security perspective. I am not sure how serious a threat this is, but I guess it could be used by another account to reflash a device? One option would be to do something like the following change, which only makes the device only accessible to root and members of `plugdev`:
-
-```diff
-diff --git a/pkgs/development/tools/misc/cc-tool/default.nix b/pkgs/development/tools/misc/cc-tool/default.nix
-index fa9f7b10c09..6be0ab2acb5 100644
---- a/pkgs/development/tools/misc/cc-tool/default.nix
-+++ b/pkgs/development/tools/misc/cc-tool/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ boost libusb1 ];
- 
-+  postPatch = ''
-+    substituteInPlace udev/90-cc-debugger.rules \
-+      --replace 'MODE="0666"' 'MODE="0660", GROUP="plugdev", TAG+="uaccess"'
-+  '';
-+
-   postInstall = ''
-     install -D udev/90-cc-debugger.rules $out/lib/udev/rules.d/90-cc-debugger.rules
-   '';
+###### Motivation for this change
+Version bump for gnome-shell.
 ```
 
-Any opinions? (I couldn't test the above, since I don't have such a device.)
+3.36.4
+======
+* Hide switch-user button on lock screen if unsupported [Chingkai; #2687]
+* Improve world clocks styling [PrOF-kk; #2825]
+* Improve calendar-server performance [Florian, Milan; #1875]
+* Fix regressions in redesigned modal dialogs [Florian, Jonas; #2491, !1336]
+* Better support sandboxed apps with multiple .desktop files [Florian; #219]
+* Fix on-screen keyboard size in portrait orientation [Florian; #2349]
+* Support scrolling anywhere in slider menu items [Peter; #2795]
+* Fixed crash [Marco; #2643]
+* Plugged leaks [Sebastian, Florian; !1306, !1341]
+* Misc. bug fixes and cleanups [Jonas, Daniel, Florian, Sebastian, MOZGIII,
+  Koki; !1119, !1289, !1331, !1192, !1340, !1327, !1279]
+
+Contributors:
+  Marco Trevisan (Treviño), Chingkai, Milan Crha, Jonas Dreßler, Koki Fukuda,
+  Sebastian Keller, MOZGIII, Robert Mader, Florian Müllner, PrOF-kk,
+  Peter Simonyi, Daniel van Vugt
+
+Translators:
+  Matej Urbančič [sl], sicklylife [ja], Fabio Tomat [fur],
+  Baurzhan Muftakhidinov [kk], Daniel Șerbănescu [ro]
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92701
+base-commit: 36eb2d22e7310fdd35be926e3945da23bf3c8699
