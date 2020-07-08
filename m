@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnupg: unable to locate a valid pinentry command
-Date: Wed, 08 Jul 2020 20:54:48 +0000
-Message-ID: <92084.c655751911@nixpkgs.nixlore.dev>
-In-Reply-To: <92084@nixpkgs.nixlore.dev>
-References: <92084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncpp: fix generated pkg-config file
+Date: Wed, 08 Jul 2020 22:15:43 +0000
+Message-ID: <92307.merged.1594246543@nixpkgs.nixlore.dev>
+In-Reply-To: <92307@nixpkgs.nixlore.dev>
+References: <92307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92084#issuecomment-655751911
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92307
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer do you use home-manager or not? Is this a graphical or non-graphical system? Can you show us the output of `systemctl --user cat gpg-agent.service`?
+Merged into master as 9b763e2e0912d1ec0b52e2d0b67767774d9203ea.
