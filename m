@@ -1,39 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] afflib: 3.7.18 -> 3.7.19
-Date: Wed, 08 Jul 2020 02:36:44 +0000
-Message-ID: <92672.patch.91f71f2e403c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] afflib: enable on darwin
+Date: Wed, 08 Jul 2020 02:36:45 +0000
+Message-ID: <92672.patch.6a8ef827bd5e@nixpkgs.nixlore.dev>
 In-Reply-To: <92672@nixpkgs.nixlore.dev>
 References: <92672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92672/commits/91f71f2e403c8464896b315f3b7134edb1326582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92672/commits/6a8ef827bd5e277b352b80ad7cd7f9ee62a2b005
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/afflib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/afflib/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/afflib/default.nix b/pkgs/development/libraries/afflib/default.nix
-index 716517262616..f9ae839c0536 100644
+index f9ae839c0536..030ff73f97f8 100644
 --- a/pkgs/development/libraries/afflib/default.nix
 +++ b/pkgs/development/libraries/afflib/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "3.7.18";
-+  version = "3.7.19";
-   pname = "afflib";
- 
-   src = fetchFromGitHub {
-     owner = "sshock";
-     repo = "AFFLIBv3";
-     rev = "v${version}";
--    sha256 = "0963gw316p4nyxa9zxmgif29p8i99k898av2g78g28dxafqj3w8c";
-+    sha256 = "1qs843yi33yqbp0scqirn753lxzg762rz6xy2h3f8f77fijqj2qb";
+@@ -14,12 +14,13 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ zlib curl expat fuse openssl python3 ];
++  buildInputs = [ zlib curl expat openssl python3 ]
++    ++ stdenv.lib.optionals stdenv.isLinux [ fuse ];
+ 
+   meta = {
+     homepage = "http://afflib.sourceforge.net/";
+     description = "Advanced forensic format library";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+     license = stdenv.lib.licenses.bsdOriginal;
+     maintainers = [ stdenv.lib.maintainers.raskin ];
+     inherit version;
