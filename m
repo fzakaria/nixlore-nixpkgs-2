@@ -1,32 +1,35 @@
-From: "Kyle Ondy" <kyle@ondy.org>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: enable on darwin
-Date: Wed, 08 Jul 2020 14:44:56 +0000
-Message-ID: <92718.patch.b1792aab1280@nixpkgs.nixlore.dev>
-In-Reply-To: <92718@nixpkgs.nixlore.dev>
-References: <92718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb: 4.0.12 -> 4.2.8
+Date: Wed, 08 Jul 2020 15:04:38 +0000
+Message-ID: <92719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92718/commits/b1792aab12808384405a8ea5d9380d54a54da387
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92719
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit enable spaceship-prompt to be used on darwin machines.
----
- pkgs/shells/zsh/spaceship-prompt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Not strictly an upgrade, but adds a new mongodb-4_2 target with the
+current mongodb from that branch.
 
-diff --git a/pkgs/shells/zsh/spaceship-prompt/default.nix b/pkgs/shells/zsh/spaceship-prompt/default.nix
-index e1839d5dd07f..feb82790e87f 100644
---- a/pkgs/shells/zsh/spaceship-prompt/default.nix
-+++ b/pkgs/shells/zsh/spaceship-prompt/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     description = "Zsh prompt for Astronauts";
-     homepage = "https://github.com/denysdovhan/spaceship-prompt/";
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ nyanloutre ];
-   };
- }
+###### Motivation for this change
+Current mongodb isn't packaged, would like it to be.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92719
+base-commit: c4fff129f01b6859931619f8738e7afae8cfc008
