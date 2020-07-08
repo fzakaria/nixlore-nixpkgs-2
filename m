@@ -1,27 +1,27 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
-Date: Wed, 08 Jul 2020 07:01:27 +0000
-Message-ID: <89416.rc451324811@nixpkgs.nixlore.dev>
-In-Reply-To: <89416.rc450461184@nixpkgs.nixlore.dev>
-References: <89416@nixpkgs.nixlore.dev> <89416.rc450461184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
+Date: Wed, 08 Jul 2020 08:22:35 +0000
+Message-ID: <89444.rc451368816@nixpkgs.nixlore.dev>
+In-Reply-To: <89444.patch.8774b9090daa@nixpkgs.nixlore.dev>
+References: <89444@nixpkgs.nixlore.dev> <89444.patch.8774b9090daa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r451324811
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#discussion_r451368816
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -82,11 +98,23 @@ let cfg = config.system.autoUpgrade; in
+> diff --git a/nixos/modules/services/misc/pinnwand.nix b/nixos/modules/services/misc/pinnwand.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +        (if cfg.channel == null then
-> +          [ "--upgrade" ]
-> +        else [
-> +          "-I"
-> +          "nixpkgs=${cfg.channel}/nixexprs.tar.xz"
-> +        ])
-> +      else
-> +        [ "--flake ${cfg.flake}" ]);
+> +  '';
+> +in
+> +{
+> +  options.services.pinnwand = {
+> +    enable = mkEnableOption "Pinnwand";
+> +
+> +    port = mkOption {
+> +      type = types.int;
 
-added it to the description to not break systems without flake support.
+`types.port`
