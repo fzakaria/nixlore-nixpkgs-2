@@ -1,56 +1,36 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-shell: 3.36.3 -> 3.36.4
-Date: Wed, 08 Jul 2020 11:03:32 +0000
-Message-ID: <92701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell: 3.36.3 -> 3.36.4
+Date: Wed, 08 Jul 2020 11:03:33 +0000
+Message-ID: <92701.patch.d1390b2ff1db@nixpkgs.nixlore.dev>
+In-Reply-To: <92701@nixpkgs.nixlore.dev>
+References: <92701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92701/commits/d1390b2ff1db06154988911cffb25c33ec3a29dd
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for gnome-shell.
-```
-
-3.36.4
-======
-* Hide switch-user button on lock screen if unsupported [Chingkai; #2687]
-* Improve world clocks styling [PrOF-kk; #2825]
-* Improve calendar-server performance [Florian, Milan; #1875]
-* Fix regressions in redesigned modal dialogs [Florian, Jonas; #2491, !1336]
-* Better support sandboxed apps with multiple .desktop files [Florian; #219]
-* Fix on-screen keyboard size in portrait orientation [Florian; #2349]
-* Support scrolling anywhere in slider menu items [Peter; #2795]
-* Fixed crash [Marco; #2643]
-* Plugged leaks [Sebastian, Florian; !1306, !1341]
-* Misc. bug fixes and cleanups [Jonas, Daniel, Florian, Sebastian, MOZGIII,
-  Koki; !1119, !1289, !1331, !1192, !1340, !1327, !1279]
-
-Contributors:
-  Marco Trevisan (Treviño), Chingkai, Milan Crha, Jonas Dreßler, Koki Fukuda,
-  Sebastian Keller, MOZGIII, Robert Mader, Florian Müllner, PrOF-kk,
-  Peter Simonyi, Daniel van Vugt
-
-Translators:
-  Matej Urbančič [sl], sicklylife [ja], Fabio Tomat [fur],
-  Baurzhan Muftakhidinov [kk], Daniel Șerbănescu [ro]
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92701
-base-commit: 36eb2d22e7310fdd35be926e3945da23bf3c8699
+ pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+index 37962d0c69d4..b734a60cc26c 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+@@ -17,11 +17,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "gnome-shell";
+-  version = "3.36.3";
++  version = "3.36.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1fs51lcaal4lnx6m5a3j8922yjbjk32khznx77cxb2db1zvspn46";
++    sha256 = "1nyibrr98ijn65z9ki0k7xzcwcliwy2jqssz0l0jalpbkhnr751d";
+   };
+ 
+   LANG = "en_US.UTF-8";
