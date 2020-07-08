@@ -1,31 +1,38 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] convos: 4.22 -> 4.23
-Date: Wed, 08 Jul 2020 11:06:01 +0000
-Message-ID: <92702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] convos: 4.22 -> 4.23
+Date: Wed, 08 Jul 2020 11:06:02 +0000
+Message-ID: <92702.patch.aa72205323a1@nixpkgs.nixlore.dev>
+In-Reply-To: <92702@nixpkgs.nixlore.dev>
+References: <92702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92702/commits/aa72205323a1b6e8e044e1dd7c2a01d46412eadc
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nordaaker/convos/blob/4.23/Changes
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92702
-base-commit: 36eb2d22e7310fdd35be926e3945da23bf3c8699
+ pkgs/applications/networking/irc/convos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
+index 5d497fe5139c..8dd545494d17 100644
+--- a/pkgs/applications/networking/irc/convos/default.nix
++++ b/pkgs/applications/networking/irc/convos/default.nix
+@@ -6,13 +6,13 @@ with stdenv.lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "convos";
+-  version = "4.22";
++  version = "4.23";
+ 
+   src = fetchFromGitHub rec {
+     owner = "Nordaaker";
+     repo = pname;
+     rev = version;
+-    sha256 = "0a5wq88ncbn7kwcw3z4wdl1wxmx5vq5a7crb1bvbvskgwwy8zfx8";
++    sha256 = "0py9dvqf67vhgdlx20jzwnh313ns1d29yiiqgijydyfj2lflyz12";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ]
