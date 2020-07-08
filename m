@@ -1,74 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3.pkgs.certbot-dns-rfc2136: init at 1.6.0
-Date: Wed, 08 Jul 2020 09:52:55 +0000
-Message-ID: <92696.patch.ee9123ddb989@nixpkgs.nixlore.dev>
-In-Reply-To: <92696@nixpkgs.nixlore.dev>
-References: <92696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jabcode: init at git-2020-05-13
+Date: Wed, 08 Jul 2020 09:56:08 +0000
+Message-ID: <92697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92696/commits/ee9123ddb9894b3ff0796f7895bc28603e1b27f1
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92697
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../certbot-dns-rfc2136/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
+###### Motivation for this change
+`jabcode` consists of a library and reader/writer executables for the JAB bar code format. It constitutes the reference implementation of what will be an ISO standard (NP23634).
 
-diff --git a/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
-new file mode 100644
-index 000000000000..19e53aa20cc9
---- /dev/null
-+++ b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
-@@ -0,0 +1,35 @@
-+{ buildPythonPackage
-+, acme
-+, certbot
-+, dnspython
-+, isPy3k
-+, pytest
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  inherit (certbot) src version;
-+
-+  pname = "certbot-dns-rfc2136";
-+
-+  propagatedBuildInputs = [
-+    acme
-+    certbot
-+    dnspython
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+    pytestCheckHook
-+  ];
-+
-+  disabled = !isPy3k;
-+
-+  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
-+
-+  sourceRoot = "source/${pname}";
-+
-+  meta = certbot.meta // {
-+    description = "RFC 2136 DNS Authenticator plugin for Certbot";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99e8975e3857..4340f6a30ee7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -581,6 +581,8 @@ in {
- 
-   certbot-dns-cloudflare = callPackage ../development/python-modules/certbot-dns-cloudflare { };
- 
-+  certbot-dns-rfc2136 = callPackage ../development/python-modules/certbot-dns-rfc2136 { };
-+
-   certbot-dns-route53 = callPackage ../development/python-modules/certbot-dns-route53 { };
- 
-   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92697
+base-commit: bfb7ac3d83ab3a24954b48c2d556aa6c69f53bb7
