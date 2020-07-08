@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2html: 2020 -> 2020.2
-Date: Wed, 08 Jul 2020 19:53:21 +0000
-Message-ID: <92313.c655722602@nixpkgs.nixlore.dev>
-In-Reply-To: <92313@nixpkgs.nixlore.dev>
-References: <92313@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gnupg: unable to locate a valid pinentry command
+Date: Wed, 08 Jul 2020 20:54:48 +0000
+Message-ID: <92084.c655751911@nixpkgs.nixlore.dev>
+In-Reply-To: <92084@nixpkgs.nixlore.dev>
+References: <92084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92313#issuecomment-655722602
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92084#issuecomment-655751911
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test this weekend, thanks.
+@jonringer do you use home-manager or not? Is this a graphical or non-graphical system? Can you show us the output of `systemctl --user cat gpg-agent.service`?
