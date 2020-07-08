@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Wed, 08 Jul 2020 13:52:09 +0000
-Message-ID: <92220.r444778002@nixpkgs.nixlore.dev>
-In-Reply-To: <92220@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ferdi: init at 5.5.0; franz: 5.4.1 -> 5.5.0
+Date: Wed, 08 Jul 2020 13:56:30 +0000
+Message-ID: <92155.c655536782@nixpkgs.nixlore.dev>
+In-Reply-To: <92155@nixpkgs.nixlore.dev>
+References: <92155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#pullrequestreview-444778002
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92155#issuecomment-655536782
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some style stuff on the package
+@GrahamcOfBorg build ferdi franz
