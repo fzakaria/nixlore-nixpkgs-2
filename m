@@ -1,22 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server: init at 1.2020.14
-Date: Wed, 08 Jul 2020 17:53:20 +0000
-Message-ID: <92582.rc451724961@nixpkgs.nixlore.dev>
-In-Reply-To: <92582.rc451221124@nixpkgs.nixlore.dev>
-References: <92582@nixpkgs.nixlore.dev> <92582.rc451221124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.0.8 -> 13.0.9
+Date: Wed, 08 Jul 2020 18:12:34 +0000
+Message-ID: <92635.merged.1594231954@nixpkgs.nixlore.dev>
+In-Reply-To: <92635@nixpkgs.nixlore.dev>
+References: <92635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92582#discussion_r451724961
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92635
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8170,6 +8170,12 @@
->      githubId = 483735;
->      name = "Dmitry Geurkov";
->    };
-> +  truh = {
-
-done
+Merged into master as 6e63209f28ccbc95b6286822347840894cdaef14.
