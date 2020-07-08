@@ -1,27 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykwalify: init at 1.7.0
-Date: Wed, 08 Jul 2020 05:23:58 +0000
-Message-ID: <91965.r444421391@nixpkgs.nixlore.dev>
-In-Reply-To: <91965@nixpkgs.nixlore.dev>
-References: <91965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
+Date: Wed, 08 Jul 2020 07:07:19 +0000
+Message-ID: <91758.rc451327337@nixpkgs.nixlore.dev>
+In-Reply-To: <91758.patch.a6715ae510b3@nixpkgs.nixlore.dev>
+References: <91758@nixpkgs.nixlore.dev> <91758.patch.a6715ae510b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91965#pullrequestreview-444421391
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r451327337
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
+> @@ -1,72 +1,77 @@
+> [...]
+> -  version = "1.3.4";
+> -  nailgunCommit = "d7ed5db"; # Fetched from https://github.com/scalacenter/bloop/releases/download/v${version}/install.py
+> -
+> -  client = stdenv.mkDerivation {
+> -    name = "${baseName}-client-${version}";
+> +{ stdenv, fetchurl, coursier,
+> + autoPatchelfHook, 
+> + lib, zlib }:
 
-diff LGTM
-commits LGTM
-has tests :+1: 
-
+```suggestion
+{ stdenv
+, fetchurl
+, coursier
+, autoPatchelfHook
+, lib
+, zlib 
+}:
 ```
-https://github.com/NixOS/nixpkgs/pull/91965
-3 packages built:
-python27Packages.pykwalify python37Packages.pykwalify python38Packages.pykwalify
-```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I personally think this looks/works best
