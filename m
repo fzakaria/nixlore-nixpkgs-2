@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Wed, 08 Jul 2020 21:54:03 +0000
-Message-ID: <92676.rc451846546@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 21:54:12 +0000
+Message-ID: <92676.rc451846609@nixpkgs.nixlore.dev>
 In-Reply-To: <92676.patch.5bf4838d5fb8@nixpkgs.nixlore.dev>
 References: <92676@nixpkgs.nixlore.dev> <92676.patch.5bf4838d5fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#discussion_r451846546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#discussion_r451846609
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,64 @@
 > [...]
 > +
+> +##### General review
+> +
 > +- [ ] changes are backward compatible
 > +- [ ] removed options are declared with `mkRemovedOptionModule`
 > +- [ ] changes that are not backward compatible are documented in release notes
 > +- [ ] module tests succeed on ARCHITECTURE
 > +- [ ] options types are appropriate
-> +- [ ] options description is set
-> +- [ ] options example is provided
 
-`option's`?
+what does `types are appropriate` mean?
