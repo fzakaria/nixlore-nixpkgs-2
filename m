@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: fix systemd.network.netdevs.<name>.vlanConfig.Id example
-Date: Wed, 08 Jul 2020 18:44:33 +0000
-Message-ID: <92740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: fix systemd.network.netdevs.<name>.vlanConfig.Id example
+Date: Wed, 08 Jul 2020 18:44:34 +0000
+Message-ID: <92740.patch.9e5f550af983@nixpkgs.nixlore.dev>
+In-Reply-To: <92740@nixpkgs.nixlore.dev>
+References: <92740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92740/commits/9e5f550af9836105d01faffecde22cf192e09414
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,20 @@ Content-Transfer-Encoding: 8bit
 This is passed as integer, not string.
 
 Closes https://github.com/NixOS/nixpkgs/issues/91172.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92740
-base-commit: 1ceecdd109d0c30fd48fc6af295d9c8b05d6c6c6
+ nixos/modules/system/boot/networkd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index b0545363b330..3ca43a75c26f 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -488,7 +488,7 @@ let
+ 
+     vlanConfig = mkOption {
+       default = {};
+-      example = { Id = "4"; };
++      example = { Id = 4; };
+       type = types.addCheck (types.attrsOf unitOption) checkVlan;
+       description = ''
+         Each attribute in this set specifies an option in the
