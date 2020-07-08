@@ -1,81 +1,38 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] tdesktop: 1.9.9 -> 1.9.12
-Date: Wed, 08 Jul 2020 19:37:18 +0000
-Message-ID: <92744.patch.6a322515f6f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] tdesktop: 1.9.12 -> 1.9.13
+Date: Wed, 08 Jul 2020 19:37:19 +0000
+Message-ID: <92744.patch.46c4d8859d41@nixpkgs.nixlore.dev>
 In-Reply-To: <92744@nixpkgs.nixlore.dev>
 References: <92744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92744/commits/6a322515f6f5f8582819e67bfc08e7c78a84aa4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92744/commits/46c4d8859d41f5e4df74fdc2788633db9f3e1bbd
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I skipped the packaging of mapbox-variant for now.
-(cherry picked from commit d0729f83230e551e2c094d98bcc3919a2d331c0a)
+(cherry picked from commit a59a557cf69c582036c585a5eaa0d4ac0ef07ed6)
 ---
- .../telegram/tdesktop/default.nix                  | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index f4ade0767261..05dbfbdaf968 100644
+index 05dbfbdaf968..ec7e4e68312d 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -1,7 +1,8 @@
- { mkDerivation, lib, fetchurl, fetchsvn
- , pkgconfig, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
--, qtbase, qtimageformats, gtk3, libappindicator-gtk3, enchant2, lz4, xxHash
-+, qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
- , dee, ffmpeg_4, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
-+, tl-expected, microsoft_gsl
- # TODO: Shouldn't be required:
- , pcre, xorg, utillinux, libselinux, libsepol, epoxy, at-spi2-core, libXtst
- , xdg_utils
-@@ -18,17 +19,15 @@ with lib;
+@@ -19,12 +19,12 @@ with lib;
  
  mkDerivation rec {
    pname = "telegram-desktop";
--  version = "1.9.9";
-+  version = "1.9.12";
+-  version = "1.9.12";
++  version = "1.9.13";
  
    # Telegram-Desktop with submodules
    src = fetchurl {
      url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
--    sha256 = "08bxlqiapj9yqj9ywni33n5k7n3ckgfhv200snjqyqy9waqph1i6";
-+    sha256 = "1xjf2fh6qry4q6frq2ixmn1k0rsc72h4j0zmahfsggyl3j5mgkx1";
+-    sha256 = "1xjf2fh6qry4q6frq2ixmn1k0rsc72h4j0zmahfsggyl3j5mgkx1";
++    sha256 = "1cd1vy5f0hin01jp7agdr56axwd8539rkngb7c16x17bhj5r7rm7";
    };
  
    postPatch = ''
--    substituteInPlace Telegram/SourceFiles/platform/linux/linux_libs.cpp \
--      --replace '"appindicator3"' '"${libappindicator-gtk3}/lib/libappindicator3.so"'
-     substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
-       --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
-     substituteInPlace Telegram/CMakeLists.txt \
-@@ -42,8 +41,9 @@ mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig cmake ninja python3 wrapGAppsHook wrapQtAppsHook ];
- 
-   buildInputs = [
--    qtbase qtimageformats gtk3 libappindicator-gtk3 enchant2 lz4 xxHash
-+    qtbase qtimageformats gtk3 libsForQt5.libdbusmenu enchant2 lz4 xxHash
-     dee ffmpeg_4 openalSoft minizip libopus alsaLib libpulseaudio range-v3
-+    tl-expected microsoft_gsl
-     # TODO: Shouldn't be required:
-     pcre xorg.libpthreadstubs xorg.libXdmcp utillinux libselinux libsepol epoxy at-spi2-core libXtst
-   ];
-@@ -58,6 +58,7 @@ mkDerivation rec {
-     "-DDESKTOP_APP_USE_GLIBC_WRAPS=OFF"
-     "-DDESKTOP_APP_USE_PACKAGED=ON"
-     "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
-+    "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
-     "-DDESKTOP_APP_DISABLE_CRASH_REPORTS=ON"
-     "-DTDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME=ON"
-     "-DTDESKTOP_DISABLE_DESKTOP_FILE_GENERATION=ON"
-@@ -80,6 +81,7 @@ mkDerivation rec {
-   #   - upstream: https://github.com/grishka/libtgvoip
-   # Both of these packages are included in this PR (kotatogram-desktop):
-   # https://github.com/NixOS/nixpkgs/pull/75210
-+  # TODO: Package mapbox-variant
- 
-   postFixup = ''
-     # This is necessary to run Telegram in a pure environment.
