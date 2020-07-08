@@ -1,33 +1,66 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: 2.5.4 -> 2.6.0
-Date: Wed, 08 Jul 2020 17:18:50 +0000
-Message-ID: <92732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: 2.5.4 -> 2.6.0
+Date: Wed, 08 Jul 2020 17:18:51 +0000
+Message-ID: <92732.patch.412a50c805ef@nixpkgs.nixlore.dev>
+In-Reply-To: <92732@nixpkgs.nixlore.dev>
+References: <92732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92732/commits/412a50c805ef609629ed31263093c6869dcb08aa
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update: https://keepassxc.org/blog/2020-07-07-2.6.0-released/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92732
-base-commit: 8447475f5a6c3868cf258c2690f1a88d6f59d1eb
+ pkgs/applications/misc/keepassx/community.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index 469b4cf5ea6d..86ea1d6d5045 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -6,6 +6,7 @@
+ , qttools
+ , darwin
+ 
++, asciidoctor
+ , curl
+ , glibcLocales
+ , libXi
+@@ -39,13 +40,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "keepassxc";
+-  version = "2.5.4";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     rev = version;
+-    sha256 = "1xih9q1pxszalc0l29fmjxwn1vrrrrbnhc8gmi8brw5sclhbs6bh";
++    sha256 = "0yi6kxnsrqirjn6hxhwym2krzf86qxf3kc6bfpkmiaggnd2kqpkp";
+   };
+ 
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang [
+@@ -63,11 +64,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./darwin.patch
+-    # use wl-copy on Wayland - can be dropped with the next version update
+-    (fetchpatch {
+-      url = "https://github.com/keepassxreboot/keepassxc/commit/6128e5d58294f26411160f44da91087ebe7f4b07.patch";
+-      sha256 = "16q0h7kijqjdbskmk4ar6p3g8vcxr0bq1zrlq2bk16pk10nv4bh1";
+-    })
+   ];
+ 
+   cmakeFlags = [
+@@ -97,6 +93,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake wrapQtAppsHook qttools ];
+ 
+   buildInputs = [
++    asciidoctor
+     curl
+     glibcLocales
+     libXi
