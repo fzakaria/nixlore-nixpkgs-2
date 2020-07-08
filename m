@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] telepresence: fix build
-Date: Wed, 08 Jul 2020 22:14:26 +0000
-Message-ID: <92743.rc451854718@nixpkgs.nixlore.dev>
-In-Reply-To: <92743.patch.258bebd31de6@nixpkgs.nixlore.dev>
-References: <92743@nixpkgs.nixlore.dev> <92743.patch.258bebd31de6@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 22:21:09 +0000
+Message-ID: <92743.rc451857186@nixpkgs.nixlore.dev>
+In-Reply-To: <92743.rc451854718@nixpkgs.nixlore.dev>
+References: <92743@nixpkgs.nixlore.dev> <92743.rc451854718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92743#discussion_r451854718
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92743#discussion_r451857186
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        nativeBuildInputs = p.nativeBuildInputs ++ [ git ];
 
-I assume this is no longer needed?
-
-```suggestion
-```
+Yup indeed!
