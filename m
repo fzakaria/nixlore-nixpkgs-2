@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/networkd: update options
-Date: Wed, 08 Jul 2020 18:50:02 +0000
-Message-ID: <91960.r445032298@nixpkgs.nixlore.dev>
-In-Reply-To: <91960@nixpkgs.nixlore.dev>
-References: <91960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esphome: 1.14.4 -> 1.14.5
+Date: Wed, 08 Jul 2020 19:30:37 +0000
+Message-ID: <91804.c655711816@nixpkgs.nixlore.dev>
+In-Reply-To: <91804@nixpkgs.nixlore.dev>
+References: <91804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91960#pullrequestreview-445032298
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91804#issuecomment-655711816
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if we should add a note to the assertion-functions in `systemd-lib.nix` which state that deprecated options are removed from the upstream man-pages and aren't supported by that module and for changed names, it should be referred to the upstream release-notes.
+Upstream added click to their requirements and I think we're good to go here.
