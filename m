@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honggfuzz: init at 2.2
-Date: Wed, 08 Jul 2020 04:01:09 +0000
-Message-ID: <90364.merged.1594180869@nixpkgs.nixlore.dev>
-In-Reply-To: <90364@nixpkgs.nixlore.dev>
-References: <90364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd.luks.devices: add preOpenCommands and postOpenCommands
+Date: Wed, 08 Jul 2020 07:02:24 +0000
+Message-ID: <90307.r444463132@nixpkgs.nixlore.dev>
+In-Reply-To: <90307@nixpkgs.nixlore.dev>
+References: <90307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90364
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90307#pullrequestreview-444463132
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da69bcf22704d148fbb64a155a6fd0d0165ffd6.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
