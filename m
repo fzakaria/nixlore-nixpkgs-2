@@ -1,27 +1,18 @@
-From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telepresence: fix build
-Date: Wed, 08 Jul 2020 22:21:09 +0000
-Message-ID: <92743.rc451857186@nixpkgs.nixlore.dev>
-In-Reply-To: <92743.rc451854718@nixpkgs.nixlore.dev>
-References: <92743@nixpkgs.nixlore.dev> <92743.rc451854718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exoscale-cli: 1.12.0 -> 1.14.0
+Date: Wed, 08 Jul 2020 22:29:16 +0000
+Message-ID: <92705.c655790643@nixpkgs.nixlore.dev>
+In-Reply-To: <92705@nixpkgs.nixlore.dev>
+References: <92705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92743#discussion_r451857186
-X-GitHub-Login: MasseGuillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92705#issuecomment-655790643
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/telepresence/default.nix b/pkgs/tools/networking/telepresence/default.nix
-> @@ -1,26 +1,35 @@
-> [...]
-> +        src = fetchFromGitHub {
-> +          owner = "datawire";
-> +          repo = "sshuttle";
-> +          rev = sshuttleTelepresenceRev;
-> +          sha256 = "1lp5b0h9v59igf8wybjn42w6ajw08blhiqmjwp4r7qnvmvmyaxhh";
-> +        };
-> +
-> +        nativeBuildInputs = p.nativeBuildInputs ++ [ git ];
+Result of `nixpkgs-review pr 92705` [1](https://github.com/Mic92/nixpkgs-review)
 
-Yup indeed!
+  1 package built:
+- exoscale-cli
