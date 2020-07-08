@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] gitlab: 12.10.13 -> 12.10.14
-Date: Wed, 08 Jul 2020 18:16:01 +0000
-Message-ID: <92637.merged.1594232161@nixpkgs.nixlore.dev>
-In-Reply-To: <92637@nixpkgs.nixlore.dev>
-References: <92637@nixpkgs.nixlore.dev>
+Subject: Re: Some applications installed via nix-env crashes outside nixos
+Date: Wed, 08 Jul 2020 18:20:46 +0000
+Message-ID: <92579.c655679898@nixpkgs.nixlore.dev>
+In-Reply-To: <92579@nixpkgs.nixlore.dev>
+References: <92579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92579#issuecomment-655679898
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as d57d32e4e1bb0b25a67bf3645338a4beff007531.
+These fontconfig are the result of applications reading from `/etc/fonts/fonts.conf`, whose contents are outside of Nix' control on non-NixOS, so font rendering might be in various stages of brokennes and pretty much dependent on your system - there's not much we can do here unfortunately.
