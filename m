@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evolution-ews: init at 3.36.4
-Date: Wed, 08 Jul 2020 06:21:26 +0000
-Message-ID: <91504.rc451308601@nixpkgs.nixlore.dev>
-In-Reply-To: <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
-References: <91504@nixpkgs.nixlore.dev> <91504.patch.150aa2cba3cf@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 06:29:10 +0000
+Message-ID: <91504.rc451311573@nixpkgs.nixlore.dev>
+In-Reply-To: <91504.rc451308601@nixpkgs.nixlore.dev>
+References: <91504@nixpkgs.nixlore.dev> <91504.rc451308601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r451308601
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91504#discussion_r451311573
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with stdenv.lib; {
 
-homepage?
+There is this Gnome Wiki https://wiki.gnome.org/Apps/Evolution/EWS but I don't think it is worth adding since it is more like a todo list for evolution-ews
