@@ -1,35 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wallabag: apply patches to add missing migrations in initial setup
-Date: Wed, 08 Jul 2020 04:36:45 +0000
-Message-ID: <92679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wallabag: apply patches to add missing migrations in initial setup
+Date: Wed, 08 Jul 2020 04:36:46 +0000
+Message-ID: <92679.patch.b07693e71826@nixpkgs.nixlore.dev>
+In-Reply-To: <92679@nixpkgs.nixlore.dev>
+References: <92679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92679/commits/b07693e71826d79953c28f7ee2a95a08e2e72e7d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a missing migration preventing new setups.
-
 Fixes: https://github.com/wallabag/wallabag/issues/3662
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92679
-base-commit: 9da69bcf22704d148fbb64a155a6fd0d0165ffd6
+ pkgs/servers/web-apps/wallabag/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
+index e4f1a3009ee1..48afdc5c01da 100644
+--- a/pkgs/servers/web-apps/wallabag/default.nix
++++ b/pkgs/servers/web-apps/wallabag/default.nix
+@@ -13,7 +13,15 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" ];
+ 
+-  patches = [ ./wallabag-data.patch ]; # exposes $WALLABAG_DATA
++  patches = [
++    ./wallabag-data.patch # exposes $WALLABAG_DATA
++    (fetchurl {
++      # Fixes "Uncaught RuntimeException: Setting "piwik_enabled" couldn't be found."; https://github.com/wallabag/wallabag/issues/3662
++      # Remove >= 2.4.0
++      url = "https://github.com/wallabag/wallabag/pull/3868.patch";
++      sha256 = "0pfxsv8ncaxkjkybim3v3iswmfv1vbjlzmvj50nn9blvjwc9gxjg";
++    })
++  ];
+ 
+   dontBuild = true;
+ 
