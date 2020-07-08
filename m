@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_add_warning_comment_to_=E2=80=9Cboot?= =?utf-8?q?=E2=80=9D_packages_=E2=80=A6?=
-Date: Wed, 08 Jul 2020 22:46:17 +0000
-Message-ID: <91636.c655796257@nixpkgs.nixlore.dev>
-In-Reply-To: <91636@nixpkgs.nixlore.dev>
-References: <91636@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyside2: fails to build on nixos-unstable
+Date: Wed, 08 Jul 2020 22:57:05 +0000
+Message-ID: <91726.c655799704@nixpkgs.nixlore.dev>
+In-Reply-To: <91726@nixpkgs.nixlore.dev>
+References: <91726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91636#issuecomment-655796257
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91726#issuecomment-655799704
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(offtopic) It would be great to allow impure derivations be depended upon by fixed-output derivations, and `fetchpatch` use  that so it works either way.
-
-CC @edolstra
+looks like updating pyside2 to 5.12.6 fixed this issue on my fork: https://github.com/ashkitten/nixpkgs/commit/9ad580585cea1e706fc2b7cb0e0d775b5982bca5
