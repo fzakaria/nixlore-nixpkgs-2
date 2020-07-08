@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.5.4 -> 2.6.0
-Date: Wed, 08 Jul 2020 20:47:20 +0000
-Message-ID: <92732.merged.1594241240@nixpkgs.nixlore.dev>
-In-Reply-To: <92732@nixpkgs.nixlore.dev>
-References: <92732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] jailbreak rebase on ghc 8.6
+Date: Wed, 08 Jul 2020 20:47:45 +0000
+Message-ID: <92748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92732
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92748
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1fdb65d506caa4428a67d73739d12f73abfe74d.
+###### Motivation for this change
+
+Rebase depends on time 1.9.*, which apparently isn't the version in nixpkgs master.
+This change allows rebase and all packages that depend on it to compile.
+This surfaced while building haskell-language-server for ghc 8.6.5 (see [this thread](https://github.com/NixOS/nixpkgs/pull/91279#issuecomment-655708168))
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92748
+base-commit: 141f9ce8073ac98205acaae18ea0f550fbba2b3d
