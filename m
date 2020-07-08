@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liburing: bump version and fix cross compilation
-Date: Wed, 08 Jul 2020 04:02:01 +0000
-Message-ID: <91079.c655269163@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 04:09:09 +0000
+Message-ID: <91079.c655271091@nixpkgs.nixlore.dev>
 In-Reply-To: <91079@nixpkgs.nixlore.dev>
 References: <91079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079#issuecomment-655269163
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079#issuecomment-655271091
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-liburing 0.7 will be coming out pretty soon, and I wanted some of the bugfixes/improvements from the Git version in the mean time. Should we just wait for that, I suppose?
+Yeah, it would certainly be easier to wait for that version that fiddle with extracting patches for nixpkgs. Will close.
+
+Hope everything's well with you @thoughtpolice.
