@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiio: 0.20 -> 0.21
-Date: Wed, 08 Jul 2020 22:06:49 +0000
-Message-ID: <92047.merged.1594246009@nixpkgs.nixlore.dev>
-In-Reply-To: <92047@nixpkgs.nixlore.dev>
-References: <92047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_add_warning_comment_to_=E2=80=9Cboot?= =?utf-8?q?=E2=80=9D_packages_=E2=80=A6?=
+Date: Wed, 08 Jul 2020 22:45:39 +0000
+Message-ID: <91636.r445178478@nixpkgs.nixlore.dev>
+In-Reply-To: <91636@nixpkgs.nixlore.dev>
+References: <91636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92047
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91636#pullrequestreview-445178478
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ff58e6f1c87eee2dad740aa6f36185c58469e9.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
