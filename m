@@ -1,141 +1,53 @@
 From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] chore: incorporate @ma27 feedback
-Date: Wed, 08 Jul 2020 03:07:14 +0000
-Message-ID: <92676.patch.7ece41f451e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] chore: remote old template
+Date: Wed, 08 Jul 2020 03:07:15 +0000
+Message-ID: <92676.patch.cf4aa609def9@nixpkgs.nixlore.dev>
 In-Reply-To: <92676@nixpkgs.nixlore.dev>
 References: <92676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676/commits/7ece41f451e3e336910c5569e866518010cf6ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676/commits/cf4aa609def91b9625dcb0c6eedc0949180246f5
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/PULL_REQUEST_TEMPLATE/module_update.md  | 8 ++++----
- .github/PULL_REQUEST_TEMPLATE/new_module.md     | 6 +++---
- .github/PULL_REQUEST_TEMPLATE/new_package.md    | 6 +++---
- .github/PULL_REQUEST_TEMPLATE/package_update.md | 6 +++---
- 4 files changed, 13 insertions(+), 13 deletions(-)
+ .github/PULL_REQUEST_TEMPLATE.md | 28 ----------------------------
+ 1 file changed, 28 deletions(-)
+ delete mode 100644 .github/PULL_REQUEST_TEMPLATE.md
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE/module_update.md b/.github/PULL_REQUEST_TEMPLATE/module_update.md
-index c2a6eb8689f5..20f830ee63e1 100644
---- a/.github/PULL_REQUEST_TEMPLATE/module_update.md
-+++ b/.github/PULL_REQUEST_TEMPLATE/module_update.md
-@@ -18,19 +18,19 @@ Reviewing guidelines:  https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/d
- - [ ] changes are backward compatible
- - [ ] removed options are declared with `mkRemovedOptionModule`
- - [ ] changes that are not backward compatible are documented in release notes
--- [ ] module tests succeed on ARCHITECTURE
-+- [ ] module tests succeed
- - [ ] options types are appropriate
- - [ ] options description is set
- - [ ] options example is provided
- - [ ] fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
- 
- ##### Package build
--<!-- Tipp: pipe those commands through bash directly from your editor -->
-+<!-- Tip: pipe those commands through bash directly from your editor -->
- 
- ```
- uname -srm
- ---
--lsb_release -a
-+nix-shell -p lsb-release --run "lsb_release -a" 2> /dev/null
- ```
- 
- <details>
-@@ -53,7 +53,7 @@ and test "not ok" binaries manually
- -->
- for cmd in $(ls ./results/**/**/**); do if $($cmd --help > /dev/null); then echo "- [x] \`$cmd --help\`: ok"; else "- [ ] \`$cmd --help\`: not ok -- tested otherwise"; fi; done
- 
--##### Documentation (if aplicable)
-+##### Documentation (if applicable)
- 
- - [ ] updated documentation
- - [ ] introduced no ortographical errors
-diff --git a/.github/PULL_REQUEST_TEMPLATE/new_module.md b/.github/PULL_REQUEST_TEMPLATE/new_module.md
-index 4d7e915020d6..b7a972116728 100644
---- a/.github/PULL_REQUEST_TEMPLATE/new_module.md
-+++ b/.github/PULL_REQUEST_TEMPLATE/new_module.md
-@@ -16,7 +16,7 @@ Reviewing guidelines:  https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/d
- ##### General review
- 
- - [ ] module path fits the guidelines
--- [ ] module tests succeed on ARCHITECTURE
-+- [ ] module tests succeed
- - [ ] options have appropriate types
- - [ ] options have default
- - [ ] options have example
-@@ -26,12 +26,12 @@ Reviewing guidelines:  https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/d
- - [ ] fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
- 
- ##### Package build
--<!-- Tipp: pipe those commands through bash directly from your editor -->
-+<!-- Tip: pipe those commands through bash directly from your editor -->
- 
- ```
- uname -srm
- ---
--lsb_release -a
-+nix-shell -p lsb-release --run "lsb_release -a" 2> /dev/null
- ```
- 
- <details>
-diff --git a/.github/PULL_REQUEST_TEMPLATE/new_package.md b/.github/PULL_REQUEST_TEMPLATE/new_package.md
-index cce935cd96bc..32148e3134aa 100644
---- a/.github/PULL_REQUEST_TEMPLATE/new_package.md
-+++ b/.github/PULL_REQUEST_TEMPLATE/new_package.md
-@@ -29,12 +29,12 @@ Reviewing guidelines:  https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/d
- - [ ] patches that are remotely available are fetched with `fetchpatch`
- 
- ##### Package build
--<!-- Tipp: pipe those commands through bash directly from your editor -->
-+<!-- Tip: pipe those commands through bash directly from your editor -->
- 
- ```
- uname -srm
- ---
--lsb_release -a
-+nix-shell -p lsb-release --run "lsb_release -a" 2> /dev/null
- ```
- 
- <details>
-@@ -57,7 +57,7 @@ and test "not ok" binaries manually
- -->
- for cmd in $(ls ./results/**/**/**); do if $($cmd --help > /dev/null); then echo "- [x] \`$cmd --help\`: ok"; else "- [ ] \`$cmd --help\`: not ok -- tested otherwise"; fi; done##### Package build
- 
--##### Documentation (if aplicable)
-+##### Documentation (if applicable)
- 
- - [ ] updated documentation
- - [ ] introduced no ortographical errors
-diff --git a/.github/PULL_REQUEST_TEMPLATE/package_update.md b/.github/PULL_REQUEST_TEMPLATE/package_update.md
-index 02ad57d59c33..46a335039aea 100644
---- a/.github/PULL_REQUEST_TEMPLATE/package_update.md
-+++ b/.github/PULL_REQUEST_TEMPLATE/package_update.md
-@@ -20,12 +20,12 @@ Reviewing guidelines:  https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/d
- - [ ] fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
- 
- ##### Package build
--<!-- Tipp: pipe those commands through bash directly from your editor -->
-+<!-- Tip: pipe those commands through bash directly from your editor -->
- 
- ```
- uname -srm
- ---
--lsb_release -a
-+nix-shell -p lsb-release --run "lsb_release -a" 2> /dev/null
- ```
- 
- <details>
-@@ -48,7 +48,7 @@ and test "not ok" binaries manually
- -->
- for cmd in $(ls ./results/**/**/**); do if $($cmd --help > /dev/null); then echo "- [x] \`$cmd --help\`: ok"; else "- [ ] \`$cmd --help\`: not ok -- tested otherwise"; fi; done
- 
--##### Documentation (if aplicable)
-+##### Documentation (if applicable)
- 
- - [ ] updated documentation
- - [ ] introduced no ortographical errors
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+deleted file mode 100644
+index 48b84f8c36ce..000000000000
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ /dev/null
+@@ -1,28 +0,0 @@
+-<!--
+-To help with the large amounts of pull requests, we would appreciate your
+-reviews of other pull requests, especially simple package updates. Just leave a
+-comment describing what you have tested in the relevant package/service.
+-Reviewing helps to reduce the average time-to-merge for everyone.
+-Thanks a lot if you do!
+-List of open PRs: https://github.com/NixOS/nixpkgs/pulls
+-Reviewing guidelines: https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download/1/nixpkgs/manual.html#chap-reviewing-contributions
+--->
+-
+-###### Motivation for this change
+-
+-
+-###### Things done
+-
+-<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers. -->
+-
+-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+-- Built on platform(s)
+-   - [ ] NixOS
+-   - [ ] macOS
+-   - [ ] other Linux distributions
+-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+-- [ ] Ensured that relevant documentation is up to date
+-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
