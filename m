@@ -1,33 +1,33 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 0.12.27 -> 0.12.28
-Date: Wed, 08 Jul 2020 02:49:04 +0000
-Message-ID: <92673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 0.12.27 -> 0.12.28
+Date: Wed, 08 Jul 2020 02:49:05 +0000
+Message-ID: <92673.patch.95a0e2fc29b8@nixpkgs.nixlore.dev>
+In-Reply-To: <92673@nixpkgs.nixlore.dev>
+References: <92673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92673/commits/95a0e2fc29b850d48d2150492ff7f9158dca4cc0
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade. I tested the outcome locally for some subcommands of the main executable (plan, fmt, validate, init)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92673
-base-commit: 29cf4de2054b6d44fcba8a1b1a30257150c78ffa
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index e375970823b8..1596f7dd9c04 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -118,8 +118,8 @@ in rec {
+   terraform_0_11-full = terraform_0_11.full;
+ 
+   terraform_0_12 = pluggable (generic {
+-    version = "0.12.27";
+-    sha256 = "1m5inlcrqklbb22vqphyq280wqrimxbkk75zp1d2q29wb74awf7h";
++    version = "0.12.28";
++    sha256 = "05ymr6vc0sqh1sia0qawhz0mag8jdrq157mbj9bkdpsnlyv209p3";
+     patches = [
+         ./provider-path.patch
+         (fetchpatch {
