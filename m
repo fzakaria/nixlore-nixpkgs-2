@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] chore: modernize PR template
-Date: Wed, 08 Jul 2020 00:11:37 +0000
-Message-ID: <92612.rc451211504@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2020 00:31:45 +0000
+Message-ID: <92612.rc451216690@nixpkgs.nixlore.dev>
 In-Reply-To: <92612.rc451192710@nixpkgs.nixlore.dev>
 References: <92612@nixpkgs.nixlore.dev> <92612.rc451192710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612#discussion_r451211504
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92612#discussion_r451216690
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- [ ] Tested sucessful build of final PR `GITHUB_TOKEN=<YOUR_TOKEN> nixpkgs-review pr <pr-number>`.
 
-https://github.com/Mic92/nixpkgs-review/issues/115
+Well, there is `nixpkgs-review rev HEAD` which can be used by the pullrequester, maybe we could add a comment like ````
