@@ -1,32 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] python3Packages.setuptools: 47.3.1 -> 49.1.0
-Date: Wed, 08 Jul 2020 17:27:47 +0000
-Message-ID: <92733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.setuptools: 47.3.1 -> 49.1.0
+Date: Wed, 08 Jul 2020 17:27:48 +0000
+Message-ID: <92733.patch.9b74b441a979@nixpkgs.nixlore.dev>
+In-Reply-To: <92733@nixpkgs.nixlore.dev>
+References: <92733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92733/commits/9b74b441a9799539662022b41cb7ccdd006ad992
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-they just did a new release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92733
-base-commit: 9ad2c16249709d7e7262be3ac34d09278f12becd
+ pkgs/development/python-modules/setuptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index b618ec6f634b..473bb3ed9b5f 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -13,7 +13,7 @@
+ 
+ let
+   pname = "setuptools";
+-  version = "47.3.1";
++  version = "49.1.0";
+ 
+   # Create an sdist of setuptools
+   sdist = stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ let
+       owner = "pypa";
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "0sy3p4ibgqx67hzn1f254jh8070a8kl9g2la62p3c74k2x7p0r7f";
++      sha256 = "053vrn03kbcajrvmxcd7p7nalr23xfdhw42lwvdprr054df8f775";
+       name = "${pname}-${version}-source";
+     };
+ 
