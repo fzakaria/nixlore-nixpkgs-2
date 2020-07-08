@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Tue, 07 Jul 2020 17:23:34 +0000
-Message-ID: <89793.c655010117@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace issues
+Date: Wed, 08 Jul 2020 17:14:36 +0000
+Message-ID: <89806.c655647451@nixpkgs.nixlore.dev>
+In-Reply-To: <89806@nixpkgs.nixlore.dev>
+References: <89806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-655010117
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806#issuecomment-655647451
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I wonder whether we could set up a separate hydra job to eval this branch. Just to avoid it breaking `staging` all the time (as happened in the previous binutils bump attempt)
+@cebaa can you recheck #90692 with 20.06? I cannot reproduce the glib error there anymore.
