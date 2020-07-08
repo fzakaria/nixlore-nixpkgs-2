@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutris: add xorg.xkbcomp
-Date: Wed, 08 Jul 2020 00:18:26 +0000
-Message-ID: <92667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: add xorg.xkbcomp
+Date: Wed, 08 Jul 2020 00:18:27 +0000
+Message-ID: <92667.patch.df99f195e84f@nixpkgs.nixlore.dev>
+In-Reply-To: <92667@nixpkgs.nixlore.dev>
+References: <92667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92667/commits/df99f195e84f0cb0eb7f2b51533198155ea82733
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-follow-up to #92629
-`xorg.xkbcomp` is also needed.
 ```
 Traceback (most recent call last):
   File "/nix/store/v1mzyrrnmm9xm7mhqps6pdxdyvkgb154-lutris-original-0.5.6/lib/python3.8/site-packages/lutris/exceptions.py", line 36, in wrapper
@@ -26,20 +24,19 @@ Traceback (most recent call last):
     raise child_exception_type(errno_num, err_msg, err_filename)
 FileNotFoundError: [Errno 2] No such file or directory: 'xkbcomp'
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92667
-base-commit: dc16bda3fe0b01ef2b3ec9d2e6a7387d6d4c46eb
+ pkgs/applications/misc/lutris/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index 2b0e8fd2648a..99e24eea1589 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -57,6 +57,7 @@ let
+     fluidsynth
+     xorgserver
+     xorg.setxkbmap
++    xorg.xkbcomp
+   ];
+ 
+   gstDeps = with gst_all_1; [
