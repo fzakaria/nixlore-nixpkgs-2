@@ -1,23 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_keysmith:_0.1_=E2=86=92_0.2?=
-Date: Wed, 08 Jul 2020 05:17:14 +0000
-Message-ID: <91961.c655291206@nixpkgs.nixlore.dev>
-In-Reply-To: <91961@nixpkgs.nixlore.dev>
-References: <91961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykwalify: init at 1.7.0
+Date: Wed, 08 Jul 2020 05:23:58 +0000
+Message-ID: <91965.r444421391@nixpkgs.nixlore.dev>
+In-Reply-To: <91965@nixpkgs.nixlore.dev>
+References: <91965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91961#issuecomment-655291206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91965#pullrequestreview-444421391
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:(
+Approved.
+
+diff LGTM
+commits LGTM
+has tests :+1: 
+
 ```
-[nix-shell:/home/jon/.cache/nixpkgs-review/pr-91961]$ ./results//keysmith/bin/keysmith
-QQmlApplicationEngine failed to load component
-qrc:/main.qml:23 module "Oath.Validators" is not installed
-qrc:/main.qml:22 module "Oath" is not installed
-qrc:/main.qml:23 module "Oath.Validators" is not installed
-qrc:/main.qml:22 module "Oath" is not installed
+https://github.com/NixOS/nixpkgs/pull/91965
+3 packages built:
+python27Packages.pykwalify python37Packages.pykwalify python38Packages.pykwalify
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
