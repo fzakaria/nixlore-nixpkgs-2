@@ -1,44 +1,39 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "Las" <las@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Wed, 08 Jul 2020 11:41:13 +0000
-Message-ID: <92708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add l-as
+Date: Wed, 08 Jul 2020 11:41:14 +0000
+Message-ID: <92708.patch.a4414f45b5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <92708@nixpkgs.nixlore.dev>
+References: <92708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708/commits/a4414f45b5fb00f19e39aa38b9cf5dee9b64daf9
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pretty much just adapts https://src.fedoraproject.org/rpms/freeimage into nixpkgs.
-All of the patches except the [substream](https://src.fedoraproject.org/rpms/freeimage/blob/master/f/substream.patch) one is included, since it's not clear if it's
-needed.
-
-It seems to me that freeimage is unfortunately partly abandonware, considering
-that there is a patch for a CVE included and that the last release was in 2018.
-
-Fixes #77653
-Replaces #77655
-
-###### Motivation for this change
-It was broken on AArch64, and there are apparently also other bugs in the codebase.
-
-###### Things done
-
-NB: I've only tried compiling it on aarch64.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (results: ~30% reduced)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92708
-base-commit: 5114061fa1ea2963a1daaa6640d61983ebde5337
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4e7d4746385c..4293ed14a9d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4937,6 +4937,16 @@
+       fingerprint = "5A9A 1C9B 2369 8049 3B48  CF5B 81A1 5409 4816 2372";
+     }];
+   };
++  l-as = {
++    email = "las@protonmail.ch";
++    github = "L-as";
++    githubId = 22075344;
++    keys = [{
++      longkeyid = "rsa2048/0xAC458A7D1087D025";
++      fingerprint = "A093 EA17 F450 D4D1 60A0  1194 AC45 8A7D 1087 D025";
++    }];
++    name = "Las Safin";
++  };
+   laikq = {
+     email = "gwen@quasebarth.de";
+     github = "laikq";
