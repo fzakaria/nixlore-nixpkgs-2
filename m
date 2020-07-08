@@ -1,15 +1,16 @@
-From: "servalcatty" <servalcatty@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2ray: 4.23.3 -> 4.26.0
-Date: Wed, 08 Jul 2020 17:22:19 +0000
-Message-ID: <90177.c655651383@nixpkgs.nixlore.dev>
-In-Reply-To: <90177@nixpkgs.nixlore.dev>
-References: <90177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
+Date: Wed, 08 Jul 2020 21:49:28 +0000
+Message-ID: <90254.c655776038@nixpkgs.nixlore.dev>
+In-Reply-To: <90254@nixpkgs.nixlore.dev>
+References: <90254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90177#issuecomment-655651383
-X-GitHub-Login: servalcatty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90254#issuecomment-655776038
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and bumped.
+/marvin opt-in
+/status needs_merger
