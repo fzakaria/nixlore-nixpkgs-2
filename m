@@ -1,23 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-lsp: init at 2020-07-07
-Date: Wed, 08 Jul 2020 12:23:02 +0000
-Message-ID: <92675.rc451503043@nixpkgs.nixlore.dev>
-In-Reply-To: <92675.rc451331778@nixpkgs.nixlore.dev>
-References: <92675@nixpkgs.nixlore.dev> <92675.rc451331778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse: 19.17.9.60 -> 20.5.2.7
+Date: Wed, 08 Jul 2020 12:28:03 +0000
+Message-ID: <92694.c655488328@nixpkgs.nixlore.dev>
+In-Reply-To: <92694@nixpkgs.nixlore.dev>
+References: <92694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92675#discussion_r451503043
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92694#issuecomment-655488328
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -1101,6 +1101,8 @@ let
->        then janeStreet.ppx_variants_conv
->        else callPackage ../development/ocaml-modules/janestreet/ppx-variants-conv.nix {};
->  
-> +    ppx_yojson_conv_lib = callPackage ../development/ocaml-modules/janestreet/ppx-yojson-conv-lib.nix {};
+Ah, right, that makes sense - running that now.
 
-I thought that packages from janestreet should be under `ocaml-modules/janestreet/`. 
-I've moved it to `ocaml-modules/ppx_yojson_conv_lib/`
+Seems a bit odd to have a WIP command in the pull request template, since by the time you're making a pull request you would have committed your changes.
