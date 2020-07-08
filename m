@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Alegreya
-Date: Wed, 08 Jul 2020 11:27:03 +0000
-Message-ID: <90245.merged.1594207623@nixpkgs.nixlore.dev>
-In-Reply-To: <90245@nixpkgs.nixlore.dev>
-References: <90245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honggfuzz: init at 2.2
+Date: Wed, 08 Jul 2020 12:14:48 +0000
+Message-ID: <90364.c655481656@nixpkgs.nixlore.dev>
+In-Reply-To: <90364@nixpkgs.nixlore.dev>
+References: <90364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90245
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90364#issuecomment-655481656
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d1be7a88e1d8aad7d68950eb952d176113cd29.
+@thoughtpolice Thank you!
