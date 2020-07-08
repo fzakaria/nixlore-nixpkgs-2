@@ -1,15 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.60.0.76 -> 8.61.0.95
-Date: Wed, 08 Jul 2020 07:10:29 +0000
-Message-ID: <92599.merged.1594192229@nixpkgs.nixlore.dev>
-In-Reply-To: <92599@nixpkgs.nixlore.dev>
-References: <92599@nixpkgs.nixlore.dev>
+Subject: Re: brasero: displays generinc icon when Alt-Tab'ing in Gnome
+Date: Wed, 08 Jul 2020 07:39:49 +0000
+Message-ID: <92585.c655346910@nixpkgs.nixlore.dev>
+In-Reply-To: <92585@nixpkgs.nixlore.dev>
+References: <92585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92599
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92585#issuecomment-655346910
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e07d8c3cc9f886dfd43653663df15f1558b735.
+Regarding the installation:
+```
+environment.systemPackages = with pkgs; [
+     #(other packages ommited)
+     brasero
+];
+```
+I run the app from the gnome menus... usually searching it by name in Activities overview. I just tested starting brasero from a cli and it still has the same generic icon.
