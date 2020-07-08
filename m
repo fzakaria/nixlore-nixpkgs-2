@@ -1,27 +1,26 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roundcube: Added new option `maxAttachmentSize` to configure max attachment size
-Date: Tue, 07 Jul 2020 23:23:56 +0000
-Message-ID: <92329.rc451197703@nixpkgs.nixlore.dev>
-In-Reply-To: <92329.rc450134555@nixpkgs.nixlore.dev>
-References: <92329@nixpkgs.nixlore.dev> <92329.rc450134555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/molly-brown: init
+Date: Wed, 08 Jul 2020 00:29:49 +0000
+Message-ID: <92220.rc451216233@nixpkgs.nixlore.dev>
+In-Reply-To: <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
+References: <92220@nixpkgs.nixlore.dev> <92220.patch.9687fcb8afb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92329#discussion_r451197703
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#discussion_r451216233
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -95,6 +95,14 @@ in
-> [...]
->      };
->  
-> +    maxAttachmentSize = mkOption {
-> +      type = types.int;
-> +      default = 18;
-> +      description = ''
-> +        The maximum attachment size in MB. Note: The value is not 100% accurate since rounducbe uses a percentage of php upload configuration.
-> +      '';
+> diff --git a/pkgs/servers/gemini/molly-brown/default.nix b/pkgs/servers/gemini/molly-brown/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildGoPackage , fetchgit, nixosTests }:
+> +
+> +buildGoPackage  rec {
+> +  name = "molly-brown-unstable-${version}";
+> +  version = "2020-07-06";
 
-Wasn't aware of that possibility. Changed the code as proposed.
+```suggestion
+  pname = "molly-brown";
+  version = "unstable-2020-07-06";
+```
