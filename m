@@ -1,16 +1,35 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Wed, 08 Jul 2020 04:20:12 +0000
-Message-ID: <92676.c655274047@nixpkgs.nixlore.dev>
-In-Reply-To: <92676@nixpkgs.nixlore.dev>
-References: <92676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallabag: apply patches to add missing migrations in initial setup
+Date: Wed, 08 Jul 2020 04:36:45 +0000
+Message-ID: <92679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#issuecomment-655274047
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92679
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eventually this whole secction could be implemented automatically by `nixpkgs-review`:
-![image](https://user-images.githubusercontent.com/7548295/86875540-61702680-c0a8-11ea-9a01-9431a68a0e7c.png)
+###### Motivation for this change
+
+This adds a missing migration preventing new setups.
+
+Fixes: https://github.com/wallabag/wallabag/issues/3662
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92679
+base-commit: 9da69bcf22704d148fbb64a155a6fd0d0165ffd6
