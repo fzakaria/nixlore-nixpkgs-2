@@ -1,17 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
-Date: Wed, 08 Jul 2020 08:34:10 +0000
-Message-ID: <89444.r444518324@nixpkgs.nixlore.dev>
-In-Reply-To: <89444@nixpkgs.nixlore.dev>
-References: <89444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem: init at 2020-03-26
+Date: Wed, 08 Jul 2020 11:34:08 +0000
+Message-ID: <89192.c655462383@nixpkgs.nixlore.dev>
+In-Reply-To: <89192@nixpkgs.nixlore.dev>
+References: <89192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#pullrequestreview-444518324
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89192#issuecomment-655462383
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good. A few minor comments but overall very nice module.
+/marvin opt-in
+/state needs_merger
