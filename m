@@ -1,69 +1,54 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk: 2.28.2 -> 2.29.3
-Date: Wed, 08 Jul 2020 13:49:44 +0000
-Message-ID: <92716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webkitgtk: 2.28.2 -> 2.29.3
+Date: Wed, 08 Jul 2020 13:49:45 +0000
+Message-ID: <92716.patch.3d882203a195@nixpkgs.nixlore.dev>
+In-Reply-To: <92716@nixpkgs.nixlore.dev>
+References: <92716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92716/commits/3d882203a195b451a0fc995b972df2ed939550d8
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Major version bump. (Added systemd as a dependency as it requires libsystemd as per the latest version.)
-```
-What's new in the WebKitGTK 2.29.3 release?
-===========================================
-
-  - Add webkit_authentication_request_get_security_origin.
-  - Change the cookies accept policy to always when no-third-party is set and ITP is enabled.
-  - Fix web process hangs on large GitHub pages.
-  - Bubblewrap sandbox should not attempt to bind empty paths.
-  - Add support for sndio to bubblewrap sandbox.
-  - Also handle dark themes when the name ends with -Dark.
-  - Fix a race condition causing a crash in media player.
-  - Fix several crashes and rendering issues.
-
-What's new in the WebKitGTK 2.29.2 release?
-===========================================
-
-  - Add Intelligent Tracking Prevention (ITP) support.
-  - Add support for video formats in img elements.
-  - Add API to handle video autoplay policy that now defaults to disallow autoplay videos with audio.
-  - Add API to mute a web view.
-  - Add API to allow applications to handle the HTTP authentication credential storage.
-  - Add a WebKitSetting to set the media content types requiring hardware support.
-  - Fix a crash during drag an drop due to a bug introduced in 2.29.1.
-  - Do not start page load during animation in back/forward gesture.
-  - Fix several crashes and rendering issues.
-  - Translation updates: Ukrainian.
-
-What's new in the WebKitGTK 2.29.1 release?
-===========================================
-
-  - Stop using GTK theming to render form controls.
-  - Add API to disable GTK theming for scrollbars too.
-  - Fix several race conditions and threading issues in the media player.
-  - Add USER_AGENT_BRANDING build option.
-  - Add paste as plain text option to the context menu for rich editable content.
-  - Fix several crashes and rendering issues.
-
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92716
-base-commit: 7f45aa87b26512647bc35f796343b9dedc021824
+ pkgs/development/libraries/webkitgtk/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 53d0ae966b2d..3a223229e862 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -51,6 +51,7 @@
+ , xdg-dbus-proxy
+ , substituteAll
+ , glib
++, systemd
+ }:
+ 
+ assert enableGeoLocation -> geoclue2 != null;
+@@ -61,13 +62,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.28.2";
++  version = "2.29.3";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "1g9hik3bprki5s9d7y5288q5irwckbzajr6rnlvjrlnqrwjkblmr";
++    sha256 = "164k7fj1rlsnvljv0nrx3sb6mzmmz1257yaaax7ggvky24haq8da";
+   };
+ 
+   patches = optionals stdenv.isLinux [
+@@ -147,6 +148,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     gtk3
+     libsoup
++    systemd
+   ];
+ 
+   cmakeFlags = [
