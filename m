@@ -1,76 +1,63 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.bellows: init at 0.17.0
-Date: Thu, 09 Jul 2020 16:44:43 +0000
-Message-ID: <92801.patch.2c004e0c536b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.zigpy-cc: init at 0.4.4
+Date: Thu, 09 Jul 2020 16:44:44 +0000
+Message-ID: <92801.patch.29b377db2714@nixpkgs.nixlore.dev>
 In-Reply-To: <92801@nixpkgs.nixlore.dev>
 References: <92801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92801/commits/2c004e0c536b0119244fd915a0fb5c7ed4bd20c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92801/commits/29b377db2714e138621cbcd69e82d166ce9e9438
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bellows/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/bellows/default.nix
+ .../python-modules/zigpy-cc/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zigpy-cc/default.nix
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
 new file mode 100644
-index 000000000000..32ac3e8bd194
+index 000000000000..7223800caa94
 --- /dev/null
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/zigpy-cc/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, click, click-log, pure-pcapy3
-+, pyserial, pyserial-asyncio, voluptuous, zigpy
++, pyserial, pyserial-asyncio, zigpy
 +, asynctest, pytest, pytest-asyncio }:
 +
-+let
-+  pname = "bellows";
-+  version = "0.17.0";
++buildPythonPackage rec {
++  pname = "zigpy-cc";
++  version = "0.4.4";
 +
-+in buildPythonPackage rec {
-+  inherit pname version;
++  propagatedBuildInputs = [ pyserial pyserial-asyncio zigpy ];
++  checkInputs = [ asynctest pytest pytest-asyncio ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "03gckhrxji8lgjsi6xr8yql405kfanii5hjrmakk1328bmq9g5f6";
++    sha256 = "117a9xak4y5nksfk9rgvzd6l7hscvzspl1wf3gydyq2lc7b3ggnl";
 +  };
 +
-+  propagatedBuildInputs = [
-+    click click-log pure-pcapy3 pyserial pyserial-asyncio voluptuous zigpy
-+  ];
-+
-+  checkInputs = [
-+    asynctest pytest pytest-asyncio
-+  ];
-+
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace "click-log==0.2.0" "click-log>=0.2.0"
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "A Python 3 project to implement EZSP for EmberZNet devices";
-+    homepage = "https://github.com/zigpy/bellows";
++    description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
++    homepage = "http://github.com/sanyatuning/zigpy-cc";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ etu mvnetbiz ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e9eaacfcf093..c9059be64c6c 100644
+index c9059be64c6c..acfcf3ef36a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7450,6 +7450,8 @@ in {
+@@ -2689,6 +2689,8 @@ in {
  
-   behave = callPackage ../development/python-modules/behave { };
+   zigpy = callPackage ../development/python-modules/zigpy { };
  
-+  bellows = callPackage ../development/python-modules/bellows { };
++  zigpy-cc = callPackage ../development/python-modules/zigpy-cc { };
 +
-   pyhamcrest = if isPy3k then
-     callPackage ../development/python-modules/pyhamcrest { }
-   else
+   zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
+ 
+   digital-ocean = callPackage ../development/python-modules/digitalocean { };
