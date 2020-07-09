@@ -1,22 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline: fix fish integration
-Date: Thu, 09 Jul 2020 23:12:12 +0000
-Message-ID: <92808.r446027151@nixpkgs.nixlore.dev>
-In-Reply-To: <92808@nixpkgs.nixlore.dev>
-References: <92808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: 0.31.0 -> 0.32.0
+Date: Thu, 09 Jul 2020 23:23:08 +0000
+Message-ID: <92665.merged.1594336988@nixpkgs.nixlore.dev>
+In-Reply-To: <92665@nixpkgs.nixlore.dev>
+References: <92665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92808#pullrequestreview-446027151
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92665
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LgTM
-* [x] Commits LGTM
-* [x] Builds clean
-* [ ] WASN'T able to replicate testing environment.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Merged into master as ec1e9dba9cacea9be5133671c1838b39fed44e06.
