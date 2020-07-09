@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: add hybrid and dynamic sized images
-Date: Thu, 09 Jul 2020 18:55:49 +0000
-Message-ID: <89331.c656295111@nixpkgs.nixlore.dev>
-In-Reply-To: <89331@nixpkgs.nixlore.dev>
-References: <89331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autoUpgrade: add flake support
+Date: Thu, 09 Jul 2020 21:04:13 +0000
+Message-ID: <89416.rc452489112@nixpkgs.nixlore.dev>
+In-Reply-To: <89416.rc451830890@nixpkgs.nixlore.dev>
+References: <89416@nixpkgs.nixlore.dev> <89416.rc451830890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89331#issuecomment-656295111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89416#discussion_r452489112
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -35,10 +45,20 @@ let cfg = config.system.autoUpgrade; in
+> [...]
+> +          "extra-binary-caches"
+> +          "http://my-cache.example.org/"
+> +        ];
+>          description = ''
+>            Any additional flags passed to <command>nixos-rebuild</command>.
+> +
+> +          If you are using flakes and use a local repo you can add
+> +          <command>[ --update-input" "nixpkgs" "--commit-lock-file" ]</command>
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/218
+Thanks fixed
