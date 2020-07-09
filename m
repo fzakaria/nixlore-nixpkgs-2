@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.accerciser: 3.36.1 -> 3.36.2
-Date: Thu, 09 Jul 2020 22:07:15 +0000
-Message-ID: <92742.c656374206@nixpkgs.nixlore.dev>
-In-Reply-To: <92742@nixpkgs.nixlore.dev>
-References: <92742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] certbot: add certbot.withPlugins
+Date: Thu, 09 Jul 2020 22:07:58 +0000
+Message-ID: <92786.rc452517245@nixpkgs.nixlore.dev>
+In-Reply-To: <92786.rc452178112@nixpkgs.nixlore.dev>
+References: <92786@nixpkgs.nixlore.dev> <92786.rc452178112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92742#issuecomment-656374206
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786#discussion_r452517245
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Yeah, `libwnck` will probably never support Wayland.
-2. I can see that in 3.36.1 too, and I am pretty sure this worked when I last tested, perhaps some dependency (like IPython) broke compatibility.
-3. Yeah, I think all wrapped scripts (that do not override the [program name](https://developer.gnome.org/glib/unstable/glib-Miscellaneous-Utility-Functions.html#g-set-prgname)) will be affected. This is Python app so it is a script.
+> diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+> @@ -38,6 +40,25 @@ buildPythonApplication rec {
+>  
+>    checkInputs = [ pytest_xdist pytest dateutil ];
+>  
+> +  # certbot.withPlugins has a similar calling convention as python*.withPackages
+> +  # it gets invoked with a lambda, and invokes that lambda with the python package set matching certbot's:
+> +  # certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
+> +  passthru.withPlugins = f: let
+
+For some reason, `certbot` does not end up in a `python.withPackages ps: [ ps.certbot ];`.
+
+I pushed a new commit on top of the existing ones as a repro, would appreciate if you could take a look.
