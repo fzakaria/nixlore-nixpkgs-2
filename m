@@ -1,49 +1,38 @@
-From: "Luke Bentley-Fox" <git@lukebentleyfox.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colorls: 1.3.3 -> 1.4.2
-Date: Thu, 09 Jul 2020 12:30:32 +0000
-Message-ID: <92788.patch.874a47f85279@nixpkgs.nixlore.dev>
-In-Reply-To: <92788@nixpkgs.nixlore.dev>
-References: <92788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-lsp: init at 2020-07-07
+Date: Thu, 09 Jul 2020 12:32:15 +0000
+Message-ID: <92675.c656099712@nixpkgs.nixlore.dev>
+In-Reply-To: <92675@nixpkgs.nixlore.dev>
+References: <92675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92788/commits/874a47f852797460c41356faa6fa222d42cc4f84
-X-GitHub-Login: lukebfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92675#issuecomment-656099712
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/colorls/Gemfile.lock | 2 +-
- pkgs/tools/system/colorls/gemset.nix   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+>But I could crash the server using emacs & eglot:
 
-diff --git a/pkgs/tools/system/colorls/Gemfile.lock b/pkgs/tools/system/colorls/Gemfile.lock
-index 1b84a550e482..d138a167ce74 100644
---- a/pkgs/tools/system/colorls/Gemfile.lock
-+++ b/pkgs/tools/system/colorls/Gemfile.lock
-@@ -2,7 +2,7 @@ GEM
-   remote: https://rubygems.org/
-   specs:
-     clocale (0.0.4)
--    colorls (1.3.3)
-+    colorls (1.4.2)
-       clocale (~> 0)
-       filesize (~> 0)
-       manpages (~> 0)
-diff --git a/pkgs/tools/system/colorls/gemset.nix b/pkgs/tools/system/colorls/gemset.nix
-index c16f87f457ff..2e4a26ff9182 100644
---- a/pkgs/tools/system/colorls/gemset.nix
-+++ b/pkgs/tools/system/colorls/gemset.nix
-@@ -15,10 +15,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "07rvm3g65slnqzal718qwfmgsjnkysx00jn8dnv96317yx0mxfx6";
-+      sha256 = "0sw377wklld5zn1la0smxc2bg4rph2xf9d0h3zmxhmds06lb92db";
-       type = "gem";
-     };
--    version = "1.3.3";
-+    version = "1.4.2";
-   };
-   filesize = {
-     groups = ["default"];
+ocaml-lsp uses [textDocumentItem](https://microsoft.github.io/language-server-protocol/specification#textDocumentItem)'s`languageId` to identify the [OCaml syntax to be used](https://github.com/ocaml/ocaml-lsp/blob/61686edf88b8f893862f9aa152be64e17c92295f/ocaml-lsp-server/src/document.ml#L32-L38).  
+Currently eglot builds `languageId` from `major-mode`, and doesn't offer a way to customize it; so you need patch it for `tuareg-mode`:
+```diff
+--- i/eglot.el
++++ w/eglot.el
+@@ -1648,9 +1648,11 @@ THINGS are either registrations or unregisterations (sic)."
+   (append
+    (eglot--VersionedTextDocumentIdentifier)
+    (list :languageId
+-         (if (string-match "\\(.*\\)-mode" (symbol-name major-mode))
+-             (match-string 1 (symbol-name major-mode))
+-           "unknown")
++         (if (eq major-mode 'tuareg-mode)
++             "ocaml"
++           (if (string-match "\\(.*\\)-mode" (symbol-name major-mode))
++               (match-string 1 (symbol-name major-mode))
++             "unknown"))
+          :text
+          (eglot--widening
+           (buffer-substring-no-properties (point-min) (point-max))))))
+```
+I didn't have the time to submit a proper patch to Eglot
