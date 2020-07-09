@@ -1,17 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/jitsi-meet: init
-Date: Thu, 09 Jul 2020 15:35:22 +0000
-Message-ID: <92468.c656198620@nixpkgs.nixlore.dev>
-In-Reply-To: <92468@nixpkgs.nixlore.dev>
-References: <92468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.transformers: 3.0.1 -> 3.0.2
+Date: Thu, 09 Jul 2020 16:32:51 +0000
+Message-ID: <92546.rc452345123@nixpkgs.nixlore.dev>
+In-Reply-To: <92546.rc452208361@nixpkgs.nixlore.dev>
+References: <92546@nixpkgs.nixlore.dev> <92546.rc452208361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468#issuecomment-656198620
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92546#discussion_r452345123
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change seems fine now, thanks!
+> diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+> @@ -44,7 +44,7 @@ buildPythonPackage rec {
+> 
+>    postPatch = ''
+>      substituteInPlace setup.py \
+> -      --replace "tokenizers == 0.8.0-rc4" "tokenizers>=0.8,<0.9"
+> +      --replace "tokenizers == 0.8.1.rc1" "tokenizers>=0.8,<0.9"
 
-I'd prefer to get a bit more feedback from other community members, other than that this patch seems fine.
+if we have tests, this is probably best
