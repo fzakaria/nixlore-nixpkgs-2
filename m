@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Promote allowUnfreePredicate in remediation message
-Date: Wed, 08 Jul 2020 12:55:38 +0000
-Message-ID: <89564.c655501252@nixpkgs.nixlore.dev>
-In-Reply-To: <89564@nixpkgs.nixlore.dev>
-References: <89564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slstatus: unstable-2018-04-16 -> unstable-2019-02-16
+Date: Thu, 09 Jul 2020 00:12:14 +0000
+Message-ID: <89732.c655821404@nixpkgs.nixlore.dev>
+In-Reply-To: <89732@nixpkgs.nixlore.dev>
+References: <89732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89564#issuecomment-655501252
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89732#issuecomment-655821404
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Thank you for this PR! :)
