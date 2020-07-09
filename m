@@ -1,35 +1,40 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "Josh Holland" <josh@inv.alid.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xarray: add setuptools to propagatedBuildInputs
-Date: Thu, 09 Jul 2020 11:56:19 +0000
-Message-ID: <92785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xarray: add setuptools to propagatedBuildInputs
+Date: Thu, 09 Jul 2020 11:56:20 +0000
+Message-ID: <92785.patch.c5d4f1a130fa@nixpkgs.nixlore.dev>
+In-Reply-To: <92785@nixpkgs.nixlore.dev>
+References: <92785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92785/commits/c5d4f1a130fa172a3195f13a5cba75837b5326d9
 X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This package has been required since 0.15.1.
-
-###### Motivation for this change
-
-Fixes #92784
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92785
-base-commit: b1d6b5d1953f9f7a8ff14c187f7cceb8325fc1ba
+ pkgs/development/python-modules/xarray/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index abce8ac12fe7..e04fa770e450 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -5,6 +5,7 @@
+ , numpy
+ , pandas
+ , python
++, setuptools
+ , isPy3k
+ }:
+ 
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [ pytest ];
+-  propagatedBuildInputs = [numpy pandas];
++  propagatedBuildInputs = [ numpy pandas setuptools ];
+ 
+   checkPhase = ''
+     pytest $out/${python.sitePackages}
