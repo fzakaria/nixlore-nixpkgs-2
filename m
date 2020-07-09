@@ -1,22 +1,15 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nmigen: from unstable-2020-02-08 to unstable-2020-04-02
-Date: Thu, 09 Jul 2020 21:04:52 +0000
-Message-ID: <92651.r445968275@nixpkgs.nixlore.dev>
-In-Reply-To: <92651@nixpkgs.nixlore.dev>
-References: <92651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerline: fix fish integration
+Date: Thu, 09 Jul 2020 21:08:47 +0000
+Message-ID: <92808.c656352473@nixpkgs.nixlore.dev>
+In-Reply-To: <92808@nixpkgs.nixlore.dev>
+References: <92808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92651#pullrequestreview-445968275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92808#issuecomment-656352473
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] All packages build clean via ``nix-review``
-* [x] self-tested via checkPhase.
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Diff LGTM & builds cleanly, but unsure how to test it. Don't know enough about this. Any tips?
