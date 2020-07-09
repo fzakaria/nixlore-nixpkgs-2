@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpromhttp: init at 0.1.1, build in combination with libprom
-Date: Thu, 09 Jul 2020 02:35:33 +0000
-Message-ID: <91908.c655860687@nixpkgs.nixlore.dev>
-In-Reply-To: <91908@nixpkgs.nixlore.dev>
-References: <91908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-bits: enable for Coq 8.11 and 8.12
+Date: Thu, 09 Jul 2020 06:17:50 +0000
+Message-ID: <91990.merged.1594275470@nixpkgs.nixlore.dev>
+In-Reply-To: <91990@nixpkgs.nixlore.dev>
+References: <91990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91908#issuecomment-655860687
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91990
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @grahamc and @cole-h!
+Merged into master as f6db90a389caa6d07168996aca44e5248830f719.
