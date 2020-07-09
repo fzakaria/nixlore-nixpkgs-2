@@ -1,17 +1,33 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "a-h" <a-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.four-in-a-row: 3.36.3 -> 3.36.4
-Date: Thu, 09 Jul 2020 20:29:08 +0000
-Message-ID: <92779.c656335561@nixpkgs.nixlore.dev>
-In-Reply-To: <92779@nixpkgs.nixlore.dev>
-References: <92779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Include custom package in vim docs
+Date: Thu, 09 Jul 2020 20:37:47 +0000
+Message-ID: <92811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92779#issuecomment-656335561
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92811
+X-GitHub-Login: a-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 92779"` everything works as expected
+Describe how to package a plugin that doesn't exist in nixpkgs (and also how to include an external file).
 
-Edit: there is a missing thumbnail when Alt-Tab'ing like the issue described here: https://github.com/NixOS/nixpkgs/issues/92585
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92811
+base-commit: c755302d7d1731ebb201cab96886e53ef7c671c5
