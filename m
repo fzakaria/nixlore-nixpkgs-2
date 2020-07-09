@@ -1,22 +1,34 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notifymuch: Init at 0.1
-Date: Thu, 09 Jul 2020 17:37:24 +0000
-Message-ID: <92797.rc452382637@nixpkgs.nixlore.dev>
-In-Reply-To: <92797.patch.5fd9e2e638bc@nixpkgs.nixlore.dev>
-References: <92797@nixpkgs.nixlore.dev> <92797.patch.5fd9e2e638bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rednose: fix build on macOS
+Date: Thu, 09 Jul 2020 18:13:00 +0000
+Message-ID: <92802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797#discussion_r452382637
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92802
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1027,7 +1027,7 @@ in {
->    nvchecker = callPackage ../development/python-modules/nvchecker { };
->  
->    numericalunits = callPackage ../development/python-modules/numericalunits { };
-> -
+###### Motivation for this change
+https://hydra.nixos.org/build/123143226
 
-There's a couple of unwanted spaces changes
+Fixes https://github.com/NixOS/nixpkgs/issues/92956
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92802
+base-commit: 669de6d21d8bc2618420ff6cd67e640337cf2f43
