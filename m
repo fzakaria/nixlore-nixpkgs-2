@@ -1,27 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Thu, 09 Jul 2020 16:27:12 +0000
-Message-ID: <92676.rc452341688@nixpkgs.nixlore.dev>
-In-Reply-To: <92676.rc451848281@nixpkgs.nixlore.dev>
-References: <92676@nixpkgs.nixlore.dev> <92676.rc451848281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.tsort: init at 2.0.0
+Date: Thu, 09 Jul 2020 16:30:48 +0000
+Message-ID: <92800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#discussion_r452341688
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92800
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE/module_update.md b/.github/PULL_REQUEST_TEMPLATE/module_update.md
-> @@ -0,0 +1,64 @@
-> [...]
-> +```
-> +
-> +
-> +
-> +cat ./report.md
-> +
-> +
-> +for cmd in $(ls ./results/**/**/**); do if $($cmd --help > /dev/null); then echo "- [x] \`$cmd --help\`: ok"; else "- [ ] \`$cmd --help\`: not ok -- tested otherwise"; fi; done
+###### Motivation for this change
 
-Yes.
+New package for the `tsort` library: “Easy to use and user-friendly topological sort module for OCaml ”.
+https://github.com/dmbaturin/ocaml-tsort/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92800
+base-commit: 3e420135172d10ea880c7c571c257d57cb7f1de2
