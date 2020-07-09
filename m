@@ -1,15 +1,17 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve jupyter service
-Date: Thu, 09 Jul 2020 13:01:24 +0000
-Message-ID: <91895.c656113217@nixpkgs.nixlore.dev>
-In-Reply-To: <91895@nixpkgs.nixlore.dev>
-References: <91895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.52.1 -> 3.54
+Date: Thu, 09 Jul 2020 14:50:42 +0000
+Message-ID: <91746.c656174257@nixpkgs.nixlore.dev>
+In-Reply-To: <91746@nixpkgs.nixlore.dev>
+References: <91746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91895#issuecomment-656113217
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91746#issuecomment-656174257
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed accidentally using `types.string` instead of `types.str`, and me plus another person have been using this without problems for a week now. The default behavior is also exactly the same as before, so I think this can be safely merged.
+I asked upstream and they said the "intended" version for ESR 68 is 3.44.4. They also opened this issue https://bugzilla.mozilla.org/show_bug.cgi?id=1651505
+
+I don't feel like I'm in the position to make a decision on if we should have two versions of NSS, drop ESR 68 or whatever else to do, so I'll probably have to leave this as is, for now.
