@@ -1,21 +1,39 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Thu, 09 Jul 2020 12:05:42 +0000
-Message-ID: <92676.rc452167873@nixpkgs.nixlore.dev>
-In-Reply-To: <92676.rc451845946@nixpkgs.nixlore.dev>
-References: <92676@nixpkgs.nixlore.dev> <92676.rc451845946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] certbot: add certbot.withPlugins
+Date: Thu, 09 Jul 2020 12:13:28 +0000
+Message-ID: <92786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#discussion_r452167873
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE/module_update.md b/.github/PULL_REQUEST_TEMPLATE/module_update.md
-> @@ -0,0 +1,64 @@
-> +<!--
-> +This project's monthly turnover might well be beyond 1500 PRs. Since we are community driven,
-> +let's do tit for tat: submitters are kindly ask to pick an open pull request for review.
+Simplifies making use of certbot plugins introduced in https://github.com/NixOS/nixpkgs/pull/92696.
 
-I think @Ma27 was highlighting that `ask` is the wrong tense, and should be `asked`.
+This can be used to wrap certbot to include some plugins.
+
+certbot.withPlugins has a similar calling convention as python*.withPackages:
+```
+certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
+```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92786
+base-commit: 7aa79a703202e40df0468148f4a3e89ec9f28ec3
