@@ -1,39 +1,67 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] certbot: add certbot.withPlugins
-Date: Thu, 09 Jul 2020 12:13:28 +0000
-Message-ID: <92786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python-packages: fix trailing whitespaces
+Date: Thu, 09 Jul 2020 12:13:29 +0000
+Message-ID: <92786.patch.391a5fdc5b50@nixpkgs.nixlore.dev>
+In-Reply-To: <92786@nixpkgs.nixlore.dev>
+References: <92786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786/commits/391a5fdc5b50f83b749d34e15964a068a4dc1f2f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplifies making use of certbot plugins introduced in https://github.com/NixOS/nixpkgs/pull/92696.
-
-This can be used to wrap certbot to include some plugins.
-
-certbot.withPlugins has a similar calling convention as python*.withPackages:
-```
-certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
-```
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92786
-base-commit: 7aa79a703202e40df0468148f4a3e89ec9f28ec3
+ pkgs/top-level/python-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebf2585bfffe..661966cb7681 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1043,7 +1043,7 @@ in {
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
+ 
+   numericalunits = callPackage ../development/python-modules/numericalunits { };
+-  
++
+   nunavut = callPackage ../development/python-modules/nunavut { };
+ 
+   oath = callPackage ../development/python-modules/oath { };
+@@ -1677,7 +1677,7 @@ in {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
+   };
+ 
+-  pyuavcan = callPackage ../development/python-modules/pyuavcan { 
++  pyuavcan = callPackage ../development/python-modules/pyuavcan {
+     # this version pinpoint to anold version is necessary due to a regression
+     nunavut = self.nunavut.overridePythonAttrs ( old: rec {
+       version = "0.2.3";
+@@ -4491,7 +4491,7 @@ in {
+   }));
+ 
+   libkeepass = callPackage ../development/python-modules/libkeepass { };
+-  
++
+   libredwg = toPythonModule (pkgs.libredwg.override {
+     enablePython = true;
+     inherit (self) python libxml2;
+@@ -4544,7 +4544,7 @@ in {
+ 
+   locustio = callPackage ../development/python-modules/locustio { };
+ 
+-  llvmlite = callPackage ../development/python-modules/llvmlite { 
++  llvmlite = callPackage ../development/python-modules/llvmlite {
+     llvm = pkgs.llvm_9; # llvmlite always requires a specific version of llvm.
+   };
+ 
+@@ -6702,7 +6702,7 @@ in {
+ 
+   zipp = if pythonOlder "3.6" then
+     callPackage ../development/python-modules/zipp/1.nix { }
+-  else 
++  else
+     callPackage ../development/python-modules/zipp { };
+ 
+   zope_broken = callPackage ../development/python-modules/zope_broken { };
