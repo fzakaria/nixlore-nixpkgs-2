@@ -1,23 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspinel: fix build
-Date: Thu, 09 Jul 2020 17:58:11 +0000
-Message-ID: <90108.r445845343@nixpkgs.nixlore.dev>
-In-Reply-To: <90108@nixpkgs.nixlore.dev>
-References: <90108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
+Date: Thu, 09 Jul 2020 18:29:42 +0000
+Message-ID: <90115.c656283442@nixpkgs.nixlore.dev>
+In-Reply-To: <90115@nixpkgs.nixlore.dev>
+References: <90115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90108#pullrequestreview-445845343
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#issuecomment-656283442
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 90108 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.pyspinel
-- python38Packages.pyspinel
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've been running this patchset on my mail server the last 24h without any troubles.
+Thanks @asbachb
