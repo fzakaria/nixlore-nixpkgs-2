@@ -1,35 +1,119 @@
-From: "klntsky" <klntsky@users.noreply.github.com>
+From: "Vladimir Kalnitsky" <klntsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Thu, 09 Jul 2020 12:17:03 +0000
-Message-ID: <92787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] create_ap: init at 0.4.6
+Date: Thu, 09 Jul 2020 12:17:04 +0000
+Message-ID: <92787.patch.8313146d61aa@nixpkgs.nixlore.dev>
+In-Reply-To: <92787@nixpkgs.nixlore.dev>
+References: <92787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92787/commits/8313146d61aacd7a3ed28a42fcd87377618cd396
 X-GitHub-Login: klntsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Addition of [create_ap](https://github.com/oblique/create_ap), a shell script to create access points.
-
-This PR supersedes #54000 (systemd service was removed).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92787
-base-commit: 65c7bed5d2149a97922246e043377e7b3bc6eda2
+ pkgs/tools/networking/create_ap/default.nix | 80 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/tools/networking/create_ap/default.nix
+
+diff --git a/pkgs/tools/networking/create_ap/default.nix b/pkgs/tools/networking/create_ap/default.nix
+new file mode 100644
+index 000000000000..d315a0e70331
+--- /dev/null
++++ b/pkgs/tools/networking/create_ap/default.nix
+@@ -0,0 +1,80 @@
++{ stdenv, pkgs, fetchFromGitHub, iw, procps, hostapd, iproute, getopt, bash
++, dnsmasq, iptables, coreutils, gnugrep, gnused, gawk, which, flock
++
++, haveged ? null
++, networkmanager ? null
++# for iwconfig
++, wirelesstools ? null
++
++# To fall back to haveged if entropy is low.
++#
++# Defaulting to false because not having it does not break things.
++# If it is really needed, warnings will be logged to journal.
++, useHaveged ? false
++
++# nmcli is not required for create_ap.
++# (defaulting to true because it is very likely already present)
++, useNetworkManager ? true
++
++# You only need this if 'iw' can not recognize your adapter.
++, useWirelessTools ? true }:
++
++assert useHaveged        -> !isNull haveged;
++assert useNetworkManager -> !isNull networkmanager;
++assert useWirelessTools  -> !isNull wirelesstools;
++
++with stdenv.lib;
++with stdenv.lib.lists;
++
++let binPath = makeBinPath ([ iw procps hostapd iproute getopt bash dnsmasq
++  iptables coreutils which flock gnugrep gnused gawk ]
++  ++ optional useHaveged        haveged
++  ++ optional useNetworkManager networkmanager
++  ++ optional useWirelessTools  wirelesstools);
++in
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  version = "0.4.6";
++  pname = "create_ap";
++
++  src = fetchFromGitHub {
++    owner = "oblique";
++    repo = "create_ap";
++    rev = "v${version}";
++    sha256 = "0wwwdc63vg987512nac46h91lg0a1gzigdqrgijk4b4andr94cp4";
++  };
++
++  nativeBuildInputs = [ pkgs.makeWrapper ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/bin/
++    mv create_ap $out/bin/create_ap
++    wrapProgram $out/bin/create_ap --prefix PATH : ${binPath}
++  '';
++
++  meta = {
++    homepage = https://github.com/oblique/create_ap;
++    description = "Creates a NATed or Bridged WiFi Access Point";
++    longDescription = ''
++    Features:
++
++    - Create an AP (Access Point) at any channel.
++    - Choose one of the following encryptions: WPA, WPA2, WPA/WPA2, Open (no encryption).
++    - Hide your SSID.
++    - Disable communication between clients (client isolation).
++    - IEEE 802.11n & 802.11ac support
++    - Internet sharing methods: NATed or Bridged or None (no Internet sharing).
++    - Choose the AP Gateway IP (only for 'NATed' and 'None' Internet sharing methods).
++    - You can create an AP with the same interface you are getting your Internet connection.
++    - You can pass your SSID and password through pipe or through arguments (see examples).
++
++    See <link xlink:href="https://github.com/oblique/create_ap"/> for details.
++    '';
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ klntsky ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 928669e3ea7d..688d82cb5bcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -931,6 +931,8 @@ in
+ 
+   cue = callPackage ../development/tools/cue { };
+ 
++  create_ap = callPackage ../tools/networking/create_ap { };
++
+   deltachat-electron = callPackage
+     ../applications/networking/instant-messengers/deltachat-electron { };
+ 
