@@ -1,57 +1,76 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.pure-pcapy3: init at 1.0.1
-Date: Thu, 09 Jul 2020 16:44:42 +0000
-Message-ID: <92801.patch.63e59c6d1001@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.bellows: init at 0.17.0
+Date: Thu, 09 Jul 2020 16:44:43 +0000
+Message-ID: <92801.patch.2c004e0c536b@nixpkgs.nixlore.dev>
 In-Reply-To: <92801@nixpkgs.nixlore.dev>
 References: <92801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92801/commits/63e59c6d1001852356e9b6652442028419bfd98b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92801/commits/2c004e0c536b0119244fd915a0fb5c7ed4bd20c4
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pure-pcapy3/default.nix     | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/pure-pcapy3/default.nix
+ .../python-modules/bellows/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bellows/default.nix
 
-diff --git a/pkgs/development/python-modules/pure-pcapy3/default.nix b/pkgs/development/python-modules/pure-pcapy3/default.nix
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
 new file mode 100644
-index 000000000000..71673da7abe0
+index 000000000000..32ac3e8bd194
 --- /dev/null
-+++ b/pkgs/development/python-modules/pure-pcapy3/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, click, click-log, pure-pcapy3
++, pyserial, pyserial-asyncio, voluptuous, zigpy
++, asynctest, pytest, pytest-asyncio }:
 +
-+buildPythonPackage rec {
-+  pname = "pure-pcapy3";
-+  version = "1.0.1";
++let
++  pname = "bellows";
++  version = "0.17.0";
++
++in buildPythonPackage rec {
++  inherit pname version;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "14panfklap6wwi9avw46gvd7wg9mkv9xbixvbvmi1m2adpqlb7mr";
++    sha256 = "03gckhrxji8lgjsi6xr8yql405kfanii5hjrmakk1328bmq9g5f6";
 +  };
 +
++  propagatedBuildInputs = [
++    click click-log pure-pcapy3 pyserial pyserial-asyncio voluptuous zigpy
++  ];
++
++  checkInputs = [
++    asynctest pytest pytest-asyncio
++  ];
++
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "click-log==0.2.0" "click-log>=0.2.0"
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "Pure Python reimplementation of pcapy. This package is API compatible and a drop-in replacement.";
-+    homepage = "http://bitbucket.org/viraptor/pure-pcapy";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ etu ];
++    description = "A Python 3 project to implement EZSP for EmberZNet devices";
++    homepage = "https://github.com/zigpy/bellows";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ etu mvnetbiz ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4340f6a30ee7..e9eaacfcf093 100644
+index e9eaacfcf093..c9059be64c6c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7446,6 +7446,8 @@ in {
+@@ -7450,6 +7450,8 @@ in {
  
-   pulp  = callPackage ../development/python-modules/pulp { };
- 
-+  pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
-+
    behave = callPackage ../development/python-modules/behave { };
  
++  bellows = callPackage ../development/python-modules/bellows { };
++
    pyhamcrest = if isPy3k then
+     callPackage ../development/python-modules/pyhamcrest { }
+   else
