@@ -1,15 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Thu, 09 Jul 2020 02:54:35 +0000
-Message-ID: <92676.c655866119@nixpkgs.nixlore.dev>
-In-Reply-To: <92676@nixpkgs.nixlore.dev>
-References: <92676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-tree: Expose as a top-level attribute, add maintainer
+Date: Thu, 09 Jul 2020 03:15:24 +0000
+Message-ID: <92752.c655872681@nixpkgs.nixlore.dev>
+In-Reply-To: <92752@nixpkgs.nixlore.dev>
+References: <92752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#issuecomment-655866119
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92752#issuecomment-655872681
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Thanks for this great review, I resolved part of your comments which would fall under the category "don't shoot the messenger". However, they are valuable feedback for improving the reviewer documentation itself in the future. THis PR tries to wire up things better than they are wired up currently and improve further from that future baseline.
+Thanks @jtojnar , just changed it.
