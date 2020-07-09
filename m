@@ -1,46 +1,37 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.maxminddb: 1.5.2 -> 1.5.4
-Date: Thu, 09 Jul 2020 15:18:57 +0000
-Message-ID: <92793.patch.a20531399dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <92793@nixpkgs.nixlore.dev>
-References: <92793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix pkgsCross.*.texinfoInteractive
+Date: Thu, 09 Jul 2020 15:26:12 +0000
+Message-ID: <92794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92793/commits/a20531399dd2396f7ce467ee1edb45a93a913870
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92794
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/maxminddb/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+This fixes #86166 to build cross compilied texinfoInteractive.
+BUILD_CC has been renamed to CC_FOR_BUILD so the patch needs to applied
+this renaming.
 
-diff --git a/pkgs/development/python-modules/maxminddb/default.nix b/pkgs/development/python-modules/maxminddb/default.nix
-index beddba84fbc6..a5ec28f3448c 100644
---- a/pkgs/development/python-modules/maxminddb/default.nix
-+++ b/pkgs/development/python-modules/maxminddb/default.nix
-@@ -1,4 +1,6 @@
--{ buildPythonPackage, lib, fetchPypi
-+{ stdenv, lib, buildPythonPackage, pythonAtLeast
-+, fetchPypi
-+, libmaxminddb
- , ipaddress
- , mock
- , nose
-@@ -13,10 +15,15 @@ buildPythonPackage rec {
-     sha256 = "f4d28823d9ca23323d113dc7af8db2087aa4f657fafc64ff8f7a8afda871425b";
-   };
- 
-+  buildInputs = [ libmaxminddb ];
-+
-   propagatedBuildInputs = [ ipaddress ];
- 
-   checkInputs = [ nose mock ];
- 
-+  # Tests are broken for macOS on python38
-+  doCheck = !(stdenv.isDarwin && pythonAtLeast "3.8");
-+
-   meta = with lib; {
-     description = "Reader for the MaxMind DB format";
-     homepage = "https://www.maxmind.com/en/home";
+tested on: pkgsCross.armv7l-hf-multiplatform.texinfoInteractive
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92794
+base-commit: f70a54893e564509553241de349117aebf4aed83
