@@ -1,31 +1,17 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] certbot: 1.3.0 -> 1.6.0
-Date: Thu, 09 Jul 2020 09:16:59 +0000
-Message-ID: <92696.rc452079890@nixpkgs.nixlore.dev>
-In-Reply-To: <92696.patch.b9d97f313bd0@nixpkgs.nixlore.dev>
-References: <92696@nixpkgs.nixlore.dev> <92696.patch.b9d97f313bd0@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2020 09:17:49 +0000
+Message-ID: <92696.r445435068@nixpkgs.nixlore.dev>
+In-Reply-To: <92696@nixpkgs.nixlore.dev>
+References: <92696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92696#discussion_r452079890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92696#pullrequestreview-445435068
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certbot-dns-route53/default.nix b/pkgs/development/python-modules/certbot-dns-route53/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  checkInputs = [
-> +    pytest
-> +    pytestCheckHook
-> +  ];
-> +
-> +  disabled = !isPy3k;
-> +
-> +  pytestFlagsArray = [ "-o cache_dir=/tmp" ];
+Portability nitpick.
 
-```suggestion
-  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
-```
-
-Will probably make this slightly more portable.
+Other than that, LGTM
