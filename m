@@ -1,25 +1,33 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam crashes amdgpu with mesa 20.0.8
-Date: Thu, 09 Jul 2020 21:27:56 +0000
-Message-ID: <92807.c656359982@nixpkgs.nixlore.dev>
-In-Reply-To: <92807@nixpkgs.nixlore.dev>
-References: <92807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nfs-ganesha: init at 3.3
+Date: Thu, 09 Jul 2020 21:32:38 +0000
+Message-ID: <92813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92807#issuecomment-656359982
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92813
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't seem to have this problem for some reason:
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.7, NixOS, 20.09pre233323.dc80d7bc4a2 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre233323.dc80d7bc4a2"`
- - channels(kira): `"home-manager, nixos-20.03-20.03.2491.6a00eba02a3, nixos-unstable-20.09pre233323.dc80d7bc4a2, nixpkgs-unstable-20.09pre233849.1d801806827, nixpkgs-20.03-20.03.1812.14dd961b8d5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Motivation for this change
+NFS daemon that runs in user space.
 
-I'm using a Radeon RX 590 with `OpenGL version string: 4.6 (Compatibility Profile) Mesa 20.0.8`
+###### Things done
+* Init `ntirpc` at 3.3, which is a required library.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92813
+base-commit: fb3fd9762fc6a5027eb91e2d321e25dc924ae38b
