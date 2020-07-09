@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-taquin: 3.36.3 -> 3.36.4
-Date: Thu, 09 Jul 2020 08:53:18 +0000
-Message-ID: <92776.patch.412c75d47325@nixpkgs.nixlore.dev>
-In-Reply-To: <92776@nixpkgs.nixlore.dev>
-References: <92776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CiscoIPPhone: init at 0.05
+Date: Thu, 09 Jul 2020 08:57:51 +0000
+Message-ID: <92758.rc452068728@nixpkgs.nixlore.dev>
+In-Reply-To: <92758.patch.761851beb482@nixpkgs.nixlore.dev>
+References: <92758@nixpkgs.nixlore.dev> <92758.patch.761851beb482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92776/commits/412c75d4732577dcd3a4209da71fa220f2bced5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92758#discussion_r452068728
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-taquin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -2322,6 +2322,18 @@ let
+> [...]
+> +    pname = "Cisco-IPPhone";
+> +    version = "0.05";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/M/MR/MRPALMER/Cisco-IPPhone-0.05.tar.gz";
+> +      sha256 = "b03ca263f8f41a6ec545c5393213a3146d36bd45335ade99af51dd42ab6ee16d";
+> +    };
+> +    meta = {
+> +      license = "unknown";
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
-index fb609bbb9781..99bdffe16ade 100644
---- a/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-taquin/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-taquin";
--  version = "3.36.3";
-+  version = "3.36.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-taquin/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "149bv8q2a44i9msyshhh57nxwf5a43hankbndbvjqvq95yqlnhv4";
-+    sha256 = "0awfssqpswsyla4gn80ifj53biwq34hcadxlknnlm7jpz0z38cp0";
-   };
- 
-   passthru = {
+```suggestion
+      description = "Package for creating Cisco IPPhone XML objects";
+      license = with stdenv.lib.licenses; [ artistic1 ];
+```
