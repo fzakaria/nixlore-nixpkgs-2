@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marwaita: init at 2020-07-01
-Date: Thu, 09 Jul 2020 21:07:24 +0000
-Message-ID: <92336.rc452490712@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2020 21:14:10 +0000
+Message-ID: <92336.rc452493769@nixpkgs.nixlore.dev>
 In-Reply-To: <92336.rc452058169@nixpkgs.nixlore.dev>
 References: <92336@nixpkgs.nixlore.dev> <92336.rc452058169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92336#discussion_r452490712
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92336#discussion_r452493769
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "marwaita";
 > +  version = "2020-07-01";
 
-There are plenty of discussions regarding this use of _unstable_. In particular [this comment](https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-629870275) express my thinking about it.
-
-Some links:
-https://github.com/NixOS/nixpkgs/pull/88023
-https://github.com/NixOS/nixpkgs/issues/68518
-https://github.com/NixOS/nixpkgs/pull/86430
+Thanks for linking those! As I said, I do think it makes *some* sense, but I don't really have a horse in the race. The PR looks fine otherwise, since you have merge permission yourself I'll let you make the final call.
