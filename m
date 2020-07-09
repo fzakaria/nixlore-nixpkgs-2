@@ -1,204 +1,168 @@
 From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildDartPackage: init
-Date: Thu, 09 Jul 2020 22:09:56 +0000
-Message-ID: <92814.patch.d55ff34bab8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc: Add Dart language section
+Date: Thu, 09 Jul 2020 22:09:57 +0000
+Message-ID: <92814.patch.3aee7d1ac106@nixpkgs.nixlore.dev>
 In-Reply-To: <92814@nixpkgs.nixlore.dev>
 References: <92814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92814/commits/d55ff34bab8c481847331446e1ad48f52f7b1672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92814/commits/3aee7d1ac106a7c6c6f8fa72f2267a8979318c03
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/dart/default.nix | 165 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |   2 +
- 2 files changed, 167 insertions(+)
- create mode 100644 pkgs/build-support/dart/default.nix
+ doc/languages-frameworks/dart.section.md | 130 +++++++++++++++++++++++
+ doc/languages-frameworks/index.xml       |   1 +
+ 2 files changed, 131 insertions(+)
+ create mode 100644 doc/languages-frameworks/dart.section.md
 
-diff --git a/pkgs/build-support/dart/default.nix b/pkgs/build-support/dart/default.nix
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
 new file mode 100644
-index 000000000000..8e82f423bfdc
+index 000000000000..2ea17a685faa
 --- /dev/null
-+++ b/pkgs/build-support/dart/default.nix
-@@ -0,0 +1,165 @@
-+{ stdenv, diffutils, dart, makeWrapper }:
++++ b/doc/languages-frameworks/dart.section.md
+@@ -0,0 +1,130 @@
++# Dart
 +
-+{ pname
-+, version
-+# TODO Parse this from pubspec.yaml
-+, executables ? { }
-+, pubspecLock ? null
-+, pubSha256 ? "unset"
-+, pubCacheDir ? null
-+, dartFlags ? [ ]
-+, buildDir ? "build"
-+, buildType ? "release"
-+, src ? null
-+, srcs ? null
-+, ... }@args:
++To install the Dart SDK, add `dart` to `environment.systemPackages`, or bring it
++into scope with `nix-shell -p dart`. This allows the `dart` and `pub` commands
++to be used on a Dart project without needing to write a Nix expression.
 +
-+assert pubCacheDir == null -> pubSha256 != "unset";
++## Packaging Dart applications
 +
-+assert (stdenv.lib.assertOneOf "buildType" buildType [ "release" "debug" ]);
++Nixpkgs provides the `buildDartPackage` function as a convenience for building
++Dart projects using the [standard source
++layout](https://dart.dev/tools/pub/package-layout). For example, see the
++expression for building `dart-sass`:
 +
-+assert (stdenv.lib.assertMsg (executables != { })
-+  "Missing 'executables' attribute; nothing to build!");
++```nix
++{ stdenv, fetchFromGitHub, buildDartPackage }:
 +
-+let
++buildDartPackage rec {
++  pname = "dart-sass";
++  version = "1.26.10";
 +
-+  copyLockFile = if pubspecLock != null then ''
-+    cp ${pubspecLock} "$sourceRoot/pubspec.lock"
-+    chmod +w "$sourceRoot/pubspec.lock"
-+  '' else ''
-+    if [ ! -f "$sourceRoot/pubspec.lock" ]; then
-+      echo
-+      echo "ERROR: Missing pubspec.lock from src."
-+      echo "Expected to find it at: $NIX_BUILD_TOP/$sourceRoot/pubspec.lock"
-+      echo
-+      echo "Hint: Pass a path to the lockfile in the pubspecLock atribute to add a pubspec.lock"
-+      echo "manually to the build."
-+      echo
-+      exit 1
-+    fi
-+  '';
++  src = fetchFromGitHub {
++    owner = "sass";
++    repo = pname;
++    rev = version;
++    sha256 = "0qnqjd1ny8cm0jzd9fjacf12628ilc7py9p0fziww0d6n70cgrr0";
++  };
 +
-+  dartDeps = if pubCacheDir == null then
-+    let depsPname = "${pname}-deps";
-+    in (stdenv.mkDerivation rec {
-+      pname = depsPname;
-+      inherit version src srcs;
++  pubspecLock = ./pubspec.lock;
++  pubSha256 = "00n9vawlzb57m1m00f6hn0xd0mka80bbygid77rj2k1cd5glwvzp";
 +
-+      nativeBuildInputs = [ dart ];
++  executables = {
++    dart-sass = "sass";
++    sass = "sass";
++  };
 +
-+      outputHashMode = "recursive";
-+      outputHashAlgo = "sha256";
-+      outputHash = pubSha256;
++  meta = with stdenv.lib; {
++    description = "The reference implementation of Sass, written in Dart.";
++    homepage = "https://sass-lang.com/dart-sass";
++    maintainers = [ maintainers.tadfisher ];
++  };
++}
++```
 +
-+      postUnpack = copyLockFile;
++### Lockfiles and dependencies
 +
-+      buildPhase = ''
-+        mkdir .nix-pub-cache
-+        env PUB_CACHE=.nix-pub-cache ${dart}/bin/pub get --no-precompile
-+      '';
++`buildDartPackage` requires a `pubspec.lock` file to be present in `$sourceRoot`
++in order to fetch dependencies. If the source does not provide this file, as is
++the case with many library projects, generate it using `pub get` and include the
++path to the resulting `pubspec.lock` file in the `pubspecLock` attribute.
 +
-+      installPhase = ''
-+        mkdir -p $out
-+        cp -R .nix-pub-cache/* $out
-+        cp pubspec.lock $out
-+      '';
-+    })
-+  else
-+    null;
++Note that `pubspec.lock` is compared before and after the derivation's
++`patchPhase`, so modifications to this file—such as the use of `pub upgrade`—
++will cause the build to fail.
 +
-+  validateLockFile = pubSha256 != "unset";
++To ensure the build is reproducible, `buildDartPackage` also requires the
++`pubSha256` attribute if resolving dependencies with `pub get`. To obtain this
++value, set `pubSha256` to `stdenv.lib.fakeSha256`, build the package, and copy
++the value from the error output. The following output shows the value of
++`pubSha256` for the `dart-sass` expression:
 +
-+  pubCache = if pubCacheDir == null then "${dartDeps}" else pubCacheDir;
++```
++hash mismatch in fixed-output derivation '/nix/store/cxp6qmnf48v0j51lwj1l6v2kwy6sjds7-dart-sass-deps-1.26.10':
++  wanted: sha256:0000000000000000000000000000000000000000000000000000
++  got:    sha256:00n9vawlzb57m1m00f6hn0xd0mka80bbygid77rj2k1cd5glwvzp
++     (copy this: ^--------------------------------------------------^)
++```
 +
-+  diff = "${diffutils.nativeDrv or diffutils}/bin/diff";
++If manually including dependencies in the source, such as by copying the
++contents of `$HOME/.pub-cache` to quickly build a Dart project in Nix, set
++`pubCacheDir` to a store path or a relative path to `$sourceRoot`:
 +
-+  dartOpts = with stdenv.lib;
-+    concatStringsSep " " ((optional (buildType == "debug") "--enable-asserts")
-+      ++ [ "-Dversion=${version}" ] ++ dartFlags);
++```nix
++pubCacheDir = ~/.pub-cache;
++# or
++pubCacheDir = "path/to/included/cache";
++```
 +
-+  buildSnapshots = let
-+    inherit (stdenv.lib) concatStringsSep mapAttrsToList;
-+    buildSnapshot = name: path:
-+      with stdenv.lib; ''
-+        dart ${dartOpts} --snapshot="${buildDir}/${name}.snapshot" "bin/${path}.dart"
-+      '';
-+    steps = mapAttrsToList buildSnapshot executables;
-+  in concatStringsSep "\n" steps;
++In this case, `pubSha256` is not required.
 +
-+  installSnapshots = let
-+    inherit (builtins) attrNames;
-+    inherit (stdenv.lib) concatStringsSep mapAttrsToList;
-+    installSnapshot = name: ''
-+      cp "${buildDir}/${name}.snapshot" "$out/lib/dart/${pname}/"
-+      makeWrapper "${dart}/bin/dart" "$out/bin/${name}" \
-+        --argv0 "${name}" \
-+        --add-flags "$out/lib/dart/${pname}/${name}.snapshot"
-+    '';
-+    steps = map installSnapshot (attrNames executables);
-+  in concatStringsSep "\n" steps;
++### Executables
 +
-+in stdenv.mkDerivation ((removeAttrs args [
-+  "executables"
-+  "pubspecLock"
-+  "sha256"
-+  "pubCacheDir"
-+  "dartFlags"
-+  "buildDir"
-+  "buildType"
-+]) // {
++Currently, `buildDartPackage` only supports building snapshots of executable
++Dart commands, which reside in the `bin/` directory of the project. These must
++be specified in the `executables` attribute, which mirrors the format used in
++`pubspec.yaml`. Each attribute name is the name of the resulting wrapper
++script in `$out/bin`, and each attribute value is the relative path to the
++Dart source in `$sourceRoot/bin`, excluding the `.dart` filename suffix.
 +
-+  nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ dart makeWrapper ];
-+  buildInputs = (args.buildInputs or [ ]) ++ [ dart ];
++For example, the `executables` entry in the `pubspec.yaml` file for `dart-sass`
 +
-+  postUnpack = ''
-+    ${copyLockFile}
-+  '' + (args.postUnpack or "");
++```yaml
++executables:
++  dart-sass: sass
++  sass: sass
++```
 +
-+  postPatch = (args.postPatch or "")
-+    + stdenv.lib.optionalString validateLockFile ''
-+      dartDepsLockfile=${dartDeps}/pubspec.lock
++...becomes the following value for `executables` in the Nix expression:
 +
-+      echo "Validating consistency between pubspec.lock and $dartDepsLockfile"
-+      if ! ${diff} pubspec.lock $dartDepsLockfile; then
-+        echo
-+        echo "ERROR: pubSha256 is out of date"
-+        echo
-+        echo "pubspec.lock is not the same in ${dartDeps}"
-+        echo
-+        echo "To fix the issue:"
-+        echo "1. Use stdenv.lib.fakeSha256 as the pubSha256 value"
-+        echo "2. Build the derivation and wait for it to fail with a hash mismatch"
-+        echo "3. Copy the 'got: sha256:' value back into the pubSha256 field"
-+        echo
-+        exit 1
-+      fi
-+    '';
++```nix
++executables = {
++  dart-sass = "sass";
++  sass = "sass";
++};
++```
 +
-+  buildPhase = args.buildPhase or ''
-+    runHook preBuild
++Note that in this case, two wrapper scripts are generate in `$out/bin`, both of
++which execute the same Dart snapshot.
 +
-+    mkdir -p "${buildDir}"
++### Debug build
 +
-+    (
-+    set -x
-+    export PUB_CACHE="${pubCache}"
-+    pub get --offline --no-precompile
-+    ${buildSnapshots}
-+    )
++By default, `buildDartPackage` compiles snapshots in "release" mode, which
++disables assertions. To build the package in "debug" mode, pass the `buildType`
++attribute with the string `"debug"`:
 +
-+    runHook postBuild
-+  '';
++```nix
++buildType = "debug";
++```
 +
-+  installPhase = args.installPhase or ''
-+    runHook preInstall
++### Build flags
 +
-+    mkdir -p $out/bin $out/lib/dart/${pname}
-+    ${installSnapshots}
++Pass additional flags to the `dart` command with `dartFlags`. For example:
 +
-+    runHook postInstall
-+  '';
++```nix
++dartFlags = [ "-DcustomFlag=value" "--snapshot-kind=app-jit" ];
++```
 +
-+  passthru = { inherit dartDeps; };
-+
-+  meta = { platforms = dart.meta.platforms; } // (args.meta or { });
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 078d5f6517dc..05ee1b645e14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26753,6 +26753,8 @@ in
-   dart_stable = dart.override { version = "2.7.2"; };
-   dart_dev = dart.override    { version = "2.9.0-4.0.dev"; };
- 
-+  buildDartPackage = callPackage ../build-support/dart { };
-+
-   httrack = callPackage ../tools/backup/httrack { };
- 
-   httraqt = libsForQt5.callPackage ../tools/backup/httrack/qt.nix { };
++Note that the `--snapshot-kind=app-jit` flag as shown will restrict the
++resulting package to run on the same host architecture as the build machine, as
++Dart does not support cross-compilation. `buildDartPackage` does not verify this
++case, which is why it creates `kernel` snapshots which may be used on any host.
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+index 728a38c264a3..4c47868c78ba 100644
+--- a/doc/languages-frameworks/index.xml
++++ b/doc/languages-frameworks/index.xml
+@@ -11,6 +11,7 @@
+  <xi:include href="bower.xml" />
+  <xi:include href="coq.xml" />
+  <xi:include href="crystal.section.xml" />
++ <xi:include href="dart.section.xml" />
+  <xi:include href="emscripten.section.xml" />
+  <xi:include href="gnome.xml" />
+  <xi:include href="go.xml" />
