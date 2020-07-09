@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bsequencer: 1.4.2 -> 1.6.0
-Date: Thu, 09 Jul 2020 00:32:09 +0000
-Message-ID: <92755.patch.c8adba66d227@nixpkgs.nixlore.dev>
-In-Reply-To: <92755@nixpkgs.nixlore.dev>
-References: <92755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] install-grub.pl: Fix GRUB always reinstalling
+Date: Thu, 09 Jul 2020 00:35:05 +0000
+Message-ID: <92756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92755/commits/c8adba66d22703d00523cd4033aaf87d762866fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92756
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bsequencer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/bsequencer/default.nix b/pkgs/applications/audio/bsequencer/default.nix
-index bb45a846b1b8..37dcada961de 100644
---- a/pkgs/applications/audio/bsequencer/default.nix
-+++ b/pkgs/applications/audio/bsequencer/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "BSEQuencer";
--  version = "1.4.2";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "sjaehn";
-     repo = pname;
-     rev = "${version}";
--    sha256 = "1fz0p0ba00b7k7a8q9mxwj01jwl8xwh9a2npn00pbbdrg9zv4fdr";
-+    sha256 = "0w21kzq695xy4i1r6xvvh7sad5m0rlmdgc7ykmrlzfsm1252dz80";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+See #92520 (comment).
+
+In #85895 I accidentally introduced a comparison between an array reference and an array, which can never be true. Fixed by dereferencing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I tested it with https://github.com/nh2/nixos-qemu-examples.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92756
+base-commit: 0305468b9d1bcfdba070105ffa13405d4914da01
