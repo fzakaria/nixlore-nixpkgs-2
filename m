@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] masterpdfeditor: 5.4.38 -> 5.6.09
-Date: Thu, 09 Jul 2020 20:49:46 +0000
-Message-ID: <92812.patch.36d622b7c757@nixpkgs.nixlore.dev>
-In-Reply-To: <92812@nixpkgs.nixlore.dev>
-References: <92812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-music: 3.36.3 -> 3.36.4.1
+Date: Thu, 09 Jul 2020 20:52:56 +0000
+Message-ID: <92771.c656345706@nixpkgs.nixlore.dev>
+In-Reply-To: <92771@nixpkgs.nixlore.dev>
+References: <92771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92812/commits/36d622b7c7579c29581be367b337e80ae4343a5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92771#issuecomment-656345706
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/masterpdfeditor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
-index 5df4a1b8d93c..d541c5e1289a 100644
---- a/pkgs/applications/misc/masterpdfeditor/default.nix
-+++ b/pkgs/applications/misc/masterpdfeditor/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "masterpdfeditor";
--  version = "5.4.38";
-+  version = "5.6.09";
- 
-   src = fetchurl {
-     url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.amd64.tar.gz";
--    sha256 = "0fidy8gd4mqvyfgmrwdiz8z53dyzihqqhgfrffj0z0idm2zi4mcq";
-+    sha256 = "0v9j6fwr0xl03kr77vf4wdb06zlplmn4mr3jyzxhvs8a77scmfzb";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook wrapQtAppsHook ];
+Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 92771"`. The player works nicely. No errors encountered.
