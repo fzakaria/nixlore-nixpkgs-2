@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmix: init at 3.1.5, add support to slurm, openmpi
-Date: Thu, 09 Jul 2020 09:41:01 +0000
-Message-ID: <92048.merged.1594287661@nixpkgs.nixlore.dev>
-In-Reply-To: <92048@nixpkgs.nixlore.dev>
-References: <92048@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_keysmith:_0.1_=E2=86=92_0.2?=
+Date: Thu, 09 Jul 2020 09:56:35 +0000
+Message-ID: <91961.c656032454@nixpkgs.nixlore.dev>
+In-Reply-To: <91961@nixpkgs.nixlore.dev>
+References: <91961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92048
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91961#issuecomment-656032454
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce044250b5338b320a29fd84ec2227a381fb8a0.
+Seems like I can't open issues upstream : https://github.com/KDE/keysmith
