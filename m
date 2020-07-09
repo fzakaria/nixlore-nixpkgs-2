@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.four-in-a-row: 3.36.3 -> 3.36.4
-Date: Thu, 09 Jul 2020 09:17:59 +0000
-Message-ID: <92779.patch.217b2ffec18d@nixpkgs.nixlore.dev>
-In-Reply-To: <92779@nixpkgs.nixlore.dev>
-References: <92779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] certbot: 1.3.0 -> 1.6.0
+Date: Thu, 09 Jul 2020 09:22:08 +0000
+Message-ID: <92696.rc452083113@nixpkgs.nixlore.dev>
+In-Reply-To: <92696.rc452079759@nixpkgs.nixlore.dev>
+References: <92696@nixpkgs.nixlore.dev> <92696.rc452079759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92779/commits/217b2ffec18df13fb51b697f019fa962a62d8844
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92696#discussion_r452083113
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/four-in-a-row/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  checkInputs = [
+> +    pytest
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabled = !isPy3k;
+> +
+> +  pytestFlagsArray = [ "-o cache_dir=/tmp" ];
 
-diff --git a/pkgs/desktops/gnome-3/games/four-in-a-row/default.nix b/pkgs/desktops/gnome-3/games/four-in-a-row/default.nix
-index aaaba71c7ee3..3960f233003c 100644
---- a/pkgs/desktops/gnome-3/games/four-in-a-row/default.nix
-+++ b/pkgs/desktops/gnome-3/games/four-in-a-row/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "four-in-a-row";
--  version = "3.36.3";
-+  version = "3.36.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/four-in-a-row/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1qc6s0v8gnzw3wfbfaaindb031cc8akdjdn2sjqqfxhbpx6mhzmr";
-+    sha256 = "1y1ihh72zk0bgyj197dpwgwj1q91dhvp0rasrib8k18sisrdq31h";
-   };
- 
-   nativeBuildInputs = [
+fixed.
