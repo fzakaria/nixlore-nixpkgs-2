@@ -1,19 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declaratively configure LXC containers
-Date: Wed, 08 Jul 2020 20:53:14 +0000
-Message-ID: <91058.c655751157@nixpkgs.nixlore.dev>
-In-Reply-To: <91058@nixpkgs.nixlore.dev>
-References: <91058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liburing: bump version and fix cross compilation
+Date: Thu, 09 Jul 2020 06:30:02 +0000
+Message-ID: <91079.c655929274@nixpkgs.nixlore.dev>
+In-Reply-To: <91079@nixpkgs.nixlore.dev>
+References: <91079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91058#issuecomment-655751157
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91079#issuecomment-655929274
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli it works. (maybe the last comment fixes nixos-containers https://github.com/NixOS/nixpkgs/issues/67970)
+> Hope everything's well with you @thoughtpolice.
 
-It also support other distros than NixOS.
-
-And in general, i think, when we support a technology, like LXC, it should be fully configurable declaratively. That's what NixOS is about, right?
+And to you, too!
