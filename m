@@ -1,17 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: init at 2020-07-01
-Date: Thu, 09 Jul 2020 08:44:41 +0000
-Message-ID: <92336.c655996454@nixpkgs.nixlore.dev>
-In-Reply-To: <92336@nixpkgs.nixlore.dev>
-References: <92336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Wine update: 5.11 -> 5.12
+Date: Thu, 09 Jul 2020 10:14:23 +0000
+Message-ID: <92295.rc452113132@nixpkgs.nixlore.dev>
+In-Reply-To: <92295.rc449875481@nixpkgs.nixlore.dev>
+References: <92295@nixpkgs.nixlore.dev> <92295.rc449875481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92336#issuecomment-655996454
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92295#discussion_r452113132
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I don't use any of those desktops and I don't know anyone who does, so I'm bouncing this to someone else for testing
+> diff --git a/pkgs/misc/emulators/wine/staging.nix b/pkgs/misc/emulators/wine/staging.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, callPackage, wineUnstable }:
+> +{ lib, stdenv, callPackage, wineUnstable }:
 
-/status needs_reviewer
+ok, will use `stdenv.lib` as well
