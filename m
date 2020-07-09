@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libevent: 2.1.11 -> 2.1.12
-Date: Thu, 09 Jul 2020 18:40:29 +0000
-Message-ID: <92805.patch.adda7cf634f4@nixpkgs.nixlore.dev>
-In-Reply-To: <92805@nixpkgs.nixlore.dev>
-References: <92805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] certbot: add certbot.withPlugins
+Date: Thu, 09 Jul 2020 18:48:12 +0000
+Message-ID: <92786.rc452420743@nixpkgs.nixlore.dev>
+In-Reply-To: <92786.rc452178112@nixpkgs.nixlore.dev>
+References: <92786@nixpkgs.nixlore.dev> <92786.rc452178112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92805/commits/adda7cf634f42d863ba138d71ce202c138b657a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786#discussion_r452420743
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libevent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+> @@ -38,6 +40,25 @@ buildPythonApplication rec {
+>  
+>    checkInputs = [ pytest_xdist pytest dateutil ];
+>  
+> +  # certbot.withPlugins has a similar calling convention as python*.withPackages
+> +  # it gets invoked with a lambda, and invokes that lambda with the python package set matching certbot's:
+> +  # certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
+> +  passthru.withPlugins = f: let
 
-diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-index eaa2933505c4..880ba746bb9e 100644
---- a/pkgs/development/libraries/libevent/default.nix
-+++ b/pkgs/development/libraries/libevent/default.nix
-@@ -6,11 +6,11 @@ assert sslSupport -> openssl != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libevent";
--  version = "2.1.11";
-+  version = "2.1.12";
- 
-   src = fetchurl {
-     url = "https://github.com/libevent/libevent/releases/download/release-${version}-stable/libevent-${version}-stable.tar.gz";
--    sha256 = "0g988zqm45sj1hlhhz4il5z4dpi5dl74hzjwzl4md37a09iaqnx6";
-+    sha256 = "1fq30imk8zd26x8066di3kpc5zyfc5z6frr3zll685zcx4dxxrlj";
-   };
- 
-   # libevent_openssl is moved into its own output, so that openssl isn't present
+But `python.withPackages` also provides a `$out/bin/python`, so one would need to symlink /only/ the entrypoint, leading to two "intermediate" derivations, right?
