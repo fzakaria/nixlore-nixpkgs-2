@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pounce: 1.1 -> 1.3p1
-Date: Thu, 09 Jul 2020 16:07:15 +0000
-Message-ID: <92726.c656215749@nixpkgs.nixlore.dev>
-In-Reply-To: <92726@nixpkgs.nixlore.dev>
-References: <92726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chore: add typed pr templates
+Date: Thu, 09 Jul 2020 16:07:54 +0000
+Message-ID: <92676.rc452329630@nixpkgs.nixlore.dev>
+In-Reply-To: <92676.rc451848281@nixpkgs.nixlore.dev>
+References: <92676@nixpkgs.nixlore.dev> <92676.rc451848281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92726#issuecomment-656215749
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#discussion_r452329630
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/.github/PULL_REQUEST_TEMPLATE/module_update.md b/.github/PULL_REQUEST_TEMPLATE/module_update.md
+> @@ -0,0 +1,64 @@
+> [...]
+> +```
+> +
+> +
+> +
+> +cat ./report.md
+> +
+> +
+> +for cmd in $(ls ./results/**/**/**); do if $($cmd --help > /dev/null); then echo "- [x] \`$cmd --help\`: ok"; else "- [ ] \`$cmd --help\`: not ok -- tested otherwise"; fi; done
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Am I understanding correctly this is only relevant for `package_update`, not for `module_update`?
