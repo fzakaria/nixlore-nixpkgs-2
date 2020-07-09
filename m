@@ -1,26 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.transformers: 3.0.1 -> 3.0.2
-Date: Thu, 09 Jul 2020 13:15:42 +0000
-Message-ID: <92546.rc452208361@nixpkgs.nixlore.dev>
-In-Reply-To: <92546.patch.c2e1c9175ff6@nixpkgs.nixlore.dev>
-References: <92546@nixpkgs.nixlore.dev> <92546.patch.c2e1c9175ff6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/jitsi-meet: init
+Date: Thu, 09 Jul 2020 15:26:13 +0000
+Message-ID: <92468.rc452301986@nixpkgs.nixlore.dev>
+In-Reply-To: <92468.rc451790628@nixpkgs.nixlore.dev>
+References: <92468@nixpkgs.nixlore.dev> <92468.rc451790628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92546#discussion_r452208361
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468#discussion_r452301986
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-> @@ -44,7 +44,7 @@ buildPythonPackage rec {
-> 
->    postPatch = ''
->      substituteInPlace setup.py \
-> -      --replace "tokenizers == 0.8.0-rc4" "tokenizers>=0.8,<0.9"
-> +      --replace "tokenizers == 0.8.1.rc1" "tokenizers>=0.8,<0.9"
+> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+> @@ -0,0 +1,339 @@
+> [...]
+> +    services.jitsi-videobridge = mkIf cfg.videobridge.enable {
+> +      enable = true;
+> +      xmppConfigs."localhost" = {
+> +        userName = "jvb";
+> +        domain = "auth.${cfg.hostName}";
+> +        passwordFile = "/var/lib/jitsi-meet/videobridge-secret";
+> +        mucJids = "jvbbrewery@internal.${cfg.hostName}";
+> +        disableCertificateVerification = true;
 
-```suggestion
-      --replace "tokenizers == 0.8.1.rc1" "tokenizers"
-```
-Would unlocking tokenizers altogether make sense?
+Fair enough then. I assumed that this was an opinionated default (that should be easily changeable), but apparently it isn't :)
