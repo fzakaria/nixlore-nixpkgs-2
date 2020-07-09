@@ -1,39 +1,95 @@
 From: "Griffin Smith" <root@gws.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add glittershark
-Date: Thu, 09 Jul 2020 15:56:13 +0000
-Message-ID: <92797.patch.b79cd197a04f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.notifymuch: Init at 0.1
+Date: Thu, 09 Jul 2020 15:56:14 +0000
+Message-ID: <92797.patch.5fd9e2e638bc@nixpkgs.nixlore.dev>
 In-Reply-To: <92797@nixpkgs.nixlore.dev>
 References: <92797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797/commits/b79cd197a04feb6a93d81ef485fc0dfc4a15ebc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797/commits/5fd9e2e638bcd870394804ba73dd42d4530984dc
 X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/notifymuch/default.nix     | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/notifymuch/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a92316edfd9b..7cd453dd7233 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3018,6 +3018,16 @@
-     githubId = 615606;
-     name = "Glenn Searby";
-   };
-+  glittershark = {
-+    name = "Griffin Smith";
-+    email = "root@gws.fyi";
-+    github = "glittershark";
-+    githubId = 1481027;
-+    keys = [{
-+      longkeyid = "rsa2048/0x44EF5B5E861C09A7";
-+      fingerprint = "0F11 A989 879E 8BBB FDC1  E236 44EF 5B5E 861C 09A7";
-+    }];
+diff --git a/pkgs/development/python-modules/notifymuch/default.nix b/pkgs/development/python-modules/notifymuch/default.nix
+new file mode 100644
+index 000000000000..c12f438e6d87
+--- /dev/null
++++ b/pkgs/development/python-modules/notifymuch/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, buildPythonApplication
++, isPy3k
++, fetchFromGitHub
++, notmuch
++, pygobject3
++, gobject-introspection
++, libnotify
++, wrapGAppsHook
++, gtk3
++}:
++
++buildPythonApplication rec {
++  pname = "notifymuch";
++  version = "0.1";
++  disabled = ! isPy3k;
++
++  src = fetchFromGitHub {
++    owner = "kspi";
++    repo = "notifymuch";
++    rev = "9d4aaf54599282ce80643b38195ff501120807f0";
++    sha256 = "1lssr7iv43mp5v6nzrfbqlfzx8jcc7m636wlfyhhnd8ydd39n6k4";
 +  };
-   gloaming = {
-     email = "ch9871@gmail.com";
-     github = "gloaming";
++
++  propagatedBuildInputs = [
++    notmuch
++    pygobject3
++    libnotify
++    gtk3
++  ];
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    echo "wrapper args"
++    echo "''${makeWrapperArgs[@]}"
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    echo "wrapper args again"
++    echo "''${makeWrapperArgs[@]}"
++  '';
++
++  strictDeps = false;
++
++  meta = with stdenv.lib; {
++    description = "Display desktop notifications for unread mail in a notmuch database";
++    homepage = "https://github.com/kspi/notifymuch";
++    maintainers = with maintainers; [ glittershark ];
++    license = licenses.gpl3;
++    platforms = with platforms; [ linux ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35deab0785ac..6c2b69391f41 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4898,6 +4898,8 @@ in {
+ 
+   notify2 = callPackage ../development/python-modules/notify2 {};
+ 
++  notifymuch = callPackage ../development/python-modules/notifymuch {};
++
+   notmuch = callPackage ../development/python-modules/notmuch {
+     inherit (pkgs) notmuch;
+   };
