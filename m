@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-music: 3.36.3 -> 3.36.4.1
-Date: Thu, 09 Jul 2020 06:33:43 +0000
-Message-ID: <92771.patch.b0f6db1defa3@nixpkgs.nixlore.dev>
-In-Reply-To: <92771@nixpkgs.nixlore.dev>
-References: <92771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: 0.1.5 -> 0.1.6
+Date: Thu, 09 Jul 2020 06:53:51 +0000
+Message-ID: <92749.r445334405@nixpkgs.nixlore.dev>
+In-Reply-To: <92749@nixpkgs.nixlore.dev>
+References: <92749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92771/commits/b0f6db1defa36cdd193840cc98aa54486261de05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92749#pullrequestreview-445334405
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-index d2d3f83f427c..92c40f4a0086 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
-@@ -30,13 +30,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "3.36.3";
-+  version = "3.36.4.1";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0ds225fd0zl0zpjc2wmzg4fwivqbqsyiqpnf9pzlqpwrz10d5y2l";
-+    sha256 = "0zdpjgwf48bqb66wrl6k33pzcmc2g3m1046ma7z8xaj9idpi37jh";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Result of `nixpkgs-review pr 92749` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- gnvim
+
+- gnvim-unwrapped
+
+Tested running gnvim :heavy_check_mark:
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
