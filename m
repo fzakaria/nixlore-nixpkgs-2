@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] certbot: add certbot.withPlugins
-Date: Thu, 09 Jul 2020 18:48:12 +0000
-Message-ID: <92786.rc452420743@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2020 18:55:05 +0000
+Message-ID: <92786.rc452424536@nixpkgs.nixlore.dev>
 In-Reply-To: <92786.rc452178112@nixpkgs.nixlore.dev>
 References: <92786@nixpkgs.nixlore.dev> <92786.rc452178112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786#discussion_r452420743
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92786#discussion_r452424536
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  # certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
 > +  passthru.withPlugins = f: let
 
-But `python.withPackages` also provides a `$out/bin/python`, so one would need to symlink /only/ the entrypoint, leading to two "intermediate" derivations, right?
+You would have `python packages -> withPackages env -> certbot entry point symlink`
+
+Add `certbot` to the Python packages set and you use it directly from `withPackages`, no need for any additional symlinks, so `python packages -> withPackages env`
