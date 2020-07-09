@@ -1,20 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Wine update: 5.11 -> 5.12
-Date: Thu, 09 Jul 2020 10:14:23 +0000
-Message-ID: <92295.rc452113132@nixpkgs.nixlore.dev>
-In-Reply-To: <92295.rc449875481@nixpkgs.nixlore.dev>
-References: <92295@nixpkgs.nixlore.dev> <92295.rc449875481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/molly-brown: init
+Date: Thu, 09 Jul 2020 11:30:32 +0000
+Message-ID: <92220.c656073632@nixpkgs.nixlore.dev>
+In-Reply-To: <92220@nixpkgs.nixlore.dev>
+References: <92220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92295#discussion_r452113132
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#issuecomment-656073632
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/staging.nix b/pkgs/misc/emulators/wine/staging.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, callPackage, wineUnstable }:
-> +{ lib, stdenv, callPackage, wineUnstable }:
+@ehmry I didn't initially realize this is a web server... in this case `DynamicUser` *may* not be appropriate (as a default). Sorry for potentially steering you down the wrong path there :disappointed: 
 
-ok, will use `stdenv.lib` as well
+I took a quick pass at the module to explain more along the lines of what I was thinking with `settings`. See my work [here](https://github.com/aanderse/nixpkgs/commit/452adcf2cfd87a39fd77e3c5fd999c86fd74e814). Note that we still have some regular options, which can be used by NixOS to provide extra value (like say adding an `openFirewall` option), and then the `settings` option which more detailed configuration can go into. The `settings` option absorbs all the regular options, but still allows users to override those via `services.molly-brown.settings.Port = lib.mkForce 4000;`.
+
+How does this look?
