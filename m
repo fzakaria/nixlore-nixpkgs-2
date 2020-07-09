@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.eog: 3.36.2 -> 3.36.3
-Date: Thu, 09 Jul 2020 02:09:04 +0000
-Message-ID: <92760.patch.c8cb1ca2aead@nixpkgs.nixlore.dev>
-In-Reply-To: <92760@nixpkgs.nixlore.dev>
-References: <92760@nixpkgs.nixlore.dev>
+Subject: Re: iwifi error causing `systemd-journald` to log heavily on NixOS
+Date: Thu, 09 Jul 2020 02:37:59 +0000
+Message-ID: <92737.c655861376@nixpkgs.nixlore.dev>
+In-Reply-To: <92737@nixpkgs.nixlore.dev>
+References: <92737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92760/commits/c8cb1ca2aeadefca23d917e4e346fec02cb918f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92737#issuecomment-655861376
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/eog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry for forgetting to put the metadata.
 
-diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
-index db15cf2555c8..9885d0de37fa 100644
---- a/pkgs/desktops/gnome-3/core/eog/default.nix
-+++ b/pkgs/desktops/gnome-3/core/eog/default.nix
-@@ -4,13 +4,13 @@
- 
- let
-   pname = "eog";
--  version = "3.36.2";
-+  version = "3.36.3";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "135pw7ifr585grz1rbmynyyrmhd8w880pilg7c4nvq58jl16n1aw";
-+    sha256 = "1p1lrnsgk5iyw7h02qzax4s74dqqsh5lk85b0qsj7hwx91qm61xp";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gettext itstool wrapGAppsHook libxml2 gobject-introspection python3 ];
+Result of `nix-info -m`:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.49, NixOS, 20.09pre232864.55668eb671b (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre232864.55668eb671b"`
+ - channels(shamrock): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+
+Result of `lspci`:
+```console
+$ lspci
+00:00.0 Host bridge: Intel Corporation Xeon E3-1200 v6/7th Gen Core Processor Host Bridge/DRAM Registers (rev 08)
+00:02.0 VGA compatible controller: Intel Corporation UHD Graphics 620 (rev 07)
+00:14.0 USB controller: Intel Corporation Sunrise Point-LP USB 3.0 xHCI Controller (rev 21)
+00:14.2 Signal processing controller: Intel Corporation Sunrise Point-LP Thermal subsystem (rev 21)
+00:15.0 Signal processing controller: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #0 (rev 21)
+00:16.0 Communication controller: Intel Corporation Sunrise Point-LP CSME HECI #1 (rev 21)
+00:17.0 SATA controller: Intel Corporation Sunrise Point-LP SATA Controller [AHCI mode] (rev 21)
+00:1c.0 PCI bridge: Intel Corporation Sunrise Point-LP PCI Express Root Port #1 (rev f1)
+00:1d.0 PCI bridge: Intel Corporation Sunrise Point-LP PCI Express Root Port #9 (rev f1)
+00:1d.2 PCI bridge: Intel Corporation Sunrise Point-LP PCI Express Root Port #11 (rev f1)
+00:1d.3 PCI bridge: Intel Corporation Device 9d1b (rev f1)
+00:1f.0 ISA bridge: Intel Corporation Sunrise Point LPC Controller/eSPI Controller (rev 21)
+00:1f.2 Memory controller: Intel Corporation Sunrise Point-LP PMC (rev 21)
+00:1f.3 Audio device: Intel Corporation Sunrise Point-LP HD Audio (rev 21)
+00:1f.4 SMBus: Intel Corporation Sunrise Point-LP SMBus (rev 21)
+01:00.0 3D controller: NVIDIA Corporation GM108M [GeForce MX130] (rev a2)
+03:00.0 Network controller: Intel Corporation Dual Band Wireless-AC 3168NGW [Stone Peak] (rev 10)
+04:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTL8411B PCI Express Card Reader (rev 01)
+04:00.1 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller (rev 12)
+```
+
+How do I get a more relevant kernel If I have upgraded to the latest version?
+I have thought that the drivers are shipped with the kernel in Linux. Is that right?
