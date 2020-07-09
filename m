@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyside2: fails to build on nixos-unstable
-Date: Thu, 09 Jul 2020 09:09:31 +0000
-Message-ID: <91726.closed.1594285771@nixpkgs.nixlore.dev>
-In-Reply-To: <91726@nixpkgs.nixlore.dev>
-References: <91726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pmix: init at 3.1.5, add support to slurm, openmpi
+Date: Thu, 09 Jul 2020 09:41:01 +0000
+Message-ID: <92048.merged.1594287661@nixpkgs.nixlore.dev>
+In-Reply-To: <92048@nixpkgs.nixlore.dev>
+References: <92048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91726
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92048
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6ce044250b5338b320a29fd84ec2227a381fb8a0.
