@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Thu, 09 Jul 2020 07:51:50 +0000
-Message-ID: <92220.rc452030382@nixpkgs.nixlore.dev>
-In-Reply-To: <92220.rc451554503@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev> <92220.rc451554503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita: init at 2020-07-01
+Date: Thu, 09 Jul 2020 08:40:32 +0000
+Message-ID: <92336.rc452058169@nixpkgs.nixlore.dev>
+In-Reply-To: <92336.patch.3b337cfccb8a@nixpkgs.nixlore.dev>
+References: <92336@nixpkgs.nixlore.dev> <92336.patch.3b337cfccb8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#discussion_r452030382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92336#discussion_r452058169
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/molly-brown/default.nix b/pkgs/servers/gemini/molly-brown/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  pname = "molly-brown"
-> +  version = "unstable-2020-07-06";
-> +  rev = "2e510328ef1737c67641c588095e4628e3dfa8d3";
+> +, gtk-engine-murrine
+> +, gtk_engines
+> +, librsvg
+> +}:
 > +
-> +  goPackagePath = "tildegit.org/solderpunk/molly-brown";
-> +
-> +  src = fetchgit {
-> +    inherit rev;
+> +stdenv.mkDerivation rec {
+> +  pname = "marwaita";
+> +  version = "2020-07-01";
 
-The go2nix tool placed `rec` here and I don't know why. If it is harmless I would keep it as.
+`"unstable-2020-07-01"`, since this isn't an actual version
