@@ -1,19 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Blender OpenCL GPU acceleration?
-Date: Thu, 09 Jul 2020 18:46:09 +0000
-Message-ID: <92219.c656290869@nixpkgs.nixlore.dev>
-In-Reply-To: <92219@nixpkgs.nixlore.dev>
-References: <92219@nixpkgs.nixlore.dev>
+Subject: Re: syncthing is broken in stable
+Date: Thu, 09 Jul 2020 18:53:17 +0000
+Message-ID: <92271.c656294009@nixpkgs.nixlore.dev>
+In-Reply-To: <92271@nixpkgs.nixlore.dev>
+References: <92271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92219#issuecomment-656290869
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92271#issuecomment-656294009
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you don't need to worry about the Hydra. Worst case ROCm expressions will be not built on it, but at least they will be in sync with the rest of nixpkgs.
-
-> it takes quite a long time for PRs to be merged into nixpkgs
-
-I'm sorry to hear that. It's often the case that some changes just don't have enough manpower with relevant interests or hardware to do the peer review properly. However, it seems like there are some interested people in this issue.
+there is a home-manager service, but it lacks the very cool `services.syncthing.declarative.*` feature.
+What is actually the problem with running systemd-services as normal users? I do this actually often, since I'm unhappy I can't depend on system services with user services.
