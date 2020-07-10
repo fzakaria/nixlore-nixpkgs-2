@@ -1,65 +1,60 @@
 From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.expiringdict: init at 1.2.1
-Date: Fri, 10 Jul 2020 08:46:06 +0000
-Message-ID: <92836.patch.a6b19e91930a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.collective_checkdocs: init at 0.2
+Date: Fri, 10 Jul 2020 08:46:07 +0000
+Message-ID: <92836.patch.4a95084fa884@nixpkgs.nixlore.dev>
 In-Reply-To: <92836@nixpkgs.nixlore.dev>
 References: <92836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92836/commits/a6b19e91930a59abecefe89b92381633a31409b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92836/commits/4a95084fa88456c21204bd96447f445dc95f21cd
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/expiringdict/default.nix   | 26 +++++++++++++++++++
+ .../collective_checkdocs/default.nix          | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/expiringdict/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/collective_checkdocs/default.nix
 
-diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
+diff --git a/pkgs/development/python-modules/collective_checkdocs/default.nix b/pkgs/development/python-modules/collective_checkdocs/default.nix
 new file mode 100644
-index 000000000000..2887d063cdfb
+index 000000000000..110bb90bcfc6
 --- /dev/null
-+++ b/pkgs/development/python-modules/expiringdict/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, python, nose, mock, coveralls, dill }:
++++ b/pkgs/development/python-modules/collective_checkdocs/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi, docutils }:
 +
 +buildPythonPackage rec {
-+  pname = "expiringdict";
-+  version = "1.2.1";
-+  disabled = !python.isPy3k;
++  pname = "collective.checkdocs";
++  version = "0.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "mailgun";
-+    repo = "expiringdict";
-+    rev = "v${version}";
-+    sha256 = "07g1vxznmim78bankfl9brr01s31sksdcpwynq1yryh6xw9ri5xs";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0vp4amk5cj1x244mxfhxphvb6zqdj61c281qfmrbq92jghjjhlrs";
++    extension = "zip";
 +  };
 +
-+  checkInputs = [ coveralls dill mock nose ];
-+  checkPhase = ''
-+    nosetests -v
-+  '';
++  propagatedBuildInputs = [ docutils ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Dictionary with auto-expiring values for caching purposes";
-+    homepage = "https://github.com/mailgun/expiringdict";
-+    license = licenses.asl20;
++    description = "Distutils command to view and validate restructured text in package's long_description";
++    homepage = "https://github.com/collective/collective.checkdocs";
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ fadenb ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa249842ef9c..39249a99acba 100644
+index 39249a99acba..be7a754d274b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -701,6 +701,8 @@ in {
+@@ -2128,6 +2128,8 @@ in {
  
-   exchangelib = callPackage ../development/python-modules/exchangelib { };
+   citeproc-py = callPackage ../development/python-modules/citeproc-py { };
  
-+  expiringdict = callPackage ../development/python-modules/expiringdict { };
++  collective_checkdocs = callPackage ../development/python-modules/collective_checkdocs { };
 +
-   dcmstack = callPackage ../development/python-modules/dcmstack { };
+   colorcet = callPackage ../development/python-modules/colorcet { };
  
-   dbus-python = callPackage ../development/python-modules/dbus {
+   coloredlogs = callPackage ../development/python-modules/coloredlogs { };
