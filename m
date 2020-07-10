@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.bitarray: 1.2.2 -> 1.3.0
-Date: Fri, 10 Jul 2020 18:45:43 +0000
-Message-ID: <92840.merged.1594406743@nixpkgs.nixlore.dev>
-In-Reply-To: <92840@nixpkgs.nixlore.dev>
-References: <92840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.pgrouting: 3.0.0 -> 3.0.1
+Date: Fri, 10 Jul 2020 18:48:37 +0000
+Message-ID: <92826.merged.1594406917@nixpkgs.nixlore.dev>
+In-Reply-To: <92826@nixpkgs.nixlore.dev>
+References: <92826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92840
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92826
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dadcdc05b012d8b61af5773348f898502ba78c5.
+Merged into master as fb3fd9762fc6a5027eb91e2d321e25dc924ae38b.
