@@ -1,103 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cm-rgb: init at 0.3.4
-Date: Fri, 10 Jul 2020 07:10:06 +0000
-Message-ID: <92832.patch.031cc88afc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <92832@nixpkgs.nixlore.dev>
-References: <92832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fslint: init at 2.46
+Date: Fri, 10 Jul 2020 07:21:22 +0000
+Message-ID: <92833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92832/commits/031cc88afc4bff97d949747d486ffb1a1e7a25ca
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92833
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a set of utilities to control AMD Wraith Prism RGB LEDs.
----
- pkgs/tools/system/cm-rgb/default.nix | 63 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/tools/system/cm-rgb/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
-new file mode 100644
-index 000000000000..acfe440b5d5c
---- /dev/null
-+++ b/pkgs/tools/system/cm-rgb/default.nix
-@@ -0,0 +1,63 @@
-+{ stdenv
-+, buildPythonApplication
-+, fetchFromGitHub
-+, atk
-+, gobject-introspection
-+, wrapGAppsHook
-+, click
-+, hidapi
-+, psutil
-+, pygobject3
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "cm-rgb";
-+  version = "0.3.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "gfduszynski";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "04brldaa2zpvzkcg43i5hpbj03d1nqrgiplm5nh4shn12cif19ag";
-+  };
-+
-+  nativeBuildInputs = [
-+    atk
-+
-+    # Populate GI_TYPELIB_PATH
-+    gobject-introspection
-+    wrapGAppsHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    click
-+    hidapi
-+    psutil
-+    pygobject3
-+  ];
-+
-+  postInstall = ''
-+    # Remove this line when/if this PR gets merged:
-+    # https://github.com/gfduszynski/cm-rgb/pull/43 
-+    install -m0755 scripts/cm-rgb-gui $out/bin/cm-rgb-gui
-+
-+    mkdir -p $out/etc/udev/rules.d
-+    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
-+      > $out/etc/udev/rules.d/60-cm-rgb.rules
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Control AMD Wraith Prism RGB LEDs";
-+    longDescription = ''
-+      cm-rgb controls AMD Wraith Prism RGB LEDS.
-+
-+      To permit non-root accounts to change use this utility on
-+      NixOS, add this package to <literal>services.udev.packages</literal>
-+      in <filename>configuration.nix</filename>.
-+    '';
-+    homepage = "https://github.com/gfduszynski/cm-rgb";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ danieldk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c70d5e84b146..53e0a39e00a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16752,6 +16752,8 @@ in
- 
-   cifs-utils = callPackage ../os-specific/linux/cifs-utils { };
- 
-+  cm-rgb = python3Packages.callPackage ../tools/system/cm-rgb { };
-+
-   cpustat = callPackage ../os-specific/linux/cpustat { };
- 
-   cockroachdb = callPackage ../servers/sql/cockroachdb { };
+Packaging fslint as requested here: https://github.com/NixOS/nixpkgs/issues/92768
+
+Right now we have a fslint running.
+There is some functionality like "installed packages" which is hardcoded for deb/rpm distros. That obviously does not work on nix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92833
+base-commit: 1667af0c2d342e0236d1004acbea6aa8dc05db17
