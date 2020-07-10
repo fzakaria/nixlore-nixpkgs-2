@@ -1,33 +1,50 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "Justin Lovinger" <git@justinlovinger.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caps2esc: 0.1.0 -> 0.1.3
-Date: Fri, 10 Jul 2020 18:20:47 +0000
-Message-ID: <92888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caps2esc: 0.1.0 -> 0.1.3
+Date: Fri, 10 Jul 2020 18:20:48 +0000
+Message-ID: <92888.patch.97a2dbdce5d7@nixpkgs.nixlore.dev>
+In-Reply-To: <92888@nixpkgs.nixlore.dev>
+References: <92888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92888/commits/97a2dbdce5d7293e8c50e2b74435dd8f08d2d5fc
 X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `caps2esc` package. This is a pretty straightforward update, with a few minor cleanups.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92888
-base-commit: c960abf50f309badb8f554e2aff8aac1f363d737
+ .../interception-tools/caps2esc.nix           | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/interception-tools/caps2esc.nix b/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
+index 994e9da3e430..7e6206eb1f37 100644
+--- a/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
++++ b/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchurl, cmake }:
++{ stdenv, fetchFromGitLab, cmake }:
+ 
+-let
+-  version = "0.1.0";
+-  pname = "interception-tools-caps2esc";
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
++stdenv.mkDerivation rec {
++  pname = "caps2esc";
++  version = "0.1.3";
+ 
+-  src = fetchurl {
+-    url = "https://gitlab.com/interception/linux/plugins/caps2esc/repository/v${version}/archive.tar.gz";
+-    sha256 = "1fdxqp54gwsrm2c63168l256nfwdk4mvgr7nlwdv62wd3l7zzrg8";
++  src = fetchFromGitLab {
++    owner = "interception/linux/plugins";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "10xv56vh5h3lxyii3ni166ddv1sz2pylrjmdwxhb4gd2p5zgl1ji";
+   };
+ 
+-  buildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://gitlab.com/interception/linux/plugins/caps2esc";
