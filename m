@@ -1,38 +1,80 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Dylan Simon" <dylan@dylex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruamel: moved from bitbucket to sourceforge
-Date: Fri, 10 Jul 2020 11:37:48 +0000
-Message-ID: <92845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruamel: moved from bitbucket to sourceforge
+Date: Fri, 10 Jul 2020 11:37:49 +0000
+Message-ID: <92845.patch.7cc021257aef@nixpkgs.nixlore.dev>
+In-Reply-To: <92845@nixpkgs.nixlore.dev>
+References: <92845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92845/commits/7cc021257aef2617fe731734f11407fcf0cc8674
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a backport of https://github.com/NixOS/nixpkgs/pull/80400.
-
-Original text:
-
-> It looks like the ruamel python packages have moved from bitbucket to sourceforge. See for example https://bitbucket.org/ruamel/yaml.clib
-> This mainly affects ruamel.yaml.clib which was getting source from bitbucket, which now 404s.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c3b5bdaba015f9fd1b8afff4ccee41ba29b6c655)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92845
-base-commit: d2891652c55105ce6687204f76f41576ff270f38
+ pkgs/development/python-modules/ruamel_base/default.nix  | 2 +-
+ pkgs/development/python-modules/ruamel_yaml/default.nix  | 2 +-
+ .../python-modules/ruamel_yaml_clib/default.nix          | 9 ++++-----
+ 3 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ruamel_base/default.nix b/pkgs/development/python-modules/ruamel_base/default.nix
+index ba6a79fdd634..0395c6246e11 100644
+--- a/pkgs/development/python-modules/ruamel_base/default.nix
++++ b/pkgs/development/python-modules/ruamel_base/default.nix
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Common routines for ruamel packages";
+-    homepage = https://bitbucket.org/ruamel/base;
++    homepage = https://sourceforge.net/projects/ruamel-base/;
+     license = licenses.mit;
+   };
+ 
+diff --git a/pkgs/development/python-modules/ruamel_yaml/default.nix b/pkgs/development/python-modules/ruamel_yaml/default.nix
+index 88b2de830b7e..cba566e1d661 100644
+--- a/pkgs/development/python-modules/ruamel_yaml/default.nix
++++ b/pkgs/development/python-modules/ruamel_yaml/default.nix
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
+-    homepage = https://bitbucket.org/ruamel/yaml;
++    homepage = https://sourceforge.net/projects/ruamel-yaml/;
+     license = licenses.mit;
+   };
+ 
+diff --git a/pkgs/development/python-modules/ruamel_yaml_clib/default.nix b/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
+index 19c208f27169..f86f5102b195 100644
+--- a/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
++++ b/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchFromBitbucket
++, fetchhg
+ , ruamel_base
+ , ruamel_ordereddict
+ , isPy3k
+@@ -10,9 +10,8 @@ buildPythonPackage rec {
+   pname = "ruamel.yaml.clib";
+   version = "0.2.0";
+ 
+-  src = fetchFromBitbucket {
+-    owner = "ruamel";
+-    repo = "yaml.clib";
++  src = fetchhg {
++    url = "http://hg.code.sf.net/p/ruamel-yaml-clib/code";
+     rev = version;
+     sha256 = "0kq6zi96qlm72lzj90fc2rfk6nm5kqhk6qxdl8wl9s3a42b0v6wl";
+   };
+@@ -22,7 +21,7 @@ buildPythonPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
+-    homepage = https://bitbucket.org/ruamel/yaml;
++    homepage = https://sourceforge.net/projects/ruamel-yaml-clib/;
+     license = licenses.mit;
+   };
+ 
