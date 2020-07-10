@@ -1,19 +1,17 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loop: 2018-12-04 -> 2020-07-08
-Date: Fri, 10 Jul 2020 00:12:14 +0000
-Message-ID: <92817.r446046591@nixpkgs.nixlore.dev>
-In-Reply-To: <92817@nixpkgs.nixlore.dev>
-References: <92817@nixpkgs.nixlore.dev>
+Subject: Re: nixops-1.7 sub-dependency python2.7-Pillow-6.2.2 build fails on macOS
+Date: Fri, 10 Jul 2020 00:28:33 +0000
+Message-ID: <92818.c656415993@nixpkgs.nixlore.dev>
+In-Reply-To: <92818@nixpkgs.nixlore.dev>
+References: <92818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92817#pullrequestreview-446046591
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92818#issuecomment-656415993
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think this might be related to the changes I made, and it looks like @jonringer froze at 6.2.2 _after_ I changed the expression.
 
-Built with `nix-build -A loop https://github.com/uosis/nixpkgs/archive/3a78e394629a781f6c924619f60e546a0737c62e.tar.gz` and tested. It seems to work.
-
-Reviewed-by: endgame <endgame@users.noreply.github.com>
+Maybe if we replace the current (frozen) [6.nix](https://github.com/NixOS/nixpkgs/blob/7abf70b244b7a0d599729a6ae2222b81cb861704/pkgs/development/python-modules/pillow/6.nix) with the contents of the [previous (6.2.2) expression](https://github.com/NixOS/nixpkgs/blob/f342b667a50798670ce3dd7e5d975c96009e5ea3/pkgs/development/python-modules/pillow/default.nix), this might be enough to resolve the issue.
