@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pcsctools: 1.5.6 -> 1.5.7
-Date: Fri, 10 Jul 2020 03:52:52 +0000
-Message-ID: <92824.patch.093e32757ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pcsctools: add missing dependencies for gscriptor
+Date: Fri, 10 Jul 2020 03:52:53 +0000
+Message-ID: <92824.patch.8095d0b885dc@nixpkgs.nixlore.dev>
 In-Reply-To: <92824@nixpkgs.nixlore.dev>
 References: <92824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92824/commits/093e32757ef4e7a035bf89ddb8b80f21b3dc3981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92824/commits/8095d0b885dcc497bb5037a7054cdc0fbd5a2c4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pcsctools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/pcsctools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/pcsctools/default.nix b/pkgs/tools/security/pcsctools/default.nix
-index c9c677e64c02..4d20ca68b5cf 100644
+index 4d20ca68b5cf..b2ef4e7e0302 100644
 --- a/pkgs/tools/security/pcsctools/default.nix
 +++ b/pkgs/tools/security/pcsctools/default.nix
-@@ -5,11 +5,11 @@
- let deps = lib.makeBinPath [ wget coreutils ];
- 
- in stdenv.mkDerivation rec {
--  name = "pcsc-tools-1.5.6";
-+  name = "pcsc-tools-1.5.7";
- 
-   src = fetchurl {
-     url = "http://ludovic.rousseau.free.fr/softwares/pcsc-tools/${name}.tar.bz2";
--    sha256 = "1a2zd06c6s4sqlpm5801gj41gh5g62jb8srd7vhlcm70hg3l3nsy";
-+    sha256 = "17b9jxvcxmn007lavan20l25v4jvm6dqc4x9dlqzbg6mjs28zsp0";
-   };
- 
-   buildInputs = [ udev dbus perlPackages.perl pcsclite ];
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation rec {
+     wrapProgram $out/bin/scriptor \
+       --set PERL5LIB "${with perlPackages; makePerlPath [ pcscperl ]}"
+     wrapProgram $out/bin/gscriptor \
+-      --set PERL5LIB "${with perlPackages; makePerlPath [ pcscperl Glib Gtk2 Pango Cairo ]}"
++      --set PERL5LIB "${with perlPackages; makePerlPath [ pcscperl GlibObjectIntrospection Glib Gtk3 Pango Cairo CairoGObject ]}"
+     wrapProgram $out/bin/ATR_analysis \
+       --set PERL5LIB "${with perlPackages; makePerlPath [ pcscperl ]}"
+     wrapProgram $out/bin/pcsc_scan \
