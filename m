@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 2.0.1 -> 2.0.2
-Date: Fri, 10 Jul 2020 09:50:42 +0000
-Message-ID: <92841.c656590386@nixpkgs.nixlore.dev>
-In-Reply-To: <92841@nixpkgs.nixlore.dev>
-References: <92841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorls: 1.3.3 -> 1.4.2
+Date: Fri, 10 Jul 2020 09:55:44 +0000
+Message-ID: <92788.merged.1594374944@nixpkgs.nixlore.dev>
+In-Reply-To: <92788@nixpkgs.nixlore.dev>
+References: <92788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92841#issuecomment-656590386
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92788
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging quickly as podman >2.0 was completely broken on systems without cgroupsv1.
+Merged into master as cf47c64ee716a897d64e0667e6241e543c6ad8cc.
