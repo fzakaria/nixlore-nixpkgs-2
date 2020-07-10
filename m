@@ -1,15 +1,24 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nmigen: from unstable-2020-02-08 to unstable-2020-04-02
-Date: Fri, 10 Jul 2020 16:47:10 +0000
-Message-ID: <92651.merged.1594399630@nixpkgs.nixlore.dev>
-In-Reply-To: <92651@nixpkgs.nixlore.dev>
-References: <92651@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 88: squid-4.11: 2 advisories [8.8]
+Date: Fri, 10 Jul 2020 17:02:58 +0000
+Message-ID: <92859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92651
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92859
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd4a6b64f844324da0847142b770512eea8ad678.
+[search](https://search.nix.gsc.io/?q=squid&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=squid+in%3Apath&type=Code)
+
+* [x] [CVE-2020-15049](https://nvd.nist.gov/vuln/detail/CVE-2020-15049) CVSSv3=8.8 (nixos-unstable)
+* [x] [CVE-2020-14058](https://nvd.nist.gov/vuln/detail/CVE-2020-14058) CVSSv3=7.5 (nixos-unstable)
+
+Scanned versions: nixos-unstable: dc80d7bc4a2. May contain false positives.
+
+Cc @7c6f434c
+Cc @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92859
