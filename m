@@ -1,38 +1,33 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] network-manager-vpnc: compile withGnome=false
-Date: Fri, 10 Jul 2020 09:03:19 +0000
-Message-ID: <92838.patch.f13d54f593b4@nixpkgs.nixlore.dev>
-In-Reply-To: <92838@nixpkgs.nixlore.dev>
-References: <92838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: set explicit --enable-libass
+Date: Fri, 10 Jul 2020 09:04:40 +0000
+Message-ID: <92839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92838/commits/f13d54f593b4c5a579c407db69b0e1e698aeaf0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92839
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/vpnc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+needed for subtitles filter.
 
-diff --git a/pkgs/tools/networking/network-manager/vpnc/default.nix b/pkgs/tools/networking/network-manager/vpnc/default.nix
-index 9c1d046e4fb6..6cd0d2e75f57 100644
---- a/pkgs/tools/networking/network-manager/vpnc/default.nix
-+++ b/pkgs/tools/networking/network-manager/vpnc/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, substituteAll, vpnc, intltool, pkgconfig, networkmanager, libsecret
--, gtk3, withGnome ? true, gnome3, kmod, file, fetchpatch, libnma }:
-+, gtk3, withGnome ? true, gnome3, glib, kmod, file, fetchpatch, libnma }:
- let
-   pname = "NetworkManager-vpnc";
-   version = "1.2.6";
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation {
-     })
-   ];
- 
--  buildInputs = [ vpnc networkmanager ]
-+  buildInputs = [ vpnc networkmanager glib ]
-     ++ stdenv.lib.optionals withGnome [ gtk3 libsecret libnma ];
- 
-   nativeBuildInputs = [ intltool pkgconfig file ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92839
+base-commit: 4b340cbbb4903173741ab9676a35cf26e15b0d3f
