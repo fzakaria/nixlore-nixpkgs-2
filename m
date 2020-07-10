@@ -1,17 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix pkgsCross.*.texinfoInteractive
-Date: Fri, 10 Jul 2020 03:17:08 +0000
-Message-ID: <92794.c656457487@nixpkgs.nixlore.dev>
-In-Reply-To: <92794@nixpkgs.nixlore.dev>
-References: <92794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.four-in-a-row: 3.36.3 -> 3.36.4
+Date: Fri, 10 Jul 2020 03:27:00 +0000
+Message-ID: <92779.c656460452@nixpkgs.nixlore.dev>
+In-Reply-To: <92779@nixpkgs.nixlore.dev>
+References: <92779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92794#issuecomment-656457487
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92779#issuecomment-656460452
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The diff is very weird looking?~ I think you have an unintentional extra space?
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/four-in-a-row/3.36/four-in-a-row-3.36.4.news) look okay:
 
-Oh I understand now---I messed it up in my commit. Sorry about that. But let's do take away that stray space.
+> 3.36.4 – July 5, 2020
+> =============================
+> 
+> Just a translations release, except
+> for a typo fix in the appdata file.
+> 
+> Translations updated:
+>   Kazakh: Baurzhan Muftakhidinov
+>   Slovenian: Matej Urbančič
