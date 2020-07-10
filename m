@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-notes: 3.36.1 -> 3.36.2
-Date: Fri, 10 Jul 2020 03:28:39 +0000
-Message-ID: <92774.merged.1594351719@nixpkgs.nixlore.dev>
-In-Reply-To: <92774@nixpkgs.nixlore.dev>
-References: <92774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.maxminddb: fix build on macOS
+Date: Fri, 10 Jul 2020 03:50:13 +0000
+Message-ID: <92793.c656466775@nixpkgs.nixlore.dev>
+In-Reply-To: <92793@nixpkgs.nixlore.dev>
+References: <92793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92774
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92793#issuecomment-656466775
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 615029ce420bbed6ad86215d15bedbfc95dd61a9.
+@GrahamcOfBorg build python27Packages.geoip2
+@GrahamcOfBorg build python37Packages.geoip2
+@GrahamcOfBorg build python38Packages.geoip2
