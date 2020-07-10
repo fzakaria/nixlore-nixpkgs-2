@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox{,-bin}: add 'mesa', for wayland/drm
-Date: Fri, 10 Jul 2020 03:02:42 +0000
-Message-ID: <92823.c656453938@nixpkgs.nixlore.dev>
-In-Reply-To: <92823@nixpkgs.nixlore.dev>
-References: <92823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildLayeredImage: fix created=now
+Date: Fri, 10 Jul 2020 03:04:05 +0000
+Message-ID: <92692.c656454317@nixpkgs.nixlore.dev>
+In-Reply-To: <92692@nixpkgs.nixlore.dev>
+References: <92692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92823#issuecomment-656453938
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92692#issuecomment-656454317
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/hardware-acceleration-on-firefox/7947/11
+Hey @marsam . Thanks for bringing this PR to my attention. I think this is ready to merge, but I do not have commit rights. Would you mind taking a final look at it?
