@@ -1,33 +1,42 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mixxx: install udev rules for HID controllers
-Date: Fri, 10 Jul 2020 15:07:37 +0000
-Message-ID: <92854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mixxx: install udev rules for HID controllers
+Date: Fri, 10 Jul 2020 15:07:38 +0000
+Message-ID: <92854.patch.f36b9ed5e8a1@nixpkgs.nixlore.dev>
+In-Reply-To: <92854@nixpkgs.nixlore.dev>
+References: <92854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92854/commits/f36b9ed5e8a1f273c4d9fa2d722cc1f6e7099285
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some udev rules are needed to use Mixxx with a HID controller. This PR makes the rules available so one can add `services.udev.packages = [ pkgs.mixxx ];` to its `configuration.nix` and get the controllers working without any more tweak.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92854
-base-commit: c87c474b17af792e7984ef4f058291f7ce06f594
+ pkgs/applications/audio/mixxx/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index f889d9e1e8d2..a050aff1ad1f 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -48,6 +48,19 @@ mkDerivation rec {
+     "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive"
+   ];
+ 
++  # NOTE: Remove this workaround when upstream SConscript installs the udev
++  # rules at the correct location.
++  postInstall = stdenv.lib.optionalString stdenv.isLinux ''
++    rules="$src/res/linux/mixxx.usb.rules"
++    if [ ! -f "$rules" ]; then
++        echo "$rules is missing, must update the Nix file."
++        exit 1
++    fi
++
++    mkdir -p "$out/lib/udev/rules.d"
++    cp "$rules" "$out/lib/udev/rules.d/69-mixxx-usb-uaccess.rules"
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://mixxx.org";
+     description = "Digital DJ mixing software";
