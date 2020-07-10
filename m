@@ -1,43 +1,45 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] samba: 4.11.9 -> 4.11.11
-Date: Fri, 10 Jul 2020 10:38:09 +0000
-Message-ID: <92844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.11.9 -> 4.11.11
+Date: Fri, 10 Jul 2020 10:38:10 +0000
+Message-ID: <92844.patch.65881c6419cf@nixpkgs.nixlore.dev>
+In-Reply-To: <92844@nixpkgs.nixlore.dev>
+References: <92844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92844/commits/65881c6419cf1fcb0833d4585b279dfcd0494f5b
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-* https://www.samba.org/samba/history/samba-4.11.10.html
-* https://www.samba.org/samba/history/samba-4.11.11.html
-
-Unstable update (has 4.12 branch): #92570
-
-###### Motivation for this change
-
-Fixes bunch of DoS:
+Fixes:
 * https://nvd.nist.gov/vuln/detail/CVE-2020-10730
 * https://nvd.nist.gov/vuln/detail/CVE-2020-10745
 * https://nvd.nist.gov/vuln/detail/CVE-2020-10760
 * https://nvd.nist.gov/vuln/detail/CVE-2020-14303
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changes:
+* https://www.samba.org/samba/history/samba-4.11.10.html
+* https://www.samba.org/samba/history/samba-4.11.11.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92844
-base-commit: 02a83b10c68c24d4528361624545f42dc03415b1
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 77004870c825..035625acc4df 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -20,11 +20,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.11.9";
++  version = "4.11.11";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "1k4dxjspl0xgabdl3nb3wyz714l3df89dj04bf1siwzk9hsyz35d";
++    sha256 = "0q7z0ykzrqk4pwjvg3cgx7qna09583wcz5abg2f2cd35jni0hzs5";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
