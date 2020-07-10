@@ -1,38 +1,33 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: 2.2.3 -> 2.2.4
-Date: Fri, 10 Jul 2020 14:48:06 +0000
-Message-ID: <92853.patch.4c058e0e896b@nixpkgs.nixlore.dev>
-In-Reply-To: <92853@nixpkgs.nixlore.dev>
-References: <92853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixxx: install udev rules for HID controllers
+Date: Fri, 10 Jul 2020 15:07:37 +0000
+Message-ID: <92854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92853/commits/4c058e0e896bef30d506d1fb2ff260e1f0098d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92854
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mixxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index f889d9e1e8d2..e1d1585cacc0 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -19,13 +19,13 @@ let
- in
- mkDerivation rec {
-   pname = "mixxx";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "mixxxdj";
-     repo = "mixxx";
-     rev = "release-${version}";
--    sha256 = "1h7q25fv62c5m74d4cn1m6mpanmqpbl2wqbch4qvn488jb2jw1dv";
-+    sha256 = "1dj9li8av9b2kbm76jvvbdmihy1pyrw0s4xd7dd524wfhwr1llxr";
-   };
- 
-   nativeBuildInputs = [ scons.py2 ];
+Some udev rules are needed to use Mixxx with a HID controller. This PR makes the rules available so one can add `services.udev.packages = [ pkgs.mixxx ];` to its `configuration.nix` and get the controllers working without any more tweak.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92854
+base-commit: c87c474b17af792e7984ef4f058291f7ce06f594
