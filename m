@@ -1,39 +1,33 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notifymuch: Init at 0.1
-Date: Fri, 10 Jul 2020 13:49:28 +0000
-Message-ID: <92797.c656686799@nixpkgs.nixlore.dev>
-In-Reply-To: <92797@nixpkgs.nixlore.dev>
-References: <92797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django_3_0: init at 3.0.8
+Date: Fri, 10 Jul 2020 13:54:47 +0000
+Message-ID: <92848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797#issuecomment-656686799
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92848
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+###### Motivation for this change
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64
-- [x] executables tested on x86_64
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [ ] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected
-- [x] patches that are remotely available are fetched with `fetchpatch`
+We will Maintain `django_2_2` as main django package (it is LTS). This commit introduces django_3_0 as it is the most up-to-date release branch for those who wish to migrate to it.
 
-##### Possible improvements
+###### Things done
 
-- set `meta.platforms`
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-##### Comments
-
-last commit was 5 years ago but it works.
-
-I ran it and I saw a notification with my unread messages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92848
+base-commit: af5accfa96c23a9a649e19321abb5e0ae24c259f
