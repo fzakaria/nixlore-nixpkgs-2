@@ -1,31 +1,38 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] network manager plugins (iodine/vpnc) without gnome
-Date: Fri, 10 Jul 2020 09:03:17 +0000
-Message-ID: <92838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] network-manager-iodine: compile withGnome=false
+Date: Fri, 10 Jul 2020 09:03:18 +0000
+Message-ID: <92838.patch.cb1cb445e877@nixpkgs.nixlore.dev>
+In-Reply-To: <92838@nixpkgs.nixlore.dev>
+References: <92838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92838/commits/cb1cb445e8773a600181b828a32d6b2daf6041c0
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92838
-base-commit: 49f6cbaaa9ea5020c620556c79f452323c6fe7bb
+ pkgs/tools/networking/network-manager/iodine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/iodine/default.nix b/pkgs/tools/networking/network-manager/iodine/default.nix
+index 47e5a2f41813..95d015f6964f 100644
+--- a/pkgs/tools/networking/network-manager/iodine/default.nix
++++ b/pkgs/tools/networking/network-manager/iodine/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitLab, substituteAll, autoreconfHook, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
+-, withGnome ? true, gnome3, fetchpatch, libnma }:
++, withGnome ? true, gnome3, fetchpatch, libnma, glib }:
+ 
+ let
+   pname = "NetworkManager-iodine";
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation {
+     })
+   ];
+ 
+-  buildInputs = [ iodine networkmanager ]
++  buildInputs = [ iodine networkmanager glib ]
+     ++ stdenv.lib.optionals withGnome [ gtk3 libsecret libnma ];
+ 
+   nativeBuildInputs = [ intltool autoreconfHook pkgconfig ];
