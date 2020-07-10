@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
-Date: Thu, 09 Jul 2020 18:29:50 +0000
-Message-ID: <90115.merged.1594319390@nixpkgs.nixlore.dev>
-In-Reply-To: <90115@nixpkgs.nixlore.dev>
-References: <90115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: error out if $mountPoint has bad permissions
+Date: Fri, 10 Jul 2020 17:44:16 +0000
+Message-ID: <90431.c656800565@nixpkgs.nixlore.dev>
+In-Reply-To: <90431@nixpkgs.nixlore.dev>
+References: <90431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90431#issuecomment-656800565
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9534da25bf7ae57790566efc36b46a4eeaa11fdf.
+FYI: this was addressed in https://github.com/NixOS/nixpkgs/commit/8d05772134f17180fb2711d0660702dae2a67313, and https://hydra.nixos.org/build/123766752 was successful. Thanks, @vcunat!
