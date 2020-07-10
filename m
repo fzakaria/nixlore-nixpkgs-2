@@ -1,33 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotifyd: make option link clickable
-Date: Fri, 10 Jul 2020 14:23:53 +0000
-Message-ID: <92852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotifyd: make option link clickable
+Date: Fri, 10 Jul 2020 14:23:54 +0000
+Message-ID: <92852.patch.a306aae70764@nixpkgs.nixlore.dev>
+In-Reply-To: <92852@nixpkgs.nixlore.dev>
+References: <92852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92852/commits/a306aae7076442f05f39a8962fdf8062451c509e
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It wasn't clickable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92852
-base-commit: af5accfa96c23a9a649e19321abb5e0ae24c259f
+ nixos/modules/services/audio/spotifyd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
+index 4b74e7532795..a589153248fe 100644
+--- a/nixos/modules/services/audio/spotifyd.nix
++++ b/nixos/modules/services/audio/spotifyd.nix
+@@ -16,7 +16,7 @@ in
+         type = types.lines;
+         description = ''
+           Configuration for Spotifyd. For syntax and directives, see
+-          https://github.com/Spotifyd/spotifyd#Configuration.
++          <link xlink:href="https://github.com/Spotifyd/spotifyd#Configuration"/>.
+         '';
+       };
+     };
