@@ -1,37 +1,60 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox{,-bin}: add 'mesa', for wayland/drm
-Date: Fri, 10 Jul 2020 02:59:09 +0000
-Message-ID: <92823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox{,-bin}: add 'mesa', for wayland/drm
+Date: Fri, 10 Jul 2020 02:59:10 +0000
+Message-ID: <92823.patch.8437596bebb1@nixpkgs.nixlore.dev>
+In-Reply-To: <92823@nixpkgs.nixlore.dev>
+References: <92823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92823/commits/8437596bebb1e7660b3a5783657ff6ac5e98afff
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Woot! This puts to bed the mystery of why our Firefox builds (firefox, firefox-bin, latest.firefox-nightly-bin, etc) all report `wayland` instead of `wayland/drm` under `about:support`.
-
-From the source here https://searchfox.org/mozilla-central/source/widget/gtk/DMABufLibWrapper.cpp#157 I enabled logging, ran Firefox and determined it was lacking `libgbm` which I know comes from mesa.
-
-My understanding is that this should provide significant benefits, and maybe have implications for enabling some perf gains that were meant to be enabled with the previous vaapi-enablement.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92823
-base-commit: 50bf24bac4f479587f5feffaf42086ec7068d1ad
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 ++
+ pkgs/applications/networking/browsers/firefox/wrapper.nix     | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index cb442f673598..8f060128561c 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -47,6 +47,7 @@
+ , gnupg
+ , ffmpeg_3
+ , runtimeShell
++, mesa # firefox wants gbm for drm+dmabuf
+ , systemLocale ? config.i18n.defaultLocale or "en-US"
+ }:
+ 
+@@ -106,6 +107,7 @@ stdenv.mkDerivation {
+       gtk2
+       gtk3
+       kerberos
++      mesa
+       libX11
+       libXScrnSaver
+       libXcomposite
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 9e7e4bc5efa2..23635dcc3006 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -10,6 +10,7 @@
+ , udev
+ , kerberos
+ , libva
++, mesa # firefox wants gbm for drm+dmabuf
+ }:
+ 
+ ## configurability of the wrapper itself
+@@ -65,7 +66,7 @@ let
+           ++ lib.optional (cfg.enableFXCastBridge or false) fx_cast_bridge
+           ++ extraNativeMessagingHosts
+         );
+-      libs =   lib.optionals stdenv.isLinux [ udev libva ]
++      libs =   lib.optionals stdenv.isLinux [ udev libva mesa ]
+             ++ lib.optional ffmpegSupport ffmpeg
+             ++ lib.optional gssSupport kerberos
+             ++ lib.optional gdkWayland libglvnd
