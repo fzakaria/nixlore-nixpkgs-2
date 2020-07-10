@@ -1,23 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: install udev rules for HID controllers
-Date: Fri, 10 Jul 2020 15:44:03 +0000
-Message-ID: <92854.c656743353@nixpkgs.nixlore.dev>
-In-Reply-To: <92854@nixpkgs.nixlore.dev>
-References: <92854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-sharp3: fixed build and removed broken flag.
+Date: Fri, 10 Jul 2020 16:01:31 +0000
+Message-ID: <92857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92854#issuecomment-656743353
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92857
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, upstream would install the udev file for every distro:
+###### Motivation for this change
+Removed broken flag from gtk-sharp-2.99.3 and fixed the compiling issues that made it broken.
 
-https://github.com/mixxxdj/mixxx/blob/bff45d7d3a5ecb4e0856af521e70b3406c4e424f/SConscript#L399-L400
+###### Things done
 
-and to the correct path:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+CC: @prusnak
 
-https://github.com/mixxxdj/mixxx/blob/bff45d7d3a5ecb4e0856af521e70b3406c4e424f/SConscript#L384
-
-It should be in `libdir` (a.k.a. `unix_lib_path`), `/etc` is reserved for administrators, see https://www.freedesktop.org/software/systemd/man/udev.html#Rules%20Files
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92857
+base-commit: b51835d247fbf8e7e01f74312db085bb8b456ff6
