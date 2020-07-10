@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.19.4 -> 0.21.2
-Date: Fri, 10 Jul 2020 00:52:17 +0000
-Message-ID: <92725.merged.1594342337@nixpkgs.nixlore.dev>
-In-Reply-To: <92725@nixpkgs.nixlore.dev>
-References: <92725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: apply patches to add missing migrations in initial setup
+Date: Fri, 10 Jul 2020 01:02:50 +0000
+Message-ID: <92679.c656424050@nixpkgs.nixlore.dev>
+In-Reply-To: <92679@nixpkgs.nixlore.dev>
+References: <92679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92725
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92679#issuecomment-656424050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7addde7beca641184d907ce5e7c781bba5498c6a.
+Result of `nixpkgs-review pr 92679` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- wallabag
