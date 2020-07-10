@@ -1,27 +1,56 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: 0.26.5 -> 0.26.6
-Date: Fri, 10 Jul 2020 03:03:17 +0000
-Message-ID: <89622.r446093156@nixpkgs.nixlore.dev>
-In-Reply-To: <89622@nixpkgs.nixlore.dev>
-References: <89622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnd: 0.10.0 -> 0.10.3, enable same features as upstream
+Date: Fri, 10 Jul 2020 11:40:58 +0000
+Message-ID: <89668.c656631141@nixpkgs.nixlore.dev>
+In-Reply-To: <89668@nixpkgs.nixlore.dev>
+References: <89668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89622#pullrequestreview-446093156
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89668#issuecomment-656631141
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commit LGTM
-* [x] Builds via OfBorg & locally
-
+`build_tags` and `go_version` work now
 ```
-https://github.com/NixOS/nixpkgs/pull/89622
-1 package built:
-klayout
+{
+    "lncli": {
+        "commit": "",
+        "commit_hash": "",
+        "version": "0.10.3-beta",
+        "app_major": 0,
+        "app_minor": 10,
+        "app_patch": 3,
+        "app_pre_release": "beta",
+        "build_tags": [
+            "autopilotrpc",
+            "signrpc",
+            "walletrpc",
+            "chainrpc",
+            "invoicesrpc",
+            "watchtowerrpc"
+        ],
+        "go_version": "go1.14.3"
+    },
+    "lnd": {
+        "commit": "",
+        "commit_hash": "",
+        "version": "0.10.3-beta",
+        "app_major": 0,
+        "app_minor": 10,
+        "app_patch": 3,
+        "app_pre_release": "beta",
+        "build_tags": [
+            "autopilotrpc",
+            "signrpc",
+            "walletrpc",
+            "chainrpc",
+            "invoicesrpc",
+            "watchtowerrpc"
+        ],
+        "go_version": "go1.14.3"
+    }
+}
 ```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Very strong.
