@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnomeExtensions.system-monitor: unbreak with newer GNOME Shell
-Date: Fri, 10 Jul 2020 18:25:42 +0000
-Message-ID: <92886.r446608683@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2020 18:35:41 +0000
+Message-ID: <92886.merged.1594406141@nixpkgs.nixlore.dev>
 In-Reply-To: <92886@nixpkgs.nixlore.dev>
 References: <92886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92886#pullrequestreview-446608683
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92886
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as a23cb68ccf806178639fcb5d8340dd7a498da24f.
