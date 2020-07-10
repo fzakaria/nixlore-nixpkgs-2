@@ -1,59 +1,15 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] rocm-opencl-icd: init at 3.5.0
-Date: Fri, 10 Jul 2020 18:56:56 +0000
-Message-ID: <92892.patch.4bbaf0f579b1@nixpkgs.nixlore.dev>
-In-Reply-To: <92892@nixpkgs.nixlore.dev>
-References: <92892@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 88: openssh-8.2p1: 1 advisory [5.9]
+Date: Fri, 10 Jul 2020 19:25:39 +0000
+Message-ID: <92877.c656851046@nixpkgs.nixlore.dev>
+In-Reply-To: <92877@nixpkgs.nixlore.dev>
+References: <92877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92892/commits/4bbaf0f579b1637a91e589792e28e84fd7f3fc59
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92877#issuecomment-656851046
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/rocm-opencl-icd/default.nix     | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/rocm-opencl-icd/default.nix
-
-diff --git a/pkgs/development/libraries/rocm-opencl-icd/default.nix b/pkgs/development/libraries/rocm-opencl-icd/default.nix
-new file mode 100644
-index 000000000000..6830d9561931
---- /dev/null
-+++ b/pkgs/development/libraries/rocm-opencl-icd/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, rocm-opencl-runtime }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rocm-opencl-icd";
-+  version = "3.5.0";
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/etc/OpenCL/vendors
-+    echo "${rocm-opencl-runtime}/lib/libamdocl64.so" > $out/etc/OpenCL/vendors/amdocl64.icd
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "OpenCL ICD definition for AMD GPUs using the ROCm stack";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ danieldk ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f88fa8d4eec..c823b93b3d81 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9250,6 +9250,8 @@ in
-     device-libs = rocm-device-libs;
-   };
- 
-+  rocm-opencl-icd = callPackage ../development/libraries/rocm-opencl-icd { };
-+
-   rocm-opencl-runtime = callPackage ../development/libraries/rocm-opencl-runtime {
-     stdenv = overrideCC stdenv llvmPackages_rocm.clang;
-     inherit (llvmPackages_rocm) clang clang-unwrapped lld llvm;
+Hi, I can make an update to 8.3p1 ... will the vulnerability be fixed by at that release point.?
