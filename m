@@ -1,33 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] trojita: apply patch for CVE-2020-15047
-Date: Fri, 10 Jul 2020 18:45:23 +0000
-Message-ID: <92890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trojita: apply patch for CVE-2020-15047
+Date: Fri, 10 Jul 2020 18:45:24 +0000
+Message-ID: <92890.patch.5fe4954ffbde@nixpkgs.nixlore.dev>
+In-Reply-To: <92890@nixpkgs.nixlore.dev>
+References: <92890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92890/commits/5fe4954ffbde313ae5541b2854481f531176179d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Ref #92869
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92890
-base-commit: 09b9d4d612b6cd9e9366528f1f2db7a3d45c3291
+ .../networking/mailreaders/trojita/default.nix           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
+index f383018e2537..72a95a416598 100644
+--- a/pkgs/applications/networking/mailreaders/trojita/default.nix
++++ b/pkgs/applications/networking/mailreaders/trojita/default.nix
+@@ -1,6 +1,7 @@
+ { akonadi-contacts
+ , cmake
+ , fetchgit
++, fetchpatch
+ , gnupg
+ , gpgme
+ , kcontacts
+@@ -27,6 +28,14 @@ mkDerivation rec {
+     sha256 = "0xpxq5bzqaa68lkz90wima5q2m0mdcn0rvnigb66lylb4n20mnql";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-15047.patch";
++      url = "https://invent.kde.org/pim/trojita/-/commit/77ddd5d44f2bf4155d0c9b6f7d05f01713b32d5d.diff";
++      sha256 = "1pjmy5yvca8sm3nn5p4fxrhhpn6srnfa36fyfspvbfaxpn1n1n1l";
++    })
++  ];
++
+   buildInputs = [
+     akonadi-contacts
+     gpgme
