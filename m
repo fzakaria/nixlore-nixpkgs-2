@@ -1,55 +1,37 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] granatier: init at 19.12.3
-Date: Fri, 10 Jul 2020 17:27:49 +0000
-Message-ID: <92883.patch.49d8c7011357@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fixup meta record
+Date: Fri, 10 Jul 2020 17:27:50 +0000
+Message-ID: <92883.patch.bf6559d0084f@nixpkgs.nixlore.dev>
 In-Reply-To: <92883@nixpkgs.nixlore.dev>
 References: <92883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92883/commits/49d8c701135792fe257c199a2dd2a8486b4a5e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92883/commits/bf6559d0084fa5defbb79636cc01d79b877a15a8
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix   |  1 +
- pkgs/applications/kde/granatier.nix | 17 +++++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/applications/kde/granatier.nix
+ pkgs/applications/kde/granatier.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 82c653edda46..94aa11d8d1f1 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -82,6 +82,7 @@ let
-       eventviews = callPackage ./eventviews.nix {};
-       ffmpegthumbs = callPackage ./ffmpegthumbs.nix { };
-       filelight = callPackage ./filelight.nix {};
-+      granatier = callPackage ./granatier.nix {};
-       grantleetheme = callPackage ./grantleetheme {};
-       gwenview = callPackage ./gwenview.nix {};
-       incidenceeditor = callPackage ./incidenceeditor.nix {};
 diff --git a/pkgs/applications/kde/granatier.nix b/pkgs/applications/kde/granatier.nix
-new file mode 100644
-index 000000000000..1106311e3100
---- /dev/null
+index 1106311e3100..f0b7cde5b2cc 100644
+--- a/pkgs/applications/kde/granatier.nix
 +++ b/pkgs/applications/kde/granatier.nix
-@@ -0,0 +1,17 @@
-+{ mkDerivation, lib
-+, libkdegames, extra-cmake-modules
-+, kdeclarative, knewstuff
-+}:
-+
-+mkDerivation {
-+  name = "granatier";
-+  meta = with lib; { maintainers = with maintainers; [ freezeboy ]; };
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+  ];
-+  buildInputs = [
-+    kdeclarative
-+    knewstuff
-+    libkdegames
-+  ];
-+}
+@@ -5,7 +5,13 @@
+ 
+ mkDerivation {
+   name = "granatier";
+-  meta = with lib; { maintainers = with maintainers; [ freezeboy ]; };
++  meta = with lib; {
++    homepage = "https://kde.org/applications/en/games/org.kde.granatier";
++    description = "Granatier is a clone of the classic Bomberman game";
++    maintainers = with maintainers; [ freezeboy ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
+   nativeBuildInputs = [
+     extra-cmake-modules
+   ];
