@@ -1,33 +1,55 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] picmi: init at 19.12.3
-Date: Fri, 10 Jul 2020 17:24:28 +0000
-Message-ID: <92878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] picmi: init at 19.12.3
+Date: Fri, 10 Jul 2020 17:24:29 +0000
+Message-ID: <92878.patch.219f773d3b2e@nixpkgs.nixlore.dev>
+In-Reply-To: <92878@nixpkgs.nixlore.dev>
+References: <92878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92878/commits/219f773d3b2ef274777aded2f9f7b737a73d10a7
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make picmi app available in kdeApplications
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92878
-base-commit: dd4a6b64f844324da0847142b770512eea8ad678
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/picmi.nix   | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/applications/kde/picmi.nix
+
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 82c653edda46..fcb4a2131804 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -174,6 +174,7 @@ let
+       messagelib = callPackage ./messagelib.nix {};
+       minuet = callPackage ./minuet.nix {};
+       okular = callPackage ./okular.nix {};
++      picmi = callPackage ./picmi {};
+       pimcommon = callPackage ./pimcommon.nix {};
+       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
+       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
+diff --git a/pkgs/applications/kde/picmi.nix b/pkgs/applications/kde/picmi.nix
+new file mode 100644
+index 000000000000..2e8dba2c1ce7
+--- /dev/null
++++ b/pkgs/applications/kde/picmi.nix
+@@ -0,0 +1,17 @@
++{ mkDerivation, lib
++, libkdegames, extra-cmake-modules
++, kdeclarative, knewstuff
++}:
++
++mkDerivation {
++  name = "picmi";
++  meta = with lib; { maintainers = with maintainers; [ freezeboy ]; };
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++  buildInputs = [
++    kdeclarative
++    knewstuff
++    libkdegames
++  ];
++}
