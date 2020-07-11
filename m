@@ -1,71 +1,43 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mac_alias: init at 2.0.7
-Date: Sat, 11 Jul 2020 16:13:26 +0000
-Message-ID: <92940.patch.a6fe4e369b97@nixpkgs.nixlore.dev>
-In-Reply-To: <92940@nixpkgs.nixlore.dev>
-References: <92940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: adding labels doesn't require commit rights
+Date: Sat, 11 Jul 2020 16:18:16 +0000
+Message-ID: <92941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92940/commits/a6fe4e369b974447373257c80d2072bd1f893116
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- .../python-modules/mac_alias/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/mac_alias/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/mac_alias/default.nix b/pkgs/development/python-modules/mac_alias/default.nix
-new file mode 100644
-index 000000000000..bd2a1f62390b
---- /dev/null
-+++ b/pkgs/development/python-modules/mac_alias/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  version = "2.0.7";
-+  pname = "mac_alias";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "08z2i68mk5j0vfy8jqihjm9m6njp1lpjh1m91b60h0k0kpmy71f4";
-+  };
-+
-+  # pypi package does not include tests;
-+  # tests anyway require admin privileges to succeed
-+  doCheck = false;
-+  pythonImportsCheck = [ "mac_alias" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/al45tair/mac_alias";
-+    description = "Generate or read binary Alias and Bookmark records from Python code";
-+    longDescription = ''
-+      mac_alias lets you generate or read binary Alias and Bookmark records from Python code.
-+
-+      While it is written in pure Python, some OS X specific code is required
-+      to generate a proper Alias or Bookmark record for a given file,
-+      so this module currently is not portable to other platforms.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ siriobalmelli ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4340f6a30ee7..15844f0a0b71 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -930,6 +930,8 @@ in {
- 
-   logzero = callPackage ../development/python-modules/logzero { };
- 
-+  mac_alias = callPackage ../development/python-modules/mac_alias { };
-+
-   macropy = callPackage ../development/python-modules/macropy { };
- 
-   mail-parser = callPackage ../development/python-modules/mail-parser { };
+As of [RFC 39][1], package maintainers are members of the NixOS github
+organization who don't have commit rights.  However, they *do* have what
+GitHub calls [Triage rights][2], which means that package maintainers
+are able to add labels to PRs.  The documentation should make this
+clear.
+
+I don't know the right way to phrase this in the docs, but the current
+text of "Requires commit rights" is definitely incorrect.
+
+[1]: https://discourse.nixos.org/t/join-the-package-maintainer-team/3751
+[2]: https://docs.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92941
+base-commit: 3d9c143b772ca9ece702163760fda179ac57950f
