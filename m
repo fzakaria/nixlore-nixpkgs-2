@@ -1,15 +1,40 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "timothee-haudebourg" <timothee-haudebourg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam crashes amdgpu with mesa 20.0.8
-Date: Sat, 11 Jul 2020 16:57:01 +0000
-Message-ID: <92807.c657094619@nixpkgs.nixlore.dev>
-In-Reply-To: <92807@nixpkgs.nixlore.dev>
-References: <92807@nixpkgs.nixlore.dev>
+Subject: Nightly rustc needs `libz.so.1` to run
+Date: Sat, 11 Jul 2020 17:19:40 +0000
+Message-ID: <92946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92807#issuecomment-657094619
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92946
+X-GitHub-Login: timothee-haudebourg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to steam Dirt Rally 2.0 requires DirectX 11, which would get translated to Vulkan by DXVK unless you put `PROTON_USE_WINED3D=1 %command%` in your launch options (with that env variable set it uses the OpenGL-based WineD3D backend). If it works that way (performance aside), it is likely a RADV issue separate from the steam crashes.
+## Issue description
+
+When installed with rustup, the Rust nightly compiler crashes with:
+```
+$HOME/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/rustc: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
+```
+
+### Steps to reproduce
+
+- Install `rustup`
+- Run `rustup install nightly`
+- Run `$HOME/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/rustc`
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.116, NixOS, 19.09.2520.289466dd6a1 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(timothee): `"nixpkgs-20.09pre233919.aba048f0bf2"`
+ - channels(root): `"nixos-19.09.2520.289466dd6a1"`
+ - nixpkgs: `$HOME/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/92946
