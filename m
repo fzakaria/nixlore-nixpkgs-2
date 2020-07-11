@@ -1,33 +1,45 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipfs-migrator: 1.5.1 -> 1.6.3
-Date: Sat, 11 Jul 2020 15:58:53 +0000
-Message-ID: <92937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipfs-migrator: 1.5.1 -> 1.6.3
+Date: Sat, 11 Jul 2020 15:58:54 +0000
+Message-ID: <92937.patch.05c65878bad4@nixpkgs.nixlore.dev>
+In-Reply-To: <92937@nixpkgs.nixlore.dev>
+References: <92937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92937/commits/05c65878bad487dddf90342797df804ce57e7fa5
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to match upstream
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92937
-base-commit: a091844715e88ffcf7ec222d4ef315b03ec0ef79
+ pkgs/applications/networking/ipfs-migrator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/ipfs-migrator/default.nix b/pkgs/applications/networking/ipfs-migrator/default.nix
+index 7a9d8f639707..c4c893f699cb 100644
+--- a/pkgs/applications/networking/ipfs-migrator/default.nix
++++ b/pkgs/applications/networking/ipfs-migrator/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "ipfs-migrator";
+-  version = "1.5.1";
++  version = "1.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ipfs";
+     repo = "fs-repo-migrations";
+     rev = "v${version}";
+-    sha256 = "18pjxkxfbsbbj4hs4xyzfmmz991h31785ldx41dll6wa9zx4lsnm";
++    sha256 = "13ah5jk8n3wznvag6dda1ssgpqsdr9pdgvqm9gcsb7zzls89j9x5";
+   };
+ 
+   vendorSha256 = null;
+@@ -22,4 +22,4 @@ buildGoModule rec {
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ elitak ];
+   };
+-}
+\ No newline at end of file
++}
