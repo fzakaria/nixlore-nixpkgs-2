@@ -1,46 +1,74 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "David McKay" <david@rawkode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Sat, 11 Jul 2020 21:46:14 +0000
-Message-ID: <92965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-agent: init at 0.1.3
+Date: Sat, 11 Jul 2020 21:46:15 +0000
+Message-ID: <92965.patch.3a69249a4e30@nixpkgs.nixlore.dev>
+In-Reply-To: <92965@nixpkgs.nixlore.dev>
+References: <92965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92965/commits/3a69249a4e30d857658022061d985848991120c1
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is failing, if anyone can help; I'd really appreciate it.
-```
-# github.com/go-piv/piv-go/piv
-In file included from vendor/github.com/go-piv/piv-go/piv/pcsc_unix.go:30:
-/nix/store/wdhrxbxf175g3qwv22fcm5zda2734a7y-pcsclite-1.8.26-dev/include/PCSC/winscard.h:41:10: fatal error: pcsclite.h: No such file or directory
-   41 | #include <pcsclite.h>
-      |          ^~~~~~~~~~~~
-compilation terminated.
-```
-I tried patching, but permissions fail, which I guess it because it's an input.
-```
-  # Permission Denied
-   postPatch = ''
-     substituteInPlace ${stdenv.lib.getDev pcsclite}/include/PCSC/winscard.h \
-       --replace "pcsclite.h" "PCSC/pcsclite.h"
-   '';
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92965
-base-commit: 4b18e4cef6a86c1b5272ff9c2ae5bf0203f3e092
+ pkgs/tools/misc/yubikey-agent/default.nix | 35 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/yubikey-agent/default.nix
+
+diff --git a/pkgs/tools/misc/yubikey-agent/default.nix b/pkgs/tools/misc/yubikey-agent/default.nix
+new file mode 100644
+index 000000000000..98716857dc70
+--- /dev/null
++++ b/pkgs/tools/misc/yubikey-agent/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, buildGoModule, fetchFromGitHub, pcsclite }:
++
++
++buildGoModule rec {
++  pname = "yubikey-agent";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "FiloSottile";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "07gix5wrakn4z846zhvl66lzwx58djrfnn6m8v7vc69l9jr3kihr";
++  };
++
++  vendorSha256 = "1gn0w557w7cb9xd03sla6r389ncd3ik5bqwnrwzyb2imfpqwz58a";
++
++  buildInputs = [ pcsclite ];
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
++
++  excludedPackages = "test";
++
++  # Permission Denied
++  # postPatch = ''
++  #   substituteInPlace ${stdenv.lib.getDev pcsclite}/include/PCSC/winscard.h \
++  #     --replace "pcsclite.h" "PCSC/pcsclite.h"
++  # '';
++
++  meta = with lib; {
++    description = "yubikey-agent is a seamless ssh-agent for YubiKeys.";
++    license = licenses.bsd3;
++    homepage = "https://github.com/FiloSottile/yubikey-agent";
++    maintainers = with maintainers; [ rawkode ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97114ad14f18..e4eb0a4f1a8c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15423,6 +15423,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) PCSC;
+   };
+ 
++  yubikey-agent = callPackage ../tools/misc/yubikey-agent { };
++
+   yubikey-manager = callPackage ../tools/misc/yubikey-manager { };
+ 
+   yubikey-manager-qt = libsForQt5.callPackage ../tools/misc/yubikey-manager-qt {
