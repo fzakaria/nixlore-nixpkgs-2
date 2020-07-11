@@ -1,34 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: correct DHCPv6 UseDNS field
-Date: Sat, 11 Jul 2020 02:00:32 +0000
-Message-ID: <92903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: correct DHCPv6 UseDNS field
+Date: Sat, 11 Jul 2020 02:00:33 +0000
+Message-ID: <92903.patch.3b0608d67982@nixpkgs.nixlore.dev>
+In-Reply-To: <92903@nixpkgs.nixlore.dev>
+References: <92903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92903/commits/3b0608d679824636d5f143e3294b198541e5d54b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Pretty sure this was what was intended. On another note, I never got the warning for `dhcpConfig` being deprecated whenever I rebuilt my config but that's probably for another PR.
-
-@andir from original commit from https://github.com/NixOS/nixpkgs/pull/82026
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92903
-base-commit: 57a53677b457e11c91c7ade1edab40fb82fc934d
+ nixos/modules/system/boot/networkd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 3ca43a75c26f..721080949e06 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -302,7 +302,7 @@ let
+ 
+   checkDhcpV6 = checkUnitConfig "DHCPv6" [
+     (assertOnlyFields [
+-      "UseDns" "UseNTP" "RapidCommit" "ForceDHCPv6PDOtherInformation"
++      "UseDNS" "UseNTP" "RapidCommit" "ForceDHCPv6PDOtherInformation"
+       "PrefixDelegationHint"
+     ])
+     (assertValueOneOf "UseDNS" boolValues)
