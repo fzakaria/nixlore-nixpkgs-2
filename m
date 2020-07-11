@@ -1,22 +1,24 @@
-From: "petersjt014" <petersjt014@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switch xml2 to debian repo
-Date: Sat, 11 Jul 2020 05:06:22 +0000
-Message-ID: <92909@nixpkgs.nixlore.dev>
+Subject: Re: Switch xml2 to debian repo
+Date: Sat, 11 Jul 2020 05:20:47 +0000
+Message-ID: <92909.c656992833@nixpkgs.nixlore.dev>
+In-Reply-To: <92909@nixpkgs.nixlore.dev>
+References: <92909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92909
-X-GitHub-Login: petersjt014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92909#issuecomment-656992833
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tool [xml2](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/tools/text/xml/xml2/default.nix) is currently fetched from, according to the package:
-
-`url = "https://web.archive.org/web/20160427221603/http://download.ofb.net/gale/xml2-0.5.tar.gz"`
-
-This does not feel like a great idea.
-
-I suggest moving to the repo [here](https://github.com/clone/xml2), which seems to be identical anyway. This would both be good practice and make the tool itself updateable (I want to write it a man page eventually, once I reverse engineer it).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/92909
+Leaving some thoughts I left on IRC.
+```
+ <samueldr> I'm plenty comfortable with the source of xml2 being fetched from archive.org
+ <samueldr> the hash is the same
+ <samueldr> in fact, more comfortable than an arbitrary repo cloner
+ <samueldr> now, what might be a better source with the optics of getting bug fixes is whatever debian is doing
+ <samueldr> https://tracker.debian.org/pkg/xml2 -> https://salsa.debian.org/debian/xml2
+ <samueldr> though other than an added manpage, it looks like the source is unchanged and unpatched
+```
+IMO, if archive.org becomes an issue, it could be changed to the debian.org repo. Or any other known trustable mirror for code. (Ideally using the exact same tarball as the release did)
