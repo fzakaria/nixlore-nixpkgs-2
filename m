@@ -1,69 +1,31 @@
-From: "Philip Potter" <philip.g.potter@gmail.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: adding labels doesn't require commit rights
-Date: Sat, 11 Jul 2020 16:18:17 +0000
-Message-ID: <92941.patch.18cbfeae41c7@nixpkgs.nixlore.dev>
-In-Reply-To: <92941@nixpkgs.nixlore.dev>
-References: <92941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: jedi: 0.17.0 -> 0.17.1
+Date: Sat, 11 Jul 2020 16:21:35 +0000
+Message-ID: <92942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941/commits/18cbfeae41c75d161244fdc5b63320a6f954ef22
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92942
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of [RFC 39][1], package maintainers are members of the NixOS github
-organization who don't have commit rights.  However, they *do* have what
-GitHub calls [Triage rights][2], which means that package maintainers
-are able to add labels to PRs.  The documentation should make this
-clear.
+###### Motivation for this change
 
-I don't know the right way to phrase this in the docs, but the current
-text of "Requires commit rights" is definitely incorrect.
+###### Things done
 
-[1]: https://discourse.nixos.org/t/join-the-package-maintainer-team/3751
-[2]: https://docs.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- doc/contributing/reviewing-contributions.xml | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-index fe79d8d992b1..2ff9c0596c8f 100644
---- a/doc/contributing/reviewing-contributions.xml
-+++ b/doc/contributing/reviewing-contributions.xml
-@@ -49,7 +49,7 @@
-   <itemizedlist>
-    <listitem>
-     <para>
--     Add labels to the pull request. (Requires commit rights)
-+     Add labels to the pull request. (Requires maintainer rights)
-     </para>
-     <itemizedlist>
-      <listitem>
-@@ -188,7 +188,7 @@
-   <itemizedlist>
-    <listitem>
-     <para>
--     Add labels to the pull request. (Requires commit rights)
-+     Add labels to the pull request. (Requires maintainer rights)
-     </para>
-     <itemizedlist>
-      <listitem>
-@@ -304,7 +304,7 @@
-   <itemizedlist>
-    <listitem>
-     <para>
--     Add labels to the pull request. (Requires commit rights)
-+     Add labels to the pull request. (Requires maintainer rights)
-     </para>
-     <itemizedlist>
-      <listitem>
-@@ -408,7 +408,7 @@
-   <itemizedlist>
-    <listitem>
-     <para>
--     Add labels to the pull request. (Requires commit rights)
-+     Add labels to the pull request. (Requires maintainer rights)
-     </para>
-     <itemizedlist>
-      <listitem>
+GitHub: https://github.com/NixOS/nixpkgs/pull/92942
+base-commit: 3d9c143b772ca9ece702163760fda179ac57950f
