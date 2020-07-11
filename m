@@ -1,15 +1,31 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 5.4.38 -> 5.6.09
-Date: Sat, 11 Jul 2020 09:01:13 +0000
-Message-ID: <92812.merged.1594458073@nixpkgs.nixlore.dev>
-In-Reply-To: <92812@nixpkgs.nixlore.dev>
-References: <92812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneshot: init at 1.0.1
+Date: Sat, 11 Jul 2020 09:05:13 +0000
+Message-ID: <92792.rc453174696@nixpkgs.nixlore.dev>
+In-Reply-To: <92792.patch.68a15c260a1d@nixpkgs.nixlore.dev>
+References: <92792@nixpkgs.nixlore.dev> <92792.patch.68a15c260a1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92792#discussion_r453174696
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb92b4be75426e21f78341dc9f1a58e39c565b11.
+> diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  meta = with lib; {
+> +    description = "A first-come-first-serve single-fire HTTP server";
+> +    homepage = https://github.com/raphaelreyna/oneshot;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ edibopp ];
+> +    platforms = platforms.linux;
+
+```suggestion
+    platforms = platforms.all;
+```
+
+Or is there a good reason to believe that this won't build on macOS?
