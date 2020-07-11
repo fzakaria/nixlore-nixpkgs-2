@@ -1,34 +1,27 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/users-groups: fix mkChangedOptionModule for root password hash
-Date: Sat, 11 Jul 2020 13:54:41 +0000
-Message-ID: <92933.patch.23e259cf7d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <92933@nixpkgs.nixlore.dev>
-References: <92933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
+Date: Sat, 11 Jul 2020 14:08:13 +0000
+Message-ID: <92791.rc453198655@nixpkgs.nixlore.dev>
+In-Reply-To: <92791.rc453189098@nixpkgs.nixlore.dev>
+References: <92791@nixpkgs.nixlore.dev> <92791.rc453189098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92933/commits/23e259cf7d7bffd8be21687367fcbad1a9b4d8d4
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#discussion_r453198655
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -83,27 +103,30 @@ let
+> [...]
+> +    ps.dateutil
+> +    ps.jsonpatch
+>      ps.pecan
+>      ps.prettytable
+>      ps.pyjwt
+>      ps.webob
+>      ps.bcrypt
+> +    ps.scipy_1_3
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 12d9be94663b..7e5f3582ae80 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -430,9 +430,9 @@ in {
-     (mkChangedOptionModule
-       [ "security" "initialRootPassword" ]
-       [ "users" "users" "root" "initialHashedPassword" ]
--      (cfg: if cfg.security.initialHashedPassword == "!"
-+      (cfg: if cfg.security.initialRootPassword == "!"
-             then null
--            else cfg.security.initialHashedPassword))
-+            else cfg.security.initialRootPassword))
-   ];
- 
-   ###### interface
+We could also just flip to python 3.7 here instead of 3.8, couldn't we? It's probably less maintenance overhead than manually verifying compatibility with each python module.
