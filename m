@@ -1,31 +1,38 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "David McKay" <david@rawkode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.dash-to-panel: 31 -> 38
-Date: Sat, 11 Jul 2020 12:45:45 +0000
-Message-ID: <92926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.dash-to-panel: 31 -> 38
+Date: Sat, 11 Jul 2020 12:45:46 +0000
+Message-ID: <92926.patch.2968735bbce9@nixpkgs.nixlore.dev>
+In-Reply-To: <92926@nixpkgs.nixlore.dev>
+References: <92926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92926/commits/2968735bbce9ba2706332487362522400e5458d8
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92926
-base-commit: 0057be6ebcb3fa1e80cf66e2167f5a82346983b2
+ pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
+index 4e9c4c025cd1..a41719f2b9b4 100644
+--- a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-dash-to-panel";
+-  version = "31";
++  version = "38";
+ 
+   src = fetchFromGitHub {
+     owner = "home-sweet-gnome";
+     repo = "dash-to-panel";
+     rev = "v${version}";
+-    sha256 = "0vh36mdncjvfp1jbinifznj5dw3ahsswwm3m9sjw5gydsbx6vh83";
++    sha256 = "1kvybb49l1vf0fvh8d0c6xkwnry8m330scamf5x40y63d4i213j1";
+   };
+ 
+   buildInputs = [
