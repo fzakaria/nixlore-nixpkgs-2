@@ -1,17 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
-Date: Sat, 11 Jul 2020 12:34:07 +0000
-Message-ID: <92791.c657056682@nixpkgs.nixlore.dev>
-In-Reply-To: <92791@nixpkgs.nixlore.dev>
-References: <92791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig_210: remove
+Date: Sat, 11 Jul 2020 12:37:00 +0000
+Message-ID: <92919.rc453191041@nixpkgs.nixlore.dev>
+In-Reply-To: <92919.patch.99f41189cfcd@nixpkgs.nixlore.dev>
+References: <92919@nixpkgs.nixlore.dev> <92919.patch.99f41189cfcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#issuecomment-657056682
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92919#discussion_r453191041
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also want to point out (in case it's useful to others) that both Ceph 14 and Ceph 15 have a race condition I found, which is why I'm still on Ceph 13:
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -149,6 +149,7 @@ mapAliases ({
+>      fontconfig-ultimate has been removed. The repository has been archived upstream and activity has ceased for several years.
+>      https://github.com/bohoomil/fontconfig-ultimate/issues/171.
+>    '';
+> +  fontconfig_210 = throw "fontconfig 2.10.x hasn't had a relase in years, is nowhere used inside nixpkgs and vulnerable to CVE-2016-5384"; # 2020-07-11
 
-https://tracker.ceph.com/issues/46124
+```suggestion
+  fontconfig_210 = throw "fontconfig 2.10.x hasn't had a release in years, is nowhere used inside nixpkgs and vulnerable to CVE-2016-5384"; # 2020-07-11
+```
