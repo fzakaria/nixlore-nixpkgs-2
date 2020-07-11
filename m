@@ -1,27 +1,32 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrmypdf: 9.8.2 -> 10.2.0
-Date: Sat, 11 Jul 2020 12:44:09 +0000
-Message-ID: <92789.rc453191569@nixpkgs.nixlore.dev>
-In-Reply-To: <92789.rc453187267@nixpkgs.nixlore.dev>
-References: <92789@nixpkgs.nixlore.dev> <92789.rc453187267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php74: 7.4.7 -> 7.4.8
+Date: Sat, 11 Jul 2020 12:44:50 +0000
+Message-ID: <92925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92789#discussion_r453191569
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92925
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ocrmypdf/default.nix b/pkgs/tools/text/ocrmypdf/default.nix
-> @@ -77,23 +79,7 @@ buildPythonApplication rec {
-> [...]
-> -    and not test_tesseract_crash_autorotate \
-> -    and not test_ghostscript_pdfa_failure \
-> -    and not test_gs_render_failure \
-> -    and not test_gs_raster_failure \
-> -    and not test_bad_utf8 \
-> -    and not test_old_unpaper'
-> -  '';
-> +  #doCheck = false;
+###### Motivation for this change
+Changelog: https://www.php.net/ChangeLog-7.php#7.4.8
 
-I left it in because of the comment.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92925
+base-commit: 0057be6ebcb3fa1e80cf66e2167f5a82346983b2
