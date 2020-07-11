@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Sat, 11 Jul 2020 12:05:41 +0000
-Message-ID: <91758.c657053960@nixpkgs.nixlore.dev>
-In-Reply-To: <91758@nixpkgs.nixlore.dev>
-References: <91758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/networkd: update options
+Date: Sat, 11 Jul 2020 12:06:29 +0000
+Message-ID: <91960.c657054048@nixpkgs.nixlore.dev>
+In-Reply-To: <91960@nixpkgs.nixlore.dev>
+References: <91960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#issuecomment-657053960
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91960#issuecomment-657054048
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, I've updated this PR with the provided sha.
+This needs another rebase.
