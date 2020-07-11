@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: vim-over init at 2020-01-26
-Date: Sat, 11 Jul 2020 03:16:18 +0000
-Message-ID: <91560.c656976840@nixpkgs.nixlore.dev>
-In-Reply-To: <91560@nixpkgs.nixlore.dev>
-References: <91560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: 0.16.7 -> 0.16.8
+Date: Sat, 11 Jul 2020 05:25:41 +0000
+Message-ID: <91918.c656993376@nixpkgs.nixlore.dev>
+In-Reply-To: <91918@nixpkgs.nixlore.dev>
+References: <91918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91560#issuecomment-656976840
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91918#issuecomment-656993376
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/219
+@GrahamcOfBorg build vdirsyncerStable
