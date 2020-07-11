@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: vim-airline-clock init at 2018-05-08
-Date: Sat, 11 Jul 2020 03:16:15 +0000
-Message-ID: <91567.c656976834@nixpkgs.nixlore.dev>
-In-Reply-To: <91567@nixpkgs.nixlore.dev>
-References: <91567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: vim-rails init at 2020-06-19
+Date: Sat, 11 Jul 2020 03:16:16 +0000
+Message-ID: <91565.c656976837@nixpkgs.nixlore.dev>
+In-Reply-To: <91565@nixpkgs.nixlore.dev>
+References: <91565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91567#issuecomment-656976834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91565#issuecomment-656976837
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
