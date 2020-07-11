@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig_210: remove
-Date: Sat, 11 Jul 2020 14:34:04 +0000
-Message-ID: <92919.c657072633@nixpkgs.nixlore.dev>
-In-Reply-To: <92919@nixpkgs.nixlore.dev>
-References: <92919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] granatier: init at 19.12.3
+Date: Sat, 11 Jul 2020 14:37:51 +0000
+Message-ID: <92883.rc453201193@nixpkgs.nixlore.dev>
+In-Reply-To: <92883.rc453200130@nixpkgs.nixlore.dev>
+References: <92883@nixpkgs.nixlore.dev> <92883.rc453200130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92919#issuecomment-657072633
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92883#discussion_r453201193
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect that severity of 2.10 remaining is low (in the current way).  Just getting the config files from 2.10 shouldn't be vulnerable, and it seems very unlikely that someone opted in to use 2.10 in some other way.  Still, it would be nice to clean this up during that 2.13/2.14 update.
+> diff --git a/pkgs/applications/kde/granatier.nix b/pkgs/applications/kde/granatier.nix
+> @@ -0,0 +1,17 @@
+> +{ mkDerivation, lib
+> +, libkdegames, extra-cmake-modules
+> +, kdeclarative, knewstuff
+> +}:
+> +
+> +mkDerivation {
+> +  name = "granatier";
+
+true, there is no version attribute in the derivation, but the name of the generated package still has one, I didn't look how they did it,
+
+don't know how to properly fix this
