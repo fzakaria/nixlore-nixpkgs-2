@@ -1,15 +1,17 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: mattermost-desktop-4.3.1: 3 advisories [7.3]
-Date: Fri, 10 Jul 2020 23:03:48 +0000
-Message-ID: <92023.closed.1594422228@nixpkgs.nixlore.dev>
-In-Reply-To: <92023@nixpkgs.nixlore.dev>
-References: <92023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: vim-airline-clock init at 2018-05-08
+Date: Sat, 11 Jul 2020 03:16:15 +0000
+Message-ID: <91567.c656976834@nixpkgs.nixlore.dev>
+In-Reply-To: <91567@nixpkgs.nixlore.dev>
+References: <91567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92023
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91567#issuecomment-656976834
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/219
