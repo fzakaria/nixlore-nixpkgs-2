@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.sequoia: 0.16.0 -> 0.17.0
-Date: Sat, 11 Jul 2020 02:53:22 +0000
-Message-ID: <92904.patch.d7f51fe891a5@nixpkgs.nixlore.dev>
-In-Reply-To: <92904@nixpkgs.nixlore.dev>
-References: <92904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python27Packages.pillow: fix build on darwin
+Date: Sat, 11 Jul 2020 03:03:07 +0000
+Message-ID: <92905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92904/commits/d7f51fe891a5b73083928b8774ac02540fdd5bee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92905
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sequoia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/92818
 
-diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index e6081fbf472d..1eb941e852e8 100644
---- a/pkgs/tools/security/sequoia/default.nix
-+++ b/pkgs/tools/security/sequoia/default.nix
-@@ -9,16 +9,16 @@ assert pythonSupport -> pythonPackages != null;
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0iwzi2ylrwz56s77cd4vcf89ig6ipy4w6kp2pfwqvd2d00x54dhk";
-+    sha256 = "1rf9q67qmjfkgy6r3mz1h9ibfmc04r4j8nzacqv2l75x4mwvf6xb";
-   };
- 
--  cargoSha256 = "0jsmvs6hr9mhapz3a74wpfgkjkq3w10014j3z30bm659mxqrknha";
-+  cargoSha256 = "074bbr7dfk8cqdarrjy4sm37f5jmv2l5gwwh3zcmy2wrfg7vi1h6";
- 
-   nativeBuildInputs = [
-     pkgconfig
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92905
+base-commit: 57a53677b457e11c91c7ade1edab40fb82fc934d
