@@ -1,53 +1,29 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minetest: 5.2.0 -> 5.3.0
-Date: Sat, 11 Jul 2020 13:34:41 +0000
-Message-ID: <92932.patch.bda43779f6a1@nixpkgs.nixlore.dev>
-In-Reply-To: <92932@nixpkgs.nixlore.dev>
-References: <92932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
+Date: Sat, 11 Jul 2020 13:38:40 +0000
+Message-ID: <92791.rc453195996@nixpkgs.nixlore.dev>
+In-Reply-To: <92791.rc453189098@nixpkgs.nixlore.dev>
+References: <92791@nixpkgs.nixlore.dev> <92791.rc453189098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92932/commits/bda43779f6a1c90b9733faa046396b59250001e0
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#discussion_r453195996
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minetest/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -83,27 +103,30 @@ let
+> [...]
+> +    ps.dateutil
+> +    ps.jsonpatch
+>      ps.pecan
+>      ps.prettytable
+>      ps.pyjwt
+>      ps.webob
+>      ps.bcrypt
+> +    ps.scipy_1_3
 
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index db36b43ea299..f49ec1f4a826 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -39,7 +39,7 @@ let
-     ] ++ optionals buildClient [
-       "-DOpenGL_GL_PREFERENCE=GLVND"
-     ];
--    
-+
-     NIX_CFLAGS_COMPILE = "-DluaL_reg=luaL_Reg"; # needed since luajit-2.1.0-beta3
- 
-     nativeBuildInputs = [ cmake doxygen graphviz ];
-@@ -47,7 +47,7 @@ let
-     buildInputs = [
-       irrlicht luajit jsoncpp gettext freetype sqlite curl bzip2 ncurses
-       gmp libspatialindex
--    ] ++ optionals stdenv.isDarwin [ 
-+    ] ++ optionals stdenv.isDarwin [
-       libiconv OpenGL OpenAL Carbon Cocoa
-     ] ++ optionals buildClient [
-       libpng libjpeg libGLU libGL openal libogg libvorbis xorg.libX11 libXxf86vm
-@@ -76,9 +76,9 @@ let
-   };
- 
-   v5 = {
--    version = "5.2.0";
--    sha256 = "0pj9hkxwc1vzng2khbixi79557sbawf6mqkzl589jciyqa7jqkv1";
--    dataSha256 = "1kjz7x3xiqqnpyrd6339a139pbdxx31c4qpg8pmns410hsm8i358";
-+    version = "5.3.0";
-+    sha256 = "03ga3j3cg38w4lg4d4qxasmnjdl8n3lbizidrinanvyfdyvznyh6";
-+    dataSha256 = "1liciwlh013z5h08ib0psjbwn5wkvlr937ir7kslfk4vly984cjx";
-   };
- 
- in {
+Oh, by the way, currently they don't intend to backport the diskprediction_local disable "hotfix" for the same reasons (RHEL/Ubuntu are unaffected) so the alternative solution would be to patch it in from ceph master which also works, but I don't think that's as nice.
+
+I also expect they will eventually change stance on the backport once more non-RHEL/Ubuntu ceph users upgrade to octopus.
