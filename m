@@ -1,30 +1,33 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] evdi: added maintainer eyjhb
-Date: Sat, 11 Jul 2020 10:02:22 +0000
-Message-ID: <92917.patch.6f5b995a9d91@nixpkgs.nixlore.dev>
-In-Reply-To: <92917@nixpkgs.nixlore.dev>
-References: <92917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] displaylink: 5.2.14 -> 5.3.1
+Date: Sat, 11 Jul 2020 10:02:36 +0000
+Message-ID: <92918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92917/commits/6f5b995a9d91e3a89b62a907e053ed55cb792615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92918
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/evdi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Update version, needs to be merged with https://github.com/NixOS/nixpkgs/pull/92917 - tested to work together.
+There is a dub of this PR, that I did not notice till now - https://github.com/NixOS/nixpkgs/pull/91129
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index 09a7af56d5d4..119ba22ca264 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Extensible Virtual Display Interface";
-+    maintainers = with maintainers; [ eyjhb ];
-     platforms = platforms.linux;
-     license = with licenses; [ lgpl21 gpl2 ];
-     homepage = "https://www.displaylink.com/";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92918
+base-commit: 98b2a62eda83a1d1f1151db796f3abae93f9f6af
