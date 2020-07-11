@@ -1,19 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Sat, 11 Jul 2020 09:42:44 +0000
-Message-ID: <91758.c657027233@nixpkgs.nixlore.dev>
-In-Reply-To: <91758@nixpkgs.nixlore.dev>
-References: <91758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: 0.16.7 -> 0.16.8
+Date: Sat, 11 Jul 2020 09:53:01 +0000
+Message-ID: <91918.merged.1594461181@nixpkgs.nixlore.dev>
+In-Reply-To: <91918@nixpkgs.nixlore.dev>
+References: <91918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#issuecomment-657027233
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91918
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ludovicc,
-
-I've adapted the derivation to be able to fetch correct binaries on darwin. Unfortunately I do not have a mac to test it.
-
-Could you give it a try ? You would have to provide the correct sha256 for darwin (line 56). I've not been able to figure out how nixos computes the recursive sha256 yet. (Or to find out how to test it for another platform).
+Merged into master as e1efaa951f0a475e2b496fbc2fd95dd95b5d5d39.
