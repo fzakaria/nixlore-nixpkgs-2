@@ -1,46 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openxray: 558 -> 730
-Date: Sat, 11 Jul 2020 21:11:20 +0000
-Message-ID: <92962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openxray: 558 -> 730
+Date: Sat, 11 Jul 2020 21:11:21 +0000
+Message-ID: <92962.patch.f789b365574e@nixpkgs.nixlore.dev>
+In-Reply-To: <92962@nixpkgs.nixlore.dev>
+References: <92962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92962/commits/f789b365574e1781f9365ab552c9b0daf73345e0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The path has changed in this build
-You need to do
-```
-ln -s ~/.local/share/Steam/steamapps/common/Stalker\ Call\ of\ Pripyat ~/.local/share/GSC\ Game\ World/S.T.A.L.K.E.R.\ -\ Call\ of\ Pripyat
-```
-```
-~ > ls -la ~/.local/share/GSC\ Game\ World/
-S.T.A.L.K.E.R. - Call of Pripyat' -> '/home/gnidorah/.local/share/Steam/steamapps/common/Stalker Call of Pripyat'
-S.T.A.L.K.E.R.ltx
-```
-And remeber abount OpenGL 4.5 requirement, otherwise you will get error
-`Could not create drawing context: Could not create GL context: GLXBadFBConfig`
-
-cc @shatsky
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92962
-base-commit: abaf8a9bf0e54d94871e2a837432b7e013ab8cfc
+ pkgs/games/openxray/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
+index 9e38852a02a5..fe2e978c4cc4 100644
+--- a/pkgs/games/openxray/default.nix
++++ b/pkgs/games/openxray/default.nix
+@@ -3,13 +3,13 @@
+ , pcre, makeWrapper }:
+ 
+ let
+-  version = "558";
++  version = "730-july-preview";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenXRay";
+     repo = "xray-16";
+     rev = version;
+-    sha256 = "1wnkx9g0ww4f5pljrb0wzs054jzkig1i5hlz1p509rfvnhc50afp";
++    sha256 = "1nish3sbpk0hsag7r4nyx8j6pl9mlgx58v8dhzg2vwj2q32isyb2";
+     fetchSubmodules = true;
+   };
+ 
+@@ -40,7 +40,6 @@ in stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+   cmakeFlags = [ "-DCMAKE_INCLUDE_PATH=${cryptopp}/include/cryptopp" ];
+-  installFlags = [ "DESTDIR=${placeholder "out"}" ];
+ 
+   buildInputs = [
+     glew freeimage liblockfile openal cryptopp libtheora SDL2 lzo
+@@ -54,11 +53,6 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    mv $out/var/empty/* $out
+-    install -Dm755 $out/games/xr_3da $out/bin/xr_3da
+-    install -Dm644 $src/License.txt $out/share/licenses/openxray/License.txt
+-    rm -r $out/var $out/games
+-
+     # needed because of SDL_LoadObject library loading code
+     wrapProgram $out/bin/xr_3da \
+       --prefix LD_LIBRARY_PATH : $out/lib
