@@ -1,44 +1,25 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-inspect: 0.10.1 -> 0.10.3
-Date: Sat, 11 Jul 2020 16:29:11 +0000
-Message-ID: <92943.patch.ca343e539804@nixpkgs.nixlore.dev>
-In-Reply-To: <92943@nixpkgs.nixlore.dev>
-References: <92943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: adding labels doesn't require commit rights
+Date: Sat, 11 Jul 2020 16:32:29 +0000
+Message-ID: <92941.rc453211349@nixpkgs.nixlore.dev>
+In-Reply-To: <92941.patch.18cbfeae41c7@nixpkgs.nixlore.dev>
+References: <92941@nixpkgs.nixlore.dev> <92941.patch.18cbfeae41c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92943/commits/ca343e539804dfa1ba9c4a7f0f615a47db52a3d1
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941#discussion_r453211349
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-inspect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
+> @@ -49,7 +49,7 @@
+>    <itemizedlist>
+>     <listitem>
+>      <para>
+> -     Add labels to the pull request. (Requires commit rights)
+> +     Add labels to the pull request. (Requires maintainer rights)
 
-diff --git a/pkgs/development/tools/rust/cargo-inspect/default.nix b/pkgs/development/tools/rust/cargo-inspect/default.nix
-index f16a5d5727a1..8626ae243b8a 100644
---- a/pkgs/development/tools/rust/cargo-inspect/default.nix
-+++ b/pkgs/development/tools/rust/cargo-inspect/default.nix
-@@ -2,18 +2,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-inspect";
--  version = "0.10.1";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "mre";
-     repo = pname;
-     rev = version;
--    sha256 = "0rjy8jlar939fkl7wi8a6zxsrl4axz2nrhv745ny8x38ii4sfbzr";
-+    sha256 = "026vc8d0jkc1d7dlp3ldmwks7svpvqzl0k5niri8a12cl5w5b9hj";
-   };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "0v7g9rkw7axy99vcfi7sy2pw7wnpq424jvd8xchcv8ghh8yw9lyc";
-+  cargoSha256 = "1ryi5qi1zz2yljyj4rn84q9zkzafc9w4nw3zc01hlzpnb1sjw5sw";
- 
-   meta = with lib; {
-     description = "See what Rust is doing behind the curtains";
+s/maintainer/triage/
+
+The maintainer privilege set is different from the triage privilege set on GitHub (see: https://docs.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level).
