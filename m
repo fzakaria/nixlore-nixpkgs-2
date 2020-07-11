@@ -1,15 +1,34 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxml: 4.5.0 -> 4.5.2
-Date: Sat, 11 Jul 2020 11:10:04 +0000
-Message-ID: <92648.c657045716@nixpkgs.nixlore.dev>
-In-Reply-To: <92648@nixpkgs.nixlore.dev>
-References: <92648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] fontconfig_210: mark as insecure
+Date: Sat, 11 Jul 2020 11:23:12 +0000
+Message-ID: <92921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92648#issuecomment-657045716
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92921
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile, `4.5.2` was realeased: https://github.com/lxml/lxml/tree/lxml-4.5.2
+###### Motivation for this change
+Same as https://github.com/NixOS/nixpkgs/pull/92919, but instead of removing, mark it as insecure for 20.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92921
+base-commit: 41f0bae06b1c5986cccff0391114f45104cfaab5
