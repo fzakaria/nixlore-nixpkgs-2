@@ -1,17 +1,29 @@
-From: "jahkeup" <jahkeup@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS fails to build with latest kernel
-Date: Fri, 10 Jul 2020 22:21:50 +0000
-Message-ID: <91509.c656919589@nixpkgs.nixlore.dev>
-In-Reply-To: <91509@nixpkgs.nixlore.dev>
-References: <91509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
+Date: Sat, 11 Jul 2020 12:14:53 +0000
+Message-ID: <91422.rc453189158@nixpkgs.nixlore.dev>
+In-Reply-To: <91422.rc447607364@nixpkgs.nixlore.dev>
+References: <91422@nixpkgs.nixlore.dev> <91422.rc447607364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91509#issuecomment-656919589
-X-GitHub-Login: jahkeup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r453189158
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mistook the [update to use `zfs-0.8.4`](https://github.com/NixOS/nixpkgs/commit/1b3825ebcbe7a855097208f579d09525cea94f72) to be released in the `nixos-20.03` channel. I was able to pull in this change and build the kernel module successfully. 
+> diff --git a/pkgs/tools/networking/dnsmasq/makefile-defaults.patch b/pkgs/tools/networking/dnsmasq/makefile-defaults.patch
+> @@ -0,0 +1,55 @@
+> [...]
+> ++XGETTEXT   ?= xgettext
+> + 
+> +-SRC = src
+> +-PO  = po
+> +-MAN = man
+> ++SRC ?= src
+> ++PO  ?= po
+> ++MAN ?= man
 
-To me, this suggests that the `0.8.4` patchset (ie: the [mentioned change](https://github.com/NixOS/nixpkgs/commit/1b3825ebcbe7a855097208f579d09525cea94f72)) should be backported to `nixos-20.03`, tested, and then released to its channels. Otherwise, we'll be unable to use `kernelPackages_latest` with `zfs`.
+Yeah, I propose registering and re-sending - I assume the incoming message queue of unregistered mail adresses is not looked at:
+
+> To control spam, only subscribers are allowed to post to the list.
