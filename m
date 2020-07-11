@@ -1,32 +1,35 @@
-From: "txt-file" <txt-file@users.noreply.github.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] nixos make-disk-image: fix permissions of /build
-Date: Sat, 11 Jul 2020 18:35:30 +0000
-Message-ID: <92952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos make-disk-image: fix permissions of /build
+Date: Sat, 11 Jul 2020 18:35:31 +0000
+Message-ID: <92952.patch.65bcdc97f589@nixpkgs.nixlore.dev>
+In-Reply-To: <92952@nixpkgs.nixlore.dev>
+References: <92952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92952/commits/65bcdc97f589a2d2941a670f6053eca7b4a0c275
 X-GitHub-Login: txt-file
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Be able to create raw images with nixos-generators.
+This was broken in 460c0d6 (PR #90431); now the nixos-unstable channel
+should get unblocked.
+vcunat modified this commit to use env-var instead of hardcoding /build
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8d05772134f17180fb2711d0660702dae2a67313)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92952
-base-commit: 5ca87e253619c95f0773d3831b1b09b6204b64ac
+ nixos/lib/make-disk-image.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 5e86ea479d51..d76b3951dea9 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -180,6 +180,7 @@ let format' = format; in let
+     export NIX_STATE_DIR=$TMPDIR/state
+     nix-store --load-db < ${closureInfo}/registration
+ 
++    chmod 755 "$TMPDIR"
+     echo "running nixos-install..."
+     nixos-install --root $root --no-bootloader --no-root-passwd \
+       --system ${config.system.build.toplevel} --channel ${channelSources} --substituters ""
