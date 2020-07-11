@@ -1,33 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.lambdasoup:_0.6.3_=E2=86=92_0.7.1?=
-Date: Sat, 11 Jul 2020 13:30:07 +0000
-Message-ID: <92931@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lambdasoup:_0.6.3_=E2=86=92_0.7.1?=
+Date: Sat, 11 Jul 2020 13:30:08 +0000
+Message-ID: <92931.patch.1bff50206537@nixpkgs.nixlore.dev>
+In-Reply-To: <92931@nixpkgs.nixlore.dev>
+References: <92931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92931/commits/1bff502065370a2ce2e7c967fafd681a1f02bcf3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes & improvements
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92931
-base-commit: 0057be6ebcb3fa1e80cf66e2167f5a82346983b2
+ pkgs/development/ocaml-modules/lambdasoup/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+index b4980240c902..f535ee78fef9 100644
+--- a/pkgs/development/ocaml-modules/lambdasoup/default.nix
++++ b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildDunePackage rec {
+   pname = "lambdasoup";
+-  version = "0.6.3"; # NB: double-check the license when updating
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "aantron";
+     repo = pname;
+     rev = version;
+-    sha256 = "1w4zp3vswijzvrx0c3fv269ncqwnvvrzc46629nnwm9shwv07vmv";
++    sha256 = "14lndpsnzjjg58sdwxqpsv7kz77mnwn5658lya9jyaclj8azmaks";
+   };
+ 
+   propagatedBuildInputs = [ markup ];
+@@ -16,7 +16,7 @@ buildDunePackage rec {
+   meta = {
+     description = "Functional HTML scraping and rewriting with CSS in OCaml";
+     homepage = "https://aantron.github.io/lambdasoup/";
+-    license = lib.licenses.bsd2;
++    license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
+   };
+ 
