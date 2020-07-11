@@ -1,41 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-mono: 1.0.6 -> 2.000
-Date: Sat, 11 Jul 2020 18:20:50 +0000
-Message-ID: <92951.patch.56784484ff3d@nixpkgs.nixlore.dev>
-In-Reply-To: <92951@nixpkgs.nixlore.dev>
-References: <92951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: check config file syntax at build time
+Date: Sat, 11 Jul 2020 18:22:33 +0000
+Message-ID: <92929.rc453221090@nixpkgs.nixlore.dev>
+In-Reply-To: <92929.patch.1b7ca69ecc47@nixpkgs.nixlore.dev>
+References: <92929@nixpkgs.nixlore.dev> <92929.patch.1b7ca69ecc47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92951/commits/56784484ff3dd701071f49d87b9e2234fccc8812
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92929#discussion_r453221090
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/jetbrains-mono/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -23,6 +23,11 @@ let
+>        ${cfg.extraConfig}
+>      ''; 
+>  
+> +  configFileCheck = pkgs.runCommand "postgresql-configfile-check" {} ''
+> +    ${cfg.package}/bin/postgres -D${configFile} -C config_file >/dev/null
 
-diff --git a/pkgs/data/fonts/jetbrains-mono/default.nix b/pkgs/data/fonts/jetbrains-mono/default.nix
-index 718b6b218df2..4f4f80dbeba1 100644
---- a/pkgs/data/fonts/jetbrains-mono/default.nix
-+++ b/pkgs/data/fonts/jetbrains-mono/default.nix
-@@ -1,14 +1,14 @@
- { lib, fetchzip }:
- 
- let
--  version = "1.0.6";
-+  version = "2.000";
- in
--fetchzip rec {
-+fetchzip {
-   name = "JetBrainsMono-${version}";
- 
--  url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v${version}/JetBrainsMono-${version}.zip";
-+  url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v${version}/JetBrains.Mono.${version}.zip";
- 
--  sha256 = "1198k5zw91g85h6n7rg3y7wcj1nrbby9zlr6zwlmiq0nb37n0d3g";
-+  sha256 = "1kmb0fckiwaphqxw08xd5fbfjrwnwxz48bidj16ixw8lgcr29b8g";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts
+See also #62853 for cross-compile support.
