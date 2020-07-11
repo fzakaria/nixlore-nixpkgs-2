@@ -1,25 +1,38 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: adding labels doesn't require commit rights
-Date: Sat, 11 Jul 2020 16:51:45 +0000
-Message-ID: <92941.rc453213077@nixpkgs.nixlore.dev>
-In-Reply-To: <92941.rc453211349@nixpkgs.nixlore.dev>
-References: <92941@nixpkgs.nixlore.dev> <92941.rc453211349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump Roon-Server to latest version and fix bug
+Date: Sat, 11 Jul 2020 16:52:08 +0000
+Message-ID: <92945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941#discussion_r453213077
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92945
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -49,7 +49,7 @@
->    <itemizedlist>
->     <listitem>
->      <para>
-> -     Add labels to the pull request. (Requires commit rights)
-> +     Add labels to the pull request. (Requires maintainer rights)
+###### Motivation for this change
+Update to the newest Roon version and fix bug with ZLib.
 
-That might be the case, but I think the language of github permissions is too low-level for this doc. Users shouldn’t need to understand the low level github permissions system, and how that maps on to teams in the NixOS org. The important question is, “what governs whether a user can add labels to PRs in the NixOS org?”, in language the user understands and can take action on.
+The newest version of Roon [won't work without zlib](https://community.roonlabs.com/t/roon-core-build-571-wont-boot-on-nixos-vm-linux/111217). It took me a while to figure this out and truth being told I'm not fully sure this is the best way of going about it.
 
-I think it might be as simple as “all package maintainers” or “all NixOS org members” (“but who gets to be an org member?” is the natural question arising here)
+I run this at home and it works fine, but I'd prefer adding the appropriate zlib into a PATH somehow, instead of making symbolic links. Will this even survive garbage collection?
+
+Can Mono's [DLL mapping](https://www.mono-project.com/docs/advanced/pinvoke/dllmap/) be used somehow?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92945
+base-commit: 3970e7a1c07c0c17e5e6b1ab93b27d7f9e9570af
