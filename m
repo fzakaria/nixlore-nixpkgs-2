@@ -1,36 +1,44 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-inspect: 0.10.1 -> 0.10.3
-Date: Sat, 11 Jul 2020 16:29:10 +0000
-Message-ID: <92943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-inspect: 0.10.1 -> 0.10.3
+Date: Sat, 11 Jul 2020 16:29:11 +0000
+Message-ID: <92943.patch.ca343e539804@nixpkgs.nixlore.dev>
+In-Reply-To: <92943@nixpkgs.nixlore.dev>
+References: <92943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92943/commits/ca343e539804dfa1ba9c4a7f0f615a47db52a3d1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple dependency upgrade from upstream.
-
-- https://github.com/mre/cargo-inspect/releases/tag/0.10.2
-- https://github.com/mre/cargo-inspect/releases/tag/0.10.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92943
-base-commit: db2a5bf3b90ff57f0012369543782cb36c399076
+ pkgs/development/tools/rust/cargo-inspect/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-inspect/default.nix b/pkgs/development/tools/rust/cargo-inspect/default.nix
+index f16a5d5727a1..8626ae243b8a 100644
+--- a/pkgs/development/tools/rust/cargo-inspect/default.nix
++++ b/pkgs/development/tools/rust/cargo-inspect/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-inspect";
+-  version = "0.10.1";
++  version = "0.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mre";
+     repo = pname;
+     rev = version;
+-    sha256 = "0rjy8jlar939fkl7wi8a6zxsrl4axz2nrhv745ny8x38ii4sfbzr";
++    sha256 = "026vc8d0jkc1d7dlp3ldmwks7svpvqzl0k5niri8a12cl5w5b9hj";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "0v7g9rkw7axy99vcfi7sy2pw7wnpq424jvd8xchcv8ghh8yw9lyc";
++  cargoSha256 = "1ryi5qi1zz2yljyj4rn84q9zkzafc9w4nw3zc01hlzpnb1sjw5sw";
+ 
+   meta = with lib; {
+     description = "See what Rust is doing behind the curtains";
