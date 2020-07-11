@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.15.2 -> 1.16.1
-Date: Sat, 11 Jul 2020 17:46:17 +0000
-Message-ID: <92706.c657102172@nixpkgs.nixlore.dev>
-In-Reply-To: <92706@nixpkgs.nixlore.dev>
-References: <92706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump Roon-Server to latest version and fix bug
+Date: Sat, 11 Jul 2020 17:54:03 +0000
+Message-ID: <92945.rc453218618@nixpkgs.nixlore.dev>
+In-Reply-To: <92945.rc453213239@nixpkgs.nixlore.dev>
+References: <92945@nixpkgs.nixlore.dev> <92945.rc453213239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92706#issuecomment-657102172
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92945#discussion_r453218618
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 5ca87e253619c95f0773d3831b1b09b6204b64ac.
+> diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+> @@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+>      sed -i '/ln -sf/ d' Server/RoonServer
+>      mkdir -p $out/opt
+>      mv * $out/opt
+> +    ln -s ${zlib}/lib/libz.so.1.2.11 $out/opt/RoonMono/lib/libz.so.1
+
+👍 it works too! I'll push an update, thanks @vcunat
