@@ -1,28 +1,26 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrazer daemon stopped working
-Date: Sat, 11 Jul 2020 22:04:21 +0000
-Message-ID: <92959.c657136954@nixpkgs.nixlore.dev>
-In-Reply-To: <92959@nixpkgs.nixlore.dev>
-References: <92959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
+Date: Sat, 11 Jul 2020 22:06:37 +0000
+Message-ID: <92965.c657137163@nixpkgs.nixlore.dev>
+In-Reply-To: <92965@nixpkgs.nixlore.dev>
+References: <92965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-657136954
-X-GitHub-Login: f4814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92965#issuecomment-657137163
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason I can only reproduce the part where `sudo systemctl status openrazer-daemon` does not work.
+It seems https://github.com/go-piv/piv-go doesn't properly use pkgconfig to ask for the include path, but instead hardcodes CFLAGS. They even have a TODO in their code:
 
-Razergenie works and there is a running openrazer process for some reason.
+https://github.com/go-piv/piv-go/blob/master/piv/pcsc_unix.go#L21-L31
 
-I think I have seen a similar error message from razergenie once while packaging it. However it resolved itself before I could investigate further.
+If we discover things with pkgconfig, the right paths are discovered:
 
-#### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.50, NixOS, 20.03.2506.68c599acd58 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2506.68c599acd58, nixcfg"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+[nix-shell:~/dev/nixos/nixpkgs]$ exit
+❯ nix-shell -p pcsclite -p pkgconfig
+[nix-shell:~/dev/nixos/nixpkgs]$ pkg-config --cflags libpcsclite
+-pthread -I/nix/store/yyr6mi1l5n4wj7lpd9xvbmnd6zfnpqrk-pcsclite-1.8.26-dev/include/PCSC
+```
