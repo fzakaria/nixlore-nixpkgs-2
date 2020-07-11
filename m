@@ -1,32 +1,38 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JRuby should apply same Ruby patch to change default GEM_HOME
-Date: Sat, 11 Jul 2020 18:42:03 +0000
-Message-ID: <92948.c657109803@nixpkgs.nixlore.dev>
-In-Reply-To: <92948@nixpkgs.nixlore.dev>
-References: <92948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php.packages.phpstan: 0.12.25 -> 0.12.32
+Date: Sat, 11 Jul 2020 18:48:03 +0000
+Message-ID: <92953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92948#issuecomment-657109803
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92953
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch is sensible for JRuby 9.2.9.0
-I'm not sure if we must also set the same `use_shebang` change or the _NIX_POST_EXTRACT_FILES_HOOK_
+###### Motivation for this change
+Changelogs:
+- https://github.com/phpstan/phpstan/releases/tag/0.12.26
+- https://github.com/phpstan/phpstan/releases/tag/0.12.27
+- https://github.com/phpstan/phpstan/releases/tag/0.12.29
+- https://github.com/phpstan/phpstan/releases/tag/0.12.30
+- https://github.com/phpstan/phpstan/releases/tag/0.12.31
+- https://github.com/phpstan/phpstan/releases/tag/0.12.32
 
-```patch
-diff --git a/lib/ruby/stdlib/rubygems/path_support.rb b/lib/ruby/stdlib/rubygems/path_support.rb
-index 618bc793c4..2f8d00111c 100644
---- a/lib/ruby/stdlib/rubygems/path_support.rb
-+++ b/lib/ruby/stdlib/rubygems/path_support.rb
-@@ -23,7 +23,7 @@ class Gem::PathSupport
-   # hashtable, or defaults to ENV, the system environment.
-   #
-   def initialize(env)
--    @home     = env["GEM_HOME"] || Gem.default_dir
-+    @home     = env["GEM_HOME"] || Gem.user_dir
- 
-     if File::ALT_SEPARATOR then
-       @home   = @home.gsub(File::ALT_SEPARATOR, File::SEPARATOR)
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92953
+base-commit: 7b4e73294f36ab896ee0397e0e13c4b0d90596ba
