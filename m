@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.glasgow: unstable-2020-02-08 -> unstable-2020-06-29
-Date: Sat, 11 Jul 2020 22:26:49 +0000
-Message-ID: <92879.merged.1594506409@nixpkgs.nixlore.dev>
-In-Reply-To: <92879@nixpkgs.nixlore.dev>
-References: <92879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: update
+Date: Sat, 11 Jul 2020 22:54:29 +0000
+Message-ID: <92949.c657142791@nixpkgs.nixlore.dev>
+In-Reply-To: <92949@nixpkgs.nixlore.dev>
+References: <92949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92879
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92949#issuecomment-657142791
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a3c1892eea9b72207779a16a986c8a6f610076c.
+> @eyJhb there are multiple packages with different version bumps. Since the updates are automatically generated, the commit-message is fine IMHO.
+
+My bad, there were a few that weren't the same. Sorry for the disturbance ;)
