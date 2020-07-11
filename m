@@ -1,23 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: adding labels doesn't require commit rights
-Date: Sat, 11 Jul 2020 20:51:54 +0000
-Message-ID: <92941.rc453233814@nixpkgs.nixlore.dev>
-In-Reply-To: <92941.rc453211349@nixpkgs.nixlore.dev>
-References: <92941@nixpkgs.nixlore.dev> <92941.rc453211349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snap7: init at 1.4.2
+Date: Sat, 11 Jul 2020 21:00:13 +0000
+Message-ID: <92880.rc453234482@nixpkgs.nixlore.dev>
+In-Reply-To: <92880.rc453227979@nixpkgs.nixlore.dev>
+References: <92880@nixpkgs.nixlore.dev> <92880.rc453227979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941#discussion_r453233814
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92880#discussion_r453234482
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -49,7 +49,7 @@
->    <itemizedlist>
->     <listitem>
->      <para>
-> -     Add labels to the pull request. (Requires commit rights)
-> +     Add labels to the pull request. (Requires maintainer rights)
+> diff --git a/pkgs/development/libraries/snap7/default.nix b/pkgs/development/libraries/snap7/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, lib, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "snap7";
+> +  version = "1.4.0";
 
-Why not both? That way, we can keep a high level user facing explanation ("NixOS org terminology"), and make it clear to people who know about GitHub rights _exactly_ what's going on. :smiley:
+fixed
