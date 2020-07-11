@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rbenv: init at 1.1.2
-Date: Sat, 11 Jul 2020 13:14:39 +0000
-Message-ID: <89433.rc453193926@nixpkgs.nixlore.dev>
-In-Reply-To: <89433.patch.5d1f37f65d85@nixpkgs.nixlore.dev>
-References: <89433@nixpkgs.nixlore.dev> <89433.patch.5d1f37f65d85@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2020 13:15:08 +0000
+Message-ID: <89433.rc453194003@nixpkgs.nixlore.dev>
+In-Reply-To: <89433.rc453193466@nixpkgs.nixlore.dev>
+References: <89433@nixpkgs.nixlore.dev> <89433.rc453193466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89433#discussion_r453193926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89433#discussion_r453194003
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ruby-modules/rbenv/default.nix b/pkgs/development/ruby-modules/rbenv/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +  
-> +  # fetchFromGitHub is a build support function that fetches a GitHub
-> +  # repository and extracts into a directory; so we can use it
-> +  # fetchFromGithub is actually a derivation itself :)
-> +  src = fetchFromGitHub {
-> +    owner = "rbenv";
-> +    repo = "rbenv";
 > +    rev = "v1.1.2";
+> +    sha256 = "12i050vs35iiblxga43zrj7xwbaisv3mq55y9ikagkr8pj1vmq53";
+> +  };
+> +
+> +  buildPhase = ''
+> +  	${bash}/bin/bash src/configure
+> +  	make -C src
+> +  '';
 
-```suggestion
-    rev = "v${version}";
-```
+Maybe also needs `bash` in `nativeBuildInputs`...
