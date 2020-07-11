@@ -1,15 +1,15 @@
-From: "timothee-haudebourg" <timothee-haudebourg@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nightly rustc needs `libz.so.1` to run
-Date: Sat, 11 Jul 2020 17:27:20 +0000
-Message-ID: <92946.c657099529@nixpkgs.nixlore.dev>
-In-Reply-To: <92946@nixpkgs.nixlore.dev>
-References: <92946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.glasgow: unstable-2020-02-08 -> unstable-2020-06-29
+Date: Sat, 11 Jul 2020 17:27:47 +0000
+Message-ID: <92879.c657099595@nixpkgs.nixlore.dev>
+In-Reply-To: <92879@nixpkgs.nixlore.dev>
+References: <92879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92946#issuecomment-657099529
-X-GitHub-Login: timothee-haudebourg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92879#issuecomment-657099595
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I'm not sure the dynamic dependency to libz is even intended I also opened an issue on rust-lang: https://github.com/rust-lang/rust/issues/74249
+@flokli thanks for pointing out the mistake. It should now be correct. Let me know if there are any other issues.
