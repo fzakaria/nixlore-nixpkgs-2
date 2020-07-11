@@ -1,31 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add options for hardware watchdog management
-Date: Sat, 11 Jul 2020 12:03:24 +0000
-Message-ID: <92759.c657053695@nixpkgs.nixlore.dev>
-In-Reply-To: <92759@nixpkgs.nixlore.dev>
-References: <92759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlassian-jira: 8.9.0 -> 8.10.0
+Date: Sat, 11 Jul 2020 12:08:42 +0000
+Message-ID: <92922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92759#issuecomment-657053695
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92922
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usage question:
+#### Motivation for this change
+package bump
 
-On my thinkpad, I already see two different watchdogs:
+###### Things done
 
-```
-❯ ls -la /dev|grep watchdog
-crw-------   1 root root     10, 130 Jul  9 12:21 watchdog
-crw-------   1 root root    245,   0 Jul  9 12:21 watchdog0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[   11.679080] iTCO_wdt: Intel TCO WatchDog Timer Driver v1.11
-[   11.679213] iTCO_wdt: Found a Intel PCH TCO device (Version=4, TCOBASE=0x0400)
-[   11.679329] iTCO_wdt: initialized. heartbeat=30 sec (nowayout=0)
-```
-
-How am I supposed to know which one is correct?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92922
+base-commit: 785b558e66995caec34b912d1d67b3dbd9f1f157
