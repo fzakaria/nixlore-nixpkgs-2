@@ -1,17 +1,32 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 31 -> 38
-Date: Sat, 11 Jul 2020 12:46:35 +0000
-Message-ID: <92926.c657057864@nixpkgs.nixlore.dev>
-In-Reply-To: <92926@nixpkgs.nixlore.dev>
-References: <92926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php73: 7.3.19 -> 7.3.20
+Date: Sat, 11 Jul 2020 12:47:54 +0000
+Message-ID: <92927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92926#issuecomment-657057864
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92927
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version fixes the broken "Overview" behaviour with GNOME 3.36.4
+###### Motivation for this change
+Changelog: https://www.php.net/ChangeLog-7.php#7.3.20
 
-https://github.com/home-sweet-gnome/dash-to-panel/releases
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92927
+base-commit: 0057be6ebcb3fa1e80cf66e2167f5a82346983b2
