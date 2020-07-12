@@ -1,33 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ounit(2):_2.2.2_=E2=86=92_2.2.3?=
-Date: Sun, 12 Jul 2020 18:19:12 +0000
-Message-ID: <93016@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ounit(2):_2.2.2_=E2=86=92_2.2.3?=
+Date: Sun, 12 Jul 2020 18:19:13 +0000
+Message-ID: <93016.patch.bfb03af7c6c6@nixpkgs.nixlore.dev>
+In-Reply-To: <93016@nixpkgs.nixlore.dev>
+References: <93016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93016/commits/bfb03af7c6c65679782fc26f1be71e2126c4d6fa
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/gildor478/ounit/releases/tag/v2.2.3>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93016
-base-commit: 9efcb767dac243702aca7be58bae3f0e49b8700e
+ pkgs/development/ocaml-modules/ounit2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ounit2/default.nix b/pkgs/development/ocaml-modules/ounit2/default.nix
+index aea386061937..708c9a6c19e2 100644
+--- a/pkgs/development/ocaml-modules/ounit2/default.nix
++++ b/pkgs/development/ocaml-modules/ounit2/default.nix
+@@ -1,14 +1,14 @@
+ { lib, buildDunePackage, fetchurl, stdlib-shims }:
+ 
+ buildDunePackage rec {
+-  minimumOCamlVersion = "4.02.3";
++  minimumOCamlVersion = "4.04";
+ 
+   pname = "ounit2";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/gildor478/ounit/releases/download/v${version}/ounit-v${version}.tbz";
+-    sha256 = "1h4xdcyzwyhxg263w9b16x9n6cb11fzazmwnsnpich4djpl9lhsk";
++    sha256 = "1naahh24lbyxmrnzpfz8karniqbf1nknivf96mrvsr6zlx5ad072";
+   };
+ 
+   propagatedBuildInputs = [ stdlib-shims ];
