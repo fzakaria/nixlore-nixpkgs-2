@@ -1,39 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] lvm2: passthru tests
-Date: Sun, 12 Jul 2020 21:16:17 +0000
-Message-ID: <93024.patch.958366942238@nixpkgs.nixlore.dev>
-In-Reply-To: <93024@nixpkgs.nixlore.dev>
-References: <93024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: use udev rules from $lib if present, otherwise $out
+Date: Sun, 12 Jul 2020 21:18:46 +0000
+Message-ID: <93006.rc453364561@nixpkgs.nixlore.dev>
+In-Reply-To: <93006.patch.8b9072ff9f0d@nixpkgs.nixlore.dev>
+References: <93006@nixpkgs.nixlore.dev> <93006.patch.8b9072ff9f0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024/commits/9583669422381779ad10eeb75a60bfa310bf03b4
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93006#discussion_r453364561
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lvm2/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -699,6 +699,12 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+>       There are no functional changes, however this may require updating some configurations to use correct types for all attributes.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     In the case of multiple output derivations, the <link linkend="opt-services.udev.packages">services.udev.packages</link> option
+> +     now takes udev rules from <literal>lib</literal>, not <literal>bin</literal>.
 
-diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index a6db883cc2ca..8bfdb37360dc 100644
---- a/pkgs/os-specific/linux/lvm2/default.nix
-+++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -8,6 +8,7 @@
- , enableCmdlib ? false
- , enableDmeventd ? false
- , udev ? null
-+, nixosTests
- }:
- 
- # configure: error: --enable-dmeventd requires --enable-cmdlib to be used as well
-@@ -115,6 +116,8 @@ stdenv.mkDerivation rec {
-     moveToOutput lib/libdevmapper.so $lib
-   '';
- 
-+  passthru.tests.installer = nixosTests.installer.lvm;
-+
-   meta = with stdenv.lib; {
-     homepage = "http://sourceware.org/lvm2/";
-     description = "Tools to support Logical Volume Management (LVM) on Linux";
+```suggestion
+     now takes udev rules from the <literal>lib</literal>, <literal>out</literal>, or default output (in that order), not <literal>bin</literal>.
+```
