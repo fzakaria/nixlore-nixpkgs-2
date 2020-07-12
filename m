@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] [cpan2nix] perlPackages.NetAmazonS3: 0.87 -> 0.89
-Date: Sun, 12 Jul 2020 06:12:46 +0000
-Message-ID: <92976.patch.80a7ab3ef455@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] [cpan2nix] perlPackages.CatalystDevel: 1.39 -> 1.40
+Date: Sun, 12 Jul 2020 06:12:47 +0000
+Message-ID: <92976.patch.f906d4364898@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/80a7ab3ef4554c8c05b8ea91d63199014916a281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/f906d4364898769161f35055d6a45cf343dd79e2
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 409c86b71b53..5c156b6f8e87 100644
+index 5c156b6f8e87..32cf37b315c1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13659,10 +13659,10 @@ let
+@@ -1648,10 +1648,10 @@ let
  
-   NetAmazonS3 = buildPerlPackage {
-     pname = "Net-Amazon-S3";
--    version = "0.87";
-+    version = "0.89";
+   CatalystDevel = buildPerlPackage {
+     pname = "Catalyst-Devel";
+-    version = "1.39";
++    version = "1.40";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LL/LLAP/Net-Amazon-S3-0.87.tar.gz";
--      sha256 = "77d803477a0c635f311f538e163c5f10e471882c5153398012c93f4284376b8f";
-+      url = mirror://cpan/authors/id/L/LL/LLAP/Net-Amazon-S3-0.89.tar.gz;
-+      sha256 = "466b4d02b5b17790f1df22df92b22a3879423b3b33317388f0975a13e74b4eea";
+-      url = "mirror://cpan/authors/id/I/IL/ILMARI/Catalyst-Devel-1.39.tar.gz";
+-      sha256 = "bce371ba801c7d79eff3257e0af907cf62f140de968f0d63bf55be37d702a58a";
++      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Devel-1.40.tar.gz;
++      sha256 = "8c5f064b01fa58dce395ae46f33a0d37c4cb03472dde7c5076b6df1f99e116bb";
      };
-     buildInputs = [ TestDeep TestException TestLoadAllModules TestMockTime TestWarnings ];
-     propagatedBuildInputs = [ DataStreamBulk DateTimeFormatHTTP DigestHMAC DigestMD5File FileFindRule LWPUserAgentDetermined MIMETypes MooseXRoleParameterized MooseXStrictConstructor MooseXTypesDateTimeMoreCoercions RefUtil RegexpCommon SubOverride TermEncoding TermProgressBarSimple XMLLibXML ];
+     buildInputs = [ TestFatal ];
+     propagatedBuildInputs = [ CatalystActionRenderView CatalystPluginConfigLoader CatalystPluginStaticSimple ConfigGeneral FileChangeNotify FileCopyRecursive ModuleInstall TemplateToolkit ];
