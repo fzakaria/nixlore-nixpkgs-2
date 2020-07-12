@@ -1,35 +1,91 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_meson:_0.54.2_=E2=86=92_0.55.0?=
-Date: Sun, 12 Jul 2020 16:20:54 +0000
-Message-ID: <93011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meson: clean up
+Date: Sun, 12 Jul 2020 16:20:55 +0000
+Message-ID: <93011.patch.c19222143e79@nixpkgs.nixlore.dev>
+In-Reply-To: <93011@nixpkgs.nixlore.dev>
+References: <93011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011/commits/c19222143e79bf8e58e1791ac1125cba34069c3c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://mesonbuild.com/Release-notes-for-0-55-0.html
-https://github.com/mesonbuild/meson/releases/tag/0.55.0
-https://github.com/mesonbuild/meson/compare/0.54.2...0.55.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] built systemd as a test
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93011
-base-commit: 12834b3e87358e090a4021ca78f4e5b0b719d942
+ .../tools/build-managers/meson/default.nix    | 30 +++++++++----------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 5b1266da3823..5f6130e9a52a 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,32 +1,20 @@
+ { lib
+-, python3Packages
++, python3
+ , stdenv
+ , writeTextDir
+ , substituteAll
+ , pkgsHostHost
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+   version = "0.54.2";
+ 
+-  src = python3Packages.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit pname version;
+     sha256 = "0m84zb0q67vnxmd6ldz477w6yjdnk9c44xhlwh1g1pzqx3m6wwd7";
+   };
+ 
+-  postFixup = ''
+-    pushd $out/bin
+-    # undo shell wrapper as meson tools are called with python
+-    for i in *; do
+-      mv ".$i-wrapped" "$i"
+-    done
+-    popd
+-
+-    # Do not propagate Python
+-    rm $out/nix-support/propagated-build-inputs
+-  '';
+-
+   patches = [
+     # Upstream insists on not allowing bindir and other dir options
+     # outside of prefix for some reason:
+@@ -68,6 +56,18 @@ python3Packages.buildPythonApplication rec {
+   # checkInputs = [ ninja pkgconfig ];
+   # checkPhase = "python ./run_project_tests.py";
+ 
++  postFixup = ''
++    pushd $out/bin
++    # undo shell wrapper as meson tools are called with python
++    for i in *; do
++      mv ".$i-wrapped" "$i"
++    done
++    popd
++
++    # Do not propagate Python
++    rm $out/nix-support/propagated-build-inputs
++  '';
++
+   meta = with lib; {
+     homepage = "https://mesonbuild.com";
+     description = "SCons-like build system that use python as a front-end language and Ninja as a building backend";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4340f6a30ee7..482118ca3074 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4645,7 +4645,7 @@ in {
+   mesa = callPackage ../development/python-modules/mesa { };
+ 
+   meson = disabledIf (pythonOlder "3.5") (toPythonModule ((pkgs.meson.override {
+-    python3Packages = self;
++    python3 = python;
+   }).overrideAttrs(oldAttrs: {
+      # We do not want the setup hook in Python packages
+      # because the build is performed differently.
