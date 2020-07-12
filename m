@@ -1,39 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] [cpan2nix] perlPackages.PPIxQuoteLike: 0.008 -> 0.011
-Date: Sun, 12 Jul 2020 06:12:06 +0000
-Message-ID: <92976.patch.77f7277ab949@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] [cpan2nix] perlPackages.AlienLibxml2: 0.12 -> 0.16
+Date: Sun, 12 Jul 2020 06:12:07 +0000
+Message-ID: <92976.patch.570a52016c27@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/77f7277ab9499cca093008f928b0d885df84cbb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/570a52016c27d9a0b1016bf4a5444d5747c777e7
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a57129219a56..0683dc1607f1 100644
+index 0683dc1607f1..f93ad406f0bb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15451,12 +15451,12 @@ let
+@@ -192,10 +192,10 @@ let
  
-   PPIxQuoteLike = buildPerlModule {
-     pname = "PPIx-QuoteLike";
--    version = "0.008";
-+    version = "0.011";
+   AlienLibxml2 = buildPerlPackage {
+     pname = "Alien-Libxml2";
+-    version = "0.12";
++    version = "0.16";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.008.tar.gz";
--      sha256 = "0dzlcddvfzn7s8z1jj12ghsbzf9wm5dq84361v4vx5p6j8zhsaz4";
-+      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.011.tar.gz;
-+      sha256 = "0yi0rx8nf3pz1g5d9z7mi6pzbd4y2kqj61vsgmyllk6rfyjcgmsf";
+-      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Libxml2-0.12.tar.gz";
+-      sha256 = "0b3dj1510fxldhicijvw390gnh5j1k6rjzcc2jzs9f8nwfkqh6r2";
++      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Libxml2-0.16.tar.gz;
++      sha256 = "15rvllspikyr8412v8dpl2f2w5vxnjgnddnkz378sy2g0mc6mw2n";
      };
--    propagatedBuildInputs = [ PPI ];
-+    propagatedBuildInputs = [ PPI Readonly ];
-     meta = {
-       description = "Parse Perl string literals and string-literal-like things.";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     propagatedBuildInputs = [ AlienBuild ];
+     buildInputs = [ pkgs.libxml2 MojoDOM58 SortVersions Test2Suite URI ];
