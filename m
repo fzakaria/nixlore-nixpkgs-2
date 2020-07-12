@@ -1,45 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] [cpan2nix] perlPackages.WWWMechanize: 1.95 -> 2.00
-Date: Sun, 12 Jul 2020 06:12:28 +0000
-Message-ID: <92976.patch.0bfa1e96f583@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] [cpan2nix] perlPackages.PerlCritic: cleanup
+Date: Sun, 12 Jul 2020 06:12:29 +0000
+Message-ID: <92976.patch.8e4bb3dd0987@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/0bfa1e96f583b34f43ac9c270b53b42c25f31c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/8e4bb3dd0987e9ece16a9ee577bd883ce3d665fb
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index caec9e093530..0504062a4d23 100644
+index 0504062a4d23..a29772743562 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21052,10 +21052,10 @@ let
- 
-   WWWMechanize = buildPerlPackage {
-     pname = "WWW-Mechanize";
--    version = "1.95";
-+    version = "2.00";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-1.95.tar.gz";
--      sha256 = "1w121x0xsn1bm699ncanyxqv3njqam3zzjkq8p54bqmzpikn5crs";
-+      url = mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-2.00.tar.gz;
-+      sha256 = "0j5bzn9jwb8rclif776gax57jxxn108swmajiqi2cpjbmlwng0ki";
+@@ -15024,7 +15024,7 @@ let
+       sha256 = "2ad194f91ef24df4698369c2562d4164e9bf74f2d5565c681841abf79789ed82";
      };
-     propagatedBuildInputs = [ HTMLForm HTMLTree LWP ];
-     doCheck = false;
-@@ -21064,7 +21064,7 @@ let
-       description = "Handy web browsing in a Perl object";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
--    buildInputs = [ CGI HTTPServerSimple TestDeep TestFatal TestOutput TestWarnings ];
-+    buildInputs = [ CGI HTTPServerSimple PathTiny TestDeep TestFatal TestOutput TestWarnings ];
-   };
- 
-   WWWMechanizeCGI = buildPerlPackage {
+     buildInputs = [ TestDeep ];
+-    propagatedBuildInputs = [ BKeywords ConfigTiny FileWhich ModulePluggable PPIxQuoteLike PPIxRegexp PPIxUtilities PerlTidy PodSpell StringFormat ];
++    propagatedBuildInputs = [ BKeywords ConfigTiny FileWhich ListMoreUtils ModulePluggable PPIxQuoteLike PPIxRegexp PPIxUtilities PerlTidy PodSpell StringFormat ];
+     meta = {
+       homepage = "http://perlcritic.com";
+       description = "Critique Perl source code for best-practices";
