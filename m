@@ -2,14 +2,14 @@ From: "txt-file" <txt-file@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.03] nixos make-disk-image: fix permissions of /build
 Date: Sun, 12 Jul 2020 09:30:39 +0000
-Message-ID: <92952.c657197089@nixpkgs.nixlore.dev>
+Message-ID: <92952.closed.1594546239@nixpkgs.nixlore.dev>
 In-Reply-To: <92952@nixpkgs.nixlore.dev>
 References: <92952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92952#issuecomment-657197089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92952
 X-GitHub-Login: txt-file
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h is right.
+Closed without merging.
