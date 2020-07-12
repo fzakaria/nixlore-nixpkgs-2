@@ -1,27 +1,18 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] inkcut: init at 2.1.1
-Date: Sun, 12 Jul 2020 11:20:08 +0000
-Message-ID: <92990.rc453303231@nixpkgs.nixlore.dev>
-In-Reply-To: <92990.rc453301325@nixpkgs.nixlore.dev>
-References: <92990@nixpkgs.nixlore.dev> <92990.rc453301325@nixpkgs.nixlore.dev>
+Subject: Re: openrazer daemon stopped working
+Date: Sun, 12 Jul 2020 11:23:23 +0000
+Message-ID: <92959.c657208680@nixpkgs.nixlore.dev>
+In-Reply-To: <92959@nixpkgs.nixlore.dev>
+References: <92959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990#discussion_r453303231
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-657208680
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    qtpy
-> +    sip
-> +    cppy
-> +    bytecode
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = https://github.com/frmdstryr/enaml;
+Hm it is super suspect, if I manually start the daemon with:
+![image](https://user-images.githubusercontent.com/5053729/87245083-cd54e500-c442-11ea-93dd-a3b65f176b6a.png)
 
-Ah and could you quote all URLs? Unquoted URLs are deprecated and therefore discouraged: [RFC0045](https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md)
+It works. If it gets started via nixos it does not.
