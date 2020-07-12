@@ -1,40 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 1.14.5 -> 1.14.6
-Date: Sun, 12 Jul 2020 16:08:20 +0000
-Message-ID: <93009.patch.6d46aee695f5@nixpkgs.nixlore.dev>
-In-Reply-To: <93009@nixpkgs.nixlore.dev>
-References: <93009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wofi: Package manpages
+Date: Sun, 12 Jul 2020 16:09:12 +0000
+Message-ID: <93010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93009/commits/6d46aee695f5f2ac00ae0b9f45597b67f3c25860
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93010
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry that the update took so long this time, I had a party-weekend when
-the release came out.
+###### Motivation for this change
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Wofi's manpages were not avaliable.
+
+
+###### Things done
+
+Install the shipped manpages using `installManPage`
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index a6acea9d1cb4..ec4778cd4ab8 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "1.14.5";
-+  version = "1.14.6";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "0p1xiqzmkqlzy5yi4l0dh0lacdq300zdj48zk0fir8j1pp512sri";
-+    sha256 = "0i0q6vwhnb1grimsrpmz8maw255rh9k0laijzxkry6xqa80jm5s7";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+GitHub: https://github.com/NixOS/nixpkgs/pull/93010
+base-commit: 83182f4936e848848428559ace9ab2b627350998
