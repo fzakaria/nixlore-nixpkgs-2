@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: mutt-1.13.3: 2 advisories [5.9]
-Date: Sun, 12 Jul 2020 20:07:35 +0000
-Message-ID: <92019.c657268976@nixpkgs.nixlore.dev>
-In-Reply-To: <92019@nixpkgs.nixlore.dev>
-References: <92019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bee: init at 0.1.0
+Date: Sun, 12 Jul 2020 20:14:11 +0000
+Message-ID: <91825.c657269647@nixpkgs.nixlore.dev>
+In-Reply-To: <91825@nixpkgs.nixlore.dev>
+References: <91825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92019#issuecomment-657268976
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91825#issuecomment-657269647
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should update mutt, I think 1.13 -> 1.14 has almost no incompatible changes.
+Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 91825"` and works fine. You can check the third box in the description.
