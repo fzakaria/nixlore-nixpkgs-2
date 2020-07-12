@@ -1,36 +1,43 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] [cpan2nix] perlPackages.LWP: 6.43 -> 6.45
-Date: Sun, 12 Jul 2020 06:12:16 +0000
-Message-ID: <92976.patch.d5770788933a@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] [cpan2nix] perlPackages.SystemCommand: 1.119 -> 1.121
+Date: Sun, 12 Jul 2020 06:12:17 +0000
+Message-ID: <92976.patch.c76f1ea8003d@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/d5770788933a89ac91f5f0019ea497572d8a876f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/c76f1ea8003da3152f5594c5e1009482d0558696
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 21d0a5dc9fdd..7e916c5a17e2 100644
+index 7e916c5a17e2..3cb153bba784 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10895,10 +10895,10 @@ let
+@@ -17649,16 +17649,17 @@ let
  
-   LWP = buildPerlPackage {
-     pname = "libwww-perl";
--    version = "6.43";
-+    version = "6.45";
+   SystemCommand = buildPerlPackage {
+     pname = "System-Command";
+-    version = "1.119";
++    version = "1.121";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.43.tar.gz";
--      sha256 = "e9849d7ee6fd0e89cc999e63d7612c951afd6aeea6bc721b767870d9df4ac40d";
-+      url = mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.45.tar.gz;
-+      sha256 = "4391cec148d83c32482350c8ee1bc88f1b42d33921584b83017eba1591a42954";
+-      url = "mirror://cpan/authors/id/B/BO/BOOK/System-Command-1.119.tar.gz";
+-      sha256 = "c8c9fb1e527c52463cab1476500efea70396a0b62bea625d2d6faea994dc46e7";
++      url = mirror://cpan/authors/id/B/BO/BOOK/System-Command-1.121.tar.gz;
++      sha256 = "43de5ecd20c1da46e8a6f4fceab29e04697a2890a99bf6a91b3ca004a468a241";
      };
-     propagatedBuildInputs = [ FileListing HTMLParser HTTPCookies HTTPDaemon HTTPNegotiate NetHTTP TryTiny WWWRobotRules ];
-     # support cross-compilation by avoiding using `has_module` which does not work in miniperl (it requires B native module)
+     propagatedBuildInputs = [ IPCRun ];
+     meta = {
+       description = "Object for running system commands";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
++    buildInputs = [ PodCoverageTrustPod TestCPANMeta TestPod TestPodCoverage ];
+   };
+ 
+   SysVirt = buildPerlModule rec {
