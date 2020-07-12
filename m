@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knoxite: init at 2020-06-15
-Date: Sun, 12 Jul 2020 13:19:25 +0000
-Message-ID: <92809.rc453315803@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2020 13:20:04 +0000
+Message-ID: <92809.rc453315857@nixpkgs.nixlore.dev>
 In-Reply-To: <92809.patch.2ce877cb29fa@nixpkgs.nixlore.dev>
 References: <92809@nixpkgs.nixlore.dev> <92809.patch.2ce877cb29fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92809#discussion_r453315803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92809#discussion_r453315857
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/backup/knoxite/default.nix b/pkgs/tools/backup/knoxite/default.nix
 > @@ -0,0 +1,23 @@
-> [...]
-> +    sha256 = "0fn0rw7xs1q3ybdcbnwwk61wn326n64085gv6qyrn0267vjrnhwj";
-> +  };
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
 > +
-> +  vendorSha256 = "0cwz0ml384zyq85rln8yi8ymdbc6xb7zy3r2yg135js6r3jjripf";
-> +
-> +  meta = with stdenv.lib; {
-> +    description     = "A secure data storage and backup system";
-> +    homepage        = "https://www.knoxite.com";
+> +buildGoModule rec {
+> +  pname = "knoxite";
+> +  version = "git-2020-06-15";
 
-That's 404.
+```suggestion
+  version = "unstable-2020-06-15";
+```
