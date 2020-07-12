@@ -1,42 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] [cpan2nix] perlPackages.DataMessagePack: 1.00 -> 1.01
-Date: Sun, 12 Jul 2020 06:11:57 +0000
-Message-ID: <92976.patch.f22b704bd49b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] [cpan2nix] perlPackages.GetoptLongDescriptive: 0.104 -> 0.105
+Date: Sun, 12 Jul 2020 06:11:58 +0000
+Message-ID: <92976.patch.effc78ac1d36@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/f22b704bd49ba47826cc737285f9924d71413555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/effc78ac1d369e2a87126b3427de1738ad8e493f
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 19675bcab53a..462653a7df84 100644
+index 462653a7df84..ba098104b3ec 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4205,14 +4205,14 @@ let
-     };
-   };
+@@ -7920,10 +7920,10 @@ let
  
--  DataMessagePack = buildPerlPackage {
-+  DataMessagePack = buildPerlModule {
-     pname = "Data-MessagePack";
--    version = "1.00";
-+    version = "1.01";
+   GetoptLongDescriptive = buildPerlPackage {
+     pname = "Getopt-Long-Descriptive";
+-    version = "0.104";
++    version = "0.105";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SY/SYOHEX/Data-MessagePack-1.00.tar.gz";
--      sha256 = "c9f0eeaf56ee4dfd509eccba2dd838921aebdf186ba60de166443ffc4b0ba1a2";
-+      url = mirror://cpan/authors/id/S/SY/SYOHEX/Data-MessagePack-1.01.tar.gz;
-+      sha256 = "8fa0ed0101d04e661821a7b78e8d62ce3e19b299275bbfed178e2ba8912663ea";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-0.104.tar.gz";
+-      sha256 = "878bc1782c5e196a08a52fa252bbfce1aeb0546d073eac164fc6b80b4cea1e28";
++      url = mirror://cpan/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-0.105.tar.gz;
++      sha256 = "a71cdbcf4043588b26a42a13d151c243f6eccf38e8fc0b18ffb5b53651ab8c15";
      };
--    buildInputs = [ FileCopyRecursive TestRequires ];
-+    buildInputs = [ DevelPPPort ModuleBuildXSUtil TestRequires ];
-     meta = {
-       homepage = "https://github.com/msgpack/msgpack-perl";
-       description = "MessagePack serializing/deserializing";
+     buildInputs = [ CPANMetaCheck TestFatal TestWarnings ];
+     propagatedBuildInputs = [ ParamsValidate SubExporter ];
