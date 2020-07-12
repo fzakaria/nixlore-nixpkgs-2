@@ -1,24 +1,17 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeular: init at 3.4.1
-Date: Sun, 12 Jul 2020 10:49:03 +0000
-Message-ID: <92286.c657205366@nixpkgs.nixlore.dev>
-In-Reply-To: <92286@nixpkgs.nixlore.dev>
-References: <92286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazpaint: init at 7.1.3
+Date: Sun, 12 Jul 2020 11:43:18 +0000
+Message-ID: <92284.c657210570@nixpkgs.nixlore.dev>
+In-Reply-To: <92284@nixpkgs.nixlore.dev>
+References: <92284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92286#issuecomment-657205366
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92284#issuecomment-657210570
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @tilpner, I've applied your advice. Everything runs smoothly! Thank you!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Do you have an idea how could I make `wrapType2` function to use/reuse desktop file and icons that are already packaged within the appImage format?
-
-```
-'squashfs-root/timeular.desktop' -> '/nix/store/washyzh5mnwjmw6d3sakpb974jl8c8z4-timeular-3.1.1-extracted/timeular.desktop'
-'squashfs-root/usr/share/icons' -> '/nix/store/washyzh5mnwjmw6d3sakpb974jl8c8z4-timeular-3.1.1-extracted/usr/share/icons'
-'squashfs-root/usr/share/icons/hicolor' -> '/nix/store/washyzh5mnwjmw6d3sakpb974jl8c8z4-timeular-3.1.1-extracted/usr/share/icons/hicolor'
-'squashfs-root/usr/share/icons/hicolor/128x128' -> '/nix/store/washyzh5mnwjmw6d3sakpb974jl8c8z4-timeular-3.1.1-extracted/usr/share/icons/hicolor/128x128'
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/221
