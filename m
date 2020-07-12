@@ -1,33 +1,30 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bovo: init at 19.12.3
-Date: Sun, 12 Jul 2020 05:37:32 +0000
-Message-ID: <92974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bovo: init at 19.12.3
+Date: Sun, 12 Jul 2020 05:37:33 +0000
+Message-ID: <92974.patch.55d6b74f20af@nixpkgs.nixlore.dev>
+In-Reply-To: <92974@nixpkgs.nixlore.dev>
+References: <92974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92974/commits/55d6b74f20afded296cc6fcfe7e31d10e18a98e1
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package missing kde game
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/92974
-base-commit: a36e044be28e3f9b6654625f07090648618a2d8f
+ pkgs/applications/kde/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 82c653edda46..d6a50acf6e3c 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -74,6 +74,7 @@ let
+       akregator = callPackage ./akregator.nix {};
+       ark = callPackage ./ark {};
+       baloo-widgets = callPackage ./baloo-widgets.nix {};
++      bovo = callPackage ./bovo.nix {};
+       calendarsupport = callPackage ./calendarsupport.nix {};
+       dolphin = callPackage ./dolphin.nix {};
+       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
