@@ -1,36 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] [cpan2nix] perlPackages.Test2Suite: 0.000128 -> 0.000130
-Date: Sun, 12 Jul 2020 06:11:30 +0000
-Message-ID: <92976.patch.7043ef5f99eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] [cpan2nix] perlPackages.XSObjectMagic: 0.04 -> 0.05
+Date: Sun, 12 Jul 2020 06:11:31 +0000
+Message-ID: <92976.patch.e3ee1aee4895@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/7043ef5f99eb65962b5aff91b2ecdcedc07aa719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/e3ee1aee4895e3ed3e08c48298c96f224bbbb1e3
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index efaa64705a34..b3f3764c9c86 100644
+index b3f3764c9c86..632bc8d0faa3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18073,10 +18073,10 @@ let
+@@ -21507,12 +21507,12 @@ let
  
-   Test2Suite = buildPerlPackage {
-     pname = "Test2-Suite";
--    version = "0.000128";
-+    version = "0.000130";
+   XSObjectMagic = buildPerlPackage {
+     pname = "XS-Object-Magic";
+-    version = "0.04";
++    version = "0.05";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000128.tar.gz";
--      sha256 = "f8e4e76900f5fb748d085aa5d18b916e07273e9ca50fb671ab8be1301cfae08c";
-+      url = mirror://cpan/authors/id/E/EX/EXODIST/Test2-Suite-0.000130.tar.gz;
-+      sha256 = "d462cb95024c0735fc0fdb22f92fda4f852bf85d92d89bd95e4fa212730d534a";
+-      url = "mirror://cpan/authors/id/F/FL/FLORA/XS-Object-Magic-0.04.tar.gz";
+-      sha256 = "03fghj7hq0fiicmfdxhmzfm4mzv7s097pgkd32ji7jnljvhm9six";
++      url = mirror://cpan/authors/id/E/ET/ETHER/XS-Object-Magic-0.05.tar.gz;
++      sha256 = "0njyy4y0zax4zz55y82dlm9cly1pld1lcxb281s12bp9rrhf9j9x";
      };
-     propagatedBuildInputs = [ ModulePluggable ScopeGuard SubInfo TermTable TestSimple13 ];
+-    buildInputs = [ ExtUtilsDepends TestFatal ];
++    buildInputs = [ ExtUtilsDepends TestFatal TestSimple13 ];
      meta = {
+       description = "XS pointer backed objects using sv_magic";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
