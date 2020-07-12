@@ -1,33 +1,20 @@
-From: "johnpyp" <20625636+johnpyp@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add johnpyp
-Date: Sun, 12 Jul 2020 21:12:38 +0000
-Message-ID: <93023.patch.9b6dcbe6fff5@nixpkgs.nixlore.dev>
-In-Reply-To: <93023@nixpkgs.nixlore.dev>
-References: <93023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: use udev rules from $lib if present, otherwise $out
+Date: Sun, 12 Jul 2020 21:14:50 +0000
+Message-ID: <93006.r446907988@nixpkgs.nixlore.dev>
+In-Reply-To: <93006@nixpkgs.nixlore.dev>
+References: <93006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93023/commits/9b6dcbe6fff533028e3cec05ab2e7686b78fa33e
-X-GitHub-Login: johnpyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93006#pullrequestreview-446907988
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This seems like it might be a reasonable change. Some considerations:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e5cd163cb14e..4ed7c71b13e6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9099,4 +9099,10 @@
-     github = "tfmoraes";
-     githubId = 351108;
-   };
-+  johnpyp = {
-+    name = "John Paul Penaloza";
-+    email = "20625636+johnpyp@users.noreply.github.com";
-+    github = "johnpyp";
-+    githubId = 20625636;
-+  };
- }
+* If we want to separate out udev rules, perhaps a `udev` output makes sense? I just checked and [moolticute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/moolticute/default.nix#L21) actually does this already, and [seabreeze](https://github.com/NixOS/nixpkgs/commit/5a93edc108d1761e4ebcb6d9089df89154ca8703) used to. The only reason to call this "lib" is FHS heritage, iinm, and a udev output feels more "typesafe", in a way.
+* On the other hand, I suspect udev rules commonly trigger binaries, which will then be in their `bin` output, so we will anyways have that dependency in the majority of cases.
+
+Either way, before merging this we need to make sure this doesn't break any packaged rules. Did you check that there is no derivation (besides bluez-qt) that packages its udev files into `bin`? I spotted [libmtp](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libmtp/default.nix#L18) as a candidate with `nix-locate`, at least.
