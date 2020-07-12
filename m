@@ -1,19 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentencepiece: 0.1.91 -> 0.1.92
-Date: Sun, 12 Jul 2020 13:15:44 +0000
-Message-ID: <93000.r446877650@nixpkgs.nixlore.dev>
-In-Reply-To: <93000@nixpkgs.nixlore.dev>
-References: <93000@nixpkgs.nixlore.dev>
+Subject: Re: openrazer daemon stopped working
+Date: Sun, 12 Jul 2020 13:16:17 +0000
+Message-ID: <92959.c657220546@nixpkgs.nixlore.dev>
+In-Reply-To: <92959@nixpkgs.nixlore.dev>
+References: <92959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93000#pullrequestreview-446877650
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-657220546
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This should not be merged, this version is known to cause segfaults:
-
-https://github.com/huggingface/transformers/pull/5418
+Maybe an update to the latest version of openrazer would help (`2.8.0`). I am currently trying to do that but I am struggling a little with the overlay since I am not very experienced with it.
