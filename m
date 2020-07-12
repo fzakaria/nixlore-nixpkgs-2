@@ -1,68 +1,97 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.bytecode: init at 0.11.0
-Date: Sun, 12 Jul 2020 09:17:40 +0000
-Message-ID: <92990.patch.c14b6828ddfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.enaml: init at 0.11.2
+Date: Sun, 12 Jul 2020 09:17:41 +0000
+Message-ID: <92990.patch.fd50bea0d2ac@nixpkgs.nixlore.dev>
 In-Reply-To: <92990@nixpkgs.nixlore.dev>
 References: <92990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990/commits/c14b6828ddfcadc85075f381e85775d9fa6dfca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990/commits/fd50bea0d2aceb2c9eeb035f5300b9325e645692
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bytecode/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/bytecode/default.nix
+ .../python-modules/enaml/default.nix          | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/enaml/default.nix
 
-diff --git a/pkgs/development/python-modules/bytecode/default.nix b/pkgs/development/python-modules/bytecode/default.nix
+diff --git a/pkgs/development/python-modules/enaml/default.nix b/pkgs/development/python-modules/enaml/default.nix
 new file mode 100644
-index 000000000000..24ff14f62552
+index 000000000000..1102443884f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/bytecode/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/enaml/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pythonOlder
-+, aenum
++, atom
++, ply
++, kiwisolver
++, qtpy
++, sip
++, cppy
++, bytecode
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bytecode";
-+  version = "0.11.0";
++  pname = "enaml";
++  version = "0.11.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "vstinner";
++    owner = "nucleic";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "097k83zr0z71pha7bafzhs4ink174wk9ls2883bic274rihsnc5r";
++    sha256 = "1in5qa5j96qs3gsv8yaxs1l6dbm69xhzvc0pbzg0dd9kpqxfdy1j";
 +  };
 +
-+  disabled = pythonOlder "3.5";
++  # qt bindings cannot be found during tests
++  doCheck = false;
 +
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.6") [ aenum ];
++  pythonImportsCheck = [
++    "enaml"
++    "enaml.applib"
++    "enaml.core"
++    "enaml.core.parser"
++    "enaml.layout"
++    # qt bindings cannot be found during checking
++    #"enaml.qt"
++    #"enaml.qt.docking"
++    "enaml.scintilla"
++    "enaml.stdlib"
++    "enaml.widgets"
++    "enaml.workbench"
++  ];
++
++  propagatedBuildInputs = [
++    atom
++    ply
++    kiwisolver
++    qtpy
++    sip
++    cppy
++    bytecode
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/vstinner/bytecode";
-+    description = "Python module to generate and modify bytecode";
-+    license = licenses.mit;
++    homepage = "https://github.com/nucleic/enaml";
++    description = "Declarative User Interfaces for Python";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ raboof ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e6c5f0e832c..a6f95dd69a39 100644
+index a6f95dd69a39..4ef958e3808f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -547,6 +547,8 @@ in {
+@@ -2474,6 +2474,8 @@ in {
  
-   build = callPackage ../development/python-modules/build { };
+   envs = callPackage ../development/python-modules/envs { };
  
-+  bytecode = callPackage ../development/python-modules/bytecode { };
++  enaml = callPackage ../development/python-modules/enaml { };
 +
-   ciso8601 = callPackage ../development/python-modules/ciso8601 { };
+   etelemetry = callPackage ../development/python-modules/etelemetry { };
  
-   deepdiff = callPackage ../development/python-modules/deepdiff { };
+   eth-hash = callPackage ../development/python-modules/eth-hash { };
