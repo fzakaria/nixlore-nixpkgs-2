@@ -1,19 +1,15 @@
-From: "dkabot" <dkabot@users.noreply.github.com>
+From: "fkautz" <fkautz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.arc-menu: 43 -> 47
-Date: Sat, 11 Jul 2020 20:32:09 +0000
-Message-ID: <91814.r446827412@nixpkgs.nixlore.dev>
-In-Reply-To: <91814@nixpkgs.nixlore.dev>
-References: <91814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-matrix: set c compiler to cc, fixes build on osx
+Date: Sun, 12 Jul 2020 02:06:08 +0000
+Message-ID: <91978.c657162605@nixpkgs.nixlore.dev>
+In-Reply-To: <91978@nixpkgs.nixlore.dev>
+References: <91978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91814#pullrequestreview-446827412
-X-GitHub-Login: dkabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91978#issuecomment-657162605
+X-GitHub-Login: fkautz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, changes are easy enough to read and it runs fine on my end.
-
-Reviewed-by: dkabot <dkabot@users.noreply.github.com>
+@symphorien I made the change you requested, should be a simple one to review. :)
