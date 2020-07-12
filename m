@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "txt-file" <txt-file@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-migrator: 1.5.1 -> 1.6.3
-Date: Sun, 12 Jul 2020 09:22:23 +0000
-Message-ID: <92937.merged.1594545743@nixpkgs.nixlore.dev>
-In-Reply-To: <92937@nixpkgs.nixlore.dev>
-References: <92937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] nixos make-disk-image: fix permissions of /build
+Date: Sun, 12 Jul 2020 09:30:39 +0000
+Message-ID: <92952.c657197089@nixpkgs.nixlore.dev>
+In-Reply-To: <92952@nixpkgs.nixlore.dev>
+References: <92952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92937
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92952#issuecomment-657197089
+X-GitHub-Login: txt-file
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19cf9923bb19bbac14f2692d9b37c2fa52d32592.
+@cole-h is right.
