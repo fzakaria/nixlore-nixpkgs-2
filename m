@@ -1,19 +1,23 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lnd: 0.10.0 -> 0.10.3, enable same features as upstream
-Date: Sun, 12 Jul 2020 14:02:41 +0000
-Message-ID: <89668.r446881338@nixpkgs.nixlore.dev>
-In-Reply-To: <89668@nixpkgs.nixlore.dev>
-References: <89668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.prometheus_flask_exporter: init at 0.15.4
+Date: Sun, 12 Jul 2020 16:25:03 +0000
+Message-ID: <89720.rc453336296@nixpkgs.nixlore.dev>
+In-Reply-To: <89720.r446892349@nixpkgs.nixlore.dev>
+References: <89720@nixpkgs.nixlore.dev> <89720.r446892349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89668#pullrequestreview-446881338
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89720#discussion_r453336296
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/prometheus-flask-exporter/default.nix b/pkgs/development/python-modules/prometheus-flask-exporter/default.nix
+> @@ -0,0 +1,18 @@
+> +{ stdenv, buildPythonPackage, fetchPypi }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "prometheus-flask-exporter";
 
-Cool! Can also confirm that it's possible to change the set of tags.
-
-Reviewed-by: jonasnick <jonasnick@users.noreply.github.com>
+`fetchPypi` can't seem to find `prometheus-flask-exporter`.
+It works with `prometheus_flask_exporter` with underscores instead of dashes.
