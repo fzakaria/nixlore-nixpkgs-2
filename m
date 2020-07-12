@@ -1,70 +1,40 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] lvm2: add multiple output support
-Date: Sun, 12 Jul 2020 21:16:08 +0000
-Message-ID: <93024.patch.d3a991d41028@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] lvm2: fix paths to use /run instead of /var/run.
+Date: Sun, 12 Jul 2020 21:16:09 +0000
+Message-ID: <93024.patch.e6a6846d4fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <93024@nixpkgs.nixlore.dev>
 References: <93024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024/commits/d3a991d41028c5d2a5af2796c0bb542836457822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024/commits/e6a6846d4fc0af05efa5bafc878ca710514798f6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This shuts up some warnings.
 ---
- nixos/modules/system/boot/stage-1.nix   | 6 +++---
- pkgs/os-specific/linux/lvm2/default.nix | 9 +++++++++
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/lvm2/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index d551466f52eb..63005b26f6f5 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -111,8 +111,8 @@ let
-       copy_bin_and_libs ${pkgs.utillinux}/sbin/blkid
- 
-       # Copy dmsetup and lvm.
--      copy_bin_and_libs ${pkgs.lvm2}/sbin/dmsetup
--      copy_bin_and_libs ${pkgs.lvm2}/sbin/lvm
-+      copy_bin_and_libs ${getBin pkgs.lvm2}/bin/dmsetup
-+      copy_bin_and_libs ${getBin pkgs.lvm2}/bin/lvm
- 
-       # Add RAID mdadm tool.
-       copy_bin_and_libs ${pkgs.mdadm}/sbin/mdadm
-@@ -235,7 +235,7 @@ let
-             --replace cdrom_id ${extraUtils}/bin/cdrom_id \
-             --replace ${pkgs.coreutils}/bin/basename ${extraUtils}/bin/basename \
-             --replace ${pkgs.utillinux}/bin/blkid ${extraUtils}/bin/blkid \
--            --replace ${pkgs.lvm2}/sbin ${extraUtils}/bin \
-+            --replace ${getBin pkgs.lvm2}/bin ${extraUtils}/bin \
-             --replace ${pkgs.mdadm}/sbin ${extraUtils}/sbin \
-             --replace ${pkgs.bash}/bin/sh ${extraUtils}/bin/sh \
-             --replace ${udev} ${extraUtils}
 diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index 6d62d770e4d7..5dffe04fe72d 100644
+index 5dffe04fe72d..93091e045574 100644
 --- a/pkgs/os-specific/linux/lvm2/default.nix
 +++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-readline"
-     "--enable-pkgconfig"
-+    "--bindir=${placeholder "bin"}/bin"
-+    "--sbindir=${placeholder "bin"}/bin"
-+    "--libdir=${placeholder "lib"}/lib"
-   ] ++ stdenv.lib.optional enable_dmeventd " --enable-dmeventd"
-   ++ stdenv.lib.optional enable_cmdlib "--enable-cmdlib"
+@@ -31,8 +31,14 @@ stdenv.mkDerivation rec {
+     "--bindir=${placeholder "bin"}/bin"
+     "--sbindir=${placeholder "bin"}/bin"
+     "--libdir=${placeholder "lib"}/lib"
+-  ] ++ stdenv.lib.optional enable_dmeventd " --enable-dmeventd"
+-  ++ stdenv.lib.optional enable_cmdlib "--enable-cmdlib"
++    "--with-default-locking-dir=/run/lock/lvm"
++    "--with-default-run-dir=/run/lvm"
++    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
++  ] ++ stdenv.lib.optionals enable_dmeventd [
++    "--enable-dmeventd"
++    "--with-dmeventd-pidfile=/run/dmeventd/pid"
++    "--with-default-dm-run-dir=/run/dmeventd"
++  ] ++ stdenv.lib.optional enable_cmdlib "--enable-cmdlib"
    ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-@@ -88,6 +91,12 @@ stdenv.mkDerivation rec {
-     "install_tmpfiles_configuration"
-   ];
- 
-+  postInstall = ''
-+    moveToOutput lib/libdevmapper.so $lib
-+  '';
-+
-+  outputs = [ "out" "bin" "lib" "dev" "man" ];
-+
-   meta = with stdenv.lib; {
-     homepage = "http://sourceware.org/lvm2/";
-     description = "Tools to support Logical Volume Management (LVM) on Linux";
+     "ac_cv_func_malloc_0_nonnull=yes"
+     "ac_cv_func_realloc_0_nonnull=yes"
