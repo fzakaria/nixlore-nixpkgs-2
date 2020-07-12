@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Sun, 12 Jul 2020 00:49:25 +0000
-Message-ID: <92965.c657155651@nixpkgs.nixlore.dev>
-In-Reply-To: <92965@nixpkgs.nixlore.dev>
-References: <92965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 1.6.1 -> 1.7.0
+Date: Sun, 12 Jul 2020 00:53:32 +0000
+Message-ID: <92727.r446838094@nixpkgs.nixlore.dev>
+In-Reply-To: <92727@nixpkgs.nixlore.dev>
+References: <92727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92965#issuecomment-657155651
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92727#pullrequestreview-446838094
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/another-missing-header-question/7119/3
+Reviewed-by: andrew-d <andrew-d@users.noreply.github.com>
