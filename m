@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpm-tools: Specify dependencies and wrap executables
-Date: Sun, 12 Jul 2020 05:34:14 +0000
-Message-ID: <92966.r446847348@nixpkgs.nixlore.dev>
-In-Reply-To: <92966@nixpkgs.nixlore.dev>
-References: <92966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-migrator: 1.5.1 -> 1.6.3
+Date: Sun, 12 Jul 2020 05:36:39 +0000
+Message-ID: <92937.c657177990@nixpkgs.nixlore.dev>
+In-Reply-To: <92937@nixpkgs.nixlore.dev>
+References: <92937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92966#pullrequestreview-446847348
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92937#issuecomment-657177990
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved. 👍
