@@ -1,15 +1,17 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Sun, 12 Jul 2020 13:28:36 +0000
-Message-ID: <92965.c657221939@nixpkgs.nixlore.dev>
-In-Reply-To: <92965@nixpkgs.nixlore.dev>
-References: <92965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-manager: 0.7.7 -> 0.7.8
+Date: Sun, 12 Jul 2020 13:30:22 +0000
+Message-ID: <92973.r446878720@nixpkgs.nixlore.dev>
+In-Reply-To: <92973@nixpkgs.nixlore.dev>
+References: <92973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92965#issuecomment-657221939
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92973#pullrequestreview-446878720
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, happy to help, @philandstuff
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
