@@ -1,15 +1,16 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: Add udev rules to package output
-Date: Sun, 12 Jul 2020 11:02:27 +0000
-Message-ID: <92000.c657206584@nixpkgs.nixlore.dev>
-In-Reply-To: <92000@nixpkgs.nixlore.dev>
-References: <92000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: 3.52.1 -> 3.54
+Date: Sun, 12 Jul 2020 14:47:07 +0000
+Message-ID: <91746.c657231769@nixpkgs.nixlore.dev>
+In-Reply-To: <91746@nixpkgs.nixlore.dev>
+References: <91746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92000#issuecomment-657206584
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91746#issuecomment-657231769
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@f4814 great stuff, thanks!
+@GrahamcOfBorg build nss
+(let's try darwin)
