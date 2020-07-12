@@ -1,27 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-sharp3: fixed build and removed broken flag.
-Date: Sun, 12 Jul 2020 20:11:10 +0000
-Message-ID: <92857.rc453358287@nixpkgs.nixlore.dev>
-In-Reply-To: <92857.rc453071178@nixpkgs.nixlore.dev>
-References: <92857@nixpkgs.nixlore.dev> <92857.rc453071178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ounit(2):_2.2.2_=E2=86=92_2.2.3?=
+Date: Sun, 12 Jul 2020 20:11:34 +0000
+Message-ID: <93016.c657269379@nixpkgs.nixlore.dev>
+In-Reply-To: <93016@nixpkgs.nixlore.dev>
+References: <93016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92857#discussion_r453358287
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93016#issuecomment-657269379
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk-sharp/3.0.nix b/pkgs/development/libraries/gtk-sharp/3.0.nix
-> @@ -13,30 +13,29 @@
-> [...]
->    nativeBuildInputs = [ pkgconfig ];
->    buildInputs = [
->      mono glib pango gtk3 GConf libglade libgnomecanvas
->      libgtkhtml libgnomeui libgnomeprint libgnomeprintui gtkhtml libxml2
->    ];
-> 
-> +  patchPhase = ''
-> +    substituteInPlace gtk/gui-thread-check/profiler/gui-thread-check.c \
-
-I did not know about fetchpatch, and I don't know how to get a patch file from this: https://github.com/mono/gtk-sharp/pull/266/files
+@GrahamcOfBorg build ocamlPackages.batteries ocamlPackages.irmin-unix
