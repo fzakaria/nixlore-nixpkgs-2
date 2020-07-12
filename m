@@ -1,41 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] [cpan2nix] perlPackages.NetPrometheus: 0.07 -> 0.11
-Date: Sun, 12 Jul 2020 06:12:05 +0000
-Message-ID: <92976.patch.a2d34f1c13fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] [cpan2nix] perlPackages.PPIxQuoteLike: 0.008 -> 0.011
+Date: Sun, 12 Jul 2020 06:12:06 +0000
+Message-ID: <92976.patch.77f7277ab949@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/a2d34f1c13fc0a7ff1433abcc31108124f836b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/77f7277ab9499cca093008f928b0d885df84cbb9
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0050c1c5dc5b..a57129219a56 100644
+index a57129219a56..0683dc1607f1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13996,13 +13996,13 @@ let
+@@ -15451,12 +15451,12 @@ let
  
-   NetPrometheus = buildPerlModule {
-     pname = "Net-Prometheus";
--    version = "0.07";
-+    version = "0.11";
+   PPIxQuoteLike = buildPerlModule {
+     pname = "PPIx-QuoteLike";
+-    version = "0.008";
++    version = "0.011";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PE/PEVANS/Net-Prometheus-0.07.tar.gz";
--      sha256 = "1dh498b26wdaip053hw52317jjmb2n2r5209a1zv5yfrlxpblqm7";
-+      url = mirror://cpan/authors/id/P/PE/PEVANS/Net-Prometheus-0.11.tar.gz;
-+      sha256 = "0skjkz6q68y8g9blm7i03k4wprac3djq15akmlv1kmgag3i0ky12";
+-      url = "mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.008.tar.gz";
+-      sha256 = "0dzlcddvfzn7s8z1jj12ghsbzf9wm5dq84361v4vx5p6j8zhsaz4";
++      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.011.tar.gz;
++      sha256 = "0yi0rx8nf3pz1g5d9z7mi6pzbd4y2kqj61vsgmyllk6rfyjcgmsf";
      };
--    propagatedBuildInputs = [ RefUtil StructDumb ];
--    buildInputs = [ TestFatal ];
-+    propagatedBuildInputs = [ RefUtil StructDumb URI ];
-+    buildInputs = [ HTTPMessage TestFatal ];
+-    propagatedBuildInputs = [ PPI ];
++    propagatedBuildInputs = [ PPI Readonly ];
      meta = {
-       description = "export monitoring metrics for F<prometheus>";
+       description = "Parse Perl string literals and string-literal-like things.";
        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
