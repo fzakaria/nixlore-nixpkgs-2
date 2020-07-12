@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsmon: 1.7.0 -> 1.8.1
-Date: Sun, 12 Jul 2020 05:40:10 +0000
-Message-ID: <92975.patch.2aa2ce332b74@nixpkgs.nixlore.dev>
-In-Reply-To: <92975@nixpkgs.nixlore.dev>
-References: <92975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: adding labels doesn't require commit rights
+Date: Sun, 12 Jul 2020 05:48:38 +0000
+Message-ID: <92941.rc453271305@nixpkgs.nixlore.dev>
+In-Reply-To: <92941.rc453211349@nixpkgs.nixlore.dev>
+References: <92941@nixpkgs.nixlore.dev> <92941.rc453211349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92975/commits/2aa2ce332b742f68f8853fd3f14de265df236269
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92941#discussion_r453271305
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fsmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
+> @@ -49,7 +49,7 @@
+>    <itemizedlist>
+>     <listitem>
+>      <para>
+> -     Add labels to the pull request. (Requires commit rights)
+> +     Add labels to the pull request. (Requires maintainer rights)
 
-diff --git a/pkgs/tools/misc/fsmon/default.nix b/pkgs/tools/misc/fsmon/default.nix
-index 5e59d34fe4a2..668fa463adb3 100644
---- a/pkgs/tools/misc/fsmon/default.nix
-+++ b/pkgs/tools/misc/fsmon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fsmon";
--  version = "1.7.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "nowsecure";
-     repo = "fsmon";
-     rev = version;
--    sha256 = "18p80nmax8lniza324kvwq06r4w2yxcq90ypk2kqym3bnv0jm938";
-+    sha256 = "0i7irqs4100j0g19jh64p2plbwipl6p3ld6w4sscc7n8lwkxmj03";
-   };
- 
-   installPhase = ''
+The nixpkgs manual is already way too long and unfocused. I don’t want to add to that. 
+
+We should maybe document the GitHub permissions thing somewhere, but this isn’t the doc section to do it.
