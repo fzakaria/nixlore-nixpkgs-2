@@ -1,80 +1,93 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.qreactor: init at 2018-09-29
-Date: Sun, 12 Jul 2020 09:17:43 +0000
-Message-ID: <92990.patch.6c3c15b4e85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] inkcut: init at 2.1.1
+Date: Sun, 12 Jul 2020 09:17:44 +0000
+Message-ID: <92990.patch.38b39526be5c@nixpkgs.nixlore.dev>
 In-Reply-To: <92990@nixpkgs.nixlore.dev>
 References: <92990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990/commits/6c3c15b4e85c47031667c15c6dc9cd65ae86b752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990/commits/38b39526be5cff56eb75730a5dad0ad72a653e4f
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qreactor/default.nix       | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/qreactor/default.nix
+ pkgs/applications/misc/inkcut/default.nix | 54 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/misc/inkcut/default.nix
 
-diff --git a/pkgs/development/python-modules/qreactor/default.nix b/pkgs/development/python-modules/qreactor/default.nix
+diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
 new file mode 100644
-index 000000000000..dc2031c70287
+index 000000000000..6be6e842bde7
 --- /dev/null
-+++ b/pkgs/development/python-modules/qreactor/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, twisted
-+, qtpy
-+, pyqt5
-+}:
++++ b/pkgs/applications/misc/inkcut/default.nix
+@@ -0,0 +1,54 @@
++{ lib, python3Packages, fetchFromGitHub, wrapQtAppsHook }:
 +
-+buildPythonPackage rec {
-+  pname = "qreactor-unstable";
-+  version = "2018-09-29";
++with python3Packages;
++
++buildPythonApplication rec {
++  pname = "inkcut";
++  version = "2.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "frmdstryr";
-+    repo = "qt-reactor";
-+    rev = "364b3f561fb0d4d3938404d869baa4db7a982bf0";
-+    sha256 = "1nb5iwg0nfz86shw28a2kj5pyhd4jvvxhf73fhnfbl8scgnvjv9h";
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1c0mfdfy9iq4l683f3aa7cm7x2w9px83dyigc7655wvaq3bxi2rp";
 +  };
 +
-+  disabled = pythonOlder "3.0";
++  nativeBuildInputs = [ wrapQtAppsHook ];
 +
 +  propagatedBuildInputs = [
-+    twisted qtpy
-+  ];
-+
-+  checkInputs = [
++    enamlx
++    twisted
++    lxml
++    qreactor
++    jsonpickle
++    pyserial
++    pycups
++    qtconsole
 +    pyqt5
 +  ];
 +
++  # QtApplication.instance() does not work during tests?
++  doCheck = false;
++
 +  pythonImportsCheck = [
-+    "qreactor"
++    "inkcut"
++    "inkcut.cli"
++    "inkcut.console"
++    "inkcut.core"
++    "inkcut.device"
++    "inkcut.job"
++    "inkcut.joystick"
++    "inkcut.monitor"
++    "inkcut.preview"
 +  ];
 +
++  dontWrapQtApps = true;
++  makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
++
 +  meta = with lib; {
-+    homepage = "https://github.com/frmdstryr/qt-reactor";
-+    description = "Twisted and PyQt5/qtpy eventloop integration base";
-+    license = licenses.mit;
++    homepage = "https://www.codelv.com/projects/inkcut/";
++    description = "Control 2D plotters, cutters, engravers, and CNC machines";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ raboof ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52b9f4357020..0abe8e34fc3d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5859,6 +5859,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f05bf4c55a9f..da8e1452e5d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20787,6 +20787,8 @@ in
+   # Impressive, formerly known as "KeyJNote".
+   impressive = callPackage ../applications/office/impressive { };
  
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
-+  qreactor = callPackage ../development/python-modules/qreactor { };
++  inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
 +
-   quantities = callPackage ../development/python-modules/quantities { };
- 
-   qutip = callPackage ../development/python-modules/qutip { };
+   inkscape = callPackage ../applications/graphics/inkscape {
+     lcms = lcms2;
+   };
