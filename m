@@ -1,31 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] [cpan2nix] perlPackages.MIMELiteHTML: cleanup
-Date: Sun, 12 Jul 2020 06:12:22 +0000
-Message-ID: <92976.patch.b18fb5c09ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] [cpan2nix] perlPackages.ApacheAuthCookie: 3.28 -> 3.30
+Date: Sun, 12 Jul 2020 06:12:23 +0000
+Message-ID: <92976.patch.e94165ede909@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/b18fb5c09ab8e8f9069ea29075d10772236ade69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/e94165ede909d83ae841e8ac3b2f0e508de5f3d0
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 351a662b37e9..d30434b879ef 100644
+index d30434b879ef..7e5c136d93f5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11798,7 +11798,7 @@ let
-       sha256 = "db603ccbf6653bcd28cfa824d72e511ead019fc8afb9f1854ec872db2d3cd8da";
+@@ -408,10 +408,10 @@ let
+ 
+   ApacheAuthCookie = buildPerlPackage {
+     pname = "Apache-AuthCookie";
+-    version = "3.28";
++    version = "3.30";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MS/MSCHOUT/Apache-AuthCookie-3.28.tar.gz";
+-      sha256 = "bcd795a7f654a94ae0a6bd734ba4d8ba1085371fca486229dba49f1c2d62142b";
++      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Apache-AuthCookie-3.30.tar.gz;
++      sha256 = "1f71b94d3d55a950a4b32dae4e90f6e76c8157508a7e2aee50621b179aadb1fb";
      };
-     doCheck = false;
--    propagatedBuildInputs = [ HTMLParser LWP MIMELite URI ];
-+    propagatedBuildInputs = [ LWP MIMELite ];
-     meta = {
-       description = "Provide routine to transform a HTML page in a MIME-Lite mail";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     buildInputs = [ ApacheTest ];
+     propagatedBuildInputs = [ ClassLoad HTTPBody HashMultiValue WWWFormUrlEncoded ];
