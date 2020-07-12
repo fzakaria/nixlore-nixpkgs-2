@@ -1,41 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agave: 15 -> 16
-Date: Sun, 12 Jul 2020 22:48:01 +0000
-Message-ID: <93028.patch.ae38220281e1@nixpkgs.nixlore.dev>
-In-Reply-To: <93028@nixpkgs.nixlore.dev>
-References: <93028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update coc-metals vim plugin
+Date: Sun, 12 Jul 2020 22:50:28 +0000
+Message-ID: <92993.c657286952@nixpkgs.nixlore.dev>
+In-Reply-To: <92993@nixpkgs.nixlore.dev>
+References: <92993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93028/commits/ae38220281e1a968af1fd48206dd9358c7917168
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92993#issuecomment-657286952
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agarick/agave/releases/tag/v16
----
- pkgs/data/fonts/agave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Continuing the discussion from here: https://github.com/NixOS/nixpkgs/pull/91656#issuecomment-657286681
 
-diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
-index 1a359c9f6cc4..974034be358b 100644
---- a/pkgs/data/fonts/agave/default.nix
-+++ b/pkgs/data/fonts/agave/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "agave";
--  version = "15";
-+  version = "16";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/agarick/agave/releases/download/v${version}/Agave-Regular.ttf";
-@@ -13,7 +13,7 @@ in fetchurl {
-     install -D $downloadedFile $out/share/fonts/truetype/Agave-Regular.ttf
-   '';
- 
--  sha256 = "0xphr465qnwf1yhin3hml1nn9ypjk3n0i4bs38glx5b5swrhlmhk";
-+  sha256 = "108jvcijnx06v1jzhnb28ql9nvmwqd83309834wcd4aii6bgf9ka";
- 
-   meta = with lib; {
-     description = "truetype monospaced typeface designed for X environments";
+I did the following on this branch: https://github.com/colemickens/nixpkgs/commits/vim-coc-metal
+
+* manually remove coc-metal on the old owner (from both generated.nix and vim-plugin-names)
+* `./update.py --add scalameta/coc-metals`
+
+For reference:
+
+```
+> ./update.py --add scalameta/coc-metals
+598 plugins were checked
+updated generated.nix
+committing to nixpkgs "vimPlugins: update"
+prefetch scalameta/coc-metals
+unpacking...
+[0.2 MiB DL]
+path is '/nix/store/jcaikf5ys36ffbblwbslgm9iil557s7h-630450a7cd1e777ddf1392e672838de2e2965b7c.tar.gz'
+599 plugins were checked
+updated generated.nix
+prefetch scalameta/coc-metals
+unpacking...
+[0.2 MiB DL]
+path is '/nix/store/jcaikf5ys36ffbblwbslgm9iil557s7h-630450a7cd1e777ddf1392e672838de2e2965b7c.tar.gz'
+committing to nixpkgs "vimPlugins.coc-metals: init at 2020-07-09"
+```
