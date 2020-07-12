@@ -1,27 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbenv: init at 1.1.2
-Date: Sat, 11 Jul 2020 20:37:59 +0000
-Message-ID: <89433.rc453232652@nixpkgs.nixlore.dev>
-In-Reply-To: <89433.rc453193466@nixpkgs.nixlore.dev>
-References: <89433@nixpkgs.nixlore.dev> <89433.rc453193466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nextcloud: use php.ini for cron job as well
+Date: Sun, 12 Jul 2020 13:43:46 +0000
+Message-ID: <89392.c657223787@nixpkgs.nixlore.dev>
+In-Reply-To: <89392@nixpkgs.nixlore.dev>
+References: <89392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89433#discussion_r453232652
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89392#issuecomment-657223787
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/rbenv/default.nix b/pkgs/development/ruby-modules/rbenv/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    rev = "v1.1.2";
-> +    sha256 = "12i050vs35iiblxga43zrj7xwbaisv3mq55y9ikagkr8pj1vmq53";
-> +  };
-> +
-> +  buildPhase = ''
-> +  	${bash}/bin/bash src/configure
-> +  	make -C src
-> +  '';
-
-so by changing directory in `postPatch`; the typical `buildPhase` will work ?
+@lheckemann did you have time to take another look at this? :)
