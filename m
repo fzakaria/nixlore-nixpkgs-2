@@ -1,36 +1,40 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] [cpan2nix] perlPackages.HTMLMason: 1.58 -> 1.59
-Date: Sun, 12 Jul 2020 06:12:13 +0000
-Message-ID: <92976.patch.3160b0681dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] [cpan2nix] perlPackages.XMLLibXML: 2.0202 -> 2.0205
+Date: Sun, 12 Jul 2020 06:12:14 +0000
+Message-ID: <92976.patch.00c9b27bc74f@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/3160b0681dde5229fe697d5b54e3647146cbf59e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/00c9b27bc74f72fa790f5ba9ab044aa3e6c790cb
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 430beb482ac9..8735124cbbf0 100644
+index 8735124cbbf0..25f48bedfc8d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8672,10 +8672,10 @@ let
+@@ -21294,13 +21294,13 @@ let
  
-   HTMLMason = buildPerlPackage {
-     pname = "HTML-Mason";
--    version = "1.58";
-+    version = "1.59";
+   XMLLibXML = buildPerlPackage {
+     pname = "XML-LibXML";
+-    version = "2.0202";
++    version = "2.0205";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DR/DROLSKY/HTML-Mason-1.58.tar.gz";
--      sha256 = "81dc9b199f0f3b3473c97ba0ebee4b9535cd633d4e9c1ca3818615dc03dff948";
-+      url = mirror://cpan/authors/id/D/DR/DROLSKY/HTML-Mason-1.59.tar.gz;
-+      sha256 = "95bed2a6c488370046aa314be4b592bd65a6522f8845da8b36a6aff9a8b439d0";
+-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/XML-LibXML-2.0202.tar.gz";
+-      sha256 = "1bp2d5jpfmp35f2giwqx60q2rmzq469szkxzfcqkd742x72h4ayc";
++      url = mirror://cpan/authors/id/S/SH/SHLOMIF/XML-LibXML-2.0205.tar.gz;
++      sha256 = "0y12bcpnxzn8vs9zglaaxkw0kgrgmljxrxdf1cnijgxi2hkh099s";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ CGI CacheCache ClassContainer ExceptionClass LogAny ];
+     SKIP_SAX_INSTALL = 1;
+-    buildInputs = [ AlienLibxml2 ];
++    buildInputs = [ AlienBuild AlienLibxml2 ];
+     propagatedBuildInputs = [ XMLSAX ];
+   };
+ 
