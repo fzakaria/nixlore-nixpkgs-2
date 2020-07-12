@@ -1,27 +1,35 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: undefine functions that don't work on Nix
-Date: Sun, 12 Jul 2020 16:48:22 +0000
-Message-ID: <92950.rc453338685@nixpkgs.nixlore.dev>
-In-Reply-To: <92950.rc453221518@nixpkgs.nixlore.dev>
-References: <92950@nixpkgs.nixlore.dev> <92950.rc453221518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: 6.0 -> 6.2
+Date: Sun, 12 Jul 2020 16:54:28 +0000
+Message-ID: <93014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92950#discussion_r453338685
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93014
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-> @@ -35,6 +35,13 @@ stdenv.mkDerivation rec {
->           -e 's/\# \(DISABLE_AUTO_UPDATE="true"\)/\1/' \
->     $template
->  
-> +  chmod -R +w lib
-> +
-> +  # Remove functions that don't work on Nix
-> +  sed -i -e "/uninstall_oh_my_zsh()/,/}/ d" \
+New release.
 
-This is probably the best way to go about it, since patching the sources is inherently fragile.  You should be able to add those two lines just after `cat >> $template <<- EOF`.
+Smoke-tested on a non-jack system -- seems OK, but could probably use testing on jack as well :)
 
-I didn't know `unfunction` even existed, that's a cool name :slightly_smiling_face:
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93014
+base-commit: bab982e5ec42ad2900d6981148dc780bc0525109
