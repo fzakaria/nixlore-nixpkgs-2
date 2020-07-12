@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: Add rclone options
-Date: Sat, 11 Jul 2020 21:57:48 +0000
-Message-ID: <91424.merged.1594504668@nixpkgs.nixlore.dev>
-In-Reply-To: <91424@nixpkgs.nixlore.dev>
-References: <91424@nixpkgs.nixlore.dev>
+Subject: Re: vim plugins can't be updated (github 429)
+Date: Sun, 12 Jul 2020 11:04:04 +0000
+Message-ID: <91339.c657206742@nixpkgs.nixlore.dev>
+In-Reply-To: <91339@nixpkgs.nixlore.dev>
+References: <91339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91424
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91339#issuecomment-657206742
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c0708f0bb9f054cce768272659be1e930620134.
+As commented in #91656 , this doesn't seem to work. Can anyone else confirm whether this works for you or not? Otherwise, we would need to re-open this issue.
