@@ -1,17 +1,21 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Sun, 12 Jul 2020 12:07:26 +0000
-Message-ID: <92936.c657213094@nixpkgs.nixlore.dev>
-In-Reply-To: <92936@nixpkgs.nixlore.dev>
-References: <92936@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2020 12:10:38 +0000
+Message-ID: <92936.rc453308660@nixpkgs.nixlore.dev>
+In-Reply-To: <92936.patch.e4029c34fcf2@nixpkgs.nixlore.dev>
+References: <92936@nixpkgs.nixlore.dev> <92936.patch.e4029c34fcf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#issuecomment-657213094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#discussion_r453308660
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any context/docs on why `yubikey-agent` is fine to discover `pinentry` from `$PATH`, whereas `gpg-agent.conf` insists on absoulte paths?
+> diff --git a/pkgs/tools/security/yubikey-agent/yubikey-agent.service b/pkgs/tools/security/yubikey-agent/yubikey-agent.service
+> @@ -0,0 +1,35 @@
+> +[Unit]
 
-I did some digging in https://github.com/NixOS/nixpkgs/pull/90214#issuecomment-652487240, so would be nice to hear @FiloSottile's opinion on that as well :-)
+This could also just end up being a template in https://github.com/FiloSottile/yubikey-agent.git. Wanna file a PR?
+
+We might also want to add a `yubikey-agent.socket` file, to start the unit on demand when  `%t/yubikey-agent/yubikey-agent.sock` is accessed.
