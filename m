@@ -1,27 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 20.0.8 -> 20.1.3
-Date: Sun, 12 Jul 2020 16:34:15 +0000
-Message-ID: <92977.rc453337292@nixpkgs.nixlore.dev>
-In-Reply-To: <92977.patch.5b10687a10bd@nixpkgs.nixlore.dev>
-References: <92977@nixpkgs.nixlore.dev> <92977.patch.5b10687a10bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oven-media-engine: init at 0.10.4
+Date: Sun, 12 Jul 2020 16:34:52 +0000
+Message-ID: <93013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92977#discussion_r453337292
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93013
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -31,7 +31,7 @@ with stdenv.lib;
->  let
->    # Release calendar: https://www.mesa3d.org/release-calendar.html
->    # Release frequency: https://www.mesa3d.org/releasing.html#schedule
-> -  version = "20.0.8"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
-> +  version = "20.1.3"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
+###### Motivation for this change
 
-```suggestion
-  version = "20.1.3";
-```
+Application for ingesting RTMP and outputting other video feeds over e.g. WebRTC
 
-I thought this **might** make sense but I do now think it's actually a bad idea (since #92807 is already the first reported bug that is fixed with the next feature release and feature releases will most likely often include fixes that won't get backported, especially to an EOL release).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93013
+base-commit: e5ad886adf55e31e81aacf0ee0e98976b7b5e8f0
