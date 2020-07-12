@@ -1,17 +1,23 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki: 1.1.3 -> 1.2.1
-Date: Sun, 12 Jul 2020 19:37:00 +0000
-Message-ID: <92897.r446904331@nixpkgs.nixlore.dev>
-In-Reply-To: <92897@nixpkgs.nixlore.dev>
-References: <92897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: use udev rules from $lib if present, otherwise $out
+Date: Sun, 12 Jul 2020 19:37:16 +0000
+Message-ID: <93006.rc453354902@nixpkgs.nixlore.dev>
+In-Reply-To: <93006.patch.8b9072ff9f0d@nixpkgs.nixlore.dev>
+References: <93006@nixpkgs.nixlore.dev> <93006.patch.8b9072ff9f0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92897#pullrequestreview-446904331
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93006#discussion_r453354902
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/kde-frameworks/bluez-qt.nix b/pkgs/development/libraries/kde-frameworks/bluez-qt.nix
+> @@ -14,6 +14,6 @@ mkDerivation {
+>    propagatedBuildInputs = [ qtbase ];
+>    preConfigure = ''
+>      substituteInPlace CMakeLists.txt \
+> -      --replace /lib/udev/rules.d "$bin/lib/udev/rules.d"
+> +      --replace /lib/udev/rules.d "$out/lib/udev/rules.d"
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Because `$bin` is present and the default output, this prevents the rules from being installed. Is that what we want?
