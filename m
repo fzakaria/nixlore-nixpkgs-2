@@ -1,15 +1,16 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 1.4.1 -> 1.5.0
-Date: Sun, 12 Jul 2020 18:57:17 +0000
-Message-ID: <92723.c657261377@nixpkgs.nixlore.dev>
-In-Reply-To: <92723@nixpkgs.nixlore.dev>
-References: <92723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: refactor to allow use of cuda, and prepare for python integration
+Date: Sun, 12 Jul 2020 18:58:06 +0000
+Message-ID: <92997.c657261463@nixpkgs.nixlore.dev>
+In-Reply-To: <92997@nixpkgs.nixlore.dev>
+References: <92997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92723#issuecomment-657261377
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92997#issuecomment-657261463
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 92723"` and works just fine.
+Cuda versions are currently subject to this bug: https://github.com/IntelRealSense/librealsense/issues/6573#issuecomment-643725732
+I don't plan to apply the patch as another PR is proposing an update to 2.36
