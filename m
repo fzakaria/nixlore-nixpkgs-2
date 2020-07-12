@@ -1,31 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [cpan2nix] perlPackages.PerlCritic: cleanup
-Date: Sun, 12 Jul 2020 06:12:29 +0000
-Message-ID: <92976.patch.8e4bb3dd0987@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] [cpan2nix] perlPackages.CPANUploader: 0.103013 -> 0.103014
+Date: Sun, 12 Jul 2020 06:12:30 +0000
+Message-ID: <92976.patch.5cbc0a31c81a@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/8e4bb3dd0987e9ece16a9ee577bd883ce3d665fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/5cbc0a31c81a9b13ff1e3c6e9d69ec7a72c7fbe1
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0504062a4d23..a29772743562 100644
+index a29772743562..ffc61ba5576d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15024,7 +15024,7 @@ let
-       sha256 = "2ad194f91ef24df4698369c2562d4164e9bf74f2d5565c681841abf79789ed82";
+@@ -3542,10 +3542,10 @@ let
+ 
+   CPANUploader = buildPerlPackage {
+     pname = "CPAN-Uploader";
+-    version = "0.103013";
++    version = "0.103014";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/CPAN-Uploader-0.103013.tar.gz";
+-      sha256 = "07k8ia8gvj9mrz7a2lckgd3vxjsahfr43lgrb85474dkhz94f5pq";
++      url = mirror://cpan/authors/id/R/RJ/RJBS/CPAN-Uploader-0.103014.tar.gz;
++      sha256 = "1pi15yj06yyzx6xzhhclfhnbssrrpj27ncya2bh21mxnjmy52kqy";
      };
-     buildInputs = [ TestDeep ];
--    propagatedBuildInputs = [ BKeywords ConfigTiny FileWhich ModulePluggable PPIxQuoteLike PPIxRegexp PPIxUtilities PerlTidy PodSpell StringFormat ];
-+    propagatedBuildInputs = [ BKeywords ConfigTiny FileWhich ListMoreUtils ModulePluggable PPIxQuoteLike PPIxRegexp PPIxUtilities PerlTidy PodSpell StringFormat ];
+     propagatedBuildInputs = [ FileHomeDir GetoptLongDescriptive LWPProtocolHttps TermReadKey ];
      meta = {
-       homepage = "http://perlcritic.com";
-       description = "Critique Perl source code for best-practices";
