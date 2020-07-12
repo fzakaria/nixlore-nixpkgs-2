@@ -1,29 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Sun, 12 Jul 2020 07:41:22 +0000
-Message-ID: <92106.rc453281497@nixpkgs.nixlore.dev>
-In-Reply-To: <92106.rc449915484@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev> <92106.rc449915484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: add "fetchConfigured" for fetching only things required for the build
+Date: Sun, 12 Jul 2020 10:20:04 +0000
+Message-ID: <92302.r446865199@nixpkgs.nixlore.dev>
+In-Reply-To: <92302@nixpkgs.nixlore.dev>
+References: <92302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r453281497
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92302#pullrequestreview-446865199
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -100,51 +101,113 @@ in
-> [...]
-> +          Useful to merge a file which is better kept out of the Nix store
-> +          because it contains sensible data like <literal>rpc-password</literal>.
-> +        '';
-> +        default = "/dev/null";
-> +        example = "/var/lib/secrets/transmission/settings.json";
-> +      };
-> +
-> +      enableSandbox = mkOption {
+Approved.
 
-I agree with @aanderse here. Sandboxing is not a boolean, but something very fuzzy.
+Sounds very good to me, also agree that the `fetch` should be removed once all the derivations are switched to use `build --nobuild` instead.
 
-Most of the options make sense in general. Those where an opt-out make sense with `mkDefault`, so opting-out becomes easier.
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
