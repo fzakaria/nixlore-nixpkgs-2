@@ -1,15 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin-skypeweb: 1.5 -> 1.6
-Date: Sun, 12 Jul 2020 21:20:34 +0000
-Message-ID: <91830.c657276883@nixpkgs.nixlore.dev>
-In-Reply-To: <91830@nixpkgs.nixlore.dev>
-References: <91830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimplugins: update.py supports GitHub Access tokens; add completion-nvim, completion-treesitter
+Date: Sun, 12 Jul 2020 22:04:43 +0000
+Message-ID: <91656.c657282120@nixpkgs.nixlore.dev>
+In-Reply-To: <91656@nixpkgs.nixlore.dev>
+References: <91656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91830#issuecomment-657276883
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91656#issuecomment-657282120
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 91830" ` and it builds. I am unsure how to actually test that it works unless I build from your branch in a vm or on my system.
+Unless I made some other coding error, "No route to host" is a very different error condition than an HTTP 429.
