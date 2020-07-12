@@ -1,15 +1,39 @@
-From: "Algram" <Algram@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrazer daemon stopped working
-Date: Sun, 12 Jul 2020 07:26:27 +0000
-Message-ID: <92959.c657185924@nixpkgs.nixlore.dev>
-In-Reply-To: <92959@nixpkgs.nixlore.dev>
-References: <92959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amd-blis: init at 2.2
+Date: Sun, 12 Jul 2020 07:26:39 +0000
+Message-ID: <92981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-657185924
-X-GitHub-Login: Algram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92981
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very weird, it would help tremendously for debugging if I could see the logs of the service and find out why it fails to start. Do you have a suggestion how I might be able to do that if the status command does not work?
+###### Motivation for this change
+
+Add the AMD fork of BLIS. This provides a BLAS-compatible library that is optimized for AMD CPUs. A counterpart to MKL, but open source :).
+
+Tested by recompiling `numpy` with AMD BLIS through the new BLAS overlay mechanism.
+
+After this PR, I'll also do a PR for AMD's libflame, so that we have a full AMD BLAS/LAPACK as an alternative.
+
+**Changed to Draft until I figure out why ofborg VMs execute an illegal instruction.**
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/92981
+base-commit: 9efcb767dac243702aca7be58bae3f0e49b8700e
