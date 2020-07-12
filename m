@@ -1,39 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] [cpan2nix] perlPackages.FileLibMagic: 1.16 -> 1.22
-Date: Sun, 12 Jul 2020 06:11:21 +0000
-Message-ID: <92976.patch.3c04fe0d26a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] [cpan2nix] perlPackages.Gtk3: 0.036 -> 0.037
+Date: Sun, 12 Jul 2020 06:11:22 +0000
+Message-ID: <92976.patch.c7c875a31f67@nixpkgs.nixlore.dev>
 In-Reply-To: <92976@nixpkgs.nixlore.dev>
 References: <92976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/3c04fe0d26a035335b24c547a30533edd3419894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92976/commits/c7c875a31f673804655ff406be2ee04336717e11
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7311c3c16492..f0cc84e6f42e 100644
+index f0cc84e6f42e..c022db0585a7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7280,12 +7280,12 @@ let
+@@ -8348,10 +8348,10 @@ let
  
-   FileLibMagic = buildPerlPackage {
-     pname = "File-LibMagic";
--    version = "1.16";
-+    version = "1.22";
+   Gtk3 = buildPerlPackage {
+     pname = "Gtk3";
+-    version = "0.036";
++    version = "0.037";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DR/DROLSKY/File-LibMagic-1.16.tar.gz";
--      sha256 = "c8a695fac1454f52e18e2e1b624c0647cf117326014023dda69fa3e1a5f33d60";
-+      url = mirror://cpan/authors/id/D/DR/DROLSKY/File-LibMagic-1.22.tar.gz;
-+      sha256 = "93639bd076849e93a020fea1507f0a2b3467b8792eb5c306f2aacbbfb4d080d6";
+-      url = "mirror://cpan/authors/id/X/XA/XAOC/Gtk3-0.036.tar.gz";
+-      sha256 = "1rxzhahrncv58z0n93bzlagxd8swqxiafq4qn4zv9i9jbfql8mwq";
++      url = mirror://cpan/authors/id/X/XA/XAOC/Gtk3-0.037.tar.gz;
++      sha256 = "0l9zis8l9jall1m48mgd5g4f85lsz4hcp22spal8r9wlf9af2nmz";
      };
--    buildInputs = [ pkgs.file TestFatal ];
-+    buildInputs = [ pkgs.file ConfigAutoConf TestFatal ];
-     makeMakerFlags = "--lib=${pkgs.file}/lib";
-     preCheck = ''
-       substituteInPlace t/oo-api.t \
+     propagatedBuildInputs = [ pkgs.gtk3 CairoGObject GlibObjectIntrospection ];
+     meta = {
