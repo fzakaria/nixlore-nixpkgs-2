@@ -1,40 +1,19 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 20.0.8 -> 20.1.3
-Date: Sun, 12 Jul 2020 02:18:27 +0000
-Message-ID: <92971.patch.de95ccf7903b@nixpkgs.nixlore.dev>
-In-Reply-To: <92971@nixpkgs.nixlore.dev>
-References: <92971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03]: haskellPackages.lambdabot: Drop broken overrides
+Date: Sun, 12 Jul 2020 02:21:39 +0000
+Message-ID: <92963.c657163915@nixpkgs.nixlore.dev>
+In-Reply-To: <92963@nixpkgs.nixlore.dev>
+References: <92963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92971/commits/de95ccf7903b0abec2ef9eec059381a9d5593475
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92963#issuecomment-657163915
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@srhb Thanks for trying to fix this up.
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 7ae59c119a0e..3991e85a81f8 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -31,7 +31,7 @@ with stdenv.lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "20.0.8"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
-+  version = "20.1.3"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
-   branch  = versions.major version;
- in
- 
-@@ -46,7 +46,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "6cf0c010df89680f9b2bc6432ff01400031795e39bceda7535fa00af06740b6c";
-+    sha256 = "1w9b6sl82a3birmpgzn1xx6biggpvynr4hmyzxvj30pfdgabhwlq";
-   };
- 
-   prePatch = "patchShebangs .";
+Just to be clear, in this PR you're not trying to get `haskellPackages.lambdabot` compiling, you're just trying to get rid of the use of the non-existing `hslogger_1_3_0_0` attribute?
+
+In that case, I think this PR looks good, and [`nix-env --query --available --out-path --file ./. --show-trace`](https://functor.tokyo/blog/2020-06-02-evaluating-nixpkgs) is now able to be run successfully.
