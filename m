@@ -1,21 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneshot: init at 1.0.1
-Date: Mon, 13 Jul 2020 11:29:45 +0000
-Message-ID: <92792.c657504596@nixpkgs.nixlore.dev>
-In-Reply-To: <92792@nixpkgs.nixlore.dev>
-References: <92792@nixpkgs.nixlore.dev>
+Subject: Re: Mono 6.10 (existing mono is 6.0, outdated)
+Date: Mon, 13 Jul 2020 11:40:43 +0000
+Message-ID: <92984.c657510042@nixpkgs.nixlore.dev>
+In-Reply-To: <92984@nixpkgs.nixlore.dev>
+References: <92984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92792#issuecomment-657504596
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92984#issuecomment-657510042
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I noticed that there is an update to 1.1.0 already available and updated accordingly. I hope that's okay.
-
-That's fine! Could you squash all commits into one and use the following commit message?
-
-```
-oneshot: init at 1.1.0
-```
+I am new as well ;) just couple of months active within nix community... not even finished reading Nix Pills, but I guess I learn more by doing stuff ;)
