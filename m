@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mage: 1.9.0 -> 1.10.0
-Date: Mon, 13 Jul 2020 13:56:40 +0000
-Message-ID: <92939.merged.1594648600@nixpkgs.nixlore.dev>
-In-Reply-To: <92939@nixpkgs.nixlore.dev>
-References: <92939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse-cli: init at 0.3.6
+Date: Mon, 13 Jul 2020 13:58:29 +0000
+Message-ID: <93023.rc453669841@nixpkgs.nixlore.dev>
+In-Reply-To: <93023.patch.947b742a8b4f@nixpkgs.nixlore.dev>
+References: <93023@nixpkgs.nixlore.dev> <93023.patch.947b742a8b4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92939
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93023#discussion_r453669841
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9730290b7771101043c259b785173086e719916a.
+> diff --git a/pkgs/development/tools/database/clickhouse-cli/default.nix b/pkgs/development/tools/database/clickhouse-cli/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    click
+> +    prompt_toolkit
+> +    pygments
+> +    requests
+> +    sqlparse
+> +  ];
+> +
+> +
+
+No need for this extra newline
