@@ -1,32 +1,22 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono5: 5.20.1.27 -> 5.20.1.34
-Date: Mon, 13 Jul 2020 08:16:10 +0000
-Message-ID: <93043.patch.1c1ee711c187@nixpkgs.nixlore.dev>
-In-Reply-To: <93043@nixpkgs.nixlore.dev>
-References: <93043@nixpkgs.nixlore.dev>
+Subject: Re: Mono 6.10 (existing mono is 6.0, outdated)
+Date: Mon, 13 Jul 2020 08:19:45 +0000
+Message-ID: <92984.c657401391@nixpkgs.nixlore.dev>
+In-Reply-To: <92984@nixpkgs.nixlore.dev>
+References: <92984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93043/commits/1c1ee711c187e56812e6ce891bd1101491751daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92984#issuecomment-657401391
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mono/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I updated the packages for mono5 and mono6 here: https://github.com/NixOS/nixpkgs/pull/93043
+You could test with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 93043"` or from my branch: https://github.com/dasj19/nixpkgs/tree/mono6-update
 
-diff --git a/pkgs/development/compilers/mono/5.nix b/pkgs/development/compilers/mono/5.nix
-index 0ecb362acb4d..c49379c670e0 100644
---- a/pkgs/development/compilers/mono/5.nix
-+++ b/pkgs/development/compilers/mono/5.nix
-@@ -2,7 +2,7 @@
- 
- callPackage ./generic.nix ({
-   inherit Foundation libobjc;
--  version = "5.20.1.27";
--  sha256 = "15rpwxw642ad1na93k5nj7d2lb24f21kncr924gxr00178a9x0jy";
-+  version = "5.20.1.34";
-+  sha256 = "12vw5dkhmp1vk9l658pil8jiqirkpdsc5z8dm5mpj595yr6d94fd";
-   enableParallelBuilding = true;
- })
+```
+git clone git@github.com:dasj19/nixpkgs.git
+git checkout mono6-update
+nixos-rebuild switch -I nixpkgs=/path/to/clonedd/dasj19/repo
+```
