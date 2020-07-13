@@ -1,31 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-mono: 2.000 -> 2.001
-Date: Mon, 13 Jul 2020 12:07:45 +0000
-Message-ID: <93059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-mono: 2.000 -> 2.001
+Date: Mon, 13 Jul 2020 12:07:46 +0000
+Message-ID: <93059.patch.15a7e9c9bc56@nixpkgs.nixlore.dev>
+In-Reply-To: <93059@nixpkgs.nixlore.dev>
+References: <93059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93059/commits/15a7e9c9bc56f46633fd218f89c05486a25cf4bc
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93059
-base-commit: b1de834f5c60fa81e0b62346d9b1c80c488c01f9
+ pkgs/data/fonts/jetbrains-mono/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/jetbrains-mono/default.nix b/pkgs/data/fonts/jetbrains-mono/default.nix
+index 4f4f80dbeba1..f81c0ed90f93 100644
+--- a/pkgs/data/fonts/jetbrains-mono/default.nix
++++ b/pkgs/data/fonts/jetbrains-mono/default.nix
+@@ -1,14 +1,14 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "2.000";
++  version = "2.001";
+ in
+ fetchzip {
+   name = "JetBrainsMono-${version}";
+ 
+   url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v${version}/JetBrains.Mono.${version}.zip";
+ 
+-  sha256 = "1kmb0fckiwaphqxw08xd5fbfjrwnwxz48bidj16ixw8lgcr29b8g";
++  sha256 = "06rh8dssq6qzgb9rri3an2ka24j47c0i8yhgq81yyg471spc39h1";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts
