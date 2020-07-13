@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-sdk: 20.1.1 -> 20.2.0
-Date: Mon, 13 Jul 2020 10:59:41 +0000
-Message-ID: <93054.patch.d62c129e0db7@nixpkgs.nixlore.dev>
-In-Reply-To: <93054@nixpkgs.nixlore.dev>
-References: <93054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneshot: init at 1.0.1
+Date: Mon, 13 Jul 2020 11:04:04 +0000
+Message-ID: <92792.rc453570960@nixpkgs.nixlore.dev>
+In-Reply-To: <92792.rc453174696@nixpkgs.nixlore.dev>
+References: <92792@nixpkgs.nixlore.dev> <92792.rc453174696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93054/commits/d62c129e0db7b696d513b1fbedc48662bd9c0725
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92792#discussion_r453570960
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  meta = with lib; {
+> +    description = "A first-come-first-serve single-fire HTTP server";
+> +    homepage = https://github.com/raphaelreyna/oneshot;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ edibopp ];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-index a49320fef498..077c2d9c88a5 100644
---- a/pkgs/development/libraries/intel-media-sdk/default.nix
-+++ b/pkgs/development/libraries/intel-media-sdk/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-sdk";
--  version = "20.1.1";
-+  version = "20.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Intel-Media-SDK/MediaSDK/archive/intel-mediasdk-${version}.tar.gz";
--    sha256 = "1p13b4abslq31pbgqf0bzs2ixns85yfdsm94326h2vcg0q7hqc24";
-+    sha256 = "1b138xpa73y78gxwappxkm58c9j2vqq8zy173z7n4pdwiwsx1kxc";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+No, I am pretty sure it works on MacOS, as Go apps don't really have much platform-dependent stuff in them. But I don't have any Apple device to test that assumption and thus cautiously left it out. Fine by me to include it despite that.
