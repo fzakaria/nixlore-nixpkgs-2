@@ -1,17 +1,22 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [20.03] Nautilus unable to open GVFS paths
-Date: Mon, 13 Jul 2020 16:23:11 +0000
-Message-ID: <89542.c657657700@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2020 16:39:51 +0000
+Message-ID: <89542.c657666126@nixpkgs.nixlore.dev>
 In-Reply-To: <89542@nixpkgs.nixlore.dev>
 References: <89542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89542#issuecomment-657657700
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89542#issuecomment-657666126
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussion moved here: https://github.com/NixOS/nixpkgs/pull/93056
-The gnome guys have a huge gnome-34 update waiting around the corner so that will make my pull request obsolete. (Because they are updating nautilus as well)
-This PR will take over: https://github.com/NixOS/nixpkgs/pull/85974
+I would not expect Nautilus update to fix this, see the [changes](https://ftp.gnome.org/pub/GNOME/sources/nautilus/3.34/nautilus-3.34.3.news) for that release:
+
+> Major changes in 3.34.3:
+> * Revert icon emblem fixes in order to prevent performance issues (António Fernandes)
+> * Fix crashes often happening when searching (Ondrej Holy)
+> * Fix crashes after conflict dialog response (Ondrej Holy)
+
+The reason it works is likely that gvfs module is added to `GIO_EXTRA_MODULES` by the shell but not by the wrapper. We need to add it to the wrapper.
