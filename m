@@ -1,59 +1,36 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: 150 -> 151
-Date: Mon, 13 Jul 2020 13:05:20 +0000
-Message-ID: <93064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: 150 -> 151
+Date: Mon, 13 Jul 2020 13:05:21 +0000
+Message-ID: <93064.patch.eb41ed2fad3b@nixpkgs.nixlore.dev>
+In-Reply-To: <93064@nixpkgs.nixlore.dev>
+References: <93064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93064/commits/eb41ed2fad3b55938ca6f1bb6cb54baccd454ed7
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump for diffoscope.
-
-Changelog:
-```
-[ Chris Lamb]
-
-* Improvements and bug fixes:
-
-  - Pass the absolute path when extracting members from SquashFS images as we
-    run the command with our working directory set to the temporary
-    directory. (Closes: #964365, reproducible-builds/diffoscope#189)
-  - Increase the minimum length of the output from strings(1) to 8 characters
-    to avoid unnecessary diff noise. (Re. reproducible-builds/diffoscope#148)
-
-* Logging improvements:
-
-  - Fix the compare_files message when the file does not have a literal name.
-  - Reduce potential log noise by truncating the has_some_content messages.
-
-* Codebase changes:
-
-  - Clarify use of a "null" diff in order to remember an exit code.
-  - Don't alias a variable when don't end up it; use "_" instead.
-  - Use a  "NullChanges" file to represent missing data in the Debian package
-    comparator.
-  - Update some miscellaneous terms.
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @dezgeg @ma27 @danielfullmer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93064
-base-commit: 016595d931bef6334a7dd7b70146378499b69c72
+ pkgs/tools/misc/diffoscope/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 784d7494b9b9..3c1a98a46d28 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -16,11 +16,11 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "150";
++  version = "151";
+ 
+   src = fetchurl {
+     url    = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "0hsjhcaka4nxbwyyk2gajblsp648km9492aq4100drsgnj5d36hg";
++    sha256 = "180sfk0jfajkn3w3d4bw8ai25wh1bj7ca05lpsxxj7k472w6fsg9";
+   };
+ 
+   outputs = [ "out" "man" ];
