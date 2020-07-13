@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-podcasts: 0.4.7 -> 0.4.8
-Date: Mon, 13 Jul 2020 08:42:12 +0000
-Message-ID: <93040.merged.1594629732@nixpkgs.nixlore.dev>
-In-Reply-To: <93040@nixpkgs.nixlore.dev>
-References: <93040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update coc-metals vim plugin
+Date: Mon, 13 Jul 2020 08:43:18 +0000
+Message-ID: <92993.c657413766@nixpkgs.nixlore.dev>
+In-Reply-To: <92993@nixpkgs.nixlore.dev>
+References: <92993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93040
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92993#issuecomment-657413766
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e858f9a47d413ea473139f43bd23ba2bd1d4639.
+Hey @colemickens , thanks a lot for following up on this! 
+
+I googled my problem and every answer out there seems to suggest it's a firewall issue on my side but I'm not really sure since I have my firewall completely disabled (`networking.firewall.enable = false;`).
+
+I made a screencast: https://asciinema.org/a/RCfANXgfT0Pif6lf1J6dOz76a (any hints very much appreciated).
