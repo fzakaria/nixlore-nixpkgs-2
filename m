@@ -1,108 +1,31 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Mon, 13 Jul 2020 17:15:35 +0000
-Message-ID: <92936.rc453804168@nixpkgs.nixlore.dev>
-In-Reply-To: <92936.rc453306828@nixpkgs.nixlore.dev>
-References: <92936@nixpkgs.nixlore.dev> <92936.rc453306828@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2020 17:27:42 +0000
+Message-ID: <92936.rc453811571@nixpkgs.nixlore.dev>
+In-Reply-To: <92936.rc453307036@nixpkgs.nixlore.dev>
+References: <92936@nixpkgs.nixlore.dev> <92936.rc453307036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#discussion_r453804168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#discussion_r453811571
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/tools/security/yubikey-agent/default.nix b/pkgs/tools/security/yubikey-agent/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    services.yubikey-agent.pinentryFlavor = mkDefault defaultPinentryFlavor;
 > +
-> +    environment.systemPackages = [ cfg.package ];
-> +    systemd.packages = [ cfg.package ];
+> +  patchPhase = lib.optionalString stdenv.isLinux ''
+> +    substituteInPlace main.go --replace 'notify-send' ${libnotify}/bin/notify-send
+> +  '';
 > +
-> +    # This overrides the systemd user unit shipped with the
-> +    # yubikey-agent package
-> +    systemd.user.services.yubikey-agent = mkIf (cfg.pinentryFlavor != null) {
+> +  postInstall = ''
+> +    wrapProgram $out/bin/yubikey-agent --suffix PATH : $(dirname ${pinentry}/${pinentryBinaryPath})
+> +  ''
 
-If works if you don't assign the whole `config` attrset at once:
+At least on Linux, `yubikey-agent` could set `PATH` in the `.service` file, so it should already find the right pinentry.
 
-```diff
-index d378666b4f1..4c07b9227d6 100644
---- a/nixos/modules/services/security/yubikey-agent.nix
-+++ b/nixos/modules/services/security/yubikey-agent.nix
-@@ -7,19 +7,6 @@ with lib;
- let
-   cfg = config.services.yubikey-agent;
- 
--  # Copied from the gnupg module
--  xserverCfg = config.services.xserver;
--  defaultPinentryFlavor =
--    if xserverCfg.desktopManager.lxqt.enable
--    || xserverCfg.desktopManager.plasma5.enable then
--      "qt"
--    else if xserverCfg.desktopManager.xfce.enable then
--      "gtk2"
--    else if xserverCfg.enable || config.programs.sway.enable then
--      "gnome3"
--    else
--      null;
--
- in
- {
-   ###### interface
-@@ -46,41 +33,26 @@ in
-           The package used for the yubikey-agent daemon.
-         '';
-       };
--
--      pinentryFlavor = mkOption {
--        type = types.nullOr (types.enum pkgs.pinentry.flavors);
--        example = "gnome3";
--        description = ''
--        Which pinentry interface to use. If not null, the path to the
--        pinentry binary will be provided to yubikey-agent by setting the PATH
--        appropriately in the systemd service and thus overrides the pinentry
--        option in the yubikey-agent package's default systemd unit.
--        If not set at all, it'll pick an appropriate flavor depending on the
--        system configuration (qt flavor for lxqt and plasma5, gtk2 for xfce
--        4.12, gnome3 on all other systems with X enabled, ncurses otherwise).
--      '';
--      };
--
-     };
-   };
- 
--  config = {
--    services.yubikey-agent.pinentryFlavor = mkDefault defaultPinentryFlavor;
- 
--    environment.systemPackages = [ cfg.package ];
--    systemd.packages = [ cfg.package ];
-+  config.environment = {
-+    extraInit = optionalString cfg.enable ''
-+      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
-+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
-+      fi
-+    '';
-+    systemPackages = [ cfg.package ];
-+  };
-+
-+  config.systemd = {
-+    packages = [ cfg.package ];
- 
-     # This overrides the systemd user unit shipped with the
-     # yubikey-agent package
--    systemd.user.services.yubikey-agent = mkIf (cfg.pinentryFlavor != null) {
--      path = [ pkgs.pinentry.${cfg.pinentryFlavor} ];
-+    user.services.yubikey-agent = mkIf (config.programs.gnupg.agent.pinentryFlavor != null) {
-+      path = [ pkgs.pinentry.${config.programs.gnupg.agent.pinentryFlavor} ];
-     };
--
--    environment.extraInit = optionalString cfg.enable
--      ''
--        if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
--          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
--        fi
--      '';
-   };
- }
-```
+From the screenshots, `yubikey-agent -setup` doesn't look like it uses pinentry to ask for the setup pin, and the README also only suggests starting it via systemd, so I don't really see a need to wrap it with a pinentry (which here would also be `pinentry-curses` btw and probably not what we want).
+
+Even when people use this on non-NixOS, they should have their configured `pinentry` in `$PATH`.
