@@ -1,31 +1,34 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "cfhammill" <cfhammill@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.RcppParallel: Patch shebang
-Date: Mon, 13 Jul 2020 18:23:20 +0000
-Message-ID: <93079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpackages.RcppParallel: Patch shebang
+Date: Mon, 13 Jul 2020 18:23:21 +0000
+Message-ID: <93079.patch.3c503aa733ce@nixpkgs.nixlore.dev>
+In-Reply-To: <93079@nixpkgs.nixlore.dev>
+References: <93079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93079/commits/3c503aa733ce79b0fc236c84193a525b759a2e6b
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build error currently on hydra
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes hydra build error
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93079
-base-commit: 7e8d9197878f9f407ff7a97a94f2200ca0f32d63
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index da42a5dd8200..7291d25cf34f 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -705,6 +705,10 @@ let
+       preConfigure = "patchShebangs configure";
+     });
+ 
++    RcppParallel = old.RcppParallel.overrideDerivation (attrs: {
++      preConfigure = "patchShebangs configure";
++    });
++
+     ggbio = old.ggbio.overrideDerivation (attrs: {
+       patches = [
+         (pkgs.fetchpatch {
