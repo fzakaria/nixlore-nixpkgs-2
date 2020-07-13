@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "brian-dawn" <brian-dawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.2.0 -> 0.3.0
-Date: Mon, 13 Jul 2020 12:08:59 +0000
-Message-ID: <93047.merged.1594642139@nixpkgs.nixlore.dev>
-In-Reply-To: <93047@nixpkgs.nixlore.dev>
-References: <93047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: refactor to allow use of cuda, and prepare for python integration
+Date: Mon, 13 Jul 2020 12:47:40 +0000
+Message-ID: <92997.r447217187@nixpkgs.nixlore.dev>
+In-Reply-To: <92997@nixpkgs.nixlore.dev>
+References: <92997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93047
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92997#pullrequestreview-447217187
+X-GitHub-Login: brian-dawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 016595d931bef6334a7dd7b70146378499b69c72.
+Approved.
+
+I don't have an easy way to test these changes but it looks good to me!
+
+Reviewed-by: brian-dawn <brian-dawn@users.noreply.github.com>
