@@ -1,22 +1,21 @@
-From: "operator-name" <operator-name@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: XD (i2p)
-Date: Mon, 13 Jul 2020 11:24:33 +0000
-Message-ID: <93055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneshot: init at 1.0.1
+Date: Mon, 13 Jul 2020 11:29:45 +0000
+Message-ID: <92792.c657504596@nixpkgs.nixlore.dev>
+In-Reply-To: <92792@nixpkgs.nixlore.dev>
+References: <92792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93055
-X-GitHub-Login: operator-name
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92792#issuecomment-657504596
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> I2P BitTorrent Client written in GO
+> Also I noticed that there is an update to 1.1.0 already available and updated accordingly. I hope that's okay.
 
-* homepage URL: https://xd-torrent.github.io/
-* source URL: https://github.com/majestrate/XD
-* license: mit
-* platforms: linux
+That's fine! Could you squash all commits into one and use the following commit message?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93055
+```
+oneshot: init at 1.1.0
+```
