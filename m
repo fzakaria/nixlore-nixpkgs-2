@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batinfo: limit build to Linux
-Date: Mon, 13 Jul 2020 15:53:58 +0000
-Message-ID: <93068.merged.1594655638@nixpkgs.nixlore.dev>
-In-Reply-To: <93068@nixpkgs.nixlore.dev>
-References: <93068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Mon, 13 Jul 2020 16:13:53 +0000
+Message-ID: <93073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93068
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad2fc0b16d59dce1f9f3fc2ff78fcf2b9019aa67.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/66856#discussion_r315065596
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93073
+base-commit: 36adeebde6cc1035f2f3a58a131376b2294f2f12
