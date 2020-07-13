@@ -1,37 +1,35 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "cfhammill" <cfhammill@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity-tools: Check for /bin/sh existence before symlink
-Date: Mon, 13 Jul 2020 21:24:05 +0000
-Message-ID: <93082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity-tools: Check for /bin/sh existence before symlink
+Date: Mon, 13 Jul 2020 21:24:06 +0000
+Message-ID: <93082.patch.8975b7b0e2f7@nixpkgs.nixlore.dev>
+In-Reply-To: <93082@nixpkgs.nixlore.dev>
+References: <93082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93082/commits/8975b7b0e2f7b02af03175ca4552f74c668b77ca
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the case where the user has `bashInteractive` in the container contents
-
-###### Motivation for this change
-
-Unable to build a singularity container that included `bashInteractive` for readline in my singularity container. 
-
-###### Things done
-
-Just checks for the existence of `/bin/sh` before symlinking the runtime shell, this fixes the case where that is in the `/bin` of one of the contents.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes the case where the user has bashInteractive in the
+container contents
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93082
-base-commit: bfb7ac3d83ab3a24954b48c2d556aa6c69f53bb7
+ pkgs/build-support/singularity-tools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+index 54749e416ea3..cf234abb55fe 100644
+--- a/pkgs/build-support/singularity-tools/default.nix
++++ b/pkgs/build-support/singularity-tools/default.nix
+@@ -86,7 +86,9 @@ rec {
+             done
+ 
+             # Create runScript and link shell
+-            ln -s ${runtimeShell} bin/sh
++            if [ ! -e bin/sh ]; then
++              ln -s ${runtimeShell} bin/sh
++            fi
+             mkdir -p .singularity.d
+             ln -s ${runScriptFile} .singularity.d/runscript
+ 
