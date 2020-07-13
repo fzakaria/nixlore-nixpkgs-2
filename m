@@ -1,27 +1,37 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrfutil: 5.2 -> 6.1, pc-ble-driver-py: 0.11.4 -> 0.14.2, py-ble-driver: init at 4.1.1
-Date: Mon, 13 Jul 2020 21:23:20 +0000
-Message-ID: <93063.rc453941367@nixpkgs.nixlore.dev>
-In-Reply-To: <93063.rc453877458@nixpkgs.nixlore.dev>
-References: <93063@nixpkgs.nixlore.dev> <93063.rc453877458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity-tools: Check for /bin/sh existence before symlink
+Date: Mon, 13 Jul 2020 21:24:05 +0000
+Message-ID: <93082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063#discussion_r453941367
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93082
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pc-ble-driver-py/default.nix b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
-> @@ -1,45 +1,24 @@
-> -{ stdenv, buildPythonPackage, fetchpatch, fetchFromGitHub,
-> -  python, cmake, git, swig, boost, udev,
-> -  setuptools, enum34, wrapt, future }:
-> +{ stdenv, fetchFromGitHub, cmake, git, swig, boost, udev, pc-ble-driver, python37Packages }:
->  
-> -buildPythonPackage rec {
-> +with python37Packages; buildPythonPackage rec {
+Fixes the case where the user has `bashInteractive` in the container contents
 
-For applications it's fine to hardcode a python version.  It's only the libraries where you might want to use them with a different python version.
+###### Motivation for this change
 
-Please squash the "Don't depend on a fixed Python version" commit into the "nrfutil: ..." commit.
+Unable to build a singularity container that included `bashInteractive` for readline in my singularity container. 
+
+###### Things done
+
+Just checks for the existence of `/bin/sh` before symlinking the runtime shell, this fixes the case where that is in the `/bin` of one of the contents.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93082
+base-commit: bfb7ac3d83ab3a24954b48c2d556aa6c69f53bb7
