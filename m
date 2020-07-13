@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkgnutella: 1.1.15 -> 1.2.0
-Date: Mon, 13 Jul 2020 08:24:08 +0000
-Message-ID: <93044.patch.33348926b1a7@nixpkgs.nixlore.dev>
-In-Reply-To: <93044@nixpkgs.nixlore.dev>
-References: <93044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: undefine functions that don't work on Nix
+Date: Mon, 13 Jul 2020 08:24:18 +0000
+Message-ID: <92950.c657403519@nixpkgs.nixlore.dev>
+In-Reply-To: <92950@nixpkgs.nixlore.dev>
+References: <92950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93044/commits/33348926b1a709d22251e4d46ede0046d87550c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92950#issuecomment-657403519
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/p2p/gtk-gnutella/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/p2p/gtk-gnutella/default.nix b/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
-index 08163bd8a9e2..710f7dedb997 100644
---- a/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
-+++ b/pkgs/tools/networking/p2p/gtk-gnutella/default.nix
-@@ -19,13 +19,13 @@ stdenv.mkDerivation rec {
-   pname = "gtk-gnutella";
-   # NOTE: Please remove hardeningDisable on the next release, see:
-   # https://sourceforge.net/p/gtk-gnutella/bugs/555/#5c19
--  version = "1.1.15";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gtk-gnutella";
-     repo = "gtk-gnutella";
-     rev = "v${version}";
--    sha256 = "1g7w6ywwp2g4qdgmfqkrl1rldk1b4rx50yb7h75hh15mh6nr159r";
-+    sha256 = "0j596dpajk68bkry0gmpqawsi61rphfciy4vji1dh890jyhkhdgy";
-   };
- 
-   nativeBuildInputs = [
+Instead of appending the commands to $template, this updated commit appends them to oh-my-zsh.sh, because:
+1. This way it would also affect users who didn't copy the template file to their home directory.
+2. Users who have copied it to their home directory previously won't need to update the file.
