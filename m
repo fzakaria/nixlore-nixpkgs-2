@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: undefine functions that don't work on Nix
-Date: Mon, 13 Jul 2020 15:37:38 +0000
-Message-ID: <92950.merged.1594654658@nixpkgs.nixlore.dev>
-In-Reply-To: <92950@nixpkgs.nixlore.dev>
-References: <92950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] lvm: cleanups
+Date: Mon, 13 Jul 2020 15:37:49 +0000
+Message-ID: <93024.rc453741075@nixpkgs.nixlore.dev>
+In-Reply-To: <93024.rc453382718@nixpkgs.nixlore.dev>
+References: <93024@nixpkgs.nixlore.dev> <93024.rc453382718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92950
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024#discussion_r453741075
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c9d74dde7ba16d7308d88098502e372579cbb1f.
+> diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+> @@ -1,17 +1,61 @@
+> [...]
+> +in {
+> +  options.services.lvm = {
+> +    dmeventd.enable = mkEnableOption "the LVM dmevent daemon";
+> +    boot.thin.enable = mkEnableOption "support for booting from ThinLVs";
+>    };
+>  
+> +  config = let
+> +    pkg = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
+
+Good idea, exposed as an internal option.
