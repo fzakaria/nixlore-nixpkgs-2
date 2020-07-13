@@ -1,53 +1,59 @@
-From: "Jonas Schievink" <jonas.schievink@ferrous-systems.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nrfutil: 5.2 -> 6.1
-Date: Mon, 13 Jul 2020 13:00:05 +0000
-Message-ID: <93063.patch.720a9358dd84@nixpkgs.nixlore.dev>
-In-Reply-To: <93063@nixpkgs.nixlore.dev>
-References: <93063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 150 -> 151
+Date: Mon, 13 Jul 2020 13:05:20 +0000
+Message-ID: <93064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063/commits/720a9358dd8442f135ede54be514c6c8a7488c9e
-X-GitHub-Login: jonas-schievink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93064
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/nrfutil/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Version bump for diffoscope.
 
-diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
-index 0a6155e649e5..eeb9100a4c8f 100644
---- a/pkgs/development/tools/misc/nrfutil/default.nix
-+++ b/pkgs/development/tools/misc/nrfutil/default.nix
-@@ -1,25 +1,22 @@
--{ stdenv, python2Packages, fetchFromGitHub }:
-+{ stdenv, python37Packages, fetchFromGitHub }:
- 
--with python2Packages; buildPythonApplication rec {
-+with python37Packages; buildPythonApplication rec {
-   pname = "nrfutil";
--  version = "5.2.0";
-+  version = "6.1";
- 
-   src = fetchFromGitHub {
-     owner = "NordicSemiconductor";
-     repo = "pc-nrfutil";
-     rev = "v${version}";
--    sha256 = "1hajjgz8r4fjbwqr22p5dvb6k83dpxf8k7mhx20gkbrrx9ivqh79";
-+    sha256 = "0g43lf5jmk0qxb7r4h68wr38fli6pjjk67w8l2cpdm9rd8jz4lpn";
-   };
- 
--  propagatedBuildInputs = [ pc-ble-driver-py six pyserial enum34 click ecdsa
-+  propagatedBuildInputs = [ pc-ble-driver-py six pyserial enum34  click ecdsa
-     protobuf tqdm piccata pyspinel intelhex pyyaml crcmod libusb1 ipaddress ];
- 
-   checkInputs = [ nose behave ];
- 
-   postPatch = ''
--    # remove version bound on pyyaml
--    sed -i /pyyaml/d requirements.txt
--
-     mkdir test-reports
-   '';
- 
+Changelog:
+```
+[ Chris Lamb]
+
+* Improvements and bug fixes:
+
+  - Pass the absolute path when extracting members from SquashFS images as we
+    run the command with our working directory set to the temporary
+    directory. (Closes: #964365, reproducible-builds/diffoscope#189)
+  - Increase the minimum length of the output from strings(1) to 8 characters
+    to avoid unnecessary diff noise. (Re. reproducible-builds/diffoscope#148)
+
+* Logging improvements:
+
+  - Fix the compare_files message when the file does not have a literal name.
+  - Reduce potential log noise by truncating the has_some_content messages.
+
+* Codebase changes:
+
+  - Clarify use of a "null" diff in order to remember an exit code.
+  - Don't alias a variable when don't end up it; use "_" instead.
+  - Use a  "NullChanges" file to represent missing data in the Debian package
+    comparator.
+  - Update some miscellaneous terms.
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @dezgeg @ma27 @danielfullmer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93064
+base-commit: 016595d931bef6334a7dd7b70146378499b69c72
