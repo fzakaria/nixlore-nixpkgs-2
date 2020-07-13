@@ -1,44 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-podcasts: 0.4.7 -> 0.4.8
-Date: Mon, 13 Jul 2020 05:23:47 +0000
-Message-ID: <93040.patch.df1b1becf87a@nixpkgs.nixlore.dev>
-In-Reply-To: <93040@nixpkgs.nixlore.dev>
-References: <93040@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_flatpak-builder:_1.0.10_=E2=86=92_1.0.11?=
+Date: Mon, 13 Jul 2020 05:40:15 +0000
+Message-ID: <93041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93040/commits/df1b1becf87af2d900169eea69d730af86206ab2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93041
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gnome-podcasts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
-index d5bec0c09e5f..c7df55118c7a 100644
---- a/pkgs/applications/audio/gnome-podcasts/default.nix
-+++ b/pkgs/applications/audio/gnome-podcasts/default.nix
-@@ -20,7 +20,7 @@
- }:
- 
- rustPlatform.buildRustPackage rec {
--  version = "0.4.7";
-+  version = "0.4.8";
-   pname = "gnome-podcasts";
- 
-   src = fetchFromGitLab {
-@@ -28,10 +28,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "World";
-     repo = "podcasts";
-     rev = version;
--    sha256 = "0vy5i77bv8c22ldhrnr4z6kx22zqnb1lg3s7y8673bqjgd7dppi0";
-+    sha256 = "0y2332zjq7vf1v38wzwz98fs19vpzy9kl7y0xbdzqr303l59hjb1";
-   };
- 
--  cargoSha256 = "1dlbdxsf9p2jzrsclm43k95y8m3zcd41qd9ajg1ii3fpnahi58kd";
-+  cargoSha256 = "1jbii9k4bkrivdk1ffr6556q1sgk9j4jbzwnn8vbxmksyl1x328q";
- 
-   nativeBuildInputs = [
-     meson
+https://github.com/flatpak/flatpak-builder/releases/tag/1.0.11
+
+Also try to fix: #73325
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93041
+base-commit: 377324ca6d05eaf76788ff95f17bcb6895bdcf10
