@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-blis: init at 2.2
-Date: Mon, 13 Jul 2020 10:33:11 +0000
-Message-ID: <92981.closed.1594636391@nixpkgs.nixlore.dev>
-In-Reply-To: <92981@nixpkgs.nixlore.dev>
-References: <92981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium: 0.43.1 -> 0.43.2
+Date: Mon, 13 Jul 2020 10:33:56 +0000
+Message-ID: <93050.c657479265@nixpkgs.nixlore.dev>
+In-Reply-To: <93050@nixpkgs.nixlore.dev>
+References: <93050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92981
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93050#issuecomment-657479265
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 93050"`. Builds and runs just fine.
