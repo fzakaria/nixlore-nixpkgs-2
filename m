@@ -1,34 +1,46 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerdfonts: disable Windows font variants (by default)
-Date: Mon, 13 Jul 2020 10:27:31 +0000
-Message-ID: <93051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerdfonts: disable Windows font variants
+Date: Mon, 13 Jul 2020 10:27:32 +0000
+Message-ID: <93051.patch.56ce016024f6@nixpkgs.nixlore.dev>
+In-Reply-To: <93051@nixpkgs.nixlore.dev>
+References: <93051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93051/commits/56ce016024f6c7a4f953aa8dfd4b4a3feda99371
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The only difference between these and the regular fonts is that the internal font name is limited to 31 characters. There's no reason to have these on *Nix systems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-     Before: 4113944904 (3.8G)
-     After: 2057293344 (1.9G)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The only difference between these and the regular fonts is that
+the internal font name is limited to 31 characters. They double
+the package closure size.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93051
-base-commit: f0cfc7eba9000149bba410cc5753070ee8d3b2f8
+ pkgs/data/fonts/nerdfonts/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
+index 35f43c14df48..bf98effb1508 100644
+--- a/pkgs/data/fonts/nerdfonts/default.nix
++++ b/pkgs/data/fonts/nerdfonts/default.nix
+@@ -5,6 +5,9 @@
+ # To select only certain fonts, put a list of strings to `fonts`: every key in
+ # ./shas.nix is an optional font
+ , fonts ? []
++# Whether to enable Windows font variants, their internal font name is limited
++# to 31 characters
++, enableWindowsFonts ? false
+ }:
+ 
+ let
+@@ -50,6 +53,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     find -name \*.otf -exec mkdir -p $out/share/fonts/opentype/NerdFonts \; -exec mv {} $out/share/fonts/opentype/NerdFonts \;
+     find -name \*.ttf -exec mkdir -p $out/share/fonts/truetype/NerdFonts \; -exec mv {} $out/share/fonts/truetype/NerdFonts \;
++    ${lib.optionalString (! enableWindowsFonts) ''
++      rm -rfv $out/share/fonts/opentype/NerdFonts/*Windows\ Compatible.*
++      rm -rfv $out/share/fonts/truetype/NerdFonts/*Windows\ Compatible.*
++    ''}
+   '';
+ 
+   meta = with stdenv.lib; {
