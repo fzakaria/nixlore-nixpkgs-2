@@ -1,46 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud: allow hosting with apache httpd webserver
-Date: Mon, 13 Jul 2020 15:26:18 +0000
-Message-ID: <93070@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: allow hosting with apache httpd webserver
+Date: Mon, 13 Jul 2020 15:36:31 +0000
+Message-ID: <93070.c657632426@nixpkgs.nixlore.dev>
+In-Reply-To: <93070@nixpkgs.nixlore.dev>
+References: <93070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93070
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93070#issuecomment-657632426
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The nextcloud service is heavely nginx-attached. It has code like:
+:-1:
 
-`chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps`
+Apart from the fact that I don't consider this a bug, I'm against this proposal for the following reasons:
 
-where it uses nginx group for the user which owns those folders.
+* Due to Nextcloud's installer and upgrade-instructions the module is already fairly complex and IMHO hard to understand for people without the necessary domain-knowledge only a few people have currently. Adding support for another webserver makes this even harder to maintain and to test.
 
-So this is a request to make nextcloud service webserver-independent.
+* Apart from a few exceptions, the majority of modules in NixOS configuring a webserver are using nginx for that (one reason is the out-of-the-box support for ACME). If you prefer to use `httpd`, you can declare `services.nextcloud.nginx.enable = false;` and configure the webserver on your own.
 
-**Notify maintainers**
-
-@schneefux @bachp @globin @fpletz @ma27
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.51-gnu, NixOS, 20.09.git.e5e50216072 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93070
+Please note that this is just my personal opinion. If I get overruled by the other maintainers, I'm fine with this as well :)
