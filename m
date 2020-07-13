@@ -1,18 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrazer daemon stopped working
-Date: Mon, 13 Jul 2020 16:20:23 +0000
-Message-ID: <92959.c657656301@nixpkgs.nixlore.dev>
-In-Reply-To: <92959@nixpkgs.nixlore.dev>
-References: <92959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mellowplayer: init at 3.6.4
+Date: Mon, 13 Jul 2020 16:23:56 +0000
+Message-ID: <92653.merged.1594657436@nixpkgs.nixlore.dev>
+In-Reply-To: <92653@nixpkgs.nixlore.dev>
+References: <92653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-657656301
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92653
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I haven't been able to pin down the cause entirely, but it seems to work fine in XMonad, even without `services.dbus.socketActivated`.
-XMonad is pretty barebones, and it doesn't enable too much implicitly, to my knowledge.
-
-If it is something that is activated by chance, I'm not sure what it might be, but am happy to add whatever if we can determine what the missing option is.
+Merged into master as 21104fcabdb61366db4f9ac9cef0880e813c5ee0.
