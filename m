@@ -1,25 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bee: init at 0.1.0
-Date: Mon, 13 Jul 2020 14:04:17 +0000
-Message-ID: <91825.rc453673983@nixpkgs.nixlore.dev>
-In-Reply-To: <91825.patch.497e07e9a326@nixpkgs.nixlore.dev>
-References: <91825@nixpkgs.nixlore.dev> <91825.patch.497e07e9a326@nixpkgs.nixlore.dev>
+Subject: Re: buildrustPackage doesn't have pkgconfig in path anymore and fails to build crates with native dependencies
+Date: Mon, 13 Jul 2020 14:11:15 +0000
+Message-ID: <91775.c657584563@nixpkgs.nixlore.dev>
+In-Reply-To: <91775@nixpkgs.nixlore.dev>
+References: <91775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91825#discussion_r453673983
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91775#issuecomment-657584563
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/bee/default.nix b/pkgs/applications/networking/bee/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  name = "bee-${version}";
-
-```suggestion
-  pname = "bee";
-```
-The `name` will be `${pname}-${version}` automatically.
+yep. works!
