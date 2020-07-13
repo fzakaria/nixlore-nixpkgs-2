@@ -1,35 +1,25 @@
-From: "cfhammill" <cfhammill@gmail.com>
+From: "jonas-schievink" <jonas-schievink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity-tools: Check for /bin/sh existence before symlink
-Date: Mon, 13 Jul 2020 21:24:06 +0000
-Message-ID: <93082.patch.8975b7b0e2f7@nixpkgs.nixlore.dev>
-In-Reply-To: <93082@nixpkgs.nixlore.dev>
-References: <93082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nrfutil: 5.2 -> 6.1, pc-ble-driver-py: 0.11.4 -> 0.14.2, py-ble-driver: init at 4.1.1
+Date: Mon, 13 Jul 2020 21:26:18 +0000
+Message-ID: <93063.rc453942944@nixpkgs.nixlore.dev>
+In-Reply-To: <93063.rc453877458@nixpkgs.nixlore.dev>
+References: <93063@nixpkgs.nixlore.dev> <93063.rc453877458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93082/commits/8975b7b0e2f7b02af03175ca4552f74c668b77ca
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063#discussion_r453942944
+X-GitHub-Login: jonas-schievink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the case where the user has bashInteractive in the
-container contents
----
- pkgs/build-support/singularity-tools/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pc-ble-driver-py/default.nix b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
+> @@ -1,45 +1,24 @@
+> -{ stdenv, buildPythonPackage, fetchpatch, fetchFromGitHub,
+> -  python, cmake, git, swig, boost, udev,
+> -  setuptools, enum34, wrapt, future }:
+> +{ stdenv, fetchFromGitHub, cmake, git, swig, boost, udev, pc-ble-driver, python37Packages }:
+>  
+> -buildPythonPackage rec {
+> +with python37Packages; buildPythonPackage rec {
 
-diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-index 54749e416ea3..cf234abb55fe 100644
---- a/pkgs/build-support/singularity-tools/default.nix
-+++ b/pkgs/build-support/singularity-tools/default.nix
-@@ -86,7 +86,9 @@ rec {
-             done
- 
-             # Create runScript and link shell
--            ln -s ${runtimeShell} bin/sh
-+            if [ ! -e bin/sh ]; then
-+              ln -s ${runtimeShell} bin/sh
-+            fi
-             mkdir -p .singularity.d
-             ln -s ${runScriptFile} .singularity.d/runscript
- 
+Ok, done! (I'm assuming you meant the pc-ble-driver-py commit)
