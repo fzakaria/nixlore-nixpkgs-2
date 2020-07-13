@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "CheariX" <CheariX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: mutt-1.13.3: 2 advisories [5.9]
-Date: Mon, 13 Jul 2020 06:10:54 +0000
-Message-ID: <92019.closed.1594620654@nixpkgs.nixlore.dev>
-In-Reply-To: <92019@nixpkgs.nixlore.dev>
-References: <92019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] joplin-desktop: 1.0.216 -> 1.0.233
+Date: Mon, 13 Jul 2020 08:23:55 +0000
+Message-ID: <91948.c657403334@nixpkgs.nixlore.dev>
+In-Reply-To: <91948@nixpkgs.nixlore.dev>
+References: <91948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92019
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91948#issuecomment-657403334
+X-GitHub-Login: CheariX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+1.0.227 has been released. I added a commit for this
