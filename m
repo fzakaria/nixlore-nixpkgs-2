@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnome3.gnome-shell: clean up
-Date: Mon, 13 Jul 2020 13:33:51 +0000
-Message-ID: <93045.rc453652555@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2020 13:37:10 +0000
+Message-ID: <93045.rc453654717@nixpkgs.nixlore.dev>
 In-Reply-To: <93045.rc453558354@nixpkgs.nixlore.dev>
 References: <93045@nixpkgs.nixlore.dev> <93045.rc453558354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93045#discussion_r453652555
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93045#discussion_r453654717
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -, gnome-autoar, asciidoc-full
 > +{ fetchurl
 
-I (and few other people) prefer that in packages that we maintain since it results in slightly cleaner diffs and makes `git blame` easier in the future.
+okay, I see... but it would be nice to have consensus over the way we write things, that's where a best practices guide would come along, and linters could be built on top of it...
