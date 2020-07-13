@@ -1,28 +1,24 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneshot: init at 1.0.1
-Date: Mon, 13 Jul 2020 11:09:16 +0000
-Message-ID: <92792.rc453573578@nixpkgs.nixlore.dev>
-In-Reply-To: <92792.rc453175262@nixpkgs.nixlore.dev>
-References: <92792@nixpkgs.nixlore.dev> <92792.rc453175262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki: 1.1.3 -> 1.2.1
+Date: Mon, 13 Jul 2020 11:11:27 +0000
+Message-ID: <92897.r447155111@nixpkgs.nixlore.dev>
+In-Reply-To: <92897@nixpkgs.nixlore.dev>
+References: <92897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92792#discussion_r453573578
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92897#pullrequestreview-447155111
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "oneshot";
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "raphaelreyna";
-> +    repo = "oneshot";
+Approved.
 
-Now we are in bikeshedding territory. ;)
-I usually don't do this, because the repository name and the package name are likely to change independently, if at all. So I think I'll keep this little redundancy, if you do not mind.
+LGTM
+
+Result of `nixpkgs-review pr 92897` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- chiaki
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
