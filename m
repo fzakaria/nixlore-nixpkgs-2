@@ -1,17 +1,26 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nrfutil: 5.2 -> 6.1, pc-ble-driver-py: 0.11.4 -> 0.14.2, py-ble-driver: init at 4.1.1
-Date: Mon, 13 Jul 2020 19:23:17 +0000
-Message-ID: <93063.r447533593@nixpkgs.nixlore.dev>
-In-Reply-To: <93063@nixpkgs.nixlore.dev>
-References: <93063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Mon, 13 Jul 2020 19:23:30 +0000
+Message-ID: <93073.rc453878253@nixpkgs.nixlore.dev>
+In-Reply-To: <93073.patch.a44b2cdd3a85@nixpkgs.nixlore.dev>
+References: <93073@nixpkgs.nixlore.dev> <93073.patch.a44b2cdd3a85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063#pullrequestreview-447533593
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r453878253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+> @@ -134,8 +134,7 @@ in {
+>        CacheDirectoryMode = "0750";
+>      };
+>  
+> -    environment.etc."tmpfiles.d/knot-resolver.conf".source =
+> -      "${package}/lib/tmpfiles.d/knot-resolver.conf";
+> +    systemd.tmpfiles.packages = package;
 
-Otherwise LGTM.
+```suggestion
+    systemd.tmpfiles.packages = [ package ];
+```
