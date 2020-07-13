@@ -1,65 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libfilezilla: enable on darwin
-Date: Mon, 13 Jul 2020 15:39:59 +0000
-Message-ID: <93071.patch.6a9ad6956a31@nixpkgs.nixlore.dev>
-In-Reply-To: <93071@nixpkgs.nixlore.dev>
-References: <93071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.16.1 -> 1.17.0
+Date: Mon, 13 Jul 2020 15:48:13 +0000
+Message-ID: <93072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93071/commits/6a9ad6956a311cc98b86c63f95e2e5e3748618ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93072
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 7 +++++--
- pkgs/top-level/all-packages.nix                     | 4 +++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index f6211a6b11e9..ed9de3aaa4cd 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -5,6 +5,8 @@
- , gnutls
- , nettle
- , pkgconfig
-+, libiconv
-+, ApplicationServices
- }:
- 
- stdenv.mkDerivation rec {
-@@ -18,7 +20,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
--  buildInputs = [ gettext gnutls nettle ];
-+  buildInputs = [ gettext gnutls nettle ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ApplicationServices ];
- 
-   enableParallelBuilding = true;
- 
-@@ -27,6 +30,6 @@ stdenv.mkDerivation rec {
-     description = "A modern C++ library, offering some basic functionality to build high-performing, platform-independent programs";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ pSub ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f007ffaba92..dc9b2909223c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13006,7 +13006,9 @@ in
- 
-   libfido2 = callPackage ../development/libraries/libfido2 { };
- 
--  libfilezilla = callPackage ../development/libraries/libfilezilla { };
-+  libfilezilla = callPackage ../development/libraries/libfilezilla {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-+  };
- 
-   libfishsound = callPackage ../development/libraries/libfishsound { };
- 
+###### Motivation for this change
+
+https://github.com/matrix-org/synapse/releases/tag/v1.17.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93072
+base-commit: 56e63ca017574cf9db1942e2fb591f019745b27c
