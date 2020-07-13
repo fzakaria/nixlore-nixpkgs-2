@@ -1,13 +1,13 @@
-From: "jonas-schievink" <jonas-schievink@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nrfutil: 5.2 -> 6.1, pc-ble-driver-py: 0.11.4 -> 0.14.2, py-ble-driver: init at 4.1.1
-Date: Mon, 13 Jul 2020 21:26:18 +0000
-Message-ID: <93063.rc453942944@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2020 21:30:00 +0000
+Message-ID: <93063.rc453944714@nixpkgs.nixlore.dev>
 In-Reply-To: <93063.rc453877458@nixpkgs.nixlore.dev>
 References: <93063@nixpkgs.nixlore.dev> <93063.rc453877458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063#discussion_r453942944
-X-GitHub-Login: jonas-schievink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93063#discussion_r453944714
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -buildPythonPackage rec {
 > +with python37Packages; buildPythonPackage rec {
 
-Ok, done! (I'm assuming you meant the pc-ble-driver-py commit)
+Oh yes, of course.
