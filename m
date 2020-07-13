@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "r-k-b" <r-k-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xrefcheck: unmark as broken
-Date: Mon, 13 Jul 2020 11:22:22 +0000
-Message-ID: <93039.merged.1594639342@nixpkgs.nixlore.dev>
-In-Reply-To: <93039@nixpkgs.nixlore.dev>
-References: <93039@nixpkgs.nixlore.dev>
+Subject: Re: Mono 6.10 (existing mono is 6.0, outdated)
+Date: Mon, 13 Jul 2020 11:22:47 +0000
+Message-ID: <92984.c657501240@nixpkgs.nixlore.dev>
+In-Reply-To: <92984@nixpkgs.nixlore.dev>
+References: <92984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93039
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92984#issuecomment-657501240
+X-GitHub-Login: r-k-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 083fc8b9a089aea067098e45583100b2344b9b1c.
+awesome, thanks!
+
+That's quite helpful, I'm still learning Nix and it's useful to see what changes needed to happen
