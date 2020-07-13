@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.biplist: init at 1.0.3
-Date: Mon, 13 Jul 2020 19:04:44 +0000
-Message-ID: <92938.r447522242@nixpkgs.nixlore.dev>
-In-Reply-To: <92938@nixpkgs.nixlore.dev>
-References: <92938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpxpy: 1.3.5 -> 1.4.2
+Date: Mon, 13 Jul 2020 19:04:54 +0000
+Message-ID: <92967.r447522338@nixpkgs.nixlore.dev>
+In-Reply-To: <92967@nixpkgs.nixlore.dev>
+References: <92967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92938#pullrequestreview-447522242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92967#pullrequestreview-447522338
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 92938 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.biplist  - python37Packages.biplist  - python38Packages.biplist
+Result of nixpkgs-review pr 92967 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.gpxpy  - python38Packages.gpxpy
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
