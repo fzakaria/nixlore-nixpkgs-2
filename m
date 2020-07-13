@@ -1,15 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] nautilus: 3.34.2 -> 3.34.3
-Date: Mon, 13 Jul 2020 13:28:04 +0000
-Message-ID: <93056.c657560547@nixpkgs.nixlore.dev>
-In-Reply-To: <93056@nixpkgs.nixlore.dev>
-References: <93056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] flutter: 1.12.13+hotfix.9 -> 1.17.5, 1.15.17 -> 1.19.0-4.3-pre, 1.17.0-dev.5.0 -> 1.20.0-7.1.pre
+Date: Mon, 13 Jul 2020 13:28:47 +0000
+Message-ID: <93066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93056#issuecomment-657560547
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93066
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/85974 – unfortunately stable branches are understaffed.
+###### Motivation for this change
+Updates to latest versions of each channel
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93066
+base-commit: a3389443b3d6c6857554721dd1b1f61367878bcc
