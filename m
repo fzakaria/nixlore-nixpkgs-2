@@ -1,42 +1,27 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.30.0 -> 0.31.0
-Date: Mon, 13 Jul 2020 08:50:33 +0000
-Message-ID: <93046.patch.ec427c3e66b8@nixpkgs.nixlore.dev>
-In-Reply-To: <93046@nixpkgs.nixlore.dev>
-References: <93046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
+Date: Mon, 13 Jul 2020 08:59:26 +0000
+Message-ID: <92791.rc453499273@nixpkgs.nixlore.dev>
+In-Reply-To: <92791.rc453189098@nixpkgs.nixlore.dev>
+References: <92791@nixpkgs.nixlore.dev> <92791.rc453189098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93046/commits/ec427c3e66b8fbec4942a2e092fe576e0202e892
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#discussion_r453499273
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -83,27 +103,30 @@ let
+> [...]
+> +    ps.dateutil
+> +    ps.jsonpatch
+>      ps.pecan
+>      ps.prettytable
+>      ps.pyjwt
+>      ps.webob
+>      ps.bcrypt
+> +    ps.scipy_1_3
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index aeece53e779b..8bc0a31b91fe 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11vy39zygk1gxb1nc1zmxlgs6fn7yq68090fwm2jar0lsxx8a83i";
-+    sha256 = "07ngk83p753w9qxm8bvw6n5vk0zldn14yv08d900sxny8cg2h0rb";
-    };
- 
--  vendorSha256 = "0qfb352gmsmy5glrsjwc3w57di5k2kjdsyfqn4xf7p4v12yg88va";
-+  vendorSha256 = "09iy148pnbdrzjj2j50lbd8s9mkv7vggrx77mj88p1gnqclz3lip";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+No go with `pythonPackages37` -- and with `pythonPackages36` I run into dependency hell with a load of other deps. I'm inclined to keep this solution. I've added the issue links inline, PTAL. :smile:
