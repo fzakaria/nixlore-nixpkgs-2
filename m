@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabcode: init at git-2020-05-13
-Date: Mon, 13 Jul 2020 22:15:15 +0000
-Message-ID: <92697.merged.1594678515@nixpkgs.nixlore.dev>
-In-Reply-To: <92697@nixpkgs.nixlore.dev>
-References: <92697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammy: init at 0.9.58
+Date: Mon, 13 Jul 2020 22:44:09 +0000
+Message-ID: <93029.merged.1594680249@nixpkgs.nixlore.dev>
+In-Reply-To: <93029@nixpkgs.nixlore.dev>
+References: <93029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92697
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93029
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be4f99d16b329a98e37419b30ac86e2d3ca96195.
+Merged into master as 5b2db9151c2acb4964726c9a40f33e6c39bbaed9.
