@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mellowplayer: init at 3.6.4
-Date: Mon, 13 Jul 2020 16:23:56 +0000
-Message-ID: <92653.merged.1594657436@nixpkgs.nixlore.dev>
-In-Reply-To: <92653@nixpkgs.nixlore.dev>
-References: <92653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkcut: init at 2.1.1
+Date: Mon, 13 Jul 2020 16:25:04 +0000
+Message-ID: <92990.r447407393@nixpkgs.nixlore.dev>
+In-Reply-To: <92990@nixpkgs.nixlore.dev>
+References: <92990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92653
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990#pullrequestreview-447407393
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21104fcabdb61366db4f9ac9cef0880e813c5ee0.
+Approved.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
