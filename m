@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-matrix: set c compiler to cc, fixes build on osx
-Date: Mon, 13 Jul 2020 11:17:07 +0000
-Message-ID: <91978.reopened.1594639027@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2020 11:18:35 +0000
+Message-ID: <91978.c657499123@nixpkgs.nixlore.dev>
 In-Reply-To: <91978@nixpkgs.nixlore.dev>
 References: <91978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91978#issuecomment-657499123
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+(sorry mis-manipulation)
