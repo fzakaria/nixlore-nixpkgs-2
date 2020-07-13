@@ -1,71 +1,114 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnome3.gnome-shell: build docs
-Date: Mon, 13 Jul 2020 08:38:16 +0000
-Message-ID: <93045.patch.b49102008185@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnome3.mutter: clean up
+Date: Mon, 13 Jul 2020 08:38:17 +0000
+Message-ID: <93045.patch.4a48684965b9@nixpkgs.nixlore.dev>
 In-Reply-To: <93045@nixpkgs.nixlore.dev>
 References: <93045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93045/commits/b49102008185a034288debe5726d7492fb56d163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93045/commits/4a48684965b9ecc12ded7f9360b673dc7a9484ab
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* upower no longer used – https://gitlab.gnome.org/GNOME/mutter/commit/fa9e330f2c6d3ec34ff57b2c67a9c75c09401014
+* only libcanbera, not libcanberra-gtk is used
+* cogl has been in-tree for ages
+* geocode-glib has not been used ever?
+* no need to have zenity in buildInputs, it is only needed in patch
+* move patches attr after src
 ---
- pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/desktops/gnome-3/core/mutter/default.nix | 34 +++++++------------
+ 1 file changed, 13 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-index c59c6e0375a0..17f359e7d28a 100644
---- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-@@ -12,6 +12,7 @@
- , python3
- , polkit
- , networkmanager
-+, gtk-doc
- , docbook-xsl-nons
- , at-spi2-core
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index 569bde9b3397..2a81c6fd23e4 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -6,14 +6,12 @@
+ , gnome3
+ , gettext
+ , gobject-introspection
+-, upower
+ , cairo
+ , pango
+-, cogl
+ , json-glib
  , libstartup_notification
-@@ -23,7 +24,9 @@
- , librsvg
- , geoclue2
- , perl
-+, docbook_xml_dtd_412
- , docbook_xml_dtd_42
-+, docbook_xml_dtd_43
- , desktop-file-utils
- , libpulseaudio
- , libical
-@@ -66,6 +69,8 @@ stdenv.mkDerivation rec {
-   pname = "gnome-shell";
-   version = "3.36.4";
+ , zenity
+-, libcanberra-gtk3
++, libcanberra
+ , ninja
+ , xkeyboard_config
+ , libxkbfile
+@@ -24,7 +22,6 @@
+ , glib
+ , gtk3
+ , gnome-desktop
+-, geocode-glib
+ , pipewire
+ , libgudev
+ , libwacom
+@@ -53,6 +50,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0p3jglw6f2h67kwk89qz1rz23y25lip8m2mp2xshf2vrg4a930as";
+   };
  
-+  outputs = [ "out" "devdoc" ];
++  patches = [
++    # Drop inheritable cap_sys_nice, to prevent the ambient set from leaking
++    # from mutter/gnome-shell, see https://github.com/NixOS/nixpkgs/issues/71381
++    ./drop-inheritable.patch
 +
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "1nyibrr98ijn65z9ki0k7xzcwcliwy2jqssz0l0jalpbkhnr751d";
-@@ -108,7 +113,10 @@ stdenv.mkDerivation rec {
-     pkg-config
-     gettext
-     docbook-xsl-nons
-+    docbook_xml_dtd_412
-     docbook_xml_dtd_42
-+    docbook_xml_dtd_43
-+    gtk-doc
-     perl
-     wrapGAppsHook
-     sassc
-@@ -166,6 +174,10 @@ stdenv.mkDerivation rec {
-     json-glib
-   ];
- 
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit zenity;
++    })
 +  ];
 +
+   mesonFlags = [
+     "-Degl_device=true"
+     "-Dinstalled_tests=false" # TODO: enable these
+@@ -85,16 +93,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     cairo
+-    cogl
+     egl-wayland
+-    geocode-glib
+     glib
+     gnome-desktop
+     gnome-settings-daemon
+     gobject-introspection
+     gsettings-desktop-schemas
+     gtk3
+-    libcanberra-gtk3
++    libcanberra
+     libgudev
+     libinput
+     libstartup_notification
+@@ -104,25 +110,11 @@ stdenv.mkDerivation rec {
+     pango
+     pipewire
+     sysprof
+-    upower
+     xkeyboard_config
+     xwayland
+-    zenity
+-    zenity
+     wayland-protocols
+   ];
+ 
+-  patches = [
+-    # Drop inheritable cap_sys_nice, to prevent the ambient set from leaking
+-    # from mutter/gnome-shell, see https://github.com/NixOS/nixpkgs/issues/71381
+-    ./drop-inheritable.patch
+-
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      inherit zenity;
+-    })
+-  ];
+-
    postPatch = ''
-     patchShebangs src/data-to-c.pl
-     chmod +x meson/postinstall.py
+     patchShebangs src/backends/native/gen-default-modes.py
+   '';
