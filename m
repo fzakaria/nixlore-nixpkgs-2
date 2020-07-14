@@ -1,49 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uncertainties: 3.1.2 -> 3.1.4
-Date: Tue, 14 Jul 2020 18:49:43 +0000
-Message-ID: <93137.patch.5718d1927bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <93137@nixpkgs.nixlore.dev>
-References: <93137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
+Date: Tue, 14 Jul 2020 19:00:49 +0000
+Message-ID: <93134.rc454577214@nixpkgs.nixlore.dev>
+In-Reply-To: <93134.rc454564522@nixpkgs.nixlore.dev>
+References: <93134@nixpkgs.nixlore.dev> <93134.rc454564522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93137/commits/5718d1927bf90c5797dcc7e7764a993f677ddcb0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#discussion_r454577214
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uncertainties/default.nix       | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+> @@ -8,12 +8,12 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "vector-im";
+>      repo = "riot-desktop";
+>      rev = "v${version}";
+> -    sha256 = "0l1ih7rkb0nnc79607kkg0k69j9kwqrczhgkqzsmvqxjz7pk9kgn";
+> +    sha256 = "1igln0a8inxamknsds524k8k7934frc7jjn6y9bn43d0mq2j2vh4";
+>    };
+>    electron = electron_7;
 
-diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
-index 2e87565554c6..8cf066245593 100644
---- a/pkgs/development/python-modules/uncertainties/default.nix
-+++ b/pkgs/development/python-modules/uncertainties/default.nix
-@@ -1,18 +1,20 @@
--{ stdenv, fetchPypi, buildPythonPackage, nose, numpy }:
-+{ stdenv, fetchPypi, buildPythonPackage
-+, nose, numpy, future
-+}:
- 
- buildPythonPackage rec {
-   pname = "uncertainties";
--  version = "3.1.2";
-+  version = "3.1.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "07kahmr0vfmncf8y4x6ldjrghnd4gsf0fwykgjj5ijvqi9xc21xs";
-+    sha256 = "0s69kdhl8vhqazhxqdvb06l83x0iqdm0yr4vp3p52alzi6a8lm33";
-   };
- 
--  buildInputs = [ nose numpy ];
-+  propagatedBuildInputs = [ future ];
-+  checkInputs = [ nose numpy ];
- 
--  # No tests included
--  doCheck = false;
-+  checkPhase = "python setup.py nosetests -sv";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://pythonhosted.org/uncertainties/";
+It works with Electron 9 but mesa complains about missing iris drivers and there is no tray icon. But this might only be a problem on 20.03 and not unstable.
