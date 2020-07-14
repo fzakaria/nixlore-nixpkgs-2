@@ -1,41 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust: Fix build flags
-Date: Tue, 14 Jul 2020 15:46:57 +0000
-Message-ID: <93128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "buildRustPackage: fix cargoBuildFlags"
+Date: Tue, 14 Jul 2020 15:46:58 +0000
+Message-ID: <93128.patch.7713fba8f89a@nixpkgs.nixlore.dev>
+In-Reply-To: <93128@nixpkgs.nixlore.dev>
+References: <93128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93128/commits/7713fba8f89a15fd0413ea61b98880e90a978eec
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts commit deb78151a9438fb202842d9dbe348365cfd767e0.
 
-:warning: **Caution:** I only tested this against a few packages. Before merging this, we should ensure to not cause even further regressions.
-
-This PR fixes a bug originally described in #91191: if a package has a special `cargoBuildFlags`-declaration, the binaries in `$out` aren't built with those since the artifacts in `target/release` get modified during `checkPhase` which doesn't use `cargoBuildFlags`.
-
-This change copies the artifacts after `buildPhase` into a temporary location, so that the proper binaries get installed into `$out` and `cargo test` can resume the build-process in the `checkPhase`.
-
-cc #91689
-Closes #93119
-Closes #91191
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Mixing up two distinct phases of a derivation's build is not a good idea. See
+also https://github.com/NixOS/nixpkgs/pull/91689#issuecomment-657813954.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93128
-base-commit: 821dba740e7240d9df3a56072700cdc6b0f2471f
+ pkgs/build-support/rust/default.nix            | 2 +-
+ pkgs/development/tools/rust/rustup/default.nix | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 9e9f2cb4e3bc..8d3a7ba6929c 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -199,7 +199,7 @@ stdenv.mkDerivation (args // {
+       -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \))
+   '';
+ 
+-  installCheckPhase = args.checkPhase or (let
++  checkPhase = args.checkPhase or (let
+     argstr = "${stdenv.lib.optionalString (checkType == "release") "--release"} --target ${rustTarget} --frozen";
+   in ''
+     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "pushd ${buildAndTestSubdir}"}
+diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+index fd772ff40b29..bdd916ccdda7 100644
+--- a/pkgs/development/tools/rust/rustup/default.nix
++++ b/pkgs/development/tools/rust/rustup/default.nix
+@@ -39,9 +39,7 @@ rustPlatform.buildRustPackage rec {
+     )
+   ];
+ 
+-  # Disable tests until they can be run with --features no-self-update
+-  doCheck = false;
+-  #doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
++  doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
+ 
+   postInstall = ''
+     pushd $out/bin
