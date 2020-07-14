@@ -1,35 +1,24 @@
-From: "Antoine R. Dumont (@ardumont)" <antoine.romain.dumont@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmt: Open option to allow the library to be shared
-Date: Tue, 14 Jul 2020 10:15:20 +0000
-Message-ID: <93101.patch.beb665dd4ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <93101@nixpkgs.nixlore.dev>
-References: <93101@nixpkgs.nixlore.dev>
+Subject: mod_auth_mellon: update to newer version / fix vulnerabilities
+Date: Tue, 14 Jul 2020 10:27:59 +0000
+Message-ID: <93102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93101/commits/beb665dd4ffc0307084c08097bb912fc5d1dc23b
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93102
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required by some applications. This keeps the default behavior.
----
- pkgs/development/libraries/fmt/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+[mod_auth_mellon-0.13.1](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/servers/http/apache-modules/mod_auth_mellon/default.nix) has known vulnerabilities which are fixed by newer versions of the package.
 
-diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-index be31997e5f92..f40f663343f4 100644
---- a/pkgs/development/libraries/fmt/default.nix
-+++ b/pkgs/development/libraries/fmt/default.nix
-@@ -1,8 +1,10 @@
--{ stdenv, fetchFromGitHub, fetchpatch, cmake }:
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake
-+, enableShared ? false }:
- 
- stdenv.mkDerivation rec {
-   pname = "fmt";
-   version = "6.2.1";
-+  inherit enableShared;
- 
-   outputs = [ "out" "dev" ];
- 
+- [CVE-2019-3877](https://nvd.nist.gov/vuln/detail/CVE-2019-3877): fixed in [Uninett/mod_auth_mellon@v0.14.2](https://github.com/Uninett/mod_auth_mellon/releases/tag/v0.14.2)
+- [CVE-2019-3878](https://nvd.nist.gov/vuln/detail/CVE-2019-3878): fixed in [Uninett/mod_auth_mellon@v0.14.2](https://github.com/Uninett/mod_auth_mellon/releases/tag/v0.14.2)
+- [CVE-2019-13038](https://nvd.nist.gov/vuln/detail/CVE-2019-13038): fixed in [latchset/mod_auth_mellon@v0.15.0](https://github.com/latchset/mod_auth_mellon/releases/tag/v0.15.0)
+
+The package should be updated or marked as insecure.
+
+CC @womfoo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93102
