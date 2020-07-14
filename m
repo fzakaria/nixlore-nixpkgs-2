@@ -1,96 +1,61 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcollectd: init at 0.11.99.0
-Date: Tue, 14 Jul 2020 13:31:49 +0000
-Message-ID: <93118.patch.7e90346e1605@nixpkgs.nixlore.dev>
-In-Reply-To: <93118@nixpkgs.nixlore.dev>
-References: <93118@nixpkgs.nixlore.dev>
+Subject: buildRustPackage: broken installCheckPhase and ignore custom installCheckPhase
+Date: Tue, 14 Jul 2020 13:36:51 +0000
+Message-ID: <93119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93118/commits/7e90346e1605cf24ac26f9a6d0cdfae1f1f667eb
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93119
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: davidak <davidak@users.noreply.github.com>
----
- pkgs/tools/misc/kcollectd/default.nix | 56 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/tools/misc/kcollectd/default.nix
+**Describe the bug**
+It is a regression since #91689.
 
-diff --git a/pkgs/tools/misc/kcollectd/default.nix b/pkgs/tools/misc/kcollectd/default.nix
-new file mode 100644
-index 000000000000..ffc64b1455aa
---- /dev/null
-+++ b/pkgs/tools/misc/kcollectd/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, fetchFromGitLab
-+, mkDerivation
-+, qtbase
-+, cmake
-+, kconfig
-+, kio
-+, kiconthemes
-+, kxmlgui
-+, ki18n
-+, kguiaddons
-+, extra-cmake-modules
-+, boost
-+, shared-mime-info
-+, rrdtool
-+, breeze-icons
-+}:
-+
-+mkDerivation rec {
-+  pname = "kcollectd";
-+  version = "0.11.99.0";
-+  src = fetchFromGitLab {
-+    owner = "aerusso";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0h4ymvzihzbmyv3z0bp28g94wxc6c7lgi3my0xbka3advxr811gn";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    shared-mime-info
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    kconfig
-+    kio
-+    kxmlgui
-+    kiconthemes
-+    ki18n
-+    kguiaddons
-+    boost
-+    rrdtool
-+    # otherwise some buttons are blank
-+    breeze-icons
-+  ];
-+
-+  meta = with lib; {
-+    description = "A graphical frontend to collectd";
-+    homepage = "https://www.antonioerusso.com/projects/kcollectd/";
-+    maintainers = [ maintainers.symphorien ];
-+    license = [ lib.licenses.gpl3Plus ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e3f0eaf06a5..9c27c778f2ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5301,6 +5301,8 @@ in
- 
-   file-rename = callPackage ../tools/filesystems/file-rename { };
- 
-+  kcollectd = libsForQt5.callPackage ../tools/misc/kcollectd {};
-+
-   kea = callPackage ../tools/networking/kea { };
- 
-   keysmith = libsForQt5.callPackage ../tools/security/keysmith { };
+1. When `doInstallCheck = true`, `cargo test` will be run and result in infinite `Blocking waiting for file lock on build directory`.
+2. The custom `installCheckPhase` is always ignored and overrided by `cargo test`.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Choose any rust package using `buildRustPackage` with custom `installCheckPhase`, like `rls`.
+2. Build it with `nix build -f . rls -L`.
+3. The log shows that it ignores custom `installCheckPhase` and tries to run `cargo test`, but stuck in `Blocking waiting for file lock on build directory`.
+
+**Expected behavior**
+- It should print `custom check phase` and be built successfully.
+- Without setting `installCheckPhase`, it should correctly run `cargo test` without infinite blocking.
+
+**Additional context**
+#91689 (may accidentally) mixes hooks, flags, phase scripts of `checkPhase` and `installCheckPhase`, and breaks some packages (including `rls` and #91359).
+I think it is poor designed and should be reverted.
+
+**Notify maintainers**
+
+@Flakebi
+cc @zowoq  @symphorien
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.50, NixOS, 20.09pre234194.8d05772134f (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre234194.8d05772134f"`
+ - channels(oxa): `"home-manager, mozilla"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - buildRustPackage
+  - rls
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93119
