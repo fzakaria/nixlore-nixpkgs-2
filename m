@@ -1,24 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: allow hosting with apache httpd webserver
-Date: Tue, 14 Jul 2020 11:23:57 +0000
-Message-ID: <93070.c658125516@nixpkgs.nixlore.dev>
-In-Reply-To: <93070@nixpkgs.nixlore.dev>
-References: <93070@nixpkgs.nixlore.dev>
+Subject: Re: sudo update request.can't use FOLLOW and NOFOLLOW on security.sudo
+Date: Tue, 14 Jul 2020 11:25:50 +0000
+Message-ID: <93090.c658126242@nixpkgs.nixlore.dev>
+In-Reply-To: <93090@nixpkgs.nixlore.dev>
+References: <93090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93070#issuecomment-658125516
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93090#issuecomment-658126242
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasj19 the problem is that you're one of a very few number of people who use `httpd` on NixOS. So who would
-- write the code to support `nextcloud/httpd` on NixOS?
-- maintain the code to support `nextcloud/httpd` on NixOS?
-- ensure adding support for another website doesn't complicate the existing module for `nginx` users?
+> Hello, I can make a package update for you if you mean that feature will be present in the latest release... but you will have access to it at first only if you are using nixpkgs unstable.
+>
+> Edit: Done. Opened this pull request: #93100
+> You could test it with: `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 93100"`
 
-As @schneefux mentioned there has been discussion on abstracting web services out, but in years it hasn't moved anywhere. Unless a nice abstraction could be applied then it just isn't justified to complicate the `nextcloud` module (which is used and developed by many people with `nginx`) so a very small number of people (1?) can utilize the module with `httpd`.
-
-As a fellow `httpd` user I sympathize. I would love to see this, but haven't been able to justify the energy involved in working through an abstracted web service module that is really good, especially given how easy it is to manually install `nextcloud`. If you decide to work on an abstracted web service module ping me as I'd be interested at least to look it over.
-
-I propose we close this as I don't believe there is anything actionable here that anyone is willing to take on. Sorry I don't have a better answer @dasj19 :disappointed:
+Thanks! AFAIK, on man page for 1.7.10 doesn't have that feature and on newer man page I can see. but maybe I was idiot, sorry, I didn't thought anything about unstable. I tried unstable sudo and it could edit symlinks by "manually" adding `%wheel  ALL=(ALL:ALL)   FOLLOW: ALL` below setenv. using security.sudo.configFile doesn't work someway.
+I'm cloning repo to try latest release and I think it's good to have latest release on unstable though. I'm sorry for the trouble.
+Using latest release now, I think adding on extrarule inside modules/security/sudo.nix is needed now.
