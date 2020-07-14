@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-dotenv: 0.13.0 -> 0.14.0
-Date: Tue, 14 Jul 2020 22:43:43 +0000
-Message-ID: <93129.merged.1594766623@nixpkgs.nixlore.dev>
-In-Reply-To: <93129@nixpkgs.nixlore.dev>
-References: <93129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbs2: 0.1.1 -> 0.1.2
+Date: Tue, 14 Jul 2020 22:44:53 +0000
+Message-ID: <93120.merged.1594766693@nixpkgs.nixlore.dev>
+In-Reply-To: <93120@nixpkgs.nixlore.dev>
+References: <93120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93120
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c97056db44d2057044fe2004f2b941223abd74e.
+Merged into master as dc1c3f3203b455f1abb62880ca925f1ccd1e9e2c.
