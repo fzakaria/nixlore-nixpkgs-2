@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] lvm: cleanups
-Date: Tue, 14 Jul 2020 09:11:15 +0000
-Message-ID: <93024.rc454216020@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 09:11:25 +0000
+Message-ID: <93024.rc454216147@nixpkgs.nixlore.dev>
 In-Reply-To: <93024.rc454214643@nixpkgs.nixlore.dev>
 References: <93024@nixpkgs.nixlore.dev> <93024.rc454214643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024#discussion_r454216020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024#discussion_r454216147
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace udev/69-dm-lvm-metad.rules.in \
 > +      --replace "(BINDIR)/systemd-run" /run/current-system/systemd/bin/systemd-run
 
-no this is correct
+https://github.com/lvmteam/lvm2/blob/master/udev/69-dm-lvm-metad.rules.in#L111
