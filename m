@@ -1,24 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
-Date: Tue, 14 Jul 2020 17:07:11 +0000
-Message-ID: <92791.c658300201@nixpkgs.nixlore.dev>
-In-Reply-To: <92791@nixpkgs.nixlore.dev>
-References: <92791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig_210: remove
+Date: Tue, 14 Jul 2020 17:23:11 +0000
+Message-ID: <92919.c658307879@nixpkgs.nixlore.dev>
+In-Reply-To: <92919@nixpkgs.nixlore.dev>
+References: <92919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#issuecomment-658300201
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92919#issuecomment-658307879
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the single and multi node tests successfully. This PR looks good to me :+1:
+I'm unclear on what direction I should go in, if I were to accept. Do we want to remove 2.10, or just patch it (https://cgit.freedesktop.org/fontconfig/commit/?id=7a4a5bd7897d216f0794ca9dbce0a4a5c9d14940, according to the vulnerability page)?
 
+In the case we want to remove it, how should I handle the aforementioned `nixos/modules/config/fonts/fontconfig.nix`? I will admit, I'm not well-versed in fontconfig (much less our fontconfig situation), so I don't expect to get it right upon submission.
 
-Regarding dropping `0000-fix-SPDK-build-env.patch`:
-
-This only seems to enable ` C_OPT="-mssse3"` somewhere in the SPDK build. I wonder if this isn't already done somewhere else in the build system, depending on the architecture. And it should really be architecture-specific - `-msse3` probably doesn't exist on aarch64, for example.
-
-To me it's even unclear if we enable SPDK at all, at least I couldn't spot it in the build log.
-
-@krav, maybe you can provide some insight?
+Once these questions are answered, I can find some time during the week to tackle this. However, I wouldn't be offended if somebody beats me to the punch... ;^)
