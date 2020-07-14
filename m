@@ -1,33 +1,33 @@
-From: "Antoine R. Dumont (@ardumont)" <antoine.romain.dumont@gmail.com>
+From: "JosephLucas" <JosephLucas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdlog: 1.6.0 -> 1.7.0
-Date: Tue, 14 Jul 2020 08:35:49 +0000
-Message-ID: <93098.patch.1e70a95d45d3@nixpkgs.nixlore.dev>
-In-Reply-To: <93098@nixpkgs.nixlore.dev>
-References: <93098@nixpkgs.nixlore.dev>
+Subject: Re: Bug in Minio object storage server, devs of Minio suggest to upgrade
+Date: Tue, 14 Jul 2020 08:46:17 +0000
+Message-ID: <93086.c658055821@nixpkgs.nixlore.dev>
+In-Reply-To: <93086@nixpkgs.nixlore.dev>
+References: <93086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93098/commits/1e70a95d45d30e22791e95bdea344c1bb769fa43
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93086#issuecomment-658055821
+X-GitHub-Login: JosephLucas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spdlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The the last GNU/Linux binary release at https://docs.min.io/docs/minio-quickstart-guide.html does fix the issue.
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index add1dcf10cb0..22266bfd4b01 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -35,8 +35,8 @@ let
- in
- {
-   spdlog_1 = generic {
--    version = "1.6.0";
--    sha256 = "15fn8nd9xj7wrxcg9n4fjffid790qg2m366rx2lq2fc9v9walrxs";
-+    version = "1.7.0";
-+    sha256 = "1ryaa22ppj60461hcdb8nk7jwj84arp4iw4lyw594py92g4vnx3j";
-   };
- 
-   spdlog_0 = generic {
+You can use 
+```
+minio = pkgs.stdenv.mkDerivation rec {
+        name = "minio";
+        src = pkgs.fetchurl {
+          url = "https://dl.min.io/server/minio/release/linux-amd64/minio";
+          sha256 = "1989sy47yz3vckfj4kv880s054js31ykl0npmizdlvrdjnhahaxn";
+        };
+        phases = ["installPhase" "patchPhase"];
+        installPhase = ''
+          mkdir -p $out/bin
+          cp $src $out/bin/${name}
+          chmod +x $out/bin/${name}
+        '';
+    };
+```
+before any version upgrade of the nixpkgs derivation.
