@@ -1,44 +1,24 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hnix: Fix build
-Date: Tue, 14 Jul 2020 11:23:52 +0000
-Message-ID: <93105.patch.796db571c7cc@nixpkgs.nixlore.dev>
-In-Reply-To: <93105@nixpkgs.nixlore.dev>
-References: <93105@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: allow hosting with apache httpd webserver
+Date: Tue, 14 Jul 2020 11:23:57 +0000
+Message-ID: <93070.c658125516@nixpkgs.nixlore.dev>
+In-Reply-To: <93070@nixpkgs.nixlore.dev>
+References: <93070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93105/commits/796db571c7cc9ea351a9da734e15b1b7a544472c
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93070#issuecomment-658125516
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add override as explained in the comment
----
- .../haskell-modules/configuration-common.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+@dasj19 the problem is that you're one of a very few number of people who use `httpd` on NixOS. So who would
+- write the code to support `nextcloud/httpd` on NixOS?
+- maintain the code to support `nextcloud/httpd` on NixOS?
+- ensure adding support for another website doesn't complicate the existing module for `nginx` users?
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cefc8c0d534d..519f39760af6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -202,12 +202,18 @@ self: super: {
-   # base bound
-   digit = doJailbreak super.digit;
- 
--  # 2020-06-05: HACK: does not passes own build suite - `dontCheck` We should
-+  # 2020-06-05: HACK: does not pass own build suite - `dontCheck` We should
-   # generate optparse-applicative completions for the hnix executable.  Sadly
-   # building of the executable has been disabled for ghc < 8.10 in hnix.
-   # Generating the completions should be activated again, once we default to
-   # ghc 8.10.
--  hnix = dontCheck super.hnix;
-+  hnix = dontCheck (super.hnix.override {
-+    # The neat-interpolation package from stack is to old for hnix.
-+    # https://github.com/haskell-nix/hnix/issues/676
-+    # Once neat-interpolation >= 0.4 is in our stack release,
-+    # (which should happen soon), we can remove this override
-+    neat-interpolation = self.neat-interpolation_0_5_1_1;
-+  });
- 
-   # Fails for non-obvious reasons while attempting to use doctest.
-   search = dontCheck super.search;
+As @schneefux mentioned there has been discussion on abstracting web services out, but in years it hasn't moved anywhere. Unless a nice abstraction could be applied then it just isn't justified to complicate the `nextcloud` module (which is used and developed by many people with `nginx`) so a very small number of people (1?) can utilize the module with `httpd`.
+
+As a fellow `httpd` user I sympathize. I would love to see this, but haven't been able to justify the energy involved in working through an abstracted web service module that is really good, especially given how easy it is to manually install `nextcloud`. If you decide to work on an abstracted web service module ping me as I'd be interested at least to look it over.
+
+I propose we close this as I don't believe there is anything actionable here that anyone is willing to take on. Sorry I don't have a better answer @dasj19 :disappointed:
