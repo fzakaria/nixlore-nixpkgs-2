@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.composer: 1.10.6 -> 1.10.8
-Date: Tue, 14 Jul 2020 21:31:55 +0000
-Message-ID: <92954.merged.1594762315@nixpkgs.nixlore.dev>
-In-Reply-To: <92954@nixpkgs.nixlore.dev>
-References: <92954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 20.04.7 -> 20.10.1
+Date: Tue, 14 Jul 2020 22:16:53 +0000
+Message-ID: <92671.merged.1594765013@nixpkgs.nixlore.dev>
+In-Reply-To: <92671@nixpkgs.nixlore.dev>
+References: <92671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92954
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92671
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0cfc7eba9000149bba410cc5753070ee8d3b2f8.
+Merged into master as 50de229ca5f68a1cf37ceb73f9e45085f5b0e307.
