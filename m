@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Algram" <Algram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifyd: make option link clickable
-Date: Tue, 14 Jul 2020 06:34:29 +0000
-Message-ID: <92852.merged.1594708469@nixpkgs.nixlore.dev>
-In-Reply-To: <92852@nixpkgs.nixlore.dev>
-References: <92852@nixpkgs.nixlore.dev>
+Subject: Re: openrazer daemon stopped working
+Date: Tue, 14 Jul 2020 06:59:52 +0000
+Message-ID: <92959.c658007188@nixpkgs.nixlore.dev>
+In-Reply-To: <92959@nixpkgs.nixlore.dev>
+References: <92959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92852
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-658007188
+X-GitHub-Login: Algram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206dc0cfacd001835fcc45740993321e5b8bd6cd.
+@evanjs I changed my setup so that sway gets started via GDM. Now it works! It seems like something the displayManager adds is needed for openrazer.
+
+One follow up question: Is there an easy way to quickly test openrazer 2.8.0? I have a Razer Viper Ultimate and support for this mouse is only in the latest release.
+
+Thanks a lot!
