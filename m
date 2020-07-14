@@ -1,15 +1,31 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid symlinking to /bin when building singularity containers (or warn on clashes)
-Date: Tue, 14 Jul 2020 22:13:58 +0000
-Message-ID: <93122.c658439933@nixpkgs.nixlore.dev>
-In-Reply-To: <93122@nixpkgs.nixlore.dev>
-References: <93122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.emoji-selector: init at v19
+Date: Tue, 14 Jul 2020 22:39:39 +0000
+Message-ID: <93155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93122#issuecomment-658439933
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93155
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a good idea, it's a cleaner solution. However, changing to path manipulation won't really change the masking situation, the order will still matter.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93155
+base-commit: e6d81a9b89e8dd8761654edf9dc744660a6bef0a
