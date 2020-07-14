@@ -1,36 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/54] gnome-user-docs: 3.34.1 -> 3.34.2
-Date: Tue, 14 Jul 2020 12:28:57 +0000
-Message-ID: <93114.patch.551c8f38ef70@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/54] gnome3.accerciser: 3.34.5 -> 3.34.6
+Date: Tue, 14 Jul 2020 12:28:58 +0000
+Message-ID: <93114.patch.fb96add048b7@nixpkgs.nixlore.dev>
 In-Reply-To: <93114@nixpkgs.nixlore.dev>
 References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/551c8f38ef70d73002a8f44e06ddfc4c07c8895c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/fb96add048b748e887c9d2ebadd60c0cdcd3940e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/documentation/gnome-user-docs/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/accerciser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
-index a47ec9ea7909..4fd49e7d524a 100644
---- a/pkgs/data/documentation/gnome-user-docs/default.nix
-+++ b/pkgs/data/documentation/gnome-user-docs/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/accerciser/default.nix b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+index 5257624574b5..6f90a5f8be76 100644
+--- a/pkgs/desktops/gnome-3/apps/accerciser/default.nix
++++ b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+@@ -17,13 +17,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-user-docs";
--  version = "3.34.1";
-+  version = "3.34.2";
+  python3.pkgs.buildPythonApplication rec {
+   name = "accerciser-${version}";
+-  version = "3.34.5";
++  version = "3.34.6";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "11m9fv8k2hynrcgah4jvbm6yczg0s1ly302mipysbwpn6gbdkvf2";
-+    sha256 = "1r5ilrvnrmclvzxv3abzd9x2m0akcfv74sby8jzq8m7nn87yal7w";
+     url = "mirror://gnome/sources/accerciser/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0vc2k8p0wnrkfwf1vd9h0cq0rpl599jc5zwgwgdj5rfzh6f411wx";
++    sha256 = "0l12893cvrrlx2ldhjsdrc8abjfhzr3h2nllypn0g37nyrvq6b0d";
    };
  
    nativeBuildInputs = [
