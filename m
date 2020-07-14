@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbs2: 0.1.1 -> 0.1.2
-Date: Tue, 14 Jul 2020 22:44:53 +0000
-Message-ID: <93120.merged.1594766693@nixpkgs.nixlore.dev>
-In-Reply-To: <93120@nixpkgs.nixlore.dev>
-References: <93120@nixpkgs.nixlore.dev>
+Subject: Re: Avoid symlinking to /bin when building singularity containers (or warn on clashes)
+Date: Tue, 14 Jul 2020 23:18:54 +0000
+Message-ID: <93122.c658459104@nixpkgs.nixlore.dev>
+In-Reply-To: <93122@nixpkgs.nixlore.dev>
+References: <93122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93120
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93122#issuecomment-658459104
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc1c3f3203b455f1abb62880ca925f1ccd1e9e2c.
+thanks @jbedo! I realize the masking issue isn't fixed by this, I probably should have separated out the two issues. I'll try to put together a PR in the next couple days.
