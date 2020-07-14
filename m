@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stage-2: parameterized systemd executable
-Date: Tue, 14 Jul 2020 12:17:21 +0000
-Message-ID: <93110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stage-2: parameterized systemd executable
+Date: Tue, 14 Jul 2020 12:17:22 +0000
+Message-ID: <93110.patch.64dd9c1d6a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <93110@nixpkgs.nixlore.dev>
+References: <93110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93110/commits/64dd9c1d6a6a7a9a89806b0e87d536483ba0a4f3
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,55 @@ This lets users do sneaky things before systemd starts, and
 permanently affect the environment in which systemd runs. For example,
 we could start systemd in a non-default network namespace by setting
 the systemdExecutable to a wrapper script containing:
-```bash
-#!/bin/sh
-ip netns add virtual
-touch /var/run/netns/physical
-mount -o bind /proc/self/ns/net /var/run/netns/physical
-exec ip netns exec virtual systemd
-```
-_note: the above example does literally work, but there are unresolved problems with udev and dhcp._
 
-###### Motivation for this change
+    #!/bin/sh
+    ip netns add virtual
+    touch /var/run/netns/physical
+    mount -o bind /proc/self/ns/net /var/run/netns/physical
+    exec ip netns exec virtual systemd
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+_note: the above example does literally work, but there are unresolved
+problems with udev and dhcp._
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93110
-base-commit: 97054ce8805d7ce7dd432eae6e5a45917d4d3146
+ nixos/modules/system/boot/stage-2-init.sh |  2 +-
+ nixos/modules/system/boot/stage-2.nix     | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index d1de7920df98..936077b9df1e 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -169,4 +169,4 @@ exec {logOutFd}>&- {logErrFd}>&-
+ echo "starting systemd..."
+ PATH=/run/current-system/systemd/lib/systemd:@fsPackagesPath@ \
+     LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive \
+-    exec systemd
++    exec @systemdExecutable@
+diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
+index 6b0b47227301..dd6d83ee0094 100644
+--- a/nixos/modules/system/boot/stage-2.nix
++++ b/nixos/modules/system/boot/stage-2.nix
+@@ -10,6 +10,7 @@ let
+     src = ./stage-2-init.sh;
+     shellDebug = "${pkgs.bashInteractive}/bin/bash";
+     shell = "${pkgs.bash}/bin/bash";
++    inherit (config.boot) systemdExecutable;
+     isExecutable = true;
+     inherit (config.nix) readOnlyStore;
+     inherit useHostResolvConf;
+@@ -72,6 +73,15 @@ in
+         '';
+       };
+ 
++      systemdExecutable = mkOption {
++        default = "systemd";
++        type = types.str;
++        description = ''
++          The program to execute to start systemd. Typically
++          <literal>systemd</literal>, which will find systemd in the
++          PATH.
++        '';
++      };
+     };
+ 
+   };
