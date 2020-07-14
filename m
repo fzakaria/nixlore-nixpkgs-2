@@ -1,15 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 83.0.4103.116 -> 84.0.4147.89
-Date: Tue, 14 Jul 2020 21:15:55 +0000
-Message-ID: <93149.c658417704@nixpkgs.nixlore.dev>
-In-Reply-To: <93149@nixpkgs.nixlore.dev>
-References: <93149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-cli: 2.8.0 -> 2.9.0
+Date: Tue, 14 Jul 2020 21:21:16 +0000
+Message-ID: <93151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93149#issuecomment-658417704
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93151
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I opened the PR a bit to early (I always ensure that at least everything before the build phase works). Unfortunately `enable-vdpau-support-for-nvidia.patch` originally contained an old workaround that broke in the meantime. I updated the patch and everything up to the configuration phase works now.
+###### Motivation for this change
+was just released earlier today.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93151
+base-commit: 6b18a4825501624024a959b6e9c5f5a6cb9bba89
