@@ -1,26 +1,23 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: refactor to allow use of cuda, and prepare for python integration
-Date: Tue, 14 Jul 2020 03:38:19 +0000
-Message-ID: <92997.rc454079444@nixpkgs.nixlore.dev>
-In-Reply-To: <92997.rc453841553@nixpkgs.nixlore.dev>
-References: <92997@nixpkgs.nixlore.dev> <92997.rc453841553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] lvm: cleanups
+Date: Tue, 14 Jul 2020 06:27:32 +0000
+Message-ID: <93024.rc454130716@nixpkgs.nixlore.dev>
+In-Reply-To: <93024.patch.958366942238@nixpkgs.nixlore.dev>
+References: <93024@nixpkgs.nixlore.dev> <93024.patch.958366942238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92997#discussion_r454079444
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93024#discussion_r454130716
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17498,6 +17498,14 @@ in
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -64,30 +87,39 @@ stdenv.mkDerivation {
 >  
->    librealsense = callPackage ../development/libraries/librealsense { };
+>    doCheck = false; # requires root
 >  
-> +  librealsenseWithCuda = callPackage ../development/libraries/librealsense {
-> +    cudaSupport = true;
-> +  };
-> +
-> +  librealsenseWithoutCuda = callPackage ../development/libraries/librealsense {
+> +  makeFlags = stdenv.lib.optionals (udev != null) [
+> +    "SYSTEMD_GENERATOR_DIR=$(out)/lib/systemd/system-generators"
 
-the "default" version uses config to switch, whereas this one forces to always "not" use cuda
+Use placeholder instead of shell variable for $out?
