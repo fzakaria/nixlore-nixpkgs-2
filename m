@@ -1,40 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/54] gtk3: 3.24.18 -> 3.24.21
-Date: Tue, 14 Jul 2020 12:29:15 +0000
-Message-ID: <93114.patch.3dd742586a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/54] libsecret: 0.20.0 -> 0.20.3
+Date: Tue, 14 Jul 2020 12:29:16 +0000
+Message-ID: <93114.patch.d7a350e27c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <93114@nixpkgs.nixlore.dev>
 References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/3dd742586a45aa90d3b5f0c4b80240dc2d6cc8fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/d7a350e27c5e1bfbde70668d3a06238704e10d2c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
+ pkgs/development/libraries/libsecret/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 60e4f9c86cb2..26fd9ecf93e7 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -48,7 +48,7 @@ with stdenv.lib;
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index d62fc1508c01..572274849e65 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtk+3";
--  version = "3.24.18";
-+  version = "3.24.21";
- 
-   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
-   outputBin = "dev";
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   pname = "libsecret";
+-  version = "0.20.0";
++  version = "0.20.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "1lia2ybd1661j6mvrc00iyd50gm7sy157bdzlyf4mr028rzzzspm";
-+    sha256 = "0llgq2adzn9p3bfq9rv2dhscmvzs35jp3glrfvy3vs1mrpknmsmf";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0hxfpm8f4rlx685igd4bv89wb80v2952h373g3w6l42kniq7667i";
++    sha256 = "1r4habxdzmn02id324m0m4mg5isf22q1z436bg3vjjmcz1b3rjsg";
    };
  
    patches = [
