@@ -1,40 +1,48 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "Benjamin Andresen" <b@lambda.icu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graalvm{8,11}-ce: init at 20.1.0
-Date: Tue, 14 Jul 2020 19:16:37 +0000
-Message-ID: <93139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer-list: change bandresen -> bennyandresen
+Date: Tue, 14 Jul 2020 19:16:38 +0000
+Message-ID: <93139.patch.3b586eb5e832@nixpkgs.nixlore.dev>
+In-Reply-To: <93139@nixpkgs.nixlore.dev>
+References: <93139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93139/commits/3b586eb5e83252530d71e80a962d950b134b49b4
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-**babashka** requires graalvm20 and building graalvm20 from source seems rather difficult and the extremely long compile times and other issues that @hlolli is experiencing are rather draining.
-
-For now I would propose that we add **graalvm8-ce** and **graalvm11-ce**
-
-I will add a PR to **babashka** and **clj-kondo** that make them depend on **graalvm11-ce** until we have a better graalvm "built from source" story.
-
-for more information see  #83080
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc: @volth @jlesquembre
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93139
-base-commit: 8b6e9818a5079102299c0ed54bae35bc27d9538c
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3030d1121dd9..1f6e0e1b752c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -859,12 +859,6 @@
+     githubId = 18467667;
+     name = "Alexander Bantyev";
+   };
+-  bandresen = {
+-    email = "bandresen@gmail.com";
+-    github = "bandresen";
+-    githubId = 80325;
+-    name = "Benjamin Andresen";
+-  };
+   baracoder = {
+     email = "baracoder@googlemail.com";
+     github = "baracoder";
+@@ -949,6 +943,12 @@
+     githubId = 3192959;
+     name = "Benno Fünfstück";
+   };
++  bennyandresen = {
++    email = "b@lambda.icu";
++    github = "bennyandresen";
++    githubId = 80325;
++    name = "Benjamin Andresen";
++  };
+   benpye = {
+     email = "ben@curlybracket.co.uk";
+     github = "benpye";
