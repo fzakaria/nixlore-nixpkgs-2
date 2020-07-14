@@ -1,33 +1,27 @@
 From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yubikey-agent: init at 0.1.3
-Date: Tue, 14 Jul 2020 20:34:54 +0000
-Message-ID: <92936.rc454628056@nixpkgs.nixlore.dev>
-In-Reply-To: <92936.rc453306828@nixpkgs.nixlore.dev>
-References: <92936@nixpkgs.nixlore.dev> <92936.rc453306828@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 20:45:38 +0000
+Message-ID: <92936.rc454633991@nixpkgs.nixlore.dev>
+In-Reply-To: <92936.rc453307307@nixpkgs.nixlore.dev>
+References: <92936@nixpkgs.nixlore.dev> <92936.rc453307307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#discussion_r454628056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92936#discussion_r454633991
 X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/tools/security/yubikey-agent/default.nix b/pkgs/tools/security/yubikey-agent/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    services.yubikey-agent.pinentryFlavor = mkDefault defaultPinentryFlavor;
 > +
-> +    environment.systemPackages = [ cfg.package ];
-> +    systemd.packages = [ cfg.package ];
-> +
-> +    # This overrides the systemd user unit shipped with the
-> +    # yubikey-agent package
-> +    systemd.user.services.yubikey-agent = mkIf (cfg.pinentryFlavor != null) {
+> +  postInstall = ''
+> +    wrapProgram $out/bin/yubikey-agent --suffix PATH : $(dirname ${pinentry}/${pinentryBinaryPath})
+> +  ''
+> +  + lib.optionalString stdenv.isLinux ''
+> +    mkdir -p $out/lib/systemd/user
+> +    substitute ${./yubikey-agent.service} $out/lib/systemd/user/yubikey-agent.service \
+> +      --replace '/usr/local/bin' "$out/bin"
 
-I applied this patch, exactly as in your message, on top of d883cfad, but I still got the same problem.
-
-I've found the issue: my configuation.nix doesn't set `programs.gnupg.agent.enable` or `programs.gnupg.agent.pinentryFlavor`.  The gnupg mkDefault is only evaluated if `programs.gnupg.agent.enable` is true; which means you can only get the useful defaulting behaviour if you choose to run the gpg-agent.
-
-It would be possible, but not easy, to edit the gnupg module to always apply the `mkDefault`, but I'm not sure it's the right solution for us here.
-
-I don't like the current copypaste solution but I don't think we've found anything better quite yet. Maybe we could extract a separate `pinentry` module, which just does the defaulting behaviour, and reference it from `gnupg` and `yubikey-agent`?
+I suspect that moving to `substituteAll` and moving to an upstream systemd service like in https://github.com/FiloSottile/yubikey-agent/pull/43 are mutually exclusive.  I'm more keen on using an upstream systemd service, so I'll see how that PR plays out.
