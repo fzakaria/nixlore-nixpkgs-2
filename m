@@ -1,36 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/54] gnome3.iagno: 3.34.5 -> 3.34.8
-Date: Tue, 14 Jul 2020 12:29:09 +0000
-Message-ID: <93114.patch.9921ec16b34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/54] clutter: 1.26.2 -> 1.26.4
+Date: Tue, 14 Jul 2020 12:29:10 +0000
+Message-ID: <93114.patch.b299ce23600a@nixpkgs.nixlore.dev>
 In-Reply-To: <93114@nixpkgs.nixlore.dev>
 References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/9921ec16b34f095c3b1a9126c6b5194b58e51c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/b299ce23600ab5197f0ac84dfe5b00b318eb2f98
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/iagno/default.nix | 4 ++--
+ pkgs/development/libraries/clutter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/iagno/default.nix b/pkgs/desktops/gnome-3/games/iagno/default.nix
-index 028684114ecd..f26148f3bd64 100644
---- a/pkgs/desktops/gnome-3/games/iagno/default.nix
-+++ b/pkgs/desktops/gnome-3/games/iagno/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/libraries/clutter/default.nix b/pkgs/development/libraries/clutter/default.nix
+index 32e723671e8c..6cb2ac604436 100644
+--- a/pkgs/development/libraries/clutter/default.nix
++++ b/pkgs/development/libraries/clutter/default.nix
+@@ -5,14 +5,14 @@
  
+ let
+   pname = "clutter";
+-  version = "1.26.2";
++  version = "1.26.4";
+ in
  stdenv.mkDerivation rec {
-   pname = "iagno";
--  version = "3.34.5";
-+  version = "3.34.8";
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/iagno/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "05qywjcar29vk29yvbxwlddxhwlrvllgjw7srmlz5811hc5m0a1m";
-+    sha256 = "1kbh9cnsm7x788dd59zga06bq4343ks2jiyxyc15k64n2ririfnh";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0mif1qnrpkgxi43h7pimim6w6zwywa16ixcliw0yjm9hk0a368z7";
++    sha256 = "1rn4cd1an6a9dfda884aqpcwcgq8dgydpqvb19nmagw4b70zlj4b";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" ];
