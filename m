@@ -1,15 +1,32 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "deingithub" <deingithub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.16.1 -> 1.17.0
-Date: Tue, 14 Jul 2020 12:05:25 +0000
-Message-ID: <93072.c658141580@nixpkgs.nixlore.dev>
-In-Reply-To: <93072@nixpkgs.nixlore.dev>
-References: <93072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.discordpy: 1.3.3 -> 1.3.4
+Date: Tue, 14 Jul 2020 12:12:11 +0000
+Message-ID: <93109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93072#issuecomment-658141580
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93109
+X-GitHub-Login: deingithub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+###### Motivation for this change
+[1.3.3 is broken](https://github.com/Rapptz/discord.py/issues/5109).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93109
+base-commit: 1facbd61b179670e6ce6945957c83bf345ddb1b4
