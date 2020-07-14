@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-2: parameterized systemd executable
-Date: Tue, 14 Jul 2020 19:45:01 +0000
-Message-ID: <93110.merged.1594755901@nixpkgs.nixlore.dev>
-In-Reply-To: <93110@nixpkgs.nixlore.dev>
-References: <93110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: 0.16.0.0 -> 0.16.0.1
+Date: Tue, 14 Jul 2020 19:50:12 +0000
+Message-ID: <93132.merged.1594756212@nixpkgs.nixlore.dev>
+In-Reply-To: <93132@nixpkgs.nixlore.dev>
+References: <93132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93110
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93132
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c10b75288350cf58f1d47d2cc3ad352a05a102f.
+Merged into master as 33d763deb1e11cbae8897bec9ae11e806b2b7bb3.
