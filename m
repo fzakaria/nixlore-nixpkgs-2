@@ -1,44 +1,47 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.03] syncthing: 1.3.4 -> 1.6.1
-Date: Tue, 14 Jul 2020 13:58:32 +0000
-Message-ID: <93123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] syncthing: 1.3.4 -> 1.4.0
+Date: Tue, 14 Jul 2020 13:58:33 +0000
+Message-ID: <93123.patch.65eebab118fc@nixpkgs.nixlore.dev>
+In-Reply-To: <93123@nixpkgs.nixlore.dev>
+References: <93123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93123/commits/65eebab118fc28bdb8c14462b75ad799a5f521e5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-syncthing is very old, fix issue #92271.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via `nixosTest.syncthing-init nixosTests.syncthing-relay`
-- [x] Tested compilation of all pkgs that depend on this change
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.4.0
+(cherry picked from commit d27b2f842cf0de852e4aa4baa66715e9f897de71)
 ---
-```
-7 packages updated:
-qsyncthingtray syncthing (1.3.4 → 1.6.1) syncthing-cli (1.3.4 → 1.6.1) syncthing-discovery (1.3.4 → 1.6.1) syncthing-gtk syncthing-gtk syncthing-relay (1.3.4 → 1.6.1)
+ pkgs/applications/networking/syncthing/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/rnhmjoj/.cache/nixpkgs-review/pr-93123-1/build.nix
-[6 built, 54 copied (169.9 MiB), 33.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/93123
-6 packages built:
-python27Packages.syncthing-gtk qsyncthingtray syncthing syncthing-cli syncthing-discovery syncthing-relay
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/93123
-base-commit: 1a92d0abfcdbafc5c6e2fdc24abf2cc5e011ad5a
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 2d7624ed89cb..516acab10f8b 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -3,19 +3,17 @@
+ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+-      version = "1.3.4";
++      version = "1.4.0";
+       name = "${stname}-${version}";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "076k06p2vqqz2r5bgvqkjipnhznbfbalp3pa2gjm2j9hy7nldr9f";
++        sha256 = "049f9h03qq9a7pa8ngwampwf5xc7kr7mm473zn56yl3nrmv0nid6";
+       };
+ 
+-      goPackagePath = "github.com/syncthing/syncthing";
+-
+-      modSha256 = "10fgfjip5xr8lim2z0dh7399xpcnhxis9s9yd36fk934h1k1hwzd";
++      modSha256 = "1qq0979cm42wd3scy3blyi0hg67mkghis9r5rn2x1lqi2b982wfh";
+ 
+       patches = [
+         ./add-stcli-target.patch
