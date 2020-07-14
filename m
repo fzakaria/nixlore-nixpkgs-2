@@ -1,45 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] syncthing: 1.4.0 -> 1.4.1
-Date: Tue, 14 Jul 2020 13:58:34 +0000
-Message-ID: <93123.patch.14966af55b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] syncthing: 1.4.1 -> 1.4.2
+Date: Tue, 14 Jul 2020 13:58:35 +0000
+Message-ID: <93123.patch.32498a7bc162@nixpkgs.nixlore.dev>
 In-Reply-To: <93123@nixpkgs.nixlore.dev>
 References: <93123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93123/commits/14966af55b84dee5946e27520042d794b52f6869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93123/commits/32498a7bc16297b1f8cc4bc4debbe0f03920f858
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.4.1
-(cherry picked from commit beeb70c85721b4ef615448bee05263c0edab0712)
+Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.4.2
+(cherry picked from commit b3fbd221499e2233a65bfc11e286f161b9e75d51)
 ---
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 516acab10f8b..b26eef5f0a75 100644
+index b26eef5f0a75..c880f7db8669 100644
 --- a/pkgs/applications/networking/syncthing/default.nix
 +++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,17 +3,17 @@
+@@ -3,14 +3,14 @@
  let
    common = { stname, target, postInstall ? "" }:
      buildGoModule rec {
--      version = "1.4.0";
-+      version = "1.4.1";
+-      version = "1.4.1";
++      version = "1.4.2";
        name = "${stname}-${version}";
  
        src = fetchFromGitHub {
          owner  = "syncthing";
          repo   = "syncthing";
          rev    = "v${version}";
--        sha256 = "049f9h03qq9a7pa8ngwampwf5xc7kr7mm473zn56yl3nrmv0nid6";
-+        sha256 = "0knrgzfid9k3fl1r83rgvd8vzpssa41ai53f5didml369jfyjdk7";
+-        sha256 = "0knrgzfid9k3fl1r83rgvd8vzpssa41ai53f5didml369jfyjdk7";
++        sha256 = "0pfzpbdir2agwsyfjh1rxlyyd225xmyrr4k2g4vlg5r12kpcjwya";
        };
  
--      modSha256 = "1qq0979cm42wd3scy3blyi0hg67mkghis9r5rn2x1lqi2b982wfh";
-+      modSha256 = "0qjhb55nd8mlnswbk8bgl2sb9angmv8fnympmmyqj1dqa7lcs87z";
- 
-       patches = [
-         ./add-stcli-target.patch
+       modSha256 = "0qjhb55nd8mlnswbk8bgl2sb9angmv8fnympmmyqj1dqa7lcs87z";
