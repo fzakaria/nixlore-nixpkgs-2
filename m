@@ -1,31 +1,24 @@
-From: "Lassulus" <github@lassul.us>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-Date: Tue, 14 Jul 2020 21:39:33 +0000
-Message-ID: <93154.patch.2679946c858f@nixpkgs.nixlore.dev>
-In-Reply-To: <93154@nixpkgs.nixlore.dev>
-References: <93154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: Fix build flags
+Date: Tue, 14 Jul 2020 21:50:09 +0000
+Message-ID: <93128.rc454666258@nixpkgs.nixlore.dev>
+In-Reply-To: <93128.patch.d2694d936ef8@nixpkgs.nixlore.dev>
+References: <93128@nixpkgs.nixlore.dev> <93128.patch.d2694d936ef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93154/commits/2679946c858f01e8fa17deb9cf0b278559f42101
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93128#discussion_r454666258
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix       | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -193,13 +194,15 @@ stdenv.mkDerivation (args // {
+>      # This needs to be done after postBuild: packages like `cargo` do a pushd/popd in
+>      # the pre/postBuild-hooks that need to be taken into account before gathering
+>      # all binaries to install.
+> -    bins=$(find $releaseDir \
+> +    mkdir -p $tmpDir
+> +    cp -vr $releaseDir/* $tmpDir/
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 8179fbfc0c3b..4b8a1238c010 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -46,6 +46,7 @@
- 
- # Hardening
- , graphene-hardened-malloc
-+# crashes with intel driver
- , useHardenedMalloc ? false
- 
- # Whether to disable multiprocess support to work around crashing tabs
+Before merging, the `-v` should be removed.
