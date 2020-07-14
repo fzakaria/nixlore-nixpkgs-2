@@ -1,61 +1,31 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage: broken installCheckPhase and ignore custom installCheckPhase
-Date: Tue, 14 Jul 2020 13:36:51 +0000
-Message-ID: <93119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbs2: 0.1.1 -> 0.1.2
+Date: Tue, 14 Jul 2020 13:47:12 +0000
+Message-ID: <93120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93119
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93120
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-It is a regression since #91689.
+###### Motivation for this change
 
-1. When `doInstallCheck = true`, `cargo test` will be run and result in infinite `Blocking waiting for file lock on build directory`.
-2. The custom `installCheckPhase` is always ignored and overrided by `cargo test`.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Choose any rust package using `buildRustPackage` with custom `installCheckPhase`, like `rls`.
-2. Build it with `nix build -f . rls -L`.
-3. The log shows that it ignores custom `installCheckPhase` and tries to run `cargo test`, but stuck in `Blocking waiting for file lock on build directory`.
-
-**Expected behavior**
-- It should print `custom check phase` and be built successfully.
-- Without setting `installCheckPhase`, it should correctly run `cargo test` without infinite blocking.
-
-**Additional context**
-#91689 (may accidentally) mixes hooks, flags, phase scripts of `checkPhase` and `installCheckPhase`, and breaks some packages (including `rls` and #91359).
-I think it is poor designed and should be reverted.
-
-**Notify maintainers**
-
-@Flakebi
-cc @zowoq  @symphorien
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.50, NixOS, 20.09pre234194.8d05772134f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre234194.8d05772134f"`
- - channels(oxa): `"home-manager, mozilla"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - buildRustPackage
-  - rls
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93119
+GitHub: https://github.com/NixOS/nixpkgs/pull/93120
+base-commit: 42d34c739972e3b8254213d3b314d242d9a870c0
