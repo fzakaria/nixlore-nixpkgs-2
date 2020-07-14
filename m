@@ -1,27 +1,32 @@
-From: "claudiiii" <claudiiii@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
-Date: Tue, 14 Jul 2020 19:00:49 +0000
-Message-ID: <93134.rc454577214@nixpkgs.nixlore.dev>
-In-Reply-To: <93134.rc454564522@nixpkgs.nixlore.dev>
-References: <93134@nixpkgs.nixlore.dev> <93134.rc454564522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bdf2psf: 1.195 -> 1.196
+Date: Tue, 14 Jul 2020 19:13:39 +0000
+Message-ID: <93138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#discussion_r454577214
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93138
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-> @@ -8,12 +8,12 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "vector-im";
->      repo = "riot-desktop";
->      rev = "v${version}";
-> -    sha256 = "0l1ih7rkb0nnc79607kkg0k69j9kwqrczhgkqzsmvqxjz7pk9kgn";
-> +    sha256 = "1igln0a8inxamknsds524k8k7934frc7jjn6y9bn43d0mq2j2vh4";
->    };
->    electron = electron_7;
+###### Motivation for this change
+Version bump
 
-It works with Electron 9 but mesa complains about missing iris drivers and there is no tray icon. But this might only be a problem on 20.03 and not unstable.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change(ttyp0, gohufont)
+- [x] Tested execution of all binary files (none)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93138
+base-commit: e99389a94238c5c9086e6bf357a8969ca5ac48f5
