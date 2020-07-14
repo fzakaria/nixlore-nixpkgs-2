@@ -1,28 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "david-sawatzke" <david-sawatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
-Date: Tue, 14 Jul 2020 12:26:51 +0000
-Message-ID: <93073.rc454318234@nixpkgs.nixlore.dev>
-In-Reply-To: <93073.rc454312460@nixpkgs.nixlore.dev>
-References: <93073@nixpkgs.nixlore.dev> <93073.rc454312460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easypdkprog: 1.2 -> 1.3
+Date: Tue, 14 Jul 2020 12:27:06 +0000
+Message-ID: <93113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r454318234
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93113
+X-GitHub-Login: david-sawatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -992,24 +1008,18 @@ in
-> [...]
-> +      "tmpfiles.d".source = (pkgs.symlinkJoin {
-> +        name = "tmpfiles.d";
-> +        paths = cfg.tmpfiles.packages;
-> +        postBuild = ''
-> +          for i in $(cat $pathsPath); do
-> +            test -d $i/lib/tmpfiles.d || (
-> +              echo "ERROR: The path $i was passed to systemd.tmpfiles.packages but does not contain the folder lib/tmpfiles.d"
-> +              exit 1
+###### Motivation for this change
 
-I'm >90% sure this works and tested it with `systemd.tmpfiles.packages = [ pkgs.hello ];`.
-Actually… yeah, this probably only exits the subshell, *but* all phases run with `set -e`, so this does fail the whole build.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93113
+base-commit: 196e480ef7cf3c743dffee9c1e51e21d34ec5584
