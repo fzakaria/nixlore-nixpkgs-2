@@ -1,40 +1,80 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/54] gtk3: 3.24.13 -> 3.24.18
-Date: Tue, 14 Jul 2020 12:28:52 +0000
-Message-ID: <93114.patch.3d3b1313b054@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/54] libpeas: 1.24.0 -> 1.24.1
+Date: Tue, 14 Jul 2020 12:28:53 +0000
+Message-ID: <93114.patch.8dc1cc4b4030@nixpkgs.nixlore.dev>
 In-Reply-To: <93114@nixpkgs.nixlore.dev>
 References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/3d3b1313b05451f5ca2f5aac39c4f20664164cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/8dc1cc4b40300ef4c2411c9be15224f0ece6bf90
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 8bf3b33cf232e3babe07d4f7b5d4ee6bcdcd2512)
 ---
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/libpeas/default.nix |  8 ++-----
+ .../libpeas/fix-libpeas-gtk-pc.patch          | 22 -------------------
+ 2 files changed, 2 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index f0d5d9d9bf2e..60e4f9c86cb2 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -48,7 +48,7 @@ with stdenv.lib;
+diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
+index a4632924a93a..e73f98cd21dc 100644
+--- a/pkgs/development/libraries/libpeas/default.nix
++++ b/pkgs/development/libraries/libpeas/default.nix
+@@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtk+3";
--  version = "3.24.13";
-+  version = "3.24.18";
+   pname = "libpeas";
+-  version = "1.24.0";
++  version = "1.24.1";
  
-   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
-   outputBin = "dev";
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "1a9hi7k59q0kqx0n3xhsk1ly23w9g9ncllnay1756g0yrww5qxsc";
-+    sha256 = "1lia2ybd1661j6mvrc00iyd50gm7sy157bdzlyf4mr028rzzzspm";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1yg6r0srz3knhgvplprl3pikrq5c02dmdxgfwcynd6hjih9h16hb";
++    sha256 = "1162dr7smmfb02czmhshr0f93hqj7w0nw29bys5lzfvwarxcyflw";
    };
  
-   patches = [
+   nativeBuildInputs = [ pkgconfig meson ninja gettext gobject-introspection ];
+@@ -20,10 +20,6 @@ stdenv.mkDerivation rec {
+     gobject-introspection
+   ];
+ 
+-  patches = [
+-    ./fix-libpeas-gtk-pc.patch
+-  ];
+-
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
+diff --git a/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch b/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
+deleted file mode 100644
+index 8016939716d9..000000000000
+--- a/pkgs/development/libraries/libpeas/fix-libpeas-gtk-pc.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/libpeas-gtk/meson.build b/libpeas-gtk/meson.build
+-index bf590de..00def42 100644
+---- a/libpeas-gtk/meson.build
+-+++ b/libpeas-gtk/meson.build
+-@@ -111,10 +111,17 @@ libpeas_gtk_test_dep = declare_dependency(
+-   sources: libpeas_gtk_dep_sources,
+- )
+- 
+-+libpeas_gtk_pc_reqs = [
+-+  glib_dep,
+-+  gtk_dep,
+-+  package_string + ' >= @0@'.format(version)
+-+]
+-+
+- libpeas_gtk_pc = pkg.generate(
+-   libpeas_gtk_sha,
+-   name: package_gtk_string,
+-   description: 'GObject plugins library widgetery',
+-+  requires: libpeas_gtk_pc_reqs,
+-   subdirs: package_string,
+-   install_dir: pkgconfigdir,
+- )
