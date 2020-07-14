@@ -1,17 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bee: init at 0.1.0
-Date: Tue, 14 Jul 2020 09:36:53 +0000
-Message-ID: <91825.r447948145@nixpkgs.nixlore.dev>
-In-Reply-To: <91825@nixpkgs.nixlore.dev>
-References: <91825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: fix cargoBuildFlags
+Date: Tue, 14 Jul 2020 12:56:18 +0000
+Message-ID: <91689.rc454335264@nixpkgs.nixlore.dev>
+In-Reply-To: <91689.rc449347873@nixpkgs.nixlore.dev>
+References: <91689@nixpkgs.nixlore.dev> <91689.rc449347873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91825#pullrequestreview-447948145
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91689#discussion_r454335264
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -199,7 +199,7 @@ stdenv.mkDerivation (args // {
+>        -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \))
+>    '';
+>  
+> -  checkPhase = args.checkPhase or (let
+> +  installCheckPhase = args.checkPhase or (let
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+It is wrong. It should be at least `installCheckPhase = args.installCheckPhase or ...`.
+Now it overrides the original `installCheckPhase` and also breaks #91359 (infinite `Blocking waiting for file lock`).
