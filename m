@@ -1,54 +1,32 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.21.23 -> 0.21.25
-Date: Tue, 14 Jul 2020 20:00:23 +0000
-Message-ID: <93143.patch.292c914f03e8@nixpkgs.nixlore.dev>
-In-Reply-To: <93143@nixpkgs.nixlore.dev>
-References: <93143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatbuffers: 1.11.0 -> 1.12.0
+Date: Tue, 14 Jul 2020 20:03:16 +0000
+Message-ID: <93144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93143/commits/292c914f03e8ea7bc09db0634eca71507d8cd87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93144
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+###### Motivation for this change
+https://github.com/google/flatbuffers/releases/tag/v1.12.0
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 44118277a28b..d013f4318964 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -110,29 +110,15 @@ let
- 
-     in stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.21.23";
-+      version = "0.21.25";
- 
-       src = fetchFromGitHub {
-         owner  = "MusicPlayerDaemon";
-         repo   = "MPD";
-         rev    = "v${version}";
--        sha256 = "0jnhjhm1ilpcwb4f58b8pgyzjq3dlr0j2xyk0zck0afwkdxyj9cb";
-+        sha256 = "1yjp8pwr2zn0mp39ls1w0pl37zrjn5m9ycgjmcsw2wpa4709r356";
-       };
- 
--      # Won't be needed when 0.21.24 will be out
--      patches = [
--        # Tests fail otherwise, see https://github.com/MusicPlayerDaemon/MPD/issues/844
--        (fetchpatch {
--          url = "https://github.com/MusicPlayerDaemon/MPD/commit/7aea2853612743e111ae5e947c8d467049e291a8.patch";
--          sha256 = "1bmxlsaiz3wlg1yyc4rkwsmgvc0pirv0s1vdxxsn91yssmh16c2g";
--          excludes = [
--            # The patch fails otherwise because it tries to update the NEWS
--            # file which doesn't have the title "ver 0.21.24" yet.
--            "NEWS"
--          ];
--        })
--      ];
--
-       buildInputs = [
-         glib
-         boost
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93144
+base-commit: 87eb9e334aa87b98f74cffc768e81e806a81ba51
