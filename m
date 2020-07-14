@@ -1,13 +1,13 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustPackage: fix cargoBuildFlags
-Date: Tue, 14 Jul 2020 12:56:18 +0000
-Message-ID: <91689.rc454335264@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 13:01:32 +0000
+Message-ID: <91689.rc454338448@nixpkgs.nixlore.dev>
 In-Reply-To: <91689.rc449347873@nixpkgs.nixlore.dev>
 References: <91689@nixpkgs.nixlore.dev> <91689.rc449347873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91689#discussion_r454335264
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91689#discussion_r454338448
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  checkPhase = args.checkPhase or (let
 > +  installCheckPhase = args.checkPhase or (let
 
-It is wrong. It should be at least `installCheckPhase = args.installCheckPhase or ...`.
-Now it overrides the original `installCheckPhase` and also breaks #91359 (infinite `Blocking waiting for file lock`).
+I'm trying to fix the original problem in a different way atm to get this patch reverted btw.
