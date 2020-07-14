@@ -1,44 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/54] [20.03] Gnome 3.34 updates (the sequel)
-Date: Tue, 14 Jul 2020 12:28:25 +0000
-Message-ID: <93114@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/54] shotwell: 0.31.0 -> 0.31.1
+Date: Tue, 14 Jul 2020 12:28:26 +0000
+Message-ID: <93114.patch.55440620d288@nixpkgs.nixlore.dev>
+In-Reply-To: <93114@nixpkgs.nixlore.dev>
+References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/55440620d288fbba110106227eb4a6b3f03b1c0a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have:
-* ran `update.nix`
-* excluded updates that didn't make sense
-* did one's outside the version bound that did make sense
-* did backports from master where possible
-
-I haven't built anything, not sure if I should split this into a `staging-20.03` PR and a `release-20.03` PR.
-
 ---
+ pkgs/applications/graphics/shotwell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This is a re-PR of https://github.com/NixOS/nixpkgs/pull/85974, but on a gnome-20.03 branch in nixpkgs because I need a hydra jobset.
-
-https://hydra.nixos.org/jobset/nixpkgs/gnome-stable#tabs-evaluations
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/93114
-base-commit: 3e24c3ecc0c458c400fe4fedfbbf8dccb9e6d52d
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 79bc743fbf01..f84986cb598c 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -39,11 +39,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shotwell";
+-  version = "0.31.0";
++  version = "0.31.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1pwq953wl7h9cvw7rvlr6pcbq9w28kkr7ddb8x2si81ngp0imwyx";
++    sha256 = "0mbgrad4d4snffw2z3rkhwqq1bkxdgy52pblx99vjadvpgspb034";
+   };
+ 
+   nativeBuildInputs = [
