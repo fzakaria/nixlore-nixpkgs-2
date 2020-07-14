@@ -1,38 +1,43 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Staff-d" <Staff-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monero: 0.16.0.0 -> 0.16.0.1
-Date: Tue, 14 Jul 2020 17:25:00 +0000
-Message-ID: <93132.patch.e39d0ad4734c@nixpkgs.nixlore.dev>
-In-Reply-To: <93132@nixpkgs.nixlore.dev>
-References: <93132@nixpkgs.nixlore.dev>
+Subject: "boost::bad_format_string" exception when using a flake to build a python package
+Date: Tue, 14 Jul 2020 17:30:49 +0000
+Message-ID: <93133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93132/commits/e39d0ad4734ca88376004b01a67f4b5cd240b94b
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93133
+X-GitHub-Login: Staff-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/monero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've created a small, nonsensical python library to test the new, experimental flakes. 
+It fails to build as soon as I enable a pylint, or in fact, any other tool like `pytest-cov` that requires an `addopts` entry in the `setup.cfg`. I'd love to fix this bug myself but the error message is really generic. 
 
-diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
-index ed6ff8b7284e..255cb8aaeabb 100644
---- a/pkgs/applications/blockchains/monero/default.nix
-+++ b/pkgs/applications/blockchains/monero/default.nix
-@@ -10,13 +10,13 @@ assert stdenv.isDarwin -> IOKit != null;
- 
- stdenv.mkDerivation rec {
-   pname = "monero";
--  version = "0.16.0.0";
-+  version = "0.16.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    sha256 = "0x74h5z0nxxxip97ibc854pqmrgd8r4d6w62m424f66i8gbzfskh";
-+    sha256 = "0n2cviqm8radpynx70fc0819k1xknjc58cvb4whlc49ilyvh8ky6";
-     fetchSubmodules = true;
-   };
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Checkout the "bug-report" branch from my [project]( https://github.com/Staff-d/flakey-lib/tree/bug-report)
+2. Execute `nix --experimental-features 'nix-command flakes' build` in the root folder
+3. Observe the following error message `error: boost::bad_format_string: format-string is ill-formed`
+4. Remove the `tools:pytest` section from the [setup.cfg](https://github.com/Staff-d/flakey-lib/blob/bug-report/flakey_lib/setup.cfg#L4) and execute `nix build` again. It succeeds.
+
+**Expected behavior**
+I expect nix-build to work even when a `tools` section is present in the setup.cfg.
+
+**Notify maintainers**
+@edolstra 
+
+**Metadata**
+`nix-shell -p nix-info --run "nix-info -m"`
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/pb3ldd73g4izhvd0k4bj76if9zws2a72-nix-info
+copying path '/nix/store/pb3ldd73g4izhvd0k4bj76if9zws2a72-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-106-generic, Linux Mint, 19.1 (Tessa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200622_334e26b`
+ - channels(sebastian): `"nixpkgs-20.09pre216190.6b6f9d769a5"`
+ - nixpkgs: `/home/sebastian/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93133
