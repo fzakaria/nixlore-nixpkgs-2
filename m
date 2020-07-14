@@ -1,21 +1,29 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: 9.6.1 -> 9.8.0
-Date: Tue, 14 Jul 2020 08:25:02 +0000
-Message-ID: <93091.r447894629@nixpkgs.nixlore.dev>
-In-Reply-To: <93091@nixpkgs.nixlore.dev>
-References: <93091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routino: enable on darwin
+Date: Tue, 14 Jul 2020 08:27:32 +0000
+Message-ID: <93085.rc454190656@nixpkgs.nixlore.dev>
+In-Reply-To: <93085.patch.2952029a4df3@nixpkgs.nixlore.dev>
+References: <93085@nixpkgs.nixlore.dev> <93085.patch.2952029a4df3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93091#pullrequestreview-447894629
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93085#discussion_r454190656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/routino/default.nix b/pkgs/tools/misc/routino/default.nix
+> @@ -9,19 +9,33 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    nativeBuildInputs = [ perl ];
+>  
+>    buildInputs = [ zlib bzip2 ];
+>  
+>    outputs = [ "out" "doc" ];
+>  
+> +  preConfigure = "LD=$CC";
 
-LGTM
-
-automated tests passed
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+```suggestion
+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin "LD=$CC";
+```
