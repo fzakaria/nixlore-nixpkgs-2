@@ -1,19 +1,17 @@
-From: "Algram" <Algram@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrazer daemon stopped working
-Date: Tue, 14 Jul 2020 06:59:52 +0000
-Message-ID: <92959.c658007188@nixpkgs.nixlore.dev>
-In-Reply-To: <92959@nixpkgs.nixlore.dev>
-References: <92959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rocm-opencl-icd: init at 3.5.0
+Date: Tue, 14 Jul 2020 07:13:29 +0000
+Message-ID: <92914.r447845980@nixpkgs.nixlore.dev>
+In-Reply-To: <92914@nixpkgs.nixlore.dev>
+References: <92914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92959#issuecomment-658007188
-X-GitHub-Login: Algram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92914#pullrequestreview-447845980
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanjs I changed my setup so that sway gets started via GDM. Now it works! It seems like something the displayManager adds is needed for openrazer.
+Approved.
 
-One follow up question: Is there an easy way to quickly test openrazer 2.8.0? I have a Razer Viper Ultimate and support for this mouse is only in the latest release.
-
-Thanks a lot!
+Reviewed-by: acowley <acowley@users.noreply.github.com>
