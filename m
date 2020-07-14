@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustPackage: fix cargoBuildFlags
-Date: Tue, 14 Jul 2020 13:01:32 +0000
-Message-ID: <91689.rc454338448@nixpkgs.nixlore.dev>
-In-Reply-To: <91689.rc449347873@nixpkgs.nixlore.dev>
-References: <91689@nixpkgs.nixlore.dev> <91689.rc449347873@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2020 13:06:20 +0000
+Message-ID: <91689.rc454341446@nixpkgs.nixlore.dev>
+In-Reply-To: <91689.patch.226b405b3f1e@nixpkgs.nixlore.dev>
+References: <91689@nixpkgs.nixlore.dev> <91689.patch.226b405b3f1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91689#discussion_r454338448
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91689#discussion_r454341446
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,9 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  checkPhase = args.checkPhase or (let
 > +  installCheckPhase = args.checkPhase or (let
+>      argstr = "${stdenv.lib.optionalString (checkType == "release") "--release"} --target ${rustTarget} --frozen";
+>    in ''
+>      ${stdenv.lib.optionalString (buildAndTestSubdir != null) "pushd ${buildAndTestSubdir}"}
 
-I'm trying to fix the original problem in a different way atm to get this patch reverted btw.
+The next line runs `preCheck` hook in `installCheckPhase`, which is quite a weird behavior.
+So does `postCheck`.
