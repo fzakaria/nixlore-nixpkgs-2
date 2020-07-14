@@ -1,19 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: Fix build flags
-Date: Tue, 14 Jul 2020 22:00:02 +0000
-Message-ID: <93128.r448496724@nixpkgs.nixlore.dev>
-In-Reply-To: <93128@nixpkgs.nixlore.dev>
-References: <93128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 83.0.4103.116 -> 84.0.4147.89
+Date: Tue, 14 Jul 2020 22:12:33 +0000
+Message-ID: <93149.r448502656@nixpkgs.nixlore.dev>
+In-Reply-To: <93149@nixpkgs.nixlore.dev>
+References: <93149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93128#pullrequestreview-448496724
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93149#pullrequestreview-448502656
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Tested with `tokei`, which also exhibited problems (https://github.com/NixOS/nixpkgs/pull/91298#issuecomment-647869253) -- now it shows yaml serialization in `tokei --help`!
+Built and briefly tested `chromium` and `nixosTests.chromium` on `x86_64-linux`. Tested youtube, twitch, and as well as WebGL. They all seem to be working fine for me.
 
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
