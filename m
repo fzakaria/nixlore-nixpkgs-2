@@ -1,17 +1,29 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm{8,11}-ce: init at 20.1.0
-Date: Tue, 14 Jul 2020 19:42:27 +0000
-Message-ID: <93139.c658375747@nixpkgs.nixlore.dev>
-In-Reply-To: <93139@nixpkgs.nixlore.dev>
-References: <93139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Tue, 14 Jul 2020 19:43:18 +0000
+Message-ID: <93073.rc454600023@nixpkgs.nixlore.dev>
+In-Reply-To: <93073.rc454327773@nixpkgs.nixlore.dev>
+References: <93073@nixpkgs.nixlore.dev> <93073.rc454327773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93139#issuecomment-658375747
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r454600023
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a bad idea. Tough I have graalvm core working in my PR, holding back because I still don't have the graalpython/graal-js and other polyglots working yet. Can you confirm if the polyglot binaries work? If so this will be a good interim solution. One of my biggest problem in my PR is lack of response and comments from maintainers. I think I will continue on my PR next month using newer version, many of the problems I was hitting have been resolved in newer releases after I reported them upstream.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -749,6 +749,22 @@ in
+> [...]
+> +      description = ''
+> +        List of packages containing <command>systemd-tmpfiles</command> rules.
+> +
+> +        All found files in
+> +        <filename><replaceable>pkg</replaceable>/lib/tmpfiles.d</filename>
+> +        will be included.
+> +
+> +        If a <filename>lib</filename> output is available, rules are searched there.
 
-Alternatively we can say, screw the polyglots and let's get the core working properly, hence why I'm trying to make the libraries independent from the rest (perhaps an overly-abitious pursuit).
+How about: "If a <filename>lib</filename> output is available, rules are searched there and only there. If there is <filename>lib</filename> it will fall back to <filename>out</filename> and if that does not exist either, the default output will be used."
+
+Although this should maybe just be documented somewhere "generically". As in, explain `getOutput` in some part of the manual and reference if for options like this, because there are probably a bunch of them.
