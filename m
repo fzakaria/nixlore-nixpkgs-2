@@ -1,27 +1,32 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
-Date: Tue, 14 Jul 2020 17:11:09 +0000
-Message-ID: <93073.rc454511686@nixpkgs.nixlore.dev>
-In-Reply-To: <93073.rc454312460@nixpkgs.nixlore.dev>
-References: <93073@nixpkgs.nixlore.dev> <93073.rc454312460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero: 0.16.0.0 -> 0.16.0.1
+Date: Tue, 14 Jul 2020 17:24:59 +0000
+Message-ID: <93132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r454511686
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93132
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -992,24 +1008,18 @@ in
-> [...]
-> +      "tmpfiles.d".source = (pkgs.symlinkJoin {
-> +        name = "tmpfiles.d";
-> +        paths = cfg.tmpfiles.packages;
-> +        postBuild = ''
-> +          for i in $(cat $pathsPath); do
-> +            test -d $i/lib/tmpfiles.d || (
-> +              echo "ERROR: The path $i was passed to systemd.tmpfiles.packages but does not contain the folder lib/tmpfiles.d"
-> +              exit 1
+###### Motivation for this change
+Version bump
 
-Ah right, set -e will make it fail. Sorry for the noise!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93132
+base-commit: 97054ce8805d7ce7dd432eae6e5a45917d4d3146
