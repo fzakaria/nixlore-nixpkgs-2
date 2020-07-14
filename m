@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pytelegrambotapi: 3.7.1 -> 3.7.2
-Date: Tue, 14 Jul 2020 17:04:19 +0000
-Message-ID: <93131.patch.9354f71d6362@nixpkgs.nixlore.dev>
-In-Reply-To: <93131@nixpkgs.nixlore.dev>
-References: <93131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Tue, 14 Jul 2020 17:11:09 +0000
+Message-ID: <93073.rc454511686@nixpkgs.nixlore.dev>
+In-Reply-To: <93073.rc454312460@nixpkgs.nixlore.dev>
+References: <93073@nixpkgs.nixlore.dev> <93073.rc454312460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93131/commits/9354f71d6362c4d3b5c55ac560c95fc93cb892b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r454511686
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -992,24 +1008,18 @@ in
+> [...]
+> +      "tmpfiles.d".source = (pkgs.symlinkJoin {
+> +        name = "tmpfiles.d";
+> +        paths = cfg.tmpfiles.packages;
+> +        postBuild = ''
+> +          for i in $(cat $pathsPath); do
+> +            test -d $i/lib/tmpfiles.d || (
+> +              echo "ERROR: The path $i was passed to systemd.tmpfiles.packages but does not contain the folder lib/tmpfiles.d"
+> +              exit 1
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index 9a61fa1f543f..9434944a1f7a 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyTelegramBotAPI";
--  version = "3.7.1";
-+  version = "3.7.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8ef8e54098efd29a6bcac28d127480ae2b7491c1d33e4e0c7bbf0fc8949e0fae";
-+    sha256 = "1jbd2npa942f3bqwpvc6kb3b9jxk7ksczd4grrdimfb6w7binzv4";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+Ah right, set -e will make it fail. Sorry for the noise!
