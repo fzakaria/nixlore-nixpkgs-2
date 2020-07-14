@@ -1,60 +1,21 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.gnome3: enable debug mode
-Date: Tue, 14 Jul 2020 02:36:17 +0000
-Message-ID: <93089.patch.13e22e4607da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gnome3: enable debug mode
+Date: Tue, 14 Jul 2020 02:47:49 +0000
+Message-ID: <93089.r447746951@nixpkgs.nixlore.dev>
 In-Reply-To: <93089@nixpkgs.nixlore.dev>
 References: <93089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93089/commits/13e22e4607da6537b001c0e9d6d5b8b6273e78ae
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93089#pullrequestreview-447746951
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests fail too often on Hydra without much of a hint what went wrong. Hopefully, this will provide some clue.
----
- nixos/tests/gnome3-xorg.nix | 2 ++
- nixos/tests/gnome3.nix      | 2 ++
- 2 files changed, 4 insertions(+)
+Approved.
 
-diff --git a/nixos/tests/gnome3-xorg.nix b/nixos/tests/gnome3-xorg.nix
-index 61fcc9302832..0d05c12384f3 100644
---- a/nixos/tests/gnome3-xorg.nix
-+++ b/nixos/tests/gnome3-xorg.nix
-@@ -14,6 +14,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
- 
-       services.xserver.displayManager = {
-         gdm.enable = true;
-+        gdm.debug = true;
-         autoLogin = {
-           enable = true;
-           user = user.name;
-@@ -21,6 +22,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-       };
- 
-       services.xserver.desktopManager.gnome3.enable = true;
-+      services.xserver.desktopManager.gnome3.debug = true;
-       services.xserver.displayManager.defaultSession = "gnome-xorg";
- 
-       virtualisation.memorySize = 1024;
-diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
-index 509792515ce3..b3d7aff8bd71 100644
---- a/nixos/tests/gnome3.nix
-+++ b/nixos/tests/gnome3.nix
-@@ -13,6 +13,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
- 
-       services.xserver.displayManager = {
-         gdm.enable = true;
-+        gdm.debug = true;
-         autoLogin = {
-           enable = true;
-           user = "alice";
-@@ -20,6 +21,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-       };
- 
-       services.xserver.desktopManager.gnome3.enable = true;
-+      services.xserver.desktopManager.gnome3.debug = true;
- 
-       virtualisation.memorySize = 1024;
-     };
+If this helps debug test failures, I'm greatly in favor of this (at least until we figure out why they can be so flaky).
+
+These tests failing is annoying because: 1) I can never reproduce them locally (even by checking out the same revision and/or using Hydra's "reproduce failure" script); and 2) it appears to be one flaky test ("Open Gnome Terminal"; see: https://hydra.nixos.org/build/123782525) that ends up blocking the entire nixos-unstable channel (at the very least).
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
