@@ -1,19 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 20.1.1 -> 20.2.0
-Date: Tue, 14 Jul 2020 15:21:57 +0000
-Message-ID: <93054.r448211962@nixpkgs.nixlore.dev>
-In-Reply-To: <93054@nixpkgs.nixlore.dev>
-References: <93054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig_210: remove
+Date: Tue, 14 Jul 2020 16:39:07 +0000
+Message-ID: <92919.c658285996@nixpkgs.nixlore.dev>
+In-Reply-To: <92919@nixpkgs.nixlore.dev>
+References: <92919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93054#pullrequestreview-448211962
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92919#issuecomment-658285996
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+I reopened https://github.com/NixOS/nixpkgs/issues/88289.
