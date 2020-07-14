@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-2: parameterized systemd executable
-Date: Tue, 14 Jul 2020 17:33:28 +0000
-Message-ID: <93110.c658313146@nixpkgs.nixlore.dev>
-In-Reply-To: <93110@nixpkgs.nixlore.dev>
-References: <93110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcollectd: init at 0.11.99.0
+Date: Tue, 14 Jul 2020 17:54:22 +0000
+Message-ID: <93118.rc454538523@nixpkgs.nixlore.dev>
+In-Reply-To: <93118.rc454455984@nixpkgs.nixlore.dev>
+References: <93118@nixpkgs.nixlore.dev> <93118.rc454455984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93110#issuecomment-658313146
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93118#discussion_r454538523
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the description and type to show that it is a single value, not `lines`.
+> diff --git a/pkgs/tools/misc/kcollectd/default.nix b/pkgs/tools/misc/kcollectd/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    boost
+> +    rrdtool
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A graphical frontend to collectd";
+> +    maintainers = [ maintainers.symphorien ];
+> +    license = [ lib.licenses.gpl3Plus ];
+
+i see, nevermind
