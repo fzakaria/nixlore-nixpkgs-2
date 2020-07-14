@@ -1,15 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig_210: remove
-Date: Tue, 14 Jul 2020 16:40:10 +0000
-Message-ID: <92919.c658286578@nixpkgs.nixlore.dev>
-In-Reply-To: <92919@nixpkgs.nixlore.dev>
-References: <92919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: 14.2.10 -> 15.2.4
+Date: Tue, 14 Jul 2020 16:43:52 +0000
+Message-ID: <92791.rc454494484@nixpkgs.nixlore.dev>
+In-Reply-To: <92791.rc453189098@nixpkgs.nixlore.dev>
+References: <92791@nixpkgs.nixlore.dev> <92791.rc453189098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92919#issuecomment-658286578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92791#discussion_r454494484
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h would you be up to proposing a PR addressing #88289?
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -83,27 +103,30 @@ let
+> [...]
+> +    ps.dateutil
+> +    ps.jsonpatch
+>      ps.pecan
+>      ps.prettytable
+>      ps.pyjwt
+>      ps.webob
+>      ps.bcrypt
+> +    ps.scipy_1_3
+
+Fair enough.
