@@ -1,35 +1,43 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [haskell-updates] ghc.withPackages: Wrap hls with package lookup env
-Date: Tue, 14 Jul 2020 20:28:30 +0000
-Message-ID: <93146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc.withPackages: Wrap hls with package lookup env
+Date: Tue, 14 Jul 2020 20:28:31 +0000
+Message-ID: <93146.patch.d2dccdb69256@nixpkgs.nixlore.dev>
+In-Reply-To: <93146@nixpkgs.nixlore.dev>
+References: <93146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93146/commits/d2dccdb6925692e09e73921f915d9f7fd7458556
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This leverages the wrapper from #89450 to also work for haskell-language-server, which needs the LIBDIR informations for exactly the same reason.
-
-I have verified that the wrapping takes effect for ghcide and haskell-language-server as desired on my system with this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-\cc @GuillaumeDesforges
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93146
-base-commit: fa5c185712dde18d4aac21ce5e5c2bde2be52e8b
+ .../haskell-modules/with-packages-wrapper.nix          | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 3b8d906cecef..a34af634e147 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -105,14 +105,16 @@ symlinkJoin {
+         --set "NIX_${ghcCommandCaps}_LIBDIR" "${libDir}"
+     fi
+ 
+-    # ghcide does package discovery without calling our ghc wrapper.
+-    if [[ -x "$out/bin/ghcide" ]]; then
+-      wrapProgram $out/bin/ghcide  \
++    # ghcide and haskell-language-server do package discovery without calling our ghc wrapper.
++    for prg in ghcide haskell-language-server; do
++      if [[ -x "$out/bin/$prg" ]]; then
++        wrapProgram $out/bin/$prg  \
+           --set "NIX_${ghcCommandCaps}"        "$out/bin/${ghcCommand}"     \
+           --set "NIX_${ghcCommandCaps}PKG"     "$out/bin/${ghcCommand}-pkg" \
+           --set "NIX_${ghcCommandCaps}_DOCDIR" "${docDir}"                  \
+           --set "NIX_${ghcCommandCaps}_LIBDIR" "${libDir}"
+-    fi
++      fi
++    done
+ 
+   '' + (lib.optionalString (stdenv.targetPlatform.isDarwin && !isGhcjs && !stdenv.targetPlatform.isiOS) ''
+     # Work around a linker limit in macOS Sierra (see generic-builder.nix):
