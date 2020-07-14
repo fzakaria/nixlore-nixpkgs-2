@@ -1,15 +1,17 @@
-From: "Staff-d" <Staff-d@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "boost::bad_format_string" exception when using a flake to build a python package
-Date: Tue, 14 Jul 2020 19:26:15 +0000
-Message-ID: <93133.closed.1594754775@nixpkgs.nixlore.dev>
-In-Reply-To: <93133@nixpkgs.nixlore.dev>
-References: <93133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 0.0.97 -> 0.1.3
+Date: Tue, 14 Jul 2020 19:26:24 +0000
+Message-ID: <93140.c658368436@nixpkgs.nixlore.dev>
+In-Reply-To: <93140@nixpkgs.nixlore.dev>
+References: <93140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93133
-X-GitHub-Login: Staff-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93140#issuecomment-658368436
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed the weird basing I did.
+
+Please note that it has a hard dependency on the PR #93139
