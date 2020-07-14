@@ -1,60 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_29/54]_gom:_0.3.3_=E2=86=92_0.4?=
-Date: Tue, 14 Jul 2020 12:28:54 +0000
-Message-ID: <93114.patch.88d9fd28bc7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/54] gnome-photos: 3.34.1 -> 3.34.2
+Date: Tue, 14 Jul 2020 12:28:55 +0000
+Message-ID: <93114.patch.1304fc40c6a6@nixpkgs.nixlore.dev>
 In-Reply-To: <93114@nixpkgs.nixlore.dev>
 References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/88d9fd28bc7b2fd82ceaf77329d53594fe5e76b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114/commits/1304fc40c6a6ed1c94be59e8e94d735906f2af67
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/gom/0.4/gom-0.4.news
-(cherry picked from commit 2a5292313caf290d7e2531b440a027fdbe9ea4e3)
 ---
- pkgs/development/libraries/gom/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/applications/graphics/gnome-photos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gom/default.nix b/pkgs/development/libraries/gom/default.nix
-index e006f8cd6f8e..2d5133afab4d 100644
---- a/pkgs/development/libraries/gom/default.nix
-+++ b/pkgs/development/libraries/gom/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchurl
--, fetchpatch
- , meson
- , ninja
- , pkgconfig
-@@ -14,26 +13,16 @@
+diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
+index 6cbe5448b40a..b20559f03ded 100644
+--- a/pkgs/applications/graphics/gnome-photos/default.nix
++++ b/pkgs/applications/graphics/gnome-photos/default.nix
+@@ -35,13 +35,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gom";
--  version = "0.3.3";
-+  version = "0.4";
+   pname = "gnome-photos";
+-  version = "3.34.1";
++  version = "3.34.2";
  
-   outputs = [ "out" "py" ];
+   outputs = [ "out" "installedTests" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1n1n226dyb3q98216aah87in9hhjcwsbpspsdqqfswz2bx5y6mxc";
-+    sha256 = "aNCABqqjtYFpznzxg5SY9FaG+6gRXwms7Lidd+EBip0=";
+-    sha256 = "1ifm8hmxpf9nnxddfcpkbc5wc5f5hz43yj83nnakzqr6x1mq7gdp";
++    sha256 = "06ml5sf8xhpan410msqz085hmfc7082d368pb82yq646y9pcfn9w";
    };
  
    patches = [
--    # Needed to apply the next patch
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gom/commit/e8b7c314ce61d459132cf03c9e455d2a01fdc6ea.patch";
--      sha256 = "0d7g3nm5lrfhfx9ly8qgf5bfp12kvr7m1xmlgin2q8vqpn0r2ggp";
--    })
--    # https://gitlab.gnome.org/GNOME/gom/merge_requests/3
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/worldofpeace/gom/commit/b621c15600b1c32826c9878565eb2398a50907f2.patch";
--      sha256 = "1hqck9bb7sxn4akisnn26sbddlphjsavgksick5k4h3rsc0xwx1v";
--    })
-     ./longer-stress-timeout.patch
-   ];
- 
