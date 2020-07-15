@@ -1,27 +1,27 @@
-From: "mcbeth" <mcbeth@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spigot: init at 20200101
-Date: Wed, 15 Jul 2020 14:10:41 +0000
-Message-ID: <90061.rc455081923@nixpkgs.nixlore.dev>
-In-Reply-To: <90061.rc454644737@nixpkgs.nixlore.dev>
-References: <90061@nixpkgs.nixlore.dev> <90061.rc454644737@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2020 14:23:44 +0000
+Message-ID: <90061.rc455091556@nixpkgs.nixlore.dev>
+In-Reply-To: <90061.patch.a15778c1e0e7@nixpkgs.nixlore.dev>
+References: <90061@nixpkgs.nixlore.dev> <90061.patch.a15778c1e0e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90061#discussion_r455081923
-X-GitHub-Login: mcbeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90061#discussion_r455091556
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/spigot/default.nix b/pkgs/tools/misc/spigot/default.nix
-> @@ -0,0 +1,35 @@
+> @@ -0,0 +1,36 @@
 > [...]
-> +, fetchurl
-> +, gmp
+> +, ncurses
+> +, halibut
+> +, perl
 > +}:
 > +
 > +stdenv.mkDerivation rec {
-> +  name = "spigot-20200101";
-> +  src = fetchurl {
-> +    url = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/${name}.b1b0b20.tar.gz";
+> +  pname = "spigot";
+> +  version = "b1b0b20";
 
-Yeah, I'm convinced.  The current push has fetchgit
+That's a bit misleading, I think. This is the `rev`, not the version. The version should still be `20200101`.
