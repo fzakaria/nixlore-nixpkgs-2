@@ -1,58 +1,33 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvish: 0.13.1 -> 0.14.0
-Date: Wed, 15 Jul 2020 20:10:38 +0000
-Message-ID: <93200.patch.6eefefe1aa73@nixpkgs.nixlore.dev>
-In-Reply-To: <93200@nixpkgs.nixlore.dev>
-References: <93200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dovecot: configure mailboxes for all processes
+Date: Wed, 15 Jul 2020 20:38:51 +0000
+Message-ID: <93201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93200/commits/6eefefe1aa73ec21880d247bfb25ca90cab100ec
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93201
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/elvish/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Notably fts plugins need them for `fts_autoindex_exclude = \SomeFlag`
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 2aa23cd063e8..7d9fe0da17cc 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -2,23 +2,20 @@
- 
- buildGoModule rec {
-   pname = "elvish";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
--  goPackagePath = "github.com/elves/elvish";
-   excludedPackages = [ "website" ];
--  buildFlagsArray = ''
--    -ldflags=
--      -X ${goPackagePath}/buildinfo.Version=${version}
--  '';
-+
-+  buildFlagsArray = [ "-ldflags=-s -w -X github.com/elves/elvish/pkg/buildinfo.Version==${version} -X github.com/elves/elvish/pkg/buildinfo.Reproducible=true" ];
- 
-   src = fetchFromGitHub {
-     owner = "elves";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0lz9lf1swrn67kymcp2wh67lh3c0ifqm9035gpkd3zynlq3wzqfm";
-+    sha256 = "1jsxhnm82pjzwvcjq7vrlldyjnv5j6c83a13dj6zphlqq99z68l4";
-   };
- 
--  vendorSha256 = null;
-+  vendorSha256 = "1f971n17h9bc0qcgs9ipiaw0x9807mz761fqm605br4ch1kp0897";
- 
-   meta = with stdenv.lib; {
-     description = "A friendly and expressive command shell";
-@@ -36,4 +33,4 @@ buildGoModule rec {
-   passthru = {
-     shellPath = "/bin/elvish";
-   };
--}
-\ No newline at end of file
-+}
+the inbox namespace is not enclosed in `protocol imap` in Debian's default configuration either.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93201
+base-commit: c4330a0ca01bec7dc0d0333786a2baf35e7eb450
