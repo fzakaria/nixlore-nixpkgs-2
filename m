@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncertainties: 3.1.2 -> 3.1.4
-Date: Wed, 15 Jul 2020 07:19:59 +0000
-Message-ID: <93137.merged.1594797599@nixpkgs.nixlore.dev>
-In-Reply-To: <93137@nixpkgs.nixlore.dev>
-References: <93137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 1.11.0 -> 1.12.0
+Date: Wed, 15 Jul 2020 07:21:32 +0000
+Message-ID: <93144.c658593943@nixpkgs.nixlore.dev>
+In-Reply-To: <93144@nixpkgs.nixlore.dev>
+References: <93144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93137
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93144#issuecomment-658593943
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 661ebced1b583f214d774dfdb570dde7e9885f08.
+@ofborg build flatbuffers
