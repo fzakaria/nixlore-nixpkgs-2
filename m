@@ -1,33 +1,88 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-launchers: init at 0.2.0
-Date: Wed, 15 Jul 2020 15:50:45 +0000
-Message-ID: <93189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-launchers: init at 0.2.0
+Date: Wed, 15 Jul 2020 15:50:46 +0000
+Message-ID: <93189.patch.b121a97e3287@nixpkgs.nixlore.dev>
+In-Reply-To: <93189@nixpkgs.nixlore.dev>
+References: <93189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93189/commits/b121a97e32876e342428ef4c0ad131c6b95bbd01
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-`swaylock` needs to be in path. I wonder if we should just wrap `result/bin/nwgbar`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93189
-base-commit: 6085bb28cec1ecc15b3dba26006f4545cc571c86
+ .../misc/nwg-launchers/default.nix            | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/misc/nwg-launchers/default.nix
+
+diff --git a/pkgs/applications/misc/nwg-launchers/default.nix b/pkgs/applications/misc/nwg-launchers/default.nix
+new file mode 100644
+index 000000000000..833a45844123
+--- /dev/null
++++ b/pkgs/applications/misc/nwg-launchers/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, gtkmm3
++, meson
++, ninja
++, nlohmann_json
++, pkgconfig
++, swaylock
++, makeWrapper
++}:
++
++stdenv.mkDerivation rec {
++  pname = "nwg-launchers";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "nwg-piotr";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1mlym0mpg6njwgwniwlk95fk6wfwlzq8nwmkb5mkjlm2nqv5bdv1";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    cmake
++    makeWrapper
++  ];
++
++  buildInputs = [
++    gtkmm3
++    nlohmann_json
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/nwgbar \
++      --prefix PATH : "${swaylock}/bin"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "GTK-based launchers: application grid, button bar, dmenu for sway and other window managers";
++    homepage = "https://github.com/nwg-piotr/nwg-launchers";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5e9837455ea..183ad9cc48ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21356,6 +21356,8 @@ in
+   nootka = qt5.callPackage ../applications/audio/nootka { };
+   nootka-unstable = qt5.callPackage ../applications/audio/nootka/unstable.nix { };
+ 
++  nwg-launchers = callPackage ../applications/misc/nwg-launchers { };
++
+   open-policy-agent = callPackage ../development/tools/open-policy-agent { };
+ 
+   openshift = callPackage ../applications/networking/cluster/openshift { };
