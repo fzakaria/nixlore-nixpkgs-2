@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Wed, 15 Jul 2020 10:38:24 +0000
-Message-ID: <92220.c658692732@nixpkgs.nixlore.dev>
-In-Reply-To: <92220@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Ftools:_6.1_=E2=86=92_6.2?=
+Date: Wed, 15 Jul 2020 13:48:06 +0000
+Message-ID: <92328.merged.1594820886@nixpkgs.nixlore.dev>
+In-Reply-To: <92328@nixpkgs.nixlore.dev>
+References: <92328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#issuecomment-658692732
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92328
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry I'm that case feel free to remove the `users.user` and `users.group` declarations and and `DynamicUser` back :+1:
+Merged into master as f4722ea0bc5e4bb4fda3cacc6e536f63eeed99d3.
