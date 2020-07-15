@@ -1,32 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord: Init at 0.0.4
-Date: Wed, 15 Jul 2020 09:46:50 +0000
-Message-ID: <91738.rc454928587@nixpkgs.nixlore.dev>
-In-Reply-To: <91738.rc447292012@nixpkgs.nixlore.dev>
-References: <91738@nixpkgs.nixlore.dev> <91738.rc447292012@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Wed, 15 Jul 2020 14:41:03 +0000
+Message-ID: <91930.c658809584@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91738#discussion_r454928587
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-658809584
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gtkcord/default.nix b/pkgs/applications/networking/instant-messengers/gtkcord/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    sha256 = "0n9600s50zpx8kv89icrlxarm3633gnizg1sq1zpask8bbv2xnfd";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig go ];
-> +  
-> +  buildInputs = [ gnome3.glib gnome3.gtk libhandy ];
-> +
-> +  desktopFile = makeDesktopItem {
+Haven't had a lot of time to work on julia in nixpkgs, so just posting this as a FYI.
 
-@skykanin I think @jtojnar meant:
+We used multiple versions of julia at work, but we use a custom derivation, similar to this: https://gist.github.com/rbvermaa/08f916a63ba4f3f6123f97478309dfa0
 
-```suggestion
-  # No upstream desktop file yet: https://github.com/diamondburned/gtkcord3/issues/77
-  desktopFile = makeDesktopItem {
-```
+We also do not run the tests, but in general it has been working great.
+
+Previously we also used the binary builds patched with patchelf, as there were some differences in the structure of the results of the vanilla binary build provided by julia and what we got when building from source. We gave up on using 'system' libraries, and build the `-full.tar.gz` releases that julia provides, as julia is very specific in the versions for its dependencies (LLVM patches mostly).
