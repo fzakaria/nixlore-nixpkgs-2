@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Wed, 15 Jul 2020 12:18:32 +0000
-Message-ID: <91121.rc455007348@nixpkgs.nixlore.dev>
-In-Reply-To: <91121.rc454906426@nixpkgs.nixlore.dev>
-References: <91121@nixpkgs.nixlore.dev> <91121.rc454906426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dockerTools: add streaming image support, improve speed and reduce IO
+Date: Wed, 15 Jul 2020 14:30:11 +0000
+Message-ID: <91084.c658802987@nixpkgs.nixlore.dev>
+In-Reply-To: <91084@nixpkgs.nixlore.dev>
+References: <91084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r455007348
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91084#issuecomment-658802987
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -1,11 +1,296 @@
-> [...]
-> +    # We don't want this to run every time a renewal happens
-> +    serviceConfig.RemainAfterExit = true;
-> +  };
-> +
-> +  certToConfig = cert: data: let
-> +    acmeServer = if data.server != null then data.server else cfg.server;
-> +    useDns = data.dnsProvider != null;
-> +    keyName = builtins.replaceStrings ["*"] ["_"] data.domain;
-
-Thanks for the explanation! Please add a amsll comment to it next to `keyName`, so this is understandable.
+@utdemir any idea how to make the script produced by `streamLayeredImage` work on macOS? I use [nix-community/linuxkit-nix](https://github.com/nix-community/linuxkit-nix) as remote builder to build docker images on macOS by passing `{ system = "x86_64-linux";  }` to `nixpkgs`  (as it's done [here](https://github.com/nix-community/docker-nixpkgs/blob/f90912f967848ca260877535be2e27c7d0f26766/pkgs.nix#L3), but when using `streamLayeredImage` the shebangs of the created python script, and the bash script wrapping it, point at linux versions of python/bash executable so use directly on macOS. Are you aware of any trick I could use to make this work?
