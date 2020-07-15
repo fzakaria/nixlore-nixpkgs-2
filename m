@@ -1,15 +1,27 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.emoji-selector: init at v19
-Date: Wed, 15 Jul 2020 08:17:58 +0000
-Message-ID: <93155.c658620598@nixpkgs.nixlore.dev>
-In-Reply-To: <93155@nixpkgs.nixlore.dev>
-References: <93155@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2020 08:21:26 +0000
+Message-ID: <93155.rc454877281@nixpkgs.nixlore.dev>
+In-Reply-To: <93155.rc454750587@nixpkgs.nixlore.dev>
+References: <93155@nixpkgs.nixlore.dev> <93155.rc454750587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93155#issuecomment-658620598
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93155#discussion_r454877281
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @jtojnar
+> diff --git a/pkgs/desktops/gnome-3/extensions/emoji-selector/default.nix b/pkgs/desktops/gnome-3/extensions/emoji-selector/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [ glib ];
+> +
+> +  buildPhase = ''
+> +    glib-compile-schemas ./${uuid}/schemas
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/gnome-shell/extensions
+
+Same for `buildPhase`.
