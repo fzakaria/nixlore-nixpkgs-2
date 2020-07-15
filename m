@@ -1,32 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onnxruntime: enable lto
-Date: Wed, 15 Jul 2020 18:47:59 +0000
-Message-ID: <93194.patch.f55c324756b0@nixpkgs.nixlore.dev>
-In-Reply-To: <93194@nixpkgs.nixlore.dev>
-References: <93194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] krunner: add upstream patch for deprecated virtual method
+Date: Wed, 15 Jul 2020 18:56:41 +0000
+Message-ID: <93195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93194/commits/f55c324756b0f7a7ae9c301908233f7da17916d5
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93195
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/onnxruntime/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 1794d55daaaf..06d0d194cd59 100644
---- a/pkgs/development/libraries/onnxruntime/default.nix
-+++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -41,8 +41,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-Donnxruntime_USE_OPENMP=ON"
-     "-Donnxruntime_BUILD_SHARED_LIB=ON"
--    # flip back to ON next release
--    "-Donnxruntime_ENABLE_LTO=OFF" # https://github.com/microsoft/onnxruntime/issues/2828
-+    "-Donnxruntime_ENABLE_LTO=ON"
-   ];
- 
-   # ContribOpTest.StringNormalizerTest sets locale to en_US.UTF-8"
+Upstream requests that we carry this patch for KDE Frameworks 5.72.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93195
+base-commit: 7d0f8355b3e8827e18bed6d608bfb3f1c12b8dc7
