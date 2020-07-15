@@ -1,27 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 3.2.1 -> 3.6.1
-Date: Wed, 15 Jul 2020 11:58:10 +0000
-Message-ID: <93165.rc454996636@nixpkgs.nixlore.dev>
-In-Reply-To: <93165.rc454890505@nixpkgs.nixlore.dev>
-References: <93165@nixpkgs.nixlore.dev> <93165.rc454890505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 83.0.4103.116 -> 84.0.4147.89
+Date: Wed, 15 Jul 2020 12:02:14 +0000
+Message-ID: <93149.c658727284@nixpkgs.nixlore.dev>
+In-Reply-To: <93149@nixpkgs.nixlore.dev>
+References: <93149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93165#discussion_r454996636
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93149#issuecomment-658727284
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-> @@ -1,38 +1,41 @@
-> [...]
->    };
->  
->    goPackagePath = "github.com/sylabs/singularity";
->    goDeps = ./deps.nix;
->  
-> -  buildInputs = [ openssl utillinux ];
-> -  nativeBuildInputs = [ removeReferencesTo which makeWrapper ];
-> +  hardeningDisable = [ "fortify" ]; # causes longjmp error
-
-No, I'll open an issue upstream.
+Built `chromium` and `nix-build nixos/tests/chromium.nix -A stable` successfully on `aarch64-linux` but did not test interactively. LGTM.
