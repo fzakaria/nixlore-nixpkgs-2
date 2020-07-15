@@ -1,31 +1,33 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] perlPackages: fixes for perl 5.30.3 -> 5.32.0
-Date: Wed, 15 Jul 2020 15:00:50 +0000
-Message-ID: <93187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] perlPackages.CatalystXScriptServerStarman: fix for perl 5.32
+Date: Wed, 15 Jul 2020 15:00:51 +0000
+Message-ID: <93187.patch.bfea06df956f@nixpkgs.nixlore.dev>
+In-Reply-To: <93187@nixpkgs.nixlore.dev>
+References: <93187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93187/commits/bfea06df956f8d0ba6954db4c850f69bf1db7f40
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for `perlPackages` needed for bump from `perl 5.30.3` to `perl 5.32.0` in https://github.com/NixOS/nixpkgs/pull/93036
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Added Pod::Parser as a dependency, since perl 5.32 no longer includes
+this module in core.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93187
-base-commit: 821dba740e7240d9df3a56072700cdc6b0f2471f
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index aa50da11edfe..ccaa97c32431 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2150,7 +2150,7 @@ let
+       ../development/perl-modules/CatalystXScriptServerStarman-fork-arg.patch
+     ];
+     buildInputs = [ TestWWWMechanizeCatalyst ];
+-    propagatedBuildInputs = [ CatalystRuntime Starman ];
++    propagatedBuildInputs = [ CatalystRuntime Starman PodParser ];
+     meta = {
+       description = "Replace the development server with Starman";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
