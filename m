@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Wed, 15 Jul 2020 09:09:08 +0000
-Message-ID: <91121.rc454906426@nixpkgs.nixlore.dev>
-In-Reply-To: <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
-References: <91121@nixpkgs.nixlore.dev> <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2020 11:44:24 +0000
+Message-ID: <91121.rc454989513@nixpkgs.nixlore.dev>
+In-Reply-To: <91121.rc454906426@nixpkgs.nixlore.dev>
+References: <91121@nixpkgs.nixlore.dev> <91121.rc454906426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r454906426
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r454989513
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    useDns = data.dnsProvider != null;
 > +    keyName = builtins.replaceStrings ["*"] ["_"] data.domain;
 
-Why do we slugify this only here, and not for `cert`?
-
-Is this there to make bash happy? Or is this some standard used by other clients as well? If it's only the former, I'd rather see our shell script being able to handle * (as we put it in double quotes).
+This is actually a "feature" of minica and lego. They replace the star with an underscore, so in order to reference the output files I need to do this myself too.
