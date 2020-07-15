@@ -1,23 +1,15 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wormhole-william: init at v1.0.4
-Date: Wed, 15 Jul 2020 12:55:34 +0000
-Message-ID: <93030.r448921547@nixpkgs.nixlore.dev>
-In-Reply-To: <93030@nixpkgs.nixlore.dev>
-References: <93030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rocm-opencl-icd: init at 3.5.0
+Date: Wed, 15 Jul 2020 12:59:43 +0000
+Message-ID: <92914.c658752269@nixpkgs.nixlore.dev>
+In-Reply-To: <92914@nixpkgs.nixlore.dev>
+References: <92914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93030#pullrequestreview-448921547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92914#issuecomment-658752269
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your first contribution to nixpkgs! This PR already looks very good.
-
-One small request. Also, could you split up the commit in two, one that adds the package and one (ordered before it) that adds you to `maintainers.nix` with the following message:
-
-```
-maintainers: add psanford
-```
+@Flakebi I think you are also an amdgpu user, since you recently contributed the `amdvlk` derivation? Any chance you could also give this PR a quick look?
