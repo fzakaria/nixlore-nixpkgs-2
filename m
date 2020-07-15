@@ -1,17 +1,33 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slock: make the package configurable
-Date: Wed, 15 Jul 2020 12:25:18 +0000
-Message-ID: <93163.c658736730@nixpkgs.nixlore.dev>
-In-Reply-To: <93163@nixpkgs.nixlore.dev>
-References: <93163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swapview: init at 0.1.0
+Date: Wed, 15 Jul 2020 12:28:31 +0000
+Message-ID: <93176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93163#issuecomment-658736730
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93176
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse, Thanks for the review!!
-Yes, I have my customized `slock`, but I would like to add `package` option.
-If we have `package` option, we would not need to add another config module overlay like `nixos/modules/program/slock.nix`.
+###### Motivation for this change
+Add `swapview`, a simple program to view processes' swap usage on Linux.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - ~ 32MiB
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93176
+base-commit: 7cc06dce653e8907c495a7cd4cea48a20343622a
