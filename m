@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verilator: 4.036 -> 4.038
-Date: Wed, 15 Jul 2020 06:19:27 +0000
-Message-ID: <93164.patch.f5c764b34a97@nixpkgs.nixlore.dev>
-In-Reply-To: <93164@nixpkgs.nixlore.dev>
-References: <93164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Wed, 15 Jul 2020 07:03:28 +0000
+Message-ID: <93073.rc454835762@nixpkgs.nixlore.dev>
+In-Reply-To: <93073.patch.a44b2cdd3a85@nixpkgs.nixlore.dev>
+References: <93073@nixpkgs.nixlore.dev> <93073.patch.a44b2cdd3a85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93164/commits/f5c764b34a978c7f5cc533490454d61704a64b7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r454835762
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -1030,6 +1040,36 @@ in
+> [...]
+> +        ln -s "${systemd}/example/tmpfiles.d/systemd.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/systemd-nologin.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/systemd-nspawn.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/systemd-tmp.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/tmp.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/var.conf"
+> +        ln -s "${systemd}/example/tmpfiles.d/x11.conf"
+> +      '')
 
-diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-index 0613e22bbda0..4d079fdd6229 100644
---- a/pkgs/applications/science/electronics/verilator/default.nix
-+++ b/pkgs/applications/science/electronics/verilator/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "verilator";
--  version = "4.036";
-+  version = "4.038";
- 
-   src = fetchurl {
-     url    = "https://www.veripool.org/ftp/${pname}-${version}.tgz";
--    sha256 = "1sy02pgq3kvk8548l57hsh08vfbqdg8dghj8mwlybdi8fdjz4z1h";
-+    sha256 = "05dmfcfkbqvj8rd9q9jg5xch2n5x852826xj4qzaqd30469l807s";
-   };
- 
-   enableParallelBuilding = true;
+```suggestion
+        for f in ${systemd}/example/tmpfiles.d/*.conf; do
+          ln -s $f
+        done
+      '')
+```
