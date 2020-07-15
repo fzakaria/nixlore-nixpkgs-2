@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: disable Windows font variants (by default)
-Date: Wed, 15 Jul 2020 07:22:34 +0000
-Message-ID: <93051.merged.1594797754@nixpkgs.nixlore.dev>
-In-Reply-To: <93051@nixpkgs.nixlore.dev>
-References: <93051@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 88: squid-4.11: 2 advisories [8.8]
+Date: Wed, 15 Jul 2020 07:32:01 +0000
+Message-ID: <92859.c658598327@nixpkgs.nixlore.dev>
+In-Reply-To: <92859@nixpkgs.nixlore.dev>
+References: <92859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93051
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92859#issuecomment-658598327
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8ec21929366863d6628d868d8422287cffa3a25.
+Looks like 4.12 should fix these
