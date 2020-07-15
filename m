@@ -1,15 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "mcbeth" <mcbeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spigot: init at 20200101
-Date: Wed, 15 Jul 2020 14:08:30 +0000
-Message-ID: <90061.c658790234@nixpkgs.nixlore.dev>
-In-Reply-To: <90061@nixpkgs.nixlore.dev>
-References: <90061@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2020 14:10:41 +0000
+Message-ID: <90061.rc455081923@nixpkgs.nixlore.dev>
+In-Reply-To: <90061.rc454644737@nixpkgs.nixlore.dev>
+References: <90061@nixpkgs.nixlore.dev> <90061.rc454644737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90061#issuecomment-658790234
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90061#discussion_r455081923
+X-GitHub-Login: mcbeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @timokau for the thorough look, I also learned a lot about what to look at through that.
+> diff --git a/pkgs/tools/misc/spigot/default.nix b/pkgs/tools/misc/spigot/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, fetchurl
+> +, gmp
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "spigot-20200101";
+> +  src = fetchurl {
+> +    url = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/${name}.b1b0b20.tar.gz";
+
+Yeah, I'm convinced.  The current push has fetchgit
