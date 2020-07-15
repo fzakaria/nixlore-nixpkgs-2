@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove tmp file from tarball job
-Date: Wed, 15 Jul 2020 03:04:58 +0000
-Message-ID: <93161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove tmp file from tarball job
+Date: Wed, 15 Jul 2020 03:04:59 +0000
+Message-ID: <93161.patch.7f2c366268d4@nixpkgs.nixlore.dev>
+In-Reply-To: <93161@nixpkgs.nixlore.dev>
+References: <93161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93161/commits/7f2c366268d4a184c1dcacdcaa3e4770ceead76a
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,19 @@ Brought up in
 https://discourse.nixos.org/t/what-is-the-100mib-text-file-tmp-in-recent-channels-nixexprs-tar-xz/8137
 and introduced by
 https://github.com/NixOS/nixpkgs/commit/d6ec410a471a5f26fcaaf8f4f440b41fe3f13738.
-
-###### Motivation for this change
-
-https://discourse.nixos.org/t/what-is-the-100mib-text-file-tmp-in-recent-channels-nixexprs-tar-xz/8137
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93161
-base-commit: dc1c3f3203b455f1abb62880ca925f1ccd1e9e2c
+ pkgs/top-level/make-tarball.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index 6bb243879e9a..5e307305af58 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -108,6 +108,7 @@ releaseTools.sourceTarball {
+     echo -n '}' >> tmp
+     packages=$out/packages.json.br
+     < tmp sed "s|$(pwd)/||g" | jq -c | brotli -9 > $packages
++    rm tmp
+ 
+     echo "file json-br $packages" >> $out/nix-support/hydra-build-products
+   '';
