@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin PyChromecast
-Date: Wed, 15 Jul 2020 19:23:29 +0000
-Message-ID: <93184.r449262101@nixpkgs.nixlore.dev>
-In-Reply-To: <93184@nixpkgs.nixlore.dev>
-References: <93184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] [20.03] Gnome 3.34 updates (the sequel)
+Date: Wed, 15 Jul 2020 19:24:26 +0000
+Message-ID: <93114.c658959447@nixpkgs.nixlore.dev>
+In-Reply-To: <93114@nixpkgs.nixlore.dev>
+References: <93114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93184#pullrequestreview-449262101
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93114#issuecomment-658959447
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Breaking due to API changes in PyChromecast 7.0.
-
-> BREAKING CHANGE Track services based on UUID instead of mDNS service name (#380) @emontnemery
-
-https://github.com/home-assistant-libs/pychromecast/releases/tag/7.0.0
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+@ofborg build gtk3
