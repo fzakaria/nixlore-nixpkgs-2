@@ -1,31 +1,49 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.celery: 4.4.4 -> 4.4.6
-Date: Wed, 15 Jul 2020 14:26:46 +0000
-Message-ID: <93180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.celery: 4.4.4 -> 4.4.6
+Date: Wed, 15 Jul 2020 14:26:47 +0000
+Message-ID: <93180.patch.9fc898acb7f7@nixpkgs.nixlore.dev>
+In-Reply-To: <93180@nixpkgs.nixlore.dev>
+References: <93180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93180/commits/9fc898acb7f7602855a45356516c27fed93a132f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93180
-base-commit: f4722ea0bc5e4bb4fda3cacc6e536f63eeed99d3
+ pkgs/development/python-modules/celery/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 740023c1fdb9..83ecf49436c2 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -1,14 +1,14 @@
+ { lib, buildPythonPackage, fetchPypi, libredirect
+-, case, pytest, boto3, moto, kombu, billiard, pytz, anyjson, amqp, eventlet
++, case, pytest, boto3, moto, kombu, billiard, pytz, future, vine
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "celery";
+-  version = "4.4.4";
++  version = "4.4.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0zk42fxznrhww0dxak9b6nkfqg02z49zr839k6ql7nk3him7n0y2";
++    sha256 = "1ni5c3qgbhb7871b3i55wc306m3g2n0qxp92g5gszdxiicjf8xzx";
+   };
+ 
+   postPatch = ''
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   '';
+ 
+   checkInputs = [ case pytest boto3 moto ];
+-  propagatedBuildInputs = [ kombu billiard pytz anyjson amqp eventlet ];
++  propagatedBuildInputs = [ kombu billiard pytz future vine ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/celery/celery/";
