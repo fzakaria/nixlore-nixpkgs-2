@@ -1,75 +1,33 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: arrow-cpp fails to build or install on Darwin
-Date: Wed, 15 Jul 2020 22:56:43 +0000
-Message-ID: <93202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: fix darwin build by linking against libzstd_static
+Date: Wed, 15 Jul 2020 23:48:37 +0000
+Message-ID: <93203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93202
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93203
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-arrow-cpp cannot be installed on Darwin
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -i arrow-cpp
+Closes: #93202
 
-**Expected behavior**
-Successful installation
+###### Things done
 
-**Additional context**
-
-nix-build -A arrow-cpp from nixpkgs master fails with this error:
-
-```
-CMake Error at /nix/store/mvj3a6zmkx12kv66jx4fcxxmqsb632g9-zstd-1.4.5-dev/lib/cmake/zstd/zstdTargets.cmake:75 (message):
-  The imported target "zstd::libzstd_static" references the file
-
-     "/nix/store/35q938v1xv31c9ph8p4vqcf81rff0q89-zstd-1.4.5/lib/libzstd.a"
-
-  but this file does not exist.  Possible reasons include:
-
-  * The file was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and contained
-
-     "/nix/store/mvj3a6zmkx12kv66jx4fcxxmqsb632g9-zstd-1.4.5-dev/lib/cmake/zstd/zstdTargets.cmake"
-
-  but not all the files it references.
-
-Call Stack (most recent call first):
-  /nix/store/mvj3a6zmkx12kv66jx4fcxxmqsb632g9-zstd-1.4.5-dev/lib/cmake/zstd/ZSTDConfig.cmake:1 (include)
-  cmake_modules/ThirdpartyToolchain.cmake:156 (find_package)
-  cmake_modules/ThirdpartyToolchain.cmake:1857 (resolve_dependency)
-  CMakeLists.txt:458 (include)
-```
-
-**Notify maintainers**
-@veprbl 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.5.0, macOS 10.15.5`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.7`
- - channels(lclaude): `"nixpkgs-20.09pre233849.1d801806827"`
- - nixpkgs: `/Users/lclaude/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93202
+GitHub: https://github.com/NixOS/nixpkgs/pull/93203
+base-commit: 4af55b773f2e680a0450ce5f31b24c2794b96ae0
