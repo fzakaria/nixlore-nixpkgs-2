@@ -1,15 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Dotenv: init at 0.002
-Date: Wed, 15 Jul 2020 14:07:53 +0000
-Message-ID: <92605.c658789828@nixpkgs.nixlore.dev>
-In-Reply-To: <92605@nixpkgs.nixlore.dev>
-References: <92605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update Gambit, Gerbil and libraries
+Date: Wed, 15 Jul 2020 15:42:09 +0000
+Message-ID: <92578.rc455150059@nixpkgs.nixlore.dev>
+In-Reply-To: <92578.rc454864176@nixpkgs.nixlore.dev>
+References: <92578@nixpkgs.nixlore.dev> <92578.rc454864176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92605#issuecomment-658789828
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92578#discussion_r455150059
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `Pod::Parser` issue is mentioned in the perl 5.32.0 bump https://github.com/NixOS/nixpkgs/pull/93036 and fixes are added in https://github.com/NixOS/nixpkgs/pull/93187
+> diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+> @@ -13,21 +17,25 @@ rec {
+> [...]
+>      gerbilInputs ? [],
+>      buildInputs ? [],
+> -    softwareName ? "" } :
+> +    softwareName ? ""} :
+>      let buildInputs_ = buildInputs; in
+>      gccStdenv.mkDerivation rec {
+> -      inherit src meta pname version;
+> +      inherit src meta pname version gerbil-package version-path;
+
+I'm now querying the gerbil-package and version-path attributes from the packages that depend on you, to create a version file with the correct dependencies on the other version files, so I need to save them instead of just use them lexically.
