@@ -1,16 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appimage-run: depends on broken gst-plugins-base
-Date: Wed, 15 Jul 2020 14:50:29 +0000
-Message-ID: <93174.c658814943@nixpkgs.nixlore.dev>
-In-Reply-To: <93174@nixpkgs.nixlore.dev>
-References: <93174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: patch accounts.conf open permissions error
+Date: Wed, 15 Jul 2020 14:55:06 +0000
+Message-ID: <93178.r449043023@nixpkgs.nixlore.dev>
+In-Reply-To: <93178@nixpkgs.nixlore.dev>
+References: <93178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93174#issuecomment-658814943
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93178#pullrequestreview-449043023
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't think this could possibly depend on the old version.
-We'd just need to switch everything to `gst_all_1.*`.
+Approved.
+
+Looks good, I have a similar but simpler patch locally already for the same problem.
+
+Reviewed-by: tadeokondrak <tadeokondrak@users.noreply.github.com>
