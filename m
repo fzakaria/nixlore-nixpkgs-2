@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord: Init at 0.0.4
-Date: Wed, 15 Jul 2020 19:22:58 +0000
-Message-ID: <91738.c658958649@nixpkgs.nixlore.dev>
-In-Reply-To: <91738@nixpkgs.nixlore.dev>
-References: <91738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: build programs and tests against the shared library
+Date: Wed, 15 Jul 2020 22:57:02 +0000
+Message-ID: <91984.c659056564@nixpkgs.nixlore.dev>
+In-Reply-To: <91984@nixpkgs.nixlore.dev>
+References: <91984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91738#issuecomment-658958649
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91984#issuecomment-659056564
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gtkcord
+@veprbl I'd like some help to fix the build for arrow-cpp which fails on Darwin because of zstd (#93202)
