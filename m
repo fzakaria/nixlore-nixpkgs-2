@@ -1,15 +1,22 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Blender OpenCL GPU acceleration?
-Date: Thu, 16 Jul 2020 07:58:56 +0000
-Message-ID: <92219.c659230196@nixpkgs.nixlore.dev>
-In-Reply-To: <92219@nixpkgs.nixlore.dev>
-References: <92219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licenses: Make single-version-only GPL explicit
+Date: Thu, 16 Jul 2020 08:49:12 +0000
+Message-ID: <92348.c659259111@nixpkgs.nixlore.dev>
+In-Reply-To: <92348@nixpkgs.nixlore.dev>
+References: <92348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92219#issuecomment-659230196
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92348#issuecomment-659259111
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukego Is that from [my fork](https://github.com/acowley/nixos-rocm)? I haven't merged the 3.5.x branch to master on the main repo yet since some higher level libraries are broken, and development happens on separate forks because I don't have permissions to properly setup CI on the main `nixos-rocm` repo.
+I would like to merge this as is for now, so that we can at least have clear licensing on new packages. We can fix the old ones over time.
+
+**Edit:** There are really to many to check at once:
+
+```ShellSession
+$ git grep -P 'license.+gpl3(?!Plus)' | grep -v 'hackage-packages.nix' | grep -v 'xml:' | wc -l
+1602
+```
