@@ -1,15 +1,15 @@
-From: "Algram" <Algram@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: 2.7.0 -> 2.8.0
-Date: Thu, 16 Jul 2020 18:59:16 +0000
-Message-ID: <93275.c659607130@nixpkgs.nixlore.dev>
-In-Reply-To: <93275@nixpkgs.nixlore.dev>
-References: <93275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
+Date: Thu, 16 Jul 2020 19:07:06 +0000
+Message-ID: <93134.merged.1594926426@nixpkgs.nixlore.dev>
+In-Reply-To: <93134@nixpkgs.nixlore.dev>
+References: <93134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275#issuecomment-659607130
-X-GitHub-Login: Algram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I tested it and it works on my end. The mouse gets recognized and I can communicate with it via DBUS.
+Merged into master as b378190b07fb504901c67ab6081dda93e6475da0.
