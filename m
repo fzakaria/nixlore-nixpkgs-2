@@ -1,27 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
-Date: Thu, 16 Jul 2020 14:02:19 +0000
-Message-ID: <91777.rc455809950@nixpkgs.nixlore.dev>
-In-Reply-To: <91777.rc447143963@nixpkgs.nixlore.dev>
-References: <91777@nixpkgs.nixlore.dev> <91777.rc447143963@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2020 15:22:49 +0000
+Message-ID: <91777.rc455870363@nixpkgs.nixlore.dev>
+In-Reply-To: <91777@nixpkgs.nixlore.dev>
+References: <91777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#discussion_r455809950
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#discussion_r455870363
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-> @@ -9,15 +9,24 @@ with stdenv.lib;
+> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+> @@ -34,15 +35,17 @@ stdenv.mkDerivation {
 > [...]
->    src = fetchurl {
->      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-> -    sha256 = "07qvxa2sk90chp1l12han6vxvy098mc37sdqcznyywyv2g6bd9b6";
-> +    sha256 = "0zg6gvzk227q997jf1c9p7j5ra87nm008hlgq6q8na9xmgmw2x8z";
->    };
 >  
-> +  patches = [
-> +    # Fix issue https://gitlab.gnome.org/GNOME/pango/issues/457
+>    nativeBuildInputs = [ pkgconfig libintl ];
+>  
+> -  buildInputs = [ glib freetype cairo ] # recommended by upstream
+> -    ++ stdenv.lib.optionals withCoreText [ ApplicationServices CoreText ];
+> +  buildInputs =
+> +    [ glib freetype cairo  # recommended by upstream
+> +      gobject-introspection
 
-Done
+This should likely go to `nativeBuildInputs`.
