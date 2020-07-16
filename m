@@ -1,134 +1,55 @@
 From: "Yi Xu" <yi.xu@keeptruckin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add kfp python package. Also adds strip-hints==0.19, and upgrades jsonschema from 2.6.0 -> 3.2.0
-Date: Thu, 16 Jul 2020 23:22:52 +0000
-Message-ID: <93310.patch.291fb68b95ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Use 1.0.0 for kfp and kfp-server-api instead
+Date: Thu, 16 Jul 2020 23:22:53 +0000
+Message-ID: <93310.patch.71f0b05616e3@nixpkgs.nixlore.dev>
 In-Reply-To: <93310@nixpkgs.nixlore.dev>
 References: <93310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93310/commits/291fb68b95ca3fb4184913a8344e1bcd78c6eb06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93310/commits/71f0b05616e32ac86567d8643ee437c8fd98d7da
 X-GitHub-Login: yixu34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kfp-server-api/default.nix | 19 +++++++++++
- .../python-modules/kfp/default.nix            | 32 +++++++++++++++++++
- .../python-modules/strip-hints/default.nix    | 17 ++++++++++
- pkgs/top-level/python-packages.nix            |  6 ++++
- 4 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/kfp-server-api/default.nix
- create mode 100644 pkgs/development/python-modules/kfp/default.nix
- create mode 100644 pkgs/development/python-modules/strip-hints/default.nix
+ pkgs/development/python-modules/kfp-server-api/default.nix | 4 ++--
+ pkgs/development/python-modules/kfp/default.nix            | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/kfp-server-api/default.nix b/pkgs/development/python-modules/kfp-server-api/default.nix
-new file mode 100644
-index 000000000000..7fed9bfe91bf
---- /dev/null
+index 7fed9bfe91bf..968bd347bbb0 100644
+--- a/pkgs/development/python-modules/kfp-server-api/default.nix
 +++ b/pkgs/development/python-modules/kfp-server-api/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six, urllib3, python-dateutil }:
-+
-+buildPythonPackage rec {
-+  pname = "kfp-server-api";
-+  version = "0.5.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0d1rm3azjhksh21ilifndlbkli4255w7flykyrsw317yswdg2cmn";
-+  };
-+
-+  propagatedBuildInputs = [ six urllib3 python-dateutil ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/kubeflow/pipelines;
-+    description = "Generated python client for the KF Pipelines server API";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/kfp/default.nix b/pkgs/development/python-modules/kfp/default.nix
-new file mode 100644
-index 000000000000..4776aa91d65b
---- /dev/null
-+++ b/pkgs/development/python-modules/kfp/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, fetchPypi, kfp-server-api, pyyaml, kubernetes, strip-hints, jsonschema
-+, requests-toolbelt, cloudpickle, deprecated, click, tabulate, google_cloud_storage }:
-+
-+buildPythonPackage rec {
-+  pname = "kfp";
-+  version = "0.5.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0dnlh156gcwai2q9vfda91dpcn07d6lwmayal8xvpnm4j4hdr1gy";
-+  };
-+
-+  propagatedBuildInputs = [
-+      kfp-server-api
-+      pyyaml
-+      kubernetes
-+      strip-hints
-+      jsonschema
-+      requests-toolbelt
-+      cloudpickle
-+      deprecated
-+      click
-+      tabulate
-+      google_cloud_storage
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/kubeflow/pipelines;
-+    description = "KubeFlow Pipelines SDK";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/strip-hints/default.nix b/pkgs/development/python-modules/strip-hints/default.nix
-new file mode 100644
-index 000000000000..62e4d0c47a62
---- /dev/null
-+++ b/pkgs/development/python-modules/strip-hints/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "strip-hints";
-+  version = "0.1.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gxrk1pr3fd2fw8y4p9mw9vbqaj517f062anwfn2j18345d4n9gg";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/abarker/strip-hints;
-+    description = "Function and command-line program to strip Python type hints.";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf3c2f23aabc..89b2bf4c727b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -908,6 +908,10 @@ in {
+@@ -2,11 +2,11 @@
  
-   labelbox = callPackage ../development/python-modules/labelbox { };
+ buildPythonPackage rec {
+   pname = "kfp-server-api";
+-  version = "0.5.0";
++  version = "1.0.0";
  
-+  kfp = callPackage ../development/python-modules/kfp { };
-+
-+  kfp-server-api = callPackage ../development/python-modules/kfp-server-api { };
-+
-   lammps-cython = callPackage ../development/python-modules/lammps-cython {
-     mpi = pkgs.openmpi;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0d1rm3azjhksh21ilifndlbkli4255w7flykyrsw317yswdg2cmn";
++    sha256 = "14h3na1a8ansdlf1gjhbhabh58y14vfpqn60cjr3744rbk7z6kg7";
    };
-@@ -7338,6 +7342,8 @@ in {
  
-   typed-ast = callPackage ../development/python-modules/typed-ast { };
+   propagatedBuildInputs = [ six urllib3 python-dateutil ];
+diff --git a/pkgs/development/python-modules/kfp/default.nix b/pkgs/development/python-modules/kfp/default.nix
+index 4776aa91d65b..c4c8b8fc5cd4 100644
+--- a/pkgs/development/python-modules/kfp/default.nix
++++ b/pkgs/development/python-modules/kfp/default.nix
+@@ -3,11 +3,11 @@
  
-+  strip-hints = callPackage ../development/python-modules/strip-hints { };
-+
-   stripe = callPackage ../development/python-modules/stripe { };
+ buildPythonPackage rec {
+   pname = "kfp";
+-  version = "0.5.1";
++  version = "1.0.0";
  
-   strict-rfc3339 = callPackage ../development/python-modules/strict-rfc3339 { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0dnlh156gcwai2q9vfda91dpcn07d6lwmayal8xvpnm4j4hdr1gy";
++    sha256 = "184f90gajkljfw8i5f6spmz7ifzrb40z2dkgmwk0s3cij1bza9r9";
+   };
+ 
+   propagatedBuildInputs = [
