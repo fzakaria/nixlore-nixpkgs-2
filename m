@@ -1,19 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: add gnome-settings-daemon
-Date: Thu, 16 Jul 2020 22:08:08 +0000
-Message-ID: <93307.r450249981@nixpkgs.nixlore.dev>
-In-Reply-To: <93307@nixpkgs.nixlore.dev>
-References: <93307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/matrix-synapse: update documentation
+Date: Thu, 16 Jul 2020 22:08:35 +0000
+Message-ID: <93308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93307#pullrequestreview-450249981
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93308
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I'd like to backport this as well
+This changes all occurrences of Riot to Element and adds a sentence about the name change.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93308
+base-commit: 223efd7b37008cd03e5ba83dca27e9ce31ef808c
