@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
-Date: Thu, 16 Jul 2020 19:48:35 +0000
-Message-ID: <93134.c659631944@nixpkgs.nixlore.dev>
-In-Reply-To: <93134@nixpkgs.nixlore.dev>
-References: <93134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: add a section about enabling OpenCL for AMD GPUs
+Date: Thu, 16 Jul 2020 20:02:37 +0000
+Message-ID: <93290.r450174909@nixpkgs.nixlore.dev>
+In-Reply-To: <93290@nixpkgs.nixlore.dev>
+References: <93290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#issuecomment-659631944
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93290#pullrequestreview-450174909
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS manual also needs to be changed. The matrix synapse section mentions and explain how to serve riot-web.
+Looks good. Is it worth mentioning how to use `rocm-runtime-ext` without installing it system-wide? Especially since the documentation describes how to use the OpenCL driver without installing it system-wide, we may as well say how to enable image support that way, too.
