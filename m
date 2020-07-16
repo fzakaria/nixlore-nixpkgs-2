@@ -1,33 +1,38 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.17.8 -> 1.17.9
-Date: Thu, 16 Jul 2020 06:17:30 +0000
-Message-ID: <93224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.17.8 -> 1.17.9
+Date: Thu, 16 Jul 2020 06:17:31 +0000
+Message-ID: <93224.patch.86cbcb3ff2e7@nixpkgs.nixlore.dev>
+In-Reply-To: <93224@nixpkgs.nixlore.dev>
+References: <93224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93224/commits/86cbcb3ff2e7031f2caea0d2e5f809537c71efd4
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-8557 and CVE-2020-8559 among other, regular changes
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93224
-base-commit: dabbc5a5603947a6de69104c830a95691921d791
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index cc427feb9da0..d99a72fdf561 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -15,13 +15,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "kubernetes";
+-  version = "1.17.8";
++  version = "1.17.9";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "0j28m98kgmwhnnw0j1xakprdh62qq2d9yq72ab7p7rhc4v119yqh";
++    sha256 = "0h2cbrip2bk1vjavc1lwqgpbxqwlbwdhqjb9kvc687b5na2cm2hc";
+   };
+ 
+   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
