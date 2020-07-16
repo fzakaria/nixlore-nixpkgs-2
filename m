@@ -1,49 +1,33 @@
-From: "Yi Xu" <yi.xu@keeptruckin.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Try doCheck = false
-Date: Thu, 16 Jul 2020 23:22:54 +0000
-Message-ID: <93310.patch.699a9407b5a5@nixpkgs.nixlore.dev>
-In-Reply-To: <93310@nixpkgs.nixlore.dev>
-References: <93310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.gh: 0.10.1 -> 0.11.0
+Date: Thu, 16 Jul 2020 23:25:34 +0000
+Message-ID: <93311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93310/commits/699a9407b5a5b1a2c8f120a90e930009d0f0fb97
-X-GitHub-Login: yixu34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93311
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kfp/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+https://github.com/cli/cli/releases/tag/v0.11.0
 
-diff --git a/pkgs/development/python-modules/kfp/default.nix b/pkgs/development/python-modules/kfp/default.nix
-index c4c8b8fc5cd4..83bd38a93fc7 100644
---- a/pkgs/development/python-modules/kfp/default.nix
-+++ b/pkgs/development/python-modules/kfp/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, buildPythonPackage, fetchPypi, kfp-server-api, pyyaml, kubernetes, strip-hints, jsonschema
--, requests-toolbelt, cloudpickle, deprecated, click, tabulate, google_cloud_storage }:
-+{ stdenv, buildPythonPackage, fetchPypi, fetchFromGitHub, kfp-server-api, pyyaml, kubernetes, strip-hints, jsonschema
-+, requests-toolbelt, cloudpickle, deprecated, click, tabulate, google_cloud_storage, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "kfp";
-@@ -10,6 +10,18 @@ buildPythonPackage rec {
-     sha256 = "184f90gajkljfw8i5f6spmz7ifzrb40z2dkgmwk0s3cij1bza9r9";
-   };
- 
-+  #src = fetchFromGitHub {
-+  #    owner = "kubeflow";
-+  #    repo = "pipelines";
-+  #    rev = "1.0.0";
-+  #    sha256 = "1jlcz5qm6ll6bqiyqcpy32i8m0f5vj3ykhyybzz6c46lzk79cl34";
-+  #};
-+  doCheck = false;
-+
-+  #checkInputs = [
-+  #    pytestCheckHook
-+  #];
-+
-   propagatedBuildInputs = [
-       kfp-server-api
-       pyyaml
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93311
+base-commit: 951e2175c3070e98b154b211de53ca4c570295b3
