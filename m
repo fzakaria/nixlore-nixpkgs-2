@@ -1,31 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: 3.24.20 -> 3.24.21
-Date: Thu, 16 Jul 2020 20:34:56 +0000
-Message-ID: <93300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: 3.24.20 -> 3.24.21
+Date: Thu, 16 Jul 2020 20:34:57 +0000
+Message-ID: <93300.patch.80a3c332a47b@nixpkgs.nixlore.dev>
+In-Reply-To: <93300@nixpkgs.nixlore.dev>
+References: <93300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93300/commits/80a3c332a47b10185bd2fca02d065c2d2a408644
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93300
-base-commit: ba20bc872f32e54cac6693802cc8d7f364a08d7a
+ pkgs/development/libraries/gtk/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index aec5c4d2dedf..bf78d15d39c6 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -48,7 +48,7 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+-  version = "3.24.20";
++  version = "3.24.21";
+ 
+   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
+   outputBin = "dev";
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "1wqxkd3xnqwihcawncp9mkf9bv5a5fg5i4ahm6klpl782vvnkb1d";
++    sha256 = "0llgq2adzn9p3bfq9rv2dhscmvzs35jp3glrfvy3vs1mrpknmsmf";
+   };
+ 
+   patches = [
