@@ -1,38 +1,52 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] thunderbird: 78.0 -> 78.0.1
-Date: Thu, 16 Jul 2020 06:42:37 +0000
-Message-ID: <93227.patch.5e20f9ceafa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] thunderbird: make 68 as the default
+Date: Thu, 16 Jul 2020 06:42:38 +0000
+Message-ID: <93227.patch.379d97823469@nixpkgs.nixlore.dev>
 In-Reply-To: <93227@nixpkgs.nixlore.dev>
 References: <93227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93227/commits/5e20f9ceafa6f45d05589fafcfea068e9fc99764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93227/commits/379d9782346942469035d2b011f266f4816da32e
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index e161b5bf5b02..eb55976e2e93 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -72,13 +72,13 @@ assert waylandSupport -> gtk3Support == true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fe84f562c6d..91c4474dc874 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22782,7 +22782,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.0";
-+  version = "78.0.1";
+   thonny = callPackage ../applications/editors/thonny { };
  
-   src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "0l5cgd95lxwny365x85pih71z7b9zgmix3wc8916k1xj5p46szr20ylf7b20gwwl7kajm4mrxjdldzmfvc9qzdyss76za5r76c25wwr";
-+      "1lh0rsibkd3m6fk4mp07payn5srambslqqlsqkg6mc11rbaim0b4m5256iq670r614nb8w61yc8d0khhpyqgrvlxd4zgdv6s3n17d7w";
+-  thunderbird = callPackage ../applications/networking/mailreaders/thunderbird {
++  thunderbird-78 = callPackage ../applications/networking/mailreaders/thunderbird {
+     inherit (rustPackages_1_44) cargo rustc;
+     libpng = libpng_apng;
+     icu = icu67;
+@@ -22790,7 +22790,7 @@ in
+     gtk3Support = true;
    };
  
-   nativeBuildInputs = [
+-  thunderbird-68 = callPackage ../applications/networking/mailreaders/thunderbird/68.nix {
++  thunderbird = callPackage ../applications/networking/mailreaders/thunderbird/68.nix {
+     inherit (rustPackages_1_44) cargo rustc;
+     libpng = libpng_apng;
+     nss = nss_3_44;
+@@ -22799,9 +22799,9 @@ in
+ 
+   thunderbolt = callPackage ../os-specific/linux/thunderbolt {};
+ 
+-  thunderbird-bin = callPackage ../applications/networking/mailreaders/thunderbird-bin { };
++  thunderbird-bin-78 = callPackage ../applications/networking/mailreaders/thunderbird-bin { };
+ 
+-  thunderbird-bin-68 = callPackage ../applications/networking/mailreaders/thunderbird-bin/68.nix { };
++  thunderbird-bin = callPackage ../applications/networking/mailreaders/thunderbird-bin/68.nix { };
+ 
+   ticpp = callPackage ../development/libraries/ticpp { };
+ 
