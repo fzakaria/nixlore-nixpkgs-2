@@ -1,41 +1,62 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libapparmor: Fix build with gnumake 4.3
-Date: Thu, 16 Jul 2020 17:21:13 +0000
-Message-ID: <93288.patch.8da4505aa62d@nixpkgs.nixlore.dev>
-In-Reply-To: <93288@nixpkgs.nixlore.dev>
-References: <93288@nixpkgs.nixlore.dev>
+Subject: Rambox can't find GSettings schemas
+Date: Thu, 16 Jul 2020 17:22:28 +0000
+Message-ID: <93289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93288/commits/8da4505aa62d1613acd4b87db5f5996a4807151e
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93289
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/apparmor/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index afb6799fbafc..807ab4fa44be 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -30,7 +30,18 @@ let
-     sha256 = "03nislxccnbxld89giak2s8xa4mdbwscfxbdwhmw5qpvgz08dgwh";
-   };
- 
-+  # See <https://gitlab.com/apparmor/apparmor/-/issues/74> This and the
-+  # accompanying application in prePatchCommon should be removed in 2.13.5
-+  gnumake43Patch = fetchpatch {
-+    url = "https://gitlab.com/apparmor/apparmor/-/merge_requests/465.patch";
-+    name = "2-23-fix-build-with-make-4.3.patch";
-+    sha256 = "0xw028iqp69j9mxv0kbwraplgkj5i5djdlgf0anpkc5cdbsf96r9";
-+  };
-+
-   prePatchCommon = ''
-+    patch -p1 < ${gnumake43Patch}
-+    chmod a+x ./common/list_capabilities.sh ./common/list_af_names.sh
-+    patchShebangs ./common/list_capabilities.sh ./common/list_af_names.sh
-     substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${buildPackages.perl}/bin/pod2man"
-     substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${buildPackages.perl}/bin/pod2html"
-     substituteInPlace ./common/Make.rules --replace "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
+Rambox apps cause rambox to crash when attempting to upload a file.
+
+It gives the message:
+```
+(rambox:15067): GLib-GIO-ERROR **: 10:09:18.390: No GSettings schemas are installed on the system
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install rambox
+2. Run rambox in terminal
+2. Add any app that has file upload functionality (I tested Google Messages, Element, and Slack)
+3. Attempt to upload file
+
+**Expected behavior**
+Rambox apps should be able to upload files from filesystem
+
+**Additional context**
+I've seen from browsing other issues that this has been solved before for riot-desktop at first by adding gsettings schema to the package wrapper but currently fixed by using `wrapGAppsHook` in electron. However, for some reason this did not fix the issue in Rambox.
+
+**Notify maintainers**
+
+@gnidorah @Ma27
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev
+copying path '/nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.49, NixOS, 20.03.2533.76adfc180c0 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2533.76adfc180c0, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93289
