@@ -1,37 +1,40 @@
-From: "Evan Stoll" <evanjsx@gmail.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrazer: 2.7.0 -> 2.8.0
-Date: Thu, 16 Jul 2020 14:56:12 +0000
-Message-ID: <93275.patch.8796d0be6de6@nixpkgs.nixlore.dev>
-In-Reply-To: <93275@nixpkgs.nixlore.dev>
-References: <93275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] protonvpn-gui: init at 2.1.1
+Date: Thu, 16 Jul 2020 14:57:04 +0000
+Message-ID: <93276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275/commits/8796d0be6de607f83f96beb289a1d8ec183c1c75
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93276
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openrazer/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
-index 501b3fa54a45..8dddf105d1c0 100644
---- a/pkgs/development/python-modules/openrazer/common.nix
-+++ b/pkgs/development/python-modules/openrazer/common.nix
-@@ -1,12 +1,12 @@
- { stdenv
- , fetchFromGitHub
- }: rec {
--  version = "2.7.0";
-+  version = "2.8.0";
-   src = fetchFromGitHub {
-     owner = "openrazer";
-     repo = "openrazer";
-     rev = "v${version}";
--    sha256 = "013r9q4xg2xjmyxybx07zsl2b5lm9vw843anx22ygpvxz1qgz9hp";
-+    sha256 = "0mwg6b2y3wfpvgxb9lznwblb3bnrayn858nc4fbbg76zdp5bk5ky";
-   };
-   meta = with stdenv.lib; {
-     homepage = "https://openrazer.github.io/";
+Package `protonvpn-gui`, so i can have nice graphical interface and tray to connect to vpn.
+
+###### Things done
+
+This pull request does the following three things:
+
+- Rename `protonvpn-cli-ng` to `protonvpn-cli`, as was renamed upstream https://github.com/protonvpn/protonvpn-cli-ng now points to https://github.com/ProtonVPN/linux-cli also add alias for old attribute name.
+- Package `protonvpn-gui`
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+See also https://github.com/NixOS/nixpkgs/issues/93478 regarding the naming
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93276
+base-commit: a8546a078df91b2fa3a37395698a7224e35408bb
