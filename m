@@ -1,39 +1,63 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-modemmanager-exporter: init at 0.1.0, add NixOS module
-Date: Thu, 16 Jul 2020 18:40:54 +0000
-Message-ID: <93291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-modemmanager-exporter: init at 0.1.0
+Date: Thu, 16 Jul 2020 18:40:55 +0000
+Message-ID: <93291.patch.703c75f4a9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <93291@nixpkgs.nixlore.dev>
+References: <93291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93291/commits/703c75f4a9ca9123ff3345da1a00daf86fc5c649
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New Prometheus exporter for pulling cellular modem statistics from ModemManager.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-PR structure inspired by my previous PR to add my Elgato Key Light exporter: https://github.com/NixOS/nixpkgs/pull/89810
-
-Assuming a similar group of folks will likely review this, I'll tag the same folks from last time:
-
-/cc @zowoq @Ma27 @WilliButz @mmilata
-
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93291
-base-commit: 5adadd1466344a42c83679c703b0690b152f1a46
+ .../prometheus/modemmanager-exporter.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/modemmanager-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/modemmanager-exporter.nix b/pkgs/servers/monitoring/prometheus/modemmanager-exporter.nix
+new file mode 100644
+index 000000000000..fdd45fdd140a
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/modemmanager-exporter.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
++
++buildGoModule rec {
++  pname = "modemmanager-exporter";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "mdlayher";
++    repo = "modemmanager_exporter";
++    rev = "v${version}";
++    sha256 = "0d8z7qzk5j5jj0ixkwpi8dw9kki78mxrajdlzzcj2rcgbnwair91";
++  };
++
++  vendorSha256 = "0f6v97cvzdz7wygswpm87wf8r169x5rw28908vqhmqk644hli4zy";
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) modemmanager; };
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/mdlayher/modemmanager_exporter";
++    description = "Prometheus exporter for ModemManager and its devices.";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mdlayher ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4166f7262d11..3c2370423464 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16404,6 +16404,7 @@ in
+   prometheus-mesos-exporter = callPackage ../servers/monitoring/prometheus/mesos-exporter.nix { };
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
+   prometheus-minio-exporter = callPackage ../servers/monitoring/prometheus/minio-exporter { };
++  prometheus-modemmanager-exporter = callPackage ../servers/monitoring/prometheus/modemmanager-exporter.nix { };
+   prometheus-mysqld-exporter = callPackage ../servers/monitoring/prometheus/mysqld-exporter.nix { };
+   prometheus-nextcloud-exporter = callPackage ../servers/monitoring/prometheus/nextcloud-exporter.nix { };
+   prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
