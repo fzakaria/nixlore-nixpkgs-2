@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update Gambit, Gerbil and libraries
-Date: Wed, 15 Jul 2020 19:45:53 +0000
-Message-ID: <92578.rc455299665@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2020 04:19:51 +0000
+Message-ID: <92578.rc455500772@nixpkgs.nixlore.dev>
 In-Reply-To: <92578.rc454864176@nixpkgs.nixlore.dev>
 References: <92578@nixpkgs.nixlore.dev> <92578.rc454864176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92578#discussion_r455299665
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92578#discussion_r455500772
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      inherit src meta pname version;
 > +      inherit src meta pname version gerbil-package version-path;
 
-Maybe it should be in `passthru` then? No difference for downstream use, but names with `-` in direct `mkDerivation` arguments (that tries to export things as environment variables during the build) look suspicious.
+I didn't know about `passthru`. Maybe `gerbil-package` is it, but `version-path` isn't. I'll have to evaluate each variable...
