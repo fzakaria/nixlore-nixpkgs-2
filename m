@@ -1,31 +1,42 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kepubify: 3.1.3 -> 3.1.4
-Date: Thu, 16 Jul 2020 02:31:11 +0000
-Message-ID: <93211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kepubify: 3.1.3 -> 3.1.4
+Date: Thu, 16 Jul 2020 02:31:12 +0000
+Message-ID: <93211.patch.3e06e974ca14@nixpkgs.nixlore.dev>
+In-Reply-To: <93211@nixpkgs.nixlore.dev>
+References: <93211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93211/commits/3e06e974ca146cd75455a120de11d1519c35fecc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93211
-base-commit: 752ea30951c1d11e106f49c66ea9d52384da870a
+ pkgs/tools/misc/kepubify/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/kepubify/default.nix b/pkgs/tools/misc/kepubify/default.nix
+index b97c5534be41..6f8dbb21e1c2 100644
+--- a/pkgs/tools/misc/kepubify/default.nix
++++ b/pkgs/tools/misc/kepubify/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kepubify";
+-  version = "3.1.3";
++  version = "3.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pgaskin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fd7w9cmdca6ivppmpn5bkqxmz50xgihrm2pbz6h8jf92i485md0";
++    sha256 = "0d71d1ra7lk4ayypq3fcigd9lpb2dafa8ci14h0g7rivm4lz8l1j";
+   };
+ 
+-  vendorSha256 = "1gzlxdbmrqqnrjx83g65yn7n93w13ci4vr3mpywasxfad866gc24";
++  vendorSha256 = "0jzx5midawvzims9ghh8fbslvwcdczvlpf0k6a9q0bdf4wlp2z5n";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+ 
