@@ -1,15 +1,15 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: build programs and tests against the shared library
-Date: Wed, 15 Jul 2020 22:57:02 +0000
-Message-ID: <91984.c659056564@nixpkgs.nixlore.dev>
-In-Reply-To: <91984@nixpkgs.nixlore.dev>
-References: <91984@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Thu, 16 Jul 2020 08:53:28 +0000
+Message-ID: <91930.c659261479@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91984#issuecomment-659056564
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-659261479
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I'd like some help to fix the build for arrow-cpp which fails on Darwin because of zstd (#93202)
+@doronbehar I ran with sandbox enabled, and the expression I linked with works for me. So I think it is fine to just add curl to the deps, as with the full tarball, it isn't actually used.
