@@ -1,30 +1,37 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
-Date: Thu, 16 Jul 2020 21:42:33 +0000
-Message-ID: <93226.rc456094732@nixpkgs.nixlore.dev>
-In-Reply-To: <93226.rc456034780@nixpkgs.nixlore.dev>
-References: <93226@nixpkgs.nixlore.dev> <93226.rc456034780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/postfix: systemd sandbox
+Date: Thu, 16 Jul 2020 21:45:56 +0000
+Message-ID: <93305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#discussion_r456094732
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    "-DWITH_MAGIC=${optionOnOff enableLibmagic}"
-> +    "-DWITH_MATROSKA=${optionOnOff enableLibmatroska}"
-> +    "-DWITH_AVCODEC=${optionOnOff enableAvcodec}"
-> +    "-DWITH_EXIF=${optionOnOff enableLibexif}"
-> +    "-DWITH_EXIV2=${optionOnOff enableExiv2}"
-> +    "-DWITH_FFMPEGTHUMBNAILER=${optionOnOff enableFFmpegThumbnailer}"
-> +    "-DWITH_INOTIFY=${optionOnOff enableInotifyTools}"
-> +    "-DWITH_SYSTEMD=OFF"
+###### Motivation for this change
 
-Yes, ok.
+Add systemd service sandbox features.
 
-Heads up. I recall it's because it did not compile with it.
-As we will generate a systemd service ourselves (based on what the existing mediatomb service is doing and what I did on the gerbera service [2], I considered it's fine without it).
+###### Things done
+
+- [x] tested on a mailserver based on [simple-nixos-mailserver](https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: postfix maintainers @rickynils @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93305
+base-commit: 2ba2292a04c751641901ba4d25bfda17c5ca459b
