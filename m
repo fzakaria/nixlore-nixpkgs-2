@@ -1,33 +1,133 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kde-frameworks.kdesu: search the daemon first in /run/wrappers/bin
-Date: Thu, 16 Jul 2020 21:52:21 +0000
-Message-ID: <93306.patch.c6743ed565aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kde-frameworks.kdesu: move to its own directory
+Date: Thu, 16 Jul 2020 21:52:22 +0000
+Message-ID: <93306.patch.7deb1c703291@nixpkgs.nixlore.dev>
 In-Reply-To: <93306@nixpkgs.nixlore.dev>
 References: <93306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306/commits/c6743ed565aa6fa5f6226cf4312cbcd7c123aafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306/commits/7deb1c703291a4fca0f97359e150a031f4b3f6b7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If looking first in libexec, the eventually wrapped one in
-/run/wrappers/bin can not be found.
-
-This allows wrapping the daemon so that it can be run with sgid
-privileges.
 ---
+ .../libraries/kde-frameworks/default.nix      |  2 +-
+ ...desu-search-for-wrapped-daemon-first.patch | 38 -------------------
+ .../libraries/kde-frameworks/kdesu.nix        | 15 --------
+ .../kde-frameworks/kdesu/default.nix          | 15 ++++++++
  ...desu-search-for-wrapped-daemon-first.patch | 38 +++++++++++++++++++
- .../libraries/kde-frameworks/kdesu.nix        |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+ 5 files changed, 54 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+ delete mode 100644 pkgs/development/libraries/kde-frameworks/kdesu.nix
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kdesu/default.nix
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kdesu/kdesu-search-for-wrapped-daemon-first.patch
 
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 9ac3ed11b496..f40747728673 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -149,7 +149,7 @@ let
+       kdeclarative = callPackage ./kdeclarative.nix {};
+       kded = callPackage ./kded.nix {};
+       kdesignerplugin = callPackage ./kdesignerplugin.nix {};
+-      kdesu = callPackage ./kdesu.nix {};
++      kdesu = callPackage ./kdesu {};
+       kdewebkit = callPackage ./kdewebkit.nix {};
+       kemoticons = callPackage ./kemoticons.nix {};
+       kglobalaccel = callPackage ./kglobalaccel.nix {};
 diff --git a/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch b/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+deleted file mode 100644
+index ffc7edadfabd..000000000000
+--- a/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From 01af4d2a098e5819c09bca37568941dcd4b89d0b Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
+-Date: Thu, 16 Jul 2020 13:21:42 -0300
+-Subject: [PATCH] Search for the daemon first in /run/wrappers/bin
+-
+-If looking first in libexec, the eventually wrapped one in
+-/run/wrappers/bin can not be found.
+----
+- src/client.cpp | 13 ++++++++-----
+- 1 file changed, 8 insertions(+), 5 deletions(-)
+-
+-diff --git a/src/client.cpp b/src/client.cpp
+-index 44fbacd..6b5abf5 100644
+---- a/src/client.cpp
+-+++ b/src/client.cpp
+-@@ -378,11 +378,14 @@ int KDEsuClient::stopServer()
+- 
+- static QString findDaemon()
+- {
+--    QString daemon = QFile::decodeName(CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/kdesud");
+--    if (!QFile::exists(daemon)) { // if not in libexec, find it in PATH
+--        daemon = QStandardPaths::findExecutable(QStringLiteral("kdesud"));
+--        if (daemon.isEmpty()) {
+--            qWarning() << "kdesud daemon not found.";
+-+    QString daemon = QFile::decodeName("/run/wrappers/bin/kdesud");
+-+    if (!QFile::exists(daemon)) { // if not in wrappers
+-+        daemon = QFile::decodeName(CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/kdesud");
+-+        if (!QFile::exists(daemon)) { // if not in libexec, find it in PATH
+-+            daemon = QStandardPaths::findExecutable(QStringLiteral("kdesud"));
+-+            if (daemon.isEmpty()) {
+-+                qWarning() << "kdesud daemon not found.";
+-+            }
+-         }
+-     }
+-     return daemon;
+--- 
+-2.27.0
+-
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu.nix b/pkgs/development/libraries/kde-frameworks/kdesu.nix
+deleted file mode 100644
+index cd7055c4ea82..000000000000
+--- a/pkgs/development/libraries/kde-frameworks/kdesu.nix
++++ /dev/null
+@@ -1,15 +0,0 @@
+-{
+-  mkDerivation, lib,
+-  extra-cmake-modules,
+-  kcoreaddons, ki18n, kpty, kservice, qtbase,
+-}:
+-
+-mkDerivation {
+-  name = "kdesu";
+-  meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+-  nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ kcoreaddons ki18n kpty kservice qtbase ];
+-  propagatedBuildInputs = [ kpty ];
+-  outputs = [ "out" "dev" ];
+-  patches = [ ./kdesu-search-for-wrapped-daemon-first.patch ];
+-}
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu/default.nix b/pkgs/development/libraries/kde-frameworks/kdesu/default.nix
+new file mode 100644
+index 000000000000..cd7055c4ea82
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kdesu/default.nix
+@@ -0,0 +1,15 @@
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  kcoreaddons, ki18n, kpty, kservice, qtbase,
++}:
++
++mkDerivation {
++  name = "kdesu";
++  meta = { maintainers = [ lib.maintainers.ttuegel ]; };
++  nativeBuildInputs = [ extra-cmake-modules ];
++  buildInputs = [ kcoreaddons ki18n kpty kservice qtbase ];
++  propagatedBuildInputs = [ kpty ];
++  outputs = [ "out" "dev" ];
++  patches = [ ./kdesu-search-for-wrapped-daemon-first.patch ];
++}
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu/kdesu-search-for-wrapped-daemon-first.patch b/pkgs/development/libraries/kde-frameworks/kdesu/kdesu-search-for-wrapped-daemon-first.patch
 new file mode 100644
 index 000000000000..ffc7edadfabd
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
++++ b/pkgs/development/libraries/kde-frameworks/kdesu/kdesu-search-for-wrapped-daemon-first.patch
 @@ -0,0 +1,38 @@
 +From 01af4d2a098e5819c09bca37568941dcd4b89d0b Mon Sep 17 00:00:00 2001
 +From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
@@ -67,13 +167,3 @@ index 000000000000..ffc7edadfabd
 +-- 
 +2.27.0
 +
-diff --git a/pkgs/development/libraries/kde-frameworks/kdesu.nix b/pkgs/development/libraries/kde-frameworks/kdesu.nix
-index df60511b5115..cd7055c4ea82 100644
---- a/pkgs/development/libraries/kde-frameworks/kdesu.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kdesu.nix
-@@ -11,4 +11,5 @@ mkDerivation {
-   buildInputs = [ kcoreaddons ki18n kpty kservice qtbase ];
-   propagatedBuildInputs = [ kpty ];
-   outputs = [ "out" "dev" ];
-+  patches = [ ./kdesu-search-for-wrapped-daemon-first.patch ];
- }
