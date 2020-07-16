@@ -1,33 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ffmpeg: 4.3 -> 4.3.1
-Date: Thu, 16 Jul 2020 03:21:37 +0000
-Message-ID: <93217.patch.04030b6bc977@nixpkgs.nixlore.dev>
-In-Reply-To: <93217@nixpkgs.nixlore.dev>
-References: <93217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.WWWCurl: fix build
+Date: Thu, 16 Jul 2020 03:22:27 +0000
+Message-ID: <93185.rc455486452@nixpkgs.nixlore.dev>
+In-Reply-To: <93185.rc455443407@nixpkgs.nixlore.dev>
+References: <93185@nixpkgs.nixlore.dev> <93185.rc455443407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93217/commits/04030b6bc97749116edd689a563ed7a1e639f5a3
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93185#discussion_r455486452
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -21324,16 +21324,16 @@ let
+> [...]
+> +    patches = [
+> +      (fetchpatch {
+> +        url = "https://aur.archlinux.org/cgit/aur.git/plain/curl-7.71.0.patch?h=perl-www-curl&id=261d84887d736cc097abef61164339216fb79180";
+> +        sha256 = "1hiw5lkflfa93z5d6k8fnnml0r08c653bbvvb8zx6gcrlbrdalfs";
+> +        name = "WWWCurl-curl-7.71.0.patch";
+> +      })
+> +    ];
+> +    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-Wno-return-type";
 
-diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-index de1bfff6f910..7e3941d3f378 100644
---- a/pkgs/development/libraries/ffmpeg/4.nix
-+++ b/pkgs/development/libraries/ffmpeg/4.nix
-@@ -5,8 +5,8 @@
- }@args:
- 
- callPackage ./generic.nix (rec {
--  version = "4.3";
-+  version = "4.3.1";
-   branch = "4.3";
--  sha256 = "1qnnhd2b0g5sg72pclxs3i8sxzz0raky69k7w9cmpba9zh973s57";
-+  sha256 = "1nghcpm2r9ir2h6xpqfn9381jq6aiwlkwlnyplxywvkbjiisr97l";
-   darwinFrameworks = [ Cocoa CoreMedia VideoToolbox ];
- } // args)
+I see rest of pkgs/top-level/perl-packages.nix uses NIX_CFLAGS_*. I thought perl respected CFLAGS, but I guess I was wrong.
