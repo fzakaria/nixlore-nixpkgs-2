@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
-Date: Thu, 16 Jul 2020 20:15:39 +0000
-Message-ID: <93134.c659647307@nixpkgs.nixlore.dev>
-In-Reply-To: <93134@nixpkgs.nixlore.dev>
-References: <93134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 5.7.8 -> 5.7.9
+Date: Thu, 16 Jul 2020 20:25:54 +0000
+Message-ID: <93287.merged.1594931154@nixpkgs.nixlore.dev>
+In-Reply-To: <93287@nixpkgs.nixlore.dev>
+References: <93287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#issuecomment-659647307
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93287
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, for some reason the desktop item was not being associated with the proper icon for me.
+Merged into master as 9218d4859c182bfd7995a425258cadc3c80418d7.
