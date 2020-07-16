@@ -1,50 +1,35 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitAndTools.git-remote-hg: 1.0.1 -> unstable-2020-06-12
-Date: Thu, 16 Jul 2020 20:02:45 +0000
-Message-ID: <93298.patch.d9ca548d95e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mercurial: init
+Date: Thu, 16 Jul 2020 20:02:46 +0000
+Message-ID: <93298.patch.8deb97c2108b@nixpkgs.nixlore.dev>
 In-Reply-To: <93298@nixpkgs.nixlore.dev>
 References: <93298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93298/commits/d9ca548d95e2d30589213c07dd8f216e6b6fff28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93298/commits/8deb97c2108bdd970d8b44ab276d33c9345d36c1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package needs to use the same Python as Mercurial, but the
-released version doesn't support Python 3.
+This exposes mercurial as a Python library.  Packages that call into
+Mercurial from Python can now do so in a less hacky way.
 ---
- .../git-and-tools/git-remote-hg/default.nix               | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
-index 37c06d3a85e2..58d9bf80fb3a 100644
---- a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cf3c2f23aabc..04a58ccc48e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3256,6 +3256,10 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "git-remote-hg";
--  version = "1.0.1";
-+  version = "unstable-2020-06-12";
+   measurement = callPackage ../development/python-modules/measurement {};
  
-   src = fetchFromGitHub {
-     owner = "mnauw";
-     repo = "git-remote-hg";
--    rev = "v${version}";
--    sha256 = "1by5ygqvq9ww990kdrjndaqsssyf2jc4n380f9pfh2avsr7871wc";
-+    rev = "28ed63b707919734d230cb13bff7d231dfeee8fc";
-+    sha256 = "0dw48vbnk7pp0w6fzgl29mq8fyn52pacbya2w14z9c6jfvh5sha1";
-   };
++  mercurial = disabledIf (!isPy3k) (toPythonModule (pkgs.mercurial.override {
++    python3Packages = self;
++  }));
++
+   midiutil = callPackage ../development/python-modules/midiutil {};
  
-   buildInputs = [ mercurial.python mercurial makeWrapper
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mnauw/git-remote-hg";
-     description = "Semi-official Mercurial bridge from Git project";
-     license = licenses.gpl2;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ qyliss ];
-     platforms = platforms.unix;
-   };
- }
+   mido = callPackage ../development/python-modules/mido { };
