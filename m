@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/jitsi-meet: init
-Date: Wed, 15 Jul 2020 20:53:12 +0000
-Message-ID: <92468.rc455335344@nixpkgs.nixlore.dev>
-In-Reply-To: <92468.rc455293035@nixpkgs.nixlore.dev>
-References: <92468@nixpkgs.nixlore.dev> <92468.rc455293035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.3.6 -> 1.4.6
+Date: Thu, 16 Jul 2020 11:54:22 +0000
+Message-ID: <92478.merged.1594900462@nixpkgs.nixlore.dev>
+In-Reply-To: <92478@nixpkgs.nixlore.dev>
+References: <92478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468#discussion_r455335344
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92478
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jicofo.nix b/nixos/modules/services/networking/jicofo.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +      environment.JAVA_SYS_PROPS = concatStringsSep " " (mapAttrsToList (k: v: "${k}=${toString v}") jicofoProps);
-> +
-> +      serviceConfig = {
-> +        ExecStart = ''
-> +          ${pkgs.jicofo}/bin/jicofo \
-> +            --host=${cfg.xmppHost} \
-> +            --domain=${if cfg.xmppDomain == null then cfg.xmppHost else cfg.xmppDomain} \
-> +            --secret=$(cat ${cfg.componentPasswordFile}) \
-
-Oh sorry, my mistake for not realizing this problem during my review!
+Merged into release-20.03 as 3e24c3ecc0c458c400fe4fedfbbf8dccb9e6d52d.
