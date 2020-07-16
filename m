@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfarranger: 1.5.3 -> 1.6.0
-Date: Thu, 16 Jul 2020 09:39:54 +0000
-Message-ID: <93239.patch.40959d0ebc3b@nixpkgs.nixlore.dev>
-In-Reply-To: <93239@nixpkgs.nixlore.dev>
-References: <93239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacious: 3.9 -> 4.0.5
+Date: Thu, 16 Jul 2020 09:45:55 +0000
+Message-ID: <93240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93239/commits/40959d0ebc3bb2f7a69b485733bb9bd42ba9b0ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93240
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdfarranger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
-index c43ae1de9a1e..f592176ba3ad 100644
---- a/pkgs/applications/misc/pdfarranger/default.nix
-+++ b/pkgs/applications/misc/pdfarranger/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pdfarranger";
--  version = "1.5.3";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeromerobert";
-     repo = pname;
-     rev = version;
--    sha256 = "0a9ap7p8iw57sn5nmhim7gp5as8gj6ir6l3p0bpmg4iqjsr4169h";
-+    sha256 = "03siz4ar6flyvrrgh7hr7sslc6n9x5d9i13lc5rm2qnssd0qdich";
-   };
- 
-   nativeBuildInputs = [
+New upstream version.
+
+Since version 4.0.0, the Qt version is the default.  Development of the GTK version seems to have ceased: "new features will only be added to the Qt UI going forward".  I've therefore combined the `audacious` and `audaciousQt5` packages, so that we only have `audacious` with Qt.
+
+I've also looked over the dependencies and made sure that we have all necessary dependencies for the plugins.  I've added `libcdio-paranoia` for CD audio, and `openmpt123` for OpenMPT (no idea what that is though).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93240
+base-commit: 332fa4387f371796c3a13d87f22f05fd35cc4274
