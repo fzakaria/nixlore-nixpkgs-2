@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 18.0.6 -> 18.0.7
-Date: Thu, 16 Jul 2020 15:18:01 +0000
-Message-ID: <93278.c659481063@nixpkgs.nixlore.dev>
-In-Reply-To: <93278@nixpkgs.nixlore.dev>
-References: <93278@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 89: vault-1.4.3: 1 advisory
+Date: Thu, 16 Jul 2020 15:19:31 +0000
+Message-ID: <93270.c659482092@nixpkgs.nixlore.dev>
+In-Reply-To: <93270@nixpkgs.nixlore.dev>
+References: <93270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93278#issuecomment-659481063
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93270#issuecomment-659482092
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nextcloud.basic nextcloud.with-postgresql-and-redis nextcloud.with-mysql-and-memcached
+This is false positive, as this is for TIBCO Slingshot, which has also service called vault, which is another product.
