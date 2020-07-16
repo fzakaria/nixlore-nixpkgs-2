@@ -1,37 +1,41 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libapparmor: Fix build with gnumake 4.3
-Date: Thu, 16 Jul 2020 17:21:12 +0000
-Message-ID: <93288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libapparmor: Fix build with gnumake 4.3
+Date: Thu, 16 Jul 2020 17:21:13 +0000
+Message-ID: <93288.patch.8da4505aa62d@nixpkgs.nixlore.dev>
+In-Reply-To: <93288@nixpkgs.nixlore.dev>
+References: <93288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93288/commits/8da4505aa62d1613acd4b87db5f5996a4807151e
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #93238 -- https://gitlab.com/apparmor/apparmor/-/issues/74
-
-Initially I did a way more ugly quickfix, but I think this is the right solution right now. I am not familiar with apparmor, but the tests pass, and this is true to the upstream fix which will be included in the next version of apparmor.
-
-@ofborg test hardened
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93288
-base-commit: 951e2175c3070e98b154b211de53ca4c570295b3
+ pkgs/os-specific/linux/apparmor/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index afb6799fbafc..807ab4fa44be 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -30,7 +30,18 @@ let
+     sha256 = "03nislxccnbxld89giak2s8xa4mdbwscfxbdwhmw5qpvgz08dgwh";
+   };
+ 
++  # See <https://gitlab.com/apparmor/apparmor/-/issues/74> This and the
++  # accompanying application in prePatchCommon should be removed in 2.13.5
++  gnumake43Patch = fetchpatch {
++    url = "https://gitlab.com/apparmor/apparmor/-/merge_requests/465.patch";
++    name = "2-23-fix-build-with-make-4.3.patch";
++    sha256 = "0xw028iqp69j9mxv0kbwraplgkj5i5djdlgf0anpkc5cdbsf96r9";
++  };
++
+   prePatchCommon = ''
++    patch -p1 < ${gnumake43Patch}
++    chmod a+x ./common/list_capabilities.sh ./common/list_af_names.sh
++    patchShebangs ./common/list_capabilities.sh ./common/list_af_names.sh
+     substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2man" "${buildPackages.perl}/bin/pod2man"
+     substituteInPlace ./common/Make.rules --replace "/usr/bin/pod2html" "${buildPackages.perl}/bin/pod2html"
+     substituteInPlace ./common/Make.rules --replace "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
