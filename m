@@ -1,40 +1,21 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssb-patchwork 3.17.7 crashing when clicking on icon "Chose profile image..."
-Date: Thu, 16 Jul 2020 11:50:22 +0000
-Message-ID: <93246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
+Date: Thu, 16 Jul 2020 11:56:17 +0000
+Message-ID: <93226.c659362730@nixpkgs.nixlore.dev>
+In-Reply-To: <93226@nixpkgs.nixlore.dev>
+References: <93226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93246
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#issuecomment-659362730
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**The bug**
-ssb-patchwork crashing when clicking on icon "Chose profile image"
+> Since #82429 appears to be abandoned this PR is very welcome 
 
-**To Reproduce**
+Awesome (that it is welcome ;)
 
-1. After starting the app click on "Profile".
-2. Click on "Edit Your Profile".
-3. Click on icon "Chose Profile Image...".
-4. The app crashes and disappears all together...
+> force-pushed...
 
-**Expected behavior**
-
-Expecting to be able to add an Image  and keep editing the profile.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.51, NixOS, 20.09pre234242.c71518e75bf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre234242.c71518e75bf"`
- - channels(k): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93246
+I fixed the homepage which targeted the old mediatomb homepage.
