@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages: lint
-Date: Thu, 16 Jul 2020 21:52:48 +0000
-Message-ID: <93302.c659694858@nixpkgs.nixlore.dev>
-In-Reply-To: <93302@nixpkgs.nixlore.dev>
-References: <93302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
+Date: Thu, 16 Jul 2020 21:54:34 +0000
+Message-ID: <93306.c659695654@nixpkgs.nixlore.dev>
+In-Reply-To: <93306@nixpkgs.nixlore.dev>
+References: <93306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93302#issuecomment-659694858
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306#issuecomment-659695654
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess changing the order of rpath causes rebuilds... I think I'll leave that in though, not many packages are being rebuilt
+One still has to add something like the following in the system configuration in order to be able to use the `kdesu` daemon.
+
+``` nix
+  security.wrappers.kdesud = {
+    source = "${pkgs.kdesu}/libexec/kf5/kdesud";
+    setgid = true;
+  };
+```
