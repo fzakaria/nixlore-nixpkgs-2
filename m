@@ -1,18 +1,25 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser fails to start with webkit backend
-Date: Thu, 16 Jul 2020 16:38:58 +0000
-Message-ID: <93273.c659531086@nixpkgs.nixlore.dev>
-In-Reply-To: <93273@nixpkgs.nixlore.dev>
-References: <93273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer: 2.7.0 -> 2.8.0
+Date: Thu, 16 Jul 2020 16:41:05 +0000
+Message-ID: <93275.c659532280@nixpkgs.nixlore.dev>
+In-Reply-To: <93275@nixpkgs.nixlore.dev>
+References: <93275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93273#issuecomment-659531086
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275#issuecomment-659532280
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the info regarding the readme and webkit.
+> I would like to check if this changes fixes my problem. How would I best test this locally before the merge?
+> 
+> Thanks!
 
-I'm pretty new to nixpks. Let me now if this would be a viable solution: https://github.com/con-f-use/nixpkgs/commit/0e0960f5c30898448a402e6d3ffe1f86ca9a9ffe and I'll make the PR. Also, where should I branch off of and what should be the target branch for my PR.
-It is the best I could come up with, because webkit and webengine depend on to different versions of qt5 so, we cannot easily have qutebrowser depend on both.
+I'm lazy and typically use `gh` for checking out PRs
+e.g. `nix run nixos.gitAndTools.gh --command gh pr checkout 93275` from a local `nixpkgs` repo
+That aside, from the root of a local `nixpkgs` repository (with the PR checked out), one way is to run `nixos-rebuild switch -I nixpkgs=.`
+
+This should rebuild your system with the main channel referencing the local `nixpkgs` repo instead.
+
+There are probably better ways to do it, but this is how I currently test module updates.
