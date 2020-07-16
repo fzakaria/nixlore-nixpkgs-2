@@ -1,38 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conmon: 2.0.18 -> 2.0.19
-Date: Thu, 16 Jul 2020 03:12:40 +0000
-Message-ID: <93215.patch.e50d1c0890d8@nixpkgs.nixlore.dev>
-In-Reply-To: <93215@nixpkgs.nixlore.dev>
-References: <93215@nixpkgs.nixlore.dev>
+Subject: nix copy no-check-sigs flag is broken
+Date: Thu, 16 Jul 2020 03:13:42 +0000
+Message-ID: <93216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93215/commits/e50d1c0890d84afe3f46ceb9dad8497bb3a18432
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93216
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/conmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I am going through the motions of setting up a binary cache on S3 using `nix copy`.
 
-diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-index d5abb569e7b1..83261c057a49 100644
---- a/pkgs/applications/virtualization/conmon/default.nix
-+++ b/pkgs/applications/virtualization/conmon/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "conmon";
--  version = "2.0.18";
-+  version = "2.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0f32g048jamfhrds68vzirx8iqizr45wf2d4bfvdsk176amrj4k0";
-+    sha256 = "005sz8aimbfm12d99q79yvsqczxbvbbgc725pavcbly3k1qva207";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+At first I did the following:
+```bash
+nix copy ---to s3://fmzakari-nixcache $(nix-build --no-out-link lolhello.nix)
+```
+
+This actually uploaded the NAR for glibc & lolhello (my custom derivation). 
+I **have not** setup a signing key however and it did not emit any warning.
+
+When trying to later _realise_ the derivation; it failed due to invalid signing key.
+
+```bash
+nix-store -r /nix/store/0y46qcgwmk8r0djq50qi57rbl6di6csk-lolhello --option substituters s3://fmzakari-nixcache
+these paths will be fetched (0.03 MiB download, 0.18 MiB unpacked):
+  /nix/store/0y46qcgwmk8r0djq50qi57rbl6di6csk-lolhello
+warning: substituter 's3://fmzakari-nixcache' does not have a valid signature for path '/nix/store/0y46qcgwmk8r0djq50qi57rbl6di6csk-lolhello'
+```
+
+**Expected behavior**
+`nix copy` should fail when `--no-check-sigs` is **not present** and no signing key is present
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.14-1rodete2-amd64, Debian GNU/Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(fmzakari): `"home-manager, nixpkgs-20.09pre234236.c87c474b17a"`
+ - nixpkgs: `/home/fmzakari/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93216
