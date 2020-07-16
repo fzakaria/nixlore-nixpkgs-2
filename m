@@ -1,32 +1,32 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ffmpeg_2_8: 2.8.16 -> 2.8.17
-Date: Thu, 16 Jul 2020 03:21:35 +0000
-Message-ID: <93217.patch.5f824adbff69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ffmpeg_3_4: 3.4.7 -> 3.4.8
+Date: Thu, 16 Jul 2020 03:21:36 +0000
+Message-ID: <93217.patch.42a953adb42b@nixpkgs.nixlore.dev>
 In-Reply-To: <93217@nixpkgs.nixlore.dev>
 References: <93217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93217/commits/5f824adbff6934411a1b48f94114082ddd846d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93217/commits/42a953adb42b6644d725683b1b9b2f233af4d9c0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/2.8.nix | 4 ++--
+ pkgs/development/libraries/ffmpeg/3.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/2.8.nix b/pkgs/development/libraries/ffmpeg/2.8.nix
-index 5d1f93a9e049..309cd2b3b356 100644
---- a/pkgs/development/libraries/ffmpeg/2.8.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.8.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
+diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
+index 6c16b55dfe8d..629fdba5673a 100644
+--- a/pkgs/development/libraries/ffmpeg/3.4.nix
++++ b/pkgs/development/libraries/ffmpeg/3.4.nix
+@@ -6,7 +6,7 @@
  
  callPackage ./generic.nix (rec {
--  version = "${branch}.16";
-+  version = "${branch}.17";
-   branch = "2.8";
--  sha256 = "0lfmfd6rhywis9rblkxv33rpwfga9xv261fq4cn3pkx1izih7ybk";
-+  sha256 = "05bnhvs2f82aq95z1wd3wr42sljdfq4kiyzqwhpji983mndx14vl";
+   version = branch;
+-  branch = "3.4.7";
+-  sha256 = "0hj91gjps92f4w3yyqss89yrs6s75574hbj5gz9g5affd6294yhc";
++  branch = "3.4.8";
++  sha256 = "1d0r4yja2dkkyhdwx1migq46gsrcbajiv66263a5sq5bfr9dqkch";
+   darwinFrameworks = [ Cocoa CoreMedia ];
  } // args)
