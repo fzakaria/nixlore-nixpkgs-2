@@ -1,15 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.5.3 -> 1.6.0
-Date: Thu, 16 Jul 2020 16:48:12 +0000
-Message-ID: <93239.closed.1594918092@nixpkgs.nixlore.dev>
-In-Reply-To: <93239@nixpkgs.nixlore.dev>
-References: <93239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: fix restart patching
+Date: Thu, 16 Jul 2020 16:52:15 +0000
+Message-ID: <93284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93239
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93284
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Fix (part of) issue #93273
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change (qutebrowser)
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (no changes)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93284
+base-commit: 24b55081f5f34bcac32db6dd38948c795c270582
