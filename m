@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: add more features, refactor derivation
-Date: Thu, 16 Jul 2020 09:38:54 +0000
-Message-ID: <90692.rc455658188@nixpkgs.nixlore.dev>
-In-Reply-To: <90692.rc455479975@nixpkgs.nixlore.dev>
-References: <90692@nixpkgs.nixlore.dev> <90692.rc455479975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] GZDoom 4.3.3 -> 4.4.2
+Date: Thu, 16 Jul 2020 21:45:11 +0000
+Message-ID: <90690.merged.1594935911@nixpkgs.nixlore.dev>
+In-Reply-To: <90690@nixpkgs.nixlore.dev>
+References: <90690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90692#discussion_r455658188
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90690
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
-> @@ -72,8 +72,6 @@ stdenv.mkDerivation rec {
->      gdk-pixbuf
->      gnome2.gtkglext
->      gnome3.webkitgtk
-> -    gst-plugins-base
-> -    gstreamer
-
-`/nix/store/icmf946gs54m6hzacrydvjfg830abd71-gstreamer-1.16.2/lib` is actually in the RPATH of libraries which need that.
+Merged into master as 951e2175c3070e98b154b211de53ca4c570295b3.
