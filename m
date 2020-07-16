@@ -1,31 +1,36 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go_1_13: 1.13.12 -> 1.13.13
-Date: Thu, 16 Jul 2020 03:06:28 +0000
-Message-ID: <93213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_13: 1.13.12 -> 1.13.13
+Date: Thu, 16 Jul 2020 03:06:29 +0000
+Message-ID: <93213.patch.ea3d6dddd8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <93213@nixpkgs.nixlore.dev>
+References: <93213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93213/commits/ea3d6dddd8b5be2540c5704764b8256208278d53
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93213
-base-commit: 3bfa73bbe86d0e2aeff8d9e35f2bfc023700df55
+ pkgs/development/compilers/go/1.13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
+index a158e1d4d3bc..f5b1b7c7d96c 100644
+--- a/pkgs/development/compilers/go/1.13.nix
++++ b/pkgs/development/compilers/go/1.13.nix
+@@ -30,11 +30,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.13.12";
++  version = "1.13.13";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "0d5s5rqyzp6ykj4x1dz8infcsmj3gy8djnf63ji971ypwi6jrfhp";
++    sha256 = "0dsis9rymcd2916m2s6qjiqr8vi3dm6cg0jgbzyy2k3k3r348zmb";
+   };
+ 
+   # perl is used for testing go vet
