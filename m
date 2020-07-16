@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: fix OpenCL support
-Date: Thu, 16 Jul 2020 15:59:59 +0000
-Message-ID: <93281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: fix OpenCL support
+Date: Thu, 16 Jul 2020 16:00:00 +0000
+Message-ID: <93281.patch.0aef146cdd39@nixpkgs.nixlore.dev>
+In-Reply-To: <93281@nixpkgs.nixlore.dev>
+References: <93281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93281/commits/0aef146cdd397e5109255aa2e49b2ab9bd27d418
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The OpenCL compiler does not properly support -I flags to include the
 kernel paths, breaking relative includes. Simply replace the included
@@ -19,21 +19,22 @@ files by absolute paths.
 OpenCL kernels verified to compile and work on an RX 580.
 
 Credits for the fix go to nixos-rocm.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93281
-base-commit: bc961a822f8f1ebbef7c6bcf2c5969e8da757e52
+ pkgs/applications/graphics/darktable/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index 948b4ddd54db..6327548dc142 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
+     libPathEnvVar = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+     libPathPrefix = "$out/lib/darktable" + stdenv.lib.optionalString stdenv.isLinux ":${ocl-icd}/lib";
+   in ''
++    for f in $out/share/darktable/kernels/*.cl; do
++      sed -r "s|#include \"(.*)\"|#include \"$out/share/darktable/kernels/\1\"|g" -i "$f"
++    done
++
+     gappsWrapperArgs+=(
+       --prefix ${libPathEnvVar} ":" "${libPathPrefix}"
+     )
