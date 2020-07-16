@@ -1,33 +1,62 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "Sebastien Bariteau" <bariteau@tehama.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ugrep: init at 2.4.1
-Date: Thu, 16 Jul 2020 19:27:09 +0000
-Message-ID: <93296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ugrep: init at 2.4.1
+Date: Thu, 16 Jul 2020 19:27:10 +0000
+Message-ID: <93296.patch.79fb39219a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <93296@nixpkgs.nixlore.dev>
+References: <93296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93296/commits/79fb39219a3d33629165ac53ff4a4e2f8810b654
 X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package per #93125.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93296
-base-commit: 7adb91df59d6b024693c1278fdf5acfc498cbb40
+ pkgs/tools/text/ugrep/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/text/ugrep/default.nix
+
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+new file mode 100644
+index 000000000000..e0a4ef287fbe
+--- /dev/null
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchFromGitHub, stdenv, pcre2, boost, zlib, lzham }:
++
++stdenv.mkDerivation rec {
++  pname = "ugrep";
++  version = "2.4.1";
++
++  src = fetchFromGitHub {
++    owner = "Genivia";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "16nr7zq4l2si9pfckfinbqnv94hw51z2qcbygc9x81jbjlvg3003";
++  };
++
++  buildInputs = [ pcre2 boost zlib lzham ];
++
++  meta = with stdenv.lib; {
++    description = "Ultra fast grep with interactive query UI";
++    homepage = "https://github.com/Genivia/ugrep";
++    maintainers = with maintainers; [ numkem ];
++    license = licenses.bsd3;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78930a1796bd..319f07a79436 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7341,6 +7341,8 @@ in
+   uget = callPackage ../tools/networking/uget { };
+ 
+   uget-integrator = callPackage ../tools/networking/uget-integrator { };
++  
++  ugrep = callPackage ../tools/text/ugrep { };
+ 
+   uif2iso = callPackage ../tools/cd-dvd/uif2iso { };
+ 
