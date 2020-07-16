@@ -1,38 +1,76 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] edukai: init at 4.0/edusong: init at 1.0/eduli: init at 3.0
-Date: Thu, 16 Jul 2020 07:05:05 +0000
-Message-ID: <93232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] edukai: Init at 4.0
+Date: Thu, 16 Jul 2020 07:05:06 +0000
+Message-ID: <93232.patch.4102707f9a46@nixpkgs.nixlore.dev>
+In-Reply-To: <93232@nixpkgs.nixlore.dev>
+References: <93232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232/commits/4102707f9a462e67dd31c3c8a647901d4894f9b8
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These fonts are distributed by the Ministry of Education, Republic of China (Taiwan) under CC BY-ND 3.0.
-
-The MOE Standard Kai Font (教育部標準楷書字形檔) and the MOE Standard Song Font (教育部標準宋體字形檔) follow the standard ("國字標準字體研訂原則") of the Ministry of Education in Taiwan. They would be useful in test sheets, especially when the commercial DFKai-SB (標楷體) is not available.
-
-The MOE Li Font (教育部隸書字形檔) is a piece of font of [clerical script](https://en.wikipedia.org/wiki/Clerical_script) (an archaic style of Chinese calligraphy). If merged, it would probably become the first clerical font in nixpkgs.
-
-I join them into one PR to avoid conflicts in `all-packages.nix`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) (No execution files)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date (No document change needed)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add `edukai` (MOE Standard Kai Font) version 4.0
+If approved, users will be able to install
+the Standard Chinese Kai Font provided by
+the Ministry of Education, Republic of China (Taiwan).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93232
-base-commit: ef81828143626e1cbda09260e064f17b8720486a
+ pkgs/data/fonts/edukai/default.nix | 33 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/data/fonts/edukai/default.nix
+
+diff --git a/pkgs/data/fonts/edukai/default.nix b/pkgs/data/fonts/edukai/default.nix
+new file mode 100644
+index 000000000000..d5b9e25c2eb5
+--- /dev/null
++++ b/pkgs/data/fonts/edukai/default.nix
+@@ -0,0 +1,33 @@
++{ stdenvNoCC, lib, fetchzip }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "edukai";
++  version = "4.0";
++
++  src = fetchzip {
++    name = "${pname}-${version}";
++    url =
++      "http://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-4.0.zip";
++    sha256 = "10m9srvbazvg9gc43943dc89rjzcfc8mm4lx9gb5hnplrn22zrcn";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/
++    mv *.ttf $out/share/fonts/
++  '';
++
++  meta = {
++    description =
++      "The MOE Standard Kai Font, a Chinese font by the Ministry of Education, ROC (Taiwan)";
++    longDescription = ''
++      The MOE Standard Kai Font is a kai (regular srcipt) font
++      provided by
++      the Midistry of Education, Republic of China (Taiwan).
++      It currently includes 13,076 Chinese characters.
++    '';
++    homepage =
++      "http://language.moe.gov.tw/result.aspx?classify_sn=23&subclassify_sn=436&content_sn=47";
++    license = lib.licenses.cc-by-nd-30;
++    maintainers = with lib.maintainers; [ ShamrockLee ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b93b673cce3f..5b16cf22924d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18296,6 +18296,8 @@ in
+ 
+   eb-garamond = callPackage ../data/fonts/eb-garamond { };
+ 
++  edukai = callPackage ../data/fonts/edukai { };
++
+   elliptic_curves = callPackage ../data/misc/elliptic_curves { };
+ 
+   equilux-theme = callPackage ../data/themes/equilux-theme { };
