@@ -1,36 +1,39 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.23.0 -> 1.23.2
-Date: Thu, 16 Jul 2020 15:59:15 +0000
-Message-ID: <93274.c659507343@nixpkgs.nixlore.dev>
-In-Reply-To: <93274@nixpkgs.nixlore.dev>
-References: <93274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable: fix OpenCL support
+Date: Thu, 16 Jul 2020 15:59:59 +0000
+Message-ID: <93281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93274#issuecomment-659507343
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93281
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed to biuld on Darwin:
+###### Motivation for this change
 
-```
-builder for '/nix/store/f7kdl9513absm3icf4904krf0dlbb8dm-netdata-1.23.2.drv' failed with exit code 2; last 10 log lines:
-  Undefined symbols for architecture x86_64:
-    "_mempcpy", referenced from:
-        _aclk_stats_main_thread in aclk_stats.o
-  ld: symbol(s) not found for architecture x86_64
-  clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-  make[2]: *** [Makefile:4327: netdata] Error 1
-  make[2]: Leaving directory '/private/var/folders/v5/83p3n3f546nc81syhhrfs9mr0000gn/T/nix-build-netdata-1.23.2.drv-0/source'
-  make[1]: *** [Makefile:5460: all-recursive] Error 1
-  make[1]: Leaving directory '/private/var/folders/v5/83p3n3f546nc81syhhrfs9mr0000gn/T/nix-build-netdata-1.23.2.drv-0/source'
-  make: *** [Makefile:2947: all] Error 2
-cannot build derivation '/nix/store/mcxvg56vncl1zmpk2ahw1mqwcs6pfw6y-env.drv': 1 dependencies couldn't be built
-[1 built (1 failed), 22 copied (38.8 MiB), 7.6 MiB DL]
-error: build of '/nix/store/mcxvg56vncl1zmpk2ahw1mqwcs6pfw6y-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/93274
-1 package failed to build:
-netdata
+The OpenCL compiler does not properly support -I flags to include the
+kernel paths, breaking relative includes. Simply replace the included
+files by absolute paths.
 
-```
+OpenCL kernels verified to compile and work on an RX 580.
+
+Credits for the fix go to nixos-rocm.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93281
+base-commit: bc961a822f8f1ebbef7c6bcf2c5969e8da757e52
