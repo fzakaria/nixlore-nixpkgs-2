@@ -1,27 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
-Date: Thu, 16 Jul 2020 00:40:06 +0000
-Message-ID: <93177.rc455443609@nixpkgs.nixlore.dev>
-In-Reply-To: <93177@nixpkgs.nixlore.dev>
-References: <93177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.celery: 4.4.4 -> 4.4.6
+Date: Thu, 16 Jul 2020 00:42:08 +0000
+Message-ID: <93180.r449433456@nixpkgs.nixlore.dev>
+In-Reply-To: <93180@nixpkgs.nixlore.dev>
+References: <93180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177#discussion_r455443609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93180#pullrequestreview-449433456
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opt-einsum/test-value_error.diff b/pkgs/development/python-modules/opt-einsum/test-value_error.diff
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/opt_einsum/tests/test_input.py
-> ++++ b/opt_einsum/tests/test_input.py
-> +@@ -34,7 +34,7 @@ def test_type_errors():
-> +         contract("", 0, out='test')
-> + 
-> +     # order parameter must be a valid order
-> +-    with pytest.raises(TypeError):
-> ++    with pytest.raises(ValueError):
+Approved.
 
-I don't feel like this is a nixpkgs-specific issue, is there a way to upstream it?
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/93180
+2 packages failed to build:
+python37Packages.flower python38Packages.flower
+
+21 packages built:
+cura gns3-gui gns3-server octoprint python37Packages.celery python37Packages.django-raster python37Packages.djmail python37Packages.sentry-sdk python38Packages.celery python38Packages.django-raster python38Packages.djmail python38Packages.sentry-sdk sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
