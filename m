@@ -1,37 +1,79 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
-Date: Thu, 16 Jul 2020 21:52:20 +0000
-Message-ID: <93306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kde-frameworks.kdesu: search the daemon first in /run/wrappers/bin
+Date: Thu, 16 Jul 2020 21:52:21 +0000
+Message-ID: <93306.patch.c6743ed565aa@nixpkgs.nixlore.dev>
+In-Reply-To: <93306@nixpkgs.nixlore.dev>
+References: <93306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306/commits/c6743ed565aa6fa5f6226cf4312cbcd7c123aafb
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+If looking first in libexec, the eventually wrapped one in
+/run/wrappers/bin can not be found.
 
-If looking for the `kdesud` first in `libexec`, the eventually wrapped one in `/run/wrappers/bin` can not be found. With this change it becomes possible to use a wrapped version of the daemon.
-
-Also a shell script is installed at ${plasma-5.kde-cli-tools}/bin/` to ease launching `kdesu`.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/28426.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows wrapping the daemon so that it can be run with sgid
+privileges.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93306
-base-commit: 16f18c37ed15df7414018f23fa48d398767aef74
+ ...desu-search-for-wrapped-daemon-first.patch | 38 +++++++++++++++++++
+ .../libraries/kde-frameworks/kdesu.nix        |  1 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch b/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+new file mode 100644
+index 000000000000..ffc7edadfabd
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kdesu-search-for-wrapped-daemon-first.patch
+@@ -0,0 +1,38 @@
++From 01af4d2a098e5819c09bca37568941dcd4b89d0b Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
++Date: Thu, 16 Jul 2020 13:21:42 -0300
++Subject: [PATCH] Search for the daemon first in /run/wrappers/bin
++
++If looking first in libexec, the eventually wrapped one in
++/run/wrappers/bin can not be found.
++---
++ src/client.cpp | 13 ++++++++-----
++ 1 file changed, 8 insertions(+), 5 deletions(-)
++
++diff --git a/src/client.cpp b/src/client.cpp
++index 44fbacd..6b5abf5 100644
++--- a/src/client.cpp
+++++ b/src/client.cpp
++@@ -378,11 +378,14 @@ int KDEsuClient::stopServer()
++ 
++ static QString findDaemon()
++ {
++-    QString daemon = QFile::decodeName(CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/kdesud");
++-    if (!QFile::exists(daemon)) { // if not in libexec, find it in PATH
++-        daemon = QStandardPaths::findExecutable(QStringLiteral("kdesud"));
++-        if (daemon.isEmpty()) {
++-            qWarning() << "kdesud daemon not found.";
+++    QString daemon = QFile::decodeName("/run/wrappers/bin/kdesud");
+++    if (!QFile::exists(daemon)) { // if not in wrappers
+++        daemon = QFile::decodeName(CMAKE_INSTALL_FULL_LIBEXECDIR_KF5 "/kdesud");
+++        if (!QFile::exists(daemon)) { // if not in libexec, find it in PATH
+++            daemon = QStandardPaths::findExecutable(QStringLiteral("kdesud"));
+++            if (daemon.isEmpty()) {
+++                qWarning() << "kdesud daemon not found.";
+++            }
++         }
++     }
++     return daemon;
++-- 
++2.27.0
++
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu.nix b/pkgs/development/libraries/kde-frameworks/kdesu.nix
+index df60511b5115..cd7055c4ea82 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdesu.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdesu.nix
+@@ -11,4 +11,5 @@ mkDerivation {
+   buildInputs = [ kcoreaddons ki18n kpty kservice qtbase ];
+   propagatedBuildInputs = [ kpty ];
+   outputs = [ "out" "dev" ];
++  patches = [ ./kdesu-search-for-wrapped-daemon-first.patch ];
+ }
