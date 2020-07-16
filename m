@@ -1,27 +1,18 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 2.2.1 -> 2.6.1
-Date: Thu, 16 Jul 2020 16:35:58 +0000
-Message-ID: <93084.rc455920314@nixpkgs.nixlore.dev>
-In-Reply-To: <93084.rc455888413@nixpkgs.nixlore.dev>
-References: <93084@nixpkgs.nixlore.dev> <93084.rc455888413@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser fails to start with webkit backend
+Date: Thu, 16 Jul 2020 16:38:58 +0000
+Message-ID: <93273.c659531086@nixpkgs.nixlore.dev>
+In-Reply-To: <93273@nixpkgs.nixlore.dev>
+References: <93273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93084#discussion_r455920314
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93273#issuecomment-659531086
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi/update.sh b/pkgs/tools/admin/pulumi/update.sh
-> @@ -1,15 +1,19 @@
-> [...]
-> -    ["aws"]="2.5.0"
-> -    ["gcp"]="3.6.0"
-> -    ["random"]="2.1.1"
-> -    ["kubernetes"]="2.2.0"
-> -    ["postgresql"]="2.1.1"
-> -)
-> +# bash 3 compatible for Darwin
-> +plugins=(       "aws"    "gcp"    "random" "kubernetes" "postgresql");
+Thanks for the info regarding the readme and webkit.
 
-yes, I have a better solution as you have suggested
+I'm pretty new to nixpks. Let me now if this would be a viable solution: https://github.com/con-f-use/nixpkgs/commit/0e0960f5c30898448a402e6d3ffe1f86ca9a9ffe and I'll make the PR. Also, where should I branch off of and what should be the target branch for my PR.
+It is the best I could come up with, because webkit and webengine depend on to different versions of qt5 so, we cannot easily have qutebrowser depend on both.
