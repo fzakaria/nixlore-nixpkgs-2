@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
-Date: Thu, 16 Jul 2020 19:45:12 +0000
-Message-ID: <93226.rc456034780@nixpkgs.nixlore.dev>
-In-Reply-To: <93226.patch.dc19e3be0c38@nixpkgs.nixlore.dev>
-References: <93226@nixpkgs.nixlore.dev> <93226.patch.dc19e3be0c38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
+Date: Thu, 16 Jul 2020 19:48:35 +0000
+Message-ID: <93134.c659631944@nixpkgs.nixlore.dev>
+In-Reply-To: <93134@nixpkgs.nixlore.dev>
+References: <93134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#discussion_r456034780
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#issuecomment-659631944
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    "-DWITH_MAGIC=${optionOnOff enableLibmagic}"
-> +    "-DWITH_MATROSKA=${optionOnOff enableLibmatroska}"
-> +    "-DWITH_AVCODEC=${optionOnOff enableAvcodec}"
-> +    "-DWITH_EXIF=${optionOnOff enableLibexif}"
-> +    "-DWITH_EXIV2=${optionOnOff enableExiv2}"
-> +    "-DWITH_FFMPEGTHUMBNAILER=${optionOnOff enableFFmpegThumbnailer}"
-> +    "-DWITH_INOTIFY=${optionOnOff enableInotifyTools}"
-> +    "-DWITH_SYSTEMD=OFF"
-
-maybe leave a comment why you disabled this.
+The NixOS manual also needs to be changed. The matrix synapse section mentions and explain how to serve riot-web.
