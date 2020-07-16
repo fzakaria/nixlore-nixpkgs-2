@@ -1,29 +1,54 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aiverson" <aiverson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.python3-openid: 3.1.0 -> 3.2.0
-Date: Thu, 16 Jul 2020 01:03:43 +0000
-Message-ID: <93142.r449439677@nixpkgs.nixlore.dev>
-In-Reply-To: <93142@nixpkgs.nixlore.dev>
-References: <93142@nixpkgs.nixlore.dev>
+Subject: Steam fails to launch several Zachtronics games.
+Date: Thu, 16 Jul 2020 01:08:18 +0000
+Message-ID: <93205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93142#pullrequestreview-449439677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205
+X-GitHub-Login: aiverson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+Ironclad Tactics, Opus Magnum, Shenzhen I/O fail to launch in steam linux runtime on nixos.
 
-LGTM
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Download one of the mentioned games
+2. Press Play
+3. Watch the game not start.
 
-failures are broken on target branch
+**Expected behavior**
+The game should launch and create a window and be playable.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Inspecting the logs seems to indicate the lack of /etc/ld.so.cache and /sbin/ldconfig being problems.
+
+**Notify maintainers**
+@jagajaga 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.4, NixOS, 20.09pre231796.22a81aa5fc1 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(aiverson): `"home-manager"`
+ - channels(root): `"nixos-20.09pre231796.22a81aa5fc1, stable-19.03.173691.34c7eb7545d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - steam
+# a list of nixos modules affected by the problem
+module:
 ```
-https://github.com/NixOS/nixpkgs/pull/93142
-4 packages failed to build:
-mailman-web python37Packages.hyperkitty python37Packages.mailman-web python38Packages.hyperkitty
 
-13 packages built:
-apache-airflow python37Packages.django-allauth python37Packages.django-mailman3 python37Packages.flask-appbuilder python37Packages.flask-openid python37Packages.postorius python37Packages.python3-openid python38Packages.django-allauth python38Packages.django-mailman3 python38Packages.flask-appbuilder python38Packages.flask-openid python38Packages.postorius python38Packages.python3-openid
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93205
