@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydicom: unbreak package
-Date: Thu, 16 Jul 2020 20:56:16 +0000
-Message-ID: <93295.merged.1594932976@nixpkgs.nixlore.dev>
-In-Reply-To: <93295@nixpkgs.nixlore.dev>
-References: <93295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
+Date: Thu, 16 Jul 2020 21:04:18 +0000
+Message-ID: <93134.c659671958@nixpkgs.nixlore.dev>
+In-Reply-To: <93134@nixpkgs.nixlore.dev>
+References: <93134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93295
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#issuecomment-659671958
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bbcb280d01893eb3583d4ddf282b5735a9ca1d0.
+Interesting they just released 1.7.1 wich adds the new icons, I'll open a new pr with the update.
+
+Edit: I opened #93303 which should fix the icons.
