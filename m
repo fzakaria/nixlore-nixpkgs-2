@@ -1,22 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: add gnome-settings-daemon
-Date: Thu, 16 Jul 2020 22:13:04 +0000
-Message-ID: <93307.rc456108087@nixpkgs.nixlore.dev>
-In-Reply-To: <93307.rc456107298@nixpkgs.nixlore.dev>
-References: <93307@nixpkgs.nixlore.dev> <93307.rc456107298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libapparmor: Fix build with gnumake 4.3
+Date: Thu, 16 Jul 2020 22:19:21 +0000
+Message-ID: <93288.c659705978@nixpkgs.nixlore.dev>
+In-Reply-To: <93288@nixpkgs.nixlore.dev>
+References: <93288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93307#discussion_r456108087
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93288#issuecomment-659705978
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-> @@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
->      gsettings-desktop-schemas
->      gtk3
->      gnome3.gnome-desktop
-> +    gnome3.gnome-settings-daemon
-
-done.
+@ofborg test hardened
