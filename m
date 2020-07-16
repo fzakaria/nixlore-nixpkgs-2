@@ -1,30 +1,32 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "yixu34" <yixu34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
-Date: Thu, 16 Jul 2020 23:15:22 +0000
-Message-ID: <93305.rc456129315@nixpkgs.nixlore.dev>
-In-Reply-To: <93305.rc456125288@nixpkgs.nixlore.dev>
-References: <93305@nixpkgs.nixlore.dev> <93305.rc456125288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add kfp
+Date: Thu, 16 Jul 2020 23:22:51 +0000
+Message-ID: <93310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#discussion_r456129315
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93310
+X-GitHub-Login: yixu34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -15,6 +15,47 @@ let
-> [...]
-> +
-> +    mkdir -p /var/spool/mail
-> +    chown root:root /var/spool/mail
-> +    chmod a+rwxt /var/spool/mail
-> +    ln -sf /var/spool/mail /var/
-> +
-> +    #Finally delegate to postfix checking remain directories in /var/lib/postfix and set permissions on them
-> +    ${pkgs.postfix}/bin/postfix set-permissions config_directory=/var/lib/postfix/conf
+###### Motivation for this change
+This adds the [KubeFlow Pipelines SDK](https://www.kubeflow.org/docs/pipelines/sdk/install-sdk/#install-the-kubeflow-pipelines-sdk).
 
-I assumed it is acceptable to have no sandbox for the prepare script, because it does not run as a network daemon.
-Should put it in a sandbox as well?
+###### Things done
 
-To my knowledge the "main daemon" has to be run as root. It drops privileges for it's children, but there is no tight systemd integration. I am open for suggestions. :)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93310
+base-commit: 951e2175c3070e98b154b211de53ca4c570295b3
