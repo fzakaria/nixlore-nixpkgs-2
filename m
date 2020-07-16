@@ -1,26 +1,37 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrazer: 2.7.0 -> 2.8.0
-Date: Thu, 16 Jul 2020 14:56:11 +0000
-Message-ID: <93275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrazer: 2.7.0 -> 2.8.0
+Date: Thu, 16 Jul 2020 14:56:12 +0000
+Message-ID: <93275.patch.8796d0be6de6@nixpkgs.nixlore.dev>
+In-Reply-To: <93275@nixpkgs.nixlore.dev>
+References: <93275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275/commits/8796d0be6de607f83f96beb289a1d8ec183c1c75
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[v2.8.0 Changelog](https://github.com/openrazer/openrazer/releases/tag/v2.8.0)
-Support for several new devices added
-
-Unsure if related to #92959 but figured it can/should be updated, anyway.
-
-###### Things done
-Bumped from 2.7.0 -> 2.8.0
-
-cc @algram
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93275
-base-commit: 5e1d1418095bc1faf910914eee81effad070b0bc
+ pkgs/development/python-modules/openrazer/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
+index 501b3fa54a45..8dddf105d1c0 100644
+--- a/pkgs/development/python-modules/openrazer/common.nix
++++ b/pkgs/development/python-modules/openrazer/common.nix
+@@ -1,12 +1,12 @@
+ { stdenv
+ , fetchFromGitHub
+ }: rec {
+-  version = "2.7.0";
++  version = "2.8.0";
+   src = fetchFromGitHub {
+     owner = "openrazer";
+     repo = "openrazer";
+     rev = "v${version}";
+-    sha256 = "013r9q4xg2xjmyxybx07zsl2b5lm9vw843anx22ygpvxz1qgz9hp";
++    sha256 = "0mwg6b2y3wfpvgxb9lznwblb3bnrayn858nc4fbbg76zdp5bk5ky";
+   };
+   meta = with stdenv.lib; {
+     homepage = "https://openrazer.github.io/";
