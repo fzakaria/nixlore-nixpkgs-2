@@ -1,27 +1,22 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
-Date: Thu, 16 Jul 2020 07:36:25 +0000
-Message-ID: <93177.rc455570923@nixpkgs.nixlore.dev>
-In-Reply-To: <93177.rc455443609@nixpkgs.nixlore.dev>
-References: <93177@nixpkgs.nixlore.dev> <93177.rc455443609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.WWWCurl: fix build
+Date: Thu, 16 Jul 2020 07:37:49 +0000
+Message-ID: <93185.rc455571614@nixpkgs.nixlore.dev>
+In-Reply-To: <93185.rc455486802@nixpkgs.nixlore.dev>
+References: <93185@nixpkgs.nixlore.dev> <93185.rc455486802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177#discussion_r455570923
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93185#discussion_r455571614
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opt-einsum/test-value_error.diff b/pkgs/development/python-modules/opt-einsum/test-value_error.diff
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/opt_einsum/tests/test_input.py
-> ++++ b/opt_einsum/tests/test_input.py
-> +@@ -34,7 +34,7 @@ def test_type_errors():
-> +         contract("", 0, out='test')
-> + 
-> +     # order parameter must be a valid order
-> +-    with pytest.raises(TypeError):
-> ++    with pytest.raises(ValueError):
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -21324,16 +21324,16 @@ let
+>        url = "mirror://cpan/authors/id/S/SZ/SZBALINT/WWW-Curl-4.17.tar.gz";
+>        sha256 = "1fmp9aib1kaps9vhs4dwxn7b15kgnlz9f714bxvqsd1j1q8spzsj";
+>      };
+> -    patches = [ ../development/perl-modules/WWW-Curl-4.17-Skip-preprocessor-symbol-only-CURL_STRICTER.patch ];
 
-I have created an issue upstream: https://github.com/dgasmith/opt_einsum/issues/147
+Thx again :+1:
