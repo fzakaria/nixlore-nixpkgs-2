@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.8-rednose-1.3.0 fails to build
-Date: Thu, 16 Jul 2020 01:24:48 +0000
-Message-ID: <92956.closed.1594862688@nixpkgs.nixlore.dev>
-In-Reply-To: <92956@nixpkgs.nixlore.dev>
-References: <92956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libinput: Fix commands
+Date: Thu, 16 Jul 2020 02:58:39 +0000
+Message-ID: <92715.merged.1594868319@nixpkgs.nixlore.dev>
+In-Reply-To: <92715@nixpkgs.nixlore.dev>
+References: <92715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92956
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92715
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as d49b38b73ccbc8d911d1338c4adaef784a86134a.
