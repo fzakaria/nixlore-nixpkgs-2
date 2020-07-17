@@ -1,15 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-black: 0.3.9 -> 0.3.10
-Date: Fri, 17 Jul 2020 21:43:56 +0000
-Message-ID: <93088.merged.1595022236@nixpkgs.nixlore.dev>
-In-Reply-To: <93088@nixpkgs.nixlore.dev>
-References: <93088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Fri, 17 Jul 2020 21:44:53 +0000
+Message-ID: <93365.r450970144@nixpkgs.nixlore.dev>
+In-Reply-To: <93365@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93088
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#pullrequestreview-450970144
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36adeebde6cc1035f2f3a58a131376b2294f2f12.
+Changes requested.
+
+I don't use vim so I can't comment on that aspect, but I've left some comments regarding the nix expression
