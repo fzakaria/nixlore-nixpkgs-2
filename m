@@ -1,44 +1,17 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Fri, 17 Jul 2020 11:08:45 +0000
-Message-ID: <91930.c660046677@nixpkgs.nixlore.dev>
-In-Reply-To: <91930@nixpkgs.nixlore.dev>
-References: <91930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
+Date: Fri, 17 Jul 2020 12:08:18 +0000
+Message-ID: <91557.c660072049@nixpkgs.nixlore.dev>
+In-Reply-To: <91557@nixpkgs.nixlore.dev>
+References: <91557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-660046677
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-660072049
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We did the same for a while using code similar to this:
-```
-  patchJuliaBinaryLinux = args:
-    stdenv.mkDerivation ({
-      installPhase = ''
-        cp -R . $out
-        if [[ ! -e $out/lib/julia/libz.so.1 ]]; then
-          ln -s ${zlib}/lib/libz.so.1 $out/lib/julia/libz.so.1
-          ln -s ${zlib}/lib/libz.so $out/lib/julia/libz.so
-        fi
-        for i in $out/bin/*; do
-          patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-                   $i
-          done
-        '';
-        dontStrip = true;
-      } // args);
+> I have changed the default value to enable the setting only in GHC >= 8.12
 
-....
-
-     julia_14_binary =
-       patchJuliaBinaryLinux rec {
-         version = "1.4.2";
-         name = "julia-${version}";
-         src = builtins.fetchTarball "https://julialang-s3.julialang.org/bin/linux/x64/1.4/julia-${version}-linux-x86_64.tar.gz";
-       };
-
-```
-
-Unfortunately, we actually sometimes need to patch Julia, so we switched to the julia expressions from source, that I posted earlier.
+I'd rather not a time bomb like that included in Nixpkgs. If you are not going to support any efforts to fix those errors, then the only way I want that new feature included is if it's **off** by default.
