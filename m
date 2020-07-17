@@ -1,17 +1,24 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
-Date: Fri, 17 Jul 2020 12:13:14 +0000
-Message-ID: <93305.c660073800@nixpkgs.nixlore.dev>
-In-Reply-To: <93305@nixpkgs.nixlore.dev>
-References: <93305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
+Date: Fri, 17 Jul 2020 12:16:21 +0000
+Message-ID: <93343.rc456404418@nixpkgs.nixlore.dev>
+In-Reply-To: <93343.patch.f13283c3f545@nixpkgs.nixlore.dev>
+References: <93343@nixpkgs.nixlore.dev> <93343.patch.f13283c3f545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-660073800
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#discussion_r456404418
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should definitely be opt-in.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12,6 +12,7 @@
+>          longkeyid = "rsa2048/0x0123456789ABCDEF";
+>          fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
+>        }];
+> +      pronoun = "they/them";
 
-I will try to do something like [services.nginx.enableSandbox](https://github.com/NixOS/nixpkgs/blob/aed85b727980656cdccb48198a9bc847fab7ce32/nixos/modules/services/web-servers/nginx/default.nix#L466).
+```suggestion
+      pronouns = "they/them";
+```
