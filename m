@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing is broken in stable
-Date: Fri, 17 Jul 2020 01:43:26 +0000
-Message-ID: <92271.c659780022@nixpkgs.nixlore.dev>
-In-Reply-To: <92271@nixpkgs.nixlore.dev>
-References: <92271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeModulesClosure: handle builtin modules better
+Date: Fri, 17 Jul 2020 12:14:40 +0000
+Message-ID: <92081.c660074333@nixpkgs.nixlore.dev>
+In-Reply-To: <92081@nixpkgs.nixlore.dev>
+References: <92081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92271#issuecomment-659780022
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92081#issuecomment-660074333
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way to think of the current nixos syncthing module as that of an appliance. If you want to run a vm/container/thing somewhere that acts as a server, you would use this module. For actual interactive users, home-manager or home-rolled is the way to go.
+Thanks! Works on my system = ) 
+Can we get this reviewed somehow? Maybe `abbradar` wants to have a look at it (since he originally wrote those lines), or we could try `marvin` for setting the status of this pr.
