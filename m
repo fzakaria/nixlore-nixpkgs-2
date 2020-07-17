@@ -1,31 +1,33 @@
-From: "ludovicc" <ludovicc@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.get-graphql-schema: init at 2.1.2
-Date: Fri, 17 Jul 2020 15:33:56 +0000
-Message-ID: <93179.c660173544@nixpkgs.nixlore.dev>
-In-Reply-To: <93179@nixpkgs.nixlore.dev>
-References: <93179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google_api_python_client: 1.9.3 -> 1.10.0
+Date: Fri, 17 Jul 2020 15:34:32 +0000
+Message-ID: <93352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93179#issuecomment-660173544
-X-GitHub-Login: ludovicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93352
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+###### Motivation for this change
 
-- [x] module path fits the guidelines
-- [x] module tests succeed on Darwin (build but not tests)
-- [ ] options have appropriate types
-- [ ] options have default
-- [ ] options have example
-- [ ] options have descriptions
-- [x] No unneeded package is added to environment.systemPackages
-- [ ] meta.maintainers is set
-- [ ] module documentation is declared in meta.doc
+Tested using `python3Packages.goobook`.
 
-##### Possible improvements
+###### Things done
 
-@Zimmi48 Please add yourself as maintainer for this package.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-##### Comments
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93352
+base-commit: 942b6411daea00d9efb030d3d644410c9ba27276
