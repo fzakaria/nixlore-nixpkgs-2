@@ -1,16 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: re-add option to control the browser backend
-Date: Fri, 17 Jul 2020 08:55:12 +0000
-Message-ID: <93336.c659973314@nixpkgs.nixlore.dev>
-In-Reply-To: <93336@nixpkgs.nixlore.dev>
-References: <93336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commitIdFromGitRepo: fix stackoverflow if many branches are used.
+Date: Fri, 17 Jul 2020 09:44:28 +0000
+Message-ID: <93337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93336#issuecomment-659973314
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93337
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, @con-f-use you were right: something must have changed in the meanwhile and the old method didn't work anymore.
-I came up with this and switching backends seems to work: when using webkit you are greeted by a really helpful document that explain the reasons for not using it.
+If many branches are created than builtins.match stack overflows because
+of a bug in libstdc++: see https://github.com/NixOS/nix/issues/2147
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93337
+base-commit: 3829979d8d29c9f24d52768a0fe485cfb3257a2b
