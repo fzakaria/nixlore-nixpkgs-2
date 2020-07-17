@@ -1,17 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
-Date: Fri, 17 Jul 2020 15:30:36 +0000
-Message-ID: <93343.c660171692@nixpkgs.nixlore.dev>
-In-Reply-To: <93343@nixpkgs.nixlore.dev>
-References: <93343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ola: enable parallel
+Date: Fri, 17 Jul 2020 15:32:21 +0000
+Message-ID: <93350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#issuecomment-660171692
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93350
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **This idea is extremely dangerous.** If somebody wants to publish their pronouns, they can already do that on their website or GitHub profile, without having to include that information in a large public dataset with history tracking.
+###### Motivation for this change
 
-I didn’t think of it that way, that makes a lot of sense to me. Let’s not put more information than necessary then, and ask people to check the Github profiles of maintainers, or use `they/them` if they don’t know (maybe the maintainer would rather leave it unclear).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93350
+base-commit: 039056386d5f5f14bf7ebba5df47ab8d741a887e
