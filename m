@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysqlconnectorcpp: 8.0.20 -> 8.0.21
-Date: Fri, 17 Jul 2020 18:11:54 +0000
-Message-ID: <93362.patch.1bab9f00abd0@nixpkgs.nixlore.dev>
-In-Reply-To: <93362@nixpkgs.nixlore.dev>
-References: <93362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
+Date: Fri, 17 Jul 2020 18:12:51 +0000
+Message-ID: <93363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93362/commits/1bab9f00abd0c7913de105a89827fd851a520c1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmysqlconnectorcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-index 71fbda7b4713..ecec1e79492c 100644
---- a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-+++ b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmysqlconnectorcpp";
--  version = "8.0.20";
-+  version = "8.0.21";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/Connector-C++/mysql-connector-c++-${version}-src.tar.gz";
--    sha256 = "1jrrbfy6sw4pni72c1hgvchx1zzfpnamp34sjnv82mlvsp8ypsjh";
-+    sha256 = "08z40419aip26z6ss30g59mvnddb8dfam82l556jyj3gxs0irqbh";
-   };
- 
-   nativeBuildInputs = [
+Version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93363
+base-commit: d7e20ee25ed8aa1f0f24a9ca77026c6ef217f6ba
