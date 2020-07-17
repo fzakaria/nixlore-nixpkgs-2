@@ -1,32 +1,66 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "Michael Faille" <michael@faille.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kpt: init at v0.31.0
-Date: Fri, 17 Jul 2020 06:04:20 +0000
-Message-ID: <93330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kpt: init at v0.31.0
+Date: Fri, 17 Jul 2020 06:04:21 +0000
+Message-ID: <93330.patch.4920e2e5ad21@nixpkgs.nixlore.dev>
+In-Reply-To: <93330@nixpkgs.nixlore.dev>
+References: <93330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93330/commits/4920e2e5ad21dea85fdd2774be09edf55151402a
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-kpt is a shinny new tool from Google to manage kubernetes assets. Let's adopt it on Nixpkg.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ]Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93330
-base-commit: c09af4ea3803b708e173087f1b513a0d83869c96
+ .../networking/cluster/kpt/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kpt/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
+new file mode 100644
+index 000000000000..46fc928b2054
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kpt/default.nix
+@@ -0,0 +1,27 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "kpt";
++  version = "0.31.0";
++
++  src = fetchFromGitHub {
++    owner = "GoogleContainerTools";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1l5mpml6pf37b76wdq6il00k5q6rvw9ds7807m103k27p7pcqgdx";
++  };
++
++  vendorSha256 = "1yb6dwbnimqfamdg57vq68q853fq04qfnh3sfbjg82sd8pz8069g";
++
++  postInstall = ''
++    rm $out/bin/{mdtogo,formula}
++  '';
++
++  meta = with lib; {
++    description = "A toolkit to help you manage, manipulate, customize, and apply Kubernetes Resource configuration data files";
++    homepage = "https://googlecontainertools.github.io/kpt/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mikefaille ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8442a1720ab2..3268cca5b007 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20803,6 +20803,8 @@ in
+ 
+   kotatogram-desktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
+ 
++  kpt = callPackage ../applications/networking/cluster/kpt { };
++
+   krita = libsForQt5.callPackage ../applications/graphics/krita {
+     openjpeg = openjpeg_1;
+   };
