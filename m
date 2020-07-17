@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MrChico" <MrChico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Fri, 17 Jul 2020 23:45:19 +0000
-Message-ID: <93327.c660383228@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cvc4: 1.6 -> 1.8
+Date: Fri, 17 Jul 2020 23:54:24 +0000
+Message-ID: <93375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660383228
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93375
+X-GitHub-Login: MrChico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point of view is that **if** there still are good use cases for Lua 5.0, Python 3.6, etc. we should have them as attributes in the _current_ nixpkgs repo.  That way they will be comfortable to use, security problems will be easier to fix on those packages, etc.  (Say, we probably won't build all pythonPackages with 3.6 on Hydra, but that's a tiny detail.)  Those versions were typically removed because no known person used them.
+###### Motivation for this change
+
+Current version of cvc4 is 1.6, which was released on February 11. I want to use cvc4 with https://github.com/LeventErkok/sbv (whose nix package needs to be patched to reuse the proper cvc4, I can do that after this PR)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93375
+base-commit: b907241a66594ec0742bbd1db36c2c27668c504f
