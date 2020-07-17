@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libevdev: 1.9.0 -> 1.9.1
-Date: Fri, 17 Jul 2020 11:13:02 +0000
-Message-ID: <93339.patch.951d3a3342f6@nixpkgs.nixlore.dev>
-In-Reply-To: <93339@nixpkgs.nixlore.dev>
-References: <93339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.8.0 -> 2.9.0
+Date: Fri, 17 Jul 2020 11:21:31 +0000
+Message-ID: <93151.c660052493@nixpkgs.nixlore.dev>
+In-Reply-To: <93151@nixpkgs.nixlore.dev>
+References: <93151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93339/commits/951d3a3342f6773daf26d1df80726d66dd9a9986
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93151#issuecomment-660052493
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libevdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Reviewed points
 
-diff --git a/pkgs/development/libraries/libevdev/default.nix b/pkgs/development/libraries/libevdev/default.nix
-index 9b1184f1c0b1..c58fc3591952 100644
---- a/pkgs/development/libraries/libevdev/default.nix
-+++ b/pkgs/development/libraries/libevdev/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libevdev";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "17pb5375njb1r05xmk0r57a2j986ihglh2n5nqcylbag4rj8mqg7";
-+    sha256 = "1jvsphdrs1i54ccjcn6ll26jy42am7h28lbsvwa6pmxgqm43qq7m";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on Darwin
+- [x] executables tested on Darwin
+- [ ] all depending packages build
+
+##### Possible improvements
+
+##### Comments
