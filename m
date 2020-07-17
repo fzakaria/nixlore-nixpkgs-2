@@ -1,20 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
-Date: Fri, 17 Jul 2020 13:43:47 +0000
-Message-ID: <93305.c660114865@nixpkgs.nixlore.dev>
-In-Reply-To: <93305@nixpkgs.nixlore.dev>
-References: <93305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
+Date: Fri, 17 Jul 2020 13:50:05 +0000
+Message-ID: <93343.c660117861@nixpkgs.nixlore.dev>
+In-Reply-To: <93343@nixpkgs.nixlore.dev>
+References: <93343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-660114865
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#issuecomment-660117861
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fixup changes loosen up rules to allow more general actions.
-
-@peti:
-- mailing lists (mailman3) deliver mail by lmtp (tcp or unix socket). This should not be blocked by the current rules. Are other mailinglists using something not allowed yet?
-- are "reflector scripts" just forwarding mailservers? If yes, I don't see why this should not work.
-- "any other mail service that needs resources other than Postfix itself" can you provide examples? So that I can loosen up the ruleset accordingly
+Also, from a GDPR perspective, it's probably a good idea to minimize the amount of PII stored in the nixpkgs repo.
