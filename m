@@ -1,31 +1,32 @@
-From: "Christian Scott" <cascott1994@gmail.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] add libsndfile to rpath
-Date: Fri, 17 Jul 2020 06:02:37 +0000
-Message-ID: <93329.patch.34a9a05bd31a@nixpkgs.nixlore.dev>
-In-Reply-To: <93329@nixpkgs.nixlore.dev>
-References: <93329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kpt: init at v0.31.0
+Date: Fri, 17 Jul 2020 06:04:20 +0000
+Message-ID: <93330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93329/commits/34a9a05bd31a922a986fb04011902c98890696fe
-X-GitHub-Login: Derpford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93330
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gzdoom/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+kpt is a shinny new tool from Google to manage kubernetes assets. Let's adopt it on Nixpkg.
 
-diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
-index 9dff74c4270a..c4b1566c997d 100644
---- a/pkgs/games/gzdoom/default.nix
-+++ b/pkgs/games/gzdoom/default.nix
-@@ -73,7 +73,7 @@ let
-     '';
-     
-     postInstall = ''
--      patchelf --set-rpath "${SDL2}/lib:${openal}/lib:${fluidsynth_1}/lib:${bzip2}/lib:${zlib}/lib:${libjpeg}/lib:${mpg123}/lib" $out/lib/gzdoom/gzdoom
-+      patchelf --set-rpath "${SDL2}/lib:${openal}/lib:${fluidsynth_1}/lib:${bzip2}/lib:${zlib}/lib:${libjpeg}/lib:${mpg123}/lib:${libsndfile}/lib" $out/lib/gzdoom/gzdoom
-     '';
- 
-     meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ]Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93330
+base-commit: c09af4ea3803b708e173087f1b513a0d83869c96
