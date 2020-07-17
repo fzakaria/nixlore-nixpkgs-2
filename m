@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.phpstan: 0.12.25 -> 0.12.32
-Date: Fri, 17 Jul 2020 14:10:40 +0000
-Message-ID: <92953.merged.1594995040@nixpkgs.nixlore.dev>
-In-Reply-To: <92953@nixpkgs.nixlore.dev>
-References: <92953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-blis: init at 2.2
+Date: Fri, 17 Jul 2020 16:56:15 +0000
+Message-ID: <93052.c660222645@nixpkgs.nixlore.dev>
+In-Reply-To: <93052@nixpkgs.nixlore.dev>
+References: <93052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92953
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93052#issuecomment-660222645
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b38c1d1f21dfae2f7d1f6c697e9201d5c6f123c.
+I'm on vacation for a while and haven't had time to review this, but perhaps @matthewbauer could take a look.
