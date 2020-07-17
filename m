@@ -2,14 +2,14 @@ From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] commitIdFromGitRepo: fix stackoverflow if many branches are used.
 Date: Fri, 17 Jul 2020 18:20:47 +0000
-Message-ID: <93337.c660267857@nixpkgs.nixlore.dev>
+Message-ID: <93337.merged.1595010047@nixpkgs.nixlore.dev>
 In-Reply-To: <93337@nixpkgs.nixlore.dev>
 References: <93337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93337#issuecomment-660267857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93337
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would leave `fetchGit` to another pr.
+Merged into master as a5c9a7ce46fd4448a99f2bac033e81701467f13c.
