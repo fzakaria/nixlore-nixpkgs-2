@@ -1,33 +1,40 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: remove gstreamer
-Date: Fri, 17 Jul 2020 18:45:28 +0000
-Message-ID: <93367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: remove gstreamer
+Date: Fri, 17 Jul 2020 18:45:29 +0000
+Message-ID: <93367.patch.75ef7218e9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <93367@nixpkgs.nixlore.dev>
+References: <93367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93367/commits/75ef7218e9ec3d887d7e5358b257221b22f881b0
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine (at least for my normal behaviors using the web) running the latest snapshot.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93367
-base-commit: 65286e8e20fcb0548ffb32d7cecb5431c15c7078
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 0ec400ea4694..2fe4c638929d 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -3,7 +3,7 @@
+ , alsaLib, dbus, cups, libexif, ffmpeg_3, systemd
+ , freetype, fontconfig, libXft, libXrender, libxcb, expat
+ , libuuid
+-, gstreamer, gst-plugins-base, libxml2
++, libxml2
+ , glib, gtk3, pango, gdk-pixbuf, cairo, atk, at-spi2-atk, at-spi2-core, gnome2
+ , libdrm, mesa
+ , nss, nspr
+@@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
+     libXi libXft libXcursor libXfixes libXScrnSaver libXcomposite libXdamage libXtst libXrandr
+     atk at-spi2-atk at-spi2-core alsaLib dbus cups gtk3 gdk-pixbuf libexif ffmpeg_3 systemd
+     freetype fontconfig libXrender libuuid expat glib nss nspr
+-    gstreamer libxml2 gst-plugins-base pango cairo gnome2.GConf
++    libxml2 pango cairo gnome2.GConf
+     libdrm mesa
+   ] ++ stdenv.lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs;
+ 
