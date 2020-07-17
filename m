@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.tlc:_20181116_=E2=86=92_20200328?=
-Date: Fri, 17 Jul 2020 17:43:35 +0000
-Message-ID: <92410.merged.1595007815@nixpkgs.nixlore.dev>
-In-Reply-To: <92410@nixpkgs.nixlore.dev>
-References: <92410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update percona tools
+Date: Fri, 17 Jul 2020 19:55:29 +0000
+Message-ID: <92343.c660309572@nixpkgs.nixlore.dev>
+In-Reply-To: <92343@nixpkgs.nixlore.dev>
+References: <92343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92410
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92343#issuecomment-660309572
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5adadd1466344a42c83679c703b0690b152f1a46.
+Result of `nixpkgs-review pr 92343` [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+- percona-xtrabackup (percona-xtrabackup_8_0)
+
+- percona-xtrabackup_2_4
+
+- perl528Packages.PerconaToolkit
+
+- perl530Packages.PerconaToolkit
