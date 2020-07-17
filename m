@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Fri, 17 Jul 2020 11:37:42 +0000
-Message-ID: <93293.c660059570@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 89: electron-3.1.13: 1 advisory [6.8]
+Date: Fri, 17 Jul 2020 11:43:57 +0000
+Message-ID: <93264.closed.1594986237@nixpkgs.nixlore.dev>
+In-Reply-To: <93264@nixpkgs.nixlore.dev>
+References: <93264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-660059570
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93264
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a bunch of DKIM signing keys in `/etc/pki/dkim`. Can rspamd still read those after those changes take effect?
-
-They need to be readable by the rspamd user. Maybe this should be mentioned in the changelog.
+Closed.
