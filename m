@@ -1,12 +1,12 @@
 From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Fri, 17 Jul 2020 07:42:12 +0000
-Message-ID: <91758.rc456274250@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2020 07:43:53 +0000
+Message-ID: <91758.rc456275061@nixpkgs.nixlore.dev>
 In-Reply-To: <91758.rc456139538@nixpkgs.nixlore.dev>
 References: <91758@nixpkgs.nixlore.dev> <91758.rc456139538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r456274250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r456275061
 X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  phases = [ "installPhase" "fixupPhase" ];
 > +  buildInputs = [ stdenv.cc.cc.lib zlib ] ;
 
-Looks like a similar thing is done for sbt already - https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/sbt/default.nix, and we can override jvm for bloop processes, so yeah (answering my own question)  :)
+Would be good if there was a way to configure preferred java provider (or at least the major version) in one place though, but thats much more generic question than this PR
