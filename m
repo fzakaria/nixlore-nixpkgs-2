@@ -1,12 +1,12 @@
 From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Fri, 17 Jul 2020 07:36:03 +0000
-Message-ID: <91758.rc456271303@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2020 07:42:12 +0000
+Message-ID: <91758.rc456274250@nixpkgs.nixlore.dev>
 In-Reply-To: <91758.rc456139538@nixpkgs.nixlore.dev>
 References: <91758@nixpkgs.nixlore.dev> <91758.rc456139538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r456271303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r456274250
 X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  phases = [ "installPhase" "fixupPhase" ];
 > +  buildInputs = [ stdenv.cc.cc.lib zlib ] ;
 
-This does still mean that we can change to any java we want when using bloop, right? :)
-
-In fact, why are we adding java 8? Does the build not work without it or usage?
+Looks like a similar thing is done for sbt already - https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/sbt/default.nix, and we can override jvm for bloop processes, so yeah (answering my own question)  :)
