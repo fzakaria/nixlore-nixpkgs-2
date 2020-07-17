@@ -1,15 +1,15 @@
-From: "r-raymond" <r-raymond@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
-Date: Fri, 17 Jul 2020 05:06:33 +0000
-Message-ID: <93305.c659855253@nixpkgs.nixlore.dev>
-In-Reply-To: <93305@nixpkgs.nixlore.dev>
-References: <93305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.14.5 -> 1.14.6
+Date: Fri, 17 Jul 2020 05:09:14 +0000
+Message-ID: <93323.c659856326@nixpkgs.nixlore.dev>
+In-Reply-To: <93323@nixpkgs.nixlore.dev>
+References: <93323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-659855253
-X-GitHub-Login: r-raymond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93323#issuecomment-659856326
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hmenke thanks for the heads up, I'll ping the current maintainers.
+@ofborg build go
