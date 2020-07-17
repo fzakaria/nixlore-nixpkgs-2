@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newman: init at 5.2.0
-Date: Fri, 17 Jul 2020 13:07:57 +0000
-Message-ID: <92986.c660096989@nixpkgs.nixlore.dev>
-In-Reply-To: <92986@nixpkgs.nixlore.dev>
-References: <92986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: init at 4.2.1
+Date: Fri, 17 Jul 2020 13:07:58 +0000
+Message-ID: <92988.c660097001@nixpkgs.nixlore.dev>
+In-Reply-To: <92988@nixpkgs.nixlore.dev>
+References: <92988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92986#issuecomment-660096989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92988#issuecomment-660097001
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
