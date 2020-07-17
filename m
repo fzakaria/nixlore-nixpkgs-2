@@ -1,33 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ludovicc" <ludovicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfan: fix clang build on non-Darwin
-Date: Fri, 17 Jul 2020 15:33:39 +0000
-Message-ID: <93351.patch.8f5eaa6debf0@nixpkgs.nixlore.dev>
-In-Reply-To: <93351@nixpkgs.nixlore.dev>
-References: <93351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.get-graphql-schema: init at 2.1.2
+Date: Fri, 17 Jul 2020 15:33:56 +0000
+Message-ID: <93179.c660173544@nixpkgs.nixlore.dev>
+In-Reply-To: <93179@nixpkgs.nixlore.dev>
+References: <93179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93351/commits/8f5eaa6debf01eb3c2bdf0888b3ee3ac1c68aca9
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93179#issuecomment-660173544
+X-GitHub-Login: ludovicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--fno-guess-branch-probability isn't a Darwin-specific thing, it's a
-clang-specific thing.
----
- pkgs/applications/science/math/gfan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+##### Reviewed points
 
-diff --git a/pkgs/applications/science/math/gfan/default.nix b/pkgs/applications/science/math/gfan/default.nix
-index 72d1a548c530..adac92f376c8 100644
---- a/pkgs/applications/science/math/gfan/default.nix
-+++ b/pkgs/applications/science/math/gfan/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "02pihqb1lb76a0xbfwjzs1cd6ay3ldfxsm8dvsbl6qs3vkjxax56";
-   };
- 
--  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+  patchPhase = stdenv.lib.optionalString stdenv.cc.isClang ''
-     substituteInPlace Makefile --replace "-fno-guess-branch-probability" ""
-   '';
- 
+- [x] module path fits the guidelines
+- [x] module tests succeed on Darwin (build but not tests)
+- [ ] options have appropriate types
+- [ ] options have default
+- [ ] options have example
+- [ ] options have descriptions
+- [x] No unneeded package is added to environment.systemPackages
+- [ ] meta.maintainers is set
+- [ ] module documentation is declared in meta.doc
+
+##### Possible improvements
+
+@Zimmi48 Please add yourself as maintainer for this package.
+
+##### Comments
