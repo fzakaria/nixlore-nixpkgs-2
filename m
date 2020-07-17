@@ -1,29 +1,32 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
-Date: Fri, 17 Jul 2020 08:49:13 +0000
-Message-ID: <93305.rc456309169@nixpkgs.nixlore.dev>
-In-Reply-To: <93305.rc456171877@nixpkgs.nixlore.dev>
-References: <93305@nixpkgs.nixlore.dev> <93305.rc456171877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: re-add option to control the browser backend
+Date: Fri, 17 Jul 2020 08:51:11 +0000
+Message-ID: <93336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#discussion_r456309169
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93336
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -719,45 +760,44 @@ in
-> [...]
-> +            MemoryDenyWriteExecute = true;
-> +            NoNewPrivileges = true;
-> +            PrivateDevices = true;
-> +            PrivateMounts = true;
-> +            PrivateTmp = true;
-> +            ProtectClock = true;
-> +            ProtectControlGroups = true;
-> +            ProtectHome = true;
+###### Motivation for this change
+Fix #93273 
 
-Yes. Replacing `ProtectHome=true` by `ReadOnlyPaths=/home` would allow to read .forward. For delivery to the home directory this has to be disabled entirely.
+###### Things done
 
-Should this be behind an option? If yes, how whould an option look like?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using (qutebrowser)
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (none)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93336
+base-commit: fd726a9b26c1492b3298aa39ce595bde0b547257
