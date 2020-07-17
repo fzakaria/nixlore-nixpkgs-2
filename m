@@ -1,36 +1,32 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Fri, 17 Jul 2020 22:32:04 +0000
-Message-ID: <93327.c660364799@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.10.97 -> 1.11.97
+Date: Fri, 17 Jul 2020 22:52:24 +0000
+Message-ID: <93373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660364799
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93373
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat 
+###### Motivation for this change
+New Brave release.
 
-> I'm not sure where you aim at
+###### Things done
 
-### Trivial Example
-I want to install Lua 5.0.x globally (assume I don't care about ANYTHING else)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. How can I list every package/channel/derivation that contains Lua 5.0.x 
-2. What exact command do I run to install that version globally
-
-(Now repeat the process for Python 3.6.x and Ruby 2.5.x)
-
-
-### Problem
-
-If your answer is "well there's no straightforward way of doing that" then that is what this issue is about: we want a straightforward way of doing it because it is a frequent basic need
-
-If there is a straightforward way, my understanding is that will be the end of this issue
-
-### Discussion
-
-I believe @thomastjeffery's post is long because he was diving into the details of how this process could potentially be made simple and the current state of why it is difficult
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93373
+base-commit: 36adeebde6cc1035f2f3a58a131376b2294f2f12
