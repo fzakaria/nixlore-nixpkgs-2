@@ -1,23 +1,17 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
-Date: Fri, 17 Jul 2020 15:43:42 +0000
-Message-ID: <93343.c660179075@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2020 15:45:29 +0000
+Message-ID: <93343.c660180064@nixpkgs.nixlore.dev>
 In-Reply-To: <93343@nixpkgs.nixlore.dev>
 References: <93343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#issuecomment-660179075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#issuecomment-660180064
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I added a commit that removes the field, quoting your reply anonymously. If you are okay with that of course.
+> I would like to add a note somewhere, encouraging maintainers to put their pronouns in their Github profile if they want people to use them, but unsure where this would fit.
 
-Well, it probably doesn’t make much sense to include a commit that adds a pronoun field, and another that immediately drops it. So probably you should just drop those commits.
-
-> A second commit adds a note concerning GDPR.
-
-Technically I believe GDPR has an exception for data that would be difficult-to-impossible to remove, which I have seen theorised could include git. (IANAL.) I think bringing the law into it is probably unnecessary anyway.
-
-I think a note that just says that we should be wary about storing personal information in Nixpkgs, and be mindful that git makes it easy to see changes in data, and near-impossible to ever remove it, would cover it just as well without risking tempting people into armchair lawyering.
+I think it would be better to encourage people to look at GitHub profiles and websites if they’re not sure of people’s pronouns. I think that shifts the burden to the people using the pronouns without proscribing how people should publish them, which they might not want to do in any particular way for any number of legitimate reasons. This could go in the contributor documentation.
