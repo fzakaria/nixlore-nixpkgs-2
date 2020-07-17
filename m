@@ -1,15 +1,17 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snap7: init at 1.4.2
-Date: Fri, 17 Jul 2020 12:08:37 +0000
-Message-ID: <92880.c660072152@nixpkgs.nixlore.dev>
-In-Reply-To: <92880@nixpkgs.nixlore.dev>
-References: <92880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newman: init at 5.2.0
+Date: Fri, 17 Jul 2020 13:07:57 +0000
+Message-ID: <92986.c660096989@nixpkgs.nixlore.dev>
+In-Reply-To: <92986@nixpkgs.nixlore.dev>
+References: <92986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92880#issuecomment-660072152
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92986#issuecomment-660096989
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien is it ok for you now ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/223
