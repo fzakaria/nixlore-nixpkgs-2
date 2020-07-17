@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop, element-web: init at 1.7.0
-Date: Fri, 17 Jul 2020 14:24:38 +0000
-Message-ID: <93134.c660135642@nixpkgs.nixlore.dev>
-In-Reply-To: <93134@nixpkgs.nixlore.dev>
-References: <93134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ugrep: init at 2.4.1
+Date: Fri, 17 Jul 2020 14:26:25 +0000
+Message-ID: <93296.c660136656@nixpkgs.nixlore.dev>
+In-Reply-To: <93296@nixpkgs.nixlore.dev>
+References: <93296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93134#issuecomment-660135642
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93296#issuecomment-660136656
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace @claudiiii due to the bgufixes on e.g. 1.7.1, does it make sense to backport this? (thanks to the aliases that should be ok I guess).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/186
