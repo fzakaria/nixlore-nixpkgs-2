@@ -1,32 +1,53 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exim: 4.93 -> 4.94
-Date: Fri, 17 Jul 2020 17:21:56 +0000
-Message-ID: <93356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exim: 4.93 -> 4.94
+Date: Fri, 17 Jul 2020 17:21:57 +0000
+Message-ID: <93356.patch.0a998fcdfccb@nixpkgs.nixlore.dev>
+In-Reply-To: <93356@nixpkgs.nixlore.dev>
+References: <93356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93356/commits/0a998fcdfccb0f17136bf84c6acda98f3ff34dff
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release. Also adds @dasJ and me as maintainers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93356
-base-commit: 949d39135bb67b2de617024b7cfeee906cde3acd
+ pkgs/servers/mail/exim/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index a85cb92a3fb1..4d63a7b39c70 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "exim";
+-  version = "4.93.0.4";
++  version = "4.94";
+ 
+   src = fetchurl {
+-    url = "https://ftp.exim.org/pub/exim/exim4/fixes/${pname}-${version}.tar.xz";
+-    sha256 = "01g4sfycv13glnmfrapwhjbdw6z1z7w5bwjldxjmglwfw5p3czak";
++    url = "https://ftp.exim.org/pub/exim/exim4/${pname}-${version}.tar.xz";
++    sha256 = "1nsb2i5mqxfz1sl1bmbxmpb2qiaf3wffhfiw4j9vfpagy3xfhzpp";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -92,11 +92,11 @@ stdenv.mkDerivation rec {
+       done )
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = "http://exim.org/";
+     description = "A mail transfer agent (MTA)";
+-    license = stdenv.lib.licenses.gpl3;
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.tv ];
++    license = with licenses; [ gpl2Plus bsd3 ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ tv ajs124 das_j ];
+   };
+ }
