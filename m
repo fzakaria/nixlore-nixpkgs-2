@@ -1,19 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: 3.24.20 -> 3.24.21
-Date: Fri, 17 Jul 2020 12:35:52 +0000
-Message-ID: <93300.r450619198@nixpkgs.nixlore.dev>
-In-Reply-To: <93300@nixpkgs.nixlore.dev>
-References: <93300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bazel 3 add fish completions
+Date: Fri, 17 Jul 2020 12:42:24 +0000
+Message-ID: <93062.rc456417176@nixpkgs.nixlore.dev>
+In-Reply-To: <93062.rc455020009@nixpkgs.nixlore.dev>
+References: <93062@nixpkgs.nixlore.dev> <93062.rc455020009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93300#pullrequestreview-450619198
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93062#discussion_r456417176
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+> @@ -507,9 +507,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +      ./bazel_src/output/bazel-complete.bash \
+> +      $out/share/bash-completion/completions/bazel/bazel-complete.bash
+> +    install -Dm644 \
+> +      ./bazel_src/scripts/zsh_completion/_bazel \
+> +      $out/share/zsh/site-functions/_bazel
+> +    install -Dm644 \
+> +      ./bazel_src/scripts/fish/completions/bazel.fish \
+> +      $out/share/fish/vendor_completions.d/bazel.fish
 
-[changes](https://gitlab.gnome.org/GNOME/gtk/-/blob/ab4b85f88cf822d6dbb9cda9c4d71fd10a5d3d99/NEWS) look fine.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Great! I always forget that this exists.
