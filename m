@@ -1,57 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.markup:_0.7.5_=E2=86=92_0.8.2?=
-Date: Fri, 17 Jul 2020 18:43:00 +0000
-Message-ID: <93366.patch.6b2b33087b18@nixpkgs.nixlore.dev>
-In-Reply-To: <93366@nixpkgs.nixlore.dev>
-References: <93366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: remove gstreamer
+Date: Fri, 17 Jul 2020 18:45:28 +0000
+Message-ID: <93367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93366/commits/6b2b33087b18d3e9773d26e25b1a350bb7102801
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93367
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/markup/default.nix          | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+Works fine (at least for my normal behaviors using the web) running the latest snapshot.
 
-diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
-index 92daea1a4b64..8b3525d26345 100644
---- a/pkgs/development/ocaml-modules/markup/default.nix
-+++ b/pkgs/development/ocaml-modules/markup/default.nix
-@@ -1,28 +1,20 @@
--{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, uutf, lwt }:
-+{ lib, buildDunePackage, fetchzip, uutf }:
- 
--stdenv.mkDerivation rec {
-+buildDunePackage rec {
-   pname = "markup";
--  version = "0.7.5";
--  name = "ocaml${ocaml.version}-${pname}-${version}";
-+  version = "0.8.2";
- 
-   src = fetchzip {
-     url = "https://github.com/aantron/markup.ml/archive/${version}.tar.gz";
--    sha256 = "09qm73m6c6wjh51w61vnfsnis37m28cf1r6hnkr3bbg903ahwbp5";
-+    sha256 = "13zcrwzjmifniv3bvjbkd2ah8wwa3ld75bxh1d8hrzdvfxzh9szn";
-     };
- 
--  buildInputs = [ ocaml findlib ocamlbuild lwt ];
--
--  installPhase = "make ocamlfind-install";
--
-   propagatedBuildInputs = [ uutf ];
- 
--  createFindlibDestdir = true;
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = "https://github.com/aantron/markup.ml/";
-     description = "A pair of best-effort parsers implementing the HTML5 and XML specifications";
--    license = licenses.bsd2;
--    platforms = ocaml.meta.platforms or [];
-+    license = licenses.mit;
-     maintainers = with maintainers; [
-       gal_bolle
-       ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93367
+base-commit: 65286e8e20fcb0548ffb32d7cecb5431c15c7078
