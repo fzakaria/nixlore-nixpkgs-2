@@ -1,23 +1,27 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Fri, 17 Jul 2020 18:56:46 +0000
-Message-ID: <93327.c660284404@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
+Date: Fri, 17 Jul 2020 18:58:37 +0000
+Message-ID: <93073.rc456620979@nixpkgs.nixlore.dev>
+In-Reply-To: <93073.rc456611740@nixpkgs.nixlore.dev>
+References: <93073@nixpkgs.nixlore.dev> <93073.rc456611740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660284404
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r456620979
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is assumed that a derivation will be built from the latest source available. 
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -749,6 +749,22 @@ in
+> [...]
+> +      example = literalExample "[ pkgs.lvm2 ]";
+> +      apply = map getLib;
+> +      description = ''
+> +        List of packages containing <command>systemd-tmpfiles</command> rules.
+> +
+> +        All found files in
+> +        <filename><replaceable>pkg</replaceable>/lib/tmpfiles.d</filename>
+> +        will be included.
 
-where did you get this assumption from? is it your assumption? I didn't see this assumption anywhere else.
-
-I think nix ecosystem would be solving different problems than ones you express and desire. Let's look at nix website: 
-Reproducible
-Declarative
-Reliable
-Those are problems nix is trying to solve, not to deliver as many packages in all of different versions. It's giving you a tool to do it in a stable manner, but that's not the goal. How much work would be to support so much software.
+Hm, right now we actually check if this folder exist, not if any files are in there. Maybe we should change that check (in addition to documenting it).
