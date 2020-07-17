@@ -1,33 +1,63 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel-kazel: init at 0.0.7
-Date: Fri, 17 Jul 2020 17:59:41 +0000
-Message-ID: <93361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel-kazel: init at 0.0.7
+Date: Fri, 17 Jul 2020 17:59:42 +0000
+Message-ID: <93361.patch.e6d2ddc53a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <93361@nixpkgs.nixlore.dev>
+References: <93361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93361/commits/e6d2ddc53a1dc8a2b199b2d01c56efee801e77d7
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Kazel](https://github.com/kubernetes/repo-infra/tree/master/cmd/kazel) is a useful command for maintaining Bazel build files.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93361
-base-commit: 5adadd1466344a42c83679c703b0690b152f1a46
+ .../development/tools/bazel-kazel/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/bazel-kazel/default.nix
+
+diff --git a/pkgs/development/tools/bazel-kazel/default.nix b/pkgs/development/tools/bazel-kazel/default.nix
+new file mode 100644
+index 000000000000..9f1ab778ac8d
+--- /dev/null
++++ b/pkgs/development/tools/bazel-kazel/default.nix
+@@ -0,0 +1,24 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "bazel-kazel";
++  version = "0.0.7";
++
++  src = fetchFromGitHub {
++    owner = "kubernetes";
++    repo = "repo-infra";
++    rev = "v${version}";
++    sha256 = "0g4lgz5xgmxabaa8pygmdnrnslfrcb84vgr6bninl9v5zz4wajbm";
++  };
++
++  vendorSha256 = "1lizvg9r7cck1cgk20np2syv4ljbc0zj1kydiiajf7y5x7d3lwha";
++
++  subPackages = [ "cmd/kazel" ];
++
++  meta = with lib; {
++    description = "kazel - a BUILD file generator for go and bazel";
++    homepage = "https://github.com/kubernetes/repo-infra";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ kalbasit ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c75471135e33..94b06d100913 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10218,6 +10218,8 @@ in
+ 
+   bazel-gazelle = callPackage ../development/tools/bazel-gazelle { };
+ 
++  bazel-kazel = callPackage ../development/tools/bazel-kazel { };
++
+   bazelisk = callPackage ../development/tools/bazelisk { };
+ 
+   buildBazelPackage = callPackage ../build-support/build-bazel-package { };
