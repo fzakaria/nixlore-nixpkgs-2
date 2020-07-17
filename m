@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
-Date: Fri, 17 Jul 2020 15:45:29 +0000
-Message-ID: <93343.c660180064@nixpkgs.nixlore.dev>
-In-Reply-To: <93343@nixpkgs.nixlore.dev>
-References: <93343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moodle: add plugins
+Date: Fri, 17 Jul 2020 15:47:12 +0000
+Message-ID: <93104.merged.1595000832@nixpkgs.nixlore.dev>
+In-Reply-To: <93104@nixpkgs.nixlore.dev>
+References: <93104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#issuecomment-660180064
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93104
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to add a note somewhere, encouraging maintainers to put their pronouns in their Github profile if they want people to use them, but unsure where this would fit.
-
-I think it would be better to encourage people to look at GitHub profiles and websites if they’re not sure of people’s pronouns. I think that shifts the burden to the people using the pronouns without proscribing how people should publish them, which they might not want to do in any particular way for any number of legitimate reasons. This could go in the contributor documentation.
+Merged into master as b6eca9a2afa143bcbee3b4ae1bdc13993bc71784.
