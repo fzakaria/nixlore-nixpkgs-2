@@ -1,31 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Fri, 17 Jul 2020 01:06:01 +0000
-Message-ID: <91758.rc456161556@nixpkgs.nixlore.dev>
-In-Reply-To: <91758.patch.a6715ae510b3@nixpkgs.nixlore.dev>
-References: <91758@nixpkgs.nixlore.dev> <91758.patch.a6715ae510b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: vim-airline-clock init at 2018-05-08
+Date: Fri, 17 Jul 2020 02:46:55 +0000
+Message-ID: <91567.c659803266@nixpkgs.nixlore.dev>
+In-Reply-To: <91567@nixpkgs.nixlore.dev>
+References: <91567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#discussion_r456161556
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91567#issuecomment-659803266
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-> @@ -1,78 +1,92 @@
-> [...]
-> +    outputHashMode = "recursive";
-> +    outputHashAlgo = "sha256";
-> +    outputHash     = if stdenv.isLinux && stdenv.isx86_64 then "1ncl34f39mvk0zb5jl1l77cwjdg3xfnhjxbzz11pdfqw0d7wqywj"
-> +                     else if stdenv.isDarwin && stdenv.isx86_64 then "06c885w088yvh8l1r1jbrz0549gx2xvc8xr6rlxy6y27jk5655p2"
-> +                     else throw "unsupported platform";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook ] ;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  nativeBuildInputs = [ autoPatchelfHook ];
-```
-
-this is done in various places
+https://discourse.nixos.org/t/prs-already-reviewed/2617/185
