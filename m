@@ -1,78 +1,37 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mroman42" <mroman42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
-Date: Fri, 17 Jul 2020 12:10:55 +0000
-Message-ID: <93343.patch.f13283c3f545@nixpkgs.nixlore.dev>
-In-Reply-To: <93343@nixpkgs.nixlore.dev>
-References: <93343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] write_stylus: version 209 -> 300
+Date: Fri, 17 Jul 2020 12:11:49 +0000
+Message-ID: <93344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343/commits/f13283c3f545a351661fe9e35ede1ca677fea06b
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93344
+X-GitHub-Login: mroman42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change was preceded by the idea of adding a pronoun field to the
-file, which we determined to be a bad idea:
+###### Motivation for this change
 
-* maintainers-list: add pronoun to the optional fields
+Brings Write to version 300. Maybe related to issue #89473.
 
-I often do not know how to address maintainers, so giving them the
-ability to specify their pronouns is helpful for communication
-purposes.
+###### Additional information
 
-* maintainers-list: add pronoun for Profpatsch
+It seemed to additionally require libX11 and libXi to execute, asking for the libraries libX11.so.6 and libXi.so.6. Does it make sense to add them to the derivation?
 
-maintainers-list: make the pronoun field into a list
+###### Things done
 
-Some people have a set of pronouns they are fine with, so let’s make
-that possible.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Based on feedback by somebody With An Idea™ of the topic.
-
-* maintainers-list: remove the pronouns field
-
-The discussion around the field raised a good point, quoting:
-
-> What you are proposing here is keeping an irrevocable permanent
-> history of people’s pronouns. It makes anybody would want to do bad
-> things with it one small script away from a list of which Nixpkgs
-> contributors are trans. Even looking at the history of name
-> changes (which we probably also shouldn’t store) wouldn’t be nearly
-> as reliable a source. While it might be tempting to say that
-> participating in this would be optional, it would be establishing a
-> de facto standard location for this information, that might make
-> people feel compelled to participate or accept having the wrong
-> pronoun used. Compounding this is the fact that the people who will
-> be most comfortable using this field are the people who have never
-> changed their pronouns. If they decide to in future, they now have
-> to choose between permanently marking themselves as somebody who
-> changed or deleted their pronouns (which is dangerous) or leaving
-> the wrong pronouns up. Because of this, I think that over time this
-> list would probably result in even more people being referred to by
-> the wrong pronouns, because of outdated entries that are dangerous
-> to correct.
->
-> **This idea is extremely dangerous**. If somebody wants to publish
-> their pronouns, they can already do that on their website or GitHub
-> profile, without having to include that information in a large
-> public dataset with history tracking.
-
-So let’s remove it again.
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1f9f1a12eab3..8879ac8390e7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -35,7 +35,7 @@
- 
-     !!! Note that PGP/GPG values stored here are for informational purposes only, don't use this file as a source of truth.
- 
--    More fields may be added in the future.
-+    More fields may be added in the future, however, in order to comply with GDPR this file should stay as minimal as possible.
- 
-     Please keep the list alphabetically sorted.
-     See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+GitHub: https://github.com/NixOS/nixpkgs/pull/93344
+base-commit: 5e95e2e763d56f6145bea455e9cca6ab8cdaad21
