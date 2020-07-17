@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/molly-brown: init
-Date: Thu, 16 Jul 2020 15:51:05 +0000
-Message-ID: <92220.r449983595@nixpkgs.nixlore.dev>
-In-Reply-To: <92220@nixpkgs.nixlore.dev>
-References: <92220@nixpkgs.nixlore.dev>
+Subject: Re: syncthing is broken in stable
+Date: Fri, 17 Jul 2020 01:43:26 +0000
+Message-ID: <92271.c659780022@nixpkgs.nixlore.dev>
+In-Reply-To: <92271@nixpkgs.nixlore.dev>
+References: <92271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92220#pullrequestreview-449983595
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92271#issuecomment-659780022
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+The way to think of the current nixos syncthing module as that of an appliance. If you want to run a vm/container/thing somewhere that acts as a server, you would use this module. For actual interactive users, home-manager or home-rolled is the way to go.
