@@ -1,19 +1,20 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers-list: add a GDPR note, avoid unnecessary data collection
-Date: Fri, 17 Jul 2020 12:17:46 +0000
-Message-ID: <93343.r450607123@nixpkgs.nixlore.dev>
-In-Reply-To: <93343@nixpkgs.nixlore.dev>
-References: <93343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
+Date: Fri, 17 Jul 2020 12:18:17 +0000
+Message-ID: <93305.c660075820@nixpkgs.nixlore.dev>
+In-Reply-To: <93305@nixpkgs.nixlore.dev>
+References: <93305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93343#pullrequestreview-450607123
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-660075820
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I will try to do something like [services.nginx.enableSandbox](https://github.com/NixOS/nixpkgs/blob/aed85b727980656cdccb48198a9bc847fab7ce32/nixos/modules/services/web-servers/nginx/default.nix#L466).
 
-LGTM, I don't think any existing tooling will look very carefully at arbitrary new fields, though maybe the evaluation check will confirm it matches the spec. Let's see what the PR checks say. Nice!
+@Mic92 given `enableSandbox` was meant as a temporary measure and enough time has passed with no negative reports can we please remove it now?
 
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+@tnias I'm not in favor of module randomly adding `enableSandbox` with no consistency at all. Please see my thoughts on the matter [here](https://github.com/NixOS/nixpkgs/pull/92106#discussion_r449915484). I think @flokli articulated the issue very well with this comment:
+> Sandboxing is not a boolean, but something very fuzzy.
