@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ugrep: init at 2.4.1
-Date: Fri, 17 Jul 2020 14:26:25 +0000
-Message-ID: <93296.c660136656@nixpkgs.nixlore.dev>
-In-Reply-To: <93296@nixpkgs.nixlore.dev>
-References: <93296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: update documentation
+Date: Fri, 17 Jul 2020 14:29:34 +0000
+Message-ID: <93308.rc456478714@nixpkgs.nixlore.dev>
+In-Reply-To: <93308.rc456273282@nixpkgs.nixlore.dev>
+References: <93308@nixpkgs.nixlore.dev> <93308.rc456273282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93296#issuecomment-660136656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93308#discussion_r456478714
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/matrix-synapse.xml b/nixos/modules/services/misc/matrix-synapse.xml
+> @@ -171,17 +171,19 @@ Success!
+>     option until a better solution for NixOS is in place.
+>    </para>
+>   </section>
+> - <section xml:id="module-services-matrix-riot-web">
+> -  <title>Riot Web Client</title>
+> + <section xml:id="module-services-matrix-element-web">
+> +  <title>Element (Riot) Web Client</title>
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/186
+This does sound clearer, thanks!
