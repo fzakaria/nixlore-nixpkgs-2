@@ -1,33 +1,33 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs.stdenv: remove reference to replace tool
-Date: Fri, 17 Jul 2020 06:24:08 +0000
-Message-ID: <93332.patch.92ad9e9dc4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <93332@nixpkgs.nixlore.dev>
-References: <93332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
+Date: Fri, 17 Jul 2020 06:25:06 +0000
+Message-ID: <93226.rc456242929@nixpkgs.nixlore.dev>
+In-Reply-To: <93226.rc456034780@nixpkgs.nixlore.dev>
+References: <93226@nixpkgs.nixlore.dev> <93226.rc456034780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93332/commits/92ad9e9dc4e2f656e5f15103eaa851e9916a0335
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#discussion_r456242929
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.xml | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    "-DWITH_MAGIC=${optionOnOff enableLibmagic}"
+> +    "-DWITH_MATROSKA=${optionOnOff enableLibmatroska}"
+> +    "-DWITH_AVCODEC=${optionOnOff enableAvcodec}"
+> +    "-DWITH_EXIF=${optionOnOff enableLibexif}"
+> +    "-DWITH_EXIV2=${optionOnOff enableExiv2}"
+> +    "-DWITH_FFMPEGTHUMBNAILER=${optionOnOff enableFFmpegThumbnailer}"
+> +    "-DWITH_INOTIFY=${optionOnOff enableInotifyTools}"
+> +    "-DWITH_SYSTEMD=OFF"
 
-diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index 818e6c5da00c..5641978ab16d 100644
---- a/doc/stdenv/stdenv.xml
-+++ b/doc/stdenv/stdenv.xml
-@@ -1636,10 +1636,6 @@ substitute ./foo.in ./foo.out \
-     --subst-var someVar
- </programlisting>
-      </para>
--     <para>
--      <function>substitute</function> is implemented using the <command
--      xlink:href="http://replace.richardlloyd.org.uk/">replace</command> command. Unlike with the <command>sed</command> command, you don’t have to worry about escaping special characters. It supports performing substitutions on binary files (such as executables), though there you’ll probably want to make sure that the replacement string is as long as the replaced string.
--     </para>
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-substituteInPlace'>
+> Heads up. I recall it's because it did not compile with it.
+
+No, it compiles fine in the end (well if you add systemd as dependency, just checked back). 
+It just does not finish as i did not make the necessary adaptation for the install part of the derivation concerning  the systemd service.
+
+In any case, done as suggested.
+Thanks.
