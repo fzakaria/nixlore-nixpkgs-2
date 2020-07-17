@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-ident: switch to python3 interpreter
-Date: Fri, 17 Jul 2020 13:08:05 +0000
-Message-ID: <92912.c660097062@nixpkgs.nixlore.dev>
-In-Reply-To: <92912@nixpkgs.nixlore.dev>
-References: <92912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.phpstan: 0.12.25 -> 0.12.32
+Date: Fri, 17 Jul 2020 14:10:40 +0000
+Message-ID: <92953.merged.1594995040@nixpkgs.nixlore.dev>
+In-Reply-To: <92953@nixpkgs.nixlore.dev>
+References: <92953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92912#issuecomment-660097062
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92953
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/223
+Merged into master as 5b38c1d1f21dfae2f7d1f6c697e9201d5c6f123c.
