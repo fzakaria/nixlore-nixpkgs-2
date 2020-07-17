@@ -1,31 +1,19 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unit: add 'tmp' directory
-Date: Fri, 17 Jul 2020 17:12:01 +0000
-Message-ID: <93355.patch.8129816f985d@nixpkgs.nixlore.dev>
-In-Reply-To: <93355@nixpkgs.nixlore.dev>
-References: <93355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: add 8.8.4 (copied from 8.8.3)
+Date: Fri, 17 Jul 2020 17:18:37 +0000
+Message-ID: <93348.r450829037@nixpkgs.nixlore.dev>
+In-Reply-To: <93348@nixpkgs.nixlore.dev>
+References: <93348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93355/commits/8129816f985d94e40a94fb1f7c8f95a64ce9129a
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93348#pullrequestreview-450829037
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/unit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-index 989866144e1e..65dcdbed0003 100644
---- a/nixos/modules/services/web-servers/unit/default.nix
-+++ b/nixos/modules/services/web-servers/unit/default.nix
-@@ -102,7 +102,7 @@ in {
-         PIDFile = "/run/unit/unit.pid";
-         ExecStart = ''
-           ${cfg.package}/bin/unitd --control 'unix:/run/unit/control.unit.sock' --pid '/run/unit/unit.pid' \
--                                   --log '${cfg.logDir}/unit.log' --state '${cfg.stateDir}' \
-+                                   --log '${cfg.logDir}/unit.log' --state '${cfg.stateDir}' --tmp '/tmp' \
-                                    --user ${cfg.user} --group ${cfg.group}
-         '';
-         ExecStop = ''
+:+1:
+
+Reviewed-by: peti <peti@users.noreply.github.com>
