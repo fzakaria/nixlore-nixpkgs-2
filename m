@@ -1,107 +1,63 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunflower: init at 2020-07-03-unstable
-Date: Fri, 17 Jul 2020 00:03:54 +0000
-Message-ID: <93315.patch.67489f066546@nixpkgs.nixlore.dev>
-In-Reply-To: <93315@nixpkgs.nixlore.dev>
-References: <93315@nixpkgs.nixlore.dev>
+Subject: Audio seems to be disabled by default in Tor Browser
+Date: Fri, 17 Jul 2020 00:18:38 +0000
+Message-ID: <93316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93315/commits/67489f0665460a610559647a955f41c99629d6ad
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93316
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sunflower/default.nix | 68 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/applications/misc/sunflower/default.nix
+**Describe the bug**
+With default settings, sound won't play in the stable repository Tor Browser. I managed to get it working: for some reason, `nixos/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix` says this:
+```
+, audioSupport ? mediaSupport
+, pulseaudioSupport ? false
+, libpulseaudio
+, apulse
 
-diff --git a/pkgs/applications/misc/sunflower/default.nix b/pkgs/applications/misc/sunflower/default.nix
-new file mode 100644
-index 000000000000..5167e368f0be
---- /dev/null
-+++ b/pkgs/applications/misc/sunflower/default.nix
-@@ -0,0 +1,68 @@
-+{ python3
-+, lib
-+, fetchFromGitHub
-+, fetchpatch
-+, gtk3
-+, glib
-+, libnotify
-+, vte
-+, gvfs
-+, gsettings-desktop-schemas
-+, gnome3
-+, gobject-introspection
-+, wrapGAppsHook
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "sunflower";
-+  version = "2020-07-16-unstable";
-+
-+  src = fetchFromGitHub {
-+    owner = "MeanEYE";
-+    repo = "Sunflower";
-+    rev = "841252d0f05c029ef89f52e7547d3630ff20091d";
-+    sha256 = "zhyNJsCsX67n38j+/L2Z5sBhjhm4IP9CpX0KYkZt0/Y=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libnotify
-+    vte
-+    gvfs
-+    gsettings-desktop-schemas # for font settings
-+    gnome3.libgnome-keyring
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3.pkgs.pygobject3
-+    python3.pkgs.chardet
-+  ];
-+
-+  # See https://github.com/NixOS/nixpkgs/issues/56943
-+  strictDeps = false;
-+
-+  # There are no tests.
-+  doCheck = false;
-+
-+  postPatch = ''
-+    # Outside of Nix, Python modules are installed under Python’s prefix
-+    # or into a virtual environment, that overrides sys.prefix.
-+    # https://docs.python.org/3/library/sys.html#sys.prefix
-+    # We do neither so we need to override the variable ourselves.
-+    echo "import sys; sys.prefix = '${placeholder "out"}'" | cat - sunflower/__init__.py > temp && mv temp sunflower/__init__.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Small and highly customizable twin-panel file manager for Linux with support for plugins";
-+    homepage = "https://sunflower-fm.org/";
-+    license = licenses.gpl3;
-+    maintainers = [ ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f75b3a41a2e6..2f8530e3d7e6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6908,6 +6908,8 @@ in
- 
-   sundtek = callPackage ../misc/drivers/sundtek { };
- 
-+  sunflower = callPackage ../applications/misc/sunflower { };
-+
-   sunxi-tools = callPackage ../development/tools/sunxi-tools { };
- 
-   sumorobot-manager = python3Packages.callPackage ../applications/science/robotics/sumorobot-manager { };
+# Media support (implies audio support)
+, mediaSupport ? false
+, ffmpeg
+```
+
+I am still new to Nix so I am not sure what it should say, but it can't be right since this piece in `.conf/nixpkgs/config.nix` got it working:
+
+```
+packageOverrides = pkgs: rec {
+      tor-browser-pulse = pkgs.tor-browser-bundle-bin.override
+      {  mediaSupport = true;
+         pulseaudioSupport = true;
+      };
+   };
+```
+
+(after `nix-env -e tor-browser-bundle-bin; nix-env -iA nixos.tor-browser-pulse` of course)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Put `hardware.pulseaudio.enabled = true` to your system configuration but leave ALSA disabled
+2. Install `nixos.tor-browser-package-bundle`
+3. Try to do anything that requires sound in the browser.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.44, NixOS, 20.03.2107.70717a337f7 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels: `"nixpkgs-20.09pre234797.206dc0cfacd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: tor-browser-bundle-bin
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93316
