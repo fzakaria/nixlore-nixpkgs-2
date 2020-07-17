@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molotov: init at 4.2.2
-Date: Fri, 17 Jul 2020 13:07:59 +0000
-Message-ID: <92884.c660097006@nixpkgs.nixlore.dev>
-In-Reply-To: <92884@nixpkgs.nixlore.dev>
-References: <92884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snap7: init at 1.4.2
+Date: Fri, 17 Jul 2020 13:08:00 +0000
+Message-ID: <92880.c660097022@nixpkgs.nixlore.dev>
+In-Reply-To: <92880@nixpkgs.nixlore.dev>
+References: <92880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92884#issuecomment-660097006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92880#issuecomment-660097022
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
