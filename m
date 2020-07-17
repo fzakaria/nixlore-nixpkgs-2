@@ -1,37 +1,57 @@
-From: "mroman42" <mroman42@users.noreply.github.com>
+From: =?utf-8?q?Mario_Rom=C3=A1n?= <mromang08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] write_stylus: version 209 -> 300
-Date: Fri, 17 Jul 2020 12:11:49 +0000
-Message-ID: <93344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] write_stylus: version 209 -> 300
+Date: Fri, 17 Jul 2020 12:11:50 +0000
+Message-ID: <93344.patch.be1d9f1f9b15@nixpkgs.nixlore.dev>
+In-Reply-To: <93344@nixpkgs.nixlore.dev>
+References: <93344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93344/commits/be1d9f1f9b1571c9f56567e185f88510b99f8a74
 X-GitHub-Login: mroman42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Brings Write to version 300. Maybe related to issue #89473.
-
-###### Additional information
-
-It seemed to additionally require libX11 and libXi to execute, asking for the libraries libX11.so.6 and libXi.so.6. Does it make sense to add them to the derivation?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93344
-base-commit: 5e95e2e763d56f6145bea455e9cca6ab8cdaad21
+ pkgs/applications/graphics/write_stylus/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+index 31fc40450265..380f70c7c936 100644
+--- a/pkgs/applications/graphics/write_stylus/default.nix
++++ b/pkgs/applications/graphics/write_stylus/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, stdenv, lib, qtbase, qtsvg, libglvnd, fetchurl, makeDesktopItem }:
++{ mkDerivation, stdenv, lib, qtbase, qtsvg, libglvnd, libX11, libXi, fetchurl, makeDesktopItem }:
+ let
+   # taken from: https://www.iconfinder.com/icons/50835/edit_pencil_write_icon
+   # license: Free for commercial use
+@@ -9,7 +9,7 @@ let
+ in
+ mkDerivation rec {
+   pname = "write_stylus";
+-  version = "209";
++  version = "300";
+ 
+   desktopItem = makeDesktopItem {
+     name = "Write";
+@@ -23,7 +23,7 @@ mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://www.styluslabs.com/write/write${version}.tar.gz";
+-    sha256 = "1p6glp4vdpwl8hmhypayc4cvs3j9jfmjfhhrgqm2xkgl5bfbv2qd";
++    sha256 = "1kg4qqxgg7iyxl13hkbl3j27dykra56dj67hbv0392mwdcgavihq";
+   };
+ 
+   sourceRoot = ".";
+@@ -44,7 +44,9 @@ mkDerivation rec {
+       qtbase            # libQt5PrintSupport.so.5
+       qtsvg             # libQt5Svg.so.5
+       stdenv.cc.cc.lib  # libstdc++.so.6
+-      libglvnd          # ibGL.so.1
++      libglvnd          # libGL.so.1
++      libX11            # libX11.so.6
++      libXi             # libXi.so.6
+     ];
+   in ''
+     patchelf \
