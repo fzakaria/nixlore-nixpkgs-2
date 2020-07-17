@@ -1,15 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Fri, 17 Jul 2020 12:03:21 +0000
-Message-ID: <93293.c660070211@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: There isn't a clear canonical way to refer to a specific package version.
+Date: Fri, 17 Jul 2020 12:07:03 +0000
+Message-ID: <93327.c660071572@nixpkgs.nixlore.dev>
+In-Reply-To: <93327@nixpkgs.nixlore.dev>
+References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-660070211
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660071572
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ProtectSystem=strict` mounts `/` as `ro`, so reading something in `/etc` should work as before.
+Is this maybe what you are looking for: https://matthewbauer.us/blog/all-the-versions.html
