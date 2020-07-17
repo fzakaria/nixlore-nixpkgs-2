@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-smi: init at 3.5.0
-Date: Fri, 17 Jul 2020 11:46:26 +0000
-Message-ID: <93331.r450590400@nixpkgs.nixlore.dev>
-In-Reply-To: <93331@nixpkgs.nixlore.dev>
-References: <93331@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 89: electron-3.1.13: 1 advisory [6.8]
+Date: Fri, 17 Jul 2020 11:46:32 +0000
+Message-ID: <93264.c660063533@nixpkgs.nixlore.dev>
+In-Reply-To: <93264@nixpkgs.nixlore.dev>
+References: <93264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93331#pullrequestreview-450590400
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93264#issuecomment-660063533
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks. Some of the tests fail for me, probably because navi is not yet completely supported. Otherwise it seems to work great.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+both `master` and `nixos-20.03` contain electron 3.1.13 which is the latest from the 3.x series
