@@ -1,15 +1,15 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] julia: Remove version 0.7 and 1.1
-Date: Fri, 17 Jul 2020 07:10:08 +0000
-Message-ID: <93333.c659912053@nixpkgs.nixlore.dev>
-In-Reply-To: <93333@nixpkgs.nixlore.dev>
-References: <93333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.0.11 -> 8.0.12
+Date: Fri, 17 Jul 2020 07:21:31 +0000
+Message-ID: <93204.c659917753@nixpkgs.nixlore.dev>
+In-Reply-To: <93204@nixpkgs.nixlore.dev>
+References: <93204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93333#issuecomment-659912053
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93204#issuecomment-659917753
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @doronbehar
+fixed!
