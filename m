@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchgpipe: init at 0.0.5
-Date: Fri, 17 Jul 2020 00:49:22 +0000
-Message-ID: <93297.r450306496@nixpkgs.nixlore.dev>
-In-Reply-To: <93297@nixpkgs.nixlore.dev>
-References: <93297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-desktop: 3.36.3.1 -> 3.36.4
+Date: Fri, 17 Jul 2020 00:57:52 +0000
+Message-ID: <93312.r450308851@nixpkgs.nixlore.dev>
+In-Reply-To: <93312@nixpkgs.nixlore.dev>
+References: <93312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93297#pullrequestreview-450306496
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93312#pullrequestreview-450308851
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-desktop/3.36/gnome-desktop-3.36.4.news) look okay:
 
-Result of nixpkgs-review pr 93297 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.torchgpipe  - python38Packages.torchgpipe
+> ===============
+> Version 3.36.4
+> ===============
+> 
+> - tests: Don't run at build-time
+> - Translation updates
+>
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
