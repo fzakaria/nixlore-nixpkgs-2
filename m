@@ -1,30 +1,39 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pandoc-sidenote: remove broken
-Date: Sat, 18 Jul 2020 13:57:12 +0000
-Message-ID: <93421.patch.43be1e70174e@nixpkgs.nixlore.dev>
-In-Reply-To: <93421@nixpkgs.nixlore.dev>
-References: <93421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: Drop sidekiq PID file
+Date: Sat, 18 Jul 2020 14:01:09 +0000
+Message-ID: <93422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421/commits/43be1e70174e77bcae83200974286c0c2d616562
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93422
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> WARNING: PID file creation will be removed in Sidekiq 6.0, see #4045.
+Please use a proper process supervisor to start and manage your
+services
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3bf834c16daf..ab237362dab2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8782,7 +8782,6 @@ broken-packages:
-   - pandoc-placetable
-   - pandoc-plantuml-diagrams
-   - pandoc-pyplot
--  - pandoc-sidenote
-   - pandoc-unlit
-   - pandoc-utils
-   - PandocAgda
+Since NixOS uses a proper process supervisor AND does not use the PID
+file anywhere, we can just drop it to be upwards compatible and fix that
+warning.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93422
+base-commit: d7e20ee25ed8aa1f0f24a9ca77026c6ef217f6ba
