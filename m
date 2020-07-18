@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 15:17:23 +0000
-Message-ID: <93363.rc456799424@nixpkgs.nixlore.dev>
-In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: Fix reference to copy_from_host
+Date: Sat, 18 Jul 2020 15:20:54 +0000
+Message-ID: <93410.merged.1595085654@nixpkgs.nixlore.dev>
+In-Reply-To: <93410@nixpkgs.nixlore.dev>
+References: <93410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456799424
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93410
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -6,37 +6,26 @@
-> [...]
-> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-> -  '';
-> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
-
-Ah, I didn't see that commit. Fetching is definitely preferred.
+Merged into master as e6c1fae52833b93c6c972e3e12a1f28f7596951b.
