@@ -1,39 +1,42 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 12:40:10 +0000
-Message-ID: <93363.rc456786198@nixpkgs.nixlore.dev>
-In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scons: 4.0.0 -> 4.0.1
+Date: Sat, 18 Jul 2020 12:44:05 +0000
+Message-ID: <93415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456786198
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93415
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -6,37 +6,26 @@
-> [...]
-> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-> -  '';
-> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
+###### Motivation for this change
 
-I don't think that these dependencies are introduced through rocksdb. The rocksdb API does not export zstd/lz4/snappy types, so how could downstream dependencies require this by using rocksdb (unless they are using a rocksdb static library, which they probably shouldn't do)?
-
-* `ceph` uses lz4 and snappy itself, so these dependencies probably do not come from its rocksdb dependency (unless the version of rocksdb that is vendored as a submodule is compiled).
-* I didn't check the full dependency graph for `blockbook`, but the Go module that is used as a rocksdb bindings does not use e.g. snappy. I think there may just be other dependencies that use these libraries.
-* `sortmerna` currently build fine without these dependencies? The only overlapping dependency it uses is `zlib`, but SortMeRNA uses zlib itself: 
-
+`nixpkgs-review` result (failures are unrelated):
 ```
-❯ git grep zlib | grep '\.cpp'
-src/sortmerna/options.cpp:#include "zlib.h"
-src/sortmerna/readstats.cpp:#include "zlib.h
-```
+17 package updated:
+bombono d1x-rebirth-full d2x-rebirth-full dxx-rebirth dxx-rebirth dxx-rebirth endless-sky fceux-unstable gambatte godot goxel hammer-e7aa734 mariadb-galera rmlint scons (4.0.0 → 4.0.1) the-powder-toy xsettingsd
 
-IMO, you should really convince yourself that propagated dependencies are necessary as a last resort. Unnecessary propagated dependencies hide underspecification of dependencies in downstream derivations.
+2 package failed to build:
+d1x-rebirth-full d2x-rebirth-full
+
+13 package built:
+bombono d1x_rebirth endless-sky fceux gambatte godot goxel hammer mariadb-galera rmlint scons the-powder-toy xsettingsd
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93415
+base-commit: 5b14758d314b4644fb1b1235a94711d596cc5bcb
