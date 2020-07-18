@@ -1,53 +1,32 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.51.3 -> 0.51.4
-Date: Mon, 14 Dec 2026 02:58:40 +0000
-Message-ID: <602163.patch.c0a9060e283f@nixpkgs.nixlore.dev>
-In-Reply-To: <602163@nixpkgs.nixlore.dev>
-References: <602163@nixpkgs.nixlore.dev>
+Subject: nix channels do not work the first time for a new user account
+Date: Sat, 18 Jul 2020 02:01:54 +0000
+Message-ID: <94078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602163/commits/c0a9060e283f2d8f30523ee72a93a40c0cfb7f6f
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94078
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ast-grep/ast-grep/compare/0.51.3...0.51.4
-Changelog: https://github.com/ast-grep/ast-grep/blob/0.51.4/CHANGELOG.md
+**Describe the bug**
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+When a user adds a Nix channel the first time, they need to log out and back in again before being able to use it.
+This happens at least on NixOS 20.03.
+
+**Steps To Reproduce**
+
+1. create a new user on the system
+2. as that user, run ``nix-channel --add something``, ``nix channel --update``
+3. attempt to use the new channel (e.g. ``nix-shell <something>``)
+4. channel is not found
+5. log out and log back in
+6. channel is now found correctly
+
+**Expected behavior**
+
+Channel is found in step 4 without needing to log out and back in again.
+
 ---
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index d5cde68d1b15..1177def7371b 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ast-grep";
--  version = "0.51.3";
-+  version = "0.51.4";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = finalAttrs.version;
--    hash = "sha256-GAWLOX5e12YOpYGBK9Oq7xtsKU3EpejyBzoEGP+zivI=";
-+    hash = "sha256-e633y2CVjNMq7yBt9XsLiLMc+CS3Q0pKUDqE/5sW/SM=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-HklIyYa3lGwlrDgiUMUZCE95mf8h83TJofDP9QcSRL0=";
-+  cargoHash = "sha256-O97jE3GbRtG6tLRp1TAn+mc3KFfGsYu1C5l93iUPrOI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/94078
