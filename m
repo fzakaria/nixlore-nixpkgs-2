@@ -1,25 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenZone cursor themes
-Date: Sat, 18 Jul 2020 10:27:35 +0000
-Message-ID: <93403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
+Date: Sat, 18 Jul 2020 10:30:18 +0000
+Message-ID: <93293.c660462742@nixpkgs.nixlore.dev>
+In-Reply-To: <93293@nixpkgs.nixlore.dev>
+References: <93293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93403
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-660462742
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-https://www.gnome-look.org/p/999999/
-
-**Metadata**
-
-* homepage URL: https://github.com/ducakar/openzone-cursors
-* source URL: https://github.com/ducakar/openzone-cursors
-* license: MIT
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93403
+Cosmetics fixed. I will create an upstream PR for the hardening options.
