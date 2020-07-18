@@ -1,27 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 14:02:17 +0000
-Message-ID: <93363.rc456792995@nixpkgs.nixlore.dev>
-In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gama: init at 2.09
+Date: Sat, 18 Jul 2020 14:05:59 +0000
+Message-ID: <93406.c660487964@nixpkgs.nixlore.dev>
+In-Reply-To: <93406@nixpkgs.nixlore.dev>
+References: <93406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456792995
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93406#issuecomment-660487964
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -6,37 +6,26 @@
-> [...]
-> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-> -  '';
-> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
-
-OK, I updated this PR to not change `buildInputs` to `propagatedBuildInputs` in b443d7ecf44cd753b8ceaab4fa891cfd09325c5c
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on linux x86_64
+- [x] executables tested on linux x86_64
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.homepage` is set and fits
+- [ ] `meta.platforms` is set
+- [ ] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] phases are respected
