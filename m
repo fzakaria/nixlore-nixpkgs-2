@@ -1,10 +1,12 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
-Date: Sat, 18 Jul 2020 17:00:42 +0000
-Message-ID: <93431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
+Date: Sat, 18 Jul 2020 17:00:43 +0000
+Message-ID: <93431.patch.f54612264edd@nixpkgs.nixlore.dev>
+In-Reply-To: <93431@nixpkgs.nixlore.dev>
+References: <93431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431/commits/f54612264edd7d743488e6469b5f774dbc07e7b7
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,28 +27,57 @@ Two issues prevented connecting `pulse` with `jackd`:
 `pulse` now also autoloads `module-jack-sink` and `module-jack-source`
 if `services.jack.jackd.enable` is set.
 
-cc @asheshambasta @dustinlacewell @cole-h @gnidorah
-
-TODOs:
-- [ ] Possibly add changelog entry
-- [ ] Update [wiki](https://nixos.wiki/wiki/JACK) page
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The default `pulse` package is now set to `pulseaudioFull` automatically
+if `services.jack.jackd.enable` is set.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93431
-base-commit: 9b3bc6b46e921fd5eefcdef544dfa37a04a858a8
+ nixos/modules/config/pulseaudio.nix   | 8 +++++++-
+ nixos/modules/services/audio/jack.nix | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index 408d0a9c33f2..044fa48853db 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -36,6 +36,8 @@ let
+         ${addModuleIf cfg.zeroconf.discovery.enable "module-zeroconf-discover"}
+         ${addModuleIf cfg.tcp.enable (concatStringsSep " "
+            ([ "module-native-protocol-tcp" ] ++ allAnon ++ ipAnon))}
++        ${addModuleIf config.services.jack.jackd.enable "module-jack-sink"}
++        ${addModuleIf config.services.jack.jackd.enable "module-jack-source"}
+         ${cfg.extraConfig}
+       '';
+     };
+@@ -144,7 +146,9 @@ in {
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.pulseaudio;
++        default = if config.services.jack.jackd.enable
++                  then pkgs.pulseaudioFull
++                  else pkgs.pulseaudio;
+         defaultText = "pkgs.pulseaudio";
+         example = literalExample "pkgs.pulseaudioFull";
+         description = ''
+@@ -284,6 +288,8 @@ in {
+             RestartSec = "500ms";
+             PassEnvironment = "DISPLAY";
+           };
++        } // optionalAttrs config.services.jack.jackd.enable {
++          environment.JACK_PROMISCUOUS_SERVER = "jackaudio";
+         };
+         sockets.pulseaudio = {
+           wantedBy = [ "sockets.target" ];
+diff --git a/nixos/modules/services/audio/jack.nix b/nixos/modules/services/audio/jack.nix
+index ceff366d0bbb..bee97dbfc6b3 100644
+--- a/nixos/modules/services/audio/jack.nix
++++ b/nixos/modules/services/audio/jack.nix
+@@ -246,6 +246,9 @@ in {
+         description = "JACK Audio Connection Kit";
+         serviceConfig = {
+           User = "jackaudio";
++          SupplementaryGroups = lib.optional
++            (config.hardware.pulseaudio.enable
++            && !config.hardware.pulseaudio.systemWide) "users";
+           ExecStart = "${cfg.jackd.package}/bin/jackd ${lib.escapeShellArgs cfg.jackd.extraOptions}";
+           LimitRTPRIO = 99;
+           LimitMEMLOCK = "infinity";
