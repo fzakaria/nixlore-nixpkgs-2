@@ -1,27 +1,20 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 12:50:35 +0000
-Message-ID: <93363.rc456787047@nixpkgs.nixlore.dev>
-In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Sat, 18 Jul 2020 12:53:09 +0000
+Message-ID: <93365.r451054687@nixpkgs.nixlore.dev>
+In-Reply-To: <93365@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456787047
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#pullrequestreview-451054687
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -6,37 +6,26 @@
-> [...]
-> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-> -  '';
-> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
+Thanks for doing this!
 
-Oh, I guess that `sortmerna` only failed after the version bump? Let me check that!
+Apart from the comments below, a few more notes:
+
+* Your second commit doesn't match our contribution guidelines. You may want to rename it to e.g. `maintainers: add fzakaria`
+* When pressing `<C-p>` in Vim, I get the error that `fzf` is not found when testing this in a pure shell-env. It would make sense IMHO to add those external dependencies as a wrapper to the package.
