@@ -1,42 +1,31 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tut: 0.0.10 -> 0.0.13
-Date: Sat, 18 Jul 2020 00:17:46 +0000
-Message-ID: <93376.patch.995d0576905a@nixpkgs.nixlore.dev>
-In-Reply-To: <93376@nixpkgs.nixlore.dev>
-References: <93376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.backoff: init at 1.10.0
+Date: Sat, 18 Jul 2020 00:27:34 +0000
+Message-ID: <93377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93376/commits/995d0576905a5a39c58e1127e091b24efe37db86
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93377
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new release with some minor improvements:
-https://github.com/RasmusLindroth/tut/releases/tag/0.0.13
----
- pkgs/applications/misc/tut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/tut/default.nix b/pkgs/applications/misc/tut/default.nix
-index 4ff3a06e0b44..dbe5b971edd5 100644
---- a/pkgs/applications/misc/tut/default.nix
-+++ b/pkgs/applications/misc/tut/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "tut";
--  version = "0.0.10";
-+  version = "0.0.13";
- 
-   goPackagePath = "github.com/RasmusLindroth/tut";
-   goDeps = ./deps.nix;
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "RasmusLindroth";
-     repo = pname;
-     rev = version;
--    sha256 = "09l6dmzrvcpix3wg4djs6zk3ql6b6lfhd8z9aglbi6fix4pm8565";
-+    sha256 = "085qiv9q2hzv1v6qmbddra23acsmmkbwmjqc3cp81gfgl893z7sm";
-   };
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested a program that uses this library
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+    0 → 110532768
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93377
+base-commit: 017c7a4940a3c62002d725ae848b16793922eac9
