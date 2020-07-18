@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credstash: fix nativeBuildInputs
-Date: Fri, 17 Jul 2020 23:14:24 +0000
-Message-ID: <92561.c660376137@nixpkgs.nixlore.dev>
-In-Reply-To: <92561@nixpkgs.nixlore.dev>
-References: <92561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update.nix: Allow passing overlays
+Date: Sat, 18 Jul 2020 04:50:38 +0000
+Message-ID: <92628.c660425096@nixpkgs.nixlore.dev>
+In-Reply-To: <92628@nixpkgs.nixlore.dev>
+References: <92628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561#issuecomment-660376137
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92628#issuecomment-660425096
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, your portrait reminds me of a character portrait in Eve @DianaOlympos
+The change is backwards compatible and the option is internal (undocumented) so we can still change it in the future if we find a better design.
