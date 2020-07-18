@@ -1,38 +1,27 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: Drop sidekiq PID file
-Date: Sat, 18 Jul 2020 14:01:10 +0000
-Message-ID: <93422.patch.026b4eb3ae4f@nixpkgs.nixlore.dev>
-In-Reply-To: <93422@nixpkgs.nixlore.dev>
-References: <93422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
+Date: Sat, 18 Jul 2020 14:02:17 +0000
+Message-ID: <93363.rc456792995@nixpkgs.nixlore.dev>
+In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
+References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93422/commits/026b4eb3ae4f23a45a411d4238e796ab3a3eb036
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456792995
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WARNING: PID file creation will be removed in Sidekiq 6.0, see #4045.
-Please use a proper process supervisor to start and manage your
-services
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -6,37 +6,26 @@
+> [...]
+> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
+> -    })
+> -  ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
+> -  '';
+> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
 
-Since NixOS uses a proper process supervisor AND does not use the PID
-file anywhere, we can just drop it to be upwards compatible and fix that
-warning.
----
- nixos/modules/services/misc/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 1ada131bd7ba..994c41e8872b 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -704,7 +704,7 @@ in {
-         TimeoutSec = "infinity";
-         Restart = "on-failure";
-         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
--        ExecStart="${cfg.packages.gitlab.rubyEnv}/bin/sidekiq -C \"${cfg.packages.gitlab}/share/gitlab/config/sidekiq_queues.yml\" -e production -P ${cfg.statePath}/tmp/sidekiq.pid";
-+        ExecStart="${cfg.packages.gitlab.rubyEnv}/bin/sidekiq -C \"${cfg.packages.gitlab}/share/gitlab/config/sidekiq_queues.yml\" -e production";
-       };
-     };
- 
+OK, I updated this PR to not change `buildInputs` to `propagatedBuildInputs` in b443d7ecf44cd753b8ceaab4fa891cfd09325c5c
