@@ -1,17 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Sat, 18 Jul 2020 13:06:23 +0000
-Message-ID: <93293.c660480543@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: NoiseTorch
+Date: Sat, 18 Jul 2020 13:06:50 +0000
+Message-ID: <93417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-660480543
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93417
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some services take the opportunity to read secret files before dropping privileges.
+**Project description**
+NoiseTorch is an easy to use open source application for Linux with PulseAudio. It creates a virtual microphone that suppresses noise, in any application.
 
-From my experience this was a common pattern in software developed back in the 90s-2000s which start as `root` and then drop privileges, so a very relevant comment :+1:
+**Metadata**
+
+* homepage URL: https://github.com/lawl/NoiseTorch
+* source URL: https://github.com/lawl/NoiseTorch
+* license: gpl3
+* platforms: linux
+* language: go
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93417
