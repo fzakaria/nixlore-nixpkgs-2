@@ -1,44 +1,31 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_4: 3.4.9 -> 3.4.10
-Date: Sat, 18 Jul 2020 07:17:38 +0000
-Message-ID: <93391.patch.5c3721a905cd@nixpkgs.nixlore.dev>
-In-Reply-To: <93391@nixpkgs.nixlore.dev>
-References: <93391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedora-coreos-config-transpiler: use upstream vendor
+Date: Sat, 18 Jul 2020 07:25:04 +0000
+Message-ID: <93392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93391/commits/5c3721a905cda5780044edcc84b9ad12f9804e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93392
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/etcd-io/etcd/blob/master/CHANGELOG-3.4.md#v3410-2020-07-16
----
- pkgs/servers/etcd/3.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/etcd/3.4.nix b/pkgs/servers/etcd/3.4.nix
-index 699ec033d3f3..18a380746b5d 100644
---- a/pkgs/servers/etcd/3.4.nix
-+++ b/pkgs/servers/etcd/3.4.nix
-@@ -2,9 +2,9 @@
- 
- buildGoModule rec {
-   pname = "etcd";
--  version = "3.4.9";
-+  version = "3.4.10";
- 
--  #vendorSha256 = null; revert to `null` for > 3.4.9
-+  #vendorSha256 = null; revert to `null` for > 3.4.10
- 
-   vendorSha256 = "1fhrycl8m8ddb7mwasbyfiwrl4d9lfdk7zd3mxb7ahkipdp2c94z";
-   deleteVendor = true;
-@@ -13,7 +13,7 @@ buildGoModule rec {
-     owner = "etcd-io";
-     repo = "etcd";
-     rev = "v${version}";
--    sha256 = "16l4wmnm7mkhpb2vzf6xnhhyx6lj8xx3z6x1bfs05idajnrw824p";
-+    sha256 = "07kzgh2rm7kzprlpnay6fq8lziiyhiqyikf1qjx8gjjsdsjy180f";
-   };
- 
-   buildPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93392
+base-commit: f13887927328c2602a2498369f58a47d411096b8
