@@ -1,17 +1,38 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Sat, 18 Jul 2020 00:31:54 +0000
-Message-ID: <93327.c660392924@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direwolf 1.4 -> 1.5
+Date: Sat, 18 Jul 2020 00:51:29 +0000
+Message-ID: <93379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660392924
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93379
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to install Lua 5.0.x globally (assume I don't care about ANYTHING else)
+###### Motivation for this change
 
-I'm afraid I don't remember the prior art on this from when I used other distros: How is this done with `apt-get` and other common tools for installing programs globally?
+* Upgrade package
+* Move to radio category
+* Add build support for gpsd, hamlib PTT, CM108/CM119 PTT
+* Fix paths for symbols-new.txt and tocalls.txt
+* Fix .desktop file
+* Add self as maintainer since original maintainer was removed
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93379
+base-commit: b7be00ad5ed0cdbba73fa7fd7fadcb842831f137
