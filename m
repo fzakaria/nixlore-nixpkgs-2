@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 15:57:04 +0000
-Message-ID: <93363.merged.1595087824@nixpkgs.nixlore.dev>
-In-Reply-To: <93363@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pdfarranger update
+Date: Sat, 18 Jul 2020 16:04:20 +0000
+Message-ID: <93294.merged.1595088260@nixpkgs.nixlore.dev>
+In-Reply-To: <93294@nixpkgs.nixlore.dev>
+References: <93294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93294
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 704bd03243263720e74c339591d44b3e17dbc0d7.
+Merged into master as 5f4a279f410cb979fc2f919be1d93624ffdc4dd1.
