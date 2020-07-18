@@ -1,17 +1,36 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-runtime: make ROCR_EXT_DIR handling more local
-Date: Sat, 18 Jul 2020 05:58:57 +0000
-Message-ID: <93388.c660433008@nixpkgs.nixlore.dev>
-In-Reply-To: <93388@nixpkgs.nixlore.dev>
-References: <93388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Sat, 18 Jul 2020 06:05:52 +0000
+Message-ID: <93365.rc456754938@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.rc456686539@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.rc456686539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93388#issuecomment-660433008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r456754938
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, the diff of the diff looks ugly. Quick link to the new diff:
+> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  spacevimdir = writeTextDir "/init.toml" config;
+> +
+> +  spacevim = mkDerivation {
+> +    name = "spacevim";
+> +    src = fetchFromGitHub {
+> +      owner = "SpaceVim";
+> +      repo = "SpaceVim";
+> +      rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
 
-https://github.com/NixOS/nixpkgs/blob/6d00504061923e666218335de0b0a9440aa6a03b/pkgs/development/libraries/rocm-runtime/rocr-ext-dir.diff
+`name` should indeed not be used anymore. When using a commit (rather than a release tag), there are still diverging conventions, but they all seem to share that the version should contain the commit date in the form `YYYY-MM-DD` and that `unstable` should be used somewhere. My preferred flavor:
+
+```
+pname = "spacevim";
+version = "unstable-YYYY-MM-DD"
+```
+
+(where you fill `YYYY-MM-DD`).
+
+I also agree with @skykanin  that, unless the latest release is very old, using a tagged version is highly preferred.
