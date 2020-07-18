@@ -1,85 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "Group packages by language/builder via dummy maintainer"
-Date: Sat, 18 Jul 2020 07:48:21 +0000
-Message-ID: <93394.patch.0f19b9ba7291@nixpkgs.nixlore.dev>
-In-Reply-To: <93394@nixpkgs.nixlore.dev>
-References: <93394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ZFS: Request credentials only for selected pools
+Date: Sat, 18 Jul 2020 08:00:41 +0000
+Message-ID: <93395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93394/commits/0f19b9ba72912d92faba2e2e18ba04158840b6ee
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93395
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                  | 8 --------
- pkgs/build-support/rust/default.nix              | 6 +-----
- pkgs/development/go-modules/generic/default.nix  | 2 +-
- pkgs/development/go-packages/generic/default.nix | 6 +-----
- 4 files changed, 3 insertions(+), 19 deletions(-)
+This change introduces more fine-grained requestEncryptionCredentials.
+While previously when requestEncryptionCredentials = true, the
+credentials for all imported pools and all datasets in these imported
+pools were requested, it is now possible to select exactly the pools and
+datasets for which credentials should be requested.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bd7a513bd2d6..8e77ec4ff314 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5832,14 +5832,6 @@
-     githubId = 16385648;
-     name = "Niko Pavlinek";
-   };
--  nixpkgs-go = {
--    email = "go@nixpkgs";
--    name = "Nixpkgs Go Packages";
--  };
--  nixpkgs-rust = {
--    email = "rust@nixpkgs";
--    name = "Nixpkgs Rust Packages";
--  };
-   nixy = {
-     email = "nixy@nixy.moe";
-     github = "nixy";
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 08f1febea3e4..9e9f2cb4e3bc 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -241,9 +241,5 @@ stdenv.mkDerivation (args // {
-   meta = {
-     # default to Rust's platforms
-     platforms = rustc.meta.platforms;
--  } // meta // {
--      # add an extra maintainer to every package
--      maintainers = (meta.maintainers or []) ++
--                    [ stdenv.lib.maintainers.nixpkgs-rust ];
--  };
-+  } // meta;
- })
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index a1759699c548..a478871bd9ad 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -236,7 +236,7 @@ let
-     } // meta // {
-       # add an extra maintainer to every package
-       maintainers = (meta.maintainers or []) ++
--                    [ lib.maintainers.kalbasit lib.maintainers.nixpkgs-go ];
-+                    [ lib.maintainers.kalbasit ];
-     };
-   });
- in if disabled then
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index cd94ce580f7e..54d1c743bee0 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -239,11 +239,7 @@ let
-       # Add default meta information
-       homepage = "https://${goPackagePath}";
-       platforms = go.meta.platforms or lib.platforms.all;
--    } // meta // {
--      # add an extra maintainer to every package
--      maintainers = (meta.maintainers or []) ++
--                    [ lib.maintainers.nixpkgs-go ];
--    };
-+    } // meta;
-   });
- in if disabled then
-   throw "${package.name} not supported for go ${go.meta.branch}"
+It is still possible to set requestEncryptionCredentials = true, which
+continues to act as a wildcard for all pools and datasets, so the change
+is backwards compatible.
+
+###### Motivation for this change
+
+Fixes #93389
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93395
+base-commit: 622150e8734ba1c4528c40fd965c9e9a97f9d57a
