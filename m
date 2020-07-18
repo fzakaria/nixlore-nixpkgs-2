@@ -1,61 +1,39 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: strip-nondeterminism: broken on Darwin
-Date: Sat, 18 Jul 2020 12:28:08 +0000
-Message-ID: <93414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
+Date: Sat, 18 Jul 2020 12:40:10 +0000
+Message-ID: <93363.rc456786198@nixpkgs.nixlore.dev>
+In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
+References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93414
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456786198
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`strip-nondeterminism` doesn't run on Darwin, due to some Perl / shebang errors.
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -6,37 +6,26 @@
+> [...]
+> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
+> -    })
+> -  ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
+> -  '';
+> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. On Darwin, run the only produced binary `strip-nondeterminism`, ie. `nix-shell -p strip-nondeterminism --run strip-nondeterminism`
-2. The following output is produced:
-```
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 22: use: command not found
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 23: use: command not found
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 25: use: command not found
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 26: use: command not found
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 27: syntax error near unexpected token `qw'
-/nix/store/c56np5jxpkj9g25s65vmpjx6snakvx4y-perl5.30.1-strip-nondeterminism-1.0.0/bin/strip-nondeterminism: line 27: `Getopt::Long::Configure(qw(no_ignore_case permute bundling));'
-```
+I don't think that these dependencies are introduced through rocksdb. The rocksdb API does not export zstd/lz4/snappy types, so how could downstream dependencies require this by using rocksdb (unless they are using a rocksdb static library, which they probably shouldn't do)?
 
-**Expected behavior**
-The executable should output its help text when run without arguments:
-```
-Usage: strip-nondeterminism [-v|--verbose] [-t|--type FILETYPE] [-T|--timestamp SECONDS] [--clamp-timestamp] FILENAME
-```
+* `ceph` uses lz4 and snappy itself, so these dependencies probably do not come from its rocksdb dependency (unless the version of rocksdb that is vendored as a submodule is compiled).
+* I didn't check the full dependency graph for `blockbook`, but the Go module that is used as a rocksdb bindings does not use e.g. snappy. I think there may just be other dependencies that use these libraries.
+* `sortmerna` currently build fine without these dependencies? The only overlapping dependency it uses is `zlib`, but SortMeRNA uses zlib itself: 
 
-**Additional context**
-I managed to get it running using a wrapper script that runs `${strip-nondeterminism.fullperl}/bin/perl ${strip-nondeterminism}/bin/strip-nondeterminism`.
-
-**Notify maintainers**
-@pSub 
-
-**Metadata**
 ```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.5.0, macOS 10.15.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixpkgs-19.09pre195026.0ee9ceff38f, unstable-20.09pre218717.05f0934825c"`
- - channels(fzanini): `"darwin, home-manager-20.03, nixpkgs-20.03pre215070.a84b797b28e"`
- - nixpkgs: `/Users/fzanini/.nix-defexpr/channels/nixpkgs`
+❯ git grep zlib | grep '\.cpp'
+src/sortmerna/options.cpp:#include "zlib.h"
+src/sortmerna/readstats.cpp:#include "zlib.h
 ```
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - strip-nondeterminism
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93414
+IMO, you should really convince yourself that propagated dependencies are necessary as a last resort. Unnecessary propagated dependencies hide underspecification of dependencies in downstream derivations.
