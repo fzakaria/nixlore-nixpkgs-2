@@ -1,72 +1,34 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
-Date: Sat, 18 Jul 2020 14:35:32 +0000
-Message-ID: <93363.rc456795852@nixpkgs.nixlore.dev>
-In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
-References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: Support incoming mail
+Date: Sat, 18 Jul 2020 14:36:23 +0000
+Message-ID: <93424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456795852
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93424
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -6,37 +6,26 @@
-> [...]
-> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
-> -  '';
-> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
+When incoming mails are enabled, an extra service is needed.
+Closes #36125.
 
-This is not yet resolved. The build creates incorrect CMake files. You need to apply this diff:
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/development/libraries/rocksdb/cmake-private-third-party.diff b/pkgs/development/libraries/rocksdb/cmake-private-third-party.diff
-new file mode 100644
-index 00000000000..9572a40026e
---- /dev/null
-+++ b/pkgs/development/libraries/rocksdb/cmake-private-third-party.diff
-@@ -0,0 +1,19 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 302575cb7..6276972ef 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -839,12 +839,12 @@ else()
-+ endif()
-+ 
-+ add_library(${ROCKSDB_STATIC_LIB} STATIC ${SOURCES})
-+-target_link_libraries(${ROCKSDB_STATIC_LIB}
-++target_link_libraries(${ROCKSDB_STATIC_LIB} PRIVATE
-+   ${THIRDPARTY_LIBS} ${SYSTEM_LIBS})
-+ 
-+ if(ROCKSDB_BUILD_SHARED)
-+   add_library(${ROCKSDB_SHARED_LIB} SHARED ${SOURCES})
-+-  target_link_libraries(${ROCKSDB_SHARED_LIB}
-++  target_link_libraries(${ROCKSDB_SHARED_LIB} PRIVATE
-+     ${THIRDPARTY_LIBS} ${SYSTEM_LIBS})
-+ 
-+   if(WIN32)
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index fcf2190672d..17dad514d4c 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1f2wqb6px812ijcivq3rsknqgkv01wblc6sd8wavhrw8qljgr3s1";
-   };
- 
-+  # Without this change private dependencies are exported.
-+  # Can be removed after the next release.
-+  patches = [
-+    ./cmake-private-third-party.diff
-+  ];
-+
-   nativeBuildInputs = [ cmake ninja ];
-   propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
- 
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93424
+base-commit: 57dbe336375bd09e4037a85d4bf28d5f03d1d894
