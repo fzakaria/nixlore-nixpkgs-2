@@ -1,21 +1,19 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
-Date: Sat, 18 Jul 2020 16:35:06 +0000
-Message-ID: <93226.c660507831@nixpkgs.nixlore.dev>
-In-Reply-To: <93226@nixpkgs.nixlore.dev>
-References: <93226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer: 2.7.0 -> 2.8.0
+Date: Sat, 18 Jul 2020 16:39:17 +0000
+Message-ID: <93275.r451068236@nixpkgs.nixlore.dev>
+In-Reply-To: <93275@nixpkgs.nixlore.dev>
+References: <93275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#issuecomment-660507831
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93275#pullrequestreview-451068236
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can test with nix-build -A gerbera from the root of the repo.
+Approved.
 
-Yes, thanks, i know (i did already).
-I meant testing on the other started work for the mediatomb/gerbera service (which should be in another thread).
-I think i'll drop by irc and ask there.
+Works for me (I have the same diff I was about to PR, that I'm currently running on my workstation)
 
-Cheers,
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
