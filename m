@@ -1,44 +1,29 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: Support extra config for shell
-Date: Sat, 18 Jul 2020 14:47:08 +0000
-Message-ID: <93425.patch.f459122ea3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <93425@nixpkgs.nixlore.dev>
-References: <93425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
+Date: Sat, 18 Jul 2020 14:54:44 +0000
+Message-ID: <93363.rc456797450@nixpkgs.nixlore.dev>
+In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
+References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93425/commits/f459122ea3c9fda1ea7bb97974571df5134d6769
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456797450
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitlab.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -6,37 +6,26 @@
+> [...]
+> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
+> -    })
+> -  ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
+> -  '';
+> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 1ada131bd7ba..9b843e81dc57 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -54,7 +54,7 @@ let
-     '') gitlabConfig.production.repositories.storages))}
-   '';
- 
--  gitlabShellConfig = {
-+  gitlabShellConfig = flip recursiveUpdate cfg.extraShellConfig {
-     user = cfg.user;
-     gitlab_url = "http+unix://${pathUrlQuote gitlabSocket}";
-     http_settings.self_signed_cert = false;
-@@ -511,6 +511,12 @@ in {
-         '';
-       };
- 
-+      extraShellConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        description = "Extra configuration to merge into shell-config.yml";
-+      };
-+
-       extraConfig = mkOption {
-         type = types.attrs;
-         default = {};
+I assume your changes are on par with  this change, right? https://github.com/facebook/rocksdb/commit/07204837ce8d66e1e6e4893178f3fd040f9c1044
+
+In that case, I'll fetch the patch from GitHub instead.
