@@ -1,29 +1,194 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] vivado: init at 2017.2
-Date: Sat, 18 Jul 2020 18:58:02 +0000
-Message-ID: <93436@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] vivado: init at 2017.2
+Date: Sat, 18 Jul 2020 18:58:03 +0000
+Message-ID: <93436.patch.71ca02a7ec75@nixpkgs.nixlore.dev>
+In-Reply-To: <93436@nixpkgs.nixlore.dev>
+References: <93436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93436/commits/71ca02a7ec75f90e7c57d673cb92ca3546658476
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Vivado 2017.2. Note that most of the work is not my own. I received permission to create this PR by @lukaslaobeyer [here](https://github.com/lukaslaobeyer/nix-fpgapkgs/issues/1). Since Vivado is not open source, you must prefetch the file (see derivation message) in order to build it. Finally, 2017 is not the newest version, but I was unable to make much headway on 2019.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93436
-base-commit: e8d94a5d9ee613d2550109990e26c8f7d3499de1
+ .../science/electronics/vivado/builder.sh     | 70 +++++++++++++++++
+ .../science/electronics/vivado/default.nix    | 77 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 149 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/vivado/builder.sh
+ create mode 100644 pkgs/applications/science/electronics/vivado/default.nix
+
+diff --git a/pkgs/applications/science/electronics/vivado/builder.sh b/pkgs/applications/science/electronics/vivado/builder.sh
+new file mode 100644
+index 000000000000..bea419200026
+--- /dev/null
++++ b/pkgs/applications/science/electronics/vivado/builder.sh
+@@ -0,0 +1,70 @@
++source $stdenv/setup
++
++echo "unpacking $src..."
++mkdir extracted
++tar xzf $src -C extracted --strip-components=1
++
++echo "running installer..."
++
++cat <<EOF > install_config.txt
++Edition=Vivado HL WebPACK
++Destination=$out/opt
++Modules=Software Development Kit (SDK):1,DocNav:0,Kintex UltraScale:0,Zynq-7000:1,System Generator for DSP:0,Artix-7:1,Kintex-7:0
++InstallOptions=Acquire or Manage a License Key:0,Enable WebTalk for SDK to send usage statistics to Xilinx:0
++CreateProgramGroupShortcuts=0
++ProgramGroupFolder=Xilinx Design Tools
++CreateShortcutsForAllUsers=0
++CreateDesktopShortcuts=0
++CreateFileAssociation=0
++EOF
++
++patchShebangs extracted
++
++patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++         extracted/tps/lnx64/jre/bin/java
++
++mkdir -p $out/opt
++
++sed -i -- 's|/bin/rm|rm|g' extracted/xsetup
++
++# The installer will be killed as soon as it says that post install tasks have failed.
++# This is required because it tries to run the unpatched scripts to check if the installation
++# has succeeded. However, these scripts will fail because they have not been patched yet,
++# and the installer will proceed to delete the installation if not killed.
++(extracted/xsetup --agree 3rdPartyEULA,WebTalkTerms,XilinxEULA --batch Install --config install_config.txt || true) | while read line
++do
++    [[ "${line}" == *"Execution of Pre/Post Installation Tasks Failed"* ]] && echo "killing installer!" && ((pkill -9 -f "extracted/tps/lnx64/jre/bin/java") || true)
++    echo ${line}
++done
++rm -rf extracted
++# Patch installed files
++patchShebangs $out/opt/Vivado/2017.2/bin
++patchShebangs $out/opt/SDK/2017.2/bin
++echo "Shebangs patched"
++# Hack around lack of libtinfo in NixOS
++ln -s $ncurses/lib/libncursesw.so.6 $out/opt/Vivado/2017.2/lib/lnx64.o/libtinfo.so.5
++ln -s $ncurses/lib/libncursesw.so.6 $out/opt/SDK/2017.2/lib/lnx64.o/libtinfo.so.5
++# Patch ELFs
++for f in $out/opt/Vivado/2017.2/bin/unwrapped/lnx64.o/*
++do
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $f || true
++done
++for f in $out/opt/SDK/2017.2/bin/unwrapped/lnx64.o/*
++do
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $f || true
++done
++patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/SDK/2017.2/eclipse/lnx64.o/eclipse
++patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/SDK/2017.2/tps/lnx64/jre/bin/java
++echo "ELFs patched"
++wrapProgram $out/opt/Vivado/2017.2/bin/vivado --prefix LD_LIBRARY_PATH : "$libPath"
++wrapProgram $out/opt/SDK/2017.2/bin/xsdk --prefix LD_LIBRARY_PATH : "$libPath"
++wrapProgram $out/opt/SDK/2017.2/eclipse/lnx64.o/eclipse --prefix LD_LIBRARY_PATH : "$libPath"
++wrapProgram $out/opt/SDK/2017.2/tps/lnx64/jre/bin/java --prefix LD_LIBRARY_PATH : "$libPath"
++# wrapProgram on its own will not work because of the way the Vivado script runs ./launch
++# Therefore, we need Even More Patches...
++sed -i -- 's|`basename "\$0"`|vivado|g' $out/opt/Vivado/2017.2/bin/.vivado-wrapped
++sed -i -- 's|`basename "\$0"`|xsdk|g' $out/opt/SDK/2017.2/bin/.xsdk-wrapped
++# Add vivado and xsdk to bin folder
++mkdir $out/bin
++ln -s $out/opt/Vivado/2017.2/bin/vivado $out/bin/vivado
++ln -s $out/opt/SDK/2017.2/bin/xsdk $out/bin/xsdk
+diff --git a/pkgs/applications/science/electronics/vivado/default.nix b/pkgs/applications/science/electronics/vivado/default.nix
+new file mode 100644
+index 000000000000..8de98da98745
+--- /dev/null
++++ b/pkgs/applications/science/electronics/vivado/default.nix
+@@ -0,0 +1,77 @@
++{ stdenv
++, coreutils
++, fetchurl
++, patchelf
++, procps
++, makeWrapper
++, requireFile
++, ncurses5
++, zlib
++, libuuid
++, libSM
++, libICE
++, libX11
++, libXrender
++, libxcb
++, libXext
++, libXtst
++, libXi
++, glib
++, freetype
++, gtk2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vivado";
++  version = "2017.2";
++
++  buildInputs = [
++    patchelf
++    procps
++    ncurses5
++    makeWrapper
++    coreutils
++  ];
++
++  builder = ./builder.sh;
++  inherit ncurses5;
++
++  # requireFile prevents rehashing each time, which saves time during
++  # rebuilds.
++  src = requireFile rec {
++    name = "Xilinx_Vivado_SDK_2017.2_0616_1.tar.gz";
++    message = ''
++      This nix expression requires that ${name} is already part of the store.
++      Login to Xilinx, download from
++      https://www.xilinx.com/support/download.html,
++      rename the file to ${name}, and add it to the nix store with
++      "nix-prefetch-url file:///path/to/${name}".
++    '';
++    sha256 = "06pb4wjz76wlwhhzky9vkyi4aq6775k63c2kw3j9prqdipxqzf9j";
++  };
++
++  libPath = stdenv.lib.makeLibraryPath [
++    stdenv.cc.cc
++    ncurses5
++    zlib
++    libuuid
++    libSM
++    libICE
++    libX11
++    libXrender
++    libxcb
++    libXext
++    libXtst
++    libXi
++    glib
++    freetype
++    gtk2
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Xilinx Vivado";
++    homepage = "https://www.xilinx.com/products/design-tools/vivado.html";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ matthuszagh ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd2356a81471..e053a8a89240 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12636,6 +12636,8 @@ with pkgs;
+ 
+   viu = callPackage ../tools/graphics/viu { };
+ 
++  vivado = callPackage ../applications/science/electronics/vivado { };
++
+   vix = callPackage ../tools/misc/vix { };
+ 
+   vkBasalt = callPackage ../tools/graphics/vkBasalt {
