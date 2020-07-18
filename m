@@ -1,17 +1,36 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.44.1 -> 1.45.0
-Date: Sat, 18 Jul 2020 03:18:47 +0000
-Message-ID: <93364.c660415759@nixpkgs.nixlore.dev>
-In-Reply-To: <93364@nixpkgs.nixlore.dev>
-References: <93364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FilePid: import Debian patch
+Date: Sat, 18 Jul 2020 03:58:08 +0000
+Message-ID: <93385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93364#issuecomment-660415759
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93385
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fd`, `gitAndTools.delta`, `miniserve` and `ripgrep` build successfully on darwin.
+###### Motivation for this change
 
-For future updates would it be possible to split them by adding the new version first and change the default in another PR so we can test packages without having to build `rust` from source?
+See:
+
+- https://rt.cpan.org/Public/Bug/Display.html?id=18960
+- https://sources.debian.org/patches/libfile-pid-perl/1.01-2/missing-pidfile.patch/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93385
+base-commit: 0ae51edb29dc6aa5f86c1e3686047032818af089
