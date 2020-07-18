@@ -1,15 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: add 8.8.4 (copied from 8.8.3)
-Date: Sat, 18 Jul 2020 09:57:58 +0000
-Message-ID: <93348.merged.1595066278@nixpkgs.nixlore.dev>
-In-Reply-To: <93348@nixpkgs.nixlore.dev>
-References: <93348@nixpkgs.nixlore.dev>
+Subject: Packaging request: expo
+Date: Sat, 18 Jul 2020 10:02:07 +0000
+Message-ID: <93399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93348
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93399
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 576dc7b408b017b5e43e0ca1d8447c5fbe13b363.
+**Project description**
+Expo is a framework and a platform for universal React applications. It is a set of tools and services built around React Native and native platforms that help you develop, build, deploy, and quickly iterate on iOS, Android, and web apps from the same JavaScript/TypeScript codebase.
+
+**Metadata**
+
+* homepage URL: expo.io
+* source URL: https://github.com/expo/expo/
+* license: MIT 
+* platforms: Unix
+
+@nicknovitski Since you have worked on expo, I was wondering if you have expo running with nix. If so could you share your code?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93399
