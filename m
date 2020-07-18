@@ -1,39 +1,113 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 28.10.0 -> 28.12.0
-Date: Sat, 18 Jul 2020 11:01:43 +0000
-Message-ID: <93407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 28.10.0 -> 28.12.0
+Date: Sat, 18 Jul 2020 11:01:44 +0000
+Message-ID: <93407.patch.a5ffb7cf8a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <93407@nixpkgs.nixlore.dev>
+References: <93407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93407/commits/a5ffb7cf8a0af97bd4302d1ab27fd8cf3a16f6f3
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://www.palemoon.org/releasenotes.shtml
-
-"This is a development, bugfix and security update."
-(CVE-2020-12422, CVE-2020-12418)
-
-Includes other incremental improvements to the expression.
-
-Cherry-pick for 20.03: #95654 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93407
-base-commit: a4e77ce9cff170dbb2e49be7c9442a76bf49950e
+ .../networking/browsers/palemoon/default.nix  | 57 +++++++++----------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 911030dee531..c59d23ecdba1 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchgit, makeDesktopItem
++{ stdenv, lib, fetchFromGitHub, writeScript, desktop-file-utils
+ , pkgconfig, autoconf213, alsaLib, bzip2, cairo
+ , dbus, dbus-glib, ffmpeg_3, file, fontconfig, freetype
+ , gnome2, gnum4, gtk2, hunspell, libevent, libjpeg
+@@ -16,35 +16,33 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "28.10.0";
++  version = "28.12.0";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/MoonchildProductions/Pale-Moon.git";
++  src = fetchFromGitHub {
++    owner = "MoonchildProductions";
++    repo = "Pale-Moon";
+     rev = "${version}_Release";
+-    sha256 = "0c64vmrp46sbl1dgl9dq2vkmpgz9gvgd59dk02jqwyhx4lln1g2l";
++    sha256 = "1cc75972nhmxkkynkky1m2fijbf3qlzvpxsd98mxlx0b7h4d3l5l";
+     fetchSubmodules = true;
+   };
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "palemoon";
+-    exec = "palemoon %U";
+-    icon = "palemoon";
+-    desktopName = "Pale Moon";
+-    genericName = "Web Browser";
+-    categories = "Network;WebBrowser;";
+-    mimeType = lib.concatStringsSep ";" [
+-      "text/html"
+-      "text/xml"
+-      "application/xhtml+xml"
+-      "application/vnd.mozilla.xul+xml"
+-      "x-scheme-handler/http"
+-      "x-scheme-handler/https"
+-      "x-scheme-handler/ftp"
+-    ];
+-  };
++  passthru.updateScript = writeScript "update-${pname}" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p common-updater-scripts curl libxml2
++
++    set -eu -o pipefail
++
++    # Only release note announcement == finalized release
++    version="$(
++      curl -s 'http://www.palemoon.org/releasenotes.shtml' |
++      xmllint --html --xpath 'html/body/table/tbody/tr/td/h3/text()' - 2>/dev/null | head -n1 |
++      sed 's/v\(\S*\).*/\1/'
++    )"
++    update-source-version ${pname} "$version"
++  '';
+ 
+   nativeBuildInputs = [
+-    file gnum4 makeWrapper perl pkgconfig python2 wget which
++    desktop-file-utils file gnum4 makeWrapper perl pkgconfig python2 wget which
+   ];
+ 
+   buildInputs = [
+@@ -106,7 +104,7 @@ in stdenv.mkDerivation rec {
+ 
+     ac_add_options --prefix=$out
+ 
+-    mk_add_options MOZ_MAKE_FLAGS="-j$NIX_BUILD_CORES"
++    mk_add_options MOZ_MAKE_FLAGS="-j${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"}"
+     mk_add_options AUTOCONF=${autoconf213}/bin/autoconf
+     '
+   '';
+@@ -116,14 +114,13 @@ in stdenv.mkDerivation rec {
+   installPhase = ''
+     $src/mach install
+ 
+-    mkdir -p $out/share/applications
+-    cp ${desktopItem}/share/applications/* $out/share/applications
++    desktop-file-install --dir=$out/share/applications \
++      $src/palemoon/branding/official/palemoon.desktop
+ 
+-    for n in 16 22 24 32 48 256; do
++    for iconname in default{16,22,24,32,48,256} mozicon128; do
++      n=''${iconname//[^0-9]/}
+       size=$n"x"$n
+-      mkdir -p $out/share/icons/hicolor/$size/apps
+-      cp $src/palemoon/branding/official/default$n.png \
+-         $out/share/icons/hicolor/$size/apps/palemoon.png
++      install -Dm644 $src/palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+     done
+ 
+     wrapProgram $out/lib/palemoon-${version}/palemoon \
