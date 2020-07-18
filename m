@@ -1,34 +1,24 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
-Date: Sat, 18 Jul 2020 17:09:51 +0000
-Message-ID: <93431.c660512410@nixpkgs.nixlore.dev>
-In-Reply-To: <93431@nixpkgs.nixlore.dev>
-References: <93431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
+Date: Sat, 18 Jul 2020 17:10:34 +0000
+Message-ID: <93226.c660512519@nixpkgs.nixlore.dev>
+In-Reply-To: <93226@nixpkgs.nixlore.dev>
+References: <93226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431#issuecomment-660512410
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#issuecomment-660512519
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick workaround for current setups:
+>> I probably need to look into how to add proper nix tests.
 
-```nix
-  systemd.services.jack.serviceConfig.SupplementaryGroups = [ "users" ];
-  systemd.user.services.pulseaudio.environment.JACK_PROMISCUOUS_SERVER = "jackaudio";
-  # sample jackd config
-  services.jack = {
-    jackd = {
-      enable = true;
-      # to force another sound card
-      # extraOptions = [ "-dalsa" "-dhw:Solo" "-r44100" "-p1024" "-n2" ];
-    };
-  };
-```
+> I meant testing on the other started work for the mediatomb/gerbera service (which should be in another thread).
+I think i'll drop by irc and ask there.
 
-Rebuild + re-login and manually issue
-```
-pactl load-module module-jack-sink
-pactl load-module module-jack-source
-```
+nice, found back [1]
+\o/
+And i'll be less noisy here now ;)
+
+[1] https://nixos.org/nixos/manual/index.html#sec-nixos-tests
