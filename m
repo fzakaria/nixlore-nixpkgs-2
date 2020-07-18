@@ -1,35 +1,30 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
-Date: Sat, 18 Jul 2020 13:57:11 +0000
-Message-ID: <93421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pandoc-sidenote: remove broken
+Date: Sat, 18 Jul 2020 13:57:12 +0000
+Message-ID: <93421.patch.43be1e70174e@nixpkgs.nixlore.dev>
+In-Reply-To: <93421@nixpkgs.nixlore.dev>
+References: <93421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421/commits/43be1e70174e77bcae83200974286c0c2d616562
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pandoc-sidenote 0.20.0.0 does compile and work with our current version of pandoc. It just isn't released on hackage: https://github.com/jez/pandoc-sidenote/issues/14
-
-I'm fairly new to nixpkgs' haskell ecosystem, please do tell if there is a better way to do this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93421
-base-commit: 8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 3bf834c16daf..ab237362dab2 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8782,7 +8782,6 @@ broken-packages:
+   - pandoc-placetable
+   - pandoc-plantuml-diagrams
+   - pandoc-pyplot
+-  - pandoc-sidenote
+   - pandoc-unlit
+   - pandoc-utils
+   - PandocAgda
