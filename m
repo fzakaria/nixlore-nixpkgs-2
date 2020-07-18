@@ -1,15 +1,18 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NoiseTorch
-Date: Sat, 18 Jul 2020 13:07:49 +0000
-Message-ID: <93417.c660480713@nixpkgs.nixlore.dev>
-In-Reply-To: <93417@nixpkgs.nixlore.dev>
-References: <93417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rink: 0.4.5 -> 0.5.0
+Date: Sat, 18 Jul 2020 13:16:39 +0000
+Message-ID: <93404.c660481718@nixpkgs.nixlore.dev>
+In-Reply-To: <93404@nixpkgs.nixlore.dev>
+References: <93404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93417#issuecomment-660480713
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93404#issuecomment-660481718
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to package it myself soon.
+Result of `nixpkgs-review pr 93404` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- rink
