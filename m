@@ -1,15 +1,23 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
-Date: Sat, 18 Jul 2020 09:23:46 +0000
-Message-ID: <90254.c660455462@nixpkgs.nixlore.dev>
-In-Reply-To: <90254@nixpkgs.nixlore.dev>
-References: <90254@nixpkgs.nixlore.dev>
+Subject: Re: No tray icon for electron apps in swaywm.
+Date: Sat, 18 Jul 2020 23:18:17 +0000
+Message-ID: <90329.c660556263@nixpkgs.nixlore.dev>
+In-Reply-To: <90329@nixpkgs.nixlore.dev>
+References: <90329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90254#issuecomment-660455462
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90329#issuecomment-660556263
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@justin-gerhardt Exactly, I wasn't aware. Would you like to make a PR with your changes? It sounds promising not having to download stuff manually.
+Discord's lack of a tray icon should have been fixed with https://github.com/NixOS/nixpkgs/pull/91375
+
+riot-desktop, in my testing, shows a tray icon with the current nixpkgs.
+
+Interestingly, https://github.com/NixOS/nixpkgs/pull/73058 claims it may be necessary to fix riot-desktop, but in practice that doesn't seem to be the case.
+
+Note, I'm just testing with xmonad / X11, not sway/wayland, so it's possible there's something more to this issue.
+Does it still repro for you?
+If it does, can you see if #73058 has any bearing on it?
