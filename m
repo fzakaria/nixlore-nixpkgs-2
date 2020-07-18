@@ -1,15 +1,20 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bloop: 1.3.4 -> 1.4.3
-Date: Sat, 18 Jul 2020 20:24:27 +0000
-Message-ID: <91758.c660537349@nixpkgs.nixlore.dev>
-In-Reply-To: <91758@nixpkgs.nixlore.dev>
-References: <91758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Firefox nix addon support
+Date: Sat, 18 Jul 2020 20:28:13 +0000
+Message-ID: <91724.c660537867@nixpkgs.nixlore.dev>
+In-Reply-To: <91724@nixpkgs.nixlore.dev>
+References: <91724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91758#issuecomment-660537349
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#issuecomment-660537867
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All your review comments should have been taken into account and fixed.
+Well, actually because of a patch here - https://bugzilla.mozilla.org/show_bug.cgi?id=1583466, it is actually possible to do pr. user policies.json.
+
+But, a thing that might change this whole thin, if we are only going for policies.json here, is to use `/etc/firefox/policies/policies.json`as documented here - https://github.com/mozilla/policy-templates , which does not require a rebuild or anything. And could be a module on its own.
+But I am unsure, if that is the goal :)
+
+Also, supporting both would be nice, but I see the pro in both!
