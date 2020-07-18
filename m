@@ -1,37 +1,32 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: enable io cost and io latency block group controller
-Date: Sat, 18 Jul 2020 16:30:30 +0000
-Message-ID: <93430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: enable io cost and io latency block group controller
+Date: Sat, 18 Jul 2020 16:30:31 +0000
+Message-ID: <93430.patch.8c56afb0422d@nixpkgs.nixlore.dev>
+In-Reply-To: <93430@nixpkgs.nixlore.dev>
+References: <93430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93430/commits/8c56afb0422d9dc5eb05588be3d62290c7be489f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 They are enabled by default on Arch.
-
-###### Motivation for this change
-
-###### Things done
-
-tested compilation of
-```
-nix-build . -A linux_4_19 -A linux_5_4 -A linux_4_9 -A linux_5_6 
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93430
-base-commit: c28899b9c60177e2089ff563729db72ffdf9ac26
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 3c1b33bada12..e80e29aad3d9 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -91,6 +91,8 @@ let
+     scheduler = {
+       IOSCHED_CFQ = whenOlder "5.0" yes; # Removed in 5.0-RC1
+       BLK_CGROUP  = yes; # required by CFQ"
++      BLK_CGROUP_IOLATENCY = whenAtLeast "4.19" yes;
++      BLK_CGROUP_IOCOST = whenAtLeast "5.4" yes;
+       IOSCHED_DEADLINE = whenOlder "5.0" yes; # Removed in 5.0-RC1
+       MQ_IOSCHED_DEADLINE = whenAtLeast "4.11" yes;
+       BFQ_GROUP_IOSCHED = whenAtLeast "4.12" yes;
