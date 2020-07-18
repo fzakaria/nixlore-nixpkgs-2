@@ -1,37 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dsanson" <dsanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x42-plugins: 20200411 -> 20200714
-Date: Sat, 18 Jul 2020 22:40:29 +0000
-Message-ID: <93445.patch.2aed2ea04636@nixpkgs.nixlore.dev>
-In-Reply-To: <93445@nixpkgs.nixlore.dev>
-References: <93445@nixpkgs.nixlore.dev>
+Subject: nixpkgs.haskell.packages.ghcjs.diagrams-lib fails to build on OSX
+Date: Sat, 18 Jul 2020 22:51:45 +0000
+Message-ID: <93446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93445/commits/2aed2ea0463628310cb08920863c9812ac448201
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93446
+X-GitHub-Login: dsanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/x42-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The haskell package diagrams-lib fails to build on OSX, using GHCJS. The underlying problem appears to be that hfsevents fails to build.
 
-diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
-index 20f87725f991..d3726eab7ffc 100644
---- a/pkgs/applications/audio/x42-plugins/default.nix
-+++ b/pkgs/applications/audio/x42-plugins/default.nix
-@@ -3,12 +3,12 @@
- , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
- 
- stdenv.mkDerivation rec {
--  version = "20200411";
-+  version = "20200714";
-   pname = "x42-plugins";
- 
-   src = fetchurl {
-     url = "https://gareus.org/misc/x42-plugins/${pname}-${version}.tar.xz";
--    sha256 = "0y6778l2zc80kvp31mqw3vkcyi7g613jxn3g3lxqfa31i617gh6j";
-+    sha256 = "1av05ykph8x67018hm9zfgh1vk0zi39mvrsxkj6bm4hkarxf0vvl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+**To Reproduce**
+Steps to reproduce the behavior:
+`nix-build -A nixpkgs.haskell.packages.ghcjs.diagrams-lib`
+
+**Expected behavior**
+A successful build.
+
+**Screenshots**
+```
+Building hfsevents-0.1.6...
+haddockPhase
+Warning: No documentation was generated as this package does not contain a
+library. Perhaps you want to use the --executables, --tests, --benchmarks or
+--foreign-libraries flags.
+installing
+Setup: No executables and no library found. Nothing to do.
+
+builder for '/nix/store/gxj7nwd8ci066p8nzly11ckx053l331z-hfsevents-0.1.6.drv' failed with exit code 1
+cannot build derivation '/nix/store/ahbh2b2q86336rqhczgf6qjb2i97iwsq-fsnotify-0.3.0.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w8k9824i6xnghwj0zdx3xw46i7xlmz94-diagrams-lib-1.4.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/w8k9824i6xnghwj0zdx3xw46i7xlmz94-diagrams-lib-1.4.3.drv' failed
+```
+
+**Additional context**
+It builds fine on the same machine using GHC. 
+
+**Notify maintainers**
+?
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.5.0, macOS 10.15.5`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(desanso): `"darwin, nixpkgs-20.09pre235020.24b55081f5f"`
+ - channels(root): `"darwin, nixpkgs-20.09pre235020.24b55081f5f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93446
