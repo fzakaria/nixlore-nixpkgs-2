@@ -1,21 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
-Date: Sat, 18 Jul 2020 15:12:49 +0000
-Message-ID: <93421.c660497157@nixpkgs.nixlore.dev>
-In-Reply-To: <93421@nixpkgs.nixlore.dev>
-References: <93421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.10.2
+Date: Sat, 18 Jul 2020 15:17:23 +0000
+Message-ID: <93363.rc456799424@nixpkgs.nixlore.dev>
+In-Reply-To: <93363.rc456756254@nixpkgs.nixlore.dev>
+References: <93363@nixpkgs.nixlore.dev> <93363.rc456756254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421#issuecomment-660497157
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93363#discussion_r456799424
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just read the issue you linked to in the code.
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -6,37 +6,26 @@
+> [...]
+> -      sha256 = "1f2wg9kqlmf2hiiihmbp8m5fr2wnn7896g6i9yg9hdgi40pw30w6";
+> -    })
+> -  ];
+> -
+> -  postPatch = ''
+> -    substituteInPlace CMakeLists.txt --replace "find_package(zlib " "find_package(ZLIB "
+> -  '';
+> +  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
 
-I'd post a comment to that issue urging the author to make another release to Hackage.
-
-However, if the author's decision is to not make any more releases to Hackage, than we have a separate way of supporting packages that aren't actually on hackage.  You might want to take a quick look at the `pkgs/development/haskell-modules/non-hackage-packages.nix` file.
-
-I guess another solution is to take over the package on Hackage and do the uploads in place of the actual author.
+Ah, I didn't see that commit. Fetching is definitely preferred.
