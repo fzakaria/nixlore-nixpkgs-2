@@ -1,35 +1,35 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] curseofwar,curseofwar-sdl: fix darwin build
-Date: Sat, 18 Jul 2020 10:40:38 +0000
-Message-ID: <93405.patch.5d85ffea0903@nixpkgs.nixlore.dev>
-In-Reply-To: <93405@nixpkgs.nixlore.dev>
-References: <93405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gama: init at 2.09
+Date: Sat, 18 Jul 2020 10:42:35 +0000
+Message-ID: <93406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405/commits/5d85ffea09033eea06a1f416c430eee575e3460c
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93406
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/curseofwar/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/curseofwar/default.nix b/pkgs/games/curseofwar/default.nix
-index 2dbb667cc70d..9aff3798b6ba 100644
---- a/pkgs/games/curseofwar/default.nix
-+++ b/pkgs/games/curseofwar/default.nix
-@@ -20,7 +20,11 @@ stdenv.mkDerivation rec {
-     SDL
-   ];
- 
--  makeFlags = (if isNull SDL then [] else [ "SDL=yes" ]) ++ [ "PREFIX=$(out)" ];
-+  makeFlags = (if isNull SDL then [] else [ "SDL=yes" ]) ++ [
-+    "PREFIX=$(out)"
-+    # force platform's cc on darwin, otherwise gcc is used
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "A fast-paced action strategy game";
+Add GNU gama to nixpkgs.
+
+See https://www.gnu/.org/software/gama/ for description
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93406
+base-commit: 60c9c3a2338edc81b7d5bd9d441f502cb510a536
