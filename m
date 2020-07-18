@@ -1,38 +1,17 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage: switch to gst-plugins-base 1.0
-Date: Sat, 18 Jul 2020 09:55:16 +0000
-Message-ID: <93398.patch.0269421b7b63@nixpkgs.nixlore.dev>
-In-Reply-To: <93398@nixpkgs.nixlore.dev>
-References: <93398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: add 8.8.4 (copied from 8.8.3)
+Date: Sat, 18 Jul 2020 09:57:42 +0000
+Message-ID: <93348.c660459104@nixpkgs.nixlore.dev>
+In-Reply-To: <93348@nixpkgs.nixlore.dev>
+References: <93348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93398/commits/0269421b7b63157a6414cd64e1a4a0b4dd44abe8
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93348#issuecomment-660459104
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/appimage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@cdepillabout I have taken this out of draft. I'll look for an example of a `20.03` backport and follow up.
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 58c5988ea4f9..f15ce80d6d9c 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -84,6 +84,7 @@ rec {
- 
-       gst_all_1.gstreamer
-       gst_all_1.gst-plugins-ugly
-+      gst_all_1.gst-plugins-base
-       libdrm
-       xorg.xkeyboardconfig
-       xorg.libpciaccess
-@@ -163,7 +164,6 @@ rec {
-       SDL2_ttf
-       SDL2_mixer
-       gstreamer
--      gst-plugins-base
-       libappindicator-gtk2
-       libcaca
-       libcanberra
+@peti Enjoy your vacation.
