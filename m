@@ -1,36 +1,38 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FilePid: import Debian patch
-Date: Sat, 18 Jul 2020 03:58:08 +0000
-Message-ID: <93385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FilePid: import Debian patch
+Date: Sat, 18 Jul 2020 03:58:09 +0000
+Message-ID: <93385.patch.3f9b85ecaf7a@nixpkgs.nixlore.dev>
+In-Reply-To: <93385@nixpkgs.nixlore.dev>
+References: <93385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93385/commits/3f9b85ecaf7a217f59c1f48f07f3995c8507f313
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See:
 
 - https://rt.cpan.org/Public/Bug/Display.html?id=18960
 - https://sources.debian.org/patches/libfile-pid-perl/1.01-2/missing-pidfile.patch/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93385
-base-commit: 0ae51edb29dc6aa5f86c1e3686047032818af089
+ pkgs/top-level/perl-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 86cc2a29adc2..d8109cb54051 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7532,6 +7532,11 @@ let
+       url = "mirror://cpan/authors/id/C/CW/CWEST/File-Pid-1.01.tar.gz";
+       sha256 = "bafeee8fdc96eb06306a0c58bbdb7209b6de45f850e75fdc6b16db576e05e422";
+     };
++    patches = [(fetchpatch {
++      name = "missing-pidfile.patch";
++      url = "https://sources.debian.org/data/main/libf/libfile-pid-perl/1.01-2/debian/patches/missing-pidfile.patch";
++      sha256 = "1wvax2qdpfs9mgksnc12dhby9b9w19isp50dc55wd3d741ihh6sl";
++    })];
+     propagatedBuildInputs = [ ClassAccessor ];
+     meta = {
+       license = stdenv.lib.licenses.free; # Same as Perl
