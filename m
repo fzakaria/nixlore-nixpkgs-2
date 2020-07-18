@@ -1,35 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: 2.8 -> 2.9
-Date: Sat, 18 Jul 2020 21:05:43 +0000
-Message-ID: <93441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat: 2.8 -> 2.9
+Date: Sat, 18 Jul 2020 21:05:44 +0000
+Message-ID: <93441.patch.c3bf59eefb42@nixpkgs.nixlore.dev>
+In-Reply-To: <93441@nixpkgs.nixlore.dev>
+References: <93441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93441/commits/c3bf59eefb426ce2dfcccd5da069037de07f4d8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-https://github.com/weechat/weechat/releases/tag/v2.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93441
-base-commit: cf059b32d98ec2642ddcf6eb9f9ae0ac445f2525
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index a05ec290629f..bd1dd979c9da 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -27,12 +27,12 @@ let
+   in
+     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
+     stdenv.mkDerivation rec {
+-      version = "2.8";
++      version = "2.9";
+       pname = "weechat";
+ 
+       src = fetchurl {
+         url = "https://weechat.org/files/src/weechat-${version}.tar.bz2";
+-        sha256 = "0xpzl7985j47rpmly4r833jxd448xpy7chqphaxmhlql2c0gc08z";
++        sha256 = "12h4m4ag8cdab7q6f5n357mfg0fdayab1gcikncjkkid3bjd4r4g";
+       };
+ 
+       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
