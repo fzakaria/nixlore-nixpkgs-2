@@ -1,15 +1,31 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
-Date: Sat, 18 Jul 2020 17:31:33 +0000
-Message-ID: <93408.merged.1595093493@nixpkgs.nixlore.dev>
-In-Reply-To: <93408@nixpkgs.nixlore.dev>
-References: <93408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gama: init at 2.09
+Date: Sat, 18 Jul 2020 17:36:18 +0000
+Message-ID: <93406.rc456811257@nixpkgs.nixlore.dev>
+In-Reply-To: <93406.patch.9eccd6417a27@nixpkgs.nixlore.dev>
+References: <93406@nixpkgs.nixlore.dev> <93406.patch.9eccd6417a27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93406#discussion_r456811257
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bcbebb724802c633d7baf49352dd51ee190f028.
+> diff --git a/pkgs/applications/science/geometry/gama/default.nix b/pkgs/applications/science/geometry/gama/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  checkInputs = [ octave libxml2 ];
+> +  doCheck = true;
+> +
+> +  meta = with lib ; {
+> +    description = "Tools for adjustment of geodetic networks";
+> +    homepage = "https://www.gnu.org/software/gama/";
+> +    license = licenses.gpl3;
+
+The source code has the *or later* wording, so this should probably be:
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
