@@ -1,38 +1,34 @@
-From: "Keshav Kini" <keshav.kini@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.FilePid: import Debian patch
-Date: Sat, 18 Jul 2020 03:58:09 +0000
-Message-ID: <93385.patch.3f9b85ecaf7a@nixpkgs.nixlore.dev>
-In-Reply-To: <93385@nixpkgs.nixlore.dev>
-References: <93385@nixpkgs.nixlore.dev>
+Subject: Re: Audio USB adapter does not work with pulseaudio
+Date: Sat, 18 Jul 2020 04:13:11 +0000
+Message-ID: <93335.c660421506@nixpkgs.nixlore.dev>
+In-Reply-To: <93335@nixpkgs.nixlore.dev>
+References: <93335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93385/commits/3f9b85ecaf7a217f59c1f48f07f3995c8507f313
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93335#issuecomment-660421506
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
+I don't have any issues with USB sound devices.
 
-- https://rt.cpan.org/Public/Bug/Display.html?id=18960
-- https://sources.debian.org/patches/libfile-pid-perl/1.01-2/missing-pidfile.patch/
+![Screenshot from 2020-07-18 06-01-55](https://user-images.githubusercontent.com/91113/87844316-5abd8c80-c8bc-11ea-9550-425490342955.png)
+
+Tested with:
+
+- plugable USB Audio Adapter
+- Sharkoon Gaming DAC Pro S
+
+Pulseaudio is enabled by Pantheon desktop using `hardware.pulseaudio.enable = mkDefault true;`. Maybe test with the default package?
+
 ---
- pkgs/top-level/perl-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 86cc2a29adc2..d8109cb54051 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7532,6 +7532,11 @@ let
-       url = "mirror://cpan/authors/id/C/CW/CWEST/File-Pid-1.01.tar.gz";
-       sha256 = "bafeee8fdc96eb06306a0c58bbdb7209b6de45f850e75fdc6b16db576e05e422";
-     };
-+    patches = [(fetchpatch {
-+      name = "missing-pidfile.patch";
-+      url = "https://sources.debian.org/data/main/libf/libfile-pid-perl/1.01-2/debian/patches/missing-pidfile.patch";
-+      sha256 = "1wvax2qdpfs9mgksnc12dhby9b9w19isp50dc55wd3d741ihh6sl";
-+    })];
-     propagatedBuildInputs = [ ClassAccessor ];
-     meta = {
-       license = stdenv.lib.licenses.free; # Same as Perl
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.41, NixOS, 20.03.1950.48723f48ab9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"home-manager-20.03, nixos-20.03.1950.48723f48ab9, nixos-hardware, nixos-unstable-20.09pre226148.0f5ce2fac0c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
