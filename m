@@ -1,58 +1,75 @@
 From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] vivado: add whitespace to installPhase
-Date: Sat, 18 Jul 2020 18:58:12 +0000
-Message-ID: <93436.patch.529374df148c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] vivado: move parts of installPhase into preFixup
+Date: Sat, 18 Jul 2020 18:58:13 +0000
+Message-ID: <93436.patch.46d4ac8de16b@nixpkgs.nixlore.dev>
 In-Reply-To: <93436@nixpkgs.nixlore.dev>
 References: <93436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93436/commits/529374df148c56f7bd137978a85e6384c26935dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93436/commits/46d4ac8de16bb5b93c780933bdebd300396da9c0
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/vivado/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../science/electronics/vivado/default.nix    | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/applications/science/electronics/vivado/default.nix b/pkgs/applications/science/electronics/vivado/default.nix
-index 713bdf4b2955..1ebda7881461 100644
+index 1ebda7881461..9d90e2bf38ac 100644
 --- a/pkgs/applications/science/electronics/vivado/default.nix
 +++ b/pkgs/applications/science/electronics/vivado/default.nix
-@@ -83,13 +83,15 @@ stdenv.mkDerivation rec {
+@@ -83,7 +83,27 @@ stdenv.mkDerivation rec {
          [[ "''${line}" == *"Execution of Pre/Post Installation Tasks Failed"* ]] && echo "killing installer!" && ((pkill -9 -f "tps/lnx64/jre/bin/java") || true)
          echo ''${line}
      done
++  '';
 +
++  libPath = lib.makeLibraryPath [
++    stdenv.cc.cc
++    ncurses5
++    zlib
++    libuuid
++    libSM
++    libICE
++    libX11
++    libXrender
++    libxcb
++    libXext
++    libXtst
++    libXi
++    glib
++    freetype
++    gtk2
++  ];
+ 
++  preFixup = ''
      # Patch installed files
      patchShebangs $out/opt/Vivado/$version/bin
      patchShebangs $out/opt/SDK/$version/bin
--    echo "Shebangs patched"
-+
-     # Hack around lack of libtinfo in NixOS
-     ln -s $ncurses/lib/libncursesw.so.6 $out/opt/Vivado/$version/lib/lnx64.o/libtinfo.so.5
-     ln -s $ncurses/lib/libncursesw.so.6 $out/opt/SDK/$version/lib/lnx64.o/libtinfo.so.5
-+
-     # Patch ELFs
-     for f in $out/opt/Vivado/$version/bin/unwrapped/lnx64.o/*
-     do
-@@ -101,15 +103,17 @@ stdenv.mkDerivation rec {
-     done
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/SDK/$version/eclipse/lnx64.o/eclipse
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/SDK/$version/tps/lnx64/jre/bin/java
--    echo "ELFs patched"
-+
-     wrapProgram $out/opt/Vivado/$version/bin/vivado --prefix LD_LIBRARY_PATH : "$libPath"
-     wrapProgram $out/opt/SDK/$version/bin/xsdk --prefix LD_LIBRARY_PATH : "$libPath"
-     wrapProgram $out/opt/SDK/$version/eclipse/lnx64.o/eclipse --prefix LD_LIBRARY_PATH : "$libPath"
-     wrapProgram $out/opt/SDK/$version/tps/lnx64/jre/bin/java --prefix LD_LIBRARY_PATH : "$libPath"
-+
-     # wrapProgram on its own will not work because of the way the Vivado script runs ./launch
-     # Therefore, we need Even More Patches...
-     sed -i -- 's|`basename "\$0"`|vivado|g' $out/opt/Vivado/$version/bin/.vivado-wrapped
-     sed -i -- 's|`basename "\$0"`|xsdk|g' $out/opt/SDK/$version/bin/.xsdk-wrapped
-+
-     # Add vivado and xsdk to bin folder
-     mkdir $out/bin
-     ln -s $out/opt/Vivado/$version/bin/vivado $out/bin/vivado
+@@ -120,24 +140,6 @@ stdenv.mkDerivation rec {
+     ln -s $out/opt/SDK/$version/bin/xsdk $out/bin/xsdk
+   '';
+ 
+-  libPath = lib.makeLibraryPath [
+-    stdenv.cc.cc
+-    ncurses5
+-    zlib
+-    libuuid
+-    libSM
+-    libICE
+-    libX11
+-    libXrender
+-    libxcb
+-    libXext
+-    libXtst
+-    libXi
+-    glib
+-    freetype
+-    gtk2
+-  ];
+-
+   meta = with lib; {
+     description = "Xilinx Vivado";
+     homepage = "https://www.xilinx.com/products/design-tools/vivado.html";
