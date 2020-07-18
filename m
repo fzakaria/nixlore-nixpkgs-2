@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3270font: init at 2.0.4
-Date: Sat, 18 Jul 2020 21:19:43 +0000
-Message-ID: <93420.merged.1595107183@nixpkgs.nixlore.dev>
-In-Reply-To: <93420@nixpkgs.nixlore.dev>
-References: <93420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/speechd: init module
+Date: Sat, 18 Jul 2020 21:19:47 +0000
+Message-ID: <93416.c660544076@nixpkgs.nixlore.dev>
+In-Reply-To: <93416@nixpkgs.nixlore.dev>
+References: <93416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93420
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93416#issuecomment-660544076
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68dfdd34ae8498a74ea4dd1d695ff38e88e6dd08.
+I think it should be sufficient to provide `package` option where you would pass the configured package.
