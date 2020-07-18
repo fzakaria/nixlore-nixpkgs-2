@@ -1,33 +1,36 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam-runtime: 0.20200417.0 -> 0.20200604.0
-Date: Sat, 18 Jul 2020 23:20:33 +0000
-Message-ID: <93448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-runtime: 0.20200417.0 -> 0.20200604.0
+Date: Sat, 18 Jul 2020 23:20:34 +0000
+Message-ID: <93448.patch.8c5c7d3aafe2@nixpkgs.nixlore.dev>
+In-Reply-To: <93448@nixpkgs.nixlore.dev>
+References: <93448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93448/commits/8c5c7d3aafe23a6351f08a213229c1191aaed921
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Rote update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93448
-base-commit: 566982e0ee2ad70bccaa31301a8b36af717fd35e
+ pkgs/games/steam/runtime.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+index 6d81d6c775e2..f2e023e056f0 100644
+--- a/pkgs/games/steam/runtime.nix
++++ b/pkgs/games/steam/runtime.nix
+@@ -4,11 +4,11 @@ stdenv.mkDerivation rec {
+ 
+   name = "steam-runtime";
+   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
+-  version = "0.20200417.0";
++  version = "0.20200604.0";
+ 
+   src = fetchurl {
+     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
+-    sha256 = "0d4dfl6i31i8187wj8rr9yvmrg32bx96bsgs2ya21b00czf070sy";
++    sha256 = "04ficg3lnf6ijwkj08094vgcsskfncnlhk61v2csls3wfwvkrmhv";
+     name = "scout-runtime-${version}.tar.gz";
+   };
+ 
