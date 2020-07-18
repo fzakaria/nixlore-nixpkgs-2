@@ -1,15 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedora-coreos-config-transpiler: use upstream vendor
-Date: Sat, 18 Jul 2020 11:30:50 +0000
-Message-ID: <93392.c660469404@nixpkgs.nixlore.dev>
-In-Reply-To: <93392@nixpkgs.nixlore.dev>
-References: <93392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: add runHook to {build,install}Phase
+Date: Sat, 18 Jul 2020 11:39:46 +0000
+Message-ID: <93409.merged.1595072386@nixpkgs.nixlore.dev>
+In-Reply-To: <93409@nixpkgs.nixlore.dev>
+References: <93409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93392#issuecomment-660469404
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93409
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not really familiar with the Go ecosystem myself, I added the `vendorSha256` because @flokli recommended it [here](https://github.com/NixOS/nixpkgs/pull/91057#discussion_r442499270). What are the differences between having `vendorSha256 = null` vs `deleteVendor = true`?
+Merged into master as ceb1527a6192764651929f97a7f502a08a496b49.
