@@ -1,16 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "asheshambasta" <asheshambasta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] vim-plugins: add 13 plugins
-Date: Sun, 19 Jul 2020 04:47:25 +0000
-Message-ID: <93449.r451098418@nixpkgs.nixlore.dev>
-In-Reply-To: <93449@nixpkgs.nixlore.dev>
-References: <93449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
+Date: Sun, 19 Jul 2020 04:55:06 +0000
+Message-ID: <93431.c660587355@nixpkgs.nixlore.dev>
+In-Reply-To: <93431@nixpkgs.nixlore.dev>
+References: <93431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93449#pullrequestreview-451098418
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431#issuecomment-660587355
+X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[x] versions in commit messages match generated file
-[x] all new plugins have MIT license except `vim-packer` and `vim-vagrant` which have ISC License
+@gnidorah do you have `pulseaudioFull` installed?
