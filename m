@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] libinput: 1.15.5 -> 1.15.6
-Date: Sun, 19 Jul 2020 11:00:53 +0000
-Message-ID: <93465.patch.b1c6615feb6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] lcms2: 2.10 -> 2.11
+Date: Sun, 19 Jul 2020 11:00:54 +0000
+Message-ID: <93465.patch.f25b933982c2@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/b1c6615feb6cc412ef102ab34be24e952cabf39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/f25b933982c2b1bccdac7434cc70bb7be3e98de9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libinput/default.nix | 4 ++--
+ pkgs/development/libraries/lcms2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index f490dfbd23a2..516fbeb7c3ae 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
+diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
+index 2584e26b3c0b..0cf622858900 100644
+--- a/pkgs/development/libraries/lcms2/default.nix
++++ b/pkgs/development/libraries/lcms2/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libtiff, libjpeg, zlib }:
+ 
  stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.15.5";
-+  version = "1.15.6";
+-  name = "lcms2-2.10";
++  name = "lcms2-2.11";
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
--    sha256 = "15ww4jl3lcxyi8m8idg8canklbqv729gnwpkz7r98c1w8a7zq3m9";
-+    sha256 = "073z61dw46cyq0635a5n1mw7hw4qdgr58gbwwb3ds5v3d8hymvdf";
+     url = "mirror://sourceforge/lcms/${name}.tar.gz";
+-    sha256 = "0ipkw2r8h3yhm4vn5nx04dz5s943x9fw023fhrrnjz2c97yi3m2h";
++    sha256 = "0bkpf315925lhmd9i4mzjnkq5dh255r1lms0c0vzzkfpwk4bjjfw";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   outputs = [ "bin" "dev" "out" ];
