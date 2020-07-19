@@ -1,31 +1,20 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blas: do not report an empty line for every checked symbol
-Date: Sun, 19 Jul 2020 13:19:45 +0000
-Message-ID: <93475.patch.1b6f0780f97e@nixpkgs.nixlore.dev>
-In-Reply-To: <93475@nixpkgs.nixlore.dev>
-References: <93475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hcoord: fix build
+Date: Sun, 19 Jul 2020 13:26:12 +0000
+Message-ID: <93469.c660643498@nixpkgs.nixlore.dev>
+In-Reply-To: <93469@nixpkgs.nixlore.dev>
+References: <93469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93475/commits/1b6f0780f97e9dfc55c7151fc2b26424081ad539
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93469#issuecomment-660643498
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/alternatives/blas/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@erictapen Thanks for trying to get this fixed.
 
-diff --git a/pkgs/build-support/alternatives/blas/default.nix b/pkgs/build-support/alternatives/blas/default.nix
-index bdee6688a740..9e1aacfaf823 100644
---- a/pkgs/build-support/alternatives/blas/default.nix
-+++ b/pkgs/build-support/alternatives/blas/default.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation {
- 
-   nm -an "$libblas" | cut -f3 -d' ' > symbols
-   for symbol in ${toString blasFortranSymbols}; do
--    grep "^$symbol_$" symbols || { echo "$symbol" was not found in "$libblas"; exit 1; }
-+    grep -q "^$symbol_$" symbols || { echo "$symbol" was not found in "$libblas"; exit 1; }
-   done
- 
-   cp -L "$libblas" $out/lib/libblas${canonicalExtension}
+Two things:
+
+1. Can you send these Haskell-related updates to the `haskell-updates` branch, instead of `master`?
+2. Normally we prefer to wait for upstream to just make a new release fixing these types of problems, since it is less work for us.  Can you wait a week, and if upstream doesn't respond or create a new release, then we can come back to this PR.  Also, in the future, we prefer to call `fetchpatch` on the commit or PR responsible, rather than just updating the underlying source.  There should some examples of using `fetchpatch` for this in the configuration.nix file you can copy.
