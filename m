@@ -1,17 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-local: init at 3.1.1
-Date: Sun, 19 Jul 2020 19:06:01 +0000
-Message-ID: <93400.c660692446@nixpkgs.nixlore.dev>
-In-Reply-To: <93400@nixpkgs.nixlore.dev>
-References: <93400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 3.6.2 -> 3.7.0
+Date: Sun, 19 Jul 2020 19:16:28 +0000
+Message-ID: <93245.merged.1595186188@nixpkgs.nixlore.dev>
+In-Reply-To: <93245@nixpkgs.nixlore.dev>
+References: <93245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93400#issuecomment-660692446
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93245
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we remove the other two as well then? I added them initially as a dependency to mopidy-iris, which does not need them anymore apparently.
-
-Mopidy-Iris does not need them, it works with the newer Mopidy-Local now. I added a commit to delete the older packages. The only thing I wonder, should this be recorded in a changelog somewhere? I can imagine people have these older plugins in their config, and that will break when upgrading.
+Merged into master as 5aa6f9018842f389d47378000d403858a4d7c195.
