@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] lcms2: 2.10 -> 2.11
-Date: Sun, 19 Jul 2020 11:00:54 +0000
-Message-ID: <93465.patch.f25b933982c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] dbus: 1.12.18 -> 1.12.20
+Date: Sun, 19 Jul 2020 11:00:55 +0000
+Message-ID: <93465.patch.253431df9284@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/f25b933982c2b1bccdac7434cc70bb7be3e98de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/253431df9284213a4048319a0e1cfd0b3a5e8c9b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lcms2/default.nix | 4 ++--
+ pkgs/development/libraries/dbus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
-index 2584e26b3c0b..0cf622858900 100644
---- a/pkgs/development/libraries/lcms2/default.nix
-+++ b/pkgs/development/libraries/lcms2/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libtiff, libjpeg, zlib }:
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 049623d3d911..3598d8d938e0 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -20,11 +20,11 @@ assert enableSystemd -> systemd != null;
  
  stdenv.mkDerivation rec {
--  name = "lcms2-2.10";
-+  name = "lcms2-2.11";
+   pname = "dbus";
+-  version = "1.12.18";
++  version = "1.12.20";
  
    src = fetchurl {
-     url = "mirror://sourceforge/lcms/${name}.tar.gz";
--    sha256 = "0ipkw2r8h3yhm4vn5nx04dz5s943x9fw023fhrrnjz2c97yi3m2h";
-+    sha256 = "0bkpf315925lhmd9i4mzjnkq5dh255r1lms0c0vzzkfpwk4bjjfw";
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.gz";
+-    sha256 = "01jkm6shm76bl3cflmnn37dv6nkph0w1akbqpklyac02hiq4vkv4";
++    sha256 = "1zp5gpx61v1cpqf2zwb1cidhp9xylvw49d3zydkxqk6b1qa20xpp";
    };
  
-   outputs = [ "bin" "dev" "out" ];
+   patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
