@@ -1,15 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "psanford" <psanford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 20.1.1 -> 20.2.0
-Date: Sun, 19 Jul 2020 17:39:36 +0000
-Message-ID: <92935.merged.1595180376@nixpkgs.nixlore.dev>
-In-Reply-To: <92935@nixpkgs.nixlore.dev>
-References: <92935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wormhole-william: init at v1.0.4
+Date: Sun, 19 Jul 2020 18:09:53 +0000
+Message-ID: <93030.rc456937935@nixpkgs.nixlore.dev>
+In-Reply-To: <93030.rc456772526@nixpkgs.nixlore.dev>
+References: <93030@nixpkgs.nixlore.dev> <93030.rc456772526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92935
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93030#discussion_r456937935
+X-GitHub-Login: psanford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f519134da3f098f6d39ca5c35b8b1a5cf0d2042.
+> diff --git a/pkgs/tools/networking/wormhole-william/default.nix b/pkgs/tools/networking/wormhole-william/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "wormhole-william";
+> +  version = "1.0.4";
+> +
+> +  goPackagePath = "github.com/psanford/wormhole-william";
+
+Thanks, I've removed this!
