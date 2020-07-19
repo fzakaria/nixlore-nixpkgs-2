@@ -1,27 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawPlugins: init
-Date: Sat, 18 Jul 2020 13:57:15 +0000
-Message-ID: <89547.rc456792589@nixpkgs.nixlore.dev>
-In-Reply-To: <89547.rc436194684@nixpkgs.nixlore.dev>
-References: <89547@nixpkgs.nixlore.dev> <89547.rc436194684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmag: init at 19.12.3
+Date: Sun, 19 Jul 2020 19:06:59 +0000
+Message-ID: <89543.rc456943577@nixpkgs.nixlore.dev>
+In-Reply-To: <89543.patch.1324be8220b4@nixpkgs.nixlore.dev>
+References: <89543@nixpkgs.nixlore.dev> <89543.patch.1324be8220b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89547#discussion_r456792589
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89543#discussion_r456943577
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/daw-plugins.nix b/pkgs/top-level/daw-plugins.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/applications/kde/kmag.nix b/pkgs/applications/kde/kmag.nix
+> @@ -0,0 +1,17 @@
 > [...]
-> +  ConstantDetuneChorus  = callPackage ../applications/audio/magnetophonDSP/ConstantDetuneChorus { };
-> +  faustCompressors =  callPackage ../applications/audio/magnetophonDSP/faustCompressors { };
-> +  LazyLimiter = callPackage ../applications/audio/magnetophonDSP/LazyLimiter { };
-> +  MBdistortion = callPackage ../applications/audio/magnetophonDSP/MBdistortion { };
-> +  pluginUtils = callPackage ../applications/audio/magnetophonDSP/pluginUtils  { };
-> +  RhythmDelay = callPackage ../applications/audio/magnetophonDSP/RhythmDelay { };
-> +  VoiceOfFaust = callPackage ../applications/audio/magnetophonDSP/VoiceOfFaust { };
-> +  shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand  { };
+> +
+> +mkDerivation {
+> +  name = "kmag";
+> +  nativeBuildInputs = [ extra-cmake-modules ];
+> +  buildInputs = [ kdoctools kxmlgui kio ];
+> +  meta = {
+> +    license = with lib.licenses; [ gpl2 ];
+> +    maintainers = with lib.maintainers; [ ];
 
-OK.
+Please add yourself to `maintainers`.
