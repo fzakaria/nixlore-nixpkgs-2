@@ -1,12 +1,12 @@
 From: "Darwin Corn" <me@ndarwincorn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] vimPlugins.vim-packer: init at 2018-11-11
-Date: Sun, 19 Jul 2020 00:07:49 +0000
-Message-ID: <93449.patch.5096769bddd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] vimPlugins.vim-vagrant: init at 2018-11-11
+Date: Sun, 19 Jul 2020 00:07:50 +0000
+Message-ID: <93449.patch.2904fb7f8124@nixpkgs.nixlore.dev>
 In-Reply-To: <93449@nixpkgs.nixlore.dev>
 References: <93449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93449/commits/5096769bddd7a4f18132aaef4e91ac63717ebcfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93449/commits/2904fb7f8124621de4f4c8fc9af91a0489129501
 X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a270200ccbaf..2e70f8fbffd5 100644
+index 2e70f8fbffd5..a795849bedff 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5689,6 +5689,18 @@ let
-     meta.homepage = "https://github.com/jceb/vim-orgmode/";
+@@ -6697,6 +6697,18 @@ let
+     meta.homepage = "https://github.com/tpope/vim-unimpaired/";
    };
  
-+  vim-packer = buildVimPluginFrom2Nix {
-+    pname = "vim-packer";
++  vim-vagrant = buildVimPluginFrom2Nix {
++    pname = "vim-vagrant";
 +    version = "2018-11-11";
 +    src = fetchFromGitHub {
 +      owner = "hashivim";
-+      repo = "vim-packer";
-+      rev = "c2561f41e46df8a78a6b51226f60607582052134";
-+      sha256 = "070ncbmwh8wxxfzf7phx0hb0dk9krlvsj5mvrn7kr5y3mngdg9v4";
++      repo = "vim-vagrant";
++      rev = "7741242ed9617ed53ba7e47e801634b819047ac0";
++      sha256 = "0inpgcrca955h0ic7pgl6bfzs7rssjgssvrvqq3y93j5addmh60m";
 +    };
-+    meta.homepage = "https://github.com/hashivim/vim-packer/";
++    meta.homepage = "https://github.com/hashivim/vim-vagrant/";
 +  };
 +
-   vim-pager = buildVimPluginFrom2Nix {
-     pname = "vim-pager";
-     version = "2015-08-26";
+   vim-vinegar = buildVimPluginFrom2Nix {
+     pname = "vim-vinegar";
+     version = "2020-06-27";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 6f1655e405f5..a266b78a01d4 100644
+index a266b78a01d4..5d6d4e7afc5b 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -131,6 +131,7 @@ guns/vim-clojure-highlight
- guns/vim-clojure-static
- guns/vim-sexp
+@@ -133,6 +133,7 @@ guns/vim-sexp
  guns/xterm-color-table.vim
-+hashivim/vim-packer
+ hashivim/vim-packer
  hashivim/vim-terraform
++hashivim/vim-vagrant
  haya14busa/incsearch-easymotion.vim
  haya14busa/incsearch.vim
+ haya14busa/is.vim
