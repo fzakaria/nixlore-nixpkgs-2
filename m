@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] libevent: 2.1.11 -> 2.1.12
-Date: Sun, 19 Jul 2020 11:01:09 +0000
-Message-ID: <93465.patch.adda7cf634f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] poppler: 0.89.0 -> 0.90.0
+Date: Sun, 19 Jul 2020 11:01:10 +0000
+Message-ID: <93465.patch.9c833ae6ae8b@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/adda7cf634f42d863ba138d71ce202c138b657a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/9c833ae6ae8bb66420346209506e439660c3c0cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libevent/default.nix | 4 ++--
+ pkgs/development/libraries/poppler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-index eaa2933505c4..880ba746bb9e 100644
---- a/pkgs/development/libraries/libevent/default.nix
-+++ b/pkgs/development/libraries/libevent/default.nix
-@@ -6,11 +6,11 @@ assert sslSupport -> openssl != null;
- 
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 71ff58eaebeb..420cf7314543 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -12,11 +12,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "libevent";
--  version = "2.1.11";
-+  version = "2.1.12";
+   name = "poppler-${suffix}-${version}";
+-  version = "0.89.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
++  version = "0.90.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
  
    src = fetchurl {
-     url = "https://github.com/libevent/libevent/releases/download/release-${version}-stable/libevent-${version}-stable.tar.gz";
--    sha256 = "0g988zqm45sj1hlhhz4il5z4dpi5dl74hzjwzl4md37a09iaqnx6";
-+    sha256 = "1fq30imk8zd26x8066di3kpc5zyfc5z6frr3zll685zcx4dxxrlj";
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "0p4vxyl5cw8jgcy6hjb35236bhv9xy9xc21vsk2jqy1p8lv318pv";
++    sha256 = "11cnk18qnhkhari1102syk5n3k7906jpm05cr8i4vdrh6fnv1vcl";
    };
  
-   # libevent_openssl is moved into its own output, so that openssl isn't present
+   outputs = [ "out" "dev" ];
