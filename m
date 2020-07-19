@@ -1,27 +1,15 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Sun, 19 Jul 2020 08:49:04 +0000
-Message-ID: <93450.rc456881155@nixpkgs.nixlore.dev>
-In-Reply-To: <93450.patch.3248506a002a@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev> <93450.patch.3248506a002a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_4: 3.4.9 -> 3.4.10
+Date: Sun, 19 Jul 2020 08:49:46 +0000
+Message-ID: <93391.merged.1595148586@nixpkgs.nixlore.dev>
+In-Reply-To: <93391@nixpkgs.nixlore.dev>
+References: <93391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r456881155
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93391
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-> @@ -158,21 +196,30 @@ in {
-> [...]
-> +          Underlying package to be used with the module (default: pkgs.gerbera).
-> +        '';
-> +      };
-> +
->        ps3Support = mkOption {
->          type = types.bool;
-> -        default = false;
-> +        default = true;
-
-oops, I missed that I flipped that. I'll fix.
+Merged into master as 27f514ac0d250f5bfa39c2a1799b37200249a65b.
