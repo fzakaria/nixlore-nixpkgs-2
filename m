@@ -1,33 +1,33 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch kills bluetooth keyboard
-Date: Sun, 19 Jul 2020 20:51:11 +0000
-Message-ID: <93461.c660707207@nixpkgs.nixlore.dev>
-In-Reply-To: <93461@nixpkgs.nixlore.dev>
-References: <93461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] MythTV: 30.0 -> 31.0
+Date: Sun, 19 Jul 2020 21:04:26 +0000
+Message-ID: <93486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93461#issuecomment-660707207
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93486
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm right. Not at my computer right now, I'll check if restarting the
-service does the same thing
+###### Motivation for this change
 
-Wout.
+MythTV was upgraded to version 31.0
 
-On Sun., Jul. 19, 2020, 10:06 a.m. Michele Guerini Rocco <
-notifications@github.com> wrote:
+###### Things done
 
-> Are you sure it's the kernel and not the bluetooth service? For me it's
-> enough to restart that to lose connections for a couple seconds.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/93461#issuecomment-660606208>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAANNFTYFCGDJJB6TMQCMCTR4KSRFANCNFSM4PA7LI3Q>
-> .
->
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93486
+base-commit: 5ad1cdafe15d4ea79ae6abcddc360dd2de35b44e
