@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZFS: Request credentials only for selected pools
-Date: Sun, 19 Jul 2020 18:26:01 +0000
-Message-ID: <93395.rc456939563@nixpkgs.nixlore.dev>
-In-Reply-To: <93395.rc456765505@nixpkgs.nixlore.dev>
-References: <93395@nixpkgs.nixlore.dev> <93395.rc456765505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedora-coreos-config-transpiler: use upstream vendor
+Date: Sun, 19 Jul 2020 18:29:21 +0000
+Message-ID: <93392.c660687635@nixpkgs.nixlore.dev>
+In-Reply-To: <93392@nixpkgs.nixlore.dev>
+References: <93392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93395#discussion_r456939563
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93392#issuecomment-660687635
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -517,9 +522,18 @@ in
-> [...]
-> -                    (case "$kl" in
-> +                    (${if isBool cfgZfs.requestEncryptionCredentials
-> +                       then "" # requestEncryptionCredentials was true, so we loop over all (we insert no check)
-> +                       else ''
-> +                         if ! echo '${concatStringsSep cfgZfs.requestEncryptionCredentials "\n"}' | grep -qx "$ds"; then
-> +                           continue
-> +                         fi
-> +                       ''}
+> As upstream has a /vendor checked in to their repo vendorSha256 = null should be sufficient, deleteVendor isn't needed unless the deps are incomplete/broken.
 
-Your first suggestion looks more readable.
+Ah, I see, thanks for the clarification!
