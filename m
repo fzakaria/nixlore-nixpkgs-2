@@ -1,43 +1,47 @@
 From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] !fixup play-with-mpv: init at 2020-05-18
-Date: Sun, 19 Jul 2020 12:59:20 +0000
-Message-ID: <93473.patch.ae81d2072dc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] !fixup play-with-mpv: init at 2020-05-18
+Date: Sun, 19 Jul 2020 12:59:21 +0000
+Message-ID: <93473.patch.dadad73c0b49@nixpkgs.nixlore.dev>
 In-Reply-To: <93473@nixpkgs.nixlore.dev>
 References: <93473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93473/commits/ae81d2072dc83929ac506dd6e9cbecc97cb579ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93473/commits/dadad73c0b49c3a2951ed6a30129b8b1be4aff0b
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply suggestions from code review
-
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/video/play-with-mpv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/video/play-with-mpv/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/video/play-with-mpv/default.nix b/pkgs/tools/video/play-with-mpv/default.nix
-index 118bc040b7eb..8a1fe446ebe2 100644
+index 8a1fe446ebe2..d9ab0493160e 100644
 --- a/pkgs/tools/video/play-with-mpv/default.nix
 +++ b/pkgs/tools/video/play-with-mpv/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,5 +1,11 @@
+ { lib, python3Packages, fetchFromGitHub, fetchurl, youtube-dl, git }:
  
++let
++  install_freedesktop = fetchurl {
++    url = "https://github.com/thann/install_freedesktop/tarball/2673e8da4a67bee0ffc52a0ea381a541b4becdd4";
++    sha256 = "0j8d5jdcyqbl5p6sc1ags86v3hr2sghmqqi99d1mvc064g90ckrv";
++  };
++in
  python3Packages.buildPythonApplication rec {
    pname = "play-with-mpv";
--  version = "2020-05-18";
-+  version = "unstable-2020-05-18";
+   version = "unstable-2020-05-18";
+@@ -11,11 +17,6 @@ python3Packages.buildPythonApplication rec {
+       sha256 = "1qma8b3lnkdhxdjsnrq7n9zgy53q62j4naaqqs07kjxbn72zb4p4";
+   };
  
-   src = fetchFromGitHub {
-       owner = "thann";
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
+-  install_freedesktop = fetchurl {
+-    url = "https://github.com/thann/install_freedesktop/tarball/2673e8da4a67bee0ffc52a0ea381a541b4becdd4";
+-    sha256 = "0j8d5jdcyqbl5p6sc1ags86v3hr2sghmqqi99d1mvc064g90ckrv";
+-  };
+-
    nativeBuildInputs = [ git ];
    propagatedBuildInputs = [ youtube-dl ];
  
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace setup.py --replace \
-     '"https://github.com/thann/install_freedesktop/tarball/master#egg=install_freedesktop-0.2.0"' \
-     '"file://${install_freedesktop}#egg=install_freedesktop-0.2.0"'
