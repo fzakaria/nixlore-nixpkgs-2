@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenses: Make single-version-only GPL explicit
-Date: Sat, 18 Jul 2020 21:42:36 +0000
-Message-ID: <92348.c660546646@nixpkgs.nixlore.dev>
-In-Reply-To: <92348@nixpkgs.nixlore.dev>
-References: <92348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
+Date: Sun, 19 Jul 2020 04:01:24 +0000
+Message-ID: <92106.rc456855852@nixpkgs.nixlore.dev>
+In-Reply-To: <92106.rc449915484@nixpkgs.nixlore.dev>
+References: <92106@nixpkgs.nixlore.dev> <92106.rc449915484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92348#issuecomment-660546646
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r456855852
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -100,51 +101,113 @@ in
+> [...]
+> +          Useful to merge a file which is better kept out of the Nix store
+> +          because it contains sensible data like <literal>rpc-password</literal>.
+> +        '';
+> +        default = "/dev/null";
+> +        example = "/var/lib/secrets/transmission/settings.json";
+> +      };
+> +
+> +      enableSandbox = mkOption {
 
-https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206/1
+> if another PR makes AppArmor better integrated into NixOS.
+
+I'm proposing https://github.com/NixOS/nixpkgs/pull/93457 for that.
