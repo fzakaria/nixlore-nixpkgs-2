@@ -1,33 +1,60 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hcoord: fix build
-Date: Sun, 19 Jul 2020 12:01:38 +0000
-Message-ID: <93469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hcoord: fix build
+Date: Sun, 19 Jul 2020 12:01:39 +0000
+Message-ID: <93469.patch.ac3de2a6c7f1@nixpkgs.nixlore.dev>
+In-Reply-To: <93469@nixpkgs.nixlore.dev>
+References: <93469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93469/commits/ac3de2a6c7f13418b2e67701c360ecbab910b3ba
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/danfran/hcoord/pull/8/ increases version bounds for hcoord. For some reason the build fails when the change is applied with appendPatch, so let's use my branch. The Git tag says version v1.0.0.0 is the same rev as master, so there should be no difference between my branch and master+appendPatch, but however.
+Increase version bounds for a hcoord dependency [0]. Also disable
+checks, as upstream doesn't include the necessary files in the release
+tarball [1].
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0] https://github.com/danfran/hcoord/pull/8/
+[1] https://github.com/danfran/hcoord/issues/9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93469
-base-commit: 66526604cf114b406b2d3e7b78022c71e5fd0158
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml   |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 30053675fcaa..cdcc24d7e62f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1433,6 +1433,18 @@ self: super: {
+   # https://github.com/bos/statistics/issues/170
+   statistics = dontCheck super.statistics;
+ 
++  hcoord = overrideCabal super.hcoord (drv: {
++    # Remove when https://github.com/danfran/hcoord/pull/8 is merged.
++    patches = [
++      (pkgs.fetchpatch {
++        url = "https://github.com/danfran/hcoord/pull/8/commits/762738b9e4284139f5c21f553667a9975bad688e.patch";
++        sha256 = "03r4jg9a6xh7w3jz3g4bs7ff35wa4rrmjgcggq51y0jc1sjqvhyz";
++      })
++    ];
++    # Remove when https://github.com/danfran/hcoord/issues/9 is closed.
++    doCheck = false;
++  });
++
+   # INSERT NEW OVERRIDES ABOVE THIS LINE
+ 
+ } // (let
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e6f75b1b69fc..766c4a3690dd 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5956,7 +5956,6 @@ broken-packages:
+   - hcltest
+   - hcoap
+   - hcom
+-  - hcoord
+   - hcron
+   - hCsound
+   - hcube
