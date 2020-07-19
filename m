@@ -1,17 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sun, 19 Jul 2020 11:00:19 +0000
-Message-ID: <93465@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ruby: fix soname tag
+Date: Sun, 19 Jul 2020 11:00:20 +0000
+Message-ID: <93465.patch.4b93708b31c1@nixpkgs.nixlore.dev>
+In-Reply-To: <93465@nixpkgs.nixlore.dev>
+References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/4b93708b31c1a6d033c1246c000b7be27a3782a6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Yet another iteration.](https://nixos.org/nixpkgs/manual/#submitting-changes-staging-next-branch)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93465
-base-commit: ce55b09ad5d194368f71b0c2b92bffda794076fc
+ pkgs/development/interpreters/ruby/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 1756c13b53d1..dbfea17437d5 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -116,7 +116,7 @@ let
+         # https://github.com/ruby/ruby/commit/97a5af62a318fcd93a4e5e4428d576c0280ddbae
+         buildFlags = lib.optionals atLeast27 [ "REVISION_LATEST=0" ];
+ 
+-        configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby_${tag}"]
++        configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby-${version}"]
+           ++ op useRailsExpress "--with-baseruby=${baseruby}/bin/ruby"
+           ++ op (!docSupport) "--disable-install-doc"
+           ++ ops stdenv.isDarwin [
