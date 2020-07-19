@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qemu documentation is installed into `share/doc/index.html`, creating conflicts
-Date: Sun, 19 Jul 2020 07:36:10 +0000
-Message-ID: <90486.c660602881@nixpkgs.nixlore.dev>
-In-Reply-To: <90486@nixpkgs.nixlore.dev>
-References: <90486@nixpkgs.nixlore.dev>
+Subject: Re: No tray icon for electron apps in swaywm.
+Date: Sun, 19 Jul 2020 09:22:24 +0000
+Message-ID: <90329.c660615180@nixpkgs.nixlore.dev>
+In-Reply-To: <90329@nixpkgs.nixlore.dev>
+References: <90329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90486#issuecomment-660602881
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90329#issuecomment-660615180
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change was actually reverted, https://github.com/NixOS/nixpkgs/pull/93166 is a proper fix.
+Built those packages against master. Yeah, you are right, #91375 really fixed Discord. Riot-desktop still doesn't have tray icon.
