@@ -1,17 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.limnoria: 2020.04.11 -> 2020.07.01
-Date: Sun, 19 Jul 2020 16:19:07 +0000
-Message-ID: <93386.c660670703@nixpkgs.nixlore.dev>
-In-Reply-To: <93386@nixpkgs.nixlore.dev>
-References: <93386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.17.0 -> 0.18.0
+Date: Sun, 19 Jul 2020 16:20:01 +0000
+Message-ID: <93481.merged.1595175601@nixpkgs.nixlore.dev>
+In-Reply-To: <93481@nixpkgs.nixlore.dev>
+References: <93481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93386#issuecomment-660670703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93481
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Does the bot need an update to its link generation code?
-
-I think so, the url should be https://repology.org/project/python:limnoria/versions  cc: @ryantm
+Merged into master as 5717d9d2f7ca0662291910c52f1d7b95b568fec2.
