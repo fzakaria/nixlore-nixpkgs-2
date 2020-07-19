@@ -1,17 +1,15 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Sun, 19 Jul 2020 09:09:07 +0000
-Message-ID: <93450.c660613560@nixpkgs.nixlore.dev>
-In-Reply-To: <93450@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scons: 4.0.0 -> 4.0.1
+Date: Sun, 19 Jul 2020 09:41:42 +0000
+Message-ID: <93415.merged.1595151702@nixpkgs.nixlore.dev>
+In-Reply-To: <93415@nixpkgs.nixlore.dev>
+References: <93415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-660613560
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93415
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just:
-- fixed a flipped flag option to keep its existing value
-- clarified a docstring
+Merged into staging as b9de39c2a1975d59207b0a47238100e362a0529b.
