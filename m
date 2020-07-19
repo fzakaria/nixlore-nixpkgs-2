@@ -1,63 +1,35 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: init at 1.6.5
-Date: Sun, 19 Jul 2020 20:11:38 +0000
-Message-ID: <93484.patch.33c774347e10@nixpkgs.nixlore.dev>
-In-Reply-To: <93484@nixpkgs.nixlore.dev>
-References: <93484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 0.99.1-0 -> 0.100.0-153
+Date: Sun, 19 Jul 2020 20:24:59 +0000
+Message-ID: <93485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93484/commits/33c774347e10483fa792192baac7343e28d17fc5
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93485
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/istioctl/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/istioctl/default.nix
+Signed-off-by: David Anderson <dave@natulte.net>
 
-diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
-new file mode 100644
-index 000000000000..90ce1d82f490
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/istioctl/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "istioctl";
-+  version = "1.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "istio";
-+    repo = "istio";
-+    rev = version;
-+    sha256 = "0xga0vjr2nfbxwbawly8vg9vnpavxbmc1agg2a3cp1ncmzfrgpcx";
-+  };
-+  vendorSha256 = "15l9z2a8p46jvmkl0vvm6s196mlics0qgmpm3yq3bn6cqnybdsij";
-+
-+  subPackages = [ "istioctl/cmd/istioctl" ];
-+
-+  meta = with lib; {
-+    description = "Istio configuration command line utility for service operators to debug and diagnose their Istio mesh";
-+    homepage = "https://istio.io/latest/docs/reference/commands/istioctl";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ veehaitch ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e397bf15562..811112dabecf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20641,6 +20641,8 @@ in
- 
-   ir.lv2 = callPackage ../applications/audio/ir.lv2 { };
- 
-+  istioctl = callPackage ../applications/networking/cluster/istioctl { };
-+
-   bip = callPackage ../applications/networking/irc/bip { };
- 
-   j4-dmenu-desktop = callPackage ../applications/misc/j4-dmenu-desktop { };
+###### Motivation for this change
+
+Update to current stable release of Tailscale.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93485
+base-commit: 8b66a6f863729a9223f31f20adc340113b4ec14a
