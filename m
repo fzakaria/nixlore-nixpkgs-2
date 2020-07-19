@@ -1,12 +1,12 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python36: 3.6.10 -> 3.6.11
-Date: Sun, 19 Jul 2020 11:00:40 +0000
-Message-ID: <93465.patch.60fb772ae293@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python37: 3.7.7 -> 3.7.8
+Date: Sun, 19 Jul 2020 11:00:41 +0000
+Message-ID: <93465.patch.7935bf793ee0@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/60fb772ae293830d94908e6fad81b19eb21d0a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/7935bf793ee0aec480df1a4a50cb1166507dec93
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index b05f989714a5..b1afafc24c14 100644
+index b1afafc24c14..6e9bbb45e4b9 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -81,10 +81,10 @@ in {
+@@ -94,10 +94,10 @@ in {
      sourceVersion = {
        major = "3";
-       minor = "6";
--      patch = "10";
-+      patch = "11";
+       minor = "7";
+-      patch = "7";
++      patch = "8";
        suffix = "";
      };
--    sha256 = "1pj0mz1xl27khi250p29c0y99vxg662js8zp71aprkf8i8wkr0qa";
-+    sha256 = "dB69y8Tjk3pf8jUX3UVev31UPqn+9vXPb0blddbE/aQ=";
+-    sha256 = "0di1y2cna823qgk6sd2lvpjdm3g2qikdd50i2bjd330dpzqsk806";
++    sha256 = "Q6VDQEs2PwA3+J34R48Z2y28DW8//uMQvCmX+nGFSmM=";
      inherit (darwin) configd;
      inherit passthruFun;
    };
