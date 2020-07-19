@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Sun, 19 Jul 2020 08:37:48 +0000
-Message-ID: <93327.c660609777@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exim: add DMARC support
+Date: Sun, 19 Jul 2020 08:43:12 +0000
+Message-ID: <93357.rc456880450@nixpkgs.nixlore.dev>
+In-Reply-To: <93357.r451110883@nixpkgs.nixlore.dev>
+References: <93357@nixpkgs.nixlore.dev> <93357.r451110883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660609777
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93357#discussion_r456880450
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm missing something but what's even the point of having a functional packaging system when you can't reproduce the inputs? [...]
+> diff --git a/pkgs/development/libraries/libopendmarc/default.nix b/pkgs/development/libraries/libopendmarc/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, autoreconfHook, libmilter }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "libopendmarc";
 
-You can.  Just check out the historic nixpkgs commit you want and you will reproduce the build, including all the old dependencies, etc.  I've done repo-wide `git bisect` over long history periods, multiple times, it's really nice.  (Most tarballs should get mirrored on cache.nixos.org IIRC and old binary builds are there as well.)  Note that typically those packages will depend on vulnerable OpenSSL, for example.  **If** that's what you want... I expect you mainly need a tool that will find you a suitable nixpkgs revision (some of the linked ones perhaps).
+This is not just a library, but also contains useful standalone programs. So, it is probably better to call this derivation `opendmarc`. I propose to move it to `pkgs/tools/networking/mail/opendmarc`. Then you could also add
+
+```
+  outputs = [ "bin" "dev" "out" ];
+```
+
+After the `src` attribute, so that e.g. exim doesn't get the headers or binaries in its closure. Or that if someone installs the binary output that they don't get the headers.
