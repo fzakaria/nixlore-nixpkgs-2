@@ -1,36 +1,64 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] networkmanager: 1.24.0 -> 1.24.2
-Date: Sun, 19 Jul 2020 11:01:06 +0000
-Message-ID: <93465.patch.7daccdbcc9d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] libmbim: 1.23.900 -> 1.24.0
+Date: Sun, 19 Jul 2020 11:01:07 +0000
+Message-ID: <93465.patch.3abffce0d641@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/7daccdbcc9d618be1b3ac3b5e116894520351cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/3abffce0d6411e208039b8aa938b3eea8d6295ed
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Enable introspection
+* Clean up
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index a923a1b70c00..f3169cf6a794 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -10,11 +10,11 @@ let
-   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
- in stdenv.mkDerivation rec {
-   pname = "network-manager";
--  version = "1.24.0";
-+  version = "1.24.2";
+https://lists.freedesktop.org/archives/libmbim-devel/2020-June/001105.html
+---
+ pkgs/development/libraries/libmbim/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index 8750ee599ce6..0cc911fbd019 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -1,23 +1,33 @@
+-{ stdenv, fetchurl, pkgconfig, glib, python3, systemd, libgudev }:
++{ stdenv
++, fetchurl
++, pkg-config
++, gobject-introspection
++, glib
++, python3
++, systemd
++, libgudev
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmbim";
+-  version = "1.23.900";
++  version = "1.24.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${stdenv.lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "06044fl60bjlj7c6rqqfbm5795h61h6yzp7ch392hzcnm46wwhn3";
-+    sha256 = "1cnf0cif0l45wxf823xqri3ly9n0ai3ndxx34qs3yk1m85f0giic";
+     url = "https://www.freedesktop.org/software/libmbim/${pname}-${version}.tar.xz";
+-    sha256 = "0ikzjs44q44cj4m786gvm575a7x61rgmav6b60n2y74pgqvj3791";
++    sha256 = "15hi1vq327drgi6h4dsi74lb7wg0sxd7mipa3irh5zgc7gn5qj9x";
    };
  
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+   outputs = [ "out" "dev" "man" ];
+ 
+   configureFlags = [
+     "--with-udev-base-dir=${placeholder "out"}/lib/udev"
++    "--enable-introspection"
+   ];
+ 
+   nativeBuildInputs = [
+-    pkgconfig
++    pkg-config
+     python3
++    gobject-introspection
+   ];
+ 
+   buildInputs = [
