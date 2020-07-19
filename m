@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace issues
-Date: Fri, 17 Jul 2020 14:12:56 +0000
-Message-ID: <89806.closed.1594995176@nixpkgs.nixlore.dev>
-In-Reply-To: <89806@nixpkgs.nixlore.dev>
-References: <89806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtserialbus: init at 5.12
+Date: Sun, 19 Jul 2020 19:45:50 +0000
+Message-ID: <89846.r451158059@nixpkgs.nixlore.dev>
+In-Reply-To: <89846@nixpkgs.nixlore.dev>
+References: <89846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89806
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89846#pullrequestreview-451158059
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
