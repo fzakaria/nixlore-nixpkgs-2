@@ -1,27 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.93 -> 4.94
-Date: Sun, 19 Jul 2020 15:28:43 +0000
-Message-ID: <93356.rc456922101@nixpkgs.nixlore.dev>
-In-Reply-To: <93356.rc456875787@nixpkgs.nixlore.dev>
-References: <93356@nixpkgs.nixlore.dev> <93356.rc456875787@nixpkgs.nixlore.dev>
+Subject: Replacing protonvpn-cli naming
+Date: Sun, 19 Jul 2020 15:32:16 +0000
+Message-ID: <93478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93356#discussion_r456922101
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93478
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-> @@ -92,11 +92,11 @@ stdenv.mkDerivation rec {
-> [...]
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      homepage = "http://exim.org/";
->      description = "A mail transfer agent (MTA)";
-> -    license = stdenv.lib.licenses.gpl3;
-> -    platforms = stdenv.lib.platforms.linux;
-> -    maintainers = [ stdenv.lib.maintainers.tv ];
-> +    license = with licenses; [ gpl3 ];
+Protonvpn-cli is version 1.1.2 (no longer supported and recommended against using)
+Protonvpn-cli-ng is version 2.2.4
+@offlinehacker would like to init a GUI version called protonvpn-linux-gui and change protonvpn-cli-ng to protonvpn-linux-cli.
 
-Hm, it also seems to have this: https://github.com/Exim/exim/blob/master/src/LICENSE.opendmarc in case DMARC support is included.
+What are the thoughts on replacing protonvpn-cli with protonvpn-cli-ng and making protonvpn-linux-gui into protonvpn-gui?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93478
