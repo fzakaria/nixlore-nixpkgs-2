@@ -1,20 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-local: init at 3.1.1
-Date: Sun, 19 Jul 2020 07:47:02 +0000
-Message-ID: <93400.r451107645@nixpkgs.nixlore.dev>
-In-Reply-To: <93400@nixpkgs.nixlore.dev>
-References: <93400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apparmor: fix and improve the service
+Date: Sun, 19 Jul 2020 07:50:37 +0000
+Message-ID: <93457.c660604357@nixpkgs.nixlore.dev>
+In-Reply-To: <93457@nixpkgs.nixlore.dev>
+References: <93457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93400#pullrequestreview-451107645
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93457#issuecomment-660604357
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-Can we remove the other two as well then? I added them initially as a dependency to `mopidy-iris`, which does not need them anymore apparently.
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+Looks like wonderful work @ju1m :) I can't judge or review because I don't use apparmor. Don't forget to add release notes once all reviews are done.
