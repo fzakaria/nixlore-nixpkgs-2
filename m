@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] dbus: 1.12.18 -> 1.12.20
-Date: Sun, 19 Jul 2020 11:00:55 +0000
-Message-ID: <93465.patch.253431df9284@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] bison: 3.6.3 -> 3.6.4
+Date: Sun, 19 Jul 2020 11:00:56 +0000
+Message-ID: <93465.patch.0a5fd4c12e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/253431df9284213a4048319a0e1cfd0b3a5e8c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/0a5fd4c12e6fd5c9067c03dc3713a266ab72c4b7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dbus/default.nix | 4 ++--
+ pkgs/development/tools/parsing/bison/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 049623d3d911..3598d8d938e0 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -20,11 +20,11 @@ assert enableSystemd -> systemd != null;
+diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
+index 0b6476998bf1..ba2caac96c90 100644
+--- a/pkgs/development/tools/parsing/bison/default.nix
++++ b/pkgs/development/tools/parsing/bison/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "dbus";
--  version = "1.12.18";
-+  version = "1.12.20";
+   pname = "bison";
+-  version = "3.6.3";
++  version = "3.6.4";
  
    src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.gz";
--    sha256 = "01jkm6shm76bl3cflmnn37dv6nkph0w1akbqpklyac02hiq4vkv4";
-+    sha256 = "1zp5gpx61v1cpqf2zwb1cidhp9xylvw49d3zydkxqk6b1qa20xpp";
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0qry9ar16dpg9nzrq7jh3fqh4ah2xvcf6v00fc81z08yjd1ljk2b";
++    sha256 = "1s8kmfhg7a58vm65fc977ckp8zspy8diayrcjhs3cgrqnmjdx0w1";
    };
  
-   patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
+   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
