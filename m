@@ -1,81 +1,217 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Sun, 19 Jul 2020 00:14:43 +0000
-Message-ID: <93450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] mediatomb: make service compatible with the gerbera fork
+Date: Sun, 19 Jul 2020 00:14:44 +0000
+Message-ID: <93450.patch.3bb5cc684955@nixpkgs.nixlore.dev>
+In-Reply-To: <93450@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450/commits/3bb5cc684955537f55c15581634eff1a7a930cf4
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Motivations
-
-- Allow service to run with the most recent maintained mediatomb fork (gerbera)
-- Add more configuration options (e.g. media directories to autoscan, ...)
-- Leverage options to make the configuration lazy
-- Fix `transcoding` option which if enabled installs the necessary dependencies to actually work
-- Add tests to the service (there was none), testing scenario are:
-  1. service runs with existing mediatomb package
-  2. service runs with the new gerbera package
-- Add types to existing service options which did not declare one
-- Open a new option `openFirewall` (defaults to false) and improve the firewall declaration using it.
-- Add release note (20.09) information about new options and breaking change (`openFirewall` off by default now)
-
-# Actions
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (`Linux alderaan 5.7.7 #1-NixOS SMP Tue Jun 30 20:21:22 UTC 2020 x86_64 GNU/Linux`)
-   - [ ] macOS
-   - [x] other Linux distributions: debian with nix (`Linux yavin4 4.19.0-9-amd64 #1 SMP Debian 4.19.118-2+deb10u1 (2020-06-07) x86_64 GNU/Linux`)
-- [x] Added tests as none existed
-- [x] Tested compilation of all pkgs that depend on this: nixpkgs-review pr 93450
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-# Notes
-
-I built the diff on the started works [1] [2]
-
-[1] #82429 (apparently idle, asked but got no reply so i continued from it)
-
-[2] #93226 (my own work about gerbera, merged now)
-
-[4]
-
-```
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/93450/head:refs/nixpkgs-review/1
-$ git worktree add /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs 9fab6f9b2b2d8927d3984a7549ed4c56829d2065
-Preparing worktree (detached HEAD 9fab6f9b2b2)
-Updating files: 100% (22851/22851), done.
-HEAD is now at 9fab6f9b2b2 Merge pull request #98823 from r-ryantm/auto-update/multimon-ng
-$ nix-env -f /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit 2c4cf27d61b07dfbac3ffa73658471c8180eb972
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing to be built.
-https://github.com/NixOS/nixpkgs/pull/93450
-$ nix-shell /home/tony/.cache/nixpkgs-review/pr-93450-4/shell.nixnixpkgs-review pr 93450
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/93450/head:refs/nixpkgs-review/1
-$ git worktree add /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs 9fab6f9b2b2d8927d3984a7549ed4c56829d2065
-Preparing worktree (detached HEAD 9fab6f9b2b2)
-Updating files: 100% (22851/22851), done.
-HEAD is now at 9fab6f9b2b2 Merge pull request #98823 from r-ryantm/auto-update/multimon-ng
-$ nix-env -f /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit 2c4cf27d61b07dfbac3ffa73658471c8180eb972
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/tony/.cache/nixpkgs-review/pr-93450-4/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing to be built.
-https://github.com/NixOS/nixpkgs/pull/93450
-$ nix-shell /home/tony/.cache/nixpkgs-review/pr-93450-4/shell.nix
-```
-
-Cheers,
-
+The duplication of the interface xml tag is needed for
+the daemon to respect the setting.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93450
-base-commit: fab168dbf75a8d40269119e39fbe909a25e86e62
+ nixos/modules/services/misc/mediatomb.nix | 78 ++++++++++++++---------
+ 1 file changed, 47 insertions(+), 31 deletions(-)
+
+diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+index 529f584a201e..ba2bbfbc221e 100644
+--- a/nixos/modules/services/misc/mediatomb.nix
++++ b/nixos/modules/services/misc/mediatomb.nix
+@@ -6,37 +6,42 @@ let
+ 
+   gid = config.ids.gids.mediatomb;
+   cfg = config.services.mediatomb;
++  name = cfg.package.pname;
++  pkg = cfg.package;
++  optionYesNo = option: if option then "yes" else "no";
+ 
+   mtConf = pkgs.writeText "config.xml" ''
+   <?xml version="1.0" encoding="UTF-8"?>
+   <config version="2" xmlns="http://mediatomb.cc/config/2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://mediatomb.cc/config/2 http://mediatomb.cc/config/2.xsd">
++    <interface>${cfg.interface}</interface>
+     <server>
+       <ui enabled="yes" show-tooltips="yes">
+         <accounts enabled="no" session-timeout="30">
+-          <account user="mediatomb" password="mediatomb"/>
++          <account user="${name}" password="${name}"/>
+         </accounts>
+       </ui>
+       <name>${cfg.serverName}</name>
+       <udn>uuid:${cfg.uuid}</udn>
+       <home>${cfg.dataDir}</home>
+-      <webroot>${pkgs.mediatomb}/share/mediatomb/web</webroot>
++      <interface>${cfg.interface}</interface>
++      <webroot>${pkg}/share/${name}/web</webroot>
+       <storage>
+         <sqlite3 enabled="yes">
+-          <database-file>mediatomb.db</database-file>
++          <database-file>${name}.db</database-file>
+         </sqlite3>
+       </storage>
+-      <protocolInfo extend="${if cfg.ps3Support then "yes" else "no"}"/>
+-      ${if cfg.dsmSupport then ''
++      <protocolInfo extend="${optionYesNo cfg.ps3Support}"/>
++      ${lib.optionalString cfg.dsmSupport ''
+       <custom-http-headers>
+         <add header="X-User-Agent: redsonic"/>
+       </custom-http-headers>
+ 
+       <manufacturerURL>redsonic.com</manufacturerURL>
+       <modelNumber>105</modelNumber>
+-      '' else ""}
+-      ${if cfg.tg100Support then ''
++      ''}
++        ${optionalString cfg.tg100Support ''
+       <upnp-string-limit>101</upnp-string-limit>
+-      '' else ""}
++      ''}
+       <extended-runtime-options>
+         <mark-played-items enabled="yes" suppress-cds-updates="yes">
+           <string mode="prepend">*</string>
+@@ -48,10 +53,10 @@ let
+     </server>
+     <import hidden-files="no">
+       <scripting script-charset="UTF-8">
+-        <common-script>${pkgs.mediatomb}/share/mediatomb/js/common.js</common-script>
+-        <playlist-script>${pkgs.mediatomb}/share/mediatomb/js/playlists.js</playlist-script>
++        <common-script>${pkg}/share/${name}/js/common.js</common-script>
++        <playlist-script>${pkg}/share/${name}/js/playlists.js</playlist-script>
+         <virtual-layout type="builtin">
+-          <import-script>${pkgs.mediatomb}/share/mediatomb/js/import.js</import-script>
++          <import-script>${pkg}/share/${name}/js/import.js</import-script>
+         </virtual-layout>
+       </scripting>
+       <mappings>
+@@ -75,12 +80,12 @@ let
+           <map from="flv" to="video/x-flv"/>
+           <map from="mkv" to="video/x-matroska"/>
+           <map from="mka" to="audio/x-matroska"/>
+-          ${if cfg.ps3Support then ''
++          ${optionalString cfg.ps3Support ''
+           <map from="avi" to="video/divx"/>
+-          '' else ""}
+-          ${if cfg.dsmSupport then ''
++          ''}
++          ${optionalString cfg.dsmSupport ''
+           <map from="avi" to="video/avi"/>
+-          '' else ""}
++          ''}
+         </extension-mimetype>
+         <mimetype-upnpclass>
+           <map from="audio/*" to="object.item.audioItem.musicTrack"/>
+@@ -108,10 +113,10 @@ let
+       </mappings>
+       <online-content>
+         <YouTube enabled="no" refresh="28800" update-at-start="no" purge-after="604800" racy-content="exclude" format="mp4" hd="no">
+-          <favorites user="mediatomb"/>
++          <favorites user="${name}"/>
+           <standardfeed feed="most_viewed" time-range="today"/>
+-          <playlists user="mediatomb"/>
+-          <uploads user="mediatomb"/>
++          <playlists user="${name}"/>
++          <uploads user="${name}"/>
+           <standardfeed feed="recently_featured" time-range="today"/>
+         </YouTube>
+       </online-content>
+@@ -158,18 +163,27 @@ in {
+         type = types.bool;
+         default = false;
+         description = ''
+-          Whether to enable the mediatomb DLNA server.
++          Whether to enable the Gerbera/Mediatomb DLNA server.
+         '';
+       };
+ 
+       serverName = mkOption {
+         type = types.str;
+-        default = "mediatomb";
++        default = "Gerbera (Mediatomb)";
+         description = ''
+           How to identify the server on the network.
+         '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        example = literalExample "pkgs.mediatomb";
++        default = pkgs.gerbera;
++        description = ''
++          Underlying package to be used with the module (default: pkgs.gerbera).
++        '';
++      };
++
+       ps3Support = mkOption {
+         type = types.bool;
+         default = false;
+@@ -206,20 +220,20 @@ in {
+ 
+       dataDir = mkOption {
+         type = types.path;
+-        default = "/var/lib/mediatomb";
++        default = "/var/lib/${name}";
+         description = ''
+-          The directory where mediatomb stores its state, data, etc.
++          The directory where ${cfg.serverName} stores its state, data, etc.
+         '';
+       };
+ 
+       user = mkOption {
+         default = "mediatomb";
+-        description = "User account under which mediatomb runs.";
++        description = "User account under which ${name} runs.";
+       };
+ 
+       group = mkOption {
+         default = "mediatomb";
+-        description = "Group account under which mediatomb runs.";
++        description = "Group account under which ${name} runs.";
+       };
+ 
+       port = mkOption {
+@@ -247,7 +261,10 @@ in {
+         type = types.bool;
+         default = false;
+         description = ''
+-          Allow mediatomb to create and use its own config file inside ${cfg.dataDir}.
++          Allow ${name} to create and use its own config file inside ${cfg.dataDir}.
++          Deactivated by default, the service then runs with the configuration generated from this module.
++          Otherwise, when enabled, no service configuration is generated. Gerbera/Mediatomb then starts using
++          ${cfg.dataDir}/config.xml. It's up to the user to make a correct configuration file.
+         '';
+       };
+     };
+@@ -257,12 +274,11 @@ in {
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-    systemd.services.mediatomb = {
+-      description = "MediaTomb media Server";
++    systemd.services."${name}"= {
++      description = "${cfg.serverName} media Server";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.mediatomb ];
+-      serviceConfig.ExecStart = "${pkgs.mediatomb}/bin/mediatomb -p ${toString cfg.port} ${if cfg.interface!="" then "-e ${cfg.interface}" else ""} ${if cfg.customCfg then "" else "-c ${mtConf}"} -m ${cfg.dataDir}";
++      serviceConfig.ExecStart = "${pkg}/bin/${name} -p ${toString cfg.port} ${if cfg.interface!="" then "-e ${cfg.interface}" else ""} ${if cfg.customCfg then "" else "-c ${mtConf}"} -m ${cfg.dataDir}";
+       serviceConfig.User = "${cfg.user}";
+     };
+ 
+@@ -276,11 +292,11 @@ in {
+         group = cfg.group;
+         home = "${cfg.dataDir}";
+         createHome = true;
+-        description = "Mediatomb DLNA Server User";
++        description = "${name} DLNA Server User";
+       };
+     };
+ 
+-    networking.firewall = {
++    networking.firewall.interfaces."${cfg.interface}" = {
+       allowedUDPPorts = [ 1900 cfg.port ];
+       allowedTCPPorts = [ cfg.port ];
+     };
