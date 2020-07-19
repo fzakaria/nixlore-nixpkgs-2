@@ -1,19 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable io cost and io latency block group controller
-Date: Sun, 19 Jul 2020 10:54:07 +0000
-Message-ID: <93430.r451120487@nixpkgs.nixlore.dev>
-In-Reply-To: <93430@nixpkgs.nixlore.dev>
-References: <93430@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Sun, 19 Jul 2020 11:00:19 +0000
+Message-ID: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93430#pullrequestreview-451120487
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[Yet another iteration.](https://nixos.org/nixpkgs/manual/#submitting-changes-staging-next-branch)
 
-Looks fine to me :)
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93465
+base-commit: ce55b09ad5d194368f71b0c2b92bffda794076fc
