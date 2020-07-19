@@ -1,28 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
-Date: Sun, 19 Jul 2020 19:48:38 +0000
-Message-ID: <93306.rc456947825@nixpkgs.nixlore.dev>
-In-Reply-To: <93306.rc456943444@nixpkgs.nixlore.dev>
-References: <93306@nixpkgs.nixlore.dev> <93306.rc456943444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/espanso: init module
+Date: Sun, 19 Jul 2020 19:50:45 +0000
+Message-ID: <93483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306#discussion_r456947825
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93483
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/kde-cli-tools.nix b/pkgs/desktops/plasma-5/kde-cli-tools.nix
-> @@ -11,4 +11,12 @@ mkDerivation {
-> [...]
-> +  postInstall = ''
-> +    cat > $out/bin/kdesu <<EOF
-> +    #! /bin/sh -e
-> +    export PATH="\''${PATH}:${kinit}/bin"
-> +    exec -a "\$0" $out/libexec/kf5/kdesu "\$@"
-> +    EOF
-> +    chmod +x $out/bin/kdesu
-> +  '';
+###### Motivation for this change
+Add module tied to the Espanso packaged merged in #86495. Already working on my machine for a little while.
 
-- have `kdesu` in `$PATH`
-- avoid an error about `kdeinit5` not found when running outside of plasma
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93483
+base-commit: 1d859196574ff05ceb5992c098818a1aedc731e7
