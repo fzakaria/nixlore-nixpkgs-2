@@ -1,23 +1,17 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Sun, 19 Jul 2020 15:33:26 +0000
-Message-ID: <93450.rc456922594@nixpkgs.nixlore.dev>
-In-Reply-To: <93450.rc456918132@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev> <93450.rc456918132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonvpn-gui: init at 2.1.1
+Date: Sun, 19 Jul 2020 15:33:31 +0000
+Message-ID: <93276.c660664154@nixpkgs.nixlore.dev>
+In-Reply-To: <93276@nixpkgs.nixlore.dev>
+References: <93276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r456922594
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93276#issuecomment-660664154
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -228,7 +228,7 @@ in
->        plexpy = 195;
->        grafana = 196;
->        skydns = 197;
-> -      # ripple-rest = 198; # unused, removed 2017-08-12
-> +      gerbera = 198;
-
-Thanks for the pointer ;)
+#93478
+Personally, I'd just do this.
+I don't know the reason people would still be using the original cli.
