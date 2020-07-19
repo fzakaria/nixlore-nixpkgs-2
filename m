@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: fix GOFLAGS
-Date: Sun, 19 Jul 2020 15:27:13 +0000
-Message-ID: <93455.c660663229@nixpkgs.nixlore.dev>
-In-Reply-To: <93455@nixpkgs.nixlore.dev>
-References: <93455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: 4.93 -> 4.94
+Date: Sun, 19 Jul 2020 15:28:43 +0000
+Message-ID: <93356.rc456922101@nixpkgs.nixlore.dev>
+In-Reply-To: <93356.rc456875787@nixpkgs.nixlore.dev>
+References: <93356@nixpkgs.nixlore.dev> <93356.rc456875787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93455#issuecomment-660663229
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93356#discussion_r456922101
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq wouldn't it make more sense to add support for it in buildGoModule?
+> diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+> @@ -92,11 +92,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -  meta = {
+> +  meta = with stdenv.lib; {
+>      homepage = "http://exim.org/";
+>      description = "A mail transfer agent (MTA)";
+> -    license = stdenv.lib.licenses.gpl3;
+> -    platforms = stdenv.lib.platforms.linux;
+> -    maintainers = [ stdenv.lib.maintainers.tv ];
+> +    license = with licenses; [ gpl3 ];
+
+Hm, it also seems to have this: https://github.com/Exim/exim/blob/master/src/LICENSE.opendmarc in case DMARC support is included.
