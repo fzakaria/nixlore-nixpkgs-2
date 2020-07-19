@@ -1,29 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exim: add DMARC support
-Date: Sun, 19 Jul 2020 08:37:41 +0000
-Message-ID: <93357.rc456879847@nixpkgs.nixlore.dev>
-In-Reply-To: <93357.r451110883@nixpkgs.nixlore.dev>
-References: <93357@nixpkgs.nixlore.dev> <93357.r451110883@nixpkgs.nixlore.dev>
+Subject: Re: There isn't a clear canonical way to refer to a specific package version.
+Date: Sun, 19 Jul 2020 08:37:48 +0000
+Message-ID: <93327.c660609777@nixpkgs.nixlore.dev>
+In-Reply-To: <93327@nixpkgs.nixlore.dev>
+References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93357#discussion_r456879847
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-660609777
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libopendmarc/default.nix b/pkgs/development/libraries/libopendmarc/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, libmilter }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libopendmarc";
-> +  version = "1.3.3";
-> +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +  buildInputs = [ libmilter ];
+> Maybe I'm missing something but what's even the point of having a functional packaging system when you can't reproduce the inputs? [...]
 
-```suggestion
-```
-
-Remove. The `--with-milter` flag is necessary, but that makes everything visible to libopendmarc, so it does not have to be added to `nativeBuildInputs` as well.
+You can.  Just check out the historic nixpkgs commit you want and you will reproduce the build, including all the old dependencies, etc.  I've done repo-wide `git bisect` over long history periods, multiple times, it's really nice.  (Most tarballs should get mirrored on cache.nixos.org IIRC and old binary builds are there as well.)  Note that typically those packages will depend on vulnerable OpenSSL, for example.  **If** that's what you want... I expect you mainly need a tool that will find you a suitable nixpkgs revision (some of the linked ones perhaps).
