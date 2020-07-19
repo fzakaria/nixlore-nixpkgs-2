@@ -1,34 +1,37 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] vala: 0.48.1 -> 0.48.7
-Date: Sun, 19 Jul 2020 11:01:00 +0000
-Message-ID: <93465.patch.519606eb119a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] flrig: 1.3.50 -> 1.3.51
+Date: Sun, 19 Jul 2020 11:01:01 +0000
+Message-ID: <93465.patch.9002e5c5335f@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/519606eb119aa38845ba1c10bd0a225a4a343d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/9002e5c5335f682e8fabddf31148e6bc90f48b40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vala/-/blob/0.48.7/NEWS
 ---
- pkgs/development/compilers/vala/default.nix | 4 ++--
+ pkgs/applications/radio/flrig/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 6afc14688aec..3b4cd1a5a790 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -123,8 +123,8 @@ in rec {
+diff --git a/pkgs/applications/radio/flrig/default.nix b/pkgs/applications/radio/flrig/default.nix
+index 968b2fd0df9b..d95d894bdef7 100644
+--- a/pkgs/applications/radio/flrig/default.nix
++++ b/pkgs/applications/radio/flrig/default.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.3.50";
++  version = "1.3.51";
+   pname = "flrig";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
+-    sha256 = "0fzrknzzi8kmzmrcfpc8rxr7v4a4ny6z6z5q5qwh95sp2kn2qzp9";
++    sha256 = "0aq4x0ai9q08ypfhzfj2inc4z3q39zq1l6h9as1kil9yn4zbay61";
    };
  
-   vala_0_48 = generic {
--    version = "0.48.1";
--    sha256 = "1m3igqlryj1161ymksy7666v7mp9l6gy0yfi4cvgd3wh1963jmzb";
-+    version = "0.48.7";
-+    sha256 = "0lswkb7gj0chas9n3l3dbrm9l71hs77adhvm2v600id2ipi37pi8";
-   };
- 
-   vala = vala_0_48;
+   buildInputs = [
