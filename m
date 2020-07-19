@@ -1,28 +1,45 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/users-groups: don't consider a system with Google OS Login inaccessible
-Date: Sun, 19 Jul 2020 00:35:28 +0000
-Message-ID: <93451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/users-groups: don't consider a system with Google OS Login inaccessible
+Date: Sun, 19 Jul 2020 00:35:29 +0000
+Message-ID: <93451.patch.2e4fb5cf4cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <93451@nixpkgs.nixlore.dev>
+References: <93451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93451/commits/2e4fb5cf4cb50870f93669a119b6b9d645c21b00
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-This allows disabling `users.mutableUsers` without configuring any authentication mechanisms (passwords, authorized SSH keys) other than Google OS Login.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows disabling users.mutableUsers without configuring any
+authentication mechanisms (passwords, authorized SSH keys) other than
+Google OS Login.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93451
-base-commit: 903a0cac04a10ca50ca461e2fad127d05b7f1419
+ nixos/modules/config/users-groups.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index ee64f785f5bf..56b7af98b617 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -581,7 +581,7 @@ in {
+         # password or an SSH authorized key. Privileged accounts are
+         # root and users in the wheel group.
+         assertion = !cfg.mutableUsers ->
+-          any id (mapAttrsToList (name: cfg:
++          any id ((mapAttrsToList (name: cfg:
+             (name == "root"
+              || cfg.group == "wheel"
+              || elem "wheel" cfg.extraGroups)
+@@ -591,7 +591,9 @@ in {
+              || cfg.passwordFile != null
+              || cfg.openssh.authorizedKeys.keys != []
+              || cfg.openssh.authorizedKeys.keyFiles != [])
+-          ) cfg.users);
++          ) cfg.users) ++ [
++            config.security.googleOsLogin.enable
++          ]);
+         message = ''
+           Neither the root account nor any wheel user has a password or SSH authorized key.
+           You must set one to prevent being locked out of your system.'';
