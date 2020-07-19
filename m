@@ -1,34 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox: add wrapGAppsHook
-Date: Sun, 19 Jul 2020 05:03:21 +0000
-Message-ID: <93459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: add wrapGAppsHook
+Date: Sun, 19 Jul 2020 05:03:22 +0000
+Message-ID: <93459.patch.db604c5ab2e1@nixpkgs.nixlore.dev>
+In-Reply-To: <93459@nixpkgs.nixlore.dev>
+References: <93459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93459/commits/db604c5ab2e11371f5b52ab614670dedb8e02d1a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #93289
-Original error is not reproduceable in my environment so @billop please test
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93459
-base-commit: 98c9ae41de70a724517f64c0a39d4c5f68373a7c
+ .../networking/instant-messengers/rambox/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index 74a644d189d4..d94749bdc4c3 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, xdg_utils, dpkg, makeWrapper, autoPatchelfHook
+-, libXtst, libXScrnSaver, gtk3, nss, alsaLib, udev, libnotify
++, libXtst, libXScrnSaver, gtk3, nss, alsaLib, udev, libnotify, wrapGAppsHook
+ }:
+ 
+ let
+@@ -18,7 +18,7 @@ in stdenv.mkDerivation rec {
+     };
+   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+ 
+-  nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook ];
++  nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook wrapGAppsHook ];
+   buildInputs = [ libXtst libXScrnSaver gtk3 nss alsaLib ];
+   runtimeDependencies = [ udev.lib libnotify ];
+ 
