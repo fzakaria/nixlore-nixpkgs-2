@@ -1,55 +1,54 @@
 From: "Darwin Corn" <me@ndarwincorn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] vimPlugins.vim-terraform-completion: init at 2019-07-28
-Date: Sun, 19 Jul 2020 00:07:51 +0000
-Message-ID: <93449.patch.44178a840c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] vimPlugins.ncm2-cssomni: init at 2018-07-09
+Date: Sun, 19 Jul 2020 00:07:52 +0000
+Message-ID: <93449.patch.cc7012acbefc@nixpkgs.nixlore.dev>
 In-Reply-To: <93449@nixpkgs.nixlore.dev>
 References: <93449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93449/commits/44178a840c39585305b9e1d7afecabcbfabcaedf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93449/commits/cc7012acbefcc1b4124f21c21e4663e3d2fcb570
 X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 13 +++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 14 insertions(+)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a795849bedff..e0d69a709817 100644
+index e0d69a709817..eacd00c81087 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6481,6 +6481,19 @@ let
-     meta.homepage = "https://github.com/hashivim/vim-terraform/";
+@@ -2254,6 +2254,18 @@ let
+     meta.homepage = "https://github.com/ncm2/ncm2-bufword/";
    };
  
-+  vim-terraform-completion = buildVimPluginFrom2Nix {
-+    pname = "vim-terraform-completion";
-+    version = "2019-07-28";
++  ncm2-cssomni = buildVimPluginFrom2Nix {
++    pname = "ncm2-cssomni";
++    version = "2018-07-09";
 +    src = fetchFromGitHub {
-+      owner = "juliosueiras";
-+      repo = "vim-terraform-completion";
-+      rev = "1c8792d1e85154aa6fc05eb746711bf2df2274d9";
-+      sha256 = "0j87vhxkrv8sdrlv9w5p2zkiv9ssb3rckbffjcfhn9365d41bhgr";
-+      fetchSubmodules = true;
++      owner = "ncm2";
++      repo = "ncm2-cssomni";
++      rev = "adaf78b921ee4320fd9d7adaa5bff7f3794f373a";
++      sha256 = "0z79n1fivw60whx2fy6239lq8c2xnbzzadijplj51gy34jk4hki0";
 +    };
-+    meta.homepage = "https://github.com/juliosueiras/vim-terraform-completion/";
++    meta.homepage = "https://github.com/ncm2/ncm2-cssomni/";
 +  };
 +
-   vim-test = buildVimPluginFrom2Nix {
-     pname = "vim-test";
-     version = "2020-07-15";
+   ncm2-jedi = buildVimPluginFrom2Nix {
+     pname = "ncm2-jedi";
+     version = "2019-11-19";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 5d6d4e7afc5b..a372cad818ef 100644
+index a372cad818ef..74ed462057d5 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -191,6 +191,7 @@ jsfaint/gen_tags.vim
- JuliaEditorSupport/deoplete-julia
- JuliaEditorSupport/julia-vim
- Julian/vim-textobj-variable-segment
-+juliosueiras/vim-terraform-completion
- junegunn/fzf.vim
- junegunn/goyo.vim
- junegunn/gv.vim
+@@ -318,6 +318,7 @@ nbouscal/vim-stylish-haskell
+ ncm2/float-preview.nvim
+ ncm2/ncm2
+ ncm2/ncm2-bufword
++ncm2/ncm2-cssomni
+ ncm2/ncm2-jedi
+ ncm2/ncm2-path
+ ncm2/ncm2-tmux
