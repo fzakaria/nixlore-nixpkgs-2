@@ -1,31 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpt: init at v0.31.0
-Date: Sun, 19 Jul 2020 18:23:31 +0000
-Message-ID: <93330.c660686956@nixpkgs.nixlore.dev>
-In-Reply-To: <93330@nixpkgs.nixlore.dev>
-References: <93330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: Request credentials only for selected pools
+Date: Sun, 19 Jul 2020 18:26:01 +0000
+Message-ID: <93395.rc456939563@nixpkgs.nixlore.dev>
+In-Reply-To: <93395.rc456765505@nixpkgs.nixlore.dev>
+References: <93395@nixpkgs.nixlore.dev> <93395.rc456765505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93330#issuecomment-660686956
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93395#discussion_r456939563
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to test the build fast without using `nixos-rebuild build``on my git branch of nixpkgs ?
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -517,9 +522,18 @@ in
+> [...]
+> -                    (case "$kl" in
+> +                    (${if isBool cfgZfs.requestEncryptionCredentials
+> +                       then "" # requestEncryptionCredentials was true, so we loop over all (we insert no check)
+> +                       else ''
+> +                         if ! echo '${concatStringsSep cfgZfs.requestEncryptionCredentials "\n"}' | grep -qx "$ds"; then
+> +                           continue
+> +                         fi
+> +                       ''}
 
-If you are in the top-level nixpkgs directory, you can run
-
-```
-nix-build -A kpt
-```
-
-This will build the derivation and create a `result` symlink to the output. You can then peek around in `result/` and e.g. run `result/bin/kpt`. Although I rarely use it, you can also use nix-shell. E.g.:
-
-```
-nix-shell -I nixpkgs=. --pure -p kpt
-```
-
-Which will put you in a development shell as if `kpt` was a dependency (so you can also run it).
-
-Finally, there is nixpkgs-review, which also builds any package dependent on the package that you changed (though of course, that is less important for a new package).
+Your first suggestion looks more readable.
