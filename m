@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] libwacom: 1.3 -> 1.4.1
-Date: Sun, 19 Jul 2020 11:00:57 +0000
-Message-ID: <93465.patch.573bff4f040c@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libgcrypt: 1.8.5 -> 1.8.6
+Date: Sun, 19 Jul 2020 11:00:58 +0000
+Message-ID: <93465.patch.a60b1860110b@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/573bff4f040c91d45bb9e6033dc9e5332589c6aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/a60b1860110be4ef32fe98df9d17235cd55c795a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00001.html
+for release information
 ---
- pkgs/development/libraries/libwacom/default.nix | 4 ++--
+ pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-index c33317550b5f..e762ead19231 100644
---- a/pkgs/development/libraries/libwacom/default.nix
-+++ b/pkgs/development/libraries/libwacom/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index 49aaec66c29b..d49fa37325aa 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -6,11 +6,11 @@ assert enableCapabilities -> stdenv.isLinux;
  
  stdenv.mkDerivation rec {
-   pname = "libwacom";
--  version = "1.3";
-+  version = "1.4.1";
+   pname = "libgcrypt";
+-  version = "1.8.5";
++  version = "1.8.6";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${version}";
--    sha256 = "12g8jb67wj6sgg9ar2w8kkw1m1431rn9nd0j64qkrd3vy9g4l0hk";
-+    sha256 = "0m96zjj832l18rzg9l31ambm6rv9vnh2a1sfk8531da8m347z287";
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
+-    sha256 = "1hvsazms1bfd769q0ngl0r9g5i4m9mpz9jmvvrdzyzk3rfa2ljiv";
++    sha256 = "0xdrsxgqw5v7szshjdgdv60rgpvzzaqic32ahqrzr6bvc402gfhc";
    };
  
-   nativeBuildInputs = [ pkgconfig meson ninja doxygen ];
+   outputs = [ "out" "dev" "info" ];
