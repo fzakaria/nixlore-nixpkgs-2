@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] libqmi: 1.25.900 -> 1.26.0
-Date: Sun, 19 Jul 2020 11:00:46 +0000
-Message-ID: <93465.patch.d8af01bea773@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nspr: 4.25 -> 4.26
+Date: Sun, 19 Jul 2020 11:00:47 +0000
+Message-ID: <93465.patch.cebca41b3c94@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/d8af01bea773184b01f0667c2e27249b9c544e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/cebca41b3c942568d1fc37ad963d428273e4a846
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libqmi/default.nix | 4 ++--
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 15a2a1db18fa..e577b403823e 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 31a9f7f20d1a..9ab89aaefbfe 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -2,7 +2,7 @@
+ , CoreServices ? null
+ , buildPackages }:
  
- stdenv.mkDerivation rec {
-   pname = "libqmi";
--  version = "1.25.900";
-+  version = "1.26.0";
+-let version = "4.25"; in
++let version = "4.26"; in
+ 
+ stdenv.mkDerivation {
+   pname = "nspr";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
--    sha256 = "0a96f4ab7qy4szwzqs8ir2mvsnpqzk7zsiv6zahlhpf0jhp1vxf7";
-+    sha256 = "0h3fzmjlla7ib9wn4rv98bm40y2k28jcl29da4hjwyaqmvh2j13z";
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "0mjjk2b7ika3v4y99cnaqz3z1iq1a50r1psn9i3s87gr46z0khqb";
++    sha256 = "0gbp3g9p4nhf0zrlvqi5883sqb9zdw0wk83lccpgskxphlni97gw";
    };
  
-   outputs = [ "out" "dev" "devdoc" ];
+   patches = [
