@@ -1,32 +1,36 @@
-From: "Oro" <Oro@users.noreply.github.com>
+From: "Marco Orovecchia" <marco@orovecchia.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioharmony: 0.2.3 -> 0.2.5
-Date: Sun, 19 Jul 2020 08:29:47 +0000
-Message-ID: <93464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioharmony: 0.2.3 -> 0.2.5
+Date: Sun, 19 Jul 2020 08:29:48 +0000
+Message-ID: <93464.patch.7ccb56a6a066@nixpkgs.nixlore.dev>
+In-Reply-To: <93464@nixpkgs.nixlore.dev>
+References: <93464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93464/commits/7ccb56a6a066f515681e528b3cf198137f168a71
 X-GitHub-Login: Oro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to latest release
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93464
-base-commit: 5bb161af084d00bb7ae3a8e9323d395d777ab12c
+ pkgs/development/python-modules/aioharmony/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
+index 09b6919495de..c0be6bf1455d 100644
+--- a/pkgs/development/python-modules/aioharmony/default.nix
++++ b/pkgs/development/python-modules/aioharmony/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioharmony";
+-  version = "0.2.3";
++  version = "0.2.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "445323810978454ba3b32be53ba6b43cf9948586de3f9734b8743b55858b3cc7";
++    sha256 = "11mv52dwyccza09nbh2l7r9l3k06c5rzml3zinqbyznfxg3gaxi0";
+   };
+ 
+   disabled = !isPy3k;
