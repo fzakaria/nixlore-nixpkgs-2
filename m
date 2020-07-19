@@ -1,16 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] curseofwar,curseofwar-sdl: 1.2.0 -> 1.3.0
-Date: Sun, 19 Jul 2020 14:17:26 +0000
-Message-ID: <93405.c660650416@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2020 14:23:11 +0000
+Message-ID: <93405.c660651619@nixpkgs.nixlore.dev>
 In-Reply-To: <93405@nixpkgs.nixlore.dev>
 References: <93405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405#issuecomment-660650416
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405#issuecomment-660651619
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Uggh, I keep mixing them up.
+/status needs_reviewer
