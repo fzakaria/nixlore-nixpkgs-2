@@ -1,51 +1,63 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] connman-ncurses: support json_c-0.14
-Date: Sun, 19 Jul 2020 11:00:29 +0000
-Message-ID: <93465.patch.9d1b3a1555ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] multipath-tools: support json_c-0.14
+Date: Sun, 19 Jul 2020 11:00:30 +0000
+Message-ID: <93465.patch.542c8ff8938e@nixpkgs.nixlore.dev>
 In-Reply-To: <93465@nixpkgs.nixlore.dev>
 References: <93465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/9d1b3a1555ff4a114ca05be19a621cbb2c752f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93465/commits/542c8ff8938e92e6c55050058fa0691499453ced
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/connman/connman-ncurses/default.nix  | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../linux/multipath-tools/default.nix         |  5 +++++
+ .../linux/multipath-tools/json-c-0.14.patch   | 21 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
 
-diff --git a/pkgs/tools/networking/connman/connman-ncurses/default.nix b/pkgs/tools/networking/connman/connman-ncurses/default.nix
-index 7bfb4571e107..1e7f54f9ddbe 100644
---- a/pkgs/tools/networking/connman/connman-ncurses/default.nix
-+++ b/pkgs/tools/networking/connman/connman-ncurses/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, dbus, json_c, ncurses, connman }:
-+{ stdenv, fetchpatch, fetchFromGitHub, autoreconfHook, pkgconfig, dbus, json_c, ncurses, connman }:
- 
- stdenv.mkDerivation {
-   pname = "connman-ncurses";
-@@ -11,12 +11,21 @@ stdenv.mkDerivation {
-     sha256 = "1831r0776fv481g8kgy1dkl750pzv47835dw11sslq2k6mm6i9p1";
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index d60b4a9a549d..1c00ed9887df 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1mgjylklh1cx8px8ffgl12kyc0ln3445vbabd2sy8chq31rpiiq8";
    };
  
 +  patches = [
-+    # Fix build with json-c 0.14
-+    (fetchpatch {
-+      url = "https://github.com/void-linux/void-packages/raw/5830ce60e922b7dced8157ededda8c995adb3bb9/srcpkgs/connman-ncurses/patches/lowercase-boolean.patch";
-+      extraPrefix = "";
-+      sha256 = "uK83DeRyXS2Y0ZZpTYvYNh/1ZM2QQ7QpajiBztaEuSM=";
-+    })
++    # fix build with json-c 0.14 https://www.redhat.com/archives/dm-devel/2020-May/msg00261.html
++    ./json-c-0.14.patch
 +  ];
 +
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
- 
-   buildInputs = [ dbus ncurses json_c connman ];
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error";
--  
-+
-   installPhase = ''
-     mkdir -p "$out/bin"
-     cp -va connman_ncurses "$out/bin/"
+   postPatch = ''
+     substituteInPlace libmultipath/Makefile --replace /usr/include/libdevmapper.h ${lvm2}/include/libdevmapper.h
+     sed -i -re '
+diff --git a/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch b/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
+new file mode 100644
+index 000000000000..d5fee4248830
+--- /dev/null
++++ b/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
+@@ -0,0 +1,21 @@
++diff --git a/libdmmp/libdmmp_private.h b/libdmmp/libdmmp_private.h
++index ac85b63f..b1a6ddea 100644
++--- a/libdmmp/libdmmp_private.h
+++++ b/libdmmp/libdmmp_private.h
++@@ -30,6 +30,7 @@
++ #include <stdint.h>
++ #include <string.h>
++ #include <assert.h>
+++#include <stdbool.h>
++ #include <json.h>
++ 
++ #include "libdmmp/libdmmp.h"
++@@ -82,7 +83,7 @@ static out_type func_name(struct dmmp_context *ctx, const char *var_name) { \
++ do { \
++ 	json_type j_type = json_type_null; \
++ 	json_object *j_obj_tmp = NULL; \
++-	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != TRUE) { \
+++	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != true) { \
++ 		_error(ctx, "Invalid JSON output from multipathd IPC: " \
++ 		       "key '%s' not found", key); \
++ 		rc = DMMP_ERR_IPC_ERROR; \
