@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtserialbus: init at 5.12
-Date: Sun, 19 Jul 2020 19:46:03 +0000
-Message-ID: <89846.merged.1595187963@nixpkgs.nixlore.dev>
-In-Reply-To: <89846@nixpkgs.nixlore.dev>
-References: <89846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron: mark insecure versions (3,4,5) and require explicit version of electron in packages
+Date: Mon, 20 Jul 2020 16:05:57 +0000
+Message-ID: <89758.c661134157@nixpkgs.nixlore.dev>
+In-Reply-To: <89758@nixpkgs.nixlore.dev>
+References: <89758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89846
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89758#issuecomment-661134157
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cfca0877768f34fc163b3cbe8ba699e84aef45e.
+Marked electron versions 3, 4, 5 insecure (in 1499874) as per https://github.com/NixOS/nixpkgs/issues/93264, https://github.com/NixOS/nixpkgs/issues/93254, https://github.com/NixOS/nixpkgs/issues/93257
