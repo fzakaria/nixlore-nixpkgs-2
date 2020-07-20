@@ -1,21 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 3270font not in packages.json
-Date: Mon, 20 Jul 2020 04:10:09 +0000
-Message-ID: <93501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediainfo-gui: use gtk3
+Date: Mon, 20 Jul 2020 04:12:13 +0000
+Message-ID: <93502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93501
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93502
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Does not appear in
+###### Motivation for this change
 
-https://nixos.org/nixos/packages.html?channel=nixpkgs-unstable&query=3270font
-https://search.nixos.org/packages?query=3270font&from=0&size=15&sort=relevance&channel=unstable
-https://repology.org/project/3270font/versions
+We were compiling against an old wxgtk that pulled in gtk2. Instead use
+a more recent version compiled against gtk3.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93501
+GitHub: https://github.com/NixOS/nixpkgs/pull/93502
+base-commit: 7df7d37cac4b7094d5104a35f2a06ec14edd0a22
