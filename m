@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-matrix: set c compiler to cc, fixes build on osx
-Date: Mon, 20 Jul 2020 12:55:04 +0000
-Message-ID: <91978.merged.1595249704@nixpkgs.nixlore.dev>
-In-Reply-To: <91978@nixpkgs.nixlore.dev>
-References: <91978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
+Date: Mon, 20 Jul 2020 15:16:56 +0000
+Message-ID: <91777.c661103752@nixpkgs.nixlore.dev>
+In-Reply-To: <91777@nixpkgs.nixlore.dev>
+References: <91777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91978
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#issuecomment-661103752
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 083772d7eeb0920191fe6d005d5c0e66dcbb2ffc.
+Is this good for staging or should I test (some of) the rebuilds? I don't think I can handle such a large rebuild, for starterts it requires 67GB of sources.
