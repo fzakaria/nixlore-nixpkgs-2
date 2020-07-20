@@ -1,22 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontpreview: init at 1.0.6
-Date: Mon, 20 Jul 2020 16:32:45 +0000
-Message-ID: <93535.c661160983@nixpkgs.nixlore.dev>
-In-Reply-To: <93535@nixpkgs.nixlore.dev>
-References: <93535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsg: use a build of wxGTK without gstreamer plugins
+Date: Mon, 20 Jul 2020 16:38:40 +0000
+Message-ID: <93540.merged.1595263120@nixpkgs.nixlore.dev>
+In-Reply-To: <93540@nixpkgs.nixlore.dev>
+References: <93540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93535#issuecomment-661160983
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93540
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is an implicit dependency on `getopt` (thus `util-linux`):
-> 
-> ```
-> $ wrapit `realpath results/fontpreview/bin/fontpreview`
-> /nix/store/xkr30dknc388z82r5zi9fyyas0386v1b-fontpreview-1.0.6/bin/.fontpreview-wrapped: line 167: getopt: command not found
-> ```
-
-Thanks, I introduced the `getopt` package as a dependency.
+Merged into master as c64722a7b198dbfa2b5c953e010ec910a91de8bf.
