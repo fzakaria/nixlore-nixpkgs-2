@@ -1,35 +1,59 @@
-From: "laikq" <laikq@users.noreply.github.com>
+From: "laikq" <55911173+laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update friture to master branch, add necessary python packages
-Date: Mon, 20 Jul 2020 16:48:09 +0000
-Message-ID: <93543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python: pa_ringbuffer: init at 0.1.3
+Date: Mon, 20 Jul 2020 16:48:10 +0000
+Message-ID: <93543.patch.b1e2bfe578cf@nixpkgs.nixlore.dev>
+In-Reply-To: <93543@nixpkgs.nixlore.dev>
+References: <93543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93543/commits/b1e2bfe578cfcf1c86fded6d1cdc7bf968fbffd0
 X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package upgrade. I didn't upgrade to v0.41 because there were [two](https://github.com/tlecomte/friture/commit/e5c945a13d6f1d9de1cbb88c2b916fdb0401a5be#diff-ea9d37ceb9e1cd81324233c69786dbe1) [issues](https://github.com/tlecomte/friture/commit/1997a79e83e25f28a410d0406292fc1506dea719) with it that broke the package.
-
-I didn't run tests for the python packages added with these commits, but friture seems to be able to use them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93543
-base-commit: ccf01af387838dc451283e50a64dbe83b1899474
+ .../python-modules/pa-ringbuffer/default.nix  | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pa-ringbuffer/default.nix
+
+diff --git a/pkgs/development/python-modules/pa-ringbuffer/default.nix b/pkgs/development/python-modules/pa-ringbuffer/default.nix
+new file mode 100644
+index 000000000000..fd05e7e8052e
+--- /dev/null
++++ b/pkgs/development/python-modules/pa-ringbuffer/default.nix
+@@ -0,0 +1,20 @@
++{ fetchFromGitHub, buildPythonPackage, lib }:
++
++buildPythonPackage rec {
++  pname = "pa-ringbuffer";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "spatialaudio";
++    repo = "python-pa-ringbuffer";
++    rev = "${version}";
++    sha256 = "0afpydy1l20hd1xncjppjhqa2c8dj5h9nlv4z8m55cs9hc9h1mxv";
++  };
++
++  meta = {
++    description = "Adds ring buffer functionality";
++    homepage = "https://github.com/spatialaudio/python-pa-ringbuffer";
++    maintainers = with lib.maintainers; [ laikq ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e17ccce7f27f..015adf0c6b94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3238,6 +3238,8 @@ in {
+ 
+   libagent = callPackage ../development/python-modules/libagent { };
+ 
++  pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
++
+   libais = callPackage ../development/python-modules/libais { };
+ 
+   libarchive-c = callPackage ../development/python-modules/libarchive-c { inherit (pkgs) libarchive; };
