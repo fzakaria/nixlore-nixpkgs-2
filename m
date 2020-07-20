@@ -1,39 +1,37 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] haskellPackages.streaming-osm: 1.0.1 -> 1.0.2
-Date: Mon, 20 Jul 2020 18:48:22 +0000
-Message-ID: <93550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.streaming-osm: 1.0.1 -> 1.0.2
+Date: Mon, 20 Jul 2020 18:48:23 +0000
+Message-ID: <93550.patch.4a9973a0175b@nixpkgs.nixlore.dev>
+In-Reply-To: <93550@nixpkgs.nixlore.dev>
+References: <93550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93550/commits/4a9973a0175b67d77bd7cb57c513689116ab5fd2
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This fixes a [bug in the parser](https://github.com/fosskers/streaming-osm/issues/3), where member IDs in Openstreetmap files
+This fixes a bug in the parser, where member IDs in Openstreetmap files
 were not correctly parsed.
 
-This update significantly increases the usability of the package. Also it's a leaf.
-
-###### Things done
-
-Partial backport of 91a8ed37af2da06cd9808906440eadf3e9d3910f.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This update significantly increases the usability of the package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93550
-base-commit: a674930d15779ec0a989fa81edff98b6e2272dae
+ pkgs/development/haskell-modules/hackage-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 57157d6d221e..8471b05a61ff 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -232648,8 +232648,8 @@ self: {
+      }:
+      mkDerivation {
+        pname = "streaming-osm";
+-       version = "1.0.1";
+-       sha256 = "0rsyp7lzsj254i7r6gak48fwlpkbq9i7aw4mjdmym4y55mhj1d64";
++       version = "1.0.2";
++       sha256 = "0szw191ixqdm1cbmz0i987mm3ipr0aydjw3vq4q0yky4q7wkimc6";
+        libraryHaskellDepends = [
+          attoparsec base bytestring containers resourcet streaming
+          streaming-attoparsec streaming-bytestring text transformers vector
