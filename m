@@ -1,15 +1,20 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MythTV: 30.0 -> 31.0
-Date: Mon, 20 Jul 2020 14:55:37 +0000
-Message-ID: <93486.c661091132@nixpkgs.nixlore.dev>
-In-Reply-To: <93486@nixpkgs.nixlore.dev>
-References: <93486@nixpkgs.nixlore.dev>
+Subject: Re: llvm-binutils links llvm-diff to diff
+Date: Mon, 20 Jul 2020 14:56:22 +0000
+Message-ID: <93523.c661091591@nixpkgs.nixlore.dev>
+In-Reply-To: <93523@nixpkgs.nixlore.dev>
+References: <93523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93486#issuecomment-661091132
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93523#issuecomment-661091591
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a force-push. Maybe the new commit will build?
+:-)  The current code in `pkgs/development/compilers/llvm/*/bintools.nix` is:
+```bash
+   for prog in ${llvm}/bin/*; do
+     ln -s $prog $out/bin/${prefix}$(echo $(basename $prog) | sed -e "s|llvm-||")
+     # ...
+```
