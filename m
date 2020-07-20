@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: 0.12.0 -> 0.12.1
-Date: Mon, 20 Jul 2020 22:36:00 +0000
-Message-ID: <93551.c661392235@nixpkgs.nixlore.dev>
-In-Reply-To: <93551@nixpkgs.nixlore.dev>
-References: <93551@nixpkgs.nixlore.dev>
+Subject: Re: ZFS Module for linux-surface kernel, or ZFS-DKMS Package
+Date: Mon, 20 Jul 2020 22:36:06 +0000
+Message-ID: <93504.c661392323@nixpkgs.nixlore.dev>
+In-Reply-To: <93504@nixpkgs.nixlore.dev>
+References: <93504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93551#issuecomment-661392235
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93504#issuecomment-661392323
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build docker-machine-hyperkit docker-machine-kvm2
+Would [this reddit thread](https://www.reddit.com/r/NixOS/comments/428xja/help_overriding_a_kernel_module/) happen to be on the right track?
