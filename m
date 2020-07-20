@@ -1,32 +1,39 @@
-From: "juskrey" <juskrey@users.noreply.github.com>
+From: "Stanislav Yurin" <juskrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] move Resilio Sync directory_root option to config root, fixes #93460
-Date: Mon, 20 Jul 2020 07:29:14 +0000
-Message-ID: <93512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] move directory_root option to config root
+Date: Mon, 20 Jul 2020 07:29:15 +0000
+Message-ID: <93512.patch.4c03b0d765ea@nixpkgs.nixlore.dev>
+In-Reply-To: <93512@nixpkgs.nixlore.dev>
+References: <93512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93512/commits/4c03b0d765ea0962677c3dcf518f42834b27e50f
 X-GitHub-Login: juskrey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Resilio Sync config generation was invalid, at least for Resilio SYnc versions 2.6+
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fixes https://github.com/NixOS/nixpkgs/issues/93460
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93512
-base-commit: a8546a078df91b2fa3a37395698a7224e35408bb
+ nixos/modules/services/networking/resilio.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index 266318296d7a..6193d7340fc4 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -30,12 +30,12 @@ let
+     download_limit = cfg.downloadLimit;
+     upload_limit = cfg.uploadLimit;
+     lan_encrypt_data = cfg.encryptLAN;
+-  } // optionalAttrs cfg.enableWebUI {
++  } // optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; }
++    // optionalAttrs cfg.enableWebUI {
+     webui = { listen = "${cfg.httpListenAddr}:${toString cfg.httpListenPort}"; } //
+       (optionalAttrs (cfg.httpLogin != "") { login = cfg.httpLogin; }) //
+       (optionalAttrs (cfg.httpPass != "") { password = cfg.httpPass; }) //
+-      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; }) //
+-      (optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; });
++      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; });
+   } // optionalAttrs (sharedFoldersRecord != []) {
+     shared_folders = sharedFoldersRecord;
+   }));
