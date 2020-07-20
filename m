@@ -1,49 +1,34 @@
-From: "ajs124" <git@ajs124.de>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nss: try to fix darwin build
-Date: Mon, 20 Jul 2020 14:26:13 +0000
-Message-ID: <93534.patch.8f925208cde5@nixpkgs.nixlore.dev>
-In-Reply-To: <93534@nixpkgs.nixlore.dev>
-References: <93534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
+Date: Mon, 20 Jul 2020 14:26:20 +0000
+Message-ID: <93306.rc457435872@nixpkgs.nixlore.dev>
+In-Reply-To: <93306.patch.983c69c0f64c@nixpkgs.nixlore.dev>
+References: <93306@nixpkgs.nixlore.dev> <93306.patch.983c69c0f64c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93534/commits/8f925208cde51b12bbce209c635d641c9ca31751
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306#discussion_r457435872
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/desktops/plasma-5/kde-cli-tools.nix b/pkgs/desktops/plasma-5/kde-cli-tools.nix
+> @@ -11,4 +11,12 @@ mkDerivation {
+> [...]
+>    ];
+> +  postInstall = ''
+> +    cat > $out/bin/kdesu <<EOF
+> +    #! /bin/sh -e
+> +    export PATH="\''${PATH}:${kinit}/bin"
+> +    exec -a "\$0" $out/libexec/kf5/kdesu "\$@"
+> +    EOF
+> +    chmod +x $out/bin/kdesu
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 12a2e49e9294..ab1f05044708 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames, buildPackages, ninja }:
-+{ stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja }:
- 
- let
-   nssPEM = fetchurl {
-@@ -19,7 +19,8 @@ in stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ];
-+  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
-+    ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
- 
-   buildInputs = [ zlib sqlite ]
-     ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-@@ -53,10 +54,6 @@ in stdenv.mkDerivation rec {
- 
-   patchFlags = [ "-p0" ];
- 
--  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
--    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
--  '';
--
-   outputs = [ "out" "dev" "tools" ];
- 
-   preConfigure = "cd nss";
+The preferred way to do this is:
+
+```suggestion
+    makeWrapper $out/libexec/kf5/kdesu $out/bin/kdesu \
+        --suffix PATH : ${lib.getBin kinit}/bin
+```
+
+This requires `makeWrapper` in `nativeBuildInputs`.
