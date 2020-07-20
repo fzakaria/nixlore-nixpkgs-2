@@ -1,35 +1,53 @@
-From: "Tyson Whitehead" <twhitehead@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Purity checking should accept $TMP and not just /tmp
-Date: Mon, 20 Jul 2020 21:59:06 +0000
-Message-ID: <93560.patch.1465e2ac1680@nixpkgs.nixlore.dev>
-In-Reply-To: <93560@nixpkgs.nixlore.dev>
-References: <93560@nixpkgs.nixlore.dev>
+Subject: appimage-run can't find GSettings schemas
+Date: Mon, 20 Jul 2020 23:04:28 +0000
+Message-ID: <93561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93560/commits/1465e2ac16809387fd4a4483dc99f0a717bed315
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93561
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/wrapper-common/utils.bash | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+AppImages on presumably non-Gnome systems cannot find GSettings schemas.
 
-diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index 8c4680a8e446..ce569ac2b8c4 100644
---- a/pkgs/build-support/wrapper-common/utils.bash
-+++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -69,9 +69,9 @@ badPath() {
-     # directory (including the build directory).
-     test \
-         "$p" != "/dev/null" -a \
--        "${p:0:${#NIX_STORE}}" != "$NIX_STORE" -a \
--        "${p:0:4}" != "/tmp" -a \
--        "${p:0:${#NIX_BUILD_TOP}}" != "$NIX_BUILD_TOP"
-+        "${p#${NIX_STORE}}" = "$p" -a \
-+        "${p#${TMP:-/tmp}}" = "$p" -a \
-+        "${p#${NIX_BUILD_TOP}}" = "$p"
- }
- 
- expandResponseParams() {
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Download https://github.com/project-slippi/slippi-desktop-app/releases/download/v1.4.5/Slippi-Launcher-1.4.5-x86_64.AppImage
+2. `chmod +x Slippi-Launcher-1.4.5-x86_64.AppImage`
+3. `appimage-run Slippi-Launcher-1.4.5-x86_64.AppImage`
+4. Click "Configure Settings"
+5. Attempt to specify a path by pressing the upload icon
+
+This will cause the appimage to crash with the error message:
+`(slippi-desktop-app:30146): GLib-GIO-ERROR **: 16:00:35.251: No GSettings schemas are installed on the system`
+
+**Expected behavior**
+App shouldn't crash and open up a filesystem dialog.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.51, NixOS, 20.03.2533.76adfc180c0 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2533.76adfc180c0, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93561
