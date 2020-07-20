@@ -1,27 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-containers: init at 1.11.2
-Date: Mon, 20 Jul 2020 13:44:04 +0000
-Message-ID: <93526.rc457396918@nixpkgs.nixlore.dev>
-In-Reply-To: <93526.rc457387088@nixpkgs.nixlore.dev>
-References: <93526@nixpkgs.nixlore.dev> <93526.rc457387088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icu: 64 -> 67
+Date: Mon, 20 Jul 2020 13:49:48 +0000
+Message-ID: <93482.r451623535@nixpkgs.nixlore.dev>
+In-Reply-To: <93482@nixpkgs.nixlore.dev>
+References: <93482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r457396918
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93482#pullrequestreview-451623535
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/kata-containers/default.nix b/pkgs/applications/virtualization/kata-containers/default.nix
-> @@ -0,0 +1,193 @@
-> [...]
-> +    };
-> +
-> +    goPackagePath = "github.com/kata-containers/agent";
-> +
-> +    inherit setSourceRoot;
-> +
-> +    nativeBuildInputs = [ pkgconfig go ];
-> +    buildInputs = [ libseccomp ];
+Approved.
 
-Good catch, `seccomp` is now enabled, thanks!
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
