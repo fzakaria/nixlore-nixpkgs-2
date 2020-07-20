@@ -1,31 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lv2: fix build on darwin
-Date: Mon, 20 Jul 2020 12:54:49 +0000
-Message-ID: <93528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] serd: enable on darwin
+Date: Mon, 20 Jul 2020 12:54:50 +0000
+Message-ID: <93528.patch.cff2331900d5@nixpkgs.nixlore.dev>
+In-Reply-To: <93528@nixpkgs.nixlore.dev>
+References: <93528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93528/commits/cff2331900d53b42ba5455ed35d63cb71ed28874
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93528
-base-commit: 93fc9b99b63399527456d9f2fe60934ca29efe6e
+ pkgs/development/libraries/serd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
+index 6829275e99e4..88fd1ea82d3b 100644
+--- a/pkgs/development/libraries/serd/default.nix
++++ b/pkgs/development/libraries/serd/default.nix
+@@ -16,6 +16,6 @@ stdenv.mkDerivation rec {
+     description = "A lightweight C library for RDF syntax which supports reading and writing Turtle and NTriples";
+     license = licenses.mit;
+     maintainers = [ maintainers.goibhniu ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
