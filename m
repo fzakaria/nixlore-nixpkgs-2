@@ -1,15 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-containers: init at 1.11.2
-Date: Mon, 20 Jul 2020 13:18:55 +0000
-Message-ID: <93526.c661034220@nixpkgs.nixlore.dev>
-In-Reply-To: <93526@nixpkgs.nixlore.dev>
-References: <93526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio{,-headless}-experimental: 0.18.34 -> 0.18.36
+Date: Mon, 20 Jul 2020 13:19:25 +0000
+Message-ID: <93525.c661034475@nixpkgs.nixlore.dev>
+In-Reply-To: <93525@nixpkgs.nixlore.dev>
+References: <93525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#issuecomment-661034220
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93525#issuecomment-661034475
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone is brave enough to build kernel/initrd/image using nixos, it would be super awesome. For now i have no plan, i just want secure dev environments that can run nixos based container with systemd and podman in podman.
+Result of `nixpkgs-review pr 93525` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- factorio-experimental
+
+- factorio-headless-experimental
