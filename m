@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python-gyp: update with python3 support + drop python2 dependency in nss build
-Date: Mon, 20 Jul 2020 15:05:18 +0000
-Message-ID: <93534.c661096817@nixpkgs.nixlore.dev>
-In-Reply-To: <93534@nixpkgs.nixlore.dev>
-References: <93534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontpreview: init at 1.0.6
+Date: Mon, 20 Jul 2020 15:12:45 +0000
+Message-ID: <93535.c661101183@nixpkgs.nixlore.dev>
+In-Reply-To: <93535@nixpkgs.nixlore.dev>
+References: <93535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93534#issuecomment-661096817
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93535#issuecomment-661101183
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I missed that.  OK.
-@GrahamcOfBorg build nss
+@GrahamcOfBorg build fontpreview
