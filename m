@@ -1,34 +1,31 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsg: use a build of wxGTK without gstreamer plugins
-Date: Mon, 20 Jul 2020 15:48:38 +0000
-Message-ID: <93540.patch.3cd32ddf3a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <93540@nixpkgs.nixlore.dev>
-References: <93540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: init at 1.6.5
+Date: Mon, 20 Jul 2020 15:51:23 +0000
+Message-ID: <93484.c661124409@nixpkgs.nixlore.dev>
+In-Reply-To: <93484@nixpkgs.nixlore.dev>
+References: <93484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93540/commits/3cd32ddf3a9d52a693bec2fb20588277600202e9
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93484#issuecomment-661124409
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> This seems like a pretty straightforward Go project:
+> 
+> ```
+> $ istioctl/cmd/istioctl
+> $ go build
+> $ ls -l istioctl
+> -rwxr-xr-x 1 daniel users 123085651 Jul 20 17:20 istioctl
+> ```
+> 
+> So, this could just be built with `buildGoModule` or `buildGoPackage`. Building from source is highly preferred over packaging binaries.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f697e9cfda06..45f80f371e87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24066,7 +24066,10 @@ in
-   frozen-bubble = callPackage ../games/frozen-bubble { };
- 
-   fsg = callPackage ../games/fsg {
--    wxGTK = wxGTK28.override { unicode = false; };
-+    wxGTK = wxGTK28.override {
-+      unicode = false;
-+      gst-plugins-base = null;
-+    };
-   };
- 
-   galaxis = callPackage ../games/galaxis { };
+Agreed and adapted! The binary is pretty huge though.`
+
+```
+$ du -ah (which istioctl)
+101M	/nix/store/sxzlfz98ha3fwgp7831yc56zcdhb2hdn-istioctl-1.6.5/bin/istioctl
+```
