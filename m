@@ -1,33 +1,43 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gollum: introduce --h1-title option
-Date: Mon, 20 Jul 2020 14:17:30 +0000
-Message-ID: <93532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gollum: introduce --h1-title option
+Date: Mon, 20 Jul 2020 14:17:31 +0000
+Message-ID: <93532.patch.d6f6424ac8c2@nixpkgs.nixlore.dev>
+In-Reply-To: <93532@nixpkgs.nixlore.dev>
+References: <93532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93532/commits/d6f6424ac8c29fb840f0fc52bcc5623e4419dff3
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a convenient option for gollum. I use it for half a year now with my Wikis.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93532
-base-commit: 38880a5ec2dcef30599105bfbf55dc2f287dc70e
+ nixos/modules/services/misc/gollum.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+index f4a9c72b1545..46f90c78eb8d 100644
+--- a/nixos/modules/services/misc/gollum.nix
++++ b/nixos/modules/services/misc/gollum.nix
+@@ -50,6 +50,12 @@ in
+       description = "Parse and interpret emoji tags";
+     };
+ 
++    h1-title = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Use the first h1 as page title";
++    };
++
+     branch = mkOption {
+       type = types.str;
+       default = "master";
+@@ -102,6 +108,7 @@ in
+             --ref ${cfg.branch} \
+             ${optionalString cfg.mathjax "--mathjax"} \
+             ${optionalString cfg.emoji "--emoji"} \
++            ${optionalString cfg.h1-title "--h1-title"} \
+             ${optionalString (cfg.allowUploads != null) "--allow-uploads ${cfg.allowUploads}"} \
+             ${cfg.stateDir}
+         '';
