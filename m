@@ -1,52 +1,35 @@
 From: "galagora" <lightningstrikeiv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add meutraa
-Date: Mon, 20 Jul 2020 21:16:11 +0000
-Message-ID: <93558.patch.fb7752a59736@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] androidStudioPackages.beta: 4.0.0.16 -> 4.1.0.14
+Date: Mon, 20 Jul 2020 21:16:12 +0000
+Message-ID: <93558.patch.7937ba3e8970@nixpkgs.nixlore.dev>
 In-Reply-To: <93558@nixpkgs.nixlore.dev>
 References: <93558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93558/commits/fb7752a597367de64f6afa171d89e91673f9c978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93558/commits/7937ba3e8970c923510a95d0fba6401051491f67
 X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                     | 6 ++++++
- pkgs/applications/editors/android-studio/common.nix | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/android-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ebbb8a633e45..8d79b42d3637 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5203,6 +5203,12 @@
-     github = "metadark";
-     githubId = 382041;
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 0d3157e30cff..e5fc527d7293 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -13,9 +13,9 @@ let
+     sha256Hash = "15vm7fvi8c286wx9f28z6ysvm8wqqda759qql0zy9simwx22gy7j";
    };
-+  meutraa = {
-+    email = "paul+nixpkgs@lost.host";
-+    name = "Paul Meredith";
-+    github = "meutraa";
-+    githubId = 68550871;
-+  };
-   mfossen = {
-     email = "msfossen@gmail.com";
-     github = "mfossen";
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 3c7de8aafbbf..f1e680f60e67 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -199,9 +199,9 @@ in runCommand
-       # source-code itself).
-       platforms = [ "x86_64-linux" ];
-       maintainers = with maintainers; rec {
--        stable = [ primeos ];
-+        stable = [ meutraa ];
-         beta = [ galagora ];
--        canary = [ ];
-+        canary = [ meutraa ];
-         dev = canary;
-       }."${channel}";
-     };
+   betaVersion = {
+-    version = "4.0.0.16"; # "Android Studio 4.0"
+-    build = "193.6514223";
+-    sha256Hash = "1sqj64vddwfrr9821habfz7dms9csvbp7b8gf1d027188b2lvh3h";
++    version = "4.1.0.14"; # "Android Studio 4.1 Beta 4"
++    build = "201.6667167";
++    sha256Hash = "11lkwcbzdl86cyz4lci65cx9z5jjhrc4z40maqx2r5hw1xka9290";
+   };
+   latestVersion = { # canary & dev
+     version = "4.1.0.10"; # "Android Studio 4.1 Canary 10"
