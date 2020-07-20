@@ -1,24 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: output not reproducible
-Date: Mon, 20 Jul 2020 13:51:12 +0000
-Message-ID: <93518.c661052629@nixpkgs.nixlore.dev>
-In-Reply-To: <93518@nixpkgs.nixlore.dev>
-References: <93518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio{,-headless}-experimental: 0.18.34 -> 0.18.36
+Date: Mon, 20 Jul 2020 13:51:56 +0000
+Message-ID: <93525.c661053068@nixpkgs.nixlore.dev>
+In-Reply-To: <93525@nixpkgs.nixlore.dev>
+References: <93525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93518#issuecomment-661052629
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93525#issuecomment-661053068
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to build your code, I get the following error:
+Looks like the hash changed?
 
 ```
-hash mismatch in fixed-output derivation '/nix/store/hakk1h2s2031njwn0zi6kxly7m4lbcw3-Agave-Regular.ttf':
-  wanted: sha256-aib3lolRkcY4GSiBMVDDvG6bKEZiWfhl2AZ0KyPbEoE=
-  got:    sha256-MTq4mBLSSKDNWV1XH6hBg+bvuYL+91jCx9T/CGcoJrU=
-error: --- Error ------------------------------------------------------------------------ nix-build
+hash mismatch in fixed-output derivation '/nix/store/qvn9hvxcxrfsinjkn5l67hq1yz1pnm0m-factorio_alpha_x64-0.18.36.tar.xz':
+  wanted: sha256:0la4590lf4gssdcf29qm73mz901dnp7cii712fcqw382qh9hbl9q
+  got:    sha256:0r94hxmpqcgsjycpc3nf9n84l40g8zxf2kn4mrc0s7rnpymkyynw
 ```
-
-I assume you didn't change the `sha256` to a random value after modifying `postFetch`? If not (and a fixed-output path with the given `sha256` exists in your store), nothing will be re-downloaded. See also https://github.com/NixOS/nix/issues/969
