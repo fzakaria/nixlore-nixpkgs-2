@@ -1,27 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmag: init at 19.12.3
-Date: Sun, 19 Jul 2020 19:06:59 +0000
-Message-ID: <89543.rc456943577@nixpkgs.nixlore.dev>
-In-Reply-To: <89543.patch.1324be8220b4@nixpkgs.nixlore.dev>
-References: <89543@nixpkgs.nixlore.dev> <89543.patch.1324be8220b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem: init at 2020-03-26
+Date: Mon, 20 Jul 2020 12:17:54 +0000
+Message-ID: <89192.c660991352@nixpkgs.nixlore.dev>
+In-Reply-To: <89192@nixpkgs.nixlore.dev>
+References: <89192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89543#discussion_r456943577
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89192#issuecomment-660991352
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kmag.nix b/pkgs/applications/kde/kmag.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +
-> +mkDerivation {
-> +  name = "kmag";
-> +  nativeBuildInputs = [ extra-cmake-modules ];
-> +  buildInputs = [ kdoctools kxmlgui kio ];
-> +  meta = {
-> +    license = with lib.licenses; [ gpl2 ];
-> +    maintainers = with lib.maintainers; [ ];
-
-Please add yourself to `maintainers`.
+perhaps @magnetophon or @cillianderoiste would like to do a review to push this over the finish line?
