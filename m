@@ -1,17 +1,36 @@
-From: "juskrey" <juskrey@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resilio Sync 2.6+ have moved directory_root option from webui section to root
-Date: Mon, 20 Jul 2020 07:42:02 +0000
-Message-ID: <93460.c660860987@nixpkgs.nixlore.dev>
-In-Reply-To: <93460@nixpkgs.nixlore.dev>
-References: <93460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.1.0 -> 13.2.0
+Date: Mon, 20 Jul 2020 08:04:42 +0000
+Message-ID: <93514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93460#issuecomment-660860987
-X-GitHub-Login: juskrey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93514
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That don't solves the problem, but have you considered using [Syncthing](https://syncthing.net/)? It's very similar, but open source.
+###### Motivation for this change
+Bump to latest version
 
-Well yeah, still Resilio was a somewhat better fit for me, also has iOS app
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.2.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bachp @zimbatm @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93514
+base-commit: a8546a078df91b2fa3a37395698a7224e35408bb
