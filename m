@@ -1,46 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb: use pname instead of name
-Date: Mon, 20 Jul 2020 14:52:26 +0000
-Message-ID: <93536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb: use pname instead of name
+Date: Mon, 20 Jul 2020 14:52:27 +0000
+Message-ID: <93536.patch.6f7af769045b@nixpkgs.nixlore.dev>
+In-Reply-To: <93536@nixpkgs.nixlore.dev>
+References: <93536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93536/commits/6f7af769045b042e38e894f5470be41110e9116f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-##### Motivation for this change
-
-For selectively allowing unfree packages, one can use
-```nix
-{
-nixpkgs.config.allowUnfreePredicate =
-  (
-    pkg: builtins.elem (builtins.parseDrvName pkg.pname).name [
-      "unifi-controller"
-      "mongodb"
-    ]
-  );
-}
-```
-But that only works if `mongodb` has a `pname` attribute.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93536
-base-commit: 800a3e510e8b24286b2d1eb0767b24fbff5cb4b2
+ pkgs/servers/nosql/mongodb/mongodb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index 2c058edbccab..96141f034a99 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -27,7 +27,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   inherit version;
+-  name = "mongodb-${version}";
++  pname = "mongodb";
+ 
+   src = fetchurl {
+     url = "https://fastdl.mongodb.org/src/mongodb-src-r${version}.tar.gz";
