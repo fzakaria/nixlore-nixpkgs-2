@@ -1,28 +1,20 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Mon, 20 Jul 2020 20:51:49 +0000
-Message-ID: <93365.rc457684305@nixpkgs.nixlore.dev>
-In-Reply-To: <93365.rc456686539@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev> <93365.rc456686539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 0.12.0 -> 0.12.1
+Date: Mon, 20 Jul 2020 20:53:24 +0000
+Message-ID: <93551.rc457685140@nixpkgs.nixlore.dev>
+In-Reply-To: <93551.rc457650832@nixpkgs.nixlore.dev>
+References: <93551@nixpkgs.nixlore.dev> <93551.rc457650832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r457684305
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93551#discussion_r457685140
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  spacevimdir = writeTextDir "/init.toml" config;
-> +
-> +  spacevim = mkDerivation {
-> +    name = "spacevim";
-> +    src = fetchFromGitHub {
-> +      owner = "SpaceVim";
-> +      repo = "SpaceVim";
-> +      rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
+> diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+> @@ -13,13 +13,13 @@ buildGoModule rec {
+>    pname = "minikube";
+>    version = "1.12.0";
 
-Looks like it hasn't been decided yet @Ma27 ; hoping we can just come back to this afterwards. 
-It will be a small fixup.
+ahh, ok I've updated it.
