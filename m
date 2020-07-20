@@ -1,19 +1,27 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo-gui: use gtk3
-Date: Mon, 20 Jul 2020 09:17:05 +0000
-Message-ID: <93502.r451434495@nixpkgs.nixlore.dev>
-In-Reply-To: <93502@nixpkgs.nixlore.dev>
-References: <93502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Mon, 20 Jul 2020 09:18:48 +0000
+Message-ID: <93365.rc457210648@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.rc456686539@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.rc456686539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93502#pullrequestreview-451434495
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r457210648
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  spacevimdir = writeTextDir "/init.toml" config;
+> +
+> +  spacevim = mkDerivation {
+> +    name = "spacevim";
+> +    src = fetchFromGitHub {
+> +      owner = "SpaceVim";
+> +      repo = "SpaceVim";
+> +      rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
 
-Thank you! :)
-
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+@fzakaria @danieldk the `-unstable` suffix belongs to `pname`. See #68518.
