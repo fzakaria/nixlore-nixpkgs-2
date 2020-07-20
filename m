@@ -1,35 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fsg: use a build of wxGTK without gstreamer plugins
-Date: Mon, 20 Jul 2020 15:48:37 +0000
-Message-ID: <93540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fsg: use a build of wxGTK without gstreamer plugins
+Date: Mon, 20 Jul 2020 15:48:38 +0000
+Message-ID: <93540.patch.3cd32ddf3a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <93540@nixpkgs.nixlore.dev>
+References: <93540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93540/commits/3cd32ddf3a9d52a693bec2fb20588277600202e9
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gst-plugins-base broken
-
-will self-merge
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93540
-base-commit: 800a3e510e8b24286b2d1eb0767b24fbff5cb4b2
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f697e9cfda06..45f80f371e87 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24066,7 +24066,10 @@ in
+   frozen-bubble = callPackage ../games/frozen-bubble { };
+ 
+   fsg = callPackage ../games/fsg {
+-    wxGTK = wxGTK28.override { unicode = false; };
++    wxGTK = wxGTK28.override {
++      unicode = false;
++      gst-plugins-base = null;
++    };
+   };
+ 
+   galaxis = callPackage ../games/galaxis { };
