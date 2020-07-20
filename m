@@ -1,27 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Make redis URL configurable
-Date: Mon, 20 Jul 2020 22:33:49 +0000
-Message-ID: <93423.rc457729197@nixpkgs.nixlore.dev>
-In-Reply-To: <93423.rc457716781@nixpkgs.nixlore.dev>
-References: <93423@nixpkgs.nixlore.dev> <93423.rc457716781@nixpkgs.nixlore.dev>
+Subject: Re: There isn't a clear canonical way to refer to a specific package version.
+Date: Mon, 20 Jul 2020 22:34:32 +0000
+Message-ID: <93327.c661391042@nixpkgs.nixlore.dev>
+In-Reply-To: <93327@nixpkgs.nixlore.dev>
+References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93423#discussion_r457729197
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-661391042
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -311,6 +311,12 @@ in {
->          description = "Extra configuration in config/database.yml.";
->        };
->  
-> +      redisUrl = mkOption {
-> +        type = types.str;
-> +        default = "redis://localhost:6379/";
-> +        description = "Redis URL for all GitLab services except gitlab-shell";
+> I expect you mainly need a tool
 
-Well for shell it's `redis.socket = "/run/redis/gitlab.sock"` (for unix) because who needs unified ways to specify a connection anyway.
+I'm sorry we are still failing to communicate this: we expect nix to be that tool / incorporate that functionality. Only nix can create/enforce an official versioning standard, and until that happens no tool will have a canonical way search versions.
 
-Idk about changing the default, we don't use the upstream redis module and hence I have no idea if the upstream module even creates a socket. Changing that would probably break some setups.
+> some tool for that, e.g. this one 
+
+The tool is a work-around and exists because a community member had the need so frequently, and the existing method fell so short, that they took the time to build and host an entire website as a make-shift solution which: doesn't search all packages, breaks on non-normal version methods, and breaks when versions are stored as derivations. Lazamar isn't the only one who took the time to create their own workaround, Matthew Bauer wrote a command line one thats more convenient, but it misses more versions than lazamar's tool. Having these tools as the pseudo-official solution really undermines the reliable development cycle I believe nix is trying to create.
