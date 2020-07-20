@@ -1,44 +1,32 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "juskrey" <juskrey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia-docker: glibc patch
-Date: Mon, 20 Jul 2020 07:24:42 +0000
-Message-ID: <93511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] move Resilio Sync directory_root option to config root, fixes #93460
+Date: Mon, 20 Jul 2020 07:29:14 +0000
+Message-ID: <93512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93511
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93512
+X-GitHub-Login: juskrey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `virtualisation.docker.enableNvidia = true;` activates the use of this patch, but the patch fails to apply to the new 2.31 glibc.
+###### Motivation for this change
+Resilio Sync config generation was invalid, at least for Resilio SYnc versions 2.6+
 
-```
-nix-build channel:nixos-unstable -A nvidia-docker
-nix-build https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz -A nvidia-docker
-```
+###### Things done
 
-**Expected behavior**
-To build and use nvidia-docker
-
-**Additional context**
-Using nixos-unstable
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgs.nvidia-docker
-# a list of nixos modules affected by the problem
-module: virtualization.docker.enableNvidia
-```
-
-Removing the patch from https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/nvidia-docker/default.nix#L6 compiles, and I did a quick test with
-```
-docker run --gpus all --rm -it nvidia/cuda:10.2-base bash -c 'ln -sf /usr/lib/x86_64-linux-gnu/libnvidia-ml.so.* /usr/lib/x86_64-linux-gnu/libnvidia-ml.so.1; ln -sf /usr/lib/x86_64-linux-gnu/libcuda.so.* /usr/lib/x86_64-linux-gnu/libcuda.so.1; nvidia-smi'
-```
-but did NOT test a patchelf-ed binary.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93511
+GitHub: https://github.com/NixOS/nixpkgs/pull/93512
+base-commit: a8546a078df91b2fa3a37395698a7224e35408bb
