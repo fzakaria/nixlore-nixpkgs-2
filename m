@@ -1,19 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ImageExifTool: 11.85 -> 12.00
-Date: Mon, 20 Jul 2020 21:19:55 +0000
-Message-ID: <93555.rc457698156@nixpkgs.nixlore.dev>
-In-Reply-To: <93555.patch.fe9623affb1f@nixpkgs.nixlore.dev>
-References: <93555@nixpkgs.nixlore.dev> <93555.patch.fe9623affb1f@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: depends on broken gst-plugins-base
+Date: Mon, 20 Jul 2020 21:30:07 +0000
+Message-ID: <93174.c661343693@nixpkgs.nixlore.dev>
+In-Reply-To: <93174@nixpkgs.nixlore.dev>
+References: <93174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93555#discussion_r457698156
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93174#issuecomment-661343693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -9867,11 +9867,11 @@ let
->    # TODO: use CPAN version
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can drop this comment
+https://discourse.nixos.org/t/update-not-all-packages/8230/1
