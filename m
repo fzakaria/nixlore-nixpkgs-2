@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch kills bluetooth keyboard
-Date: Mon, 20 Jul 2020 14:04:06 +0000
-Message-ID: <93461.c661060245@nixpkgs.nixlore.dev>
-In-Reply-To: <93461@nixpkgs.nixlore.dev>
-References: <93461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio{,-headless}-experimental: 0.18.34 -> 0.18.36
+Date: Mon, 20 Jul 2020 14:04:47 +0000
+Message-ID: <93525.merged.1595253887@nixpkgs.nixlore.dev>
+In-Reply-To: <93525@nixpkgs.nixlore.dev>
+References: <93525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93461#issuecomment-661060245
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93525
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In any case, I think the service shouldn't be restarted by a `nixos-rebuild switch`. I know there are exclusion because I noticed a message like "Not restarting the following services: display-manager ...", but I don't know how that works.
+Merged into master as 7d1b94b4dc9aa2e9fcb2b604cfa2f18cf0c266e9.
