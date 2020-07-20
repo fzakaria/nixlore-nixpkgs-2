@@ -1,15 +1,24 @@
-From: "DavidTruby" <DavidTruby@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm-binutils links llvm-diff to diff
-Date: Mon, 20 Jul 2020 15:20:07 +0000
-Message-ID: <93523.c661105655@nixpkgs.nixlore.dev>
-In-Reply-To: <93523@nixpkgs.nixlore.dev>
-References: <93523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: init at 1.6.5
+Date: Mon, 20 Jul 2020 15:22:01 +0000
+Message-ID: <93484.r451711380@nixpkgs.nixlore.dev>
+In-Reply-To: <93484@nixpkgs.nixlore.dev>
+References: <93484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93523#issuecomment-661105655
-X-GitHub-Login: DavidTruby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93484#pullrequestreview-451711380
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I would propose we just remove that line from each version. The llvm- prefixed binaries are not, in general, drop in replacements for the tools they share names with. In fact I think the only one that is is llvm-cxxfilt and that doesn't even have the same spelling as the tool it replaces when the prefix is removed.
+This seems like a pretty straightforward Go project:
+
+~~~
+$ istioctl/cmd/istioctl
+$ go build
+$ ls -l istioctl
+-rwxr-xr-x 1 daniel users 123085651 Jul 20 17:20 istioctl
+~~~
+
+So, this could just be built with `buildGoModule` or `buildGoPackage`. Building from source is highly preferred over packaging binaries.
