@@ -1,15 +1,17 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR22 and R23: upgrade wxGTK to 3.1
-Date: Mon, 20 Jul 2020 11:40:30 +0000
-Message-ID: <93522.closed.1595245230@nixpkgs.nixlore.dev>
-In-Reply-To: <93522@nixpkgs.nixlore.dev>
-References: <93522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.22 -> 1.1.24
+Date: Mon, 20 Jul 2020 11:44:57 +0000
+Message-ID: <93515.r451530854@nixpkgs.nixlore.dev>
+In-Reply-To: <93515@nixpkgs.nixlore.dev>
+References: <93515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93522
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93515#pullrequestreview-451530854
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
