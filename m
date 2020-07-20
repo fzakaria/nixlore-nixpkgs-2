@@ -1,36 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshuttle: 1.0.2 -> 1.0.3
-Date: Mon, 20 Jul 2020 12:36:39 +0000
-Message-ID: <93524.patch.6138e83fb160@nixpkgs.nixlore.dev>
-In-Reply-To: <93524@nixpkgs.nixlore.dev>
-References: <93524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio{,-headless}-experimental: 0.18.34 -> 0.18.36
+Date: Mon, 20 Jul 2020 12:37:49 +0000
+Message-ID: <93525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93524/commits/6138e83fb1602d08306baf43c5a3c06a27beb2a5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93525
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sshuttle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
-index b5538d378152..6f620904872d 100644
---- a/pkgs/tools/security/sshuttle/default.nix
-+++ b/pkgs/tools/security/sshuttle/default.nix
-@@ -10,11 +10,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sshuttle";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "02c3r27alch7dfy39v40n9g7mccsrj5hwnb1s0gkw4iwxkx2lzg1";
-+    sha256 = "0fff1c88669a20bb6a4e7331960673a3a02a2e04ff163e4c9299496646edcf61";
-   };
- 
-   patches = [ ./sudo.patch ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93525
+base-commit: ca4e665f8c3afb889993415a58642ac11cfb0f81
