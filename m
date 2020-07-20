@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fswatch: 1.14.0 -> 1.15.0
-Date: Mon, 20 Jul 2020 05:27:29 +0000
-Message-ID: <93506.patch.65e6e6831670@nixpkgs.nixlore.dev>
-In-Reply-To: <93506@nixpkgs.nixlore.dev>
-References: <93506@nixpkgs.nixlore.dev>
+Subject: Cross-compiling argyllcms for aarch64 fails
+Date: Mon, 20 Jul 2020 05:41:13 +0000
+Message-ID: <93507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93506/commits/65e6e6831670d51c61943e6f5184d9c15f81309a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93507
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/fswatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+`argyllcms` fails to build when attempting to cross-compile to aarch64 on `nixpkgs`:
+```
+...
+aarch64-unknown-linux-gnu-gcc: error: unrecognized command line option '-m64'
+aarch64-unknown-linux-gnu-gcc: error: unrecognized command line option '-m64'
+aarch64-unknown-linux-gnu-gcc: error: unrecognized command line option '-m64'
+...
+```
+**To Reproduce**
+`nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.argyllcms`
 
-diff --git a/pkgs/development/tools/misc/fswatch/default.nix b/pkgs/development/tools/misc/fswatch/default.nix
-index a1ea1d8903b0..4a1d1288a4c2 100644
---- a/pkgs/development/tools/misc/fswatch/default.nix
-+++ b/pkgs/development/tools/misc/fswatch/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fswatch";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "emcrisostomo";
-     repo = "fswatch";
-     rev = version;
--    sha256 = "1d1fvm36qgh6a5j9v24wai61d297pvzxr14jngjlhh4i474ff21i";
-+    sha256 = "11479ac436g8bwk0lfnmdms0cirv9k11pdvfrrg9jwkki1j1abkk";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+**Expected behavior**
+`pkgsCross.aarch64-multiplatform.argyllcms` builds without error.
+
+**Metadata**
+- nixpkgs `c71518e75bf`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: pkgsCross.aarch64-multiplatform.argyllcms 
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93507
