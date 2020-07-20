@@ -1,35 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc/manual/release-notes: document fontconfig 2.10.x config and cache removal
-Date: Mon, 20 Jul 2020 23:24:31 +0000
-Message-ID: <93562.patch.bab13cc0dfde@nixpkgs.nixlore.dev>
-In-Reply-To: <93562@nixpkgs.nixlore.dev>
-References: <93562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package mockbob
+Date: Mon, 20 Jul 2020 23:29:41 +0000
+Message-ID: <93563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93562/commits/bab13cc0dfde09f0551824fd9ea91b2d2eb23bf3
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93563
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Adding Mockbob as Package
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 831f2387a427..ae9d6064f32f 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -849,6 +849,12 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
-      There are no functional changes, however this may require updating some configurations to use correct types for all attributes.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <literal>fontconfig</literal> module stopped generating fontconfig 2.10.x config and cache.
-+     Fontconfig 2.10.x was removed from Nixpkgs - it hasn't been used in any nixpkgs package anymore.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93563
+base-commit: c255280e09593eb31b0be4c655f6d1b9a1c3c722
