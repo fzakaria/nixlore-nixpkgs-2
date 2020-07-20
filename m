@@ -1,37 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsLang: 3.10 -> 3.11
-Date: Mon, 20 Jul 2020 17:05:39 +0000
-Message-ID: <93544.patch.87c02a1728a8@nixpkgs.nixlore.dev>
-In-Reply-To: <93544@nixpkgs.nixlore.dev>
-References: <93544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: init at 1.6.5
+Date: Mon, 20 Jul 2020 17:06:50 +0000
+Message-ID: <93484.r451797647@nixpkgs.nixlore.dev>
+In-Reply-To: <93484@nixpkgs.nixlore.dev>
+References: <93484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93544/commits/87c02a1728a874d82f2e9737123abb041f7287ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93484#pullrequestreview-451797647
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/commons/lang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/java/commons/lang/default.nix b/pkgs/development/libraries/java/commons/lang/default.nix
-index 96d2a76df018..bd0f7c273e79 100644
---- a/pkgs/development/libraries/java/commons/lang/default.nix
-+++ b/pkgs/development/libraries/java/commons/lang/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "3.10";
-+  version = "3.11";
-   pname = "commons-lang";
- 
-   src = fetchurl {
-     url    = "mirror://apache/commons/lang/binaries/commons-lang3-${version}-bin.tar.gz";
--    sha256 = "144057jrx1jral6dnnb039h3k8rnrx0nj3ii428s725jfhazg68f";
-+    sha256 = "08w7zg9v48rlaq0n17dnph8jydz9srh1pl3ffs3xdfsg9a7axjm4";
-   };
- 
-   installPhase = ''
+LGTM.
+
+Result of `nixpkgs-review pr 93484` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- istioctl
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
