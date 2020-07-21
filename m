@@ -1,33 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ocsigen=5Fserver:_fix_build;_2.15.0_?= =?utf-8?q?=E2=86=92_2.16.0?=
-Date: Tue, 21 Jul 2020 22:09:27 +0000
-Message-ID: <93612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ocsigen_server: fix compilation
+Date: Tue, 21 Jul 2020 22:09:28 +0000
+Message-ID: <93612.patch.a3a85f7e8c4a@nixpkgs.nixlore.dev>
+In-Reply-To: <93612@nixpkgs.nixlore.dev>
+References: <93612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93612/commits/a3a85f7e8c4a3945dd0d4a300263cdb5bea9edb8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix current build failure; [lwt 5](https://github.com/ocsigen/ocsigenserver/blob/master/CHANGES#L2).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93612
-base-commit: 2ba2292a04c751641901ba4d25bfda17c5ca459b
+ pkgs/development/ocaml-modules/ocsigen-server/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+index 0d56f2c783fb..51e1a196612a 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, which, ocaml, findlib, lwt_react, ssl, lwt_ssl
+ , lwt_log, ocamlnet, ocaml_pcre, cryptokit, tyxml, xml-light, ipaddr
+ , pgocaml, camlzip, ocaml_sqlite3
+-, makeWrapper
++, makeWrapper, fetchpatch
+ }:
+ 
+ if !stdenv.lib.versionAtLeast ocaml.version "4.03"
+@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+     sha256 = "15qdkxcbl9c1bbn0fh9awjw0hjn7r6awcn288a9vyxln7icdbifw";
+   };
+ 
++  # unreleased fix for Makefile typos breaking compilation
++  patches = [ (fetchpatch {
++    url = "https://github.com/ocsigen/ocsigenserver/commit/014aefc4e460686a361b974f16ebb7e0c993b36b.patch";
++    sha256 = "0xda4fj8p5102lh9xmrn5mv3s0ps6yykqj3mpjf72gf4zd6fzcn7";
++  }) ];
++
+   buildInputs = [ which makeWrapper ocaml findlib
+     lwt_react pgocaml camlzip ocaml_sqlite3
+   ];
