@@ -1,15 +1,26 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-device-libs: 3.5.0 -> 3.5.1
-Date: Tue, 21 Jul 2020 07:25:45 +0000
-Message-ID: <93576.merged.1595316345@nixpkgs.nixlore.dev>
-In-Reply-To: <93576@nixpkgs.nixlore.dev>
-References: <93576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Redox OS as a target
+Date: Tue, 21 Jul 2020 07:26:14 +0000
+Message-ID: <93568.rc457891248@nixpkgs.nixlore.dev>
+In-Reply-To: <93568.rc457887844@nixpkgs.nixlore.dev>
+References: <93568@nixpkgs.nixlore.dev> <93568.rc457887844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93576
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r457891248
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c255280e09593eb31b0be4c655f6d1b9a1c3c722.
+> diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+> @@ -64,9 +64,9 @@ let majorVersion = "6";
+>  
+>      inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+>  
+> -    patches =
+> -      [ ../use-source-date-epoch.patch ./0001-Fix-build-for-glibc-2.31.patch ]
+> -      ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+> +    patches = optionals (!stdenv.targetPlatform.isRedox) [
+> +      ../use-source-date-epoch.patch ./0001-Fix-build-for-glibc-2.31.patch
+
+That's correct. Both patches fail to apply to the redox gcc fork
