@@ -1,33 +1,37 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulip: 5.2.0 -> 5.4.0
-Date: Tue, 21 Jul 2020 22:12:38 +0000
-Message-ID: <93614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulip: 5.2.0 -> 5.4.0
+Date: Tue, 21 Jul 2020 22:12:39 +0000
+Message-ID: <93614.patch.a04b624fbc4f@nixpkgs.nixlore.dev>
+In-Reply-To: <93614@nixpkgs.nixlore.dev>
+References: <93614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93614/commits/a04b624fbc4faf20fb59d1e35410bce66edba6e5
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Zulip has a new release. [Changelog](https://github.com/zulip/zulip-desktop/releases/tag/v5.4.0)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93614
-base-commit: 2ba2292a04c751641901ba4d25bfda17c5ca459b
+ .../networking/instant-messengers/zulip/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+index 1adfb71dd9b6..c1ae0ce0a067 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+@@ -5,12 +5,12 @@
+ 
+ let
+   pname = "zulip";
+-  version = "5.2.0";
++  version = "5.4.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
+-    sha256 = "0rgvllm1pzg6smyjrhh8v1ial0dvav0h2zccxp4p5nqmq6zdvs3h";
++    sha256 = "14p0nly144rivd9yk273asfjza5p9qncpbmh4qxnd4gq01f98igh";
+     name="${pname}-${version}.AppImage";
+   };
+ 
