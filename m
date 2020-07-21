@@ -1,34 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minisign: 0.8 -> 0.9
-Date: Tue, 21 Jul 2020 03:27:56 +0000
-Message-ID: <93572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minisign: 0.8 -> 0.9
+Date: Tue, 21 Jul 2020 03:27:57 +0000
+Message-ID: <93572.patch.a844cd87c07c@nixpkgs.nixlore.dev>
+In-Reply-To: <93572@nixpkgs.nixlore.dev>
+References: <93572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93572/commits/a844cd87c07c510855529747f4ebec508ab692ad
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Changelog: https://github.com/jedisct1/minisign/releases/tag/0.9
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93572
-base-commit: 72f66e7e42a843e20026926ef36654c0f3db4dd7
+ pkgs/tools/security/minisign/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/minisign/default.nix b/pkgs/tools/security/minisign/default.nix
+index ed226994a31e..b67b65b0cf8b 100644
+--- a/pkgs/tools/security/minisign/default.nix
++++ b/pkgs/tools/security/minisign/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, cmake, libsodium }:
++{ stdenv, fetchFromGitHub, cmake, pkg-config, libsodium }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "minisign";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     repo = "minisign";
+     owner = "jedisct1";
+     rev = version;
+-    sha256 = "0rgg9jb5108hd5psivlrfd8cxnjylawm0glcry8ba6zlmkv949r8";
++    sha256 = "0qx3hnkwx6ij0hgp5vc74x36qfc4h5wgzr70fqqhmv3zb8q9f2vn";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ libsodium ];
+ 
+   meta = with stdenv.lib; {
