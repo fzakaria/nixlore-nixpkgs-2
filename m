@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
-Date: Tue, 21 Jul 2020 07:26:26 +0000
-Message-ID: <91422.rc457891346@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2020 15:59:04 +0000
+Message-ID: <91422.rc458209924@nixpkgs.nixlore.dev>
 In-Reply-To: <91422.rc447608133@nixpkgs.nixlore.dev>
 References: <91422@nixpkgs.nixlore.dev> <91422.rc447608133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r457891346
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#discussion_r458209924
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./makefile-defaults.patch
 
-That's still missing the link to the ML archive, or given there hasn't been too much positive reaction, we might probably just want to fall back to set this in `makeFlags`.
+Yes let's just do make flags, but still link the mailing list.
