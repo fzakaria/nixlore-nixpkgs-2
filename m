@@ -1,21 +1,21 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig_210: remove package
-Date: Tue, 21 Jul 2020 04:44:35 +0000
-Message-ID: <93562.c661630134@nixpkgs.nixlore.dev>
-In-Reply-To: <93562@nixpkgs.nixlore.dev>
-References: <93562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-disk-utility: 3.36.1 -> 3.36.3
+Date: Tue, 21 Jul 2020 05:01:20 +0000
+Message-ID: <93567.r452127265@nixpkgs.nixlore.dev>
+In-Reply-To: <93567@nixpkgs.nixlore.dev>
+References: <93567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93562#issuecomment-661630134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93567#pullrequestreview-452127265
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a lot more of (now possibly unused) code - there's `make-fonts-conf.xsl` used to post-massage fontconfigs `/etc/fonts/font.conf` file to include `fontDirectories` - and to load files from the versioned subdir.
-> 
-> This is also exposed as `makeFontsConf` (which seems to be used in various places)
-> 
-> For now I decide to keep this, to not change too much at once, but I assume we might want to remove the configVersion parts in there, too.
+Approved.
 
-Yeah, the XSL stylesheet does two things at once. The reason why it is used in the fontconfig derivation is precisely to introduce the versioned `include` so we cannot remove the `fontconfigConfigVersion` variable or fontconfig would no longer load its global configuration.
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-disk-utility/3.36/gnome-disk-utility-3.36.3.news) look okay.
+
+3.36.2 was skipped.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
