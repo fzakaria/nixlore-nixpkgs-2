@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Tue, 21 Jul 2020 01:21:44 +0000
-Message-ID: <93568.c661529003@nixpkgs.nixlore.dev>
-In-Reply-To: <93568@nixpkgs.nixlore.dev>
-References: <93568@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2020 01:24:39 +0000
+Message-ID: <93568.rc457781022@nixpkgs.nixlore.dev>
+In-Reply-To: <93568.patch.60fd049b6552@nixpkgs.nixlore.dev>
+References: <93568@nixpkgs.nixlore.dev> <93568.patch.60fd049b6552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#issuecomment-661529003
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r457781022
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+> @@ -64,9 +64,9 @@ let majorVersion = "6";
+>  
+>      inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+>  
+> -    patches =
+> -      [ ../use-source-date-epoch.patch ./0001-Fix-build-for-glibc-2.31.patch ]
+> -      ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+> +    patches = (if stdenv.targetPlatform.isRedox then [] else
 
-https://discourse.nixos.org/t/redox-nix-was-where-does-the-cc-environment-variable-come-from/7784/9
+Use `optional (!stdenv.targetPlatform.isRedox) ...`
