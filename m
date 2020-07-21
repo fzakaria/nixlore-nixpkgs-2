@@ -1,27 +1,31 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noisetorch: init at 0.5.1-beta
-Date: Tue, 21 Jul 2020 07:42:26 +0000
-Message-ID: <93480.rc457899931@nixpkgs.nixlore.dev>
-In-Reply-To: <93480.patch.a28d5337b24d@nixpkgs.nixlore.dev>
-References: <93480@nixpkgs.nixlore.dev> <93480.patch.a28d5337b24d@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2020 07:43:52 +0000
+Message-ID: <93480.rc457900740@nixpkgs.nixlore.dev>
+In-Reply-To: <93480.patch.6954abfa1267@nixpkgs.nixlore.dev>
+References: <93480@nixpkgs.nixlore.dev> <93480.patch.6954abfa1267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93480#discussion_r457899931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93480#discussion_r457900740
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/libraries/rnnoise-plugin/default.nix b/pkgs/development/libraries/rnnoise-plugin/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  src =  fetchFromGitHub {
-> +    owner = "lawl";
-> +    repo  = "NoiseTorch";
-> +    rev = version;
-> +    sha256 = "1q0gfpqczlpybxcjjkiybcy6yc0gnrq8x27r0mpg4pvgwy7mps47";
-> +  };
 > +
-> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ cmake ];
+> +
+> + 
+> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A real-time noise suppression plugin for voice based on Xiph's RNNoise.";
 
-This should now not be necessary anymore.
+```suggestion
+    description = "A real-time noise suppression plugin for voice based on Xiph's RNNoise";
+```
+
+Small nitpick: nixpkgs contribution guidelines require that there is no period at the end of the description
