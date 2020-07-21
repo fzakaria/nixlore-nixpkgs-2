@@ -1,15 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 03.01.16 -> 03.03.01
-Date: Tue, 21 Jul 2020 17:39:29 +0000
-Message-ID: <93593.c662005621@nixpkgs.nixlore.dev>
-In-Reply-To: <93593@nixpkgs.nixlore.dev>
-References: <93593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2020.Q2.6 -> 2020.Q3.1
+Date: Tue, 21 Jul 2020 17:39:33 +0000
+Message-ID: <93592.r452686037@nixpkgs.nixlore.dev>
+In-Reply-To: <93592@nixpkgs.nixlore.dev>
+References: <93592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93593#issuecomment-662005621
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93592#pullrequestreview-452686037
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 93593"`. Builds and runs just fine. (You can check the 3rd checkbox in the description).
+Approved.
+
+Result of `nixpkgs-review pr 93592` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- amdvlk
+
+Also works with my RX580.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
