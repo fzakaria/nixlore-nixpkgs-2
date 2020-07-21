@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cryptography: 2.9.2 -> 3.0
-Date: Tue, 21 Jul 2020 00:14:45 +0000
-Message-ID: <93565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cryptography: 2.9.2 -> 3.0
+Date: Tue, 21 Jul 2020 00:14:46 +0000
+Message-ID: <93565.patch.fb3e721d8647@nixpkgs.nixlore.dev>
+In-Reply-To: <93565@nixpkgs.nixlore.dev>
+References: <93565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93565/commits/fb3e721d8647c83d3a11b56cf7e4989a589d8efc
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,39 @@ Deprecations:
   for actually dropping support, however we strongly encourage all users
   to upgrade their Python, as Python 2 no longer receives support from
   the Python core team.
-
-###### Status
-
-Currently running `nixpkgs-review`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93565
-base-commit: d1bedf9d392c9d84be382fbd7ec684297f0b23dc
+ pkgs/development/python-modules/cryptography/default.nix | 4 ++--
+ pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 7219f48e6f99..9f7bb3f1adb9 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -22,11 +22,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "2.9.2"; # Also update the hash in vectors.nix
++  version = "3.0"; # Also update the hash in vectors.nix
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a0c30272fb4ddda5f5ffc1089d7405b7a71b0b0f51993cb4e5dbb4590b2fc229";
++    sha256 = "0lr06a9317n2iwfqwz9mpalqm99acqwk1478arvyj1jj0ay4v4lf";
+   };
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 096eab77bec3..02a3f44bb098 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -7,7 +7,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1d4iykcv7cn9j399hczlxm5pzxmqy6d80h3j16dkjwlmv3293b4r";
++    sha256 = "0fa26ggksyhknb43cja1g0jwp35qkdbavivdq6yynj1igd2z1vsj";
+   };
+ 
+   # No tests included
