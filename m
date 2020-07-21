@@ -1,40 +1,15 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] softmaker-office, freeoffice: change version to edition.version
-Date: Tue, 21 Jul 2020 06:15:14 +0000
-Message-ID: <93577.patch.9683e40bf13b@nixpkgs.nixlore.dev>
-In-Reply-To: <93577@nixpkgs.nixlore.dev>
-References: <93577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-device-libs: 3.5.0 -> 3.5.1
+Date: Tue, 21 Jul 2020 06:31:32 +0000
+Message-ID: <93576.c661663108@nixpkgs.nixlore.dev>
+In-Reply-To: <93576@nixpkgs.nixlore.dev>
+References: <93576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93577/commits/9683e40bf13b972984b33e364646225713fac11b
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93576#issuecomment-661663108
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the versioning compatible with Repology and other
-distributions:
-
-https://repology.org/project/freeoffice/versions
----
- pkgs/applications/office/softmaker/generic.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/softmaker/generic.nix b/pkgs/applications/office/softmaker/generic.nix
-index 82ac2b58f68a..c7803fa3d1d2 100644
---- a/pkgs/applications/office/softmaker/generic.nix
-+++ b/pkgs/applications/office/softmaker/generic.nix
-@@ -17,8 +17,11 @@ let
-     inherit makeDesktopItem pname suiteName;
-   };
-   shortEdition = builtins.substring 2 2 edition;
--in stdenv.mkDerivation rec {
--  inherit pname version edition shortEdition src;
-+in stdenv.mkDerivation {
-+  inherit pname src;
-+
-+  version = "${edition}.${version}";
-+
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
+LGTM. Afaict, this is a [very small diff](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/compare/rocm-3.5.0...rocm-3.5.1) in the upstream package without much of a commit comment, so it’s hard to estimate its significance.
