@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "duairc" <duairc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: remove qtbase.patch and fix few CRAN packages
-Date: Tue, 21 Jul 2020 15:53:02 +0000
-Message-ID: <93590.c661944604@nixpkgs.nixlore.dev>
-In-Reply-To: <93590@nixpkgs.nixlore.dev>
-References: <93590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/networkd: Set Gateway= in [Network] section instead of [Route]
+Date: Tue, 21 Jul 2020 15:55:59 +0000
+Message-ID: <93589.c661946353@nixpkgs.nixlore.dev>
+In-Reply-To: <93589@nixpkgs.nixlore.dev>
+References: <93589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93590#issuecomment-661944604
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93589#issuecomment-661946353
+X-GitHub-Login: duairc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti can you please do another test build? openssl had broken configure script.
+I updated this pull request to set `Gateway=` in the `[Network]` section instead. I've tested it and it fixes the problem and also produces a cleaner `.network` file.
