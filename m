@@ -1,25 +1,27 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidStudioPackages.beta: 4.0.0.16 -> 4.1.0.14
-Date: Tue, 21 Jul 2020 16:58:38 +0000
-Message-ID: <93558.rc458249405@nixpkgs.nixlore.dev>
-In-Reply-To: <93558.rc458238061@nixpkgs.nixlore.dev>
-References: <93558@nixpkgs.nixlore.dev> <93558.rc458238061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udpt: 2017-09-27 -> 3.1.1
+Date: Tue, 21 Jul 2020 17:05:46 +0000
+Message-ID: <93586.rc458253721@nixpkgs.nixlore.dev>
+In-Reply-To: <93586.rc458053996@nixpkgs.nixlore.dev>
+References: <93586@nixpkgs.nixlore.dev> <93586.rc458053996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93558#discussion_r458249405
-X-GitHub-Login: Galagora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93586#discussion_r458253721
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2928,6 +2928,12 @@
->      githubId = 7047019;
->      name = "Florent Becker";
->    };
-> +  galagora = {
-> +    email = "lightningstrikeiv@gmail.com";
-> +    github = "galagora";
-> +    githubId = "45048741";
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -525,6 +525,14 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      <literal>udpt</literal> experienced a complete rewrite from C++ to rust. The configuration format changed from ini to toml.
+> +      The new configuration documentation can be found at
+> +      <link xlink:href="https://naim94a.github.io/udpt/config.html">the official website</link> and example
+> +      configuration is packaged in <literal>${udpt}/usr/lib/udpt/udpt.toml</literal>.
 
-Changed
+I agree, is there a convention which files go where? Upstream uses `/usr/src` which didn't really convince me as well :)
