@@ -1,29 +1,38 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/networkd: Set Gateway= in [Network] section instead of [Route]
-Date: Tue, 21 Jul 2020 14:53:17 +0000
-Message-ID: <93589.c661909858@nixpkgs.nixlore.dev>
-In-Reply-To: <93589@nixpkgs.nixlore.dev>
-References: <93589@nixpkgs.nixlore.dev>
+Subject: csvkit package's csvsql is broken
+Date: Tue, 21 Jul 2020 14:56:43 +0000
+Message-ID: <93594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93589#issuecomment-661909858
-X-GitHub-Login: duairc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93594
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I might know how this came about. If you read the man page for `systemd.network(5)`, it lists two different `Gateway=` options. The first one is in the `[Network]` block:
+**Describe the bug**
 
-> `Gateway=`
->     The gateway address, which must be in the format described in `inet_pton(3)`. This is a short-hand for a `[Route]` section only containing a `Gateway` key. This option may be specified more than once.
+If you install `csvkit`, and use `csvsql --help` it complains:
+```
+Traceback (most recent call last):
+  File "/nix/store/dpaa7h0l82xd0abm0n6wg5giml8rmaya-csvkit-1.0.4/bin/.csvsql-wrapped", line 6, in <module>
+    from csvkit.utilities.csvsql import launch_new_instance
+  File "/nix/store/dpaa7h0l82xd0abm0n6wg5giml8rmaya-csvkit-1.0.4/lib/python3.7/site-packages/csvkit/utilities/csvsql.py", line 5, in <module>
+    from pkg_resources import iter_entry_points
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+Recommend adding `setuptools` as a build input to the package so it can import `pkg_resources`.
 
-The second one is in the `[Route]` block (which is what this code sets):
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.128, Matrix Central, noversion`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/etc/nixpkgs`
+```
 
-> `Gateway=`
->               Takes the gateway address or special value "_dhcp". If "_dhcp", then the gateway address provided by DHCP (or in the IPv6 case, provided by IPv6 RA) is used.
-
-Notably, it doesn't say anything about being able to be specified multiple times. In addition, the top-level documentation for `[Route]` says "The `[Route]` section accepts the following keys. Specify several `[Route]` sections to configure several routes."
-
-So it seems that the existing code is indeed wrong and that this fix makes sense.
-
-The other alternative would be for NixOS to set the `Gateway=` option in the `[Network]` section instead, which may have been the original intention from reading the documentation. The `GatewayOnLink=false` bit seems unnecessary too because `false` is the default anyway.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93594
