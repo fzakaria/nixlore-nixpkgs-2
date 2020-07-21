@@ -1,38 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocm-device-libs: 3.5.0 -> 3.5.1
-Date: Tue, 21 Jul 2020 06:08:44 +0000
-Message-ID: <93576.patch.3dfa2febafc7@nixpkgs.nixlore.dev>
-In-Reply-To: <93576@nixpkgs.nixlore.dev>
-References: <93576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-office, freeoffice: change version to edition.version
+Date: Tue, 21 Jul 2020 06:15:13 +0000
+Message-ID: <93577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93576/commits/3dfa2febafc721d40a3d67ef6cf672769664a06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93577
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocm-device-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
-index a71a6a880c98..dcdbb1cb6d1c 100644
---- a/pkgs/development/libraries/rocm-device-libs/default.nix
-+++ b/pkgs/development/libraries/rocm-device-libs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocm-device-libs";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
-     repo = "ROCm-Device-Libs";
-     rev = "rocm-${version}";
--    sha256 = "0n160jwbh7jnqckz5bn979ll8afh2a97lf962xh9xv3cx025vnrn";
-+    sha256 = "180bx05l293hrhzk2ymx41j5lhskysywvx33igbbsngzailwsc22";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This makes the versioning compatible with Repology and other
+distributions:
+
+https://repology.org/project/freeoffice/versions
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93577
+base-commit: e5f9f79e4820afa87c9269e8b7db0a9542c2254a
