@@ -1,21 +1,18 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package mockbob
-Date: Tue, 21 Jul 2020 05:29:40 +0000
-Message-ID: <93563.r452135040@nixpkgs.nixlore.dev>
-In-Reply-To: <93563@nixpkgs.nixlore.dev>
-References: <93563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tunnelto: 0.1.9 -> 0.1.11
+Date: Tue, 21 Jul 2020 05:53:29 +0000
+Message-ID: <93566.c661649745@nixpkgs.nixlore.dev>
+In-Reply-To: <93566@nixpkgs.nixlore.dev>
+References: <93566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93563#pullrequestreview-452135040
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93566#issuecomment-661649745
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 93566` [1](https://github.com/Mic92/nixpkgs-review)
 
-Please change the commit message to conform to the guidelines:
-
-https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md
-
-I don't say this quickly, but I am also doubting whether it is useful to have this in nixpkgs.
+  1 package built:
+- tunnelto
