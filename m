@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Mon, 20 Jul 2020 23:14:57 +0000
-Message-ID: <92106.rc457743625@nixpkgs.nixlore.dev>
-In-Reply-To: <92106.rc457288695@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev> <92106.rc457288695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latex2html: 2020 -> 2020.2
+Date: Tue, 21 Jul 2020 18:11:58 +0000
+Message-ID: <92313.c662022990@nixpkgs.nixlore.dev>
+In-Reply-To: <92313@nixpkgs.nixlore.dev>
+References: <92313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#discussion_r457743625
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92313#issuecomment-662022990
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -1,52 +1,58 @@
-> [...]
->      services.transmission = {
-> -      enable = mkOption {
-> -        type = types.bool;
-> -        default = false;
-> -        description = ''
-> -          Whether or not to enable the headless Transmission BitTorrent daemon.
-> +      enable = mkEnableOption ''
-> +        Whether or not to enable the headless Transmission BitTorrent daemon.
-
-Thanks, I've fixed the description accordingly.
+lgtm after a smoke test
