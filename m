@@ -1,27 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: add a section about Vulkan drivers
-Date: Tue, 21 Jul 2020 16:12:00 +0000
-Message-ID: <93591.rc458218972@nixpkgs.nixlore.dev>
-In-Reply-To: <93591.rc458214912@nixpkgs.nixlore.dev>
-References: <93591@nixpkgs.nixlore.dev> <93591.rc458214912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pq: init at 1.8.1
+Date: Tue, 21 Jul 2020 16:12:35 +0000
+Message-ID: <93595.c661955818@nixpkgs.nixlore.dev>
+In-Reply-To: <93595@nixpkgs.nixlore.dev>
+References: <93595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93591#discussion_r458218972
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93595#issuecomment-661955818
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/gpu-accel.xml b/nixos/doc/manual/configuration/gpu-accel.xml
-> @@ -101,4 +101,89 @@ ROCR_EXT_DIR=`nix-build '&lt;nixpkgs&gt;' --no-out-link -A rocm-runtime-ext`/lib
-> [...]
-> +    </para>
-> +
-> +    <para>
-> +      Similar to OpenCL, Vulkan drivers are loaded through the <emphasis>Installable Client
-> +      Driver</emphasis> (ICD) mechanism. ICD files for Vulkan are json files that specify
-> +      the path to the driver library and the supported Vulkan version. All successfully
-> +      loaded drivers are exposed to the application as different GPUs.
-> +      In NixOS, there are two ways to make ICD files visible to Vulkan applications.
-
-Good idea, I also split it into two paragraphs.
+@GrahamcOfBorg build python37Packages.pq python38Packages.pq
