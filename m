@@ -1,27 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidStudioPackages.beta: 4.0.0.16 -> 4.1.0.14
-Date: Tue, 21 Jul 2020 11:11:51 +0000
-Message-ID: <93558.rc458017939@nixpkgs.nixlore.dev>
-In-Reply-To: <93558.rc457994243@nixpkgs.nixlore.dev>
-References: <93558@nixpkgs.nixlore.dev> <93558.rc457994243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.canary: 4.1.0.10 -> 4.2.0.4
+Date: Tue, 21 Jul 2020 11:14:47 +0000
+Message-ID: <93588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93558#discussion_r458017939
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93588
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-> @@ -198,8 +198,11 @@ in runCommand
-> [...]
->        platforms = [ "x86_64-linux" ];
-> -      maintainers = with maintainers; ([ ]
-> -       ++ optional (channel == "stable") primeos);
-> +      maintainers = with maintainers; {
-> +        stable = [ primeos ];
-> +        beta = [ galagora ];
-> +        canary = [ ];
-> +      }."${channel}";
+###### Motivation for this change
 
-Update: Just realized that at least https://developer.android.com/studio/preview/ uses Canary so we should probably drop `dev` instead of `canary` if we choose that solution.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93588
+base-commit: 55079328c219fb53f3120a34fdba3a80d3be601b
