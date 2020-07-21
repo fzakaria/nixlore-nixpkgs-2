@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Tue, 21 Jul 2020 20:46:06 +0000
-Message-ID: <93568.rc458377249@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2020 20:47:30 +0000
+Message-ID: <93568.rc458377933@nixpkgs.nixlore.dev>
 In-Reply-To: <93568.rc458373735@nixpkgs.nixlore.dev>
 References: <93568@nixpkgs.nixlore.dev> <93568.rc458373735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r458377249
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r458377933
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ maintainers.aaronjanse ];
 > +    platforms = platforms.redox;
 
-Yep, then we can check if it builds on ofborg
+I just realized that while `relibc` supports Linux, that specific precompiled version does not
