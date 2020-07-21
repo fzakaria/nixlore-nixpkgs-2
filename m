@@ -1,58 +1,32 @@
-From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Atom (text editor) crashes when attempting to use the open-file dialogue
-Date: Tue, 21 Jul 2020 19:10:19 +0000
-Message-ID: <93605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spacebar: 1.1.0 -> 1.1.1
+Date: Tue, 21 Jul 2020 19:14:03 +0000
+Message-ID: <93606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93605
-X-GitHub-Login: bootstrap-prime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93606
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Atom (the text editor by github) crashes when attempting to open a file with the open-file dialogue. When opening a file with atom from the terminal, atom functions as expected.
+###### Motivation for this change
+Latest release :)
 
-**To Reproduce**
-1. Install nixos.atom v 1.42.0 with electron v 4.2.7
-2. Run atom
-3. Attempt to open a file, observe the crash.
+###### Things done
 
-**Expected behavior**
-Opening a file in atom with the open-file dialogue should bring up the open-file dialogue and allow the creation of or opening of a file.
-
-**Additional context**
-```
-[self]$ atom test.txt
-
-[self]$ /nix/store/06v3mmk4c0w5knl1p3mxlywdmb0ry7xb-atom-1.42.0/bin/.atom-wrapped: line 192:  9807 Trace/breakpoint trap   (core dumped) nohup "$ATOM_PATH" --executed-from="$(pwd)" --pid=$$ "$@" > "$ATOM_HOME/nohup.out" 2>&1
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-
-(atom:9807): GLib-GIO-ERROR **: 16:54:31.619: No GSettings schemas are installed on the system
-```
-**Notify maintainers**
-
-@chkno @offlinehacker @NeQuissimus @ysndr
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.48, NixOS, 20.03.2349.6460602eec5 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(bootstrap): `"home-manager"`
- - channels(root): `"nixos-20.03.2349.6460602eec5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs.atom, nixpkgs.atom-beta
-# a list of nixos modules affected by the problem
-module: N/A
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93605
+GitHub: https://github.com/NixOS/nixpkgs/pull/93606
+base-commit: cfcc630954b346aae08d572f4ead38708dea35b3
