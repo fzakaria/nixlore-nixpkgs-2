@@ -1,25 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Tue, 21 Jul 2020 07:21:04 +0000
-Message-ID: <93568.rc457888505@nixpkgs.nixlore.dev>
-In-Reply-To: <93568.patch.60fd049b6552@nixpkgs.nixlore.dev>
-References: <93568@nixpkgs.nixlore.dev> <93568.patch.60fd049b6552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-device-libs: 3.5.0 -> 3.5.1
+Date: Tue, 21 Jul 2020 07:25:39 +0000
+Message-ID: <93576.c661684834@nixpkgs.nixlore.dev>
+In-Reply-To: <93576@nixpkgs.nixlore.dev>
+References: <93576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r457888505
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93576#issuecomment-661684834
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-> @@ -120,6 +120,11 @@ stdenv.mkDerivation ({
->      repo = "gcc-vc4";
->      rev = "e90ff43f9671c760cf0d1dd62f569a0fb9bf8918";
->      sha256 = "0gxf66hwqk26h8f853sybphqa5ca0cva2kmrw5jsiv6139g0qnp8";
-> +  } else if stdenv.targetPlatform.isRedox then fetchFromGitHub {
-> +    owner = "redox-os";
-> +    repo = "gcc";
-> +    rev = "f360ac095028d286fc6dde4d02daed48f59813fa";
+> LGTM. Afaict, this is a [very small diff](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/compare/rocm-3.5.0...rocm-3.5.1) in the upstream package without much of a commit comment, so it’s hard to estimate its significance.
 
-This `rev` at least isn't the master branch. Where is this coming from? Maybe add a comment.
+Not sure either...
