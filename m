@@ -1,28 +1,29 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Tue, 21 Jul 2020 03:07:50 +0000
-Message-ID: <93568.rc457808917@nixpkgs.nixlore.dev>
-In-Reply-To: <93568.rc457801790@nixpkgs.nixlore.dev>
-References: <93568@nixpkgs.nixlore.dev> <93568.rc457801790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argo: 2.8.2 -> 2.9.3
+Date: Tue, 21 Jul 2020 03:19:01 +0000
+Message-ID: <93571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#discussion_r457808917
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93571
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/relibc/default.nix b/pkgs/development/libraries/relibc/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenvNoCC, buildPackages, fetchurl }:
-> +
-> +stdenvNoCC.mkDerivation {
-> +  name = "binary-relibc-latest";
-> +
-> +  # snapshot of https://static.redox-os.org/toolchain/x86_64-unknown-redox/relibc-install.tar.gz
-> +  src = fetchTarball {
+###### Things done
 
-Fixed. I also needed to add the following to avoid the error "unpacker produced multiple directories":
-```
-unpackPhase = "unpackFile $src";
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93571
+base-commit: 8316e0c16ae4dcd9e30f87fdb3ab6ef5eea3ac4d
