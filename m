@@ -1,67 +1,29 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] systems/examples.nix: update to iOS 13
-Date: Tue, 21 Jul 2020 15:36:14 +0000
-Message-ID: <93596.patch.bb5d0a47b738@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] darwin/xcode: default to 11.3.1
+Date: Tue, 21 Jul 2020 15:36:15 +0000
+Message-ID: <93596.patch.753e80125fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <93596@nixpkgs.nixlore.dev>
 References: <93596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93596/commits/bb5d0a47b738844d6e95768d995614062e22d119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93596/commits/753e80125fd071f6d4cd3ea9988c3c4da86f6cba
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new apps need iOS 13, so we should try to use that here
 ---
- lib/systems/examples.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/os-specific/darwin/xcode/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 19b3790ecbe0..3b32130f388a 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -170,8 +170,8 @@ rec {
-   iphone64 = {
-     config = "aarch64-apple-ios";
-     # config = "aarch64-apple-darwin14";
--    sdkVer = "12.4";
--    xcodeVer = "10.3";
-+    sdkVer = "13.2";
-+    xcodeVer = "11.3.1";
-     xcodePlatform = "iPhoneOS";
-     useiOSPrebuilt = true;
-     platform = {};
-@@ -180,8 +180,8 @@ rec {
-   iphone32 = {
-     config = "armv7a-apple-ios";
-     # config = "arm-apple-darwin10";
--    sdkVer = "12.4";
--    xcodeVer = "10.3";
-+    sdkVer = "13.2";
-+    xcodeVer = "11.3.1";
-     xcodePlatform = "iPhoneOS";
-     useiOSPrebuilt = true;
-     platform = {};
-@@ -190,8 +190,8 @@ rec {
-   iphone64-simulator = {
-     config = "x86_64-apple-ios";
-     # config = "x86_64-apple-darwin14";
--    sdkVer = "12.4";
--    xcodeVer = "10.3";
-+    sdkVer = "13.2";
-+    xcodeVer = "11.3.1";
-     xcodePlatform = "iPhoneSimulator";
-     useiOSPrebuilt = true;
-     platform = {};
-@@ -200,8 +200,8 @@ rec {
-   iphone32-simulator = {
-     config = "i686-apple-ios";
-     # config = "i386-apple-darwin11";
--    sdkVer = "12.4";
--    xcodeVer = "10.3";
-+    sdkVer = "13.2";
-+    xcodeVer = "11.3.1";
-     xcodePlatform = "iPhoneSimulator";
-     useiOSPrebuilt = true;
-     platform = {};
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+index be9162fd7b65..34e3b2dfeeae 100644
+--- a/pkgs/os-specific/darwin/xcode/default.nix
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -54,5 +54,5 @@ in lib.makeExtensible (self: {
+   xcode_10_3 = requireXcode "10.3" "1i628vfn6zad81fsz3zpc6z15chhskvyp8qnajp2wnpzvrwl6ngb";
+   xcode_11 = requireXcode "11" "1r03j3kkp4blfp2kqpn538w3dx57ms930fj8apjkq6dk7fv3jcqh";
+   xcode_11_3_1 = requireXcode "11.3.1" "1p6nicj91kr6ad3rmycahd1i7z4hj7ccjs93ixsiximjzaahx3q4";
+-  xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if stdenv.targetPlatform.useiOSPrebuilt then stdenv.targetPlatform.xcodeVer else "10.3")}";
++  xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if (stdenv.targetPlatform ? xcodeVer) then stdenv.targetPlatform.xcodeVer else "11.3.1")}";
+ })
