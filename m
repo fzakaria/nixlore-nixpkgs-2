@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manual: add a section about Vulkan drivers
-Date: Tue, 21 Jul 2020 16:06:07 +0000
-Message-ID: <93591.rc458214912@nixpkgs.nixlore.dev>
-In-Reply-To: <93591.patch.350f1d64af88@nixpkgs.nixlore.dev>
-References: <93591@nixpkgs.nixlore.dev> <93591.patch.350f1d64af88@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2020 16:12:00 +0000
+Message-ID: <93591.rc458218972@nixpkgs.nixlore.dev>
+In-Reply-To: <93591.rc458214912@nixpkgs.nixlore.dev>
+References: <93591@nixpkgs.nixlore.dev> <93591.rc458214912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93591#discussion_r458214912
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93591#discussion_r458218972
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      loaded drivers are exposed to the application as different GPUs.
 > +      In NixOS, there are two ways to make ICD files visible to Vulkan applications.
 
-You hint that there's two ways, but do a deep dive into the first option immediately. Might be nice to give a small indication as what both options are, then have the more detail explanations after.
-```suggestion
-      In NixOS, there are two ways to make ICD files visible to Vulkan applications: an 
-      environment variable, and a module option. The first is through the ...
-```
+Good idea, I also split it into two paragraphs.
