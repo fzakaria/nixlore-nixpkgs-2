@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge branch 'staging' into ios-13
-Date: Tue, 21 Jul 2020 15:36:17 +0000
-Message-ID: <93596.patch.86d8c55470a0@nixpkgs.nixlore.dev>
-In-Reply-To: <93596@nixpkgs.nixlore.dev>
-References: <93596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.48.1 -> 3.49.1
+Date: Tue, 21 Jul 2020 15:44:15 +0000
+Message-ID: <93575.merged.1595346255@nixpkgs.nixlore.dev>
+In-Reply-To: <93575@nixpkgs.nixlore.dev>
+References: <93575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93596/commits/86d8c55470a0100e98b7c453c1cac16bc560e6f0
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93575
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 86d8c55470a0100e98b7c453c1cac16bc560e6f0 is a merge and has no patch of its own.]
+Merged into master as d4a75057a34019819b0bf586fa8fb2126cd9c625.
