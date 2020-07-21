@@ -1,15 +1,31 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Tue, 21 Jul 2020 03:52:09 +0000
-Message-ID: <93568.c661615742@nixpkgs.nixlore.dev>
-In-Reply-To: <93568@nixpkgs.nixlore.dev>
-References: <93568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbs2: 0.1.2 -> 0.1.3
+Date: Tue, 21 Jul 2020 03:54:11 +0000
+Message-ID: <93573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#issuecomment-661615742
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93573
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the tests (https://github.com/NixOS/nixpkgs/pull/93568/commits/85486ecc3304d27fc042b05e0589893ee2e329b9) based on the [Genode PR](https://github.com/NixOS/nixpkgs/pull/83292/files#diff-0fa34edb173a4cc054d3922277762002)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93573
+base-commit: 72f66e7e42a843e20026926ef36654c0f3db4dd7
