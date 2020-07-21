@@ -1,17 +1,17 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-continuum: 1.3.9 -> 1.3.11
-Date: Tue, 21 Jul 2020 06:22:14 +0000
-Message-ID: <93434.r452157017@nixpkgs.nixlore.dev>
-In-Reply-To: <93434@nixpkgs.nixlore.dev>
-References: <93434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: Request credentials only for selected pools
+Date: Tue, 21 Jul 2020 06:27:10 +0000
+Message-ID: <93395.c661661487@nixpkgs.nixlore.dev>
+In-Reply-To: <93395@nixpkgs.nixlore.dev>
+References: <93395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93434#pullrequestreview-452157017
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93395#issuecomment-661661487
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+All those should not exercise encryption though:
 
-Reviewed-by: thorstenweber83 <thorstenweber83@users.noreply.github.com>
+@GrahamcOfBorg test zfs.stable zfs.unstable zfs.installer
