@@ -1,40 +1,40 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] oobicpl: update LIBMINC_DIR due to libminc CMake changes
-Date: Wed, 22 Jul 2020 21:43:58 +0000
-Message-ID: <93675.patch.85946918ace7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] EZminc: update LIBMINC_DIR to reflect libminc CMake changes
+Date: Wed, 22 Jul 2020 21:43:59 +0000
+Message-ID: <93675.patch.44f2bf87d614@nixpkgs.nixlore.dev>
 In-Reply-To: <93675@nixpkgs.nixlore.dev>
 References: <93675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93675/commits/85946918ace745b116c901049bd369b73240f5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93675/commits/44f2bf87d6144445e42cb0296ddc43376aa96cc9
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/science/biology/oobicpl/default.nix | 4 ++--
+ pkgs/applications/science/biology/EZminc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/biology/oobicpl/default.nix b/pkgs/development/libraries/science/biology/oobicpl/default.nix
-index 8755b7fd2eba..e5ecda0390bd 100644
---- a/pkgs/development/libraries/science/biology/oobicpl/default.nix
-+++ b/pkgs/development/libraries/science/biology/oobicpl/default.nix
+diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
+index 7502a4ffd2ab..a9661ee2db78 100644
+--- a/pkgs/applications/science/biology/EZminc/default.nix
++++ b/pkgs/applications/science/biology/EZminc/default.nix
 @@ -2,7 +2,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "oobicpl";
--  name  = "${pname}-2016-03-02";
-+  version = "unstable-2016-03-02";
+   pname = "EZminc";
+-  name  = "${pname}-unstable-2019-03-12";
++  version = "unstable-2019-03-12";
  
-   owner = "BIC-MNI";
+   src = fetchFromGitHub {
+     owner  = "BIC-MNI";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ itk4 libminc bicpl fftwFloat gsl ];
  
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ libminc bicpl arguments pcre-cpp ];
- 
--  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib"
+-  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/"
 +  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake"
-                  "-DBICPL_DIR=${bicpl}/lib"
-                  "-DARGUMENTS_DIR=${arguments}/lib"
-                  "-DOOBICPL_BUILD_SHARED_LIBS=TRUE" ];
+                  "-DEZMINC_BUILD_TOOLS=TRUE"
+                  "-DEZMINC_BUILD_MRFSEG=TRUE"
+                  "-DEZMINC_BUILD_DD=TRUE" ];
