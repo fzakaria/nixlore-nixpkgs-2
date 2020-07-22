@@ -1,19 +1,19 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: hash ssh_known_hosts file
-Date: Wed, 22 Jul 2020 09:34:08 +0000
-Message-ID: <93542.c662350752@nixpkgs.nixlore.dev>
-In-Reply-To: <93542@nixpkgs.nixlore.dev>
-References: <93542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg20: drop
+Date: Wed, 22 Jul 2020 09:51:45 +0000
+Message-ID: <93545.c662358601@nixpkgs.nixlore.dev>
+In-Reply-To: <93545@nixpkgs.nixlore.dev>
+References: <93545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93542#issuecomment-662350752
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93545#issuecomment-662358601
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+0 from me - I'm neither in favour nor against this change.  It seems like an incredibly small benefit, but also an incredibly small cost.
+I would argue that this is not a relevant enough change to warrant documentation in the release notes. This version was only used in one package, because it specifically checked for a version, but supporting anything newer didn't require any actual code changes in that package's source code.
 
-There is code out there to brute force hashed known hosts - John the Ripper (a password cracking tool) has a mode for cracking hashed known_hosts, and known hosts are in some ways an easier problem than passwords as they are not designed to be high entropy.  Particularly private IPs (RFC 1918) can be enumarated, so hashing these provides little protection.  Hostnames require a bit more thought, but you can easily feed a dictionary into it, and people are not going to be designing hostnames to be hard to guess.
+It's also been unsupported upstream for years and the only reason that it wasn't dropped is probably that everyone collectively forgot it existed. IMHO the alias is enough. 
 
-However I agree there is not a lot of cost to hashing the known hosts file, I can't really think of a useful use of keeping it plaintext in the specific case that it was generated as part of a nixos configuration (whereas I *can* think of uses for manually-managed known_hosts files, which doesn't apply here).  Hence, to repeat myself, I'm +0 on this.
+(And yes, I admit it, I also really don't want to write XML.)
