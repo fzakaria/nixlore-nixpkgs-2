@@ -1,25 +1,15 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backoff: init at 1.10.0
-Date: Wed, 22 Jul 2020 19:32:55 +0000
-Message-ID: <93377.rc459033988@nixpkgs.nixlore.dev>
-In-Reply-To: <93377.rc456902312@nixpkgs.nixlore.dev>
-References: <93377@nixpkgs.nixlore.dev> <93377.rc456902312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter: 1.12.13+hotfix.9 -> 1.17.5, 1.15.17 -> 1.19.0-4.3-pre, 1.17.0-dev.5.0 -> 1.20.0-7.1.pre
+Date: Wed, 22 Jul 2020 19:39:10 +0000
+Message-ID: <93066.c662655850@nixpkgs.nixlore.dev>
+In-Reply-To: <93066@nixpkgs.nixlore.dev>
+References: <93066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93377#discussion_r459033988
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93066#issuecomment-662655850
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backoff/default.nix b/pkgs/development/python-modules/backoff/default.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, buildPythonPackage, fetchPypi }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "backoff";
-> +  version = "1.10.0";
-> +
-> +  src = fetchPypi {
-
-Thanks!  Done: It now says `58 passed` as it builds.
+It looks like this has a PR update already? https://github.com/NixOS/nixpkgs/pull/90681
