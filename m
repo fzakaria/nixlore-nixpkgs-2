@@ -1,19 +1,25 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: hash ssh_known_hosts file
-Date: Wed, 22 Jul 2020 18:51:22 +0000
-Message-ID: <93542.c662625245@nixpkgs.nixlore.dev>
-In-Reply-To: <93542@nixpkgs.nixlore.dev>
-References: <93542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.backoff: init at 1.10.0
+Date: Wed, 22 Jul 2020 19:32:55 +0000
+Message-ID: <93377.rc459033988@nixpkgs.nixlore.dev>
+In-Reply-To: <93377.rc456902312@nixpkgs.nixlore.dev>
+References: <93377@nixpkgs.nixlore.dev> <93377.rc456902312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93542#issuecomment-662625245
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93377#discussion_r459033988
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally don't have much for or against. I'd turn this off on my dev machine, and don't rely on TOFU host-to-host SSH for production use, since I use host certificates signed by an SSH CA, which effectively hashes the host information.
+> diff --git a/pkgs/development/python-modules/backoff/default.nix b/pkgs/development/python-modules/backoff/default.nix
+> @@ -0,0 +1,18 @@
+> +{ lib, buildPythonPackage, fetchPypi }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "backoff";
+> +  version = "1.10.0";
+> +
+> +  src = fetchPypi {
 
-It's worth taking into account that the tab-completion for SSH hosts also relies on `known_hosts`, and some people may depend on that.
-
-Do we have any feelings re: turning `HashKnownHosts` on in the global `ssh_config`? Do we want to make any of this configurable? We _could_ have a single `HashKnownHosts` toggle that turns both of these on, default-enabled.
+Thanks!  Done: It now says `58 passed` as it builds.
