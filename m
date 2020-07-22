@@ -1,23 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.splot: fix build
-Date: Wed, 22 Jul 2020 06:51:12 +0000
-Message-ID: <93557.rc458572308@nixpkgs.nixlore.dev>
-In-Reply-To: <93557.rc457777293@nixpkgs.nixlore.dev>
-References: <93557@nixpkgs.nixlore.dev> <93557.rc457777293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildGoModule: allow modSha256
+Date: Wed, 22 Jul 2020 06:55:42 +0000
+Message-ID: <93624.rc458574286@nixpkgs.nixlore.dev>
+In-Reply-To: <93624.patch.3e7613d9dd53@nixpkgs.nixlore.dev>
+References: <93624@nixpkgs.nixlore.dev> <93624.patch.3e7613d9dd53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93557#discussion_r458572308
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#discussion_r458574286
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1391,4 +1391,9 @@ self: super: {
->    gi-soup = doJailbreak super.gi-soup;
->    gi-webkit2 = doJailbreak super.gi-webkit2;
->  
-> +  # Upstream PR: https://github.com/jkff/splot/pull/9
-> +  splot = appendPatch (unmarkBroken super.splot) (pkgs.fetchpatch {
+> diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
+> @@ -13,21 +13,8 @@ buildGoModule rec {
+> [...]
+> -  overrideModAttrs = (_: {
+> -      postBuild = ''
+> -      cp -r --reflink=auto ${libvterm}/libvterm vendor/github.com/ddevault/go-libvterm
+> -      cp -r --reflink=auto ${libvterm}/encoding vendor/github.com/ddevault/go-libvterm
+> -      '';
+> -    });
+> +  vendorSha256 = null;
+> +  modSha256 = "0nnf873cx91jh7nvfdznf83s4g8sk9xliaia9vm0f5snd5s2r131";
 
-@cdepillabout done.
+What is actually the reason for us having to copy stuff here? Are those libraries out of data or is vendoring missing files?
