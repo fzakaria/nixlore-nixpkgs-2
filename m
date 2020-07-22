@@ -1,23 +1,25 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS Module for linux-surface kernel, or ZFS-DKMS Package
-Date: Wed, 22 Jul 2020 16:30:10 +0000
-Message-ID: <93504.c662554862@nixpkgs.nixlore.dev>
-In-Reply-To: <93504@nixpkgs.nixlore.dev>
-References: <93504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Make redis URL configurable
+Date: Wed, 22 Jul 2020 17:05:23 +0000
+Message-ID: <93423.rc458947690@nixpkgs.nixlore.dev>
+In-Reply-To: <93423.rc457716781@nixpkgs.nixlore.dev>
+References: <93423@nixpkgs.nixlore.dev> <93423.rc457716781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93504#issuecomment-662554862
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93423#discussion_r458947690
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm assuming using the following in the configuration file won't work, due to both the `kernelPackages` not including the `nixos-surface` value and the `zfs` value not having the correct build implementation in `pkgs`, correct?
-```nix
-{ config, ... }:
-{
-  imports = [ ./hardware-configuration ./nixos-surface/surface.nix ];
-  boot.kernelPackages = [ surface ];
-  boot.extraModulePackages = with config.boot.kernelPackages; [ zfs ];
-}
-```
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -311,6 +311,12 @@ in {
+>          description = "Extra configuration in config/database.yml.";
+>        };
+>  
+> +      redisUrl = mkOption {
+> +        type = types.str;
+> +        default = "redis://localhost:6379/";
+> +        description = "Redis URL for all GitLab services except gitlab-shell";
+
+Well, in that case, fine for me.
