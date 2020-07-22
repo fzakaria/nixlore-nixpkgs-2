@@ -1,15 +1,15 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Redox OS as a target
-Date: Wed, 22 Jul 2020 04:50:24 +0000
-Message-ID: <93568.c662239292@nixpkgs.nixlore.dev>
-In-Reply-To: <93568@nixpkgs.nixlore.dev>
-References: <93568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 03.01.16 -> 03.03.01
+Date: Wed, 22 Jul 2020 05:29:29 +0000
+Message-ID: <93593.merged.1595395769@nixpkgs.nixlore.dev>
+In-Reply-To: <93593@nixpkgs.nixlore.dev>
+References: <93593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93568#issuecomment-662239292
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93593
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I barely remember making those. In fact I had forgotten before you posted that, and I still didn't remember the `updateAutotoolsGnuConfigScriptsHook` part. I'm flattered that something I'd written was useful. I certainly didn't expect it, but I'm glad to see this here!
+Merged into master as 479dc4a80dcb8f276dadd1e801d64dde0e6c8888.
