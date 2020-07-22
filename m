@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Wed, 22 Jul 2020 09:26:36 +0000
-Message-ID: <91930.c662347242@nixpkgs.nixlore.dev>
-In-Reply-To: <91930@nixpkgs.nixlore.dev>
-References: <91930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
+Date: Wed, 22 Jul 2020 11:38:56 +0000
+Message-ID: <91777.c662404509@nixpkgs.nixlore.dev>
+In-Reply-To: <91777@nixpkgs.nixlore.dev>
+References: <91777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-662347242
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#issuecomment-662404509
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've uploaded it here:
-
-[julia.log](https://github.com/NixOS/nixpkgs/files/4959126/julia.log)
+@GrahamcOfBorg build pango harfbuzz
