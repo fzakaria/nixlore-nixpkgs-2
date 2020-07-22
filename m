@@ -1,23 +1,37 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.21 -> 2.0.23
-Date: Wed, 22 Jul 2020 21:39:43 +0000
-Message-ID: <93670.rc459099445@nixpkgs.nixlore.dev>
-In-Reply-To: <93670.patch.9f74a469515f@nixpkgs.nixlore.dev>
-References: <93670@nixpkgs.nixlore.dev> <93670.patch.9f74a469515f@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] libminc: 2.4.03 -> unstable-2020-07-17
+Date: Wed, 22 Jul 2020 21:43:50 +0000
+Message-ID: <93675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93670#discussion_r459099445
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93675
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-> @@ -1,17 +1,18 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
-> +{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles, nixosTests }:
->  
->  buildGoPackage rec {
+and update reverse dependencies accordingly
 
-Did you consider also migrating this to the new `buildGoModule` function?
-The project seems to have `go.mod` and `go.sum` at https://github.com/miniflux/miniflux/tree/2.0.22
+###### Motivation for this change
+
+ - update libminc; most importantly a fix for a scaling bug (https://github.com/BIC-MNI/libminc/pull/109)
+ - libminc builds against default hdf5, so drop hdf5_1_8 from tree
+ - the location of CMake files has changed, so the builds of its reverse dependencies need to be updated
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93675
+base-commit: 0093e4e6a9998f1ff59e79ec31f2341770b7bebb
