@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm.Packages: Regenerate elm packages
-Date: Wed, 22 Jul 2020 14:50:03 +0000
-Message-ID: <93435.c662498404@nixpkgs.nixlore.dev>
-In-Reply-To: <93435@nixpkgs.nixlore.dev>
-References: <93435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dbus-python: 1.2.12 -> 1.2.16
+Date: Wed, 22 Jul 2020 14:51:29 +0000
+Message-ID: <93519.merged.1595429489@nixpkgs.nixlore.dev>
+In-Reply-To: <93519@nixpkgs.nixlore.dev>
+References: <93519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93435#issuecomment-662498404
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93519
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I think this one might be good to go -- it includes mostly patch revision updates in transitive dependencies.
+Merged into staging as cd7a40546e0d5ceca1d8fccdd567bfe1caf98487.
