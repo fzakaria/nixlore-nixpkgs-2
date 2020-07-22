@@ -1,55 +1,21 @@
-From: "Noah Hendrickson" <nhendrickson@backtrace.io>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/jellyfin: added a package option to the options section, defaults to using the default jellyfin package if nixos version is 20.09 or greater, otherwise will default to using the new jellyfin_10_5 derivation for older systems.
-Date: Wed, 22 Jul 2020 15:47:13 +0000
-Message-ID: <93654.patch.ce9f0c42f9b0@nixpkgs.nixlore.dev>
-In-Reply-To: <93654@nixpkgs.nixlore.dev>
-References: <93654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildGoModule: allow modSha256
+Date: Wed, 22 Jul 2020 15:48:03 +0000
+Message-ID: <93624.r453450086@nixpkgs.nixlore.dev>
+In-Reply-To: <93624@nixpkgs.nixlore.dev>
+References: <93624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654/commits/ce9f0c42f9b0899d6cf80ce9781ab8b3cc8bab01
-X-GitHub-Login: Church-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#pullrequestreview-453450086
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/jellyfin.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-index 6ecdfb57dc35..0493dadea94e 100644
---- a/nixos/modules/services/misc/jellyfin.nix
-+++ b/nixos/modules/services/misc/jellyfin.nix
-@@ -16,6 +16,14 @@ in
-         description = "User account under which Jellyfin runs.";
-       };
- 
-+      package = mkOption {
-+        type = types.package;
-+        example = literalExample "pkgs.jellyfin";
-+        description = ''
-+          Jellyfin package to use.
-+        '';
-+      };
-+
-       group = mkOption {
-         type = types.str;
-         default = "jellyfin";
-@@ -35,11 +43,16 @@ in
-         Group = cfg.group;
-         StateDirectory = "jellyfin";
-         CacheDirectory = "jellyfin";
--        ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
-+        ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
-         Restart = "on-failure";
-       };
-     };
- 
-+    services.jellyfin.package = mkDefault (
-+      if versionAtLeast config.system.stateVersion "20.09" then pkgs.jellyfin
-+        else pkgs.jellyfin_10_5
-+    );
-+
-     users.users = mkIf (cfg.user == "jellyfin") {
-       jellyfin = {
-         group = cfg.group;
+I think this is completely ridiculous.
+
+@zowoq is the entire reason we haven't been able to merge runVend, so him claiming we're in some sort of helpless situation here seems extremely duplicitious.
+
+Additionally, it's generally doable to fix specific issues with the vendor folder (as this code shows), in a fairly straightforward way, so I don't understand what benefit we get by undoing the go vendor work.
