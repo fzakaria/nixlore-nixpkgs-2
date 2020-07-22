@@ -1,17 +1,23 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: init
-Date: Wed, 22 Jul 2020 07:41:37 +0000
-Message-ID: <92507.r453065281@nixpkgs.nixlore.dev>
-In-Reply-To: <92507@nixpkgs.nixlore.dev>
-References: <92507@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2020 10:00:47 +0000
+Message-ID: <92507.rc458679501@nixpkgs.nixlore.dev>
+In-Reply-To: <92507.rc458595727@nixpkgs.nixlore.dev>
+References: <92507@nixpkgs.nixlore.dev> <92507.rc458595727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#pullrequestreview-453065281
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#discussion_r458679501
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock.nix b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
+> @@ -0,0 +1,52 @@
+> +{ stdenv, fetchFromGitHub, fetchpatch, python3 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "mpv_sponsorblock";
+> +  version = "f71e49e"; # 2020-07-05
 
-I've built and tested this package briefly, with the suggested changes. It does seem to be working properly on the youtube videos I tried. Thanks!
+Amended.
