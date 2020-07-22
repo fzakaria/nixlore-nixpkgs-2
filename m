@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
-Date: Wed, 22 Jul 2020 03:22:49 +0000
-Message-ID: <93513.rc458510736@nixpkgs.nixlore.dev>
-In-Reply-To: <93513.patch.e567b21bfee3@nixpkgs.nixlore.dev>
-References: <93513@nixpkgs.nixlore.dev> <93513.patch.e567b21bfee3@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2020 04:33:53 +0000
+Message-ID: <93513.rc458528385@nixpkgs.nixlore.dev>
+In-Reply-To: <93513.rc458510736@nixpkgs.nixlore.dev>
+References: <93513@nixpkgs.nixlore.dev> <93513.rc458510736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r458510736
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r458528385
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -      go mod download
 
-Currently `go mod vendor` prunes non-package directories https://github.com/golang/go/issues/26366, which caused various regressions  https://github.com/NixOS/nixpkgs/issues/89310 https://github.com/NixOS/nixpkgs/issues/89128 , and `vend` might not solve some cases https://github.com/NixOS/nixpkgs/pull/89453
-
-So, I was thinking that we could use `go mod download` to generate the vendor directory, which seem to be the recommended way to vendorize https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md. What do you think?
+Maybe I've misunderstood what you're proposing but I don't think the generated output of `download` is compatible with `-mod=vendor` so we'd need to work around it somehow which is basically what the original approach was doing?
