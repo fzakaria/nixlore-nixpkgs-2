@@ -1,44 +1,56 @@
-From: "ash lea" <example@thisismyactual.email>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncplay: use python 3.7
-Date: Wed, 22 Jul 2020 22:00:18 +0000
-Message-ID: <93677.patch.9d828dbbc600@nixpkgs.nixlore.dev>
-In-Reply-To: <93677@nixpkgs.nixlore.dev>
-References: <93677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arcanist: 20200127 -> 20200711
+Date: Wed, 22 Jul 2020 22:06:00 +0000
+Message-ID: <93678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93677/commits/9d828dbbc600ac1e4904fd1537a70840d2563832
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93678
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Syncplay/syncplay/issues/283
-this can be removed when pyside updates to a version that supports
-python 3.8
----
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcbbf5f5663c..20d28415a806 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8364,7 +8364,7 @@ in
-     else ../development/compilers/gcc/9);
-   gcc = if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
-     then gcc6 else gcc9;
--  
-+
-   gcc-unwrapped = gcc.cc;
- 
-   gccStdenv = if stdenv.cc.isGNU then stdenv else stdenv.override {
-@@ -22620,7 +22620,8 @@ in
- 
-   symlinks = callPackage ../tools/system/symlinks { };
- 
--  syncplay = python3.pkgs.callPackage ../applications/networking/syncplay { };
-+  # this can be changed to python3 once pyside2 is updated to support the latest python version
-+  syncplay = python37.pkgs.callPackage ../applications/networking/syncplay { };
- 
-   inherit (callPackages ../applications/networking/syncthing { })
-     syncthing
+Note that this arcanist bump introduces some breaking changes to the
+tool interface. `arcanist` hasn’t been updated for quite a while now, though,
+to the point where some documentation is no longer applicable to the old
+version, leading to confused users and broken workflows.
+
+I verified that the following commands work (provided git is already in the environment):
+```bash
+arc help
+arc branches
+arc work
+arc todo # changes state in phabricator
+arc get-config
+arc which
+arc tasks
+arc look
+arc patch
+```
+I also found that the following commands _fail_ to work:
+```bash
+arc version # installation is not a git repo
+arc anoid   # easter egg, requires python3, not worth the closure size bump 
+arc browse # unable to find a browser command to run.
+```
+r? @thoughtpolice
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93678
+base-commit: 1506ebb148b3c39bace1f664c305e0b41db63280
