@@ -1,42 +1,46 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resilio-sync: 2.7.1 -> 2.7.2
-Date: Wed, 22 Jul 2020 08:52:54 +0000
-Message-ID: <93630.patch.1f2c66426a82@nixpkgs.nixlore.dev>
-In-Reply-To: <93630@nixpkgs.nixlore.dev>
-References: <93630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k2pdfopt: 2.51a -> 2.53
+Date: Wed, 22 Jul 2020 09:00:52 +0000
+Message-ID: <93631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93630/commits/1f2c66426a82691f3d416a4b4a5d06a15da2b698
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93631
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+###### Motivation for this change
+Bump to latest version. See: https://www.willus.com/k2pdfopt/k2pdfopt_version.txt
 
-https://help.resilio.com/hc/en-us/articles/206216855-Sync-2-x-change-log
+k2pdfopt is a pain to package. Instead of shipping patches for mupdf,
+leptonica, and tessertact, k2pdfopt includes modified source files for these
+packages.  Individual files from the {mupdf,leptonica,tesseract}_mod/
+directories are intended to replace the corresponding source files in the
+upstream packages, for a particular version of that upstream package.
+
+The previous packaging approach involved manually replacing these files and
+producing patches which could then be applied to those packages.  The benefit
+of creating and applying these patches in this way is that minor updates
+(esp. security fixes) might still allow these patches to apply successfully.
+
+The current approach creates these patches using nix. This has the benefit of
+easier review and should hopefully be simpler to update in the future.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/resilio-sync/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
-index cdc2f5e14784..fe75268c0ecb 100644
---- a/pkgs/applications/networking/resilio-sync/default.nix
-+++ b/pkgs/applications/networking/resilio-sync/default.nix
-@@ -9,13 +9,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "resilio-sync";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchurl {
-     url = "https://download-cdn.resilio.com/${version}/linux-${arch}/resilio-sync_${arch}.tar.gz";
-     sha256 = {
--      x86_64-linux = "1gdjpwdg7cpig68wsl3b8w1y12391dh5ipg7g19kr30s6wr3avvm";
--      i686-linux   = "1b6pzckaixfzhjf38amrkg8pahh2p3jg6cgfacswdx7cjb4a0c4i";
-+      x86_64-linux = "0gar5lzv1v4yqmypwqsjnfb64vffzn8mw9vnjr733fgf1pmr57hf";
-+      i686-linux   = "1bws7r86h1vysjkhyvp2zk8yvxazmlczvhjlcayldskwq48iyv6w";
-     }.${stdenv.hostPlatform.system};
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/93631
+base-commit: e06e699c84a18b121935cbd2410d3c3725236faf
