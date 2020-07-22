@@ -1,18 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-disk-utility: 3.36.1 -> 3.36.3
-Date: Wed, 22 Jul 2020 19:52:25 +0000
-Message-ID: <93567.c662662136@nixpkgs.nixlore.dev>
-In-Reply-To: <93567@nixpkgs.nixlore.dev>
-References: <93567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: init
+Date: Wed, 22 Jul 2020 20:00:24 +0000
+Message-ID: <93629.rc459048662@nixpkgs.nixlore.dev>
+In-Reply-To: <93629.patch.be6463cd9d7b@nixpkgs.nixlore.dev>
+References: <93629@nixpkgs.nixlore.dev> <93629.patch.be6463cd9d7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93567#issuecomment-662662136
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#discussion_r459048662
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @worldofpeace I did not receive such an invite... however I added my handle to maintainer-list.nix and team-list.nix . Where do I find the invite?
+> diff --git a/nixos/modules/services/networking/croc.nix b/nixos/modules/services/networking/croc.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  options.services.croc = {
+> +    enable = lib.mkEnableOption "croc relay";
+> +    ports = lib.mkOption {
+> +      type = types.listOf types.port;
+> +      default = [9009 9010 9011 9012 9013];
+> +      description = "Ports of the relay.";
+> +    };
+> +    pass = lib.mkOption {
 
-I believe it should either be in an email (used from your GitHub) or you can accept it at https://github.com/NixOS.
-I should also mention that you'll have to enable 2FA to accept the invitation.
+Please remove and include `passwordFile` option instead.
