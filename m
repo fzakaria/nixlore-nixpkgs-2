@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas: do not report an empty line for every checked symbol
-Date: Wed, 22 Jul 2020 07:28:31 +0000
-Message-ID: <93475.c662291755@nixpkgs.nixlore.dev>
-In-Reply-To: <93475@nixpkgs.nixlore.dev>
-References: <93475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg20: drop
+Date: Wed, 22 Jul 2020 07:32:36 +0000
+Message-ID: <93545.c662293558@nixpkgs.nixlore.dev>
+In-Reply-To: <93545@nixpkgs.nixlore.dev>
+References: <93545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93475#issuecomment-662291755
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93545#issuecomment-662293558
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel (and @hmenke) thanks for the review! Can I just merge this into staging or should I wait until one of the staging maintainers picks this up?
+Oops. I should pay more attention when using git.
+
+The patch does not apply cleanly, because the release `configure.ac` only has gnupg 2.0, whereas the patch is against one that also has 2.1. We could also patch the patch or try finding the patch that adds that and apply both, but this option seemed the most straightforward.
