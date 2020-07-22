@@ -1,35 +1,39 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 1.7.0 -> 1.7.1
-Date: Wed, 22 Jul 2020 12:33:40 +0000
-Message-ID: <93643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 1.7.0 -> 1.7.1
+Date: Wed, 22 Jul 2020 12:33:41 +0000
+Message-ID: <93643.patch.c5f730e6ee4e@nixpkgs.nixlore.dev>
+In-Reply-To: <93643@nixpkgs.nixlore.dev>
+References: <93643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93643/commits/c5f730e6ee4eaad8637c88f4da81716441f1aa7c
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular version bump.
-
-Syncthing module tested and runs :+1:
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93643
-base-commit: 3f12f0b0a68c144e2244f3ef59affc57c32d4736
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 5f23fa0e0222..63bcdae8a980 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -3,14 +3,14 @@
+ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+-      version = "1.7.0";
++      version = "1.7.1";
+       name = "${stname}-${version}";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "0jz1xfbs5ql9z7zdldyxc6wr0y5b0pf3vg8vzva5ml9aiqjcs9fg";
++        sha256 = "1kb324diaq48z1vf36zlcsy9zckr0c3mrd3bmcdn28z2ivqnsc4a";
+       };
+ 
+       vendorSha256 = "1gmdv0g0gymq6khrwvplw6yfp146kg5ar8vqdp5dlp0myxfzi22b";
