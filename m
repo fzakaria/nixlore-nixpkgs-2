@@ -1,38 +1,33 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pystray: 0.15.0 -> 0.16.0
-Date: Wed, 22 Jul 2020 08:41:26 +0000
-Message-ID: <93628.patch.22ee77de8dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <93628@nixpkgs.nixlore.dev>
-References: <93628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/croc: init
+Date: Wed, 22 Jul 2020 08:43:14 +0000
+Message-ID: <93629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93628/commits/22ee77de8dfe15d3dd0b3a24a47068bbf3b04114
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pystray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Run a `croc relay`.
 
-diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
-index a2652fe1edc3..cd9259e33c2b 100644
---- a/pkgs/development/python-modules/pystray/default.nix
-+++ b/pkgs/development/python-modules/pystray/default.nix
-@@ -3,13 +3,13 @@
- 
- buildPythonPackage rec {
-   pname = "pystray";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "moses-palmer";
-     repo = "pystray";
-     rev = "v${version}";
--    sha256 = "0m5raxahyix3lmmbjbrsfd9yhr4vdil8gcy155hh6lqm2b1fmmss";
-+    sha256 = "0q5yqfm5mzffx9vnp9xcnclgjzgs0b7f50i9xmxn1m1iha1zawh1";
-   };
- 
-   propagatedBuildInputs = [ pillow xlib six ];
+###### Things done
+- [X] Add `services.croc`, with security parameters.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93629
+base-commit: bb81636accd77fa384edcbc61dc0ca5d324b5c9e
