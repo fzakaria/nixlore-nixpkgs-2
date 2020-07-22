@@ -1,138 +1,55 @@
 From: "Noah Hendrickson" <nhendrickson@backtrace.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jellyfin: 10.5.5 -> 10.6.2 Added jellyfin_10_5 package as well to be used for the module in nixos versions < 20.09
-Date: Wed, 22 Jul 2020 15:47:12 +0000
-Message-ID: <93654.patch.6a71fd341dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jellyfin: added a package option to the options section, defaults to using the default jellyfin package if nixos version is 20.09 or greater, otherwise will default to using the new jellyfin_10_5 derivation for older systems.
+Date: Wed, 22 Jul 2020 15:47:13 +0000
+Message-ID: <93654.patch.ce9f0c42f9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <93654@nixpkgs.nixlore.dev>
 References: <93654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654/commits/6a71fd341dc416abcbec829b2ce0ccff94e2f6ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654/commits/ce9f0c42f9b0899d6cf80ce9781ab8b3cc8bab01
 X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jellyfin/10.5.x.nix  | 61 +++++++++++++++++++++++++++++++
- pkgs/servers/jellyfin/default.nix |  9 ++---
- pkgs/top-level/all-packages.nix   |  2 +
- 3 files changed, 67 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/servers/jellyfin/10.5.x.nix
+ nixos/modules/services/misc/jellyfin.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/jellyfin/10.5.x.nix b/pkgs/servers/jellyfin/10.5.x.nix
-new file mode 100644
-index 000000000000..17903871c8d7
---- /dev/null
-+++ b/pkgs/servers/jellyfin/10.5.x.nix
-@@ -0,0 +1,61 @@
-+{ stdenv, lib, fetchurl, unzip, sqlite, makeWrapper, dotnetCorePackages, ffmpeg,
-+  fontconfig, freetype, nixosTests }:
-+
-+let
-+  os = if stdenv.isDarwin then "osx" else "linux";
-+  arch =
-+    with stdenv.hostPlatform;
-+    if isx86_32 then "x86"
-+    else if isx86_64 then "x64"
-+    else if isAarch32 then "arm"
-+    else if isAarch64 then "arm64"
-+    else lib.warn "Unsupported architecture, some image processing features might be unavailable" "unknown";
-+  musl = lib.optionalString stdenv.hostPlatform.isMusl
-+    (if (arch != "x64")
-+      then lib.warn "Some image processing features might be unavailable for non x86-64 with Musl" "musl-"
-+      else "musl-");
-+  runtimeDir = "${os}-${musl}${arch}";
-+
-+in stdenv.mkDerivation rec {
-+  pname = "jellyfin";
-+  version = "10.5.5";
-+
-+  # Impossible to build anything offline with dotnet
-+  src = fetchurl {
-+    url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
-+    sha256 = "1s3hva1j5w74qc9wyqnmr5clk4smzfi7wvx8qrzrwy81mx7r5w27";
-+  };
-+
-+  buildInputs = [
-+    unzip
-+    makeWrapper
-+  ];
-+
-+  propagatedBuildInputs = [
-+    dotnetCorePackages.aspnetcore_3_1
-+    sqlite
-+  ];
-+
-+  preferLocalBuild = true;
-+
-+  installPhase = ''
-+    install -dm 755 "$out/opt/jellyfin"
-+    cp -r * "$out/opt/jellyfin"
-+    makeWrapper "${dotnetCorePackages.aspnetcore_3_1}/bin/dotnet" $out/bin/jellyfin \
-+      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-+        sqlite fontconfig freetype stdenv.cc.cc.lib
-+      ]}:$out/opt/jellyfin/runtimes/${runtimeDir}/native/" \
-+      --add-flags "$out/opt/jellyfin/jellyfin.dll --ffmpeg ${ffmpeg}/bin/ffmpeg"
-+  '';
-+
-+  passthru.tests = {
-+    smoke-test = nixosTests.jellyfin;
-+  };
-+
-+  meta =  with stdenv.lib; {
-+    description = "The Free Software Media System";
-+    homepage = "https://jellyfin.org/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ nyanloutre minijackson ];
-+  };
-+}
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 35476db92152..9194681d63b6 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 6ecdfb57dc35..0493dadea94e 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -16,6 +16,14 @@ in
+         description = "User account under which Jellyfin runs.";
+       };
  
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.5.5";
-+  version = "10.6.2";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
--    url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "1s3hva1j5w74qc9wyqnmr5clk4smzfi7wvx8qrzrwy81mx7r5w27";
-+    url = "https://repo.jellyfin.org/releases/server/portable/stable/combined/jellyfin_${version}.tar.gz";
-+    sha256 = "16yib2k9adch784p6p0whgfb6lrjzwiigg1n14cp88dx64hyhxhb";
-   };
- 
-   buildInputs = [
-@@ -41,7 +41,6 @@ in stdenv.mkDerivation rec {
-   installPhase = ''
-     install -dm 755 "$out/opt/jellyfin"
-     cp -r * "$out/opt/jellyfin"
--
-     makeWrapper "${dotnetCorePackages.aspnetcore_3_1}/bin/dotnet" $out/bin/jellyfin \
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         sqlite fontconfig freetype stdenv.cc.cc.lib
-@@ -55,7 +54,7 @@ in stdenv.mkDerivation rec {
- 
-   meta =  with stdenv.lib; {
-     description = "The Free Software Media System";
--    homepage = "https://jellyfin.github.io/";
-+    homepage = "https://jellyfin.org/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ nyanloutre minijackson ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d17fc299b4e..11778dbf6cac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2021,6 +2021,8 @@ in
- 
-   jellyfin = callPackage ../servers/jellyfin { };
- 
-+  jellyfin_10_5 = callPackage ../servers/jellyfin/10.5.x.nix { };
++      package = mkOption {
++        type = types.package;
++        example = literalExample "pkgs.jellyfin";
++        description = ''
++          Jellyfin package to use.
++        '';
++      };
 +
-   jellyfin-mpv-shim = python3Packages.callPackage ../applications/video/jellyfin-mpv-shim { };
+       group = mkOption {
+         type = types.str;
+         default = "jellyfin";
+@@ -35,11 +43,16 @@ in
+         Group = cfg.group;
+         StateDirectory = "jellyfin";
+         CacheDirectory = "jellyfin";
+-        ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
++        ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
+         Restart = "on-failure";
+       };
+     };
  
-   jotta-cli = callPackage ../applications/misc/jotta-cli { };
++    services.jellyfin.package = mkDefault (
++      if versionAtLeast config.system.stateVersion "20.09" then pkgs.jellyfin
++        else pkgs.jellyfin_10_5
++    );
++
+     users.users = mkIf (cfg.user == "jellyfin") {
+       jellyfin = {
+         group = cfg.group;
