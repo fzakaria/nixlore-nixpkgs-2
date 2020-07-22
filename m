@@ -1,35 +1,69 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlx: cleanup
-Date: Wed, 22 Jul 2020 15:59:56 +0000
-Message-ID: <93655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlx: fixup
+Date: Wed, 22 Jul 2020 15:59:57 +0000
+Message-ID: <93655.patch.bfe788a6e497@nixpkgs.nixlore.dev>
+In-Reply-To: <93655@nixpkgs.nixlore.dev>
+References: <93655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93655/commits/bfe788a6e497c0ec4b7a1ca423da063cd98df0e2
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Noticed this derivation looked a bit old. What I've done is a bit cleaner IMO.
-
-homepage url also seemed to have gotten moved, the old one redirects to an generic page on the authors website.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93655
-base-commit: 540199893d51d13f59364471ac245c0a4475d29f
+ pkgs/misc/emulators/dlx/default.nix | 32 ++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/misc/emulators/dlx/default.nix b/pkgs/misc/emulators/dlx/default.nix
+index 7ba4516a4986..9573dd6d48dc 100644
+--- a/pkgs/misc/emulators/dlx/default.nix
++++ b/pkgs/misc/emulators/dlx/default.nix
+@@ -1,31 +1,29 @@
+-{ lib, stdenv, fetchurl, unzip }:
++{ lib, stdenv, fetchzip }:
+ 
+-stdenv.mkDerivation {
+-  name = "dlx-2012.07.08";
++stdenv.mkDerivation rec {
++  pname = "dlx";
++  version = "2012-07-08";
+ 
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://www.davidviner.com/zip/dlx/dlx.zip";
+-    sha256 = "0q5hildq2xcig7yrqi26n7fqlanyssjirm7swy2a9icfxpppfpkn";
++    sha256 = "0508linnar9ivy3xr99gzrb2l027ngx12dlxaxs7w67cnwqnb0dg";
+   };
+ 
+-  nativeBuildInputs = [ unzip ];
+-
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "LINK=${stdenv.cc.targetPrefix}cc" "CFLAGS=-O2" ];
+-
+   hardeningDisable = [ "format" ];
+ 
+   installPhase = ''
+     mkdir -p $out/include/dlx $out/share/dlx/{examples,doc} $out/bin
+-    mv -v masm mon dasm $out/bin/
+-    mv -v *.i auto.a $out/include/dlx/
+-    mv -v *.a *.m $out/share/dlx/examples/
+-    mv -v README.txt MANUAL.TXT $out/share/dlx/doc/
++    mv masm mon dasm $out/bin/
++    mv *.i auto.a $out/include/dlx/
++    mv *.a *.m $out/share/dlx/examples/
++    mv README.txt MANUAL.TXT $out/share/dlx/doc/
+   '';
+ 
+-  meta = {
+-    homepage = "http://www.davidviner.com/dlx.php";
+-    description = "DLX Simulator";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.all;
++  meta = with lib; {
++    homepage = "https://www.davidviner.com/dlx.html?name=DLX+Simulator";
++    description = "An DLX simulator written in C";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
+   };
+ }
