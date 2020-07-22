@@ -1,15 +1,17 @@
-From: "umazalakain" <umazalakain@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ath9k: broken in 5.4.47 and later, 5.7.4, 5.7.3, 5.6.19 and others
-Date: Wed, 22 Jul 2020 12:40:14 +0000
-Message-ID: <92516.closed.1595421614@nixpkgs.nixlore.dev>
-In-Reply-To: <92516@nixpkgs.nixlore.dev>
-References: <92516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: init
+Date: Wed, 22 Jul 2020 19:19:37 +0000
+Message-ID: <92507.r453613955@nixpkgs.nixlore.dev>
+In-Reply-To: <92507@nixpkgs.nixlore.dev>
+References: <92507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92516
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#pullrequestreview-453613955
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
