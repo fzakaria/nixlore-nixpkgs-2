@@ -1,69 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] modvendor: init at 0.3.0
-Date: Wed, 22 Jul 2020 06:20:23 +0000
-Message-ID: <93624.patch.040f32bcad75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] buildGoModule: add modvendorCopy
+Date: Wed, 22 Jul 2020 06:20:24 +0000
+Message-ID: <93624.patch.67eecd42452f@nixpkgs.nixlore.dev>
 In-Reply-To: <93624@nixpkgs.nixlore.dev>
 References: <93624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624/commits/040f32bcad755c79210ab366c4f82543b6458150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624/commits/67eecd42452f1bfb08c032b62c06a3abba7c24db
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/modvendor/default.nix | 21 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 +++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/modvendor/default.nix
+ pkgs/development/go-modules/generic/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/modvendor/default.nix b/pkgs/development/tools/modvendor/default.nix
-new file mode 100644
-index 000000000000..357f9ddf23ce
---- /dev/null
-+++ b/pkgs/development/tools/modvendor/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "modvendor";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "goware";
-+    repo = "modvendor";
-+    rev = "v${version}";
-+    sha256 = "1pdh2ck40b2z2www38a86snp65n5dg2w4zbabh6d4g29gq668wyr";
-+  };
-+
-+  vendorSha256 = null;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/goware/modvendor";
-+    description = "Simple tool to copy additional module files into a local vendor folder";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ba74b4ae62f..42e6cdb7f5ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5331,6 +5331,8 @@ in
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index a478871bd9ad..4b0507e1ce27 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -1,4 +1,4 @@
+-{ go, cacert, git, lib, removeReferencesTo, stdenv }:
++{ go, cacert, git, modvendor, lib, removeReferencesTo, stdenv }:
  
-   modsecurity_standalone = callPackage ../tools/security/modsecurity { };
+ { name ? "${args'.pname}-${args'.version}"
+ , src
+@@ -21,6 +21,8 @@
+ # Whether to delete the vendor folder supplied with the source.
+ , deleteVendor ? false
  
-+  modvendor = callPackage ../development/tools/modvendor { };
++, modvendorCopy ? false
 +
-   molly-guard = callPackage ../os-specific/linux/molly-guard { };
+ , modSha256 ? null
  
-   moneyplex = callPackage ../applications/office/moneyplex { };
-@@ -7342,7 +7344,7 @@ in
-   uget = callPackage ../tools/networking/uget { };
+ # We want parallel builds by default
+@@ -88,6 +90,9 @@ let
+         exit 10
+       fi
+       go mod vendor
++      if ${ lib.boolToString modvendorCopy }; then
++        ${modvendor}/bin/modvendor -copy="**/*.c **/*.cc **/*.cpp **/*.cxx **/*.h **/*.hh **/*.hpp **/*.hxx **/*.inc **/*.m **/*.proto **/*.s **/*.S **/*.swig **/*.swigcxx **/*.sx **/*.syso" -v
++      fi
+       mkdir -p vendor
  
-   uget-integrator = callPackage ../tools/networking/uget-integrator { };
--  
-+
-   ugrep = callPackage ../tools/text/ugrep { };
- 
-   uif2iso = callPackage ../tools/cd-dvd/uif2iso { };
+       runHook postBuild
