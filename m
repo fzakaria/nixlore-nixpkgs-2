@@ -1,17 +1,17 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg20: drop
-Date: Wed, 22 Jul 2020 05:16:47 +0000
-Message-ID: <93545.c662246338@nixpkgs.nixlore.dev>
-In-Reply-To: <93545@nixpkgs.nixlore.dev>
-References: <93545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ImageExifTool: 11.85 -> 12.00
+Date: Wed, 22 Jul 2020 05:23:42 +0000
+Message-ID: <93555.r453002627@nixpkgs.nixlore.dev>
+In-Reply-To: <93555@nixpkgs.nixlore.dev>
+References: <93555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93545#issuecomment-662246338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93555#pullrequestreview-453002627
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build fails now because the patch is missing.
+Approved.
 
-I can't see the patch to compare. But does https://gitlab.gnome.org/GNOME/libcryptui/-/commit/b05e301d1b264a5d8f07cb96e5edc243d99bff79.patch apply cleanly? If so, you could also `fetchPatch` that patch.
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
