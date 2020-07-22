@@ -1,40 +1,38 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "ento" <ento.entotto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.clikit: make it installable on python3.5
-Date: Wed, 22 Jul 2020 19:49:43 +0000
-Message-ID: <93669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.crashtest: mirror the python version range specified in pyproject.toml
+Date: Wed, 22 Jul 2020 19:49:44 +0000
+Message-ID: <93669.patch.f962fda138a0@nixpkgs.nixlore.dev>
+In-Reply-To: <93669@nixpkgs.nixlore.dev>
+References: <93669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93669/commits/f962fda138a0a0bfae434076c8ba575ef3080a2b
 X-GitHub-Login: ento
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Trying to build crashtest with python35 fails with:
 
-`nix-build ./default.nix -A python35Packages.clikit --no-out-link` fails with this error:
-
-> ERROR: Package 'crashtest' requires a different Python: 3.5.9 not in '>=3.6,<4.0'
-
-(This was against: 017c7a4940a3c62002d725ae848b16793922eac9, Nix 2.3.1)
-
-Diagnosis: crashtest shouldn't be a dependency when python version is `<3.6`:
-https://github.com/sdispater/clikit/blob/0.6.2/pyproject.toml#L25
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+> ERROR: Package 'crashtest' requires a different Python: 3.5.9 not in
+> '>=3.6,<4.0'
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93669
-base-commit: afff9f59e35acb0ba03e995484abd02c0869d2ff
+ pkgs/development/python-modules/crashtest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crashtest/default.nix b/pkgs/development/python-modules/crashtest/default.nix
+index e4c7fb839f91..9e6ff1f3d83d 100644
+--- a/pkgs/development/python-modules/crashtest/default.nix
++++ b/pkgs/development/python-modules/crashtest/default.nix
+@@ -1,9 +1,9 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi, isPy27, pytest }:
++{ lib, buildPythonPackage, fetchFromGitHub, fetchPypi, pythonAtLeast, pytest }:
+ 
+ buildPythonPackage rec {
+   pname = "crashtest";
+   version = "0.3.0";
+-  disabled = isPy27;
++  disabled = !(pythonAtLeast "3.6");
+ 
+   src = fetchPypi {
+     inherit pname version;
