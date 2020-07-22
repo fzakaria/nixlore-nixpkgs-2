@@ -1,15 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: init at 1.0.1
-Date: Wed, 22 Jul 2020 15:18:06 +0000
-Message-ID: <93622.merged.1595431086@nixpkgs.nixlore.dev>
-In-Reply-To: <93622@nixpkgs.nixlore.dev>
-References: <93622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hunspell-dicts: add support for Danish dictionary
+Date: Wed, 22 Jul 2020 15:26:51 +0000
+Message-ID: <93651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93622
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93651
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99afbadaca7a7edead14dc5f930aff4ca4636608.
+###### Motivation for this change
+
+Danish dictionary for hunspell is missing in nixpkga
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93651
+base-commit: c28df9984b5164f396693101db74ae598af5eb01
