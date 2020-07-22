@@ -1,72 +1,35 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glogg: enable on darwin
-Date: Wed, 22 Jul 2020 13:59:20 +0000
-Message-ID: <93649.patch.6da3a7a658dd@nixpkgs.nixlore.dev>
-In-Reply-To: <93649@nixpkgs.nixlore.dev>
-References: <93649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 2.9.2 -> 3.0
+Date: Wed, 22 Jul 2020 14:02:26 +0000
+Message-ID: <93565.c662471569@nixpkgs.nixlore.dev>
+In-Reply-To: <93565@nixpkgs.nixlore.dev>
+References: <93565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93649/commits/6da3a7a658dd4045d772eb6f5ee95424c3159466
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93565#issuecomment-662471569
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/glogg/default.nix | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+Preliminary results look ok: `2/1633/3741 built (109 failed)`
 
-diff --git a/pkgs/tools/text/glogg/default.nix b/pkgs/tools/text/glogg/default.nix
-index 90c1419ef30e..dff7262bed2b 100644
---- a/pkgs/tools/text/glogg/default.nix
-+++ b/pkgs/tools/text/glogg/default.nix
-@@ -1,21 +1,34 @@
--{ mkDerivation, stdenv, fetchurl, qmake, boost }:
-+{ mkDerivation, stdenv, fetchFromGitHub, qmake, boost }:
- 
- mkDerivation rec {
--
-   pname = "glogg";
-   version = "1.1.4";
- 
--  src = fetchurl {
--    url = "https://glogg.bonnefon.org/files/${pname}-${version}.tar.gz";
--    sha256 = "0nwnfk9bcz2k7rf08w2cb6qipzdhwmxznik44jxmn9gwxdrdq78c";
-+  src = fetchFromGitHub {
-+    owner = "nickbnf";
-+    repo = "glogg";
-+    rev = "v${version}";
-+    sha256 = "0hf1c2m8n88frmxmyn0ndr8129p7iky49nq565sw1asaydm5z6pb";
-   };
- 
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace glogg.pro \
-+      --replace "boost_program_options-mt" "boost_program_options"
-+  '';
-+
-   nativeBuildInputs = [ qmake ];
-   buildInputs = [ boost ];
- 
--  qmakeFlags = [ "glogg.pro" ];
-+  qmakeFlags = [ "VERSION=${version}" ];
-   enableParallelBuilding = true;
- 
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv $out/bin/glogg.app $out/Applications/glogg.app
-+    rm -fr $out/{bin,share}
-+    wrapQtApp $out/Applications/glogg.app/Contents/MacOS/glogg
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "The fast, smart log explorer";
-     longDescription = ''
-@@ -23,7 +36,7 @@ mkDerivation rec {
-     '';
-     homepage = "https://glogg.bonnefon.org/";
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ c0bw3b ];
-   };
- }
+Only one build is failing due to cryptography and was already failing before:
+```
+cannot build derivation '/nix/store/hqzk7jcb1lw0m3rwa7lczcidrcr516pv-python3.7-altair-4.1.0.drv': 1 dependencies couldn't be built
+builder for '/nix/store/y2sxsx0d523z746yi9ralxc6s238n38y-python3.7-hass-nabucasa-0.34.6.drv' failed with exit code 1; last 10 log lines:
+  /build/source/dist /build/source
+  Processing ./hass_nabucasa-0.34.6-py3-none-any.whl
+  Requirement already satisfied: snitun==0.20 in /nix/store/isigg4afay72dhdpb09nvkskg0adr9s4-python3.7-snitun-0.20/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (0.20)
+  Requirement already satisfied: pytz>=2019.3 in /nix/store/6rn7hm563c069iz42jbal280yxm6p90i-python3.7-pytz-2020.1/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (2020.1)
+  Requirement already satisfied: acme in /nix/store/vf82vnbhlvch27mkvbpq9jwbch300r1v-python3.7-acme-1.6.0/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (1.6.0)
+  Requirement already satisfied: atomicwrites==1.4.0 in /nix/store/78jqz31f89r4rj4lc5qz66wrg84zdj2d-python3.7-atomicwrites-1.4.0/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (1.4.0)
+  Requirement already satisfied: aiohttp~=3.6.1 in /nix/store/ncm6hz810zgayphnmajh83f74p65y4vk-python3.7-aiohttp-3.6.2/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (3.6.2)
+  Requirement already satisfied: attrs~=19.3.0 in /nix/store/4hw563pg77nq7lfysqyk124y5a7ld4sf-python3.7-attrs-19.3.0/lib/python3.7/site-packages (from hass-nabucasa==0.34.6) (19.3.0)
+  ERROR: Could not find a version that satisfies the requirement cryptography~=2.8 (from hass-nabucasa==0.34.6) (from versions: none)
+  ERROR: No matching distribution found for cryptography~=2.8 (from hass-nabucasa==0.34.6)
+```
+
+Bumping the major version should most likely be fine then.
+
+**Update:** Will cancel `nixpkgs-review` now at `[2/3213/3635 built (188 failed)` (still no failures related to this PR).
