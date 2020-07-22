@@ -1,33 +1,27 @@
-From: "Louis Tim Larsen" <louis@louis.dk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libhdhomerun: git -> 20200521
-Date: Wed, 22 Jul 2020 20:43:37 +0000
-Message-ID: <93671.patch.5a967b8bdbfd@nixpkgs.nixlore.dev>
-In-Reply-To: <93671@nixpkgs.nixlore.dev>
-References: <93671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Wed, 22 Jul 2020 20:44:02 +0000
+Message-ID: <93659.rc459071612@nixpkgs.nixlore.dev>
+In-Reply-To: <93659@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93671/commits/5a967b8bdbfdf8bc9f630ed62fd2bee08c291e78
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r459071612
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhdhomerun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/security/pass.nix b/nixos/modules/security/pass.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +            the actual material to be installed.
+> +            This allows to decorate the secret with non-secret bits.
+> +          '';
+> +        };
+> +        path = lib.mkOption {
+> +          type = types.str;
+> +          default = name;
+> +          apply = p: if match "^/.*" p == null then "/run/pass-secrets/"+p+"/file" else p;
 
-diff --git a/pkgs/development/libraries/libhdhomerun/default.nix b/pkgs/development/libraries/libhdhomerun/default.nix
-index 460b40a6258c..cdc9e4270b51 100644
---- a/pkgs/development/libraries/libhdhomerun/default.nix
-+++ b/pkgs/development/libraries/libhdhomerun/default.nix
-@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Implements the libhdhomerun protocol for use with Silicondust HDHomeRun TV tuners";
-     homepage = "https://www.silicondust.com/support/linux";
--    license = stdenv.lib.licenses.lgpl2;
--    platforms = stdenv.lib.platforms.unix;
-+    license = licenses.lgpl21Only;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.titanous ];
-   };
- }
+Maybe put this on ramfs.
