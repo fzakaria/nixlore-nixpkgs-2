@@ -1,12 +1,12 @@
 From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: init
-Date: Wed, 22 Jul 2020 07:34:48 +0000
-Message-ID: <92507.rc458593513@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2020 07:39:11 +0000
+Message-ID: <92507.rc458595727@nixpkgs.nixlore.dev>
 In-Reply-To: <92507.patch.1d18e3502361@nixpkgs.nixlore.dev>
 References: <92507@nixpkgs.nixlore.dev> <92507.patch.1d18e3502361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#discussion_r458593513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#discussion_r458595727
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock.nix b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
 > @@ -0,0 +1,52 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace sponsorblock.lua \
-> +      --replace "python3" "${python3}/bin/python3" \
-> +      --replace 'mp.find_config_file("scripts")' "\"$out/share/mpv/scripts\""
-> +  '';
+> +{ stdenv, fetchFromGitHub, fetchpatch, python3 }:
 > +
-> +  # Usage:
-> +  # pkgs.mpv-with-scripts.override {
+> +stdenv.mkDerivation rec {
+> +  pname = "mpv_sponsorblock";
+> +  version = "f71e49e"; # 2020-07-05
 
-Note that `mpv-with-scripts` is in `aliases.nix`, so it looks to be deprecated. If you look at the git logs for that alias, there used to be a warning thrown when it was used. (That warning was removed for causing ofborg to fail to evaluate)
-
-Also, the current example doesn't evaluate for me: `value is a string with context while a set was expected`
-
- I believe the correct example here should be:
+```suggestion
+  version = "unstable-2020-07-05";
 ```
-pkgs.wrapMpv pkgs.mpv-unwrapped { scripts = [ pkgs.mpvScripts.sponsorblock ]; }
-```
-and you should add `passthru.scriptName = "sponsorblock.lua";` to this derivation as well.
+
+See: https://nixos.org/nixpkgs/manual/#sec-package-naming
