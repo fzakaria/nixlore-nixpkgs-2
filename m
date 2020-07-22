@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] buildGoModule: allow modSha256
-Date: Wed, 22 Jul 2020 06:57:49 +0000
-Message-ID: <93624.c662279325@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2020 06:59:40 +0000
+Message-ID: <93624.c662279976@nixpkgs.nixlore.dev>
 In-Reply-To: <93624@nixpkgs.nixlore.dev>
 References: <93624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#issuecomment-662279325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#issuecomment-662279976
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @c00w
+So this is basically the opposite of https://github.com/NixOS/nixpkgs/pull/93513
