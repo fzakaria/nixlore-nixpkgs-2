@@ -1,27 +1,31 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: init at 1.0.1
-Date: Wed, 22 Jul 2020 07:32:24 +0000
-Message-ID: <93622.rc458592268@nixpkgs.nixlore.dev>
-In-Reply-To: <93622.patch.eaf27b316e17@nixpkgs.nixlore.dev>
-References: <93622@nixpkgs.nixlore.dev> <93622.patch.eaf27b316e17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-task: init at 2.8.1
+Date: Wed, 22 Jul 2020 07:43:00 +0000
+Message-ID: <93619.rc458597869@nixpkgs.nixlore.dev>
+In-Reply-To: <93619.patch.60bca58f6f0d@nixpkgs.nixlore.dev>
+References: <93619@nixpkgs.nixlore.dev> <93619.patch.60bca58f6f0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93622#discussion_r458592268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93619#discussion_r458597869
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6160,6 +6160,12 @@
 > [...]
-> +    repo = "news_flash_gtk";
-> +    rev = version;
-> +    sha256 = "1y2jj3z08m29s6ggl8q270mqnvdwibs0f2kxybqhi8mya5pyw902";
+>      name = "Sebastian Galkin";
+>    };
+> +  parasrah = {
+> +    email = "nixos@parasrah.com";
+> +    github = "parasrah";
+> +    githubId = 14935550;
+> +    name = "Brad Pfannmuller";
 > +  };
-> +
-> +  cargoPatches = [
-> +    ./cargo.lock.patch
-> +  ];
 
-Could you open an issue upstream asking if they could add a lock file and add a comment here with a link to the issue?
+You should add yourself to the maintainers in a separate commit with the message
+
+```
+maintainers: add parasrah
+```
