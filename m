@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
-Date: Wed, 22 Jul 2020 04:33:53 +0000
-Message-ID: <93513.rc458528385@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2020 04:55:20 +0000
+Message-ID: <93513.rc458533676@nixpkgs.nixlore.dev>
 In-Reply-To: <93513.rc458510736@nixpkgs.nixlore.dev>
 References: <93513@nixpkgs.nixlore.dev> <93513.rc458510736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r458528385
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r458533676
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -
 > -      go mod download
 
-Maybe I've misunderstood what you're proposing but I don't think the generated output of `download` is compatible with `-mod=vendor` so we'd need to work around it somehow which is basically what the original approach was doing?
+> I don't think the generated output of download is compatible with -mod=vendor
+
+oh, you are right! they aren't compatible. I thought `go mod download` could create a `vendor/`, sorry about the noise
