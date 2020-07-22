@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20200719_a79b6dd -> 2.4pre20200721_ff314f1
-Date: Wed, 22 Jul 2020 12:58:29 +0000
-Message-ID: <93642.merged.1595422709@nixpkgs.nixlore.dev>
-In-Reply-To: <93642@nixpkgs.nixlore.dev>
-References: <93642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rakudo: 2020.06 -> 2020.07
+Date: Wed, 22 Jul 2020 13:09:37 +0000
+Message-ID: <93639.c662443226@nixpkgs.nixlore.dev>
+In-Reply-To: <93639@nixpkgs.nixlore.dev>
+References: <93639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93642
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93639#issuecomment-662443226
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef8c2bef68689658a4482ac935fb5a24f6707f7.
+> Could you split this up into three commits, since `moarvm` and `nqp` are also top-level attributes?
+
+No problem, but keep in mind that the packages are co-dependent. https://github.com/NixOS/nixpkgs/pull/91354
+
+I'll look at including moarvm and nqp in the rakudo derivation to make this more obvious and easier.
