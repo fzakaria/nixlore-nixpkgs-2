@@ -1,34 +1,91 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reicast: init at 20.04
-Date: Wed, 22 Jul 2020 16:43:42 +0000
-Message-ID: <93660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reicast: init at 20.04
+Date: Wed, 22 Jul 2020 16:43:43 +0000
+Message-ID: <93660.patch.ca7f93177f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <93660@nixpkgs.nixlore.dev>
+References: <93660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93660/commits/ca7f93177f2d09fa12dbf35ec785b95028a36fac
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-App seems to have quite a few licenses, so i thought I'd just include them all. Not sure what the correct approach here is.
-
-When opening the app up it gives you a warning about not being able to find git, however we can just ignore this.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93660
-base-commit: ed0b34b148102d61a32aeb0287590cf318803e6d
+ pkgs/misc/emulators/reicast/default.nix | 52 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/misc/emulators/reicast/default.nix
+
+diff --git a/pkgs/misc/emulators/reicast/default.nix b/pkgs/misc/emulators/reicast/default.nix
+new file mode 100644
+index 000000000000..c9dff7217d2f
+--- /dev/null
++++ b/pkgs/misc/emulators/reicast/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, curl
++, alsaLib
++, libGLU
++, libX11
++, libevdev
++, udev
++, libpulseaudio
++}:
++
++stdenv.mkDerivation rec {
++  pname = "reicast";
++  version = "20.04";
++
++  src = fetchFromGitHub {
++    owner = "reicast";
++    repo = "reicast-emulator";
++    rev = "r${version}";
++    sha256 = "0vz3b1hg1qj6nycnqq5zcpzqpcbxw1c2ffamia5z3x7rapjx5d71";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    curl
++    alsaLib
++    libGLU
++    libX11
++    libevdev
++    udev
++    libpulseaudio
++  ];
++
++  # No rule to make target 'install'
++  installPhase = ''
++    runHook preInstall
++
++    install -D ./reicast $out/bin/reicast
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://reicast.com/";
++    description = "A multi-platform Sega Dreamcast emulator";
++    license = with licenses; [ bsd3 gpl2Only lgpl2Only ];
++    platforms = ["x86_64-linux" ];
++    maintainers = [ maintainers.ivar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fc30afcfbaa..6a4334b63760 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6839,6 +6839,8 @@ in
+ 
+   rep = callPackage ../development/tools/rep { };
+ 
++  reicast = callPackage ../misc/emulators/reicast { };
++
+   reredirect = callPackage ../tools/misc/reredirect { };
+ 
+   retext = libsForQt5.callPackage ../applications/editors/retext { };
