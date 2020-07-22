@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.RcppParallel: Patch shebang
-Date: Wed, 22 Jul 2020 15:58:52 +0000
-Message-ID: <93079.c662537488@nixpkgs.nixlore.dev>
-In-Reply-To: <93079@nixpkgs.nixlore.dev>
-References: <93079@nixpkgs.nixlore.dev>
+Subject: Re: ZFS Module for linux-surface kernel, or ZFS-DKMS Package
+Date: Wed, 22 Jul 2020 16:30:10 +0000
+Message-ID: <93504.c662554862@nixpkgs.nixlore.dev>
+In-Reply-To: <93504@nixpkgs.nixlore.dev>
+References: <93504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93079#issuecomment-662537488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93504#issuecomment-662554862
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/189
+I'm assuming using the following in the configuration file won't work, due to both the `kernelPackages` not including the `nixos-surface` value and the `zfs` value not having the correct build implementation in `pkgs`, correct?
+```nix
+{ config, ... }:
+{
+  imports = [ ./hardware-configuration ./nixos-surface/surface.nix ];
+  boot.kernelPackages = [ surface ];
+  boot.extraModulePackages = with config.boot.kernelPackages; [ zfs ];
+}
+```
