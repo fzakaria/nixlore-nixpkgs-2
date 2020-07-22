@@ -1,36 +1,33 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rakudo: 2020.06 -> 2020.07
-Date: Wed, 22 Jul 2020 11:14:46 +0000
-Message-ID: <93639.patch.62a5a7170110@nixpkgs.nixlore.dev>
-In-Reply-To: <93639@nixpkgs.nixlore.dev>
-References: <93639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.19.4.2935 -> 1.19.5.3112
+Date: Wed, 22 Jul 2020 11:17:23 +0000
+Message-ID: <93640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93639/commits/62a5a717011086aa638deed013f68a793cf584db
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93640
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index 4ad5bc14c352..a1185fcae37c 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2020.06";
-+  version = "2020.07";
- 
-   src = fetchurl {
-     url    = "https://www.rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
--    sha256 = "06kj8vfkkspmcdyd3zf2pyxwmijbbfnhv3jcaihvb8p3za5gxn2c";
-+    sha256 = "1f6ay09k4n7dbcvvla45yg1lfb7vk2ssymmll2xiagjb77hlsqir";
-   };
- 
-   buildInputs = [ icu zlib gmp perl ];
+New upstream version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93640
+base-commit: 3d50d643f9099dc967e69073c6aa259440d40cd4
