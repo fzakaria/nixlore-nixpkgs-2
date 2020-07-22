@@ -1,37 +1,59 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "Shane" <me@shane.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Wed, 22 Jul 2020 10:36:05 +0000
-Message-ID: <93635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
+Date: Wed, 22 Jul 2020 10:36:06 +0000
+Message-ID: <93635.patch.92c6e62abf6b@nixpkgs.nixlore.dev>
+In-Reply-To: <93635@nixpkgs.nixlore.dev>
+References: <93635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93635/commits/92c6e62abf6befc06169f8e55477247814036c8a
 X-GitHub-Login: duairc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Similarly to my motivation for #93598, I want to improve consistency between when `networking.useNetworkd` is `true` and when it's `false`. In particular I want to be able to write a NixOS module that can abstract out a non-trivial networking setup but still be agnostic to whether the system uses networkd or not.
-
-Currently any routes that are set in `networking.interfaces.<interface>.routes` are completely ignored when using networkd. This commit instead adds them to the `systemd.network.networks.<network>.routes` option of the corresponding networkd network.
-
-One thing that's tricky is that there isn't a trivial mapping between the options in `networking.interfaces.<interface>.routes`, which allows you to specify `interface`, `via` and `options` (the latter is passed more or less directly to the `ip route` command) and `systemd.network`'s `[Route]` options. I've not attempted to do this in a complete way, but I do look at some of the `options` attributes and try to do the most sensible thing with them. I chose the particular options I did simply because they were useful to me. The "proper" way to do this would probably be to move them to be top level options of `networking.interfaces.<interface>.routes` rather than untyped strings in the `options` attrset..
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93635
-base-commit: 69a194eafe04fbdab806ddb987880d8489604cbc
+ .../tasks/network-interfaces-systemd.nix      | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 088bffd7c508..59008b1a118b 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -12,6 +12,10 @@ let
+     i.ipv4.addresses
+     ++ optionals cfg.enableIPv6 i.ipv6.addresses;
+ 
++  interfaceRoutes = i:
++    i.ipv4.routes
++    ++ optionals cfg.enableIPv6 i.ipv6.routes;
++
+   dhcpStr = useDHCP: if useDHCP == true || useDHCP == null then "yes" else "no";
+ 
+   slaves =
+@@ -93,6 +97,25 @@ in
+             (if i.useDHCP != null then i.useDHCP else false));
+           address = forEach (interfaceIps i)
+             (ip: "${ip.address}/${toString ip.prefixLength}");
++          routes = forEach (interfaceRoutes i)
++            (route: {
++              routeConfig =
++                optionalAttrs (route.prefixLength > 0) {
++                  Destination = "${route.address}/${toString route.prefixLength}";
++                } //
++                optionalAttrs (route.via != null) {
++                  Gateway = route.via;
++                } //
++                optionalAttrs (route.options ? onlink) {
++                  GatewayOnLink = true;
++                } //
++                optionalAttrs (route.options ? scope) {
++                  Scope = route.options.scope;
++                } //
++                optionalAttrs (route.options ? from) {
++                  Source = route.options.from;
++                };
++            });
+           # IPv6PrivacyExtensions=kernel seems to be broken with networkd.
+           # Instead of using IPv6PrivacyExtensions=kernel, configure it according to the value of
+           # `tempAddress`:
