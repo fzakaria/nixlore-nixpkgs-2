@@ -1,32 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "meutraa" <paul@lost.host>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidStudioPackages.canary: 4.2.0.4 -> 4.2.0.5
-Date: Wed, 22 Jul 2020 13:31:49 +0000
-Message-ID: <93648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidStudioPackages.canary: 4.2.0.4 -> 4.2.0.5
+Date: Wed, 22 Jul 2020 13:31:50 +0000
+Message-ID: <93648.patch.e89548419a0f@nixpkgs.nixlore.dev>
+In-Reply-To: <93648@nixpkgs.nixlore.dev>
+References: <93648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93648/commits/e89548419a0f1c7af2d2261e243a19f7ae6361bb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93648
-base-commit: 7b17579b8befb9a50d75a33b1cb46e262231f613
+ pkgs/applications/editors/android-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 01901ff47f19..c699f111e1e0 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -18,9 +18,9 @@ let
+     sha256Hash = "11lkwcbzdl86cyz4lci65cx9z5jjhrc4z40maqx2r5hw1xka9290";
+   };
+   latestVersion = { # canary & dev
+-    version = "4.2.0.4"; # "Android Studio 4.2 Canary 4"
+-    build = "201.6636798";
+-    sha256Hash = "1v3893g5kx2azmv0zj2k1rxpiksapnapy7rgfq6x6fq4d2q87wbc";
++    version = "4.2.0.5"; # "Android Studio 4.2 Canary 5"
++    build = "201.6682321";
++    sha256Hash = "076q6d7kmi0wcsqak7n6ggp1qns4xj1134xcpdzb92qk3dmg3wrh";
+   };
+ in {
+   # Attributes are named by their corresponding release channels
