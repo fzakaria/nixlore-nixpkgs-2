@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Support iOS 13 in cross
-Date: Thu, 23 Jul 2020 13:44:43 +0000
-Message-ID: <93596.rc459459681@nixpkgs.nixlore.dev>
-In-Reply-To: <93596.rc458947250@nixpkgs.nixlore.dev>
-References: <93596@nixpkgs.nixlore.dev> <93596.rc458947250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbguard: rework
+Date: Thu, 23 Jul 2020 13:49:39 +0000
+Message-ID: <93702.c663018166@nixpkgs.nixlore.dev>
+In-Reply-To: <93702@nixpkgs.nixlore.dev>
+References: <93702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93596#discussion_r459459681
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93702#issuecomment-663018166
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-> @@ -51,9 +49,9 @@ rec {
-> [...]
->        echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
->      '' + stdenv.lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-> -      echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
-> +      echo "-Wl,-platform_version,ios-sim,${targetPlatform.minSdkVersion or "9.0"},${sdk.version}" >> $out/nix-support/cc-cflags
->      '' + stdenv.lib.optionalString (sdk.platform == "iPhoneOS") ''
-> -      echo "-miphoneos-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
-> +      echo "-Wl,-platform_version,ios,${targetPlatform.minSdkVersion or "9.0"},${sdk.version}" >> $out/nix-support/cc-cflags
->      '';
+Instead of doing this in the preStart script, can we use the `StateDirectory=` directory to set up these folders, similar to how it's done since https://github.com/NixOS/nixpkgs/pull/93001/files#diff-c485e98c40325e0a3863c8d2de2901a0R167 for gitolite?
 
-Weird it knows about it, but can't also send it to the linker, ugh.
+If that folder deviates from the default, we don't really know how to set up the file system structure towards this anyways (mount points in between, etc.) - so providing a simple state directory initialization via StateDirectory for the default case, and leaving more complex things up to the user seems preferrable.
+
+Also, cc @aanderse as the author of that original PR.
