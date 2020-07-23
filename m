@@ -1,37 +1,119 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Adam Sandberg Ericsson" <adam@sandbergericsson.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] ghc: do not use ld.gold with musl libc
-Date: Thu, 23 Jul 2020 01:50:42 +0000
-Message-ID: <93687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc: don't use ld.gold with musl libc (fixes #84670)
+Date: Thu, 23 Jul 2020 01:50:43 +0000
+Message-ID: <93687.patch.e8e92a846917@nixpkgs.nixlore.dev>
+In-Reply-To: <93687@nixpkgs.nixlore.dev>
+References: <93687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93687/commits/e8e92a84691772f64c1e057269e656dfb4eada97
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+ld.gold doesn't play well with musl as is documented in #49071 and
+https://sourceware.org/bugzilla/show_bug.cgi?id=23856
 
-Backport of #84741 and #84809 to fix `pkgsStatic` Haskell builds on 20.03.
-
-CC @utdemir @adamse @domenkozar
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I did not test, hope the bots do it for me.
-
+(cherry picked from commit 4675649d9cd06d13f8f127855dda4993881dd81b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93687
-base-commit: 1975b8687474764c157e6a220fdcad2c5dc348a1
+ pkgs/development/compilers/ghc/8.10.1.nix | 2 +-
+ pkgs/development/compilers/ghc/8.4.4.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.6.5.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.1.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.2.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.3.nix  | 2 +-
+ pkgs/development/compilers/ghc/head.nix   | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index dba715285b1e..38b6b93b804e 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
+index a1b9d9013b36..15525aeea578 100644
+--- a/pkgs/development/compilers/ghc/8.4.4.nix
++++ b/pkgs/development/compilers/ghc/8.4.4.nix
+@@ -79,7 +79,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
+index ead28a3076a8..b7b12ed7eaee 100644
+--- a/pkgs/development/compilers/ghc/8.6.5.nix
++++ b/pkgs/development/compilers/ghc/8.6.5.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
+index cc9dab51df73..c498d6c2bbe3 100644
+--- a/pkgs/development/compilers/ghc/8.8.1.nix
++++ b/pkgs/development/compilers/ghc/8.8.1.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+index 0f9fd7731d32..24650f366a83 100644
+--- a/pkgs/development/compilers/ghc/8.8.2.nix
++++ b/pkgs/development/compilers/ghc/8.8.2.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
+index e4ece9b8d8c1..a628489de7a6 100644
+--- a/pkgs/development/compilers/ghc/8.8.3.nix
++++ b/pkgs/development/compilers/ghc/8.8.3.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 2dd7d5f30c4d..a4cbe277e65e 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -85,7 +85,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
