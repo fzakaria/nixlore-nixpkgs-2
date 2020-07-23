@@ -1,56 +1,34 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2020.Q3.1 -> 2020.Q3.2
-Date: Thu, 23 Jul 2020 16:58:53 +0000
-Message-ID: <93698.c663119766@nixpkgs.nixlore.dev>
-In-Reply-To: <93698@nixpkgs.nixlore.dev>
-References: <93698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] smallstep: 0.13.3 -> 0.14.6
+Date: Thu, 23 Jul 2020 17:02:17 +0000
+Message-ID: <93711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93698#issuecomment-663119766
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93711
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I add OpenSSL to the library path, these assertions errors are gone:
+Uses the same workaround as yubikey-agent. Namely build with
+https://github.com/go-piv/piv-go/pull/75 to make piv-go build properly
 
-```
-AMD-PAL: Warn: Alert triggered: IsErrorResult(result) | Reason: Unknown (/build/amdvlk-src/drivers/pal/src/util/lnx/lnxOpenssl.cpp:57:OpenLibrary)
-AMD-PAL: Warn: Alert triggered: IsErrorResult(result) | Reason: Unknown (/build/amdvlk-src/drivers/pal/src/util/platformKey.cpp:45:GetPlatformKeySize)
-AMD-PAL: Error: Assertion failed: IsPowerOfTwo(alignment) | Reason: Unknown (/build/amdvlk-src/drivers/pal/inc/util/palInlineFuncs.h:469:Pow2Align)
-```
+###### Motivation for this change
 
-Now raises an exception in `VerifyExtensions`:
+###### Things done
 
-```
-1  0x00007ffff38ade7d in vk::VerifyExtensions (dev=...)
-    at /build/amdvlk-src/drivers/xgl/icd/api/vk_physical_device.cpp:6242
-        apiVersion = 4202642
-        __func__ = "VerifyExtensions"
-#2  0x00007ffff38adf0d in vk::VerifyProperties (device=...)
-    at /build/amdvlk-src/drivers/xgl/icd/api/vk_physical_device.cpp:6284
-        limits = {maxImageDimension1D = 16384, maxImageDimension2D = 16384, maxImageDimension3D = 2048, 
-          maxImageDimensionCube = 16384, maxImageArrayLayers = 2048, maxTexelBufferElements = 4294967295, 
-          maxUniformBufferRange = 4294967295, maxStorageBufferRange = 4294967295, maxPushConstantsSize = 128, 
-          maxMemoryAllocationCount = 4294967295, maxSamplerAllocationCount = 1048576, bufferImageGranularity = 1, 
-          sparseAddressSpaceSize = 106300440576, maxBoundDescriptorSets = 32, 
-          maxPerStageDescriptorSamplers = 4294967295, maxPerStageDescriptorUniformBuffers = 4294967295, 
-          maxPerStageDescriptorStorageBuffers = 4294967295, maxPerStageDescriptorSampledImages = 4294967295, 
-          maxPerStageDescriptorStorageImages = 4294967295, maxPerStageDescriptorInputAttachments = 4294967295, 
-          maxPerStageResources = 4294967295, maxDescriptorSetSamplers = 4294967295, 
-          maxDescriptorSetUniformBuffers = 4294967295, maxDescriptorSetUniformBuffersDynamic = 8, 
-          maxDescriptorSetStorageBuffers = 4294967295, maxDescriptorSetStorageBuffersDynamic = 8, 
-          maxDescriptorSetSampledImages = 4294967295, maxDescriptorSetStorageImages = 4294967295, 
-          maxDescriptorSetInputAttachments = 4294967295, maxVertexInputAttributes = 64, maxVertexInputBindings = 32, 
-          maxVertexInputAttributeOffset = 4294967295, maxVertexInputBindingStride = 16383, 
-          maxVertexOutputComponents = 128, maxTessellationGenerationLevel = 64, maxTessellationPatchSize = 32, 
-          maxTessellationControlPerVertexInputComponents = 128, maxTessellationControlPerVertexOutputComponents = 128, 
-          maxTessellationControlPerPatchOutputComponents = 120, maxTessellationControlTotalOutputComponents = 4096, 
-          maxTessellationEvaluationInputComponents = 128, maxTessellationEvaluationOutputComponents = 128, 
-          maxGeometryShaderInvocations = 127, maxGeometryInputComponents = 128, maxGeometryOutputComponents = 128, 
-          maxGeometryOutputVertices = 1024, maxGeometryTotalOutputComponents = 16384, maxFragmentInputComponents = 128, 
-          maxFragmentOutputAttachments = 8, maxFragmentDualSrcAttachments = 1, 
-          maxFragmentCombinedOutputResources = 4294967295, maxComputeSharedMemorySize = 65536, 
-          maxComputeWorkGroupCount = {65535, 65535, 65535}, maxComputeWorkGroupInvocations = 1024, 
-          maxComputeWorkGroupSize = {1024, 1024, 1024}, subPixelPrecisionBits = 8, subTexelPrecisionBits = 8,
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93711
+base-commit: 064cf56d0268adfd8d03581667f3ad4aa525250a
