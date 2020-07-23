@@ -1,64 +1,31 @@
-From: "Artur Cygan" <arczicygan@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nsjail: 2.9 -> 3.0
-Date: Thu, 23 Jul 2020 15:54:53 +0000
-Message-ID: <93709.patch.78dc3c6b0060@nixpkgs.nixlore.dev>
-In-Reply-To: <93709@nixpkgs.nixlore.dev>
-References: <93709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.jsaddle-warp: Fix build
+Date: Thu, 23 Jul 2020 16:03:48 +0000
+Message-ID: <93710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93709/commits/78dc3c6b0060ee6f4107819ed515acce4393b045
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93710
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nsjail/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Disables a patch that is applied on upstream because of new version.
 
-diff --git a/pkgs/tools/security/nsjail/default.nix b/pkgs/tools/security/nsjail/default.nix
-index 27712e4d42f5..4522d0e897af 100644
---- a/pkgs/tools/security/nsjail/default.nix
-+++ b/pkgs/tools/security/nsjail/default.nix
-@@ -4,26 +4,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nsjail";
--  version = "2.9";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner           = "google";
-     repo            = "nsjail";
-     rev             = version;
-     fetchSubmodules = true;
--    sha256          = "0218n0qjb45fawqqfj3gdxgd0fw5k0vxn9iggi0ciljmr9zywkgh";
-+    sha256          = "1w6x8xcrs0i1y3q41gyq8z3cq9x24qablklc4jiydf855lhqn4dh";
-   };
- 
--  postPatch = ''
--    substituteInPlace user.cc \
--      --replace "/usr/bin/newgidmap" "${shadow}/bin/newgidmap" \
--      --replace "/usr/bin/newuidmap" "${shadow}/bin/newuidmap"
--  '';
--
-   nativeBuildInputs = [ autoconf bison flex libtool pkgconfig which ];
-   buildInputs = [ libnl protobuf protobufc ];
-   enableParallelBuilding = true;
- 
-+  preBuild = ''
-+    makeFlagsArray+=(USER_DEFINES='-DNEWUIDMAP_PATH=${shadow}/bin/newuidmap -DNEWGIDMAP_PATH=${shadow}/bin/newgidmap')
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin $out/share/man/man1
-     install nsjail $out/bin/
-@@ -34,7 +32,7 @@ stdenv.mkDerivation rec {
-     description = "A light-weight process isolation tool, making use of Linux namespaces and seccomp-bpf syscall filters";
-     homepage    = "http://nsjail.com/";
-     license     = licenses.asl20;
--    maintainers = with maintainers; [ bosu c0bw3b ];
-+    maintainers = with maintainers; [ arturcygan bosu c0bw3b ];
-     platforms   = platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93710
+base-commit: edaaf6e9933a9c7813bee0e32e4c0f119124ecd6
