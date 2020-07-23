@@ -1,24 +1,23 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.21 -> 2.0.23
-Date: Thu, 23 Jul 2020 14:45:28 +0000
-Message-ID: <93670.rc459504838@nixpkgs.nixlore.dev>
-In-Reply-To: <93670.rc459099445@nixpkgs.nixlore.dev>
-References: <93670@nixpkgs.nixlore.dev> <93670.rc459099445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhdhomerun: git -> 20200521
+Date: Thu, 23 Jul 2020 14:48:24 +0000
+Message-ID: <93671.c663050624@nixpkgs.nixlore.dev>
+In-Reply-To: <93671@nixpkgs.nixlore.dev>
+References: <93671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93670#discussion_r459504838
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93671#issuecomment-663050624
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-> @@ -1,17 +1,18 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles }:
-> +{ stdenv, buildGoPackage, fetchFromGitHub, installShellFiles, nixosTests }:
->  
->  buildGoPackage rec {
+I'm a bit unsure why this fails.
 
-Yeah, I needed to use the `go.mod` to begin with to get it to build at all using vgo2nix.
+When I run `nix-shell -p nixpkgs-review --run "nixpkgs-review wip` I get this error:
 
-But I've pushed a fixup to migrate to `buildGoModule`, I can squash them if you think the changes are reasonable :)
+`error: patch failed: pkgs/development/libraries/libhdhomerun/default.nix:1
+error: pkgs/development/libraries/libhdhomerun/default.nix: patch does not apply
+Failed to apply diff in /home/louis/.cache/nixpkgs-review/rev-c2e6ac97a41835d77084b7623b49ec181884c26b-dirty-10/nixpkgs`
+
+Commenting the patchPhase and 3 preceding lines does not help.
