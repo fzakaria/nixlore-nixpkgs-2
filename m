@@ -1,24 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RomanSharapov" <RomanSharapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_malcontent:_0.7.0_=E2=86=92_0.8.0?=
-Date: Thu, 23 Jul 2020 20:03:15 +0000
-Message-ID: <93712.rc459696172@nixpkgs.nixlore.dev>
-In-Reply-To: <93712.patch.097117cf72b5@nixpkgs.nixlore.dev>
-References: <93712@nixpkgs.nixlore.dev> <93712.patch.097117cf72b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tempita: fix sources location
+Date: Thu, 23 Jul 2020 20:06:58 +0000
+Message-ID: <93719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93712#discussion_r459696172
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93719
+X-GitHub-Login: RomanSharapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/malcontent/better-separation.patch b/pkgs/development/libraries/malcontent/better-separation.patch
-> @@ -22,14 +46,13 @@ index a6c477d..f7b2f0a 100644
->  +endif
->   if get_option('ui').enabled()
->     subdir('malcontent-control')
-> - endif
-> --subdir('pam')
-> ++  subdir('help')
+###### Motivation for this change
+Addresses the issues brought up in #79207 and finalizing the work
+by specifying the correct location for what's look like an abandoned package.
 
-This line is possibly upstreamable. There should definitely be no need to install help when ui is not installed.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93719
+base-commit: d807152c69bf2854631ff9b8706478c10b84401b
