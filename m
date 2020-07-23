@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: use SSE 4.1 when running tests
-Date: Thu, 23 Jul 2020 18:27:21 +0000
-Message-ID: <93692.merged.1595528841@nixpkgs.nixlore.dev>
-In-Reply-To: <93692@nixpkgs.nixlore.dev>
-References: <93692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smallstep: 0.13.3 -> 0.14.6
+Date: Thu, 23 Jul 2020 18:41:29 +0000
+Message-ID: <93711.c663169163@nixpkgs.nixlore.dev>
+In-Reply-To: <93711@nixpkgs.nixlore.dev>
+References: <93711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93692
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93711#issuecomment-663169163
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb259afcc622777089357b3db38b2799c6e2acfb.
+Out of interest, why isn’t the piv-go patch needed for step-cli? piv-go is mentioned in the step-cli go.sum but for all I know this could be stale and not actually used.
