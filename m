@@ -1,31 +1,35 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nsjail: 2.9 -> 3.0
-Date: Thu, 23 Jul 2020 15:54:51 +0000
-Message-ID: <93709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add arturcygan
+Date: Thu, 23 Jul 2020 15:54:52 +0000
+Message-ID: <93709.patch.4c17f321b31b@nixpkgs.nixlore.dev>
+In-Reply-To: <93709@nixpkgs.nixlore.dev>
+References: <93709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93709/commits/4c17f321b31bbed2444c0a9391fb30e8758d1b0f
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93709
-base-commit: b30286c4151c4a055cf4383cff920023eb1d95da
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b9c93d878156..6336ff1bd8be 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -673,6 +673,12 @@
+     githubId = 3965744;
+     name = "Arthur Lee";
+   };
++  arturcygan = {
++    email = "arczicygan@gmail.com";
++    github = "arcz";
++    githubId = 4679721;
++    name = "Artur Cygan";
++  };
+   artuuge = {
+     email = "artuuge@gmail.com";
+     github = "artuuge";
