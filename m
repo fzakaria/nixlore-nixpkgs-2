@@ -1,32 +1,35 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "yoctocell" <attocell.name@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terminal-typeracer: init at 2.0.2
-Date: Thu, 23 Jul 2020 09:59:19 +0000
-Message-ID: <93697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yoctocell
+Date: Thu, 23 Jul 2020 09:59:20 +0000
+Message-ID: <93697.patch.8635793fceeb@nixpkgs.nixlore.dev>
+In-Reply-To: <93697@nixpkgs.nixlore.dev>
+References: <93697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697/commits/8635793fceeb6e4b5cf74e63b2dfde4093d7b9cc
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [terminal-typeracer](https://gitlab.com/ttyperacer/terminal-typeracer), a TUI for typeracer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93697
-base-commit: b1ed5ffeabde33ba7e30981cd0ac8d0a9c69e1a1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1f9f1a12eab3..5953f62401de 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8845,6 +8845,12 @@
+     githubId = 1322201;
+     name = "Yochai";
+   };
++  yoctocell = {
++    email = "yoctocell.code@keemail.me";
++    github = "yoctocell";
++    githubId = 40352765;
++    name = "Yoctocell";
++  };
+   yorickvp = {
+     email = "yorickvanpelt@gmail.com";
+     github = "yorickvp";
