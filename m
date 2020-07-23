@@ -1,33 +1,43 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] emacs: Add infrastructure for native-comp
-Date: Thu, 23 Jul 2020 19:36:23 +0000
-Message-ID: <93716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] emacs: Add jansson & harbuzz inputs
+Date: Thu, 23 Jul 2020 19:36:24 +0000
+Message-ID: <93716.patch.24fd45ad8bae@nixpkgs.nixlore.dev>
+In-Reply-To: <93716@nixpkgs.nixlore.dev>
+References: <93716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93716/commits/24fd45ad8bae6c3b177e845850ffa1494702abf3
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is to facilitate the `emacsGcc` support in https://github.com/nix-community/emacs-overlay.
-It's not feasible to add all of this through overrides.
+These are required for emacs 27 and above and the nix-community emacs
+overlay are adding these via overrides.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add these already on emacs 26 to be forwards compatible and require
+less overrides in the overlay.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93716
-base-commit: f3b34ce5aadc3bf0950e56dca3263d7b523e2e4a
+ pkgs/applications/editors/emacs/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 570dc28c684f..c923927acbba 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -2,6 +2,7 @@
+ , Xaw3d, libXcursor,  pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
+ , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
+ , alsaLib, cairo, acl, gpm, AppKit, GSS, ImageIO, m17n_lib, libotf
++, jansson, harfbuzz
+ , systemd ? null
+ , withX ? !stdenv.isDarwin
+ , withNS ? stdenv.isDarwin
+@@ -62,6 +63,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs =
+     [ ncurses gconf libxml2 gnutls alsaLib acl gpm gettext ]
++    [ ncurses gconf libxml2 gnutls alsaLib acl gpm gettext jansson harfbuzz.dev ]
+     ++ lib.optionals stdenv.isLinux [ dbus libselinux systemd ]
+     ++ lib.optionals withX
+       [ xlibsWrapper libXaw Xaw3d libXpm libpng libjpeg libungif libtiff libXft
