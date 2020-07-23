@@ -1,17 +1,23 @@
-From: "Church-" <Church-@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
-Date: Thu, 23 Jul 2020 17:32:07 +0000
-Message-ID: <93654.c663136252@nixpkgs.nixlore.dev>
-In-Reply-To: <93654@nixpkgs.nixlore.dev>
-References: <93654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_drone:_1.6.5_=E2=86=92_1.9.0?=
+Date: Thu, 23 Jul 2020 17:33:45 +0000
+Message-ID: <93681.rc459614874@nixpkgs.nixlore.dev>
+In-Reply-To: <93681.rc459241605@nixpkgs.nixlore.dev>
+References: <93681@nixpkgs.nixlore.dev> <93681.rc459241605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-663136252
-X-GitHub-Login: Church-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93681#discussion_r459614874
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was going to suggest adding a blurb in the release notes that you should make a backup, etc, etc.
-I'm wondering if the service can't be patched to make a backup on next run.
-`cp -r /var/lib/jellyfin /var/lib/jellyfin.backup` or something. Stick it with a conditional in a preExec step in the service.
+> diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  buildGoModule rec {
+>    name = "drone.io-${version}";
+> -  version = "1.6.5";
+> +  version = "1.9.0";
+
+I'm suprised too: Neither of them. I faked both and they resulted the same.
