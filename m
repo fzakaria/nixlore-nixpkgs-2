@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alttab: 1.4.0 -> 1.5.0
-Date: Thu, 23 Jul 2020 21:46:55 +0000
-Message-ID: <93721.patch.494fcb0b76c0@nixpkgs.nixlore.dev>
-In-Reply-To: <93721@nixpkgs.nixlore.dev>
-References: <93721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] podman: 2.0.2 -> 2.0.3
+Date: Thu, 23 Jul 2020 21:59:56 +0000
+Message-ID: <93722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93721/commits/494fcb0b76c04f4de6a8ac5e70141b61c106598e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93722
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/alttab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/containers/podman/releases/tag/v2.0.3
 
-diff --git a/pkgs/tools/X11/alttab/default.nix b/pkgs/tools/X11/alttab/default.nix
-index d77f2f1c71b9..7917ad5215eb 100644
---- a/pkgs/tools/X11/alttab/default.nix
-+++ b/pkgs/tools/X11/alttab/default.nix
-@@ -2,7 +2,7 @@
- , xorg }:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   pname = "alttab";
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "sagb";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "028ifp54yl3xq5mj2ww9baga8p56nmrx4ypvj8k35akcaxdpyga9";
-+    sha256 = "026xd1bkg10fj2q1n6xx797xk1grpby25qj1pnw2lp4f3vc19qn6";
-   };
- 
-   nativeBuildInputs = [ 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93722
+base-commit: c61b6b1b18f9887243f9de4305c412837293738d
