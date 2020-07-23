@@ -1,34 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: don't use wrapper on darwin
-Date: Thu, 23 Jul 2020 21:59:58 +0000
-Message-ID: <93722.patch.02b836156fed@nixpkgs.nixlore.dev>
-In-Reply-To: <93722@nixpkgs.nixlore.dev>
-References: <93722@nixpkgs.nixlore.dev>
+Subject: Shouldn't environment.homeBinInPath put ~/bin at the end of $PATH instead?
+Date: Thu, 23 Jul 2020 22:02:28 +0000
+Message-ID: <93723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93722/commits/02b836156fed4b5dd43e17e403ec57f4e849eb50
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93723
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I like the idea of having a a system-sanctioned user-writable `bin` directory a lot, because it really lowers the barrier to entry for user scripting, and giving users somewhere to collect the entry points for their custom programs is good UX.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 220b3d436595..09403b1629d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6113,7 +6113,10 @@ in
- 
-   podiff = callPackage ../tools/text/podiff { };
- 
--  podman = callPackage ../applications/virtualization/podman/wrapper.nix { };
-+  podman = if stdenv.isDarwin then
-+    callPackage ../applications/virtualization/podman { }
-+  else
-+    callPackage ../applications/virtualization/podman/wrapper.nix { };
-   podman-unwrapped = callPackage ../applications/virtualization/podman { };
- 
-   podman-compose = python3Packages.callPackage ../applications/virtualization/podman-compose {};
+However, as it stands right now, I would definitely *not* toggle that feature on my system, and here's why:
+
+https://github.com/NixOS/nixpkgs/blob/69af91469be26a8d28052f3d8de6d48c0b5e05bc/nixos/modules/config/shells-environment.nix#L198
+
+Putting `~/bin` at the very beginning of the system `PATH` leaves the door open for a malicious script dropped in there to silently override any program - e.g. a fake `ls` wrapper can trivially `curl -X POST` a SSH private key, then delete itself, leaving no trace that the user has just been compromised without even having to elevate privileges. (Of course, how that script would end up there is a different part of the story.)
+
+Sandboxing tools like Firejail or AppArmor are meant to mitigate exactly such scenarios - but those aren't enabled by default, either. So, should this setting be changed (or an alternative one added) to append `~/bin` to the end of the path instead (maybe also allow for a custom directory such as `~/Scripts` to be specified?) Any thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93723
