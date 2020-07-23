@@ -1,19 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid setuptools_scm
-Date: Thu, 23 Jul 2020 19:36:48 +0000
-Message-ID: <93688.c663194310@nixpkgs.nixlore.dev>
-In-Reply-To: <93688@nixpkgs.nixlore.dev>
-References: <93688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smallstep: 0.13.3 -> 0.14.6
+Date: Thu, 23 Jul 2020 19:37:35 +0000
+Message-ID: <93711.c663194634@nixpkgs.nixlore.dev>
+In-Reply-To: <93711@nixpkgs.nixlore.dev>
+References: <93711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93688#issuecomment-663194310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93711#issuecomment-663194634
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay :-) 
-
-The fetchers usually don't include the `.git` folder (except if `leaveDotGit` is set to true), so if `setuptools_scm` is used, it'll complain about not being able to find its version (which is why one then needs to set `SETUPTOOLS_SCM_PRETEND_VERSION`.
-
-If there's any remaining occurences where we rely on `.git` being around for `setuptools_scm`, these should be fixed.
+Probably best to regenerate the `go.sum` file and ask the smallstep maintainers about it.
