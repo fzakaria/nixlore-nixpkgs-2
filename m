@@ -1,77 +1,73 @@
 From: "Nathaniel Glen" <njag2202@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] pipewire: use meson options for installed_tests
-Date: Thu, 23 Jul 2020 22:43:11 +0000
-Message-ID: <93725.patch.68fa82a0ae9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] pipewire: remove pulseaudio references
+Date: Thu, 23 Jul 2020 22:43:12 +0000
+Message-ID: <93725.patch.9397d535bddf@nixpkgs.nixlore.dev>
 In-Reply-To: <93725@nixpkgs.nixlore.dev>
 References: <93725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725/commits/68fa82a0ae9e11cbf6b05fc4123639ef448766ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725/commits/9397d535bddf4bd296f5d155edf7461d6c379e87
 X-GitHub-Login: nglen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This replaces the temporary RPATH fix with the new upstream patch  from
+jtojnar. It also removes the reference to the dev output.
 ---
- .../libraries/pipewire/default.nix            |  4 +---
- .../pipewire/installed-tests-path.patch       | 20 ++++++++++++++++---
- 2 files changed, 18 insertions(+), 6 deletions(-)
+ .../libraries/pipewire/default.nix            | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 2c6062056644..153042be774c 100644
+index 153042be774c..9d3a6f77ab8c 100644
 --- a/pkgs/development/libraries/pipewire/default.nix
 +++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -65,9 +65,6 @@ stdenv.mkDerivation rec {
+@@ -1,6 +1,8 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
++, fetchpatch
++, removeReferencesTo
+ , meson
+ , ninja
+ , systemd
+@@ -63,8 +65,14 @@ stdenv.mkDerivation rec {
+     ./alsa-profiles-use-libdir.patch
+     # Move installed tests into their own output.
      ./installed-tests-path.patch
-   ];
+-  ];
  
--  postPatch = ''
--    substituteInPlace meson.build --subst-var-by installed_tests_dir "$installedTests"
--  '';
++    # TODO Remove this on next update
++    # Fixes rpath referencecs.
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/pipewire/pipewire/commit/2e3556fa128b778be62a7ffad5fbe78393035825.diff";
++      sha256 = "039yysb8j1aiqml54rxnaqfmzqz1b6m8sv5w3vz52grvav3kyr1l";
++    })
++  ];
  
    nativeBuildInputs = [
      doxygen
-@@ -99,6 +96,7 @@ stdenv.mkDerivation rec {
-     "-Dexamples=true" # only needed for `pipewire-media-session`
-     "-Dudevrulesdir=lib/udev/rules.d"
-     "-Dinstalled_tests=true"
-+    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-     "-Dlibpulse-path=${placeholder "pulse"}/lib"
-     "-Dlibjack-path=${placeholder "jack"}/lib"
-     "-Dgstreamer=${mesonBool gstreamerSupport}"
-diff --git a/pkgs/development/libraries/pipewire/installed-tests-path.patch b/pkgs/development/libraries/pipewire/installed-tests-path.patch
-index 154a480b73c0..2a92711626bf 100644
---- a/pkgs/development/libraries/pipewire/installed-tests-path.patch
-+++ b/pkgs/development/libraries/pipewire/installed-tests-path.patch
-@@ -1,5 +1,5 @@
- diff --git a/meson.build b/meson.build
--index ffee41b4..b75921f9 100644
-+index ffee41b4..bab6f019 100644
- --- a/meson.build
- +++ b/meson.build
- @@ -318,8 +318,8 @@ alsa_dep = (get_option('pipewire-alsa')
-@@ -8,8 +8,22 @@ index ffee41b4..b75921f9 100644
-  
- -installed_tests_metadir = join_paths(pipewire_datadir, 'installed-tests', pipewire_name)
- -installed_tests_execdir = join_paths(pipewire_libexecdir, 'installed-tests', pipewire_name)
--+installed_tests_metadir = join_paths('@installed_tests_dir@', 'share', 'installed-tests', pipewire_name)
--+installed_tests_execdir = join_paths('@installed_tests_dir@', 'libexec', 'installed-tests', pipewire_name)
-++installed_tests_metadir = join_paths(get_option('installed_test_prefix'), 'share', 'installed-tests', pipewire_name)
-++installed_tests_execdir = join_paths(get_option('installed_test_prefix'), 'libexec', 'installed-tests', pipewire_name)
-  installed_tests_enabled = get_option('installed_tests')
-  installed_tests_template = files('template.test.in')
-  
-+diff --git a/meson_options.txt b/meson_options.txt
-+index f03033c3..32df6c53 100644
-+--- a/meson_options.txt
-++++ b/meson_options.txt
-+@@ -18,6 +18,9 @@ option('installed_tests',
-+        description: 'Install manual and automated test executables',
-+        type: 'boolean',
-+        value: false)
-++option('installed_test_prefix',
-++       description: 'Prefix for installed tests',
-++       type: 'string')
-+ option('gstreamer',
-+        description: 'Build GStreamer plugins',
-+        type: 'boolean',
+@@ -72,6 +80,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkgconfig
++    removeReferencesTo
+   ];
+ 
+   buildInputs = [
+@@ -111,12 +120,10 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  # Pulseaudio asserts lead to dev references.
++  # TODO This should be fixed in the pulseaudio sources instead.
+   preFixup = ''
+-    # The rpaths mistakenly points to libpulseaudio instead
+-    for file in "$pulse"/lib/*.so; do
+-      oldrpath="$(patchelf --print-rpath "$file")"
+-      patchelf --set-rpath "$pulse/lib:$oldrpath" "$file"
+-    done
++    remove-references-to -t ${libpulseaudio.dev} "$(readlink -f $pulse/lib/libpulse.so)"
+   '';
+ 
+   passthru.tests = {
