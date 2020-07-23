@@ -1,36 +1,39 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nibabel: unbreak reverse deps
-Date: Thu, 23 Jul 2020 00:10:27 +0000
-Message-ID: <93684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nibabel: unbreak reverse deps by adding missing `packaging` dependency
+Date: Thu, 23 Jul 2020 00:10:28 +0000
+Message-ID: <93684.patch.e5e0645b5702@nixpkgs.nixlore.dev>
+In-Reply-To: <93684@nixpkgs.nixlore.dev>
+References: <93684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93684/commits/e5e0645b57022b4f92b53491512f7c148f460bd6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(nipy, dicom2nifti) by adding missing `packaging` dependency
-
-(presumably missed after `nibabel` was recently updated as part of a mass Python update on some non-trunk branch)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
- (_won't build cleanly due to #93685, and conversely_)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93684
-base-commit: 667b4b443c6d61ab7356e41fa7577a2db2e85aaa
+ pkgs/development/python-modules/nibabel/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index 22a734a7a782..b1e8a23ef8ef 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
++, packaging
+ , pytest
+ , nose
+ , numpy
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     sha256 = "1kir9g7kmy2qygyzczx8nj4b0sc6jjvqy0ssm39bxzqsr1vzzvxm";
+   };
+ 
+-  propagatedBuildInputs = [ numpy scipy h5py pydicom ];
++  propagatedBuildInputs = [ numpy scipy h5py packaging pydicom ];
+ 
+   checkInputs = [ nose pytest ];
+ 
