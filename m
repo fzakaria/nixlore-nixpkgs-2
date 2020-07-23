@@ -1,27 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: init module
-Date: Wed, 22 Jul 2020 22:57:11 +0000
-Message-ID: <91734.rc459129802@nixpkgs.nixlore.dev>
-In-Reply-To: <91734.rc446894518@nixpkgs.nixlore.dev>
-References: <91734@nixpkgs.nixlore.dev> <91734.rc446894518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make -nostdinc work as intended
+Date: Thu, 23 Jul 2020 00:21:40 +0000
+Message-ID: <91974.rc459154693@nixpkgs.nixlore.dev>
+In-Reply-To: <91974.rc458953235@nixpkgs.nixlore.dev>
+References: <91974@nixpkgs.nixlore.dev> <91974.rc458953235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91734#discussion_r459129802
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91974#discussion_r459154693
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +        type = types.package;
-> +        default = pkgs.keycloak;
-> +        defaultText = "pkgs.keycloak";
-> +        example = literalExample "pkgs.keycloak";
-> +        description = "Package that should be used for keycloak";
-> +      };
-> +
-> +      jbossBaseDir = mkOption {
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -287,7 +287,7 @@ stdenv.mkDerivation {
+>      + optionalString (libc != null) (''
+>        touch "$out/nix-support/libc-cflags"
 
-Is there no concept of `root` owned configuration under `/etc` that isn't modified at runtime? While some `java` apps follow this pattern many do not... but I thought there was at least some concept of configuration (not state) with `keycloak` like this. I defer to your knowledge as I don't know much about the application.
+I was touching them whether or not it was needed to make this blindly obvious, but yes I suppose since this is in the same `''...''` it is already pretty obvious.
