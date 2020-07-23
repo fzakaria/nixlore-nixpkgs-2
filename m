@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nglen" <nglen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binaryen: 94 -> 95
-Date: Thu, 23 Jul 2020 22:28:19 +0000
-Message-ID: <93724.patch.25b0b0529f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <93724@nixpkgs.nixlore.dev>
-References: <93724@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
+Date: Thu, 23 Jul 2020 22:42:56 +0000
+Message-ID: <93725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93724/commits/25b0b0529f6d0d114a2c56152347e824f19880f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725
+X-GitHub-Login: nglen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/binaryen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This allows ALSA programs to interact through PipeWire.
 
-diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
-index 651c88704da3..e9dc939b5edf 100644
---- a/pkgs/development/compilers/binaryen/default.nix
-+++ b/pkgs/development/compilers/binaryen/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, cmake, python3, fetchFromGitHub, emscriptenRev ? null, substituteAll }:
- 
- let
--  defaultVersion = "94";
-+  defaultVersion = "95";
- 
-   # Map from git revs to SHA256 hashes
-   sha256s = {
--    version_94 = "1wk20fhyppb2ljni7ifqnsx9kl1kcl6c0svc0qljf0bs6rvr9qdm";
-+    version_95 = "1w4js9bm5qv5aws8bzz4f0n3ni2l7h4fidkq9v5bldf0zxncy8m3";
-     "1.39.1" = "0ygm9m5322h4vfpf3j63q32qxk2l26yk62hh7dkb49j51zwl1y3y";
-   };
- in
+The options are the same as in the JACK module for consistency. I enabled it by default since that is what JACK does and it seems less confusing for end users however this technically makes it backwards incompatible. If you prefer it off by default I can do that instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93725
+base-commit: 7fcc9a4eaa9d5ff9e92ed208c0a82bdfe60f8024
