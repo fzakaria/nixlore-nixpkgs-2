@@ -1,29 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Support iOS 13 in cross
-Date: Thu, 23 Jul 2020 14:05:24 +0000
-Message-ID: <93596.rc459475221@nixpkgs.nixlore.dev>
-In-Reply-To: <93596.rc458947250@nixpkgs.nixlore.dev>
-References: <93596@nixpkgs.nixlore.dev> <93596.rc458947250@nixpkgs.nixlore.dev>
+Subject: Re: Avoid setuptools_scm
+Date: Thu, 23 Jul 2020 14:13:39 +0000
+Message-ID: <93688.c663031354@nixpkgs.nixlore.dev>
+In-Reply-To: <93688@nixpkgs.nixlore.dev>
+References: <93688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93596#discussion_r459475221
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93688#issuecomment-663031354
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
-> @@ -51,9 +49,9 @@ rec {
-> [...]
->        echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
->      '' + stdenv.lib.optionalString (sdk.platform == "iPhoneSimulator") ''
-> -      echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
-> +      echo "-Wl,-platform_version,ios-sim,${targetPlatform.minSdkVersion or "9.0"},${sdk.version}" >> $out/nix-support/cc-cflags
->      '' + stdenv.lib.optionalString (sdk.platform == "iPhoneOS") ''
-> -      echo "-miphoneos-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
-> +      echo "-Wl,-platform_version,ios,${targetPlatform.minSdkVersion or "9.0"},${sdk.version}" >> $out/nix-support/cc-cflags
->      '';
+In [protontricks](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/tools/package-management/protontricks/default.nix#L25) & [pytest-datadir](https://github.com/NixOS/nixpkgs/blob/29062cec8d214013a8e1f944d16e32c36294e0d0/pkgs/development/python-modules/pytest-datadir/default.nix#L20), I've used `SETUPTOOLS_SCM_PRETEND_VERSION`. Maybe it would make sense to add a setup hook to `setuptools_scm` to automatically set this?
 
-It sends the min sdk version to the linker, but not the sdk version. It looks like this might fix that:
-
-https://reviews.llvm.org/D71579
+Anything that requires `setuptools_scm` would have to specify it in `nativeBuildInputs` if it's not there already, since python packages use `strictDeps` by default.
