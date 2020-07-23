@@ -1,24 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 7.0.0 -> 7.0.1
-Date: Thu, 23 Jul 2020 09:06:33 +0000
-Message-ID: <93632.rc459312373@nixpkgs.nixlore.dev>
-In-Reply-To: <93632.rc458829067@nixpkgs.nixlore.dev>
-References: <93632@nixpkgs.nixlore.dev> <93632.rc458829067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 0.6.0 -> 0.7.1
+Date: Thu, 23 Jul 2020 09:30:41 +0000
+Message-ID: <93696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93632#discussion_r459312373
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93696
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-> @@ -1720,7 +1720,7 @@ default-package-overrides:
->    - postgresql-libpq ==0.9.4.2
->    - postgresql-orm ==0.5.1
->    - postgresql-simple ==0.6.2
-> -  - postgrest ==7.0.0
+###### Motivation for this change
 
-Ah, no, I think everything else in this PR should happen automatically as well, so I think you can go ahead and close this.
+[v0.7.1](https://github.com/casey/just/blob/master/CHANGELOG.md#v071---2020-7-19)
+[v0.7.0](https://github.com/casey/just/blob/master/CHANGELOG.md#v070---2020-7-16)
 
-Check out https://github.com/NixOS/nixpkgs/pull/92461 over the next couple days.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93696
+base-commit: a8a0dfa047d9a96f832ff2be30d004ad5544bd7e
