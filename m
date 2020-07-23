@@ -1,34 +1,60 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] just: 0.6.0 -> 0.7.1
-Date: Thu, 23 Jul 2020 09:30:41 +0000
-Message-ID: <93696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] just: 0.6.0 -> 0.7.1
+Date: Thu, 23 Jul 2020 09:30:42 +0000
+Message-ID: <93696.patch.4973d196440c@nixpkgs.nixlore.dev>
+In-Reply-To: <93696@nixpkgs.nixlore.dev>
+References: <93696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93696/commits/4973d196440c62d3b6c062fe597312365326b151
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[v0.7.1](https://github.com/casey/just/blob/master/CHANGELOG.md#v071---2020-7-19)
-[v0.7.0](https://github.com/casey/just/blob/master/CHANGELOG.md#v070---2020-7-16)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93696
-base-commit: a8a0dfa047d9a96f832ff2be30d004ad5544bd7e
+ pkgs/development/tools/just/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index 42ee4041f205..ce621f147d15 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "just";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1sl235wr4fdsw0f0x7jynv6ljhvgis4d87xzpvjzajhdaappdp8d";
++    sha256 = "07fjixz8y5rxfwpyr1kiimnn27jhc20gacd17i0yvfcpy5qf8z5p";
+   };
+ 
+-  cargoSha256 = "0k3aqwvdm95403s279gkksklnikgyjpf5qvngsvsrm5xqda438jk";
++  cargoSha256 = "1zn0kiqi8p25lscjd661gczay631nwzadl36cfzqnbww6blayy1j";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -40,16 +40,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   # Skip "edit" when running "cargo test",
+   # since this test case needs "cat".
+-  checkPhase = ''
+-    runHook preCheck
+-    echo "Running cargo test --
+-        --skip edit
+-        ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
+-    cargo test -- \
+-        --skip edit \
+-        ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+-    runHook postCheck
+-  '';
++  checkFlagsArray = [ "--skip=edit" ];
+ 
+   meta = with stdenv.lib; {
+     description = "A handy way to save and run project-specific commands";
