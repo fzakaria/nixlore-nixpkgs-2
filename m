@@ -1,35 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneDNN: use SSE 4.1 when running tests
-Date: Thu, 23 Jul 2020 07:11:41 +0000
-Message-ID: <93692.patch.24737e5beb45@nixpkgs.nixlore.dev>
-In-Reply-To: <93692@nixpkgs.nixlore.dev>
-References: <93692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libidn: 1.35 -> 1.36
+Date: Thu, 23 Jul 2020 07:11:53 +0000
+Message-ID: <93693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93692/commits/24737e5beb45e8aade86e94f19ce7cded2c3261b
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93693
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feature detection may fail, leading to illegal instructions when
-running tests. Cap tests at SSE 4.1, which is supported on many
-Intel/AMD CPUs since 2006/2007.
----
- pkgs/development/libraries/oneDNN/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+See https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00004.html
+for release announcement.
 
-diff --git a/pkgs/development/libraries/oneDNN/default.nix b/pkgs/development/libraries/oneDNN/default.nix
-index af00b757b139..c20a06fc6bc4 100644
---- a/pkgs/development/libraries/oneDNN/default.nix
-+++ b/pkgs/development/libraries/oneDNN/default.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
-   preCheck = ''
-     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD/src
-     export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$PWD/src
-+  '' + lib.optionalString stdenv.isx86_64 ''
-+    # Use baseline SIMD in case CPU features get misdetected.
-+    export DNNL_MAX_CPU_ISA=SSE41
-   '';
- 
-   # The cmake install gets tripped up and installs a nix tree into $out, in
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93693
+base-commit: cf64230d42ba59982643d8e8fe284a2093b2be3c
