@@ -1,27 +1,27 @@
-From: "Parasrah" <Parasrah@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-task: init at 2.8.1
-Date: Thu, 23 Jul 2020 00:56:19 +0000
-Message-ID: <93619.rc459163372@nixpkgs.nixlore.dev>
-In-Reply-To: <93619.rc458598754@nixpkgs.nixlore.dev>
-References: <93619@nixpkgs.nixlore.dev> <93619.rc458598754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.etelemetry: unbreak
+Date: Thu, 23 Jul 2020 01:06:30 +0000
+Message-ID: <93685.rc459165762@nixpkgs.nixlore.dev>
+In-Reply-To: <93685.rc459159227@nixpkgs.nixlore.dev>
+References: <93685@nixpkgs.nixlore.dev> <93685.rc459159227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93619#discussion_r459163372
-X-GitHub-Login: Parasrah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93685#discussion_r459165762
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/ci-py/default.nix b/pkgs/development/python-modules/ci-py/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +stdenv.mkDerivation {
-> +  pname   = "go-task";
-> +  version = "2.8.1";
+> +  disabled = isPy27;
 > +
-> +  src = fetchurl {
-> +    url    = "https://github.com/go-task/task/releases/download/v2.8.1/task_linux_amd64.tar.gz";
-> +    sha256 = "1fhshi5y7lg479b2lg02swc7alwwgvn1gm4h9yq2bnx6hppnkjn7";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "12ax07n81vxbyayhwzi1q6x7gfmwmvrvwm1n4ii6qa6fqlp9pzj7";
 > +  };
+> +
+> +  checkInputs = [ pytest pytestrunner pytestCheckHook ];
 
-Yeah that makes total sense. I am a bit confused about how to go about this for this particular package, as it leverages [GoReleaser](https://goreleaser.com/#continuous_integration) for its build. I will try to find some time to dig into it and see if I can't get it working with `buildGoPackage` instead. Thanks!
+Thanks, I didn't realize that.  Fixed.
