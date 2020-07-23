@@ -1,15 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udpt: 2017-09-27 -> 3.1.1
-Date: Thu, 23 Jul 2020 15:54:39 +0000
-Message-ID: <93586.merged.1595519679@nixpkgs.nixlore.dev>
-In-Reply-To: <93586@nixpkgs.nixlore.dev>
-References: <93586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nsjail: 2.9 -> 3.0
+Date: Thu, 23 Jul 2020 15:54:51 +0000
+Message-ID: <93709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93586
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93709
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5aa8ff17c02f881c3fe408280f9245f93a4b67c.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93709
+base-commit: b30286c4151c4a055cf4383cff920023eb1d95da
