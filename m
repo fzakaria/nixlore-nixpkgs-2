@@ -1,15 +1,15 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_drone:_1.6.5_=E2=86=92_1.9.0?=
-Date: Thu, 23 Jul 2020 06:38:51 +0000
-Message-ID: <93681.r453866685@nixpkgs.nixlore.dev>
-In-Reply-To: <93681@nixpkgs.nixlore.dev>
-References: <93681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.clikit: make it installable on python3.5
+Date: Thu, 23 Jul 2020 06:40:29 +0000
+Message-ID: <93669.merged.1595486429@nixpkgs.nixlore.dev>
+In-Reply-To: <93669@nixpkgs.nixlore.dev>
+References: <93669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93681#pullrequestreview-453866685
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93669
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 4e0f91170f11e2fd331e19fc6092975c558a3177.
