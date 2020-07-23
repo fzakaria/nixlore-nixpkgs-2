@@ -1,39 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] podman: 2.0.2 -> 2.0.3
-Date: Thu, 23 Jul 2020 21:59:57 +0000
-Message-ID: <93722.patch.8f5763ae96ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] podman: don't use wrapper on darwin
+Date: Thu, 23 Jul 2020 21:59:58 +0000
+Message-ID: <93722.patch.02b836156fed@nixpkgs.nixlore.dev>
 In-Reply-To: <93722@nixpkgs.nixlore.dev>
 References: <93722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93722/commits/8f5763ae96ae88b4415133bd507aaf0e60988edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93722/commits/02b836156fed4b5dd43e17e403ec57f4e849eb50
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v2.0.3
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 5c8321a3c9ce..bae218d1cad7 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 220b3d436595..09403b1629d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6113,7 +6113,10 @@ in
  
- buildGoModule rec {
-   pname = "podman";
--  version = "2.0.2";
-+  version = "2.0.3";
+   podiff = callPackage ../tools/text/podiff { };
  
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "12iqj71xjszbjbbz5f2dk5chcvfrrq0n737ki7xxkjcw38k2cnqz";
-+    sha256 = "1jqdv3kij2q97qn4niqxxgfva9ajr4wjgx40qk5yhs01d3g0qgmd";
-   };
+-  podman = callPackage ../applications/virtualization/podman/wrapper.nix { };
++  podman = if stdenv.isDarwin then
++    callPackage ../applications/virtualization/podman { }
++  else
++    callPackage ../applications/virtualization/podman/wrapper.nix { };
+   podman-unwrapped = callPackage ../applications/virtualization/podman { };
  
-   vendorSha256 = null;
+   podman-compose = python3Packages.callPackage ../applications/virtualization/podman-compose {};
