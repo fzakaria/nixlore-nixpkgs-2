@@ -1,56 +1,64 @@
 From: "Nathaniel Glen" <njag2202@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] nixos/pipewire: add ALSA routing
-Date: Thu, 23 Jul 2020 22:42:57 +0000
-Message-ID: <93725.patch.cd81d4043e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] nixos/pipewire: add jack/pulse emulation
+Date: Thu, 23 Jul 2020 22:42:58 +0000
+Message-ID: <93725.patch.ccefdd9dae70@nixpkgs.nixlore.dev>
 In-Reply-To: <93725@nixpkgs.nixlore.dev>
 References: <93725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725/commits/cd81d4043e108c8d932605eac2130a82787e20b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725/commits/ccefdd9dae70fd4ed1a6e6df5cf490b174efeb11
 X-GitHub-Login: nglen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This code is based on the similar implementation for JACK.
+This allows for transparent JACK and PulseAudio emulation. With this you
+can essentially replace your entire audio framework with just PipeWire
+for almost no configuration.
 ---
- nixos/modules/services/desktops/pipewire.nix | 45 ++++++++++++++++++--
- 1 file changed, 41 insertions(+), 4 deletions(-)
+ nixos/modules/services/desktops/pipewire.nix | 33 +++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-index 5aee59cfdcce..ed2f1c36016c 100644
+index ed2f1c36016c..c9c23593ce75 100644
 --- a/nixos/modules/services/desktops/pipewire.nix
 +++ b/nixos/modules/services/desktops/pipewire.nix
-@@ -5,7 +5,9 @@ with lib;
+@@ -9,6 +9,14 @@ let
+                            && pkgs.stdenv.isx86_64
+                            && pkgs.pkgsi686Linux.pipewire != null;
  
- let
-   cfg = config.services.pipewire;
--  packages = with pkgs; [ pipewire ];
-+  enable32BitAlsaPlugins = cfg.alsa.support32Bit
-+                           && pkgs.stdenv.isx86_64
-+                           && pkgs.pkgsi686Linux.pipewire != null;
- 
++  jack-libs = pkgs.runCommand "jack-libs" {} ''
++    mkdir -p "$out/lib"
++    ln -s "${pkgs.pipewire.lib}/lib/pipewire-0.3/jack" "$out/lib/pipewire"
++  '';
++  pulse-libs = pkgs.runCommand "pulse-libs" {} ''
++    mkdir -p "$out/lib"
++    ln -s "${pkgs.pipewire.lib}/lib/pipewire-0.3/pulse" "$out/lib/pipewire"
++  '';
  in {
  
-@@ -25,17 +27,52 @@ in {
-           Automatically run pipewire when connections are made to the pipewire socket.
-         '';
+   meta = {
+@@ -45,13 +53,35 @@ in {
+           '';
+         };
        };
 +
-+      alsa = {
++      jack = {
 +        enable = mkOption {
 +          default = false;
 +          type = types.bool;
 +          description = ''
-+            Route audio to/from generic ALSA-using applications via the ALSA PIPEWIRE PCM plugin.
++            Enable transparent JACK audio emulation using LD_LIBRARY_PATH.
 +          '';
 +        };
++      };
 +
-+        support32Bit = mkOption {
++      pulse = {
++        enable = mkOption {
 +          default = false;
 +          type = types.bool;
 +          description = ''
-+            Whether to support sound for 32-bit ALSA applications on a 64-bit system.
++            Enable transparent PulseAudio emulation using LD_LIBRARY_PATH.
 +          '';
 +        };
 +      };
@@ -60,31 +68,17 @@ index 5aee59cfdcce..ed2f1c36016c 100644
  
    ###### implementation
    config = mkIf cfg.enable {
--    environment.systemPackages = packages;
-+    environment.systemPackages = [ pkgs.pipewire ];
+-    environment.systemPackages = [ pkgs.pipewire ];
++    environment.systemPackages = [ pkgs.pipewire ]
++                                 ++ lib.optional cfg.jack.enable jack-libs
++                                 ++ lib.optional cfg.pulse.enable pulse-libs;
  
--    systemd.packages = packages;
-+    systemd.packages = [ pkgs.pipewire ];
+     systemd.packages = [ pkgs.pipewire ];
  
-     systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
--  };
- 
-+    sound.extraConfig = mkIf cfg.alsa.enable ''
-+      pcm_type.pipewire {
-+        libs.native = ${pkgs.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
-+        ${optionalString enable32BitAlsaPlugins
-+          "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;"}
-+      }
-+      pcm.!default {
-+        @func getenv
-+        vars [ PCM ]
-+        default "plug:pipewire"
-+        playback_mode "-1"
-+        capture_mode "-1"
-+      }
-+    '';
-+    environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
-+      source = "${pkgs.pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf";
-+    };
-+  };
+@@ -74,5 +104,6 @@ in {
+     environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
+       source = "${pkgs.pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf";
+     };
++    environment.sessionVariables.LD_LIBRARY_PATH = "/run/current-system/sw/lib/pipewire";
+   };
  }
