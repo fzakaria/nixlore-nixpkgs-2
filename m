@@ -1,35 +1,31 @@
-From: "pseudomuto" <pseudomuto@users.noreply.github.com>
+From: "David Muto (pseudomuto)" <david.muto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimplugins: Update default branch for tslime.vim
-Date: Thu, 23 Jul 2020 01:31:00 +0000
-Message-ID: <93686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update default branch for tslime.vim
+Date: Thu, 23 Jul 2020 01:31:01 +0000
+Message-ID: <93686.patch.0fd8a6dcafcd@nixpkgs.nixlore.dev>
+In-Reply-To: <93686@nixpkgs.nixlore.dev>
+References: <93686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93686/commits/0fd8a6dcafcde2512eb1adb4a5058edcfbf4e9bd
 X-GitHub-Login: pseudomuto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unable to add new vim plugins due to the fact that the default branch for tslime.vim changed from master to main.
-
-###### Things done
-
-Updated the branch manually in vim-plugin-names and verified that `./update.py` succeeded after.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93686
-base-commit: bd0eb1161695eb44f8f5e9c4c8f60f61b24d379b
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 8b3eb8ccc1ac..01fec4999592 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -170,7 +170,7 @@ jeetsukumaran/vim-indentwise
+ jeffkreeftmeijer/neovim-sensible
+ jeffkreeftmeijer/vim-numbertoggle
+ jelera/vim-javascript-syntax
+-jgdavey/tslime.vim
++jgdavey/tslime.vim@main
+ jhradilek/vim-docbk
+ jhradilek/vim-snippets as vim-docbk-snippets
+ jiangmiao/auto-pairs
