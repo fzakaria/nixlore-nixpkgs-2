@@ -1,15 +1,23 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smallstep: 0.13.3 -> 0.14.6
-Date: Thu, 23 Jul 2020 20:39:53 +0000
-Message-ID: <93711.c663221221@nixpkgs.nixlore.dev>
-In-Reply-To: <93711@nixpkgs.nixlore.dev>
-References: <93711@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_drone:_1.6.5_=E2=86=92_1.9.0?=
+Date: Thu, 23 Jul 2020 20:45:22 +0000
+Message-ID: <93681.rc459717725@nixpkgs.nixlore.dev>
+In-Reply-To: <93681.rc459241605@nixpkgs.nixlore.dev>
+References: <93681@nixpkgs.nixlore.dev> <93681.rc459241605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93711#issuecomment-663221221
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93681#discussion_r459717725
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah if `go mod tidy` removes it from go.sum then we don’t need to worry about it
+> diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  buildGoModule rec {
+>    name = "drone.io-${version}";
+> -  version = "1.6.5";
+> +  version = "1.9.0";
+
+Done. That's still _darknix_ to me. Why https://github.com/NixOS/nixpkgs/pull/93681#issuecomment-662732113, then?
