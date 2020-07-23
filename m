@@ -1,36 +1,35 @@
-From: "afreakk" <laderud@hotmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnvim: icon support (GDK_PIXBUF_MODULE_FILE)
-Date: Thu, 23 Jul 2020 15:46:04 +0000
-Message-ID: <93706.patch.26f0d6120cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <93706@nixpkgs.nixlore.dev>
-References: <93706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flake.nix: use lib.extend
+Date: Thu, 23 Jul 2020 15:50:00 +0000
+Message-ID: <93707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93706/commits/26f0d6120cb1ca61098bb9043e47fb6ac9446f81
-X-GitHub-Login: afreakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93707
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/gnvim/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/neovim/gnvim/wrapper.nix b/pkgs/applications/editors/neovim/gnvim/wrapper.nix
-index e16fe8a8adc7..6dad61c850fe 100644
---- a/pkgs/applications/editors/neovim/gnvim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/gnvim/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, gnvim-unwrapped, neovim, makeWrapper }:
-+{ stdenv, gnvim-unwrapped, neovim, makeWrapper, librsvg }:
- 
- stdenv.mkDerivation {
-   pname = "gnvim";
-@@ -14,6 +14,7 @@ stdenv.mkDerivation {
-   '' else ''
-     makeWrapper '${gnvim-unwrapped}/bin/gnvim' "$out/bin/gnvim" \
-       --prefix PATH : "${neovim}/bin" \
-+      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
-       --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime"
- 
-     mkdir -p "$out/share"
+This preserves the `nixosSystem` function if another flake uses `lib.extend` itself.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93707
+base-commit: 2d6ab6e2f16b578e9b6f87fa5d8fc78b6151d189
