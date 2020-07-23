@@ -1,15 +1,26 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-dicts: add support for Danish dictionary
-Date: Thu, 23 Jul 2020 14:38:19 +0000
-Message-ID: <93651.c663044896@nixpkgs.nixlore.dev>
-In-Reply-To: <93651@nixpkgs.nixlore.dev>
-References: <93651@nixpkgs.nixlore.dev>
+Subject: tests.networking.scripted.macvlan.x86_64-linux blocking nixos-unstable
+Date: Thu, 23 Jul 2020 14:41:03 +0000
+Message-ID: <93704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93651#issuecomment-663044896
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93704
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Should be fixed now
+**Describe the bug**
+
+https://hydra.nixos.org/build/124277976
+
+Bisect indicates e15815e885db42e642ed67527df76bbcc35f3e91 as the likely point of breakage.
+
+cc @basvandijk 
+
+**To Reproduce**
+
+`nix-build nixos/release.nix -A tests.networking.scripted.macvlan.x86_64-linux`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93704
