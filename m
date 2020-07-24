@@ -1,33 +1,56 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tealdeer: cleanup
-Date: Fri, 24 Jul 2020 00:30:09 +0000
-Message-ID: <93729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tealdeer: cleanup
+Date: Fri, 24 Jul 2020 00:30:10 +0000
+Message-ID: <93729.patch.73c434e349d8@nixpkgs.nixlore.dev>
+In-Reply-To: <93729@nixpkgs.nixlore.dev>
+References: <93729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93729/commits/73c434e349d88a92f0868c92f91c5d04a004dd86
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`cacert` could have been removed with `curl` in https://github.com/NixOS/nixpkgs/commit/11464a5611ba140f3ffa7e99fed9d97f710e6c3c but I didn't check.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93729
-base-commit: c61b6b1b18f9887243f9de4305c412837293738d
+ pkgs/tools/misc/tealdeer/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+index aa8f9be38b6d..311f43fdb2ae 100644
+--- a/pkgs/tools/misc/tealdeer/default.nix
++++ b/pkgs/tools/misc/tealdeer/default.nix
+@@ -4,7 +4,6 @@
+ , pkg-config
+ , installShellFiles
+ , openssl
+-, cacert
+ , Security
+ }:
+ 
+@@ -21,8 +20,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "0jvgcf493rmkrh85j0fkf8ffanva80syyxclzkvkrzvvwwj78b5l";
+ 
+-  buildInputs = [ openssl cacert ]
+-    ++ (stdenv.lib.optional stdenv.isDarwin Security);
++  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+@@ -32,8 +30,6 @@ rustPlatform.buildRustPackage rec {
+     installShellCompletion --zsh --name _tealdeer zsh_tealdeer
+   '';
+ 
+-  NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+   # disable tests for now since one needs network
+   # what is unavailable in sandbox build
+   # and i can't disable just this one
+@@ -44,6 +40,5 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/dbrgn/tealdeer";
+     maintainers = with maintainers; [ davidak ];
+     license = with licenses; [ asl20 mit ];
+-    platforms = platforms.all;
+   };
+ }
