@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libndctl: 68 -> 69
-Date: Fri, 24 Jul 2020 04:03:19 +0000
-Message-ID: <93740.patch.267307d7613e@nixpkgs.nixlore.dev>
-In-Reply-To: <93740@nixpkgs.nixlore.dev>
-References: <93740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Fri, 24 Jul 2020 04:30:45 +0000
+Message-ID: <93659.rc459846956@nixpkgs.nixlore.dev>
+In-Reply-To: <93659.rc459070261@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev> <93659.rc459070261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93740/commits/267307d7613e4989ab415e3370a7fa1e29991a50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r459846956
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libndctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/security/pass.nix b/nixos/modules/security/pass.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +      lib.nameValuePair (lib.removeSuffix ".service" secret.service) {
+> +        description = "Install secret ${secret.path}";
+> +        script = ''
+> +          set -o pipefail
+> +          set -eux
+> +          decrypt() {
+> +            {
+> +            ${pkgs.gnupg}/bin/gpg --batch --pinentry-mode loopback \
 
-diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
-index 7a8d1877bc7e..7c4c49baffab 100644
---- a/pkgs/development/libraries/libndctl/default.nix
-+++ b/pkgs/development/libraries/libndctl/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libndctl";
--  version = "68";
-+  version = "69";
- 
-   src = fetchFromGitHub {
-     owner  = "pmem";
-     repo   = "ndctl";
-     rev    = "v${version}";
--    sha256 = "0xmim7z4qp6x2ggndnbwd940c73pa1qlf3hxyn3qh5pyr69nh9y8";
-+    sha256 = "1l7p0ycj27d4z07gf9qp796xpg16kfsg3rwx6plhilbhip1as4w7";
-   };
- 
-   outputs = [ "out" "lib" "man" "dev" ];
+Oh! indeed... and this gpg-agent would be destroyed by `pam_systemd` removing `/run/user/0/` when the last `root` logouts. This has given me the idea to leverage `gpg-agent` to avoid writting the passphrase on disk (though it's still possible if one wants a persistent setup). For that I had to rewrite most of the module, and also decided to rename it `security.gnupg` which is a clearer name wrt. what it does now. It was a bit hard to find a clean way to bypass the wipe out of `pam_systemd` to preserve `gpg-agent` but I may have found one, as explained in the comments. Thanks for bringing this to my attention.
