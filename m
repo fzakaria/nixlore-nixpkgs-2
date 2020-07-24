@@ -1,32 +1,40 @@
-From: "Xitian9" <Xitian9@users.noreply.github.com>
+From: "Stephen Morgan" <morgan.stephen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra: 5-0-574-0 -> 5-0-593-0
-Date: Fri, 24 Jul 2020 05:03:22 +0000
-Message-ID: <93742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra: 5-0-574-0 -> 5-0-593-0
+Date: Fri, 24 Jul 2020 05:03:23 +0000
+Message-ID: <93742.patch.d9e6338fec29@nixpkgs.nixlore.dev>
+In-Reply-To: <93742@nixpkgs.nixlore.dev>
+References: <93742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93742/commits/d9e6338fec294effab53eaeccc06b90e171b4bdb
 X-GitHub-Login: Xitian9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The previous version is no longer available for download, so we should update to a new one.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93742
-base-commit: ea731f42f7a0d19bd29fe6123bcb9efbdbbf2da6
+ pkgs/applications/science/math/geogebra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
+index 1dd92267a837..5cebef83a4a9 100644
+--- a/pkgs/applications/science/math/geogebra/default.nix
++++ b/pkgs/applications/science/math/geogebra/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geogebra";
+-  version = "5-0-574-0";
++  version = "5-0-593-0";
+ 
+   preferLocalBuild = true;
+ 
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+       "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
+       "http://web.archive.org/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
+     ];
+-    sha256 = "0jbci4spqkf33yb079lsnsc684y4mdf1p8lm9r0037av8jlsrgrc";
++    sha256 = "d84c27a3299e6df08881733d22215a18decedcba4c2d97a9e5424c39cd57db35";
+   };
+ 
+   srcIcon = fetchurl {
