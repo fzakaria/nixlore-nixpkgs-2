@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-gcr: 2.0.1 -> 2.0.2
-Date: Fri, 24 Jul 2020 00:24:18 +0000
-Message-ID: <93727.patch.562975026621@nixpkgs.nixlore.dev>
-In-Reply-To: <93727@nixpkgs.nixlore.dev>
-References: <93727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kepubify, shfmt: run checks
+Date: Fri, 24 Jul 2020 00:24:54 +0000
+Message-ID: <93728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93727/commits/5629750266213e8bb3f5e9503f42a80ef58f4562
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93728
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/docker-credential-gcr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/docker-credential-gcr/default.nix b/pkgs/tools/admin/docker-credential-gcr/default.nix
-index 741d65259694..d45a57c32211 100644
---- a/pkgs/tools/admin/docker-credential-gcr/default.nix
-+++ b/pkgs/tools/admin/docker-credential-gcr/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "docker-credential-gcr";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   goPackagePath = "github.com/GoogleCloudPlatform/docker-credential-gcr";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
-     rev = "v${version}";
--    sha256 = "0zazbfjbwclkz848vsyb6zhn95gngwrdhivaiw0m9f8a9xm4bp9r";
-+    sha256 = "0m7jx669yf27z2g9gw9vwncpwldrcb3ldlf1xhvbwbijnc2jk866";
-   };
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93728
+base-commit: c61b6b1b18f9887243f9de4305c412837293738d
