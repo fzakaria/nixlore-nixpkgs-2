@@ -1,32 +1,78 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Add matrix corporal
-Date: Fri, 24 Jul 2020 16:25:47 +0000
-Message-ID: <93777@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] matrix-corporal: init at 1.9.0
+Date: Fri, 24 Jul 2020 16:25:48 +0000
+Message-ID: <93777.patch.d673858bb32e@nixpkgs.nixlore.dev>
+In-Reply-To: <93777@nixpkgs.nixlore.dev>
+References: <93777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777/commits/d673858bb32ef0e24eb1d1e235d143d00f9faf8d
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-matrix-corporal is a proxy and reconciliator for matrix-synapse letting you allow/deny API endpoints, and automatically join users to rooms/communities according to a configuration policy
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93777
-base-commit: b0705bcbcebfea359643112fd200b549035d9503
+ maintainers/maintainer-list.nix          |  6 ++++++
+ maintainers/team-list.nix                |  1 +
+ pkgs/servers/matrix-corporal/default.nix | 22 ++++++++++++++++++++++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/matrix-corporal/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0acf720c4ebc..791f674c8bd7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1855,6 +1855,12 @@
+     githubId = 245394;
+     name = "Hannu Hartikainen";
+   };
++  dandellion = {
++    email = "daniel@dodsorf.as";
++    github = "dali99";
++    githubId = 990767;
++    name = "Daniel Olsen";
++  };
+   danderson = {
+     email = "dave@natulte.net";
+     github = "danderson";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index d07f602f0da1..b6a28680b76b 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -77,6 +77,7 @@ with lib.maintainers; {
+       mguentner
+       ekleog
+       ralith
++      dandellion
+     ];
+     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
+   };
+diff --git a/pkgs/servers/matrix-corporal/default.nix b/pkgs/servers/matrix-corporal/default.nix
+new file mode 100644
+index 000000000000..a58494c4d20c
+--- /dev/null
++++ b/pkgs/servers/matrix-corporal/default.nix
+@@ -0,0 +1,22 @@
++{lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule {
++  pname = "matrix-corporal";
++  version = "1.9.0";
++
++  src = fetchFromGitHub {
++    owner = "devture";
++    repo = "matrix-corporal";
++    rev = "1.9.0";
++    sha256 = "0zwfvlhp9j3skz6ryi01d7ps3wm8kb3njcbjf0bl1gv2h0cjhlji";
++  };
++
++  vendorSha256 = "1fghbl0b418ld5szjafbiz3vp773skc0l6kaif5c2vsh2ivgr6hl";
++
++  meta = with lib; {
++    homepage = "https://github.com/devture/matrix-corporal";
++    description = "Reconciliator and gateway for a managed Matrix server";
++    maintainers = [ teams.matrix.members ];
++    license = licenses.agpl3;
++  };
++}
