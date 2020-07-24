@@ -1,26 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: diffoscope 153 released
-Date: Fri, 24 Jul 2020 18:15:23 +0000
-Message-ID: <93785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] bluespec: Fix build without ghc 844
+Date: Fri, 24 Jul 2020 18:24:33 +0000
+Message-ID: <93772.merged.1595615073@nixpkgs.nixlore.dev>
+In-Reply-To: <93772@nixpkgs.nixlore.dev>
+References: <93772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93785
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93772
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-@danielfullmer do you want to update it again? should be easy
-
-### Steps to reproduce
-
-https://diffoscope.org/news/diffoscope-153-released/
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93785
+Merged into haskell-updates as 5f8e67bffd4467e09361e56931318f735f6afb41.
