@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkacat: 1.5.0 -> 1.6.0
-Date: Fri, 24 Jul 2020 05:05:57 +0000
-Message-ID: <93738.merged.1595567157@nixpkgs.nixlore.dev>
-In-Reply-To: <93738@nixpkgs.nixlore.dev>
-References: <93738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: init
+Date: Fri, 24 Jul 2020 05:15:19 +0000
+Message-ID: <93629.rc459855423@nixpkgs.nixlore.dev>
+In-Reply-To: <93629.rc459048662@nixpkgs.nixlore.dev>
+References: <93629@nixpkgs.nixlore.dev> <93629.rc459048662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93738
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#discussion_r459855423
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea731f42f7a0d19bd29fe6123bcb9efbdbbf2da6.
+> diff --git a/nixos/modules/services/networking/croc.nix b/nixos/modules/services/networking/croc.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  options.services.croc = {
+> +    enable = lib.mkEnableOption "croc relay";
+> +    ports = lib.mkOption {
+> +      type = types.listOf types.port;
+> +      default = [9009 9010 9011 9012 9013];
+> +      description = "Ports of the relay.";
+> +    };
+> +    pass = lib.mkOption {
+
+I've requested this feature upstream: https://github.com/schollz/croc/issues/226
