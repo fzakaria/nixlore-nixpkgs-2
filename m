@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-launchers: init at 0.2.0
-Date: Fri, 24 Jul 2020 16:43:49 +0000
-Message-ID: <93189.c663629669@nixpkgs.nixlore.dev>
-In-Reply-To: <93189@nixpkgs.nixlore.dev>
-References: <93189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add buildFontPackage with test
+Date: Fri, 24 Jul 2020 20:00:04 +0000
+Message-ID: <93533.rc460261106@nixpkgs.nixlore.dev>
+In-Reply-To: <93533.patch.073868769e9a@nixpkgs.nixlore.dev>
+References: <93533@nixpkgs.nixlore.dev> <93533.patch.073868769e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93189#issuecomment-663629669
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93533#discussion_r460261106
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/data/fonts/generic/default.nix b/pkgs/data/fonts/generic/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +, ... } @ args:
+> +
+> +stdenv.mkDerivation ( args // {
+> +  pname = "${lib.getName args}";
+> +  version = lib.getVersion args;
+> +
+> +  buildInputs = buildInputs;
+> +  nativeBuildInputs = nativeBuildInputs;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/228
+Why not just remove this? It would already be passed in `args`.
