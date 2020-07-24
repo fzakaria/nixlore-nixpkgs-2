@@ -1,32 +1,41 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tut: 0.0.13 -> 0.0.14
-Date: Fri, 24 Jul 2020 17:51:02 +0000
-Message-ID: <93783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tut: 0.0.13 -> 0.0.14
+Date: Fri, 24 Jul 2020 17:51:03 +0000
+Message-ID: <93783.patch.ec7c9a072be6@nixpkgs.nixlore.dev>
+In-Reply-To: <93783@nixpkgs.nixlore.dev>
+References: <93783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93783/commits/ec7c9a072be606ee31d88be33033b58434128b92
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 new release: https://github.com/RasmusLindroth/tut/releases/tag/0.0.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (Not aplicable)
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93783
-base-commit: 1857422901b4f56f0bc275e011ff5f42d72e4d62
+ pkgs/applications/misc/tut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/tut/default.nix b/pkgs/applications/misc/tut/default.nix
+index dbe5b971edd5..d65e894417e6 100644
+--- a/pkgs/applications/misc/tut/default.nix
++++ b/pkgs/applications/misc/tut/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "tut";
+-  version = "0.0.13";
++  version = "0.0.14";
+ 
+   goPackagePath = "github.com/RasmusLindroth/tut";
+   goDeps = ./deps.nix;
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "RasmusLindroth";
+     repo = pname;
+     rev = version;
+-    sha256 = "085qiv9q2hzv1v6qmbddra23acsmmkbwmjqc3cp81gfgl893z7sm";
++    sha256 = "1l7lc6cjx97v9zhc0b6lfzqjmyv1i3qj83drkck36if3mc60vvwi";
+   };
+ 
+   meta = with stdenv.lib; {
