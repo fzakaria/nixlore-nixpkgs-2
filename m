@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: fix on darwin
-Date: Fri, 24 Jul 2020 15:06:57 +0000
-Message-ID: <93769.c663585206@nixpkgs.nixlore.dev>
-In-Reply-To: <93769@nixpkgs.nixlore.dev>
-References: <93769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.haskell-language-server: 0.2.0.0 -> 0.2.2.0
+Date: Fri, 24 Jul 2020 15:09:11 +0000
+Message-ID: <93768.c663586284@nixpkgs.nixlore.dev>
+In-Reply-To: <93768@nixpkgs.nixlore.dev>
+References: <93768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93769#issuecomment-663585206
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93768#issuecomment-663586284
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you instead replace go-piv with https://github.com/go-piv/piv-go/commit/80327675dc86ebe3c494f9cd6fe5dee3eec5bf4c (latest iteration of the PR? That should remove all sort of darwin-conditional code.
+@GuillaumeDesforges Nice! Thanks!
