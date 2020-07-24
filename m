@@ -1,27 +1,18 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writers.makeScriptWriter: fix on Darwin\MacOS
-Date: Fri, 24 Jul 2020 11:29:20 +0000
-Message-ID: <93757.rc459997306@nixpkgs.nixlore.dev>
-In-Reply-To: <93757.rc459974049@nixpkgs.nixlore.dev>
-References: <93757@nixpkgs.nixlore.dev> <93757.rc459974049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2020.714.0 -> 2020.725.0
+Date: Fri, 24 Jul 2020 11:38:48 +0000
+Message-ID: <93726.c663497810@nixpkgs.nixlore.dev>
+In-Reply-To: <93726@nixpkgs.nixlore.dev>
+References: <93726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93757#discussion_r459997306
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93726#issuecomment-663497810
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -22,7 +22,21 @@ rec {
-> [...]
->      }) ''
-> -      echo "#! $interpreter" > $out
-> +      # On darwin a script cannot be used as an interpreter in a shebang but
-> +      # there doesn't seem to be a limit to the size of shebang and multiple
-> +      # arguments to the interpreter are allowed.
-> +      if [[ -n "${toString pkgs.stdenvNoCC.isDarwin}" ]] && isScript $interpreter
-> +      then
-> +        wrapperInterpreter=$(head -1 "$interpreter" | tail -c+3)
+@dasj19
+> I would have an issue with the executable name which is osu\! ... we should change it to osu or osu-lazer
 
-addressed in 6fe292d721703094893801578c08d4f0bb33c235
+It is just the default binary name. I'm not sure if we need to rename it, since there are also many packages having binary names differ from package name.
