@@ -1,27 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/croc: init
-Date: Fri, 24 Jul 2020 05:15:19 +0000
-Message-ID: <93629.rc459855423@nixpkgs.nixlore.dev>
-In-Reply-To: <93629.rc459048662@nixpkgs.nixlore.dev>
-References: <93629@nixpkgs.nixlore.dev> <93629.rc459048662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Fri, 24 Jul 2020 05:16:15 +0000
+Message-ID: <93659.rc459855585@nixpkgs.nixlore.dev>
+In-Reply-To: <93659.rc459069086@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev> <93659.rc459069086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#discussion_r459855423
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r459855585
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/croc.nix b/nixos/modules/services/networking/croc.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/nixos/modules/security/pass.nix b/nixos/modules/security/pass.nix
+> @@ -0,0 +1,200 @@
 > [...]
-> +  options.services.croc = {
-> +    enable = lib.mkEnableOption "croc relay";
-> +    ports = lib.mkOption {
-> +      type = types.listOf types.port;
-> +      default = [9009 9010 9011 9012 9013];
-> +      description = "Ports of the relay.";
-> +    };
-> +    pass = lib.mkOption {
+> +          decrypt() {
+> +            {
+> +            ${pkgs.gnupg}/bin/gpg --batch --pinentry-mode loopback \
+> +             --passphrase-file '${secret.passphraseFile}' \
+> +             --decrypt '${secret.gpg}' \
+> +            ${lib.optionalString (secret.pipe != null) (" | "+secret.pipe)}
+> +            } |
+> +            install -D -m '${secret.mode}' -o '${secret.user}' -g '${secret.group}' /dev/stdin \
 
-I've requested this feature upstream: https://github.com/schollz/croc/issues/226
+I mean `/run/keys` not `/run/` because tmpfs can be swapped to disk. But we also discussed this here: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r459849419
