@@ -1,17 +1,19 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: init
-Date: Wed, 22 Jul 2020 19:19:37 +0000
-Message-ID: <92507.r453613955@nixpkgs.nixlore.dev>
-In-Reply-To: <92507@nixpkgs.nixlore.dev>
-References: <92507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Update Haskell package set to LTS 16.6 (plus other fixes)
+Date: Fri, 24 Jul 2020 11:42:35 +0000
+Message-ID: <92461.c663498979@nixpkgs.nixlore.dev>
+In-Reply-To: <92461@nixpkgs.nixlore.dev>
+References: <92461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92507#pullrequestreview-453613955
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92461#issuecomment-663498979
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@peti that was bad luck with the timing. I was working on a fix for neuron right then. Now I needed to rebase it on you marking it broken.^^
 
-Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
+EDIT: Now I need to compile pandoc again to test it. /o\
+
+EDIT2: It‘s fixed by now.
