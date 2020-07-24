@@ -1,41 +1,116 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "claudiiii" <claudi+github@grimm.link>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] riot-desktop: switch back to electron_8 for now
-Date: Fri, 24 Jul 2020 15:26:16 +0000
-Message-ID: <93773.patch.c7a15c19c7d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/matrix-synapse: update documentation
+Date: Fri, 24 Jul 2020 15:26:17 +0000
+Message-ID: <93773.patch.e75fdf0ac6a7@nixpkgs.nixlore.dev>
 In-Reply-To: <93773@nixpkgs.nixlore.dev>
 References: <93773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773/commits/c7a15c19c7d7499c1ecbf98284e9bd08e7506f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773/commits/e75fdf0ac6a7e14f34ffc646f780d4fc9d10f81b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It used to work with this version and `electron_9` isn't available on
-20.03.
+(cherry picked from commit 2d468be964c766d5fa3e4613f5c540c83e49cb81)
 ---
- .../networking/instant-messengers/element/element-desktop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/misc/matrix-synapse.xml  | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index db2acfca8c0c..1dfe2e32c71c 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub
- , makeWrapper, makeDesktopItem, mkYarnPackage
--, electron_9, element-web
-+, electron_8, element-web
- }:
- # Notes for maintainers:
- # * versions of `element-web` and `element-desktop` should be kept in sync.
-@@ -15,7 +15,7 @@ let
-     rev = "v${version}";
-     sha256 = "0sl45mxgp0sngxnba8ilsghzgv6cv36ggah1k2204ggzby13blg6";
-   };
--  electron = electron_9;
-+  electron = electron_8;
+diff --git a/nixos/modules/services/misc/matrix-synapse.xml b/nixos/modules/services/misc/matrix-synapse.xml
+index 2f2ac27eeb9d..fbfa838b168b 100644
+--- a/nixos/modules/services/misc/matrix-synapse.xml
++++ b/nixos/modules/services/misc/matrix-synapse.xml
+@@ -14,9 +14,9 @@
+  <para>
+   This chapter will show you how to set up your own, self-hosted Matrix
+   homeserver using the Synapse reference homeserver, and how to serve your own
+-  copy of the Riot web client. See the
++  copy of the Element web client. See the
+   <link xlink:href="https://matrix.org/docs/projects/try-matrix-now.html">Try
+-  Matrix Now!</link> overview page for links to Riot Apps for Android and iOS,
++  Matrix Now!</link> overview page for links to Element Apps for Android and iOS,
+   desktop clients, as well as bridges to other networks and other projects
+   around Matrix.
+  </para>
+@@ -84,7 +84,7 @@ in {
+               "m.homeserver" =  { "base_url" = "https://${fqdn}"; };
+               "m.identity_server" =  { "base_url" = "https://vector.im"; };
+             };
+-          # ACAO required to allow riot-web on any URL to request this json file
++          # ACAO required to allow element-web on any URL to request this json file
+           in ''
+             add_header Content-Type application/json;
+             add_header Access-Control-Allow-Origin *;
+@@ -98,7 +98,7 @@ in {
+         <link linkend="opt-services.nginx.virtualHosts._name_.forceSSL">forceSSL</link> = true;
  
- in mkYarnPackage rec {
-   name = "element-desktop-${version}";
+         # Or do a redirect instead of the 404, or whatever is appropriate for you.
+-        # But do not put a Matrix Web client here! See the Riot Web section below.
++        # But do not put a Matrix Web client here! See the Element web section below.
+         <link linkend="opt-services.nginx.virtualHosts._name_.locations._name_.extraConfig">locations."/".extraConfig</link> = ''
+           return 404;
+         '';
+@@ -171,17 +171,19 @@ Success!
+    option until a better solution for NixOS is in place.
+   </para>
+  </section>
+- <section xml:id="module-services-matrix-riot-web">
+-  <title>Riot Web Client</title>
++ <section xml:id="module-services-matrix-element-web">
++  <title>Element (formerly known as Riot) Web Client</title>
+ 
+   <para>
+-   <link xlink:href="https://github.com/vector-im/riot-web/">Riot Web</link> is
++   <link xlink:href="https://github.com/vector-im/riot-web/">Element Web</link> is
+    the reference web client for Matrix and developed by the core team at
+-   matrix.org. The following snippet can be optionally added to the code before
++   matrix.org. Element was formerly known as Riot.im, see the
++   <link xlink:href="https://element.io/blog/welcome-to-element/">Element introductory blog post</link>
++   for more information. The following snippet can be optionally added to the code before
+    to complete the synapse installation with a web client served at
+-   <code>https://riot.myhostname.example.org</code> and
+-   <code>https://riot.example.org</code>. Alternatively, you can use the hosted
+-   copy at <link xlink:href="https://riot.im/app">https://riot.im/app</link>,
++   <code>https://element.myhostname.example.org</code> and
++   <code>https://element.example.org</code>. Alternatively, you can use the hosted
++   copy at <link xlink:href="https://app.element.io/">https://app.element.io/</link>,
+    or use other web clients or native client applications. Due to the
+    <literal>/.well-known</literal> urls set up done above, many clients should
+    fill in the required connection details automatically when you enter your
+@@ -191,14 +193,14 @@ Success!
+    featureset.
+ <programlisting>
+ {
+-  services.nginx.virtualHosts."riot.${fqdn}" = {
++  services.nginx.virtualHosts."element.${fqdn}" = {
+     <link linkend="opt-services.nginx.virtualHosts._name_.enableACME">enableACME</link> = true;
+     <link linkend="opt-services.nginx.virtualHosts._name_.forceSSL">forceSSL</link> = true;
+     <link linkend="opt-services.nginx.virtualHosts._name_.serverAliases">serverAliases</link> = [
+-      "riot.${config.networking.domain}"
++      "element.${config.networking.domain}"
+     ];
+ 
+-    <link linkend="opt-services.nginx.virtualHosts._name_.root">root</link> = pkgs.riot-web.override {
++    <link linkend="opt-services.nginx.virtualHosts._name_.root">root</link> = pkgs.element-web.override {
+       conf = {
+         default_server_config."m.homeserver" = {
+           "base_url" = "${config.networking.domain}";
+@@ -212,13 +214,13 @@ Success!
+   </para>
+ 
+   <para>
+-   Note that the Riot developers do not recommend running Riot and your Matrix
++   Note that the Element developers do not recommend running Element and your Matrix
+    homeserver on the same fully-qualified domain name for security reasons. In
+    the example, this means that you should not reuse the
+-   <literal>myhostname.example.org</literal> virtualHost to also serve Riot,
++   <literal>myhostname.example.org</literal> virtualHost to also serve Element,
+    but instead serve it on a different subdomain, like
+-   <literal>riot.example.org</literal> in the example. See the
+-   <link xlink:href="https://github.com/vector-im/riot-web#important-security-note">Riot
++   <literal>element.example.org</literal> in the example. See the
++   <link xlink:href="https://github.com/vector-im/riot-web#important-security-note">Element
+    Important Security Notes</link> for more information on this subject.
+   </para>
+  </section>
