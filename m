@@ -1,32 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
-Date: Fri, 24 Jul 2020 05:23:55 +0000
-Message-ID: <93659.rc459857141@nixpkgs.nixlore.dev>
-In-Reply-To: <93659.patch.b20d50047f44@nixpkgs.nixlore.dev>
-References: <93659@nixpkgs.nixlore.dev> <93659.patch.b20d50047f44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: init
+Date: Fri, 24 Jul 2020 05:25:29 +0000
+Message-ID: <93629.rc459857450@nixpkgs.nixlore.dev>
+In-Reply-To: <93629.rc459053088@nixpkgs.nixlore.dev>
+References: <93629@nixpkgs.nixlore.dev> <93629.rc459053088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r459857141
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#discussion_r459857450
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/gnupg.nix b/nixos/modules/security/gnupg.nix
-> @@ -0,0 +1,253 @@
+> diff --git a/nixos/modules/services/networking/croc.nix b/nixos/modules/services/networking/croc.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +    lib.concatMapStrings (s: if lib.isList s then "-" else s)
-> +    (split "[^a-zA-Z0-9_.\\-]+" name);
-> +in
-> +{
-> +options.security.gnupg = {
-> +  store = lib.mkOption {
-> +    type = types.path;
-> +    default = lib.maybeEnv "PASSWORD_STORE_DIR" ".password-store";
+> +        DynamicUser = true;
+> +        LockPersonality = true;
+> +        MemoryDenyWriteExecute = true;
+> +        NoNewPrivileges = true;
+> +        PrivateDevices = true;
+> +        PrivateMounts = true;
+> +        PrivateNetwork = false;
+> +        PrivateTmp = true;
 
-I would not rely on environment variables here. At least not at evaluation time. With flakes
-we are trying very hard to get away from impure evaluation as it makes evaluation between different systems harder:
-
-```suggestion
-    default =  "/root/.password-store";
-```
+Indeed, this is not the smallest config possible to get an equivalent security, but this list of options matches the report of `systemd-analyze security $service` and I'm using it systematically because:
+1. well.. securing services is already too much time consuming for me (eg. `SystemCallFilter=`) so I pass on polishing the options :P
+2. and also to avoid any surprise (eg. if one day `DynamicUser=` is removed but the security is not restricted accordingly).
