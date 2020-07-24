@@ -1,55 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] element-web: warn about obsolete feature-flags
-Date: Fri, 24 Jul 2020 15:26:18 +0000
-Message-ID: <93773.patch.477c36e0c312@nixpkgs.nixlore.dev>
-In-Reply-To: <93773@nixpkgs.nixlore.dev>
-References: <93773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-{web,desktop}: throw an error to use element-web
+Date: Fri, 24 Jul 2020 15:29:47 +0000
+Message-ID: <93774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773/commits/477c36e0c3123f3c43915ca2b36fd4fd952c4ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93774
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../element/element-web.nix                   | 26 ++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 22631d59acc2..4e2bd1e769fd 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -8,7 +8,31 @@ let
-     disable_guests = true; # disable automatic guest account registration at matrix.org
-     piwik = false; # disable analytics
-   };
--  configOverrides = writeText "element-config-overrides.json" (builtins.toJSON (noPhoningHome // conf));
-+
-+  opts = with lib;
-+    let
-+      removed = { "features" = [ "feature_irc_ui" "feature_state_counters" "feature_font_scaling" ]; };
-+    in mapAttrs
-+      (name: value: let
-+        attrs = attrNames value;
-+        handler = if all (o: !(elem o attrs)) (removed.${name} or [])
-+          then id
-+          else warn ''
-+            Please note that the following feature-flags were removed in `element-web` 1.7 (formerly known
-+            as `riot-web`) and are now available by default:
-+
-+            - ${concatStringsSep "- " (flatten (mapAttrsToList (
-+              k: v: map (n: "${k}.${n}\n") v
-+            ) removed))}
-+
-+            For further upgrade-instructions please read the changelog:
-+
-+              https://github.com/vector-im/riot-web/blob/develop/CHANGELOG.md#changes-in-171-2020-07-16
-+          '';
-+      in handler value)
-+      (noPhoningHome // conf);
-+
-+  configOverrides = writeText "element-config-overrides.json" (builtins.toJSON opts);
- 
- in stdenv.mkDerivation rec {
-   pname = "element-web";
+For full migration, a compat-layer will be added to 20.03: #93773
+
+__Note__: please wait with this until #93773 is merged!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93774
+base-commit: 8599adeadd78b5f8449adad50c446e6bf5ceee2a
