@@ -1,16 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Fri, 24 Jul 2020 07:28:13 +0000
-Message-ID: <92106.c663385451@nixpkgs.nixlore.dev>
-In-Reply-To: <92106@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sile: 0.10.4 -> 0.10.9
+Date: Fri, 24 Jul 2020 09:55:07 +0000
+Message-ID: <92152.c663461973@nixpkgs.nixlore.dev>
+In-Reply-To: <92152@nixpkgs.nixlore.dev>
+References: <92152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#issuecomment-663385451
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92152#issuecomment-663461973
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having that said it would be good if you also made a quick pr upstream: https://github.com/transmission/transmission/blob/master/daemon/transmission-daemon.service#L8
-And have the maintainers have a look on it. We don't need to wait for them to merge it but if they do we can in future just pull their unit file in the hope it will be updated by them. We did something similar with netdata: https://github.com/netdata/netdata/pull/9234 and rspamd: https://github.com/rspamd/rspamd/pull/3442
+I've bumped this to v0.10.9 ([release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.10.9)). Nothing upstream really changes the build since v0.10.8. The major change is that Lua 5.4 is now supported. When the Nix supplied Lua and assorted LuaRocks are updated to 5.4 versions, building SILE against them shouldn't be any trouble.
+
+@doronbehar I think the automake version issues are fixed. It turns out we were bumping a timestamp that made the automake generated scripts that are in the dist package believe they needed to rebuild themselves. That shouldn't be happening hence it shouldn't even be checking versions (and automake isn't needed to build).
