@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emacs: Add infrastructure for native-comp
-Date: Fri, 24 Jul 2020 11:15:23 +0000
-Message-ID: <93716.merged.1595589323@nixpkgs.nixlore.dev>
-In-Reply-To: <93716@nixpkgs.nixlore.dev>
-References: <93716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] writers.makeScriptWriter: fix on Darwin\MacOS
+Date: Fri, 24 Jul 2020 11:29:20 +0000
+Message-ID: <93757.rc459997306@nixpkgs.nixlore.dev>
+In-Reply-To: <93757.rc459974049@nixpkgs.nixlore.dev>
+References: <93757@nixpkgs.nixlore.dev> <93757.rc459974049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93716
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93757#discussion_r459997306
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea63a046609a92772bdec96eb25715093672ee8b.
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -22,7 +22,21 @@ rec {
+> [...]
+>      }) ''
+> -      echo "#! $interpreter" > $out
+> +      # On darwin a script cannot be used as an interpreter in a shebang but
+> +      # there doesn't seem to be a limit to the size of shebang and multiple
+> +      # arguments to the interpreter are allowed.
+> +      if [[ -n "${toString pkgs.stdenvNoCC.isDarwin}" ]] && isScript $interpreter
+> +      then
+> +        wrapperInterpreter=$(head -1 "$interpreter" | tail -c+3)
+
+addressed in 6fe292d721703094893801578c08d4f0bb33c235
