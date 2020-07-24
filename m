@@ -1,37 +1,56 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "claudiiii" <claudi+github@grimm.link>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.03] element-{web,desktop}: backport version bump & rename
-Date: Fri, 24 Jul 2020 15:26:13 +0000
-Message-ID: <93773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] element-desktop, element-web: init at 1.7.0
+Date: Fri, 24 Jul 2020 15:26:14 +0000
+Message-ID: <93773.patch.02188cbd7445@nixpkgs.nixlore.dev>
+In-Reply-To: <93773@nixpkgs.nixlore.dev>
+References: <93773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773/commits/02188cbd7445614e0456b00b906e7fc0d1b87a50
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backports the rename of `riot-{web,desktop}` to `element` (#93134, #93303, #93308) that has happened during the update to `1.7`. Also added some warnings to advertise the use of `pkgs.element*` and to mention removed feature-flags (where the features are now available by default in `element`).
-
-Rationale for backport: for the matrix subsystem on NixOS we've established a backport-by-default policy to remain up-to-date with the `matrix.org` infrastructure several months ago (previosuly we experienced compat-issues with their infrastructure occasionally). Several people (including me) from the Nix-matrix channel are already using `element-web` at `1.7` on NixOS systems (on both unstable and 20.03) without having any issues (while using and while migrating to it), so we currently consider this backport as doable.
-
-cc @NixOS/backports @claudiiii
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a705201e1d771444667c59c8cc2357c4afb88e21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93773
-base-commit: 076c67fdea6d0529a568c7d0e0a72e6bc161ecf5
+ .../element/element-desktop-package.json      |  114 +
+ .../element/element-desktop-yarndeps.nix      | 5837 +++++++++++++++++
+ .../element/element-desktop.nix               |   81 +
+ .../element/element-web.nix                   |   40 +
+ .../element/update-element-desktop.sh         |   17 +
+ .../riot/riot-desktop-package.json            |  113 -
+ .../riot/riot-desktop-yarndeps.nix            | 5685 ----------------
+ .../instant-messengers/riot/riot-desktop.nix  |   84 -
+ .../instant-messengers/riot/riot-web.nix      |   40 -
+ .../riot/update-riot-desktop.sh               |   17 -
+ pkgs/top-level/aliases.nix                    |    2 +
+ pkgs/top-level/all-packages.nix               |   12 +-
+ 12 files changed, 6097 insertions(+), 5945 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-web.nix
+ create mode 100755 pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
+ delete mode 100644 pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
+ delete mode 100644 pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+ delete mode 100755 pkgs/applications/networking/instant-messengers/riot/update-riot-desktop.sh
+
+[nixlore: this patch is 452851 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh b/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+diff --git a/pkgs/applications/networking/instant-messengers/riot/update-riot-desktop.sh b/pkgs/applications/networking/instant-messengers/riot/update-riot-desktop.sh
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/02188cbd7445614e0456b00b906e7fc0d1b87a50.patch
