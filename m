@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwndbg: 2019.12.09 -> 2020.07.23
-Date: Fri, 24 Jul 2020 08:00:52 +0000
-Message-ID: <93750.patch.069700e482ea@nixpkgs.nixlore.dev>
-In-Reply-To: <93750@nixpkgs.nixlore.dev>
-References: <93750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smallstep: 0.13.3 -> 0.14.6
+Date: Fri, 24 Jul 2020 08:09:53 +0000
+Message-ID: <93711.rc459910440@nixpkgs.nixlore.dev>
+In-Reply-To: <93711.rc459905741@nixpkgs.nixlore.dev>
+References: <93711@nixpkgs.nixlore.dev> <93711.rc459905741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93750/commits/069700e482ea6403b83ed462542c15fc3ab2bdc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93711#discussion_r459910440
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/pwndbg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
+> @@ -1,19 +1,30 @@
+> [...]
+> +  buildInputs =
+> +    lib.optional stdenv.isLinux (lib.getDev pcsclite)
+> +    ++ lib.optional stdenv.isDarwin (darwin.apple_sdk.frameworks.PCSC);
+> +
+> +  # pull in go-piv/piv-go#75
+> +  # once go-piv/piv-go#75 is merged and released, we should
+> +  # use the released version (and push upstream to do the same)
+> +  patches = [ ../yubikey-agent/use-piv-go-75.patch ];
 
-diff --git a/pkgs/development/tools/misc/pwndbg/default.nix b/pkgs/development/tools/misc/pwndbg/default.nix
-index 0c1a3dfc9326..f9d792d185f8 100644
---- a/pkgs/development/tools/misc/pwndbg/default.nix
-+++ b/pkgs/development/tools/misc/pwndbg/default.nix
-@@ -21,14 +21,14 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "pwndbg";
--  version = "2019.12.09";
-+  version = "2020.07.23";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "pwndbg";
-     repo = "pwndbg";
-     rev = version;
--    sha256 = "0kn28mjdq91zf7d6vqzbm74f0ligp829m9jzjxfn4zlx6wrmkd0s";
-+    sha256 = "0w1dmjy8ii12367wza8c35a9q9x204fppf6x328q75bhb3gd845c";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`piv-go` _is_ needed. Package doesn't build without it.
