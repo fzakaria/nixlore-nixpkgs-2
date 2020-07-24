@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geogebra: 5-0-574-0 -> 5-0-593-0
-Date: Fri, 24 Jul 2020 09:34:33 +0000
-Message-ID: <93742.r454753236@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2020 09:34:39 +0000
+Message-ID: <93742.merged.1595583279@nixpkgs.nixlore.dev>
 In-Reply-To: <93742@nixpkgs.nixlore.dev>
 References: <93742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93742#pullrequestreview-454753236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93742
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as a83e2e3662592169f146a89a09552c3b92bb1ab7.
