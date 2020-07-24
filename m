@@ -1,23 +1,25 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtile: 0.13.0 -> 0.16.0
+Subject: Re: [PATCH 0/4] Strongswan
 Date: Fri, 24 Jul 2020 16:50:27 +0000
-Message-ID: <93705.rc460171506@nixpkgs.nixlore.dev>
-In-Reply-To: <93705.rc459687849@nixpkgs.nixlore.dev>
-References: <93705@nixpkgs.nixlore.dev> <93705.rc459687849@nixpkgs.nixlore.dev>
+Message-ID: <93713.rc460171498@nixpkgs.nixlore.dev>
+In-Reply-To: <93713.patch.3c0f84199224@nixpkgs.nixlore.dev>
+References: <93713@nixpkgs.nixlore.dev> <93713.patch.3c0f84199224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93705#discussion_r460171506
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93713#discussion_r460171498
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
-> @@ -41,7 +43,7 @@ python37Packages.buildPythonApplication rec {
->        --run 'export QTILE_SAVED_PATH=$PATH'
->    '';
->  
-> -  doCheck = false; # Requires X server.
-> +  doCheck = false; # Requires X server #TODO Would this not work with the usual nixos test infrastructure or xvfb?
+> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+> @@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+>      # glibc-2.26 reorganized internal includes
+>      sed '1i#include <stdint.h>' -i src/libstrongswan/utils/utils/memory.h
+> 
+> -    substituteInPlace src/libcharon/plugins/resolve/resolve_handler.c --replace "/sbin/resolvconf" "${openresolv}/sbin/resolvconf"
+> +    substituteInPlace src/libcharon/plugins/resolve/resolve_handler.c --replace "/sbin/resolvconf" "/run/current-system/sw/bin/resolvconf"
 
-Yes, but I think the TODO should be left in so if someone else runs across it they can decide to do something about it. Marking resolved as I pushed a new commit making some changes.
+Having a NixOS specific path is probably a bad idea here.  It needs to be a path to a file, because strongswan will `stat` it before execing it, so just `resolvconf` doesn't work.
+
+It might be better to make it a shell script that execs `resolvconf` from PATH?
