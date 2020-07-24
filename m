@@ -1,78 +1,58 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] matrix-corporal: init at 1.9.0
-Date: Fri, 24 Jul 2020 16:25:48 +0000
-Message-ID: <93777.patch.d673858bb32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] nixos/matrix-corporal: Create module
+Date: Fri, 24 Jul 2020 16:25:49 +0000
+Message-ID: <93777.patch.2e3af12f87dc@nixpkgs.nixlore.dev>
 In-Reply-To: <93777@nixpkgs.nixlore.dev>
 References: <93777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777/commits/d673858bb32ef0e24eb1d1e235d143d00f9faf8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777/commits/2e3af12f87dcc634733ebed5ca85f66a2d925aa5
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix          |  6 ++++++
- maintainers/team-list.nix                |  1 +
- pkgs/servers/matrix-corporal/default.nix | 22 ++++++++++++++++++++++
- 3 files changed, 29 insertions(+)
- create mode 100644 pkgs/servers/matrix-corporal/default.nix
+ .../modules/services/misc/matrix-corporal.nix | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 nixos/modules/services/misc/matrix-corporal.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0acf720c4ebc..791f674c8bd7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1855,6 +1855,12 @@
-     githubId = 245394;
-     name = "Hannu Hartikainen";
-   };
-+  dandellion = {
-+    email = "daniel@dodsorf.as";
-+    github = "dali99";
-+    githubId = 990767;
-+    name = "Daniel Olsen";
-+  };
-   danderson = {
-     email = "dave@natulte.net";
-     github = "danderson";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index d07f602f0da1..b6a28680b76b 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -77,6 +77,7 @@ with lib.maintainers; {
-       mguentner
-       ekleog
-       ralith
-+      dandellion
-     ];
-     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
-   };
-diff --git a/pkgs/servers/matrix-corporal/default.nix b/pkgs/servers/matrix-corporal/default.nix
+diff --git a/nixos/modules/services/misc/matrix-corporal.nix b/nixos/modules/services/misc/matrix-corporal.nix
 new file mode 100644
-index 000000000000..a58494c4d20c
+index 000000000000..1d42a111ca26
 --- /dev/null
-+++ b/pkgs/servers/matrix-corporal/default.nix
-@@ -0,0 +1,22 @@
-+{lib, fetchFromGitHub, buildGoModule }:
++++ b/nixos/modules/services/misc/matrix-corporal.nix
+@@ -0,0 +1,33 @@
++{ lib, pkgs, config, ... }:
++let
++  cfg = config.services.matrix-corporal;
++in
++{
++  options.services.matrix-corporal = {
++    enable = lib.mkEnableOption "Enable matrix-corporal";
 +
-+buildGoModule {
-+  pname = "matrix-corporal";
-+  version = "1.9.0";
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.matrix-corporal;
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "devture";
-+    repo = "matrix-corporal";
-+    rev = "1.9.0";
-+    sha256 = "0zwfvlhp9j3skz6ryi01d7ps3wm8kb3njcbjf0bl1gv2h0cjhlji";
++    settings = lib.mkOption {
++      default = {};
++      description = ''
++        Configuration for matrix-corporal, see <link xlink:href="https://github.com/devture/matrix-corporal/blob/master/docs/configuration.md"/>
++        for supported values.
++      '';
++    };
 +  };
 +
-+  vendorSha256 = "1fghbl0b418ld5szjafbiz3vp773skc0l6kaif5c2vsh2ivgr6hl";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/devture/matrix-corporal";
-+    description = "Reconciliator and gateway for a managed Matrix server";
-+    maintainers = [ teams.matrix.members ];
-+    license = licenses.agpl3;
++  config = lib.mkIf cfg.enable {
++    systemd.services.matrix-corporal = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "simple";
++        DynamicUser="yes";
++        ExecStart = "${cfg.package}/bin/matrix-corporal -c ${pkgs.writeTextFile {name = "matrix-corporal-config.json"; text = lib.generators.toJSON {} cfg.settings;}}";
++      };
++    };
 +  };
 +}
