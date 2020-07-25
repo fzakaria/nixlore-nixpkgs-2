@@ -1,35 +1,23 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neovim: customRC causes regular config files not to be imported
-Date: Sat, 25 Jul 2020 15:10:10 +0000
-Message-ID: <93825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtile: 0.13.0 -> 0.16.0
+Date: Sat, 25 Jul 2020 15:20:12 +0000
+Message-ID: <93705.rc460414726@nixpkgs.nixlore.dev>
+In-Reply-To: <93705.rc459687849@nixpkgs.nixlore.dev>
+References: <93705@nixpkgs.nixlore.dev> <93705.rc459687849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93825
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93705#discussion_r460414726
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find it rather surprising, that when I do:
-```nix
-{
-  # ...
-  environment.systemPackages = with pkgs; [
-    (neovim.override {
-       configure = {  customRC = "...<some vim commands>..."; };
-    })
-  ];
-}
-```
-and have a global neovim config in `/etc/...` and/or a user one in `~/.config/nvim/init.vim`, both are no longer loaded because of this line: https://github.com/NixOS/nixpkgs/blob/d800d1e884ebdc1f81f1f797d797c489ce61538f/pkgs/applications/editors/neovim/wrapper.nix#L128
+> diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
+> @@ -41,7 +43,7 @@ python37Packages.buildPythonApplication rec {
+>        --run 'export QTILE_SAVED_PATH=$PATH'
+>    '';
+>  
+> -  doCheck = false; # Requires X server.
+> +  doCheck = false; # Requires X server #TODO Would this not work with the usual nixos test infrastructure or xvfb?
 
-Can we either change that or at least have some form of warning or hint?
-
-Note that the current situation means, there is no way for a normal user to have a custom neovim configuration, short of using the `-u <path to config>` option every time they start neovim.
-
-I know, I can put something like `source $HOME/.config/nvim/init.vim` in the `customRC` string, but it took me quite some time to figure out what was going on.
-
-@manveru @rvolosatovs @ma27
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/93825
+ok, should I merge this and you will open a new PR for the tests?
