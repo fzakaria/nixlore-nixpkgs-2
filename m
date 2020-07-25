@@ -1,41 +1,38 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "MetaDark" <kira.bruneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsflash: fix loading external https content
-Date: Sat, 25 Jul 2020 21:40:36 +0000
-Message-ID: <93852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsflash: fix loading external https content
+Date: Sat, 25 Jul 2020 21:40:37 +0000
+Message-ID: <93852.patch.4b288de0bb9d@nixpkgs.nixlore.dev>
+In-Reply-To: <93852@nixpkgs.nixlore.dev>
+References: <93852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93852/commits/4b288de0bb9d2b72dc5a5ae5deb5a46702dcc0d5
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Images hosted through https weren't loading properly
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-**Before:**
 ---
+ pkgs/applications/networking/feedreaders/newsflash/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-https://user-images.githubusercontent.com/382041/88466736-71a44600-ce9d-11ea-9b9b-fcd605abcbb6.png
-
-**After:**
----
-https://user-images.githubusercontent.com/382041/88466737-75d06380-ce9d-11ea-897d-ca82117a2f16.png
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/93852
-base-commit: 8935ddf8ca088234e9690e57ee589493982876db
+diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+index 3023ca28bfe3..a7be8722d49b 100644
+--- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+@@ -7,6 +7,7 @@
+ , ninja
+ , pkg-config
+ , wrapGAppsHook
++, glib-networking
+ , gsettings-desktop-schemas
+ , gtk3
+ , libhandy
+@@ -54,6 +55,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     gdk-pixbuf
+     glib
++    glib-networking # TLS support for loading external content in webkitgtk WebView (eg. images)
+     gsettings-desktop-schemas # used to get system default font in src/article_view/mod.rs
+     gtk3
+     libhandy
