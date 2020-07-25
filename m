@@ -1,31 +1,31 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] export package globally
-Date: Sat, 25 Jul 2020 19:14:57 +0000
-Message-ID: <93842.patch.c96c097861cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fix typo
+Date: Sat, 25 Jul 2020 19:14:58 +0000
+Message-ID: <93842.patch.5bcdd7d71f23@nixpkgs.nixlore.dev>
 In-Reply-To: <93842@nixpkgs.nixlore.dev>
 References: <93842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93842/commits/c96c097861cc0979d26cc753e1a50f4445ffcc31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93842/commits/5bcdd7d71f237096a05320d7e60e88a4fd33a4cd
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/applications/kde/killbots.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79a8951e8ab8..fb778900429c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20946,7 +20946,7 @@ in
-   inherit (kdeApplications)
-     akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
-     kaddressbook kapptemplate kate kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
--    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
-+    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig killbots kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
-     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular picmi spectacle;
- 
-   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+diff --git a/pkgs/applications/kde/killbots.nix b/pkgs/applications/kde/killbots.nix
+index c88558aa8ff6..02bd9fa910ad 100644
+--- a/pkgs/applications/kde/killbots.nix
++++ b/pkgs/applications/kde/killbots.nix
+@@ -6,7 +6,7 @@ mkDerivation {
+     homepage = "https://kde.org/applications/en/games/org.kde.killbots";
+     description = "A game where you avoid robots";
+     maintainers = with maintainers; [ freezeboy ];
+-    licence = licences.gpl2Plus;
++    license = licences.gpl2Plus;
+     platforms = platforms.linux;
+   };
+   nativeBuildInputs = [
