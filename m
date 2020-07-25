@@ -1,60 +1,31 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kigo: init 20.04.3
-Date: Sat, 25 Jul 2020 19:14:30 +0000
-Message-ID: <93841.patch.4a7238f66f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] export package globally
+Date: Sat, 25 Jul 2020 19:14:31 +0000
+Message-ID: <93841.patch.2f5497286305@nixpkgs.nixlore.dev>
 In-Reply-To: <93841@nixpkgs.nixlore.dev>
 References: <93841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93841/commits/4a7238f66f19aa8c4c544ecac30cffa1270a668d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93841/commits/2f54972863053e67f5150fbd91a5eb7e19d27336
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kigo.nix    | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/kde/kigo.nix
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 4767ff3c84bf..e173b9b5925e 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -120,6 +120,7 @@ let
-       khelpcenter = callPackage ./khelpcenter.nix {};
-       kidentitymanagement = callPackage ./kidentitymanagement.nix {};
-       kig = callPackage ./kig.nix {};
-+      kigo = callPackage ./kigo.nix {};
-       kimap = callPackage ./kimap.nix {};
-       kipi-plugins = callPackage ./kipi-plugins.nix {};
-       kitinerary = callPackage ./kitinerary.nix {};
-diff --git a/pkgs/applications/kde/kigo.nix b/pkgs/applications/kde/kigo.nix
-new file mode 100644
-index 000000000000..d953b8aec9c8
---- /dev/null
-+++ b/pkgs/applications/kde/kigo.nix
-@@ -0,0 +1,22 @@
-+{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, libkdegames, knewstuff }:
-+
-+mkDerivation {
-+  name = "kigo";
-+  meta = with lib; {
-+    homepage = "https://kde.org/applications/en/games/org/kde.kigo";
-+    description = "Kigo est une implémentation libre du jeu de Go";
-+    maintainers = with maintainers; [ freezeboy ];
-+    licence = licences.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+  ];
-+  buildInputs = [
-+    libkdegames
-+    knewstuff
-+    kdoctools
-+    ki18n
-+    kio
-+  ];
-+}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79a8951e8ab8..0ce1208e4612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20946,7 +20946,7 @@ in
+   inherit (kdeApplications)
+     akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
+     kaddressbook kapptemplate kate kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
+-    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
++    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
+     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular picmi spectacle;
+ 
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
