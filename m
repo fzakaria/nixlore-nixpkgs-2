@@ -1,31 +1,27 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fix typo
-Date: Sat, 25 Jul 2020 19:20:10 +0000
-Message-ID: <93843.patch.74e0cd80b0d1@nixpkgs.nixlore.dev>
-In-Reply-To: <93843@nixpkgs.nixlore.dev>
-References: <93843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-music: init at 0.11.0
+Date: Sat, 25 Jul 2020 19:21:54 +0000
+Message-ID: <93817.rc460435794@nixpkgs.nixlore.dev>
+In-Reply-To: <93817.patch.ddcb7637bd5c@nixpkgs.nixlore.dev>
+References: <93817@nixpkgs.nixlore.dev> <93817.patch.ddcb7637bd5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93843/commits/74e0cd80b0d1bfbdad1491e489c322d6cfdc83ae
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93817#discussion_r460435794
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kdiamond.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  ;
+> +
+> +  # hook for gobject-introspection doesn't like strictDeps
+> +  # https://github.com/NixOS/nixpkgs/issues/56943
+> +  strictDeps = false;
+> +
+> +  meta = with lib; {
+> +    description = "Sublime Music is a GTK3 Subsonic/Airsonic/Revel/Gonic/Navidrome/*sonic client for the Linux Desktop.";
 
-diff --git a/pkgs/applications/kde/kdiamond.nix b/pkgs/applications/kde/kdiamond.nix
-index 63f93df39001..26cd731beaf5 100644
---- a/pkgs/applications/kde/kdiamond.nix
-+++ b/pkgs/applications/kde/kdiamond.nix
-@@ -6,7 +6,7 @@ mkDerivation {
-     homepage = "https://kde.org/applications/en/games/org.kde.kdiamond";
-     description = "KDiamond is a single player puzzle game";
-     maintainers = with maintainers; [ freezeboy ];
--    license = licences.gpl2Plus;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
-   nativeBuildInputs = [
+Looks good, just one last nit: https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
