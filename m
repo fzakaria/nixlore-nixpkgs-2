@@ -1,34 +1,35 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Enable Qtile tests
-Date: Sat, 25 Jul 2020 20:42:58 +0000
-Message-ID: <93837.c663904070@nixpkgs.nixlore.dev>
-In-Reply-To: <93837@nixpkgs.nixlore.dev>
-References: <93837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rls: fix build
+Date: Sat, 25 Jul 2020 20:43:42 +0000
+Message-ID: <93849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93837#issuecomment-663904070
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93849
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this time I got:
-```
-builder for '/nix/store/bznzgdcz5ggz109w2pd0kdcn6dl9fsgv-qtile-0.16.0.drv' failed with exit code 1; last 10 log lines:
-  Errors from xkbcomp are not fatal to the X server
-  =============================== warnings summary ===============================
-  test/widgets/test_misc.py::test_thermalsensor_regex_compatibility
-    /build/source/libqtile/utils.py:141: UnixCommandNotFound: No such file or directory: 'sensors'
-      warnings.warn(err.strerror, warning)
-  
-  -- Docs: https://docs.pytest.org/en/latest/warnings.html
-  =========================== short test summary info ============================
-  ERROR test/test_manager.py::test_match[xephyr0-ManagerConfig] - AssertionErro...
-  = 238 passed, 1 skipped, 130 deselected, 1 warning, 1 error in 110.37s (0:01:50) =
-cannot build derivation '/nix/store/k7nhspbbwnv3ypfib3a4c5sjf3zmn0y2-env.drv': 1 dependencies couldn't be built
-[0 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/k7nhspbbwnv3ypfib3a4c5sjf3zmn0y2-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/93837
-1 package failed to build:
-qtile
-```
+fix copied from rustfmt
+
+###### Motivation for this change
+
+Fixes #93834
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93849
+base-commit: f1bc04254b98c0e2b9c1f232a2be9b5a41f71efb
