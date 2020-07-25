@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocsigen=5Fserver:_fix_build;_2.15?= =?utf-8?q?.0_=E2=86=92_2.16.0?=
-Date: Sat, 25 Jul 2020 17:30:31 +0000
-Message-ID: <93612.c663880576@nixpkgs.nixlore.dev>
-In-Reply-To: <93612@nixpkgs.nixlore.dev>
-References: <93612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-task: init at 2.8.1
+Date: Sat, 25 Jul 2020 17:37:16 +0000
+Message-ID: <93619.c663881194@nixpkgs.nixlore.dev>
+In-Reply-To: <93619@nixpkgs.nixlore.dev>
+References: <93619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93612#issuecomment-663880576
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93619#issuecomment-663881194
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current build failure does not seem related to lwt 5: bisection leads to an update of gnumake (0cfe9f3ae25f5c4627664476bececb31e8b0143e).
+that's a good point, I only started using the tool myself a few weeks ago, but I have it installed via `nix-shell` for the projects and use it mostly for development. I could definitely see someone having it installed in their profile side by side task warrior. It would probably be best to rename the binary, I will see if I can't get that sorted
