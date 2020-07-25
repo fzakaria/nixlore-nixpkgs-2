@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: build with standard libevent
-Date: Sat, 25 Jul 2020 22:04:16 +0000
-Message-ID: <93854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: build with standard libevent
+Date: Sat, 25 Jul 2020 22:04:17 +0000
+Message-ID: <93854.patch.f11b9859a598@nixpkgs.nixlore.dev>
+In-Reply-To: <93854@nixpkgs.nixlore.dev>
+References: <93854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93854/commits/f11b9859a598723db4e2c5666bd01ffe92d5ebc4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,25 @@ Content-Transfer-Encoding: 8bit
 Since the last staging-next merge the build for libevent without openssl
 support seems to fail. Since openssl has been updated to >=1.1.0 since a
 while, remove this old override.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93854
-base-commit: 8935ddf8ca088234e9690e57ee589493982876db
+ pkgs/top-level/all-packages.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 703beae29041..bdd87273794b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7189,12 +7189,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
+ 
+-  tor = callPackage ../tools/security/tor {
+-    # remove this, when libevent's openssl is upgraded to 1_1_0 or newer.
+-    libevent = libevent.override {
+-      sslSupport = false;
+-    };
+-  };
++  tor = callPackage ../tools/security/tor { };
+ 
+   tor-arm = callPackage ../tools/security/tor/tor-arm.nix { };
+ 
