@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: add hybrid and dynamic sized images
-Date: Sat, 25 Jul 2020 12:29:28 +0000
-Message-ID: <89331.c663850122@nixpkgs.nixlore.dev>
-In-Reply-To: <89331@nixpkgs.nixlore.dev>
-References: <89331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Sat, 25 Jul 2020 16:54:45 +0000
+Message-ID: <89453.c663876830@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89331#issuecomment-663850122
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-663876830
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after some testing I realized, that this fails sometimes when building efi/hybrid images. will have to debug and fix that.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-go-mod-edit-in-packages/8305/2
