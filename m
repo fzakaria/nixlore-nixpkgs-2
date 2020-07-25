@@ -1,39 +1,30 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] drawio: 13.4.5 -> 13.5.1
-Date: Sat, 25 Jul 2020 06:26:44 +0000
-Message-ID: <93800.patch.128ca565e522@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] drawio: add meta.changelog
+Date: Sat, 25 Jul 2020 06:26:45 +0000
+Message-ID: <93800.patch.2532059d4cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <93800@nixpkgs.nixlore.dev>
 References: <93800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93800/commits/128ca565e522e95179f1a43a55a80db25f0ca739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93800/commits/2532059d4cc6612f9fb5dc7107d441f02d30d9fe
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-https://github.com/jgraph/drawio-desktop/releases/tag/v13.5.1
 ---
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/drawio/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 69764daedebe..4d21e90774a1 100644
+index 4d21e90774a1..22a58e81c97b 100644
 --- a/pkgs/applications/graphics/drawio/default.nix
 +++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "13.4.5";
-+  version = "13.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "1vp5krgj0xzhkiidj658ij6j10d2p97l1nifx0nrqysblcz2km3g";
-+    sha256 = "00ggm867c5005qfm35qf8a94d87ln91irb1ir6012am2k5bn8c8p";
+@@ -88,6 +88,7 @@ stdenv.mkDerivation rec {
+     description = "A desktop application for creating diagrams";
+     homepage = "https://about.draw.io/";
+     license = licenses.asl20;
++    changelog = "https://github.com/jgraph/drawio-desktop/releases/tag/v${version}";
+     maintainers = with maintainers; [ danieldk ];
+     platforms = [ "x86_64-linux" ];
    };
- 
-   nativeBuildInputs = [
