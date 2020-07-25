@@ -1,41 +1,67 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: hidden services can bring-their-own-key
-Date: Sat, 25 Jul 2020 08:38:06 +0000
-Message-ID: <93804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: hidden services can bring-their-own-key
+Date: Sat, 25 Jul 2020 08:38:07 +0000
+Message-ID: <93804.patch.e9f7c40d364b@nixpkgs.nixlore.dev>
+In-Reply-To: <93804@nixpkgs.nixlore.dev>
+References: <93804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93804/commits/e9f7c40d364b01e7fc83c92f4e594ca936c49bb5
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change adds a new script to run before Tor starts. For any hidden services, if they have a predefined `keyPath`, it will be copied and used as the hidden service's `hs_ed25519_secret_key`.
-
-In this way, you can generate Tor hidden service keys, encrypt them with sops-nix, embed them into an image, and have them securely, automatically boot into serving a given hidden site.
-
-This is particularly nice because you can now effectively predictably automate a NAT-hole punch with a "stateless" static image, in conjunction with any unlocker that sops supports (Azure KeyVault, KMS, GPG, etc).
-
-For reviewers: please advise on other options for how I can prevent copying the private key to the torDirectory. I am using `sops-nix`, and I'm not sure what the problem was, but I could not get any sort of symlink to work, no matter how much I ensure the permissions were exactly correct.
-
-But, I really don't like copying the private key to disk, especially when `sops-nix` goes so far out of its way to keep it off disk. I think I may need to try to consult with the Tor folks to see if is particular in this regard.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93804
-base-commit: ecafef0dd8f35aea4289648988122783b14cf5d4
+ nixos/modules/services/security/tor.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index b33e905c67de..864b5c3f5aa8 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -29,6 +29,16 @@ let
+     description = "Tor isolation options";
+   };
+ 
++  tor-boot-script = pkgs.writeShellScript "torboot" (concatStrings (flip mapAttrsToList cfg.hiddenServices (n: v:
++    if v.keyPath == null then "" else ''
++      set -e
++      rm -rf "${torDirectory}/onion/${v.name}"
++      mkdir -p "${torDirectory}/onion/${v.name}"
++      cp "${v.keyPath}" "${torDirectory}/onion/${v.name}/hs_ed25519_secret_key"
++      chown -R ${toString config.ids.uids.tor}:${toString config.ids.gids.tor} "${torDirectory}/onion/${v.name}"
++      chmod 700 "${torDirectory}/onion/${v.name}"
++    ''))
++  );
+ 
+   torRc = ''
+     User tor
+@@ -613,6 +623,15 @@ in
+                '';
+              };
+ 
++             keyPath = mkOption {
++               type = types.nullOr types.str;
++               description = ''
++                 Path to the private key to import for this tor hidden service.
++
++                 This will be copied to the ${torDirectory}/onion/${name}.
++               '';
++             };
++
+              map = mkOption {
+                default = [];
+                description = "Port mapping for this hidden service.";
+@@ -749,7 +768,10 @@ in
+         serviceConfig =
+           { Type         = "simple";
+             # Translated from the upstream contrib/dist/tor.service.in
+-            ExecStartPre = "${pkgs.tor}/bin/tor -f ${torRcFile} --verify-config";
++            ExecStartPre = [
++              tor-boot-script
++              "${pkgs.tor}/bin/tor -f ${torRcFile} --verify-config"
++            ];
+             ExecStart    = "${pkgs.tor}/bin/tor -f ${torRcFile}";
+             ExecReload   = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+             KillSignal   = "SIGINT";
