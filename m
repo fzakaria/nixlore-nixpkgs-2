@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ase: 3.19.1 -> 3.19.2
-Date: Sat, 25 Jul 2020 21:53:38 +0000
-Message-ID: <93853.patch.f2889fa07fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <93853@nixpkgs.nixlore.dev>
-References: <93853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: build with standard libevent
+Date: Sat, 25 Jul 2020 22:04:16 +0000
+Message-ID: <93854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93853/commits/f2889fa07fd16670ea9fe467c76384465947d8b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93854
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since the last staging-next merge the build for libevent without openssl
+support seems to fail. Since openssl has been updated to >=1.1.0 since a
+while, remove this old override.
 
-diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-index 870f0598e5e7..dfac62813967 100644
---- a/pkgs/development/python-modules/ase/default.nix
-+++ b/pkgs/development/python-modules/ase/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "ase";
--  version = "3.19.1";
-+  version = "3.19.2";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "03xzpmpask2q2609kkq0hfgzsfvkyjpbjws7qx00nnfrbbnjk443";
-+    sha256 = "0qkfa7506cadvd9ps3radyhhanjs16jlhwhcixsz142d34ynli49";
-   };
- 
-   propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93854
+base-commit: 8935ddf8ca088234e9690e57ee589493982876db
