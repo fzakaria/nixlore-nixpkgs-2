@@ -1,69 +1,99 @@
 From: "albakham" <dev@geber.ga>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dataclasses-json: init at 0.5.1
-Date: Sat, 25 Jul 2020 12:59:00 +0000
-Message-ID: <93817.patch.3dd951c50e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sublime-music: init at 0.11.0
+Date: Sat, 25 Jul 2020 12:59:01 +0000
+Message-ID: <93817.patch.ddcb7637bd5c@nixpkgs.nixlore.dev>
 In-Reply-To: <93817@nixpkgs.nixlore.dev>
 References: <93817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93817/commits/3dd951c50e7155253faca51e15e979a105f46904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93817/commits/ddcb7637bd5c975bbee8474e2d6596ebf5cda796
 X-GitHub-Login: albakham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dataclasses-json/default.nix              | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/dataclasses-json/default.nix
+ .../audio/sublime-music/default.nix           | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/audio/sublime-music/default.nix
 
-diff --git a/pkgs/development/python-modules/dataclasses-json/default.nix b/pkgs/development/python-modules/dataclasses-json/default.nix
+diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
 new file mode 100644
-index 000000000000..76de351d05c4
+index 000000000000..515a653d6bc9
 --- /dev/null
-+++ b/pkgs/development/python-modules/dataclasses-json/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, stringcase
-+, typing-inspect
-+, marshmallow-enum
++++ b/pkgs/applications/audio/sublime-music/default.nix
+@@ -0,0 +1,60 @@
++{ lib, python3Packages, gobject-introspection, gtk3, pango, wrapGAppsHook
++
++, chromecastSupport ? false
++, serverSupport ? false
++, keyringSupport ? true
++, notifySupport ? true, libnotify
++, networkSupport ? true, networkmanager
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "dataclasses-json";
-+  version = "0.5.1";
++python3Packages.buildPythonApplication rec {
++  pname = "sublime-music";
++  version = "0.11.0";
 +
-+  src = fetchPypi {
++  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "0nkgp4pd7j7ydrciiix4x0w56l5w6qvj2vgxpwj42h4f2wdv2f3f";
++    sha256 = "1rnjc8pjfaq67mq10gy939g77azc80lxf77s9nsaxds4q5j1yrl2";
 +  };
 +
-+  propagatedBuildInputs = [
-+    stringcase
-+    typing-inspect
-+    marshmallow-enum
++  nativeBuildInputs = [
++    gobject-introspection
++    python3Packages.setuptools
++    wrapGAppsHook
 +  ];
 +
++  buildInputs = [
++    gtk3
++    pango
++  ]
++   ++ lib.optional notifySupport libnotify
++   ++ lib.optional networkSupport networkmanager
++  ;
++
++  propagatedBuildInputs = with python3Packages; [
++    dataclasses-json
++    deepdiff
++    fuzzywuzzy
++    mpv
++    peewee
++    pygobject3
++    python-Levenshtein
++    python-dateutil
++    requests
++    semver
++  ]
++   ++ lib.optional chromecastSupport PyChromecast
++   ++ lib.optional keyringSupport keyring
++   ++ lib.optional serverSupport bottle
++  ;
++
++  # hook for gobject-introspection doesn't like strictDeps
++  # https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
++
 +  meta = with lib; {
-+    description = "Simple API for encoding and decoding dataclasses to and from JSON";
-+    homepage = "https://github.com/lidatong/dataclasses-json";
-+    license = licenses.mit;
++    description = "GTK3 Subsonic/Airsonic client";
++    homepage = "https://sublimemusic.app/";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ albakham ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 842e7882f952..7d1768f1d153 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2132,6 +2132,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97114ad14f18..e47cf36dade3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22486,6 +22486,8 @@ in
+     pythonBindings = true;
+   });
  
-   dataclasses = callPackage ../development/python-modules/dataclasses { };
- 
-+  dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
++  sublime-music = callPackage ../applications/audio/sublime-music { };
 +
-   debian = callPackage ../development/python-modules/debian {};
+   subunit = callPackage ../development/libraries/subunit { };
  
-   defusedxml = callPackage ../development/python-modules/defusedxml {};
+   surf = callPackage ../applications/networking/browsers/surf { gtk = gtk2; };
