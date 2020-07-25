@@ -1,15 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: build with standard libevent
-Date: Sat, 25 Jul 2020 22:32:31 +0000
-Message-ID: <93854.c663912689@nixpkgs.nixlore.dev>
-In-Reply-To: <93854@nixpkgs.nixlore.dev>
-References: <93854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kblackbox: init at 20.04.3
+Date: Sat, 25 Jul 2020 22:33:53 +0000
+Message-ID: <93859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93854#issuecomment-663912689
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93859
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context: This was originally added in commit e3d262e0d4abe85e3e165641ab258f447a0dbe78 but is not needed anymore, because the top-level openssl is now at 1.1.x, so Tor and libevent share the same openssl version. I confirmed with `nix-store -q --tree $(nix-build -A tor)` that only one openssl version is included in the closure.
+###### Motivation for this change
+
+new package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93859
+base-commit: 28224516e5cfce2782fc8bbc700ca814d4648cb7
