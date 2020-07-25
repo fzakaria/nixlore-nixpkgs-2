@@ -1,31 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fix typo
-Date: Sat, 25 Jul 2020 19:14:59 +0000
-Message-ID: <93842.patch.ac68c3b066c0@nixpkgs.nixlore.dev>
-In-Reply-To: <93842@nixpkgs.nixlore.dev>
-References: <93842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kdiamond: init 20.04.3
+Date: Sat, 25 Jul 2020 19:20:07 +0000
+Message-ID: <93843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93842/commits/ac68c3b066c085d2f8c50e63f33bd1fac90b0e5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93843
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/killbots.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/killbots.nix b/pkgs/applications/kde/killbots.nix
-index 02bd9fa910ad..ec9b6de82c90 100644
---- a/pkgs/applications/kde/killbots.nix
-+++ b/pkgs/applications/kde/killbots.nix
-@@ -6,7 +6,7 @@ mkDerivation {
-     homepage = "https://kde.org/applications/en/games/org.kde.killbots";
-     description = "A game where you avoid robots";
-     maintainers = with maintainers; [ freezeboy ];
--    license = licences.gpl2Plus;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
-   nativeBuildInputs = [
+new package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93843
+base-commit: 28224516e5cfce2782fc8bbc700ca814d4648cb7
