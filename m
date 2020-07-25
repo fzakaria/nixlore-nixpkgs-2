@@ -1,15 +1,17 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyml: 5.8 -> 5.8.1
-Date: Sat, 25 Jul 2020 10:37:54 +0000
-Message-ID: <93803.c663840072@nixpkgs.nixlore.dev>
-In-Reply-To: <93803@nixpkgs.nixlore.dev>
-References: <93803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chromium: update link in docs
+Date: Sat, 25 Jul 2020 10:46:46 +0000
+Message-ID: <93794.r455277835@nixpkgs.nixlore.dev>
+In-Reply-To: <93794@nixpkgs.nixlore.dev>
+References: <93794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93803#issuecomment-663840072
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93794#pullrequestreview-455277835
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
