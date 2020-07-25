@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sponsorblock-mpv-script: init at 2020-06-21
-Date: Fri, 24 Jul 2020 11:14:53 +0000
-Message-ID: <92266.closed.1595589293@nixpkgs.nixlore.dev>
-In-Reply-To: <92266@nixpkgs.nixlore.dev>
-References: <92266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: support for PKCS#11 modules in wrapper
+Date: Sat, 25 Jul 2020 14:28:57 +0000
+Message-ID: <92251.c663861675@nixpkgs.nixlore.dev>
+In-Reply-To: <92251@nixpkgs.nixlore.dev>
+References: <92251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92266
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92251#issuecomment-663861675
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The NSS update is in master now (and most binaries are available already).  If it (still) works for you, I see no reason to wait with merging it.
