@@ -1,42 +1,43 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
-Date: Sat, 25 Jul 2020 14:55:00 +0000
-Message-ID: <93824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/make-ext4-fs: fix after mkfs.ext4 refactoring
+Date: Sat, 25 Jul 2020 14:55:01 +0000
+Message-ID: <93824.patch.fd2047c642ba@nixpkgs.nixlore.dev>
+In-Reply-To: <93824@nixpkgs.nixlore.dev>
+References: <93824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824/commits/fd2047c642ba44d5c300149f63f68c34da773c04
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 9ac1ab10c963a86457c2c9b1edf31542ff3737cd  / #82718 make-ext4-fs was refactored to use mkfs.ext4 instead of cptofs. This introduced a problem:
+In 9ac1ab10c963a86457c2c9b1edf31542ff3737cd this library function was
+refactored to use mkfs.ext4 instead of cptofs. There are two problems:
 
-- If populateImageCommands would create no files (which is fine), a cp
+If populateImageCommands would create no files (which is fine), a cp
 invocation would fail due to missing source arguments.
 
-Note that `mkfs.ext4` relies on `fakeroot` to generate sane uids/gids and this currently fails when using the `aarch64-linux` binfmt emulation on x86.
-
-I've used the following command for testing:
-```
-% nix-build nixos -I nixos-config=nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix -A config.system.build.sdImage --argstr system aarch64-linux
-```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Another problem is that mkfs.ext4 relies on fakeroot to have sane
+uid/gids in the generated filesystem image. This currently doesn't
+work for cross compiling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93824
-base-commit: ba163623ec4ce2845abcd5bd20d67829cae02860
+ nixos/lib/make-ext4-fs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+index 74a6c134e64c..33dbc8f5ec46 100644
+--- a/nixos/lib/make-ext4-fs.nix
++++ b/nixos/lib/make-ext4-fs.nix
+@@ -46,7 +46,10 @@ pkgs.stdenv.mkDerivation {
+       (
+         GLOBIGNORE=".:.."
+         shopt -u dotglob
+-        cp -a --reflink=auto ./files/* -t ./rootImage/
++
++        for f in ./files/*; do
++            cp -a --reflink=auto -t ./rootImage/ "$f"
++        done
+       )
+ 
+       # Also include a manifest of the closures in a format suitable for nix-store --load-db
