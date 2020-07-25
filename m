@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: 1.18.1 -> 1.20.0
-Date: Sat, 25 Jul 2020 02:55:21 +0000
-Message-ID: <92626.merged.1595645721@nixpkgs.nixlore.dev>
-In-Reply-To: <92626@nixpkgs.nixlore.dev>
-References: <92626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.12.3 -> 4.12.5
+Date: Sat, 25 Jul 2020 13:54:42 +0000
+Message-ID: <92570.merged.1595685282@nixpkgs.nixlore.dev>
+In-Reply-To: <92570@nixpkgs.nixlore.dev>
+References: <92570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92626
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92570
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4538cb330d972956d42f30c834e306812e2848b2.
+Merged into staging as f6633932bd93cedbe8f4bd96d3d84fd6ddc960aa.
