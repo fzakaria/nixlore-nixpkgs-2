@@ -1,34 +1,70 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.atril: add support for more filetypes
-Date: Sat, 25 Jul 2020 21:37:34 +0000
-Message-ID: <93851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.atril: add support for more filetypes
+Date: Sat, 25 Jul 2020 21:37:35 +0000
+Message-ID: <93851.patch.de98a638213a@nixpkgs.nixlore.dev>
+In-Reply-To: <93851@nixpkgs.nixlore.dev>
+References: <93851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93851/commits/de98a638213a99b321407b301013f4861e66a65e
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Atril was built without support for some filetypes.
-
-This PR adds (enabled by default) support for djvu, epub, postscript and xps, plus (disabled by default) for images.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93851
-base-commit: 1d859196574ff05ceb5992c098818a1aedc731e7
+ pkgs/desktops/mate/atril/default.nix | 37 ++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
+index e71ca81142a7..12c89ee1b111 100644
+--- a/pkgs/desktops/mate/atril/default.nix
++++ b/pkgs/desktops/mate/atril/default.nix
+@@ -1,4 +1,25 @@
+-{ stdenv, fetchurl, pkgconfig, gettext, gtk3, glib, libxml2, libsecret, poppler, itstool, hicolor-icon-theme, texlive, mate, wrapGAppsHook }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, gettext
++, gtk3
++, glib
++, libxml2
++, libsecret
++, poppler
++, itstool
++, hicolor-icon-theme
++, texlive
++, mate
++, wrapGAppsHook
++, enableEpub ? true, webkitgtk
++, enableDjvu ? true, djvulibre
++, enablePostScript ? true, libspectre
++, enableXps ? true, libgxps
++, enableImages ? false
++}:
++
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "atril";
+@@ -26,7 +47,19 @@ stdenv.mkDerivation rec {
+     mate.mate-desktop
+     hicolor-icon-theme
+     texlive.bin.core  # for synctex, used by the pdf back-end
+-  ];
++  ]
++  ++ optionals enableDjvu [ djvulibre ]
++  ++ optionals enableEpub [ webkitgtk ]
++  ++ optionals enablePostScript [ libspectre ]
++  ++ optionals enableXps [ libgxps ]
++  ;
++
++  configureFlags = [ ]
++    ++ optionals (enableDjvu) [ "--enable-djvu" ]
++    ++ optionals (enableEpub) [ "--enable-epub" ]
++    ++ optionals (enablePostScript) [ "--enable-ps" ]
++    ++ optionals (enableXps) [ "--enable-xps" ]
++    ++ optionals (enableImages) [ "--enable-pixbuf" ];
+ 
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
