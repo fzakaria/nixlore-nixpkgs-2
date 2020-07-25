@@ -1,19 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.6.0 -> 1.6.6
-Date: Sat, 25 Jul 2020 09:52:09 +0000
-Message-ID: <93752.r455275167@nixpkgs.nixlore.dev>
-In-Reply-To: <93752@nixpkgs.nixlore.dev>
-References: <93752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] writers.makeScriptWriter: fix on Darwin\MacOS
+Date: Sat, 25 Jul 2020 09:58:16 +0000
+Message-ID: <93757.c663836505@nixpkgs.nixlore.dev>
+In-Reply-To: <93757@nixpkgs.nixlore.dev>
+References: <93757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93752#pullrequestreview-455275167
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93757#issuecomment-663836505
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to upstream, these patch releases should not be used:
-
-https://github.com/tdlib/td/issues/913#issuecomment-583078147
-
-We should add a comment to the `src` attribute to warn people in the future to not upgrade to anything else than x.y.0 with a link to that issue.
+Thanks @Lassulus!
