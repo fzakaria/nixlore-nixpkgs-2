@@ -1,325 +1,196 @@
 From: "Noah Hendrickson" <nhendrickson@backtrace.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] Fully revamped teleport module. Just needs examples and descriptions.
-Date: Sat, 25 Jul 2020 18:06:22 +0000
-Message-ID: <93836.patch.e570f6cab43f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Added descriptions to all service config options.
+Date: Sat, 25 Jul 2020 18:06:23 +0000
+Message-ID: <93836.patch.f870b9ef29ac@nixpkgs.nixlore.dev>
 In-Reply-To: <93836@nixpkgs.nixlore.dev>
 References: <93836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836/commits/e570f6cab43fdafc4c374d664b3b20618da28fc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836/commits/f870b9ef29ac1eda453d5228c8eb30bd5b0c72aa
 X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/teleport.nix  | 250 ++++++++++--------
- 1 file changed, 134 insertions(+), 116 deletions(-)
+ .../modules/services/networking/teleport.nix  | 42 +++++++++++++++++--
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-index cf08e03f0abc..f493ca44eb9a 100644
+index f493ca44eb9a..0b75fbab4989 100644
 --- a/nixos/modules/services/networking/teleport.nix
 +++ b/nixos/modules/services/networking/teleport.nix
-@@ -7,9 +7,8 @@ let
- 
-   # Pretty-print JSON to a file
-   writePrettyJSON = name: x:
--    pkgs.runCommand name { } "
--      echo '${builtins.toJSON x}' | ${pkgs.jq}/bin/jq . > $out
--    ";
-+    pkgs.runCommand name { }
-+    "\n      echo '${builtins.toJSON x}' | ${pkgs.jq}/bin/jq . > $out\n    ";
-   # This becomes the main config file
-   telConfig = {
-     teleport = {
-@@ -24,158 +23,177 @@ let
- 
-   generatedTeleportYml = writePrettyJSON "teleport.yaml" telConfig;
- 
--  teleportYml =
--    if cfg.configText != null then
--      pkgs.writeText "teleport.yml" cfg.configText
--    else generatedTeleportYml;
-+  teleportYml = if cfg.configText != null then
-+    pkgs.writeText "teleport.yml" cfg.configText
-+  else
-+    generatedTeleportYml;
- 
-   cmdlineArgs = "-c ${teleportYml} --pid-file=/run/teleport.pid";
- 
--  telTypes.auth_service = types.submodule {
--    options = {
--      enabled = mkEnableOption {
--        type = types.bool;
--        default = false;
--        description = "
--          Enable the Teleport Cluster SSH daemon.
--        ";
--      };
--      cluster_name = mkOption {
--        type = types.str;
--      };
--      listen_addr = mkOption {
-+  telTypes.auth_service = {
-+    enabled = mkOption {
-+      type = types.str;
-+      default = "off";
-+    };
-+    cluster_name = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    authentication = {
-+      type = mkOption {
+@@ -34,79 +34,97 @@ let
+     enabled = mkOption {
+       type = types.str;
+       default = "off";
++      description = "Whether to enable the Teleport Daemon Auth Service";
+     };
+     cluster_name = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the name of the cluster for the Teleport Daemon.";
+     };
+     authentication = {
+       type = mkOption {
          type = types.str;
-+        default = "local";
+         default = "local";
++        description = "Set the authentication type for the Teleport Daemon.";
        };
--      public_addr = mkOption {
-+      second_factor = mkOption {
+       second_factor = mkOption {
          type = types.str;
--      };
--      tokens = mkOption {
--        type = types.listOf types.str;
-+        default = "otp";
+         default = "otp";
++        description = "Set the authentication second factor type for the Teleport Daemon.";
        };
      };
--  };
--  telTypes.ssh_service = types.submodule {
--    options = {
--      enabled = mkEnableOption {
--        type = types.bool;
--        default = false;
--        description = "
--          Enable the Teleport Cluster SSH daemon.
--        ";
--      };
-+    listen_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    public_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    tokens = mkOption {
-+      type = types.listOf types.str;
-+      default = [ "" ];
-+    };
-+    session_recording = mkOption {
-+      type = types.str;
-+      default = "node";
-+    };
-+    client_idle_timeout = mkOption {
-+      type = types.str;
-+      default = "1hr";
-+    };
-+    disconnect_expired_cert = mkOption {
-+      type = types.str;
-+      default = "yes";
-+    };
-+    keep_alive_interval = mkOption {
-+      type = types.int;
-+      default = 15;
-+    };
-+    keep_alive_count_max = mkOption {
-+      type = types.int;
-+      default = 3;
+     listen_addr = mkOption {
+       type = types.str;
+-      default = "";
++      default = "0.0.0.0:3025";
++      description = "Set the address to listen on for the Teleport Daemon Auth Service.";
+     };
+     public_addr = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the public address/dns entry to listen on for the Teleport Daemon Auth Service.";
+     };
+     tokens = mkOption {
+       type = types.listOf types.str;
+       default = [ "" ];
++      description = "Set the tokens to authenticate nodes with for the Teleport Daemon.";
+     };
+     session_recording = mkOption {
+       type = types.str;
+       default = "node";
++      description = "Configure whether to enable session recording and for what node type for the Teleport Daemon.";
+     };
+     client_idle_timeout = mkOption {
+       type = types.str;
+       default = "1hr";
++      description = "Set the client idle timeout before certs need to be reauthenticated for the Teleport Daemon.";
+     };
+     disconnect_expired_cert = mkOption {
+       type = types.str;
+       default = "yes";
++      description = "Set whether to disconnect a client when their cert expires for the Teleport Daemon.";
+     };
+     keep_alive_interval = mkOption {
+       type = types.int;
+       default = 15;
++      description = "Set the keep alive internal for the Teleport Daemon.";
+     };
+     keep_alive_count_max = mkOption {
+       type = types.int;
+       default = 3;
++      description = "Set the keep alive interval max count for the Teleport Daemon.";
      };
    };
--  telTypes.proxy_service = types.submodule {
--    options = {
--      enabled = mkEnableOption {
-+  telTypes.ssh_service = {
-+    enabled = mkOption {
-+      type = types.str;
-+      default = "on";
-+    };
-+    listen_addr = mkOption {
-+      type = types.str;
-+      default = "0.0.0.0:3022";
-+    };
-+    public_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    permit_user_env = mkOption {
-+      type = types.bool;
-+      default = false;
-+    };
-+    pam = {
-+      enabled = mkOption {
+   telTypes.ssh_service = {
+     enabled = mkOption {
+       type = types.str;
+       default = "on";
++      description = "Whether to enable the Teleport Daemon SSH Service";
+     };
+     listen_addr = mkOption {
+       type = types.str;
+       default = "0.0.0.0:3022";
++      description = "Set the address to listen on for the Teleport Daemon SSH Service.";
+     };
+     public_addr = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the public address/dns entry to listen on for the Teleport Daemon SSH Service.";
+     };
+     permit_user_env = mkOption {
+       type = types.bool;
+       default = false;
++      description = "Enable reading ~/.tsh/environment before creating a session.";
+     };
+     pam = {
+       enabled = mkOption {
          type = types.bool;
          default = false;
--        description = "
--          Enable the Teleport Cluster SSH daemon.
--        ";
--      };
--      listen_addr = mkOption {
--        type = types.str;
--      };
--      web_listen_addr = mkOption {
--        type = types.str;
--      };
--      tunnel_listen_addr = mkOption {
--        type = types.str;
++        description = "Whether to enable the pam integration for the Teleport Daemon.";
        };
--      https_key_file = mkOption {
--        type = types.str;
--      };
--      https_cert_file = mkOption {
-+      service_name = mkOption {
+       service_name = mkOption {
          type = types.str;
-+        default = "sshd";
+         default = "sshd";
++        description = "What service type to ape with the pam integration for the Teleport Daemon.";
        };
      };
    };
--
--in
--
--{
-+  telTypes.proxy_service = {
-+    enabled = mkOption {
+@@ -114,26 +132,37 @@ let
+     enabled = mkOption {
+       type = types.str;
+       default = "off";
++      description = "Whether to enable the Teleport Daemon SSH Proxy Service";
+     };
+     listen_addr = mkOption {
 +      type = types.str;
-+      default = "off";
++      default = "0.0.0.0:3023";
++      description = "Set the address to listen on for the Teleport Daemon SSH Proxy Service";
 +    };
-+    listen_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    web_listen_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    tunnel_listen_addr = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    https_key_file = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+    https_cert_file = mkOption {
-+      type = types.str;
-+      default = "";
-+    };
-+  };
-+  
-+in {
-   options = {
-     services.teleport = {
--      enable = mkEnableOption {
--        type = types.bool;
--        default = false;
--        description = "
--          Enable the Teleport Cluster SSH daemon.
--        ";
--      };
-+      enable = mkEnableOption "Teleport Cluster";
-       dataDir = mkOption {
-         type = types.path;
--        default = "/var/lib/teleport/";
--        description = "
--          Directory to store Teleport Service data.
--        ";
-+        default = "/var/lib/teleport";
-+        description = "Directory to store Teleport Service data";
-       };
-       configText = mkOption {
-         type = types.nullOr types.lines;
-         default = null;
--        description = "
--          If non-null, this option defines the text that is written to
--          teleport.yml.
--        ";
-+        description = "If non-null, this option defines the text that is written to teleport.yml";
-       };
++    public_addr = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the public address/dns entry to listen on for the Teleport Daemon SSH Proxy Web Service";
+     };
+     web_listen_addr = mkOption {
+       type = types.str;
+-      default = "";
++      default = "0.0.0.0:3008";
++      description = "Set the public address to listen on for the Teleport Daemon SSH Proxy Web Service";
+     };
+     tunnel_listen_addr = mkOption {
+       type = types.str;
+-      default = "";
++      default = "0.0.0.0:3024";
++      description = "Set the address to listen on for reverse tunneling for the Teleport Daemon SSH Proxy Web Service";
+     };
+     https_key_file = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the path to the ssl key file to enable https support for the Teleport Daemon SSH Proxy Web Service";
+     };
+     https_cert_file = mkOption {
+       type = types.str;
+       default = "";
++      description = "Set the path to the ssl certificate to enable https support for the Teleport Daemon SSH Proxy Web Service";
+     };
+   };
+   
+@@ -154,28 +183,33 @@ in {
        nodename = mkOption {
          type = types.str;
          default = "";
--        description = ''
--          The name of your teleport node.
--          This is what you `tsh ssh` to.
--        '';
++        description = "Set the name of the node for the Teleport SSH Daemon";
        };
        auth_token = mkOption {
          type = types.str;
--        default = types.null;
--        description = ''
--          The auth token your teleport node authenticates with to your teleport auth nodes.
--        '';
-+        default = "";
+         default = "";
++        description = "The token to auth with to your teleport cluster.";
        };
        auth_servers = mkOption {
          type = types.listOf types.str;
--        description = ''
--          The set of Auth servers your Teleport node authenticates against.
--        '';
-+        default = [ "" ];
-+        description = "";
+         default = [ "" ];
+-        description = "";
++        description = "Auth servers to use in your teleport cluster.";
        };
--      auth_service = mkOption {
--        type = telTypes.auth_service;
--        default = {};
--        description = ''
--          Enable the Teleport SSH Auth service.
--        '';
--      };
--      ssh_service = mkOption {
--        type = telTypes.ssh_service;
--        default = {};
--        description = ''
--          Enable the Teleport SSH service.
--        '';
-+      advertise_ip = mkOption {
-+        type = types.str;
-+        default = "";
+       advertise_ip = mkOption {
+         type = types.str;
+         default = "";
++        description = "IP of your node to advertise to your cluster, for NAT'd setups";
        };
--      proxy_service = mkOption {
--        type = telTypes.proxy_service;
--        default = {};
--        description = ''
--          Enable the Teleport SSH Proxy service.
--        '';
-+      connection_limits = {
-+        max_connection = mkOption {
-+          type = types.int;
-+          default = 1000;
-+        };
-+        max_users = mkOption {
-+          type = types.int;
-+          default = 250;
-+        };
+       connection_limits = {
+         max_connection = mkOption {
+           type = types.int;
+           default = 1000;
++          description = "Max amount of connections allowed to your teleport node at once.";
+         };
+         max_users = mkOption {
+           type = types.int;
+           default = 250;
++          description = "Max amount of users allowed to connect to your teleport node at once.";
+         };
        };
-+      inherit (telTypes) ssh_service auth_service proxy_service;
-     };
-   };
--
--    config = mkIf cfg.enable {
--      systemd.services.teleport = {
--        wantedBy = [ "multi-user.target" ];
--        after    = [ "network.target" ];
--        serviceConfig = {
--          Type = "simple";
--          ExecStart = "${pkgs.teleport}/bin/teleport start ${cmdlineArgs}";
--          ExecReload = "/run/current-system/sw/bin/kill -HUP $MAINPID";
--          PIDFile = "run/teleport.pid";
--          Restart = "on-failure";
--          WorkingDirectory = cfg.dataDir;
--        };
-+  
-+  config = mkIf cfg.enable {
-+    systemd.services.teleport = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${pkgs.teleport}/bin/teleport start ${cmdlineArgs}";
-+        ExecReload = "/run/current-system/sw/bin/kill -HUP $MAINPID";
-+        PIDFile = "teleport.pid";
-+        Restart = "on-failure";
-+        WorkingDirectory = cfg.dataDir;
-       };
--   };
-+    };
-+  };
- }
+       inherit (telTypes) ssh_service auth_service proxy_service;
