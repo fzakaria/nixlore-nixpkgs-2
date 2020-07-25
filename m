@@ -1,36 +1,91 @@
-From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
+From: "Xavier Zwirtz" <me@xavierzwirtz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-rebuild.sh: Add --path-to-built-config
-Date: Sat, 25 Jul 2020 22:51:24 +0000
-Message-ID: <93863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-rebuild.sh: Add --path-to-built-config
+Date: Sat, 25 Jul 2020 22:51:25 +0000
+Message-ID: <93863.patch.d52ce5f70a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <93863@nixpkgs.nixlore.dev>
+References: <93863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93863/commits/d52ce5f70a2c64fd3261cf5e91512c7612f0acab
 X-GitHub-Login: xavierzwirtz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added --path-to-built-config option to nixos-rebuild.sh to allow for building the system config manually, and then switching to it.
-
-###### Motivation for this change
-I wanted to experiment with using `nix build` to build my system image, but did not have a way to pass in the built system to `nixos-rebuild` without it redoing the work of the build.
-
-###### Things done
-
-Added `--path-to-built-config` option to nixos-rebuild.sh. Does not build the system image when executing either `boot` or `switch`, instead uses the supplied path.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Added --path-to-built-config option to nixos-rebuild.sh to allow for
+building the system config manually, and then switching to it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93863
-base-commit: ef82f49fc04bc7c4e03ea2dcf4ee6fa251a96912
+ nixos/doc/manual/man-nixos-rebuild.xml        | 15 +++++++++++++++
+ .../modules/installer/tools/nixos-rebuild.sh  | 19 ++++++++++++-------
+ 2 files changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index 7dab5c69dfb5..7bf21fff8e28 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -83,6 +83,10 @@
+     <option>--flake</option> <replaceable>flake-uri</replaceable>
+    </arg>
+ 
++   <arg>
++    <option>--path-to-built-config</option> <replaceable>path-to-built-config</replaceable>
++   </arg>
++
+    <sbr />
+ 
+    <arg>
+@@ -536,6 +540,17 @@
+     </listitem>
+    </varlistentry>
+ 
++   <varlistentry>
++    <term>
++     <option>--path-to-built-config</option> <replaceable>path-to-built-config</replaceable>
++    </term>
++    <listitem>
++     <para>
++      Switch the NixOS system to the specified already built system config.
++     </para>
++    </listitem>
++   </varlistentry>
++
+   </variablelist>
+ 
+   <para>
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index ad40fd2811dc..b290009f2dfa 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -103,6 +103,10 @@ while [ "$#" -gt 0 ]; do
+         flakeFlags=(--experimental-features 'nix-command flakes')
+         shift 1
+         ;;
++      --path-to-built-config)
++        pathToConfig="$1"
++        shift 1
++        ;;
+       --recreate-lock-file|--no-update-lock-file|--no-write-lock-file|--no-registries|--commit-lock-file)
+         lockFlags+=("$i")
+         ;;
+@@ -417,13 +421,14 @@ fi
+ if [ -z "$rollback" ]; then
+     echo "building the system configuration..." >&2
+     if [ "$action" = switch -o "$action" = boot ]; then
+-        if [[ -z $flake ]]; then
+-            pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
+-        else
+-            outLink=$tmpDir/result
+-            nix "${flakeFlags[@]}" build "$flake#$flakeAttr.config.system.build.toplevel" \
+-              "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link $outLink
+-            pathToConfig="$(readlink -f $outLink)"
++        if [ -z "$pathToConfig" ]; then
++            if [[ -z $flake ]]; then
++                pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
++            else
++                outLink=$tmpDir/result
++                nix "${flakeFlags[@]}" build "$flake#$flakeAttr.config.system.build.toplevel" \
++                  "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link $outLink
++                pathToConfig="$(readlink -f $outLink)"
+         fi
+         copyToTarget "$pathToConfig"
+         targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
