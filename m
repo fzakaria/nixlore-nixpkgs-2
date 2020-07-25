@@ -1,34 +1,31 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] haskellPackages.termonad: fix up the harfbuzz override to have the correct pkgconfig-depends
-Date: Sat, 25 Jul 2020 06:18:01 +0000
-Message-ID: <93798.patch.019c41307ac8@nixpkgs.nixlore.dev>
-In-Reply-To: <93798@nixpkgs.nixlore.dev>
-References: <93798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-task: init at 2.8.1
+Date: Sat, 25 Jul 2020 06:18:56 +0000
+Message-ID: <93619.rc460371629@nixpkgs.nixlore.dev>
+In-Reply-To: <93619.patch.669155b09da1@nixpkgs.nixlore.dev>
+References: <93619@nixpkgs.nixlore.dev> <93619.patch.669155b09da1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93798/commits/019c41307ac8ae73ba510de965ded5d953288675
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93619#discussion_r460371629
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      --replace 'version = "master"' 'version = "${version}"'
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage    = "https://taskfile.dev/";
+> +    description = "A task runner / simpler Make alternative written in Go";
+> +    license     = licenses.mit;
+> +    platforms   = [ "x86_64-linux" ];
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 96e39e9ff84a..28f97ba12080 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1458,6 +1458,11 @@ self: super: {
-       gi-gdkpixbuf = self.gi-gdkpixbuf_2_0_24;
-       gi-gio = self.gi-gio_2_0_27;
-       gi-glib = self.gi-glib_2_0_24;
-+      gi-harfbuzz = overrideCabal super.gi-harfbuzz (oldAttrs: {
-+        postUnpack = (oldAttrs.postUnpack or "") + ''
-+          substituteInPlace gi-harfbuzz-*/gi-harfbuzz.cabal --replace 'pkgconfig-depends: harfbuzz >= 1' 'pkgconfig-depends: harfbuzz >= 1, harfbuzz-gobject'
-+        '';
-+      });
-       gi-gobject =
-         let
-           patch = pkgs.fetchpatch {
+```suggestion
+    platforms   = platforms.all;
+```
+
+Most Go programs are multiplatform. Any reason to restrict to x86_64 Linux? Try `platforms.all` and see if see builds it on AArch64 and Darwin.
