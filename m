@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyx: 0.1.5 -> 2020.06.09
-Date: Wed, 22 Jul 2020 10:13:26 +0000
-Message-ID: <90575.closed.1595412806@nixpkgs.nixlore.dev>
-In-Reply-To: <90575@nixpkgs.nixlore.dev>
-References: <90575@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: tcpreplay-4.3.2: 1 advisory [9.1]
+Date: Sat, 25 Jul 2020 14:37:51 +0000
+Message-ID: <90981.c663862607@nixpkgs.nixlore.dev>
+In-Reply-To: <90981@nixpkgs.nixlore.dev>
+References: <90981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90575
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90981#issuecomment-663862607
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by 076c67fdea6 and 22ae4633c.
