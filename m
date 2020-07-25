@@ -1,56 +1,37 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-youtube: 3.0 -> 3.1
-Date: Sat, 25 Jul 2020 09:51:42 +0000
-Message-ID: <93808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-youtube: 3.0 -> 3.1
+Date: Sat, 25 Jul 2020 09:51:43 +0000
+Message-ID: <93808.patch.d4b5915dd557@nixpkgs.nixlore.dev>
+In-Reply-To: <93808@nixpkgs.nixlore.dev>
+References: <93808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93808/commits/d4b5915dd55715bef6672122c367219918da26be
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-3.1 was released upstream which fixes* https://github.com/natumbri/mopidy-youtube/issues/150.
-
-\* Added asterisk because GitHub otherwise marks this pull request as fixing that bug due to the magic _fixes_ word.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested by building
-
-```nix
-buildEnv {
-  name = "mopidy-with-extensions-${mopidy.version}";
-  paths = lib.closePropagation [
-    pkgs.mopidy-iris
-    pkgs.mopidy-local
-    pkgs.mopidy-youtube
-  ];
-  pathsToLink = [ "/${mopidyPackages.python.sitePackages}" ];
-  buildInputs = [ makeWrapper ];
-  postBuild = ''
-    makeWrapper ${mopidy}/bin/mopidy $out/bin/mopidy \
-      --prefix PYTHONPATH : $out/${mopidyPackages.python.sitePackages}
-  '';
-}
-```
-
-The upstream bug affected me, and I can confirm that this update resolved it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93808
-base-commit: a6133b7a396816e3e9248ee657f21e4245607e75
+ pkgs/applications/audio/mopidy/youtube.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
+index ac16c182a50e..a115812b86a6 100644
+--- a/pkgs/applications/audio/mopidy/youtube.nix
++++ b/pkgs/applications/audio/mopidy/youtube.nix
+@@ -2,12 +2,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mopidy-youtube";
+-  version = "3.0";
++  version = "3.1";
+ 
+   src = python3Packages.fetchPypi {
+     inherit version;
+     pname = "Mopidy-YouTube";
+-    sha256 = "0x1q9rfnjx65n6hi8s5rw5ff4xv55h63zy52fwm8aksdnzppr7gd";
++    sha256 = "1bn3nxianbal9f81z9wf2cxi893hndvrz2zdqvh1zpxrhs0cr038";
+   };
+ 
+   patchPhase = "sed s/bs4/beautifulsoup4/ -i setup.cfg";
