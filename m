@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ugrep: init at 2.4.1
-Date: Sat, 25 Jul 2020 01:16:22 +0000
-Message-ID: <93296.merged.1595639782@nixpkgs.nixlore.dev>
-In-Reply-To: <93296@nixpkgs.nixlore.dev>
-References: <93296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: init at 0.8.0
+Date: Sat, 25 Jul 2020 02:56:06 +0000
+Message-ID: <93529.merged.1595645766@nixpkgs.nixlore.dev>
+In-Reply-To: <93529@nixpkgs.nixlore.dev>
+References: <93529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93296
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93529
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ab83c6eed9d1c6840940f5918713383346706a3.
+Merged into master as 941f2eab0016dcd6ed38c51c5cacdfac452854ec.
