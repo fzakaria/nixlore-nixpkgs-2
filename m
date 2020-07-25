@@ -1,35 +1,35 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rls: fix build
-Date: Sat, 25 Jul 2020 20:43:42 +0000
-Message-ID: <93849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rls: fix build
+Date: Sat, 25 Jul 2020 20:43:43 +0000
+Message-ID: <93849.patch.2885306df06e@nixpkgs.nixlore.dev>
+In-Reply-To: <93849@nixpkgs.nixlore.dev>
+References: <93849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93849/commits/2885306df06e135c4007ec1158742a9c53cdcbf1
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix copied from rustfmt
-
-###### Motivation for this change
-
-Fixes #93834
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93849
-base-commit: f1bc04254b98c0e2b9c1f232a2be9b5a41f71efb
+ pkgs/development/compilers/rust/rls/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
+index 63a3c96a8f92..b603675a6f17 100644
+--- a/pkgs/development/compilers/rust/rls/default.nix
++++ b/pkgs/development/compilers/rust/rls/default.nix
+@@ -20,6 +20,11 @@ rustPlatform.buildRustPackage {
+   # a nightly compiler is required unless we use this cheat code.
+   RUSTC_BOOTSTRAP=1;
+ 
++  # As of rustc 1.45.0, these env vars are required to build rls
++  # (due to https://github.com/rust-lang/rust/pull/72001)
++  CFG_RELEASE = "${rustPlatform.rust.rustc.version}-nightly";
++  CFG_RELEASE_CHANNEL = "nightly";
++
+   # rls-rustc links to rustc_private crates
+   CARGO_BUILD_RUSTFLAGS = if stdenv.isDarwin then "-C rpath" else null;
+ 
