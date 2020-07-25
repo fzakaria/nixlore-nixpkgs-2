@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaacs: 0.10.0 -> 0.11.0
-Date: Sat, 25 Jul 2020 04:47:52 +0000
-Message-ID: <93797.patch.6882756d04b3@nixpkgs.nixlore.dev>
-In-Reply-To: <93797@nixpkgs.nixlore.dev>
-References: <93797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Sat, 25 Jul 2020 06:05:19 +0000
+Message-ID: <93659.rc460370636@nixpkgs.nixlore.dev>
+In-Reply-To: <93659.patch.b20d50047f44@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev> <93659.patch.b20d50047f44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93797/commits/6882756d04b3201deeb7c30d8129050ea2e6041e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#discussion_r460370636
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libaacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/security/gnupg.nix b/nixos/modules/security/gnupg.nix
+> @@ -0,0 +1,271 @@
+> [...]
+> +          RestartSec = 5;
+> +          StateDirectory = ["gnupg" "gnupg/empty"];
+> +          StateDirectoryMode = "700";
+> +        };
+> +      };
+> +    } //
+> +    lib.mapAttrs' (target: secret:
+> +      lib.nameValuePair (lib.removeSuffix ".service" secret.service) {
 
-diff --git a/pkgs/development/libraries/libaacs/default.nix b/pkgs/development/libraries/libaacs/default.nix
-index 2b3ef8c99c81..d6c90ee172b6 100644
---- a/pkgs/development/libraries/libaacs/default.nix
-+++ b/pkgs/development/libraries/libaacs/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaacs";
--  version  = "0.10.0";
-+  version  = "0.11.0";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/libaacs/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "1zhjdcph8sqx7ak35s22kc736icwq135jlypggkp6vqyyygb3xlk";
-+    sha256 = "11skjqjlldmbjkyxdcz4fmcn6y4p95r1xagbcnjy4ndnzf0l723d";
-   };
- 
-   buildInputs = [ libgcrypt libgpgerror ];
+So does this service starts a new gnupg daemon? Because it bind mounts `/var/lib/gnupg/empty`?
