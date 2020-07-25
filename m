@@ -1,22 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SL1ToPhoton: init at 0.1.3
-Date: Sat, 25 Jul 2020 07:10:08 +0000
-Message-ID: <93792.rc460375521@nixpkgs.nixlore.dev>
-In-Reply-To: <93792.rc460342730@nixpkgs.nixlore.dev>
-References: <93792@nixpkgs.nixlore.dev> <93792.rc460342730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: enable support for gobject-introspection
+Date: Sat, 25 Jul 2020 07:31:35 +0000
+Message-ID: <93799.c663822933@nixpkgs.nixlore.dev>
+In-Reply-To: <93799@nixpkgs.nixlore.dev>
+References: <93799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93792#discussion_r460375521
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93799#issuecomment-663822933
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3060,6 +3060,9 @@ in
->  
->    doom-bcc = callPackage ../games/zdoom/bcc-git.nix { };
->  
-> +  # syntax warnings on 3.8
+@jtojnar So should close this in favor of https://github.com/NixOS/nixpkgs/pull/91777 then?
 
-But that's Python — they will get warnings every run.
+Or, I could wait until https://github.com/NixOS/nixpkgs/pull/91777 is merged in, then just rebase this on top of it.
+
+(cc @rnhmjoj)
