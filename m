@@ -1,23 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtile: 0.13.0 -> 0.16.0
-Date: Sat, 25 Jul 2020 15:20:12 +0000
-Message-ID: <93705.rc460414726@nixpkgs.nixlore.dev>
-In-Reply-To: <93705.rc459687849@nixpkgs.nixlore.dev>
-References: <93705@nixpkgs.nixlore.dev> <93705.rc459687849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
+Date: Sat, 25 Jul 2020 15:23:00 +0000
+Message-ID: <93824.r455291429@nixpkgs.nixlore.dev>
+In-Reply-To: <93824@nixpkgs.nixlore.dev>
+References: <93824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93705#discussion_r460414726
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#pullrequestreview-455291429
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
-> @@ -41,7 +43,7 @@ python37Packages.buildPythonApplication rec {
->        --run 'export QTILE_SAVED_PATH=$PATH'
->    '';
->  
-> -  doCheck = false; # Requires X server.
-> +  doCheck = false; # Requires X server #TODO Would this not work with the usual nixos test infrastructure or xvfb?
+Approved.
 
-ok, should I merge this and you will open a new PR for the tests?
+Reviewed-by: tfc <tfc@users.noreply.github.com>
