@@ -1,41 +1,33 @@
-From: "Diego Rodriguez" <diego@noteable.io>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform: 0.12.28 -> 0.12.29
-Date: Sat, 25 Jul 2020 23:22:35 +0000
-Message-ID: <93871.patch.fd4e3392fc43@nixpkgs.nixlore.dev>
-In-Reply-To: <93871@nixpkgs.nixlore.dev>
-References: <93871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kturtle: init at 20.04.3
+Date: Sat, 25 Jul 2020 23:24:24 +0000
+Message-ID: <93872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93871/commits/fd4e3392fc4317a6ee9a1954e87719d9e7c1c22e
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93872
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 78d4c6f797fe..74aa881c999c 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -48,6 +48,7 @@ let
-           kalbasit
-           marsam
-           babariviere
-+          Chili-Man
-         ];
-       };
-     } // attrs');
-@@ -118,8 +119,8 @@ in rec {
-   terraform_0_11-full = terraform_0_11.full;
- 
-   terraform_0_12 = pluggable (generic {
--    version = "0.12.28";
--    sha256 = "05ymr6vc0sqh1sia0qawhz0mag8jdrq157mbj9bkdpsnlyv209p3";
-+    version = "0.12.29";
-+    sha256 = "18i7vkvnvfybwzhww8d84cyh93xfbwswcnwfrgvcny1qwm8rsaj8";
-     patches = [
-         ./provider-path.patch
-         (fetchpatch {
+new package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93872
+base-commit: 28224516e5cfce2782fc8bbc700ca814d4648cb7
