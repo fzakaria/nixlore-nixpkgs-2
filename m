@@ -1,33 +1,59 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] killbots: init 20.04.3
-Date: Sat, 25 Jul 2020 19:14:55 +0000
-Message-ID: <93842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] killbots: init 20.03.3
+Date: Sat, 25 Jul 2020 19:14:56 +0000
+Message-ID: <93842.patch.81b6085f132a@nixpkgs.nixlore.dev>
+In-Reply-To: <93842@nixpkgs.nixlore.dev>
+References: <93842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93842/commits/81b6085f132aa47467df4a81cc4356d3ba6d6dbd
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93842
-base-commit: 28224516e5cfce2782fc8bbc700ca814d4648cb7
+ pkgs/applications/kde/default.nix  |  1 +
+ pkgs/applications/kde/killbots.nix | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/kde/killbots.nix
+
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 4767ff3c84bf..46bb19967f5b 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -120,6 +120,7 @@ let
+       khelpcenter = callPackage ./khelpcenter.nix {};
+       kidentitymanagement = callPackage ./kidentitymanagement.nix {};
+       kig = callPackage ./kig.nix {};
++      killbots = callPackage ./killbots.nix {};
+       kimap = callPackage ./kimap.nix {};
+       kipi-plugins = callPackage ./kipi-plugins.nix {};
+       kitinerary = callPackage ./kitinerary.nix {};
+diff --git a/pkgs/applications/kde/killbots.nix b/pkgs/applications/kde/killbots.nix
+new file mode 100644
+index 000000000000..c88558aa8ff6
+--- /dev/null
++++ b/pkgs/applications/kde/killbots.nix
+@@ -0,0 +1,21 @@
++{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, libkdegames }:
++
++mkDerivation {
++  name = "killbots";
++  meta = with lib; {
++    homepage = "https://kde.org/applications/en/games/org.kde.killbots";
++    description = "A game where you avoid robots";
++    maintainers = with maintainers; [ freezeboy ];
++    licence = licences.gpl2Plus;
++    platforms = platforms.linux;
++  };
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++  buildInputs = [
++    libkdegames
++    kdoctools
++    ki18n
++    kio
++  ];
++}
