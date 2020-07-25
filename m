@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ensure wpa_supplicant.conf is written when userControlled and extraConfig are used
-Date: Sat, 25 Jul 2020 17:10:21 +0000
-Message-ID: <93813.r455297405@nixpkgs.nixlore.dev>
-In-Reply-To: <93813@nixpkgs.nixlore.dev>
-References: <93813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
+Date: Sat, 25 Jul 2020 17:16:53 +0000
+Message-ID: <93824.c663879229@nixpkgs.nixlore.dev>
+In-Reply-To: <93824@nixpkgs.nixlore.dev>
+References: <93824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93813#pullrequestreview-455297405
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#issuecomment-663879229
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> For me sudo didn't work any more. Could this possibly be because of this change?
+> I think some shared library wasn't owned by the correct user (root).
+> Edit: Can you confirm this behavior?
 
-Looking good to me. This technically isn't backwards compatible for people that have no networks specified but do have `userControlled.enable` or `extraConfig` specified. But I don't think this is a big problem because these settings didn't have an effect in this case before this change.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+`fakeroot` call is required if If you're using Single User nix.
