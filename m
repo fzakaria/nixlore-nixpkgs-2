@@ -1,33 +1,83 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.idea-ultimate: add zlib fhs
-Date: Sat, 25 Jul 2020 17:01:52 +0000
-Message-ID: <93832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.idea-ultimate: add zlib fhs
+Date: Sat, 25 Jul 2020 17:01:53 +0000
+Message-ID: <93832.patch.869676e3c99d@nixpkgs.nixlore.dev>
+In-Reply-To: <93832@nixpkgs.nixlore.dev>
+References: <93832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93832/commits/869676e3c99d2dbc7b6ab08ec6770bf242b3ac66
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/93829
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93832
-base-commit: 671fd3a3c13383cc1d7805e2b7854b5226205d07
+ pkgs/applications/editors/jetbrains/common.nix  | 13 ++++++++++++-
+ pkgs/applications/editors/jetbrains/default.nix |  5 +++--
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+index 62f1178866ce..2a84577a1440 100644
+--- a/pkgs/applications/editors/jetbrains/common.nix
++++ b/pkgs/applications/editors/jetbrains/common.nix
+@@ -1,9 +1,10 @@
+ { stdenv, lib, makeDesktopItem, makeWrapper, patchelf, writeText
+ , coreutils, gnugrep, which, git, unzip, libsecret, libnotify
+ , vmopts ? null
++, buildFHSUserEnv
+ }:
+ 
+-{ name, product, version, src, wmClass, jdk, meta }:
++{ name, product, version, src, wmClass, jdk, meta, fhs ? null }:
+ 
+ with lib;
+ 
+@@ -15,6 +16,12 @@ let loName = toLower product;
+                    then ""
+                    else "64" )
+                + ".vmoptions";
++
++    wrap = lib.optionalString (fhs != null) (buildFHSUserEnv {
++      name = "${loName}-fhs";
++      targetPkgs = pkgs: fhs;
++      runScript = ''/bin/sh'';
++    });
+ in
+ 
+ with stdenv; lib.makeOverridable mkDerivation rec {
+@@ -83,6 +90,10 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+       --set JAVA_HOME "$jdk" \
+       --set ${hiName}_VM_OPTIONS ${vmoptsFile}
+ 
++    ${
++      lib.optionalString (wrap != "") "mv $out/bin/${execName} $out/libexec/_${execName} && makeWrapper ${wrap}/bin/${loName}-fhs $out/bin/${execName} --add-flags $out/libexec/_${execName}"
++    }
++
+     ln -s "$item/share/applications" $out/share
+   '';
+ 
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index c2415cf4f21b..c4d7e8b2a47b 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -121,9 +121,9 @@ let
+       '';
+     });
+ 
+-  buildIdea = { name, version, src, license, description, wmClass, ... }:
++  buildIdea = { name, version, src, license, description, wmClass, fhs ? null, ... }:
+     (mkJetBrainsProduct {
+-      inherit name version src wmClass jdk;
++      inherit name version src wmClass jdk fhs;
+       product = "IDEA";
+       meta = with lib; {
+         homepage = "https://www.jetbrains.com/idea/";
+@@ -330,6 +330,7 @@ in
+     };
+     wmClass = "jetbrains-idea";
+     update-channel = "IntelliJ IDEA RELEASE";
++    fhs = [ zlib ];
+   };
+ 
+   mps = buildMps rec {
