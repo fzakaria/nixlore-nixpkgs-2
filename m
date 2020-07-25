@@ -1,31 +1,27 @@
-From: "ajs124" <git@ajs124.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tasks/lvm: fix systemd tmpfiles
-Date: Sat, 25 Jul 2020 18:46:10 +0000
-Message-ID: <93838.patch.2a2b31ba4a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <93838@nixpkgs.nixlore.dev>
-References: <93838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quisk: init at 4.1.72
+Date: Sat, 25 Jul 2020 18:55:44 +0000
+Message-ID: <93833.rc460433544@nixpkgs.nixlore.dev>
+In-Reply-To: <93833.patch.a3bf66f4872f@nixpkgs.nixlore.dev>
+References: <93833@nixpkgs.nixlore.dev> <93833.patch.a3bf66f4872f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93838/commits/2a2b31ba4a7b2d6d58837c4ecda07c16cb2529e0
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93833#discussion_r460433544
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/lvm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/radio/quisk/default.nix b/pkgs/applications/radio/quisk/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      signal, converts it to I/Q data and sends it to the hardware.
+> +      
+> +      Quisk can be used with SoftRock, Hermes Lite 2, HiQSDR, Odyssey and many 
+> +      radios that use the Hermes protocol. Quisk can connect to digital 
+> +      programs like Fldigi and WSJT-X. Quisk can be connected to other software 
+> +      like N1MM+ and software that uses Hamlib.
+> +    '';
+> +    license = licenses.gpl2;
 
-diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
-index b8f7a01e44ed..2c3cc4c5467d 100644
---- a/nixos/modules/tasks/lvm.nix
-+++ b/nixos/modules/tasks/lvm.nix
-@@ -22,7 +22,7 @@ in {
- 
-   config = mkMerge [
-     (mkIf (!config.boot.isContainer) {
--      environment.etc."tmpfiles.d/lvm2.conf".source = "${cfg.package}/lib/tmpfiles.d/lvm2.conf";
-+      systemd.tmpfiles.packages = [ cfg.package.out ];
-       environment.systemPackages = [ cfg.package ];
-       systemd.packages = [ cfg.package ];
- 
+`licenses.gpl2` is deprecated, see https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206.
