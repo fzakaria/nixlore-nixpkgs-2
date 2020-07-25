@@ -1,27 +1,33 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "w4" <w4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bitcoind: change to multi-instance + add tests
-Date: Sat, 25 Jul 2020 15:47:19 +0000
-Message-ID: <93700.rc460417009@nixpkgs.nixlore.dev>
-In-Reply-To: <93700.rc460393998@nixpkgs.nixlore.dev>
-References: <93700@nixpkgs.nixlore.dev> <93700.rc460393998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilt: 0.11.3 -> 0.16.1, move to buildGoModule
+Date: Sat, 25 Jul 2020 15:47:48 +0000
+Message-ID: <93827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93700#discussion_r460417009
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93827
+X-GitHub-Login: w4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
-> @@ -149,45 +140,118 @@ in {
-> [...]
-> +  };
-> +
-> +  config = mkIf (eachBitcoind != {}) {
-> +
-> +    assertions = flatten (mapAttrsToList (bitcoindName: cfg: [
-> +    {
-> +      assertion = (cfg.prune != null) -> (cfg.prune == "disable" || cfg.prune == "manual") || (cfg.prune == 0 || cfg.prune == 1) || (cfg.prune >= 550);
-> +      message = "If set, services.bitcoind.${bitcoindName}.prune has to be "disable", "manual", 0 , 1 or >= 550.";
+###### Motivation for this change
 
-Ah, thanks, I introduced the error during refactoring (making multi-line comment a single-line).
+Application version bump with move to their new repo and little changes to get the build working again on latest updates.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93827
+base-commit: 61506314588b01df0b15ffe7b3bf94c4d1a3d2c8
