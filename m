@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel is currently broken on Darwin
-Date: Sun, 26 Jul 2020 21:34:18 +0000
-Message-ID: <93787.c664043409@nixpkgs.nixlore.dev>
-In-Reply-To: <93787@nixpkgs.nixlore.dev>
-References: <93787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.stripe: 2.48.0 -> 2.49.0
+Date: Sun, 26 Jul 2020 21:37:56 +0000
+Message-ID: <93938.merged.1595799476@nixpkgs.nixlore.dev>
+In-Reply-To: <93938@nixpkgs.nixlore.dev>
+References: <93938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93787#issuecomment-664043409
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93938
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perhaps @Ericson2314, @matthewbauer, @Mic92 or @LnL7 can provide some guidance here. I'm not familiar with how it's all wired up together in nixpkgs.
+Merged into master as 5d846289bb03e40d2919ae74eda6f8fa88286073.
