@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-rtmidi: add alsaLib and libjack2 deps
-Date: Sun, 26 Jul 2020 22:28:41 +0000
-Message-ID: <93915.merged.1595802521@nixpkgs.nixlore.dev>
-In-Reply-To: <93915@nixpkgs.nixlore.dev>
-References: <93915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bitcoind: change to multi-instance + add tests
+Date: Sun, 26 Jul 2020 22:30:05 +0000
+Message-ID: <93700.c664048478@nixpkgs.nixlore.dev>
+In-Reply-To: <93700@nixpkgs.nixlore.dev>
+References: <93700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93915
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93700#issuecomment-664048478
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bf0672235bbb479ded77ca02ef8c6cee256187a.
+@aanderse hmm, good point, but I don't consider this to be a major rewrite, at least running both testnet and mainnet networks at the same time is a standard feature that has been omitted in the previous module. I like the rewrite, the previous code was a mess (understandable, if we consider what a mess the upstream bitcoin node is).
+
+@1000101 as mentioned, please note this change in the release notes and if possible, add yourself as maintainer (I guess you are fine with it given you added yourself to the test?).
