@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc static cross fixes
-Date: Sun, 26 Jul 2020 07:37:34 +0000
-Message-ID: <91975.merged.1595749054@nixpkgs.nixlore.dev>
-In-Reply-To: <91975@nixpkgs.nixlore.dev>
-References: <91975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
+Date: Sun, 26 Jul 2020 14:21:01 +0000
+Message-ID: <91777.c663993896@nixpkgs.nixlore.dev>
+In-Reply-To: <91777@nixpkgs.nixlore.dev>
+References: <91777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91975
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777#issuecomment-663993896
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5bd8316b6e115b5261369e9aa0e88a78a13cc950.
+Finally the darwin test passed. Let's merge it.
