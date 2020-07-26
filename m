@@ -1,34 +1,55 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pwntools + unicorn update
-Date: Sun, 26 Jul 2020 16:17:47 +0000
-Message-ID: <93927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unicorn-emulator: 1.0.1 -> 1.0.2-rc4
+Date: Sun, 26 Jul 2020 16:17:48 +0000
+Message-ID: <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <93927@nixpkgs.nixlore.dev>
+References: <93927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927/commits/8b633d8b3c6d0cabc0fa1b6a40adeb4f1de81166
 X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently pwntools is broken because of incompatible package bounds. To fix it I updated unicorn-emulator, and since it is a pretty big update (even though they only bump patch/rc version numbers) I also added tests to make me more confident that it works.
-
-I haven't tested that unicorn still works on macOS, and I'm unsure if we want doCheck to default to true, I couldn't find any consensus on that when searching.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also adds tests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93927
-base-commit: 4ca432d2e2c8e14263d6a2637ce0dbd2fb6660f0
+ .../libraries/unicorn-emu/default.nix         | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
+index 7917b6954064..3e10f492eb98 100644
+--- a/pkgs/development/libraries/unicorn-emu/default.nix
++++ b/pkgs/development/libraries/unicorn-emu/default.nix
+@@ -1,17 +1,25 @@
+-{ stdenv, fetchurl, pkgconfig, python }:
++{ stdenv, fetchurl, pkgconfig, python, cmocka, hexdump, writeScriptBin, binutils-unwrapped }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "unicorn-emulator";
+-  version = "1.0.1";
++  version = "1.0.2-rc4";
+ 
+   src = fetchurl {
+     url    = "https://github.com/unicorn-engine/unicorn/archive/${version}.tar.gz";
+-    sha256 = "0z01apwmvhvdldm372ww9pjfn45awkw3m90c0h4v0nj0ihmlysis";
++    sha256 = "05w43jq3r97l3c8ggc745ai8m5l93p1b6q6cfp1zwzz6hl5kifiv";
+   };
+ 
+-  configurePhase = '' patchShebangs make.sh '';
+-  buildPhase = '' ./make.sh '' + stdenv.lib.optionalString stdenv.isDarwin "macos-universal-no";
+-  installPhase = '' env PREFIX=$out ./make.sh install '';
++  PREFIX = placeholder "out";
++  MACOS_UNIVERSAL = stdenv.lib.optionalString stdenv.isDarwin "no";
++  NIX_CFLAGS_COMPILE = "-Wno-error";
++
++  doCheck = !stdenv.isDarwin;
++
++  checkInputs = [
++    cmocka
++    hexdump
++    python.pkgs.setuptools
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig python ];
+   enableParallelBuilding = true;
