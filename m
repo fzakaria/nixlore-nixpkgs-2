@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mockgen: init at 1.4.3
-Date: Sun, 26 Jul 2020 04:22:58 +0000
-Message-ID: <91292.merged.1595737378@nixpkgs.nixlore.dev>
-In-Reply-To: <91292@nixpkgs.nixlore.dev>
-References: <91292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove old zeromq 3.x packages
+Date: Sun, 26 Jul 2020 15:37:10 +0000
+Message-ID: <91288.merged.1595777830@nixpkgs.nixlore.dev>
+In-Reply-To: <91288@nixpkgs.nixlore.dev>
+References: <91288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91292
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91288
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 352eeb059d414ebe87e9f483e55e2529c2dae10c.
+Merged into master as bb395a9a47daf407a809f94d1264c9553ba652bc.
