@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-prelude: init at 2020-03-15
-Date: Sun, 26 Jul 2020 20:46:37 +0000
-Message-ID: <93931.c664038200@nixpkgs.nixlore.dev>
-In-Reply-To: <93931@nixpkgs.nixlore.dev>
-References: <93931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.opt-einsum: 3.2.1 -> 3.3.0
+Date: Sun, 26 Jul 2020 20:47:05 +0000
+Message-ID: <93907.r455394198@nixpkgs.nixlore.dev>
+In-Reply-To: <93907@nixpkgs.nixlore.dev>
+References: <93907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93931#issuecomment-664038200
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93907#pullrequestreview-455394198
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+Reviewed-by: teh <teh@users.noreply.github.com>
