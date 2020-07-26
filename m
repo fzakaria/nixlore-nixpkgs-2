@@ -1,34 +1,41 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: =?utf-8?q?Holger_W=C3=BCnsche?= <holger.o.wuensche@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiledb: disabled (sometimes) failing tests
-Date: Sun, 26 Jul 2020 10:50:50 +0000
-Message-ID: <93900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiledb: disabled (sometimes) failing tests
+Date: Sun, 26 Jul 2020 10:50:51 +0000
+Message-ID: <93900.patch.81d60a65cc66@nixpkgs.nixlore.dev>
+In-Reply-To: <93900@nixpkgs.nixlore.dev>
+References: <93900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93900/commits/81d60a65cc6620e94a6f281b30608b113a79eb03
 X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This only affects the python package
 fixes #84091
-
-###### Things done
-
-disabled `test_metadata_consecutive` and `test_varlen_write_int_subarray`. I didn't disable `test_ctx_thread_cleanup`, because it didn't cause any problems in the few rebuilds I tried.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93900
-base-commit: 2bd78b209d1414751b74149db08208db7aaaf017
+ pkgs/development/python-modules/tiledb/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
+index cf688d75f01e..808a6c54825c 100644
+--- a/pkgs/development/python-modules/tiledb/default.nix
++++ b/pkgs/development/python-modules/tiledb/default.nix
+@@ -51,10 +51,15 @@ buildPythonPackage rec {
+     # Hardcode path to shared object
+     substituteInPlace tiledb/__init__.py --replace \
+       'os.path.join(lib_dir, lib_name)' 'os.path.join("${tiledb}/lib", lib_name)'
+-    
++
+     # Disable failing test
+     substituteInPlace tiledb/tests/test_examples.py --replace \
+       "test_docs" "dont_test_docs"
++    # these tests don't always fail
++    substituteInPlace tiledb/tests/test_libtiledb.py --replace \
++      "test_varlen_write_int_subarray" "dont_test_varlen_write_int_subarray"
++    substituteInPlace tiledb/tests/test_metadata.py --replace \
++      "test_metadata_consecutive" "dont_test_metadata_consecutive"
+   '';
+ 
+   checkPhase = ''
