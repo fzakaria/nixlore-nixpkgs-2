@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.12.c.4 -> 2.12.c.5
-Date: Sun, 26 Jul 2020 21:59:32 +0000
-Message-ID: <93737.merged.1595800772@nixpkgs.nixlore.dev>
-In-Reply-To: <93737@nixpkgs.nixlore.dev>
-References: <93737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] ghc: add new version 8.8.4
+Date: Sun, 26 Jul 2020 22:00:10 +0000
+Message-ID: <93940.c664045834@nixpkgs.nixlore.dev>
+In-Reply-To: <93940@nixpkgs.nixlore.dev>
+References: <93940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93737
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93940#issuecomment-664045834
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c66395c1fa2d1454ff45dd9aa4ec77cae60c5083.
+@peti which one did you mean is needing a backport?
+- 6d54b2f918c ghc 8.8.4, 8.10.1: disable profiled builds on aarch64 to avoid 2GB output limit (UPDATE: #94372 pointless)
+- 8ffedd83693 haskellPackages: bump default compiler to ghc-8.8.4
