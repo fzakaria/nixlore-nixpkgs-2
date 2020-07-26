@@ -1,28 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add matrix corporal
-Date: Sun, 26 Jul 2020 22:22:26 +0000
-Message-ID: <93777.rc460580639@nixpkgs.nixlore.dev>
-In-Reply-To: <93777.patch.5b2b1bd5f7d8@nixpkgs.nixlore.dev>
-References: <93777@nixpkgs.nixlore.dev> <93777.patch.5b2b1bd5f7d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] datefudge: 1.23 -> 1.24
+Date: Sun, 26 Jul 2020 22:27:47 +0000
+Message-ID: <93941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#discussion_r460580639
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93941
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-corporal/default.nix b/pkgs/servers/matrix-corporal/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "1fghbl0b418ld5szjafbiz3vp773skc0l6kaif5c2vsh2ivgr6hl";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/devture/matrix-corporal";
-> +    description = "Reconciliator and gateway for a managed Matrix server";
-> +    maintainers = [ teams.matrix.members ];
+###### Motivation for this change
 
-* `teams.matrix.members` is already a list, so this should be assigned directly to `maintainers`.
-* I'm actually against setting the full team here. Back when I introduced it, I asked a few people about the responsibilities and some were skeptical about maintaining small community-pkgs (like `mautrix-whatsapp` or, well, this one).
+Simple version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93941
+base-commit: e9e3d1094d80657c4a44a99e7018345fe256f34f
