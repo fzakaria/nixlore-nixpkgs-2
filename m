@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
-Date: Sun, 26 Jul 2020 21:15:59 +0000
-Message-ID: <93836.rc460574469@nixpkgs.nixlore.dev>
-In-Reply-To: <93836.patch.19ba970732e3@nixpkgs.nixlore.dev>
-References: <93836@nixpkgs.nixlore.dev> <93836.patch.19ba970732e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg22: fix reproducibility issue by applying a debian patch
+Date: Sun, 26 Jul 2020 21:16:17 +0000
+Message-ID: <93937.c664041518@nixpkgs.nixlore.dev>
+In-Reply-To: <93937@nixpkgs.nixlore.dev>
+References: <93937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r460574469
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93937#issuecomment-664041518
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +        wantedBy = [ "multi-user.target" ];
-> +        after    = [ "network.target" ];
-> +        serviceConfig = {
-> +          User = "root";
-> +          ExecStart = ''${pkgs.teleport}/bin/teleport start ${cmdlineArgs}'';
-> +          ExecStop = ''/run/current-system/sw/bin/kill -HUP $MAINPID'';
-> +          PIDFile = "/var/run/teleport.pid";
-> +          Restart  = "on-failure";
-
-Please be consistent with spacing.
+@fridh it seems this causes a lots of rebuilds - should I target this for the `staging` branch?
