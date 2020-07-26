@@ -1,15 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-agent: fix on darwin
-Date: Sun, 26 Jul 2020 07:57:12 +0000
-Message-ID: <93850.merged.1595750232@nixpkgs.nixlore.dev>
-In-Reply-To: <93850@nixpkgs.nixlore.dev>
-References: <93850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/networking: fix macvlan tests
+Date: Sun, 26 Jul 2020 08:04:57 +0000
+Message-ID: <93893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93850
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93893
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f4c3b35785dc7dd301dc7a8562d21a3400201a.
+###### Motivation for this change
+
+The range option still needs to be defined in dhcpd4 to be able to give out static IP addresses.
+
+Fixes #93704.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93893
+base-commit: 479db270fbbbdc6f9819544a44a513bec6c5da66
