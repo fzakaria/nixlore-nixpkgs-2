@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.opt-einsum: 3.2.1 -> 3.3.0
-Date: Sun, 26 Jul 2020 20:50:38 +0000
-Message-ID: <93907.c664038660@nixpkgs.nixlore.dev>
-In-Reply-To: <93907@nixpkgs.nixlore.dev>
-References: <93907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add matrix corporal
+Date: Sun, 26 Jul 2020 20:50:48 +0000
+Message-ID: <93777.rc460572049@nixpkgs.nixlore.dev>
+In-Reply-To: <93777.patch.d673858bb32e@nixpkgs.nixlore.dev>
+References: <93777@nixpkgs.nixlore.dev> <93777.patch.d673858bb32e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93907#issuecomment-664038660
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#discussion_r460572049
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...all reverse dependencies are failing?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1792,6 +1792,12 @@
+>      githubId = 245394;
+>      name = "Hannu Hartikainen";
+>    };
+> +  dandellion = {
+
+Please have this in a separate commit.
