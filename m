@@ -1,22 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: fix macvlan tests
-Date: Sun, 26 Jul 2020 10:49:05 +0000
-Message-ID: <93893.rc460511278@nixpkgs.nixlore.dev>
-In-Reply-To: <93893.rc460509625@nixpkgs.nixlore.dev>
-References: <93893@nixpkgs.nixlore.dev> <93893.rc460509625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiledb: disabled (sometimes) failing tests
+Date: Sun, 26 Jul 2020 10:50:50 +0000
+Message-ID: <93900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93893#discussion_r460511278
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93900
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -33,13 +33,15 @@ let
->          enable = true;
->          interfaces = map (n: "eth${toString n}") vlanIfs;
->          extraConfig = ''
-> +          authoritative;
+###### Motivation for this change
+fixes #84091
 
-That pull was only merged 20 hours ago.
+###### Things done
+
+disabled `test_metadata_consecutive` and `test_varlen_write_int_subarray`. I didn't disable `test_ctx_thread_cleanup`, because it didn't cause any problems in the few rebuilds I tried.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93900
+base-commit: 2bd78b209d1414751b74149db08208db7aaaf017
