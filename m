@@ -1,50 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Enable Qtile tests
-Date: Sun, 26 Jul 2020 20:34:21 +0000
-Message-ID: <93837.c664036817@nixpkgs.nixlore.dev>
-In-Reply-To: <93837@nixpkgs.nixlore.dev>
-References: <93837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pwntools + unicorn update
+Date: Sun, 26 Jul 2020 20:37:53 +0000
+Message-ID: <93927.rc460570796@nixpkgs.nixlore.dev>
+In-Reply-To: <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
+References: <93927@nixpkgs.nixlore.dev> <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93837#issuecomment-664036817
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927#discussion_r460570796
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the svg errors are due to env vars being lost somewhere again;
-```
-$ GDK_PIXBUF_MODULE_FILE= python
-Python 3.7.4 (default, Jul  8 2019, 18:31:06) 
-[GCC 7.4.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import cairocffi.pixbuf as p
->>> p.decode_to_pixbuf(open("wat.svg", "rb").read())
+> diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
+> @@ -1,18 +1,29 @@
+> [...]
+>  
+>    src = fetchurl {
+>      url    = "https://github.com/unicorn-engine/unicorn/archive/${version}.tar.gz";
+> -    sha256 = "0z01apwmvhvdldm372ww9pjfn45awkw3m90c0h4v0nj0ihmlysis";
+> +    sha256 = "05w43jq3r97l3c8ggc745ai8m5l93p1b6q6cfp1zwzz6hl5kifiv";
+>    };
+>  
+>    configurePhase = '' patchShebangs make.sh '';
 
-(process:27392): GdkPixbuf-WARNING **: 22:28:18.267: Cannot open pixbuf loader module file '': No such file or directory
-
-This likely means that your installation is broken.
-Try running the command
-  gdk-pixbuf-query-loaders > 
-to make things work again for the time being.
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/lyza33w1nam3y3h6qp8qm3habj3f6jbi-python3-3.7.4-env/lib/python3.7/site-packages/cairocffi/pixbuf.py", line 91, in decode_to_pixbuf
-    handle_g_error(error, gdk_pixbuf.gdk_pixbuf_loader_close(loader, error))
-  File "/nix/store/lyza33w1nam3y3h6qp8qm3habj3f6jbi-python3-3.7.4-env/lib/python3.7/site-packages/cairocffi/pixbuf.py", line 55, in handle_g_error
-    raise ImageLoadingError(message)
-cairocffi.pixbuf.ImageLoadingError: Pixbuf error: Unrecognized image file format
->>> 
-
-
-
-$ python
-Python 3.7.4 (default, Jul  8 2019, 18:31:06) 
-[GCC 7.4.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import cairocffi.pixbuf as p
->>> p.decode_to_pixbuf(open("wat.svg", "rb").read())
-(<cairocffi.pixbuf.Pixbuf object at 0x7f31ca4d7510>, 'svg')
->>> 
-
-```
+make.sh seems to be just a tiny wrapper around `make`. We could easily get rid of it.
