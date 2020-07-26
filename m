@@ -1,32 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nss: 3.54 -> 3.55
-Date: Sun, 26 Jul 2020 12:44:45 +0000
-Message-ID: <93910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nspr: 4.26 -> 4.27
+Date: Sun, 26 Jul 2020 12:44:46 +0000
+Message-ID: <93910.patch.194bb9fbbed6@nixpkgs.nixlore.dev>
+In-Reply-To: <93910@nixpkgs.nixlore.dev>
+References: <93910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93910/commits/194bb9fbbed6f2c3a0e0df68613329b72c77be28
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another month, another NSS release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93910
-base-commit: d489409aaa93cf70b57ad2c4b7986ea0acb78ec0
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 9ab89aaefbfe..8a16803fd8bf 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -2,7 +2,7 @@
+ , CoreServices ? null
+ , buildPackages }:
+ 
+-let version = "4.26"; in
++let version = "4.27"; in
+ 
+ stdenv.mkDerivation {
+   pname = "nspr";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "0gbp3g9p4nhf0zrlvqi5883sqb9zdw0wk83lccpgskxphlni97gw";
++    sha256 = "16z82qc1l4cqn66p59ai0dy9ycllywn4jlxhip1a605bns952jbd";
+   };
+ 
+   patches = [
