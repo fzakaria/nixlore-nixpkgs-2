@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 2.4.1 -> 2.4.2
-Date: Sun, 26 Jul 2020 22:37:53 +0000
-Message-ID: <93761.merged.1595803073@nixpkgs.nixlore.dev>
-In-Reply-To: <93761@nixpkgs.nixlore.dev>
-References: <93761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptOpenPGP: init at 1.12
+Date: Sun, 26 Jul 2020 22:55:50 +0000
+Message-ID: <93599.merged.1595804150@nixpkgs.nixlore.dev>
+In-Reply-To: <93599@nixpkgs.nixlore.dev>
+References: <93599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93761
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93599
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bf86fb483b9031c92e768373e7c9b82a3fa356b.
+Merged into master as 970b2b853d41ec80a3c2aba3e585f52818fbbfa3.
