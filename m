@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-dicts: add support for Danish dictionary
-Date: Sun, 26 Jul 2020 12:05:07 +0000
-Message-ID: <93651.rc460519055@nixpkgs.nixlore.dev>
-In-Reply-To: <93651.patch.472a5f689a7f@nixpkgs.nixlore.dev>
-References: <93651@nixpkgs.nixlore.dev> <93651.patch.472a5f689a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu: 1.4.10 -> 1.4.12
+Date: Sun, 26 Jul 2020 12:05:20 +0000
+Message-ID: <93906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93651#discussion_r460519055
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93906
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-> @@ -754,4 +753,33 @@ in rec {
-> [...]
-> +    unpackCmd = ''
-> +      unzip $src ${dictFileName}.dic ${dictFileName}.aff ${readmeFile} -d ${dictFileName}
-> +    '';
-> +
-> +    meta = with stdenv.lib; {
-> +      description = "Hunspell dictionary for Danish (Denmark) from Stavekontrolden";
-> +      homepage = "https://stavekontrolden.dk";
-> +      license = with stdenv.lib.licenses; [ gpl2 lgpl21 mpl11 ];
+###### Motivation for this change
 
-https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93906
+base-commit: a86f4110a769227c1c8bf7e88264c583bfdfd688
