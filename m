@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.44.7 -> 1.45.3
-Date: Sun, 26 Jul 2020 14:21:09 +0000
-Message-ID: <91777.merged.1595773269@nixpkgs.nixlore.dev>
-In-Reply-To: <91777@nixpkgs.nixlore.dev>
-References: <91777@nixpkgs.nixlore.dev>
+Subject: Re: Swap file created by the module not compatible with Linux 5.7
+Date: Sun, 26 Jul 2020 15:27:03 +0000
+Message-ID: <91986.c664002023@nixpkgs.nixlore.dev>
+In-Reply-To: <91986@nixpkgs.nixlore.dev>
+References: <91986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91777
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91986#issuecomment-664002023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 500f48b0dcb56b9fe14768a792de7003e1531bc6.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-do-i-set-up-a-swap-file/8323/3
