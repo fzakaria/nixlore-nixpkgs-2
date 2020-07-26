@@ -1,68 +1,63 @@
 From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] icon-slicer: init at 0.3
-Date: Sun, 26 Jul 2020 13:58:58 +0000
-Message-ID: <93917.patch.50e0de123279@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openzone-cursors: init at 1.2.9
+Date: Sun, 26 Jul 2020 13:58:59 +0000
+Message-ID: <93917.patch.cf68af0245b2@nixpkgs.nixlore.dev>
 In-Reply-To: <93917@nixpkgs.nixlore.dev>
 References: <93917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917/commits/50e0de123279a89f5352f848165f41be0f98b2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917/commits/cf68af0245b2029260e9a4d1cc8707b2aefd3670
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/icon-slicer/default.nix | 29 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/X11/icon-slicer/default.nix
+ pkgs/data/themes/openzone/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/data/themes/openzone/default.nix
 
-diff --git a/pkgs/tools/X11/icon-slicer/default.nix b/pkgs/tools/X11/icon-slicer/default.nix
+diff --git a/pkgs/data/themes/openzone/default.nix b/pkgs/data/themes/openzone/default.nix
 new file mode 100644
-index 000000000000..18d6d468af8c
+index 000000000000..cce23bd76ea0
 --- /dev/null
-+++ b/pkgs/tools/X11/icon-slicer/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, pkg-config, gdk-pixbuf, popt }:
++++ b/pkgs/data/themes/openzone/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, icon-slicer, xcursorgen }:
 +stdenv.mkDerivation rec {
-+  pname = "icon-slicer";
-+  version = "0.3";
++  pname = "openzone-cursors";
++  version = "1.2.9";
 +
-+  src = fetchurl {
-+    url = "https://freedesktop.org/software/icon-slicer/releases/icon-slicer-${version}.tar.gz";
-+    sha256 = "0kdnc08k2rs8llfg7xgvnrsk60x59pv5fqz6kn2ifnn2s1nj3w05";
++  src = fetchFromGitHub {
++    owner = "ducakar";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02c536mc17ccsrzgma366k3wlm02ivklvr30fafxl981zgghlii4";
 +  };
 +
-+  patches = [
-+    # Fixes hotspot `y` coordinate. The `x` coordinate is used on the y-axis.
-+    (fetchurl {
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/hotspotfix.patch?h=icon-slicer";
-+      sha256 = "1l1dc1x5p4hys02arkmq3x6b1xdi510969d25g928zr4gf4an03h";
-+    })
-+  ];
++  nativeBuildInputs = [ icon-slicer xcursorgen ];
 +
-+  nativeBuildInputs = [ popt pkg-config ];
-+  buildInputs = [ gdk-pixbuf ];
++  makeFlags = [ "DESTDIR=$(out)" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Utility for generating icon themes and libXcursor cursor themes";
-+    homepage = "https://www.freedesktop.org/wiki/Software/icon-slicer/";
++    description = "Clean and sharp X11/Wayland cursor theme";
++    homepage = "https://www.gnome-look.org/p/999999/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ zaninime ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be0c6266c4b9..72e3a995856b 100644
+index 72e3a995856b..7d2acc02eb85 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2362,6 +2362,8 @@ in
+@@ -20168,6 +20168,8 @@ in
  
-   inchi = callPackage ../development/libraries/inchi {};
+   open-sans = callPackage ../data/fonts/open-sans { };
  
-+  icon-slicer = callPackage ../tools/X11/icon-slicer { };
++  openzone-cursors = callPackage ../data/themes/openzone { };
 +
-   ifm = callPackage ../tools/graphics/ifm {};
+   orbitron = callPackage ../data/fonts/orbitron { };
  
-   ink = callPackage ../tools/misc/ink { };
+   orion = callPackage ../data/themes/orion {};
