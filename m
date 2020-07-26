@@ -1,25 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pwntools + unicorn update
-Date: Sun, 26 Jul 2020 16:46:45 +0000
-Message-ID: <93927.rc460548715@nixpkgs.nixlore.dev>
-In-Reply-To: <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
-References: <93927@nixpkgs.nixlore.dev> <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
+Date: Sun, 26 Jul 2020 16:46:56 +0000
+Message-ID: <93824.c664012038@nixpkgs.nixlore.dev>
+In-Reply-To: <93824@nixpkgs.nixlore.dev>
+References: <93824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927#discussion_r460548715
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#issuecomment-664012038
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
-> @@ -1,18 +1,25 @@
-> -{ stdenv, fetchurl, pkgconfig, python }:
-> +{ stdenv, fetchurl, pkgconfig, python, cmocka, hexdump, setuptools }:
->  
->  stdenv.mkDerivation rec {
->    pname = "unicorn-emulator";
-> -  version = "1.0.1";
-> +  version = "1.0.2-rc4";
+> For me it worked by building with qemu 5.1.0-rc1 and normally using fakeroot. At least sudo worked and I couldn't find something nonworking.
 
-We typically allow only final releases.
+Ah, because fakeroot makes `stat` etc return uid 0 for files owned by the current user (nixbld) these end up being owned by root in the generated image. It feels a bit accidental. :)
