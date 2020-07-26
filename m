@@ -1,17 +1,27 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] python: aiohue: 1.10.1 -> 2.1.0
-Date: Sun, 26 Jul 2020 12:00:33 +0000
-Message-ID: <93898.c663979236@nixpkgs.nixlore.dev>
-In-Reply-To: <93898@nixpkgs.nixlore.dev>
-References: <93898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell-dicts: add support for Danish dictionary
+Date: Sun, 26 Jul 2020 12:05:07 +0000
+Message-ID: <93651.rc460519055@nixpkgs.nixlore.dev>
+In-Reply-To: <93651.patch.472a5f689a7f@nixpkgs.nixlore.dev>
+References: <93651@nixpkgs.nixlore.dev> <93651.patch.472a5f689a7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93898#issuecomment-663979236
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93651#discussion_r460519055
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to the home-assistant, but basic discovery and light control seem to work.
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -754,4 +753,33 @@ in rec {
+> [...]
+> +    unpackCmd = ''
+> +      unzip $src ${dictFileName}.dic ${dictFileName}.aff ${readmeFile} -d ${dictFileName}
+> +    '';
+> +
+> +    meta = with stdenv.lib; {
+> +      description = "Hunspell dictionary for Danish (Denmark) from Stavekontrolden";
+> +      homepage = "https://stavekontrolden.dk";
+> +      license = with stdenv.lib.licenses; [ gpl2 lgpl21 mpl11 ];
 
-That said, it seems like only initial discovery of the hue bridge doesn't work. After I added the bridge, I could revert back the aiohue library back.
+https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206
