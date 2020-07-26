@@ -1,33 +1,47 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] ihatemoney: fix CVE-2020-15120
-Date: Sun, 26 Jul 2020 19:35:44 +0000
-Message-ID: <93935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.ihatemoney: 4.1 -> 4.1.4
+Date: Sun, 26 Jul 2020 19:35:45 +0000
+Message-ID: <93935.patch.3cf6501aaaff@nixpkgs.nixlore.dev>
+In-Reply-To: <93935@nixpkgs.nixlore.dev>
+References: <93935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93935/commits/3cf6501aaaff2926de82f5fea3b3bec8d2af8780
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CVE-2020-15120
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93935
-base-commit: 735df1a641946af4c2fd4bdb70321bc15928a2db
+ .../development/python-modules/ihatemoney/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
+index 5df5e6b18cd2..102ab10421cb 100644
+--- a/pkgs/development/python-modules/ihatemoney/default.nix
++++ b/pkgs/development/python-modules/ihatemoney/default.nix
+@@ -33,15 +33,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "ihatemoney";
+-  version = "4.1";
++  version = "4.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "spiral-project";
+     repo = pname;
+     rev = version;
+-    sha256 = "1ai7v2i2rvswzv21nwyq51fvp8lr2x2cl3n34p11br06kc1pcmin";
++    sha256 = "1k9pgjvhvmr9wh15zrsxi14cg1fvj41lz2pq9lm03crlxv0frbcm";
+   };
+ 
++  postPatch = ''
++    # remove patch release level pinning
++    sed -i 's/==\([0-9]*\.[0-9]*\).*"/~=\1"/' setup.py
++    # https://github.com/spiral-project/ihatemoney/issues/567
++    sed -i 's/WTForms~=2.2/WTForms>=2.1,<2.3/' setup.py
++  '';
++
+   propagatedBuildInputs = [
+     alembic
+     aniso8601
