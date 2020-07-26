@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
-Date: Sun, 26 Jul 2020 16:45:19 +0000
-Message-ID: <93824.c664011869@nixpkgs.nixlore.dev>
-In-Reply-To: <93824@nixpkgs.nixlore.dev>
-References: <93824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: 3.8.3 -> 3.8.5, 3.9.0a4 -> 3.9.0b5
+Date: Sun, 26 Jul 2020 16:45:55 +0000
+Message-ID: <93890.merged.1595781955@nixpkgs.nixlore.dev>
+In-Reply-To: <93890@nixpkgs.nixlore.dev>
+References: <93890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#issuecomment-664011869
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93890
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it worked by building with qemu 5.1.0-rc1 and using fakeroot. At least sudo worked and I couldn't find something nonworking. But there still were some strange file permissions in there.
+Merged into staging as ea25fc17932e23c856297c1a1da449e91bfc3ec7.
