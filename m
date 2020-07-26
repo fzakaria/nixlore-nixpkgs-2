@@ -1,32 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ihatemoney: fix CVE-2020-15120
-Date: Sun, 26 Jul 2020 20:44:00 +0000
-Message-ID: <93939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ihatemoney: fix CVE-2020-15120
+Date: Sun, 26 Jul 2020 20:44:01 +0000
+Message-ID: <93939.patch.2308771c764e@nixpkgs.nixlore.dev>
+In-Reply-To: <93939@nixpkgs.nixlore.dev>
+References: <93939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93939/commits/2308771c764e33ac610903706b5b65ba87fcec08
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix CVE-2020-15120
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93939
-base-commit: c28df9984b5164f396693101db74ae598af5eb01
+ pkgs/development/python-modules/ihatemoney/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
+index 38d762ec3607..02cb44354fbc 100644
+--- a/pkgs/development/python-modules/ihatemoney/default.nix
++++ b/pkgs/development/python-modules/ihatemoney/default.nix
+@@ -67,6 +67,11 @@ buildPythonPackage rec {
+       url = "https://github.com/spiral-project/ihatemoney/commit/6129191b26784b895e203fa3eafb89cee7d88b71.patch";
+       sha256 = "0yc24gsih9x3pnh2mhj4v5i71x02dq93a9jd2r8b1limhcl4p1sw";
+     })
++    (fetchpatch {
++      name = "CVE-2020-15120.patch";
++      url = "https://github.com/spiral-project/ihatemoney/commit/8d77cf5d5646e1d2d8ded13f0660638f57e98471.patch";
++      sha256 = "0y855sk3qsbpq7slj876k2ifa1lccc2dccag98pkyaadpz5gbabv";
++    })
+   ];
+ 
+   postPatch = ''
