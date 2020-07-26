@@ -1,47 +1,39 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.ihatemoney: 4.1 -> 4.1.4
-Date: Sun, 26 Jul 2020 19:35:45 +0000
-Message-ID: <93935.patch.3cf6501aaaff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ihatemoney: 4.1.4 -> 4.1.5
+Date: Sun, 26 Jul 2020 19:35:46 +0000
+Message-ID: <93935.patch.0c36b32c1104@nixpkgs.nixlore.dev>
 In-Reply-To: <93935@nixpkgs.nixlore.dev>
 References: <93935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93935/commits/3cf6501aaaff2926de82f5fea3b3bec8d2af8780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93935/commits/0c36b32c11047a5a4ccf0e9fab3c6dfbb2f9d2c3
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes CVE-2020-15120
 ---
- .../development/python-modules/ihatemoney/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ihatemoney/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
-index 5df5e6b18cd2..102ab10421cb 100644
+index 102ab10421cb..93439e489538 100644
 --- a/pkgs/development/python-modules/ihatemoney/default.nix
 +++ b/pkgs/development/python-modules/ihatemoney/default.nix
-@@ -33,15 +33,22 @@
+@@ -33,13 +33,13 @@
  
  buildPythonPackage rec {
    pname = "ihatemoney";
--  version = "4.1";
-+  version = "4.1.4";
+-  version = "4.1.4";
++  version = "4.1.5";
  
    src = fetchFromGitHub {
      owner = "spiral-project";
      repo = pname;
      rev = version;
--    sha256 = "1ai7v2i2rvswzv21nwyq51fvp8lr2x2cl3n34p11br06kc1pcmin";
-+    sha256 = "1k9pgjvhvmr9wh15zrsxi14cg1fvj41lz2pq9lm03crlxv0frbcm";
+-    sha256 = "1k9pgjvhvmr9wh15zrsxi14cg1fvj41lz2pq9lm03crlxv0frbcm";
++    sha256 = "07lkc0rhj6f4fka4m1vimycjxa452d8wlclknviqz2566gnb998n";
    };
  
-+  postPatch = ''
-+    # remove patch release level pinning
-+    sed -i 's/==\([0-9]*\.[0-9]*\).*"/~=\1"/' setup.py
-+    # https://github.com/spiral-project/ihatemoney/issues/567
-+    sed -i 's/WTForms~=2.2/WTForms>=2.1,<2.3/' setup.py
-+  '';
-+
-   propagatedBuildInputs = [
-     alembic
-     aniso8601
+   postPatch = ''
