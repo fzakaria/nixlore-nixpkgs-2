@@ -1,15 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
-Date: Sun, 26 Jul 2020 16:49:16 +0000
-Message-ID: <93824.c664012309@nixpkgs.nixlore.dev>
-In-Reply-To: <93824@nixpkgs.nixlore.dev>
-References: <93824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pwntools + unicorn update
+Date: Sun, 26 Jul 2020 16:50:18 +0000
+Message-ID: <93927.rc460549087@nixpkgs.nixlore.dev>
+In-Reply-To: <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
+References: <93927@nixpkgs.nixlore.dev> <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#issuecomment-664012309
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927#discussion_r460549087
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think the problem is that running `chown root:root` without root permissions wouldn't work so you use fakeroot to fool mkfs.ext4 into thinking its a file owned by root so it can build the correct file system. But honestly I don't know how nix works and if I'm right.
+> diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
+> @@ -1,18 +1,25 @@
+> [...]
+>  
+>    configurePhase = '' patchShebangs make.sh '';
+>    buildPhase = '' ./make.sh '' + stdenv.lib.optionalString stdenv.isDarwin "macos-universal-no";
+>    installPhase = '' env PREFIX=$out ./make.sh install '';
+>  
+> +  NIX_CFLAGS_COMPILE = "-Wno-error";
+> +  doCheck = true;
+> +  checkPhase = ''
+
+if I am correct this is the default. See `checkPhase` in `setup.sh`.
