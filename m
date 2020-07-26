@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocsigen=5Fserver:_fix_build;_2.15?= =?utf-8?q?.0_=E2=86=92_2.16.0?=
-Date: Sun, 26 Jul 2020 09:11:41 +0000
-Message-ID: <93612.c663962415@nixpkgs.nixlore.dev>
-In-Reply-To: <93612@nixpkgs.nixlore.dev>
-References: <93612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhugetlbfs: init at 2.22
+Date: Sun, 26 Jul 2020 09:12:08 +0000
+Message-ID: <93888.rc460501759@nixpkgs.nixlore.dev>
+In-Reply-To: <93888.patch.6ff5b33f8916@nixpkgs.nixlore.dev>
+References: <93888@nixpkgs.nixlore.dev> <93888.patch.6ff5b33f8916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93612#issuecomment-663962415
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93888#discussion_r460501759
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ocsigen-start
+> diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    "DOCDIR=$(doc)/share/doc/libhugetlbfs"
+> +  ] ++ map (n: "MANDIR${n}=$(man)/share/man/man${n}")
+> +    (lib.genList (n: toString (n + 1)) 8);
+> +
+> +  buildPhase = ''
+> +    # Default target builds tests as well, and the tests want a static
+> +    # libc.
+> +    make libs tools $makeFlags
+
+Same here. `buildFlags = [ "libs" "tools" ];` should work, please add an explanation comment otherwise.
