@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg22: fix reproducibility issue by applying a debian patch
-Date: Sun, 26 Jul 2020 21:16:17 +0000
-Message-ID: <93937.c664041518@nixpkgs.nixlore.dev>
-In-Reply-To: <93937@nixpkgs.nixlore.dev>
-References: <93937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
+Date: Sun, 26 Jul 2020 21:17:00 +0000
+Message-ID: <93836.rc460574550@nixpkgs.nixlore.dev>
+In-Reply-To: <93836.patch.19ba970732e3@nixpkgs.nixlore.dev>
+References: <93836@nixpkgs.nixlore.dev> <93836.patch.19ba970732e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93937#issuecomment-664041518
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r460574550
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fridh it seems this causes a lots of rebuilds - should I target this for the `staging` branch?
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  cmdlineArgs = "-c ${teleportYml}";
+> +
+> +in
+> +
+> +{
+> +  options = {
+> +    services.teleport = {
+> +      enable = mkOption {
+
+`mkEnableOption` preferred, though by no means required.
