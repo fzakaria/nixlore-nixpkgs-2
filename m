@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubebox: init at 0.8.0
-Date: Sat, 25 Jul 2020 18:07:26 +0000
-Message-ID: <92243.c663884260@nixpkgs.nixlore.dev>
-In-Reply-To: <92243@nixpkgs.nixlore.dev>
-References: <92243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] finalfrontier: init at 0.9.3
+Date: Sun, 26 Jul 2020 06:34:50 +0000
+Message-ID: <92253.merged.1595745290@nixpkgs.nixlore.dev>
+In-Reply-To: <92253@nixpkgs.nixlore.dev>
+References: <92253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92243#issuecomment-663884260
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92253
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/232
+Merged into master as 0f9afb2716c18cd8c02f5bd1b461b45fa8ff69b0.
