@@ -1,23 +1,17 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterhorn: fix build
-Date: Sun, 26 Jul 2020 11:29:01 +0000
-Message-ID: <92618.rc460515174@nixpkgs.nixlore.dev>
-In-Reply-To: <92618.rc451237255@nixpkgs.nixlore.dev>
-References: <92618@nixpkgs.nixlore.dev> <92618.rc451237255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] busybox: Add a default udhcpc dispatcher script
+Date: Sun, 26 Jul 2020 13:28:42 +0000
+Message-ID: <92581.c663988231@nixpkgs.nixlore.dev>
+In-Reply-To: <92581@nixpkgs.nixlore.dev>
+References: <92581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92618#discussion_r460515174
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92581#issuecomment-663988231
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -930,6 +930,9 @@ self: super: {
->    cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
->    stack = generateOptparseApplicativeCompletion "stack" super.stack;
->  
-> +  # matterhorn needs this
-> +  Unique = doJailbreak super.Unique;
+I noticed that this package does not have a maintainer.
 
-tada https://github.com/kapralVV/Unique/issues/5
+I would be okay with being added as a maintainer, though I am not yet a nix maintainer. Just to be sure, is that anything else to do than adding myself to `maintainer-list.nix` and to the `maintainer` field in the `busybox/default.nix`?
