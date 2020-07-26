@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ihatemoney: fix CVE-2020-15120
-Date: Sun, 26 Jul 2020 22:11:43 +0000
-Message-ID: <93939.merged.1595801503@nixpkgs.nixlore.dev>
-In-Reply-To: <93939@nixpkgs.nixlore.dev>
-References: <93939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptOpenPGP: init at 1.12
+Date: Sun, 26 Jul 2020 22:15:50 +0000
+Message-ID: <93599.c664047269@nixpkgs.nixlore.dev>
+In-Reply-To: <93599@nixpkgs.nixlore.dev>
+References: <93599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93939
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93599#issuecomment-664047269
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e3d1094d80657c4a44a99e7018345fe256f34f.
+> @stigtsp merge?
+
+Yes pls :)
