@@ -1,15 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: fix loading external https content
-Date: Sun, 26 Jul 2020 06:48:43 +0000
-Message-ID: <93852.merged.1595746123@nixpkgs.nixlore.dev>
-In-Reply-To: <93852@nixpkgs.nixlore.dev>
-References: <93852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-agent: fix on darwin
+Date: Sun, 26 Jul 2020 06:52:45 +0000
+Message-ID: <93850.c663945342@nixpkgs.nixlore.dev>
+In-Reply-To: <93850@nixpkgs.nixlore.dev>
+References: <93850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93852
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93850#issuecomment-663945342
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a60ad6402179521e45e89f54cf511a83899b29fe.
+Let the bot check the build.
+@GrahamcOfBorg build yubikey-agent
