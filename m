@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_flatpak:_1.6.3_=E2=86=92_1.8.1?=
-Date: Sun, 26 Jul 2020 11:56:17 +0000
-Message-ID: <93771.merged.1595764577@nixpkgs.nixlore.dev>
-In-Reply-To: <93771@nixpkgs.nixlore.dev>
-References: <93771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] python: aiohue: 1.10.1 -> 2.1.0
+Date: Sun, 26 Jul 2020 12:00:33 +0000
+Message-ID: <93898.c663979236@nixpkgs.nixlore.dev>
+In-Reply-To: <93898@nixpkgs.nixlore.dev>
+References: <93898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93771
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93898#issuecomment-663979236
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a86f4110a769227c1c8bf7e88264c583bfdfd688.
+I'm new to the home-assistant, but basic discovery and light control seem to work.
+
+That said, it seems like only initial discovery of the hue bridge doesn't work. After I added the bridge, I could revert back the aiohue library back.
