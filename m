@@ -1,17 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nothingelsematters" <nothingelsematters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 14 -> 15
-Date: Sun, 26 Jul 2020 10:15:56 +0000
-Message-ID: <93895.c663969475@nixpkgs.nixlore.dev>
-In-Reply-To: <93895@nixpkgs.nixlore.dev>
-References: <93895@nixpkgs.nixlore.dev>
+Subject: tdesktop update request
+Date: Sun, 26 Jul 2020 10:26:21 +0000
+Message-ID: <93899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93895#issuecomment-663969475
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93899
+X-GitHub-Login: nothingelsematters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @danieldk it's probably a very rare edge case but why not? Will you submit a report or should I take care of it?
+Please, update [tdesktop](https://github.com/NixOS/nixpkgs/blob/479db270fbbbdc6f9819544a44a513bec6c5da66/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix#L22): 2.1.13 -> 2.2.0
 
-Turns out there already was an issue about that https://github.com/gokcehan/lf/issues/191, so I added a comment to that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93899
