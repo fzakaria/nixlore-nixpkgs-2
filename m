@@ -1,33 +1,62 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "buffet" <niclas@countingsort.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kak-prelude: init at 2020-03-15
-Date: Sun, 26 Jul 2020 18:07:37 +0000
-Message-ID: <93931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kak-prelude: init at 2020-03-15
+Date: Sun, 26 Jul 2020 18:07:38 +0000
+Message-ID: <93931.patch.865ca3f8ba77@nixpkgs.nixlore.dev>
+In-Reply-To: <93931@nixpkgs.nixlore.dev>
+References: <93931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93931/commits/865ca3f8ba77734c7ef6b7749164bcbe7cc05f45
 X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a dependency for some other plugins (like newer versions of auto-pairs.kak).
-
-###### Things done2019-07-27
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files [the plugin] (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93931
-base-commit: b5e1dc11ce2624b132286ffbd725d980bf42e0ef
+ .../editors/kakoune/plugins/default.nix       |  1 +
+ .../editors/kakoune/plugins/kak-prelude.nix   | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/editors/kakoune/plugins/kak-prelude.nix
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/default.nix b/pkgs/applications/editors/kakoune/plugins/default.nix
+index 4e92887bccb3..915a5a9ec934 100644
+--- a/pkgs/applications/editors/kakoune/plugins/default.nix
++++ b/pkgs/applications/editors/kakoune/plugins/default.nix
+@@ -9,5 +9,6 @@
+   kak-fzf = pkgs.callPackage ./kak-fzf.nix { };
+   kak-plumb = pkgs.callPackage ./kak-plumb.nix { };
+   kak-powerline = pkgs.callPackage ./kak-powerline.nix { };
++  kak-prelude = pkgs.callPackage ./kak-prelude.nix { };
+   kak-vertical-selection = pkgs.callPackage ./kak-vertical-selection.nix { };
+ }
+diff --git a/pkgs/applications/editors/kakoune/plugins/kak-prelude.nix b/pkgs/applications/editors/kakoune/plugins/kak-prelude.nix
+new file mode 100644
+index 000000000000..ee9c125827c8
+--- /dev/null
++++ b/pkgs/applications/editors/kakoune/plugins/kak-prelude.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub }:
++stdenv.mkDerivation {
++  name = "kak-prelude";
++  version = "2020-03-15";
++
++  src = fetchFromGitHub {
++    owner = "alexherbo2";
++    repo = "prelude.kak";
++    rev = "05b2642b1e014bd46423f9d738cc38a624947b63";
++    sha256 = "180p8hq8z7mznzd9w9ma5as3ijs7zbzcj96prcpswqg263a0b329";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/kak/autoload/plugins
++    cp -r rc $out/share/kak/autoload/plugins/auto-pairs
++  '';
++
++  meta = with stdenv.lib;
++  { description = "Prelude of shell blocks for Kakoune.";
++    homepage = "https://github.com/alexherbo2/prelude.kak";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ buffet ];
++    platform = platforms.all;
++  };
++}
