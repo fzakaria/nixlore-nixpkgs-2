@@ -1,17 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.termonad: Fix dependency on gi-vte
-Date: Sun, 26 Jul 2020 12:26:28 +0000
-Message-ID: <93798.c663981655@nixpkgs.nixlore.dev>
-In-Reply-To: <93798@nixpkgs.nixlore.dev>
-References: <93798@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mdx:_1.6.0_=E2=86=92_1.7.0?=
+Date: Sun, 26 Jul 2020 12:29:01 +0000
+Message-ID: <93908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93798#issuecomment-663981655
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93908
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for the hint @cdepillabout , I was very much wondering how too achieve something like that. I kinda wonder, if there would ever be a reason not to use overrideScope …
+###### Motivation for this change
 
-Also when I look at your changes I get reminded of how sad it is, that we don‘t have better syntax for function composition …
+Compatibility with OCaml 4.11
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93908
+base-commit: 2bd78b209d1414751b74149db08208db7aaaf017
