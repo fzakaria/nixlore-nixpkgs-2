@@ -1,35 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.cohttp{,-lwt,-lwt-unix}:_2.5.1_?= =?utf-8?q?=E2=86=92_2.5.4?=
-Date: Sun, 26 Jul 2020 12:43:58 +0000
-Message-ID: <93909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.cohttp{,-lwt,-lwt-unix}:_2.5.1_?= =?utf-8?q?=E2=86=92_2.5.4?=
+Date: Sun, 26 Jul 2020 12:43:59 +0000
+Message-ID: <93909.patch.c07e253075b8@nixpkgs.nixlore.dev>
+In-Reply-To: <93909@nixpkgs.nixlore.dev>
+References: <93909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93909/commits/c07e253075b829b7a98ca009c3e1aefd7fa29c12
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Improved handling for unix domain sockets (with the breaking change of 2.5.2 reverted)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Also tested this PR against #88886, they don't break each other.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93909
-base-commit: 2bd78b209d1414751b74149db08208db7aaaf017
+ pkgs/development/ocaml-modules/cohttp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+index 386afe33d7bc..6cb802e437d7 100644
+--- a/pkgs/development/ocaml-modules/cohttp/default.nix
++++ b/pkgs/development/ocaml-modules/cohttp/default.nix
+@@ -5,11 +5,13 @@
+ 
+ buildDunePackage rec {
+ 	pname = "cohttp";
+-	version = "2.5.1";
++	version = "2.5.4";
++
++	minimumOCamlVersion = "4.04.1";
+ 
+ 	src = fetchurl {
+ 		url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-v${version}.tbz";
+-		sha256 = "0im91mi3nxzqfd7fs5r0zg5gsparfnf5zaz13mpw247hkd3y3396";
++		sha256 = "1q04spmki5zis5p5m1vs77i3k7ijm134j62g61071vblwx25z17a";
+ 	};
+ 
+ 	buildInputs = [ jsonm ppx_fields_conv ppx_sexp_conv ];
