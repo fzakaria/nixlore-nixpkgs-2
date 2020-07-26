@@ -1,55 +1,92 @@
 From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unicorn-emulator: 1.0.1 -> 1.0.2-rc4
-Date: Sun, 26 Jul 2020 16:17:48 +0000
-Message-ID: <93927.patch.8b633d8b3c6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python: pwntools: 4.1.1 -> 4.2.1
+Date: Sun, 26 Jul 2020 16:17:49 +0000
+Message-ID: <93927.patch.edfcd37def19@nixpkgs.nixlore.dev>
 In-Reply-To: <93927@nixpkgs.nixlore.dev>
 References: <93927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927/commits/8b633d8b3c6d0cabc0fa1b6a40adeb4f1de81166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927/commits/edfcd37def19e1b5b0feec13560c544ab16f5e19
 X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds tests
+The previous update broke the build, this updates fixes it
 ---
- .../libraries/unicorn-emu/default.nix         | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../python-modules/pwntools/default.nix       | 57 ++++++++++++++++---
+ 1 file changed, 49 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
-index 7917b6954064..3e10f492eb98 100644
---- a/pkgs/development/libraries/unicorn-emu/default.nix
-+++ b/pkgs/development/libraries/unicorn-emu/default.nix
-@@ -1,17 +1,25 @@
--{ stdenv, fetchurl, pkgconfig, python }:
-+{ stdenv, fetchurl, pkgconfig, python, cmocka, hexdump, writeScriptBin, binutils-unwrapped }:
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index e591d4a5f462..c7aae24f1dd8 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -1,19 +1,60 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy3k
+-, Mako, packaging, pysocks, pygments, ROPGadget
+-, capstone, paramiko, pip, psutil
+-, pyelftools, pyserial, dateutil
+-, requests, tox, unicorn, intervaltree, fetchpatch }:
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, Mako
++, packaging
++, pysocks
++, pygments
++, ROPGadget
++, capstone
++, paramiko
++, pip
++, psutil
++, pyelftools
++, pyserial
++, dateutil
++, requests
++, tox
++, unicorn
++, intervaltree
++, fetchpatch
++}:
  
- stdenv.mkDerivation rec {
-   pname = "unicorn-emulator";
--  version = "1.0.1";
-+  version = "1.0.2-rc4";
+ buildPythonPackage rec {
+-  version = "4.1.1";
++  version = "4.2.1";
+   pname = "pwntools";
  
-   src = fetchurl {
-     url    = "https://github.com/unicorn-engine/unicorn/archive/${version}.tar.gz";
--    sha256 = "0z01apwmvhvdldm372ww9pjfn45awkw3m90c0h4v0nj0ihmlysis";
-+    sha256 = "05w43jq3r97l3c8ggc745ai8m5l93p1b6q6cfp1zwzz6hl5kifiv";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "694ce7a6cfca0ad40eae36c1d2663c44eb953f84785c63daa9752b4dfa7f39d8";
++    sha256 = "1fh7sq9wrcfvn44qryln9cyg99pilvyq9bp80758lgdd6ss6hdqd";
    };
  
--  configurePhase = '' patchShebangs make.sh '';
--  buildPhase = '' ./make.sh '' + stdenv.lib.optionalString stdenv.isDarwin "macos-universal-no";
--  installPhase = '' env PREFIX=$out ./make.sh install '';
-+  PREFIX = placeholder "out";
-+  MACOS_UNIVERSAL = stdenv.lib.optionalString stdenv.isDarwin "no";
-+  NIX_CFLAGS_COMPILE = "-Wno-error";
+-  propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests tox unicorn intervaltree ];
++  # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
++  # but since that is a niche use case and it requires extra work to get unicorn 1.0.2rc3 to work we relax
++  # the bound here. Check if this is still necessary when updating!
++  postPatch = ''
++    sed -i 's/unicorn>=1.0.2rc1,<1.0.2rc4/unicorn>=1.0.2rc1/' setup.py
++  '';
 +
-+  doCheck = !stdenv.isDarwin;
-+
-+  checkInputs = [
-+    cmocka
-+    hexdump
-+    python.pkgs.setuptools
++  propagatedBuildInputs = [
++    Mako
++    packaging
++    pysocks
++    pygments
++    ROPGadget
++    capstone
++    paramiko
++    pip
++    psutil
++    pyelftools
++    pyserial
++    dateutil
++    requests
++    tox
++    unicorn
++    intervaltree
 +  ];
  
-   nativeBuildInputs = [ pkgconfig python ];
-   enableParallelBuilding = true;
+   doCheck = false; # no setuptools tests for the package
+ 
