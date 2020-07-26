@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/yubikey-agent: add missing mkIf
-Date: Sun, 26 Jul 2020 07:36:56 +0000
-Message-ID: <93892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/yubikey-agent: add missing mkIf
+Date: Sun, 26 Jul 2020 07:36:57 +0000
+Message-ID: <93892.patch.ebfae8267433@nixpkgs.nixlore.dev>
+In-Reply-To: <93892@nixpkgs.nixlore.dev>
+References: <93892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93892/commits/ebfae82674331b785274dee363f5bd353d285a23
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 This accidentially added pkgs.yubikey-agent to
 environment.systemPackages unconditionally.
-
-Add the missing `mkIf cfg.enable` to only do when the module is enabled.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93892
-base-commit: b49e7987632e4c7ab3a093fdfc433e1826c4b9d7
+ nixos/modules/services/security/yubikey-agent.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
+index ac5d7054b2bb..2972c64a3641 100644
+--- a/nixos/modules/services/security/yubikey-agent.nix
++++ b/nixos/modules/services/security/yubikey-agent.nix
+@@ -41,7 +41,7 @@ in
+     };
+   };
+ 
+-  config = {
++  config = mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
+     systemd.packages = [ cfg.package ];
+ 
+@@ -51,11 +51,10 @@ in
+       path = [ pkgs.pinentry.${pinentryFlavor} ];
+     };
+ 
+-    environment.extraInit = optionalString cfg.enable
+-      ''
+-        if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
+-          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
+-        fi
+-      '';
++    environment.extraInit = ''
++      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
++        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/yubikey-agent/yubikey-agent.sock"
++      fi
++    '';
+   };
+ }
