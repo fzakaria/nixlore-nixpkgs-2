@@ -1,35 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: disable flaky test "udp_multicast_join" on darwin
-Date: Sun, 26 Jul 2020 12:47:15 +0000
-Message-ID: <93911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: disable flaky test "udp_multicast_join" on darwin
+Date: Sun, 26 Jul 2020 12:47:16 +0000
+Message-ID: <93911.patch.5c7dc7eadd59@nixpkgs.nixlore.dev>
+In-Reply-To: <93911@nixpkgs.nixlore.dev>
+References: <93911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93911/commits/5c7dc7eadd591b4f1bdb9f1ba3780a5e506a14d0
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm working on changes to the darwin stdenv on a headless Catalina machine and this test always fails.
-
-There's been some previous work by @basvandijk at https://github.com/libuv/libuv/issues/2675#issuecomment-582939649, and https://github.com/NixOS/nixpkgs/pull/79381 but the resolution there didn't include this test and the discussion didn't mention it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93911
-base-commit: d489409aaa93cf70b57ad2c4b7986ea0acb78ec0
+ pkgs/development/libraries/libuv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 3462c423ffde..aca345e6bbff 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+         "tcp_open" "tcp_write_queue_order" "tcp_try_write" "tcp_writealot"
+         "multiple_listen" "delayed_accept"
+         "shutdown_close_tcp" "shutdown_eof" "shutdown_twice" "callback_stack"
+-        "tty_pty" "condvar_5" "hrtime"
++        "tty_pty" "condvar_5" "hrtime" "udp_multicast_join"
+         # Tests that fail when sandboxing is enabled.
+         "fs_event_close_in_callback" "fs_event_watch_dir" "fs_event_error_reporting"
+         "fs_event_watch_dir_recursive" "fs_event_watch_file"
