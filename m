@@ -1,94 +1,47 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: building jdk14 fails
-Date: Sun, 26 Jul 2020 14:49:53 +0000
-Message-ID: <93922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] oci-tools: Adds additional arguments and fixes a bug
+Date: Sun, 26 Jul 2020 14:52:57 +0000
+Message-ID: <93923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93922
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93923
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
- building the package `jdk14` fails.
+##### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `NIX_PATH=nixpkgs=https://github.com/nixos/nixpkgs/archive/master.tar.gz nix-shell --pure -p jdk14`
-2. execute and wait
+This improves the `pkgs.ociTools.buildContainer` with some additional arguments. It also formats the file and fixes a bug where one of the arguments was unused.
 
-**Expected behavior**
- Successfully building jdk14.
+Assuming the new arguments are left with default values, the derivation is almost identical to what it was before this commit. The only different is that the key `process.env` in `config.json` was not present before, while after this commit it will be an empty dictionary.
 
-**Notify maintainers**
-@edwtjo 
+I am currently using this improved `ociTools` on my machine to build an ephemeral tor-browser inside a container, which is then started with `runc`.
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.7, NixOS, 20.09pre-git (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre235279.5717d9d2f7c"`
- - channels(sivizius): `""`
- - nixpkgs: `/nix/store/sg3gjhyhpln88cavabdpgaf5lzgmdb9p-master.tar.gz`
-```
+The added arguments are:
 
-**Error**
-```
-…
-Tools summary:
-* Boot JDK:       openjdk version "13.0.2" 2020-01-14 OpenJDK Runtime Environment AdoptOpenJDK (build 13.0.2+8) OpenJDK 64-Bit Server VM AdoptOpenJDK (build 13.0.2+8, mixed mode, sharing)  (at /nix/store/jpmmdsyr8ws0kcr9mxqlpdqbk5mjn1zh-adoptopenjdk-hotspot-bin-13.0.2)
-* Toolchain:      gcc (GNU Compiler Collection)
-* C Compiler:     Version 9.3.0 (at /nix/store/q4xzgxvcbdy30cyd609y2cs5a50fwdrk-gcc-wrapper-9.3.0/bin/gcc)
-* C++ Compiler:   Version 9.3.0 (at /nix/store/q4xzgxvcbdy30cyd609y2cs5a50fwdrk-gcc-wrapper-9.3.0/bin/g++)
+* `uid` => put into `process.user.uid` in `config.json`
+* `gid` => put into `process.user.gid` in `config.json`
+* `processEnv` => mapped to the right format and put into `process.env` in `config.json`.
+* `namespaces` => mapped to the right format and put into `linux.namespaces` in `config.json`.
+* `shm-size` => put into the mount options for the `/dev/shm` mount entry in `config.json`.
+* `extraConfig` => merged with the existing attributes in `config.json`.
+* `extraSetupCommands` => run as part of the command to build the derivation. Useful for e.g. creating extra directories in the resulting rootfs.
 
-Build performance summary:
-* Cores to use:   8
-* Memory limit:   15837 MB
+###### Things done
 
-The following warnings were produced. Repeated here for convenience:
-WARNING: Ignoring value of READELF from the environment. Use command line variables instead.
-WARNING: Ignoring value of AR from the environment. Use command line variables instead.
-WARNING: Ignoring value of STRIP from the environment. Use command line variables instead.
-WARNING: Ignoring value of NM from the environment. Use command line variables instead.
-WARNING: Ignoring value of OBJCOPY from the environment. Use command line variables instead.
-WARNING: Ignoring value of OBJDUMP from the environment. Use command line variables instead.
-
-building
-build flags: SHELL=/nix/store/58in3hsawf6g1adx99sphi460nzmaqxq-bash-4.4-p23/bin/bash all
-Note: Command line contains non-control variables:
-* SHELL=/nix/store/58in3hsawf6g1adx99sphi460nzmaqxq-bash-4.4-p23/bin/bash
-Make sure it is not mistyped, and that you intend to override this variable.
-'make help' will list known control variables.
-
-Note: Command line contains non-control variables:
-* SHELL=/nix/store/58in3hsawf6g1adx99sphi460nzmaqxq-bash-4.4-p23/bin/bash
-Make sure it is not mistyped, and that you intend to override this variable.
-'make help' will list known control variables.
-
-Building target 'all' in configuration 'linux-x86_64-server-release'
-make[3]: *** No rule to make target '/build/jdk14u-jdk-14.0.1-ga/build/linux-x86_64-server-release/buildtools/langtools_tools_classes/_the.BUILD_TOOLS_LANGTOOLS.vardeps', needed by '/build/jdk14u-jdk-14.0.1-ga/build/linux-x86_64-server-release/buildtools/langtools_tools_classes/_the.BUILD_TOOLS_LANGTOOLS_batch'.  Stop.
-make[3]: *** Waiting for unfinished jobs....
-make[2]: *** [make/Main.gmk:70: buildtools-langtools] Error 2
-make[2]: *** Waiting for unfinished jobs....
-make[3]: *** No rule to make target '/build/jdk14u-jdk-14.0.1-ga/build/linux-x86_64-server-release/make-support/vardeps/make/ModuleWrapper.gmk/java.base/ORDERED_CFG_VARIANTS.vardeps', needed by '/build/jdk14u-jdk-14.0.1-ga/build/linux-x86_64-server-release/support/modules_libs/java.base/jvm.cfg'.  Stop.
-make[3]: *** Waiting for unfinished jobs....
-make[2]: *** [make/Main.gmk:158: java.base-copy] Error 2
-
-ERROR: Build failed for target 'all' in configuration 'linux-x86_64-server-release' (exit code 2)
-
-No indication of failed target found.
-Hint: Try searching the build log for '] Error'.
-Hint: See doc/building.html#troubleshooting for assistance.
-
-make[1]: *** [/build/jdk14u-jdk-14.0.1-ga/make/Init.gmk:312: main] Error 2
-make: *** [/build/jdk14u-jdk-14.0.1-ga/make/Init.gmk:186: all] Error 2
-builder for '/nix/store/qipiakc4i8snjh7696r5bn9z25nf8b43-openjdk-14.0.1-ga.drv' failed with exit code 2
-error: build of '/nix/store/qipiakc4i8snjh7696r5bn9z25nf8b43-openjdk-14.0.1-ga.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93922
+GitHub: https://github.com/NixOS/nixpkgs/pull/93923
+base-commit: ff5bdca1edb392c5e0159ed9d77cc4673fa37225
