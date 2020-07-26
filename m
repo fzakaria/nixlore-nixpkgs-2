@@ -1,15 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: 2.1.15852 -> 2.1.16102
-Date: Sun, 26 Jul 2020 19:32:18 +0000
-Message-ID: <93929.c664030571@nixpkgs.nixlore.dev>
-In-Reply-To: <93929@nixpkgs.nixlore.dev>
-References: <93929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] ihatemoney: fix CVE-2020-15120
+Date: Sun, 26 Jul 2020 19:35:44 +0000
+Message-ID: <93935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93929#issuecomment-664030571
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93935
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out I cant do anything because OfBorg checks the merged PR rather than the tip. My bad, TIL.
+###### Motivation for this change
+
+CVE-2020-15120
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93935
+base-commit: 735df1a641946af4c2fd4bdb70321bc15928a2db
