@@ -1,24 +1,32 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium seems blurry since 81 -> 83 update
-Date: Sun, 26 Jul 2020 04:20:16 +0000
-Message-ID: <89512.c663933846@nixpkgs.nixlore.dev>
-In-Reply-To: <89512@nixpkgs.nixlore.dev>
-References: <89512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Sun, 26 Jul 2020 05:19:08 +0000
+Message-ID: <89453.c663937242@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-663933846
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-663937242
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately in Chromium 84.0.4147.89, without `--force-device-scale-factor=1`, I still get blurriness and the same `devicePixelRatio`:
+> I appreciate you stepping in. I'm still very concerned since it
+> appears that we're just sweeping away the issues (When should we merge
+> a PR? Should we allow incremental fixes vs permanent ones? What does
+> appropriate behavior look like? How much does reported user pain
+> matter vs incremental work? Should we have reviewers who disagree with
+> code someone is writing be allowed to pick up their reviews? How do we
+> handle disagreements on design decisions? Do reviewers have enough
+> support here? I may very well be overwhelming people with my questions
+> + driving someone else out of the community).
 
-```
-› window.devicePixelRatio
-‹ 1.0026346445083618
-```
+I don't want to distract from the code in this thread, but discussions
+in this area are absolutely important -- if you'd like to talk more to
+me about it (no pressure!) I'm qyliss on IRC. :)
 
-I never got around to investigating from where this number comes.
+> These aren't fun discussions (I'm certainly not having any fun and I
+> expect no one else is either), but they're important ones.
 
-As for `--force-device-scale-factor=1`, ultimately it was a Chromium developer by the username of "futhark" who [suggested that](https://bugs.chromium.org/p/chromium/issues/detail?id=1087109#c10).
+Totally agree.
