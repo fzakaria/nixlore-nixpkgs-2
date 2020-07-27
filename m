@@ -1,32 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "albakham" <albakham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git: sysconfdir is "$out/etc" on Darwin, but "/etc" on all other platforms
-Date: Mon, 27 Jul 2020 12:47:13 +0000
-Message-ID: <93784.c664374763@nixpkgs.nixlore.dev>
-In-Reply-To: <93784@nixpkgs.nixlore.dev>
-References: <93784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sublime-music: 0.11.0 -> 0.11.7
+Date: Mon, 27 Jul 2020 12:52:50 +0000
+Message-ID: <93970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93784#issuecomment-664374763
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93970
+X-GitHub-Login: albakham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **(1) The current implementation of this package does not follow this guidance.**
-> 
-> How do y'all recommend bringing the package in line with this guidance without breaking the existing Darwin behavior?
+###### Motivation for this change
 
-Do we need to not break the existing behaviour? Would it be unreasonable to start using `/etc/gitconfig` and mention that people should add `credential.helper=osxkeychain` to there in the release notes?
+Update to recent release 0.11.7
 
-Alternately, we could patch the [`credential_init`](https://github.com/git/git/blob/07d8ea56f2ecb64b75b92264770c0a664231ce17/credential.c#L11-L15) function to prepend `osxkeychain` to `helpers` on Darwin, as [if it were in the config](https://github.com/git/git/blob/07d8ea56f2ecb64b75b92264770c0a664231ce17/credential.c#L58).
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> **(2) Git does not provide any mechanism other than `sysconfdir` to change default behaviors for an installed package.**
-> 
-> Git's mechanisms for introducing configuration exist at the "system" (a.k.a. `/etc/gitconfig`), "global" (a.k.a. `~/.gitconfig`), "repo", and "worktree" layers. If a system-installed package isn't controlling the "system" file, then which of these should it use?
-
-Neither. All these configuration files should be under full control of the system administrator. Software should have sane defaults (stored either in the `datadir` or in the program itself) and administrator would just override it. Since git does not store the default config values in datadir, we would need to change the defaults in the program, as suggested in the previous paragraph.
-
-> For any subpackage of git that needs to change the default behavior (see the two credential helper examples referenced in this issue, both in the current package and in a not-so-hypothetical subpackage), this guidance makes it challenging to implement at all (i.e., override `makeFlags`), and impossible to implement in a way that doesn't break `/etc/gitconfig`.
-
-I do not think installing programs should change configuration files, that leads to conflicts. At most, they should be linked to some nexus location, typically the `${foo}.d` directories ([example of such overriding](https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html#Configuration%20Directories%20and%20Precedence)).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93970
+base-commit: b6c3c725c61f297744cdb8609d87e9e49969bd5e
