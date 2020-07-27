@@ -1,19 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Partial revert of #76542's strict hostname checks
-Date: Mon, 27 Jul 2020 21:13:55 +0000
-Message-ID: <94022.r456130939@nixpkgs.nixlore.dev>
-In-Reply-To: <94022@nixpkgs.nixlore.dev>
-References: <94022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
+Date: Mon, 27 Jul 2020 21:14:03 +0000
+Message-ID: <93836.rc461173801@nixpkgs.nixlore.dev>
+In-Reply-To: <93836.rc460574314@nixpkgs.nixlore.dev>
+References: <93836@nixpkgs.nixlore.dev> <93836.rc460574314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022#pullrequestreview-456130939
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r461173801
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      dataDir = mkOption {
+> +        type = types.path;
+> +        default = "/var/lib/teleport/";
+> +        description = ''
+> +          Directory to store Teleport Service data.
+> +        '';
+> +      };
+> +      configText = mkOption {
 
-Before we merge this we also need to update the release notes in `nixos/doc/manual/release-notes/rl-2009.xml`.
+I was mentioning the note you made above:
+```
+  # This becomes the main config file
+  # To be used in the future when I add seperate option sections for each part of teleport
+  # Rather then writing a single yaml file directly into your nix file.
+```
 
-Other than that I'm fine if we don't enforce the recommendations / best practices anymore (enforcing a recommended syntax was always critical and for that reason I guess I'd actually even prefer only documenting the recommendation in the option instead of enforcing it - but personally I'm fine with it either way and I'd prefer the current implementation if it where only enforced by Linux/systemd).
+Since the file format is `yaml` this maps nicely to a `nix` attribute set. Very shortly `nix` will have even nicer support for this, see https://github.com/NixOS/nixpkgs/pull/75584 if interested.
