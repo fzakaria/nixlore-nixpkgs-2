@@ -1,19 +1,34 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fomichevmi" <fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
-Date: Mon, 27 Jul 2020 11:55:25 +0000
-Message-ID: <93946.c664351988@nixpkgs.nixlore.dev>
-In-Reply-To: <93946@nixpkgs.nixlore.dev>
-References: <93946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchmavenartifact: switch maven repository to https
+Date: Mon, 27 Jul 2020 11:55:56 +0000
+Message-ID: <93966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#issuecomment-664351988
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93966
+X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this really related to #92807? Your case seems to differ since that issue was fixed by the update to Mesa 20.1.3 which didn't fix it for you. So you seem to be hitting another issue.
 
-I'm not sure if it's the same problem everyone in that thread was having, but this comment mentions `ac_rtld error: !part->elf`, which I believe is caused by the cache collision:
+###### Motivation for this change
+An attempt to access maven via http protocol ends up with http 501 response. Has to be switched to https.
+Sonatype public repository is not accessible any longer
 
-https://github.com/NixOS/nixpkgs/issues/92807#issuecomment-657065751
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93966
+base-commit: 1e6079d819259c185ccfbc17277783c32723f556
