@@ -1,34 +1,44 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] finalfrontier: 0.9.3 -> 0.9.4
-Date: Mon, 27 Jul 2020 09:04:20 +0000
-Message-ID: <93960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] finalfrontier: 0.9.3 -> 0.9.4
+Date: Mon, 27 Jul 2020 09:04:21 +0000
+Message-ID: <93960.patch.655d9029096c@nixpkgs.nixlore.dev>
+In-Reply-To: <93960@nixpkgs.nixlore.dev>
+References: <93960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93960/commits/655d9029096c22d6d5a9871ed40d2a3633cc0221
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 https://github.com/finalfusion/finalfrontier/releases/tag/0.9.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93960
-base-commit: 7bf0f7301a3fdd8478e8abe81df96fbbff5fb9e7
+ .../science/machine-learning/finalfrontier/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/finalfrontier/default.nix b/pkgs/applications/science/machine-learning/finalfrontier/default.nix
+index c0cb8a623516..8a4d5acede0f 100644
+--- a/pkgs/applications/science/machine-learning/finalfrontier/default.nix
++++ b/pkgs/applications/science/machine-learning/finalfrontier/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "finalfrontier";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "finalfusion";
+     repo = pname;
+     rev = version;
+-    sha256 = "1mb8m1iabaikjc1kn8n6z3zlp50gxm5dgpfvhh9pc4ys63ymcy09";
++    sha256 = "1lvwv238p8hrl4sc5pmnvaargl2dd25p44gxl3kibq5ng03afd0n";
+   };
+ 
+-  cargoSha256 = "138dlqjza98x1m6igi4xkyypl0mfplvzkqk63bbna0vkma8y66gw";
++  cargoSha256 = "1ibn22v24brdlrar6j7fryiwimbbw7byak265hrw7a5agf1799x0";
+ 
+   nativeBuildInputs = [
+     installShellFiles
