@@ -1,34 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
-Date: Mon, 27 Jul 2020 21:14:03 +0000
-Message-ID: <93836.rc461173801@nixpkgs.nixlore.dev>
-In-Reply-To: <93836.rc460574314@nixpkgs.nixlore.dev>
-References: <93836@nixpkgs.nixlore.dev> <93836.rc460574314@nixpkgs.nixlore.dev>
+Subject: Re: Requiring `hostname` to be a single domain label is fairly heavy handed for some networks
+Date: Mon, 27 Jul 2020 21:27:35 +0000
+Message-ID: <94011.c664647631@nixpkgs.nixlore.dev>
+In-Reply-To: <94011@nixpkgs.nixlore.dev>
+References: <94011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r461173801
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-664647631
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +      dataDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/lib/teleport/";
-> +        description = ''
-> +          Directory to store Teleport Service data.
-> +        '';
-> +      };
-> +      configText = mkOption {
+> This has broken large corporate users whose networks by convention use the FQDN as their hostname, and who also have decades of history and infrastructure built around this.
 
-I was mentioning the note you made above:
-```
-  # This becomes the main config file
-  # To be used in the future when I add seperate option sections for each part of teleport
-  # Rather then writing a single yaml file directly into your nix file.
-```
+This is of course a problem that we'd like to avoid (as with any breaking changes) but tbh I don't really understand that argument. Couldn't they just easily revert the relevant commit in their fork?
 
-Since the file format is `yaml` this maps nicely to a `nix` attribute set. Very shortly `nix` will have even nicer support for this, see https://github.com/NixOS/nixpkgs/pull/75584 if interested.
+> This point about not being a strict requirement, I think, should not be made in to a strict requirement at our level.
+
+Anyway, that's certainly a valid argument. And in #76542 it was only ever made into a strict requirement since NixOS also provides `networking.domain` which makes our case a bit different. But since only `networking.hostName` affects the kernel's node name I'm ok if we wouldn't want to enforce it for that reason (and to allow additional characters).
+
+But we also need to consider that allowing dots in `networking.hostName` makes some NixOS implementations and checks more difficult and can lead to non-obvious configurations issues that can be hard to find (I think there was a comment about Postfix in the PR but I couldn't find it anymore).
