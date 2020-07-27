@@ -1,36 +1,78 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] go: 1.14.5 -> 1.14.6
-Date: Mon, 27 Jul 2020 01:45:43 +0000
-Message-ID: <93943.patch.4c99c5543ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] qutebrowser: re-add option to control the browser backend
+Date: Mon, 27 Jul 2020 01:45:44 +0000
+Message-ID: <93943.patch.322d13eb6746@nixpkgs.nixlore.dev>
 In-Reply-To: <93943@nixpkgs.nixlore.dev>
 References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/4c99c5543ca2dabd6efe136f2e3ccdb95ee9156b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/322d13eb6746f63b4eb29211b2455213c7fa866d
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../browsers/qutebrowser/default.nix          | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index ebefe90cb4af..d9fc67cf46ee 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -31,11 +31,11 @@ in
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index f65ae2f46956..82ec598371ae 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -2,8 +2,9 @@
+ , mkDerivationWith, wrapQtAppsHook, wrapGAppsHook, qtbase, glib-networking
+ , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxml2
+ , libxslt, gst_all_1 ? null
+-, withPdfReader        ? true
+-, withMediaPlayback    ? true
++, withPdfReader      ? true
++, withMediaPlayback  ? true
++, backend            ? "webkit"
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.5";
-+  version = "1.14.6";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0p1i80j3dk597ph5h6mvvv8p7rbzwmxdfb6558amcpkkj060hk6a";
-+    sha256 = "02acr52bxfjlr3m11576gdwn8hjv1pr2pffcis913m0m31w9vz3k";
+ assert withMediaPlayback -> gst_all_1 != null;
+@@ -19,6 +20,14 @@ let
+     stripRoot = false;
    };
  
-   # perl is used for testing go vet
++  backendPackage =
++   if backend == "webengine" then python3Packages.pyqtwebengine else
++   if backend == "webkit"    then python3Packages.pyqt5_with_qtwebkit else
++   throw ''
++     Unknown qutebrowser backend "${backend}".
++     Valid choices are qtwebengine (recommended) or qtwebkit.
++   '';
++
+ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+   version = "1.13.0";
+@@ -46,16 +55,14 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+-    pyyaml pyqt5 pyqtwebengine jinja2 pygments
++    pyyaml backendPackage jinja2 pygments
+     pypeg2 cssutils pyopengl attrs setuptools
+     # scripts and userscripts libs
+     tldextract beautifulsoup4
+     pyreadability pykeepass stem
+   ];
+ 
+-  patches = [
+-    ./fix-restart.patch
+-  ];
++  patches = [ ./fix-restart.patch ];
+ 
+   dontWrapGApps = true;
+   dontWrapQtApps = true;
+@@ -101,7 +108,8 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   postFixup = ''
+     wrapProgram $out/bin/qutebrowser \
+       "''${gappsWrapperArgs[@]}" \
+-      "''${qtWrapperArgs[@]}"
++      "''${qtWrapperArgs[@]}" \
++      --add-flags '--backend ${backend}'
+   '';
+ 
+   meta = with stdenv.lib; {
