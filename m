@@ -1,33 +1,97 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] finalfusion-utils: init at 0.11.2
-Date: Mon, 27 Jul 2020 06:58:24 +0000
-Message-ID: <93954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] finalfusion-utils: init at 0.11.2
+Date: Mon, 27 Jul 2020 06:58:25 +0000
+Message-ID: <93954.patch.2e97f552fdb0@nixpkgs.nixlore.dev>
+In-Reply-To: <93954@nixpkgs.nixlore.dev>
+References: <93954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93954/commits/2e97f552fdb0deefee54dbba6a970c0063c209f0
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Utility for converting, quantizing, and inspecting word embeddings.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93954
-base-commit: 7bf0f7301a3fdd8478e8abe81df96fbbff5fb9e7
+ .../finalfusion-utils/default.nix             | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/applications/science/machine-learning/finalfusion-utils/default.nix
+
+diff --git a/pkgs/applications/science/machine-learning/finalfusion-utils/default.nix b/pkgs/applications/science/machine-learning/finalfusion-utils/default.nix
+new file mode 100644
+index 000000000000..80fc8127cd2f
+--- /dev/null
++++ b/pkgs/applications/science/machine-learning/finalfusion-utils/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, blas
++, gfortran
++, lapack
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "finalfusion-utils";
++  version = "0.11.2";
++
++  src = fetchFromGitHub {
++    owner = "finalfusion";
++    repo = pname;
++    rev = version;
++    sha256 = "1y2ik3qj2wbjnnk7bbglwbvyvbm5zfk7mbd1gpxg4495nzlf2jhf";
++  };
++
++  cargoSha256 = "19yay31f76ns1d6b6k9mgw5mrl8zg69y229ca6ssyb2z82gyhsnw";
++
++  # Enables build against a generic BLAS.
++  cargoBuildFlags = [
++    "--features"
++    "netlib"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = [
++    blas
++    gfortran.cc.lib
++    lapack
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
++  ];
++
++  postInstall = ''
++    # Install shell completions
++    for shell in bash fish zsh; do
++      $out/bin/finalfusion completions $shell > finalfusion.$shell
++    done
++    installShellCompletion finalfusion.{bash,fish,zsh}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Utility for converting, quantizing, and querying word embeddings";
++    homepage = "https://github.com/finalfusion/finalfusion-utils/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ danieldk ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad265ff2fd69..20147c43f8c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19835,6 +19835,10 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  finalfusion-utils = callPackage ../applications/science/machine-learning/finalfusion-utils {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   flacon = libsForQt5.callPackage ../applications/audio/flacon { };
+ 
+   flexget = callPackage ../applications/networking/flexget { };
