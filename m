@@ -1,17 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud: restrict web server support to nginx; stop sharing nginx user/group; improve setup service
-Date: Mon, 27 Jul 2020 12:21:22 +0000
-Message-ID: <93584.r455728497@nixpkgs.nixlore.dev>
-In-Reply-To: <93584@nixpkgs.nixlore.dev>
-References: <93584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
+Date: Mon, 27 Jul 2020 12:24:00 +0000
+Message-ID: <93946.rc460851558@nixpkgs.nixlore.dev>
+In-Reply-To: <93946.rc460817589@nixpkgs.nixlore.dev>
+References: <93946@nixpkgs.nixlore.dev> <93946.rc460817589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93584#pullrequestreview-455728497
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#discussion_r460851558
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -57,7 +57,7 @@ stdenv.mkDerivation {
+>    patches = [
+>      ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
+>      ./opencl-install-dir.patch
+> -    ./disk_cache-include-dri-driver-path-in-cache-key.patch
 
-Looking good :+1:
+I did a somewhat thorough check.  All the dri and vulkan drivers have build-id.
+
+`lib/dri/radeonsi_drv_video.so` does not have build-id, and does contain `si_disk_cache_create`.  I'm not sure if that's a problem.  None of the `_drv_video.so` libs or vdpau libs have build-id.
+
+The problem with the cache key patch is that it only affects the actual disk cache keys, not other uses of `cache_uuid`, such as the one in radv.
+
+I'd be happy just to merge a23c6888d399b291ba691e43028e1b295ad10efc while this gets investigated more.
