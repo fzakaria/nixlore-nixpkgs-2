@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 3.3.1 -> 3.8.0
-Date: Sun, 26 Jul 2020 21:36:41 +0000
-Message-ID: <92691.merged.1595799401@nixpkgs.nixlore.dev>
-In-Reply-To: <92691@nixpkgs.nixlore.dev>
-References: <92691@nixpkgs.nixlore.dev>
+Subject: Re: steam crashes amdgpu with mesa 20.0.8
+Date: Mon, 27 Jul 2020 02:55:15 +0000
+Message-ID: <92807.c664092124@nixpkgs.nixlore.dev>
+In-Reply-To: <92807@nixpkgs.nixlore.dev>
+References: <92807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92691
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92807#issuecomment-664092124
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fc4678a4ae0c2904ac747c59f6716f3222d8784.
+I did some investigating and fortunately it does seem to be limited to radv, because radv isn't currently built with `--build-id=sha1`.  
+
+My proposed fix is in #93946.
