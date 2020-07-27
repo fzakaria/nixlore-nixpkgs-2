@@ -1,8 +1,8 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Mon, 27 Jul 2020 03:44:05 +0000
-Message-ID: <92106.closed.1595821445@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 03:45:08 +0000
+Message-ID: <92106.reopened.1595821508@nixpkgs.nixlore.dev>
 In-Reply-To: <92106@nixpkgs.nixlore.dev>
 References: <92106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
