@@ -1,26 +1,16 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdlog: 1.6.0 -> 1.7.0
-Date: Mon, 27 Jul 2020 06:20:27 +0000
-Message-ID: <93098.rc460669345@nixpkgs.nixlore.dev>
-In-Reply-To: <93098.rc460631738@nixpkgs.nixlore.dev>
-References: <93098@nixpkgs.nixlore.dev> <93098.rc460631738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printing: fix extraConf configuration option
+Date: Mon, 27 Jul 2020 09:24:57 +0000
+Message-ID: <93171.c664234961@nixpkgs.nixlore.dev>
+In-Reply-To: <93171@nixpkgs.nixlore.dev>
+References: <93171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93098#discussion_r460669345
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93171#issuecomment-664234961
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-> @@ -35,8 +35,8 @@ let
->  in
->  {
->    spdlog_1 = generic {
-> -    version = "1.6.0";
-> -    sha256 = "15fn8nd9xj7wrxcg9n4fjffid790qg2m366rx2lq2fc9v9walrxs";
-> +    version = "1.7.0";
-> +    sha256 = "sha256:1ryaa22ppj60461hcdb8nk7jwj84arp4iw4lyw594py92g4vnx3j";
-
-Thanks, I thought it was ok to keep the prefix.
-Fixed.
+I'm not sure why this change would improve the ease of configurability.
+In facts, I think it makes it harder (or impossible) to change these values: previously you could do a `lib.mkForce` to override the defaults but know they are placed before `extraConf`. So, unless cups gives priority the last value in order of appearance, you can't change them anymore.
