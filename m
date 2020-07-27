@@ -1,27 +1,33 @@
-From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] farge: init at 1.0.8
-Date: Mon, 27 Jul 2020 18:26:22 +0000
-Message-ID: <93793.rc461085005@nixpkgs.nixlore.dev>
-In-Reply-To: <93793.rc460728201@nixpkgs.nixlore.dev>
-References: <93793@nixpkgs.nixlore.dev> <93793.rc460728201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Partial revert of #76542's strict hostname checks
+Date: Mon, 27 Jul 2020 18:32:19 +0000
+Message-ID: <94022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93793#discussion_r461085005
-X-GitHub-Login: loafofpiecrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/farge/default.nix b/pkgs/applications/graphics/farge/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "sdushantha";
-> +    repo = "farge";
-> +    rev = "f8fa80f7bebc174ab38efb02292b4d0dec03a7dc";
-> +    sha256 = "08z7dgc3wygl6s922s4gsi2fkrfmghzy82ivnivxr293b9mll7ar";
-> +  };
-> +
-> +  propagatedBuildInputs = with pkgs;
+###### Motivation for this change
 
-I added them as propagated because farge needs these programs on path at runtime, and my impression of the difference is that `buildInputs` doesn't do this. Maybe I misunderstand the difference?
+See #94011 for context, but in general this check is a bit too strict.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94022
+base-commit: c83e13315caadef275a5d074243c67503c558b3b
