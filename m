@@ -1,70 +1,23 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos: hostname tests: test FQDNs in the hostName
-Date: Mon, 27 Jul 2020 18:32:22 +0000
-Message-ID: <94022.patch.24078cdc76f1@nixpkgs.nixlore.dev>
-In-Reply-To: <94022@nixpkgs.nixlore.dev>
-References: <94022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Partial revert of #76542's strict hostname checks
+Date: Mon, 27 Jul 2020 18:32:58 +0000
+Message-ID: <94022.rc461088551@nixpkgs.nixlore.dev>
+In-Reply-To: <94022.patch.35a0c0a803d4@nixpkgs.nixlore.dev>
+References: <94022@nixpkgs.nixlore.dev> <94022.patch.35a0c0a803d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022/commits/24078cdc76f154d898dcc2123d3bd7d1482f58ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022#discussion_r461088551
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hostname.nix | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -216,7 +216,7 @@ def __init__(self, args: Dict[str, Any]) -> None:
+>              if cmd:
+>                  match = re.search("run-(.+)-vm$", cmd)
+>                  if match:
+> -                    self.name = match.group(1)
+> +                    self.name = match.group(1).replace(".", "_")
 
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 3b87303d73e7..08252f2d6811 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -7,7 +7,7 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
- 
- let
--  makeHostNameTest = hostName: domain:
-+  makeHostNameTest = { hostName, domain, expectedDomain }:
-     let
-       fqdn = hostName + (optionalString (domain != null) ".${domain}");
-     in
-@@ -29,13 +29,11 @@ let
-         testScript = ''
-           start_all()
- 
--          machine = ${hostName}
--
-           machine.wait_for_unit("network-online.target")
- 
-           # The FQDN, domain name, and hostname detection should work as expected:
-           assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
--          assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
-+          assert "${expectedDomain}" == machine.succeed("dnsdomainname").strip()
-           assert (
-               "${hostName}"
-               == machine.succeed(
-@@ -60,7 +58,21 @@ let
- 
- in
- {
--  noExplicitDomain = makeHostNameTest "ahost" null;
-+  fqdnHostname = makeHostNameTest {
-+    hostName = "ahost.adomain";
-+    domain = null;
-+    expectedDomain = "adomain";
-+  };
-+
-+  noExplicitDomain = makeHostNameTest {
-+    hostName ="ahost";
-+    domain = null;
-+    expectedDomain = "";
-+  };
- 
--  explicitDomain = makeHostNameTest "ahost" "adomain";
-+  explicitDomain = makeHostNameTest {
-+    hostName ="ahost";
-+    domain = "adomain";
-+    expectedDomain = "adomain";
-+  };
- }
+This file is named after the hostname, but later on this Python code uses the `machine.name` value as a Python variable name.
