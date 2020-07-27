@@ -1,15 +1,40 @@
-From: "piq9117" <piq9117@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge master into staging-next
-Date: Mon, 27 Jul 2020 01:45:04 +0000
-Message-ID: <93943.patch.9403c994b1c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] mesa: 20.0.8 -> 20.1.3 (#92977)
+Date: Mon, 27 Jul 2020 01:45:05 +0000
+Message-ID: <93943.patch.0e93ae3f67c8@nixpkgs.nixlore.dev>
 In-Reply-To: <93943@nixpkgs.nixlore.dev>
 References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/9403c994b1c8a40e81dc702b96a1ffa18b37b963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/0e93ae3f67c84385937bda0bb61db89c847fba20
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9403c994b1c8a40e81dc702b96a1ffa18b37b963 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 7ae59c119a0e..0b0db12c09cd 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -31,7 +31,7 @@ with stdenv.lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "20.0.8"; # Update only to the final (last planned) release (i.e. X.Y.MAX)?
++  version = "20.1.3";
+   branch  = versions.major version;
+ in
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "6cf0c010df89680f9b2bc6432ff01400031795e39bceda7535fa00af06740b6c";
++    sha256 = "1w9b6sl82a3birmpgzn1xx6biggpvynr4hmyzxvj30pfdgabhwlq";
+   };
+ 
+   prePatch = "patchShebangs .";
