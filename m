@@ -1,37 +1,15 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2020.06.16.1 -> 2020.07.28
-Date: Mon, 27 Jul 2020 22:30:56 +0000
-Message-ID: <94037.patch.e883d8d8a997@nixpkgs.nixlore.dev>
-In-Reply-To: <94037@nixpkgs.nixlore.dev>
-References: <94037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add build version to open-policy-agent package
+Date: Mon, 27 Jul 2020 22:32:05 +0000
+Message-ID: <93845.c664671558@nixpkgs.nixlore.dev>
+In-Reply-To: <93845@nixpkgs.nixlore.dev>
+References: <93845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94037/commits/e883d8d8a99769c56aab14cc0fb3d1dc23e542b2
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93845#issuecomment-664671558
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.07.28
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 94f4de6e364f..07dae0b9600a 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.06.16.1";
-+  version = "2020.07.28";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1q0080cvxpfakgbzigbnl9adnga3jz1sqig2rsiq52rarqbc01px";
-+    sha256 = "1if7xyi7g9rpni1jbs7gv5m12s34qdb15dpfbbjn8120h16y7cqz";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Cool, thanks!
