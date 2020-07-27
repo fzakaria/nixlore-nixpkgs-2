@@ -1,23 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Partial revert of #76542's strict hostname checks
-Date: Mon, 27 Jul 2020 18:32:58 +0000
-Message-ID: <94022.rc461088551@nixpkgs.nixlore.dev>
-In-Reply-To: <94022.patch.35a0c0a803d4@nixpkgs.nixlore.dev>
-References: <94022@nixpkgs.nixlore.dev> <94022.patch.35a0c0a803d4@nixpkgs.nixlore.dev>
+Subject: Re: Requiring `hostname` to be a single domain label is fairly heavy handed for some networks
+Date: Mon, 27 Jul 2020 18:33:41 +0000
+Message-ID: <94011.c664566775@nixpkgs.nixlore.dev>
+In-Reply-To: <94011@nixpkgs.nixlore.dev>
+References: <94011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022#discussion_r461088551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-664566775
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -216,7 +216,7 @@ def __init__(self, args: Dict[str, Any]) -> None:
->              if cmd:
->                  match = re.search("run-(.+)-vm$", cmd)
->                  if match:
-> -                    self.name = match.group(1)
-> +                    self.name = match.group(1).replace(".", "_")
-
-This file is named after the hostname, but later on this Python code uses the `machine.name` value as a Python variable name.
+I've reverted the relevant commit in https://github.com/NixOS/nixpkgs/pull/94022 -- take a look?
