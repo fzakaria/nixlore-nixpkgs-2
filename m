@@ -1,46 +1,56 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] scons: 4.0.0 -> 4.0.1 (#93415)
-Date: Mon, 27 Jul 2020 01:46:03 +0000
-Message-ID: <93943.patch.b9de39c2a197@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] gpgme: 1.13.1 -> 1.14.0 (#93353)
+Date: Mon, 27 Jul 2020 01:46:04 +0000
+Message-ID: <93943.patch.0c50808975da@nixpkgs.nixlore.dev>
 In-Reply-To: <93943@nixpkgs.nixlore.dev>
 References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/b9de39c2a1975d59207b0a47238100e362a0529b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/0c50808975da8b46ab6ae3a769f434974e9740aa
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/scons/common.nix  | 2 +-
- pkgs/development/tools/build-managers/scons/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gpgme/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/scons/common.nix b/pkgs/development/tools/build-managers/scons/common.nix
-index 57238c6d6cd9..7a15c193423c 100644
---- a/pkgs/development/tools/build-managers/scons/common.nix
-+++ b/pkgs/development/tools/build-managers/scons/common.nix
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-       --replace "build/dist" "dist"
-   '';
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 1c4f63142a9b..ed07d8ba0580 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -14,22 +14,15 @@ in
  
--  # TODO: "Invalid SConscript usage - no parameters":
-+  # The release tarballs don't contain any tests (runtest.py and test/*):
-   doCheck = lib.versionOlder version "4.0.0";
+ stdenv.mkDerivation rec {
+   pname = "gpgme";
+-  version = "1.13.1";
++  version = "1.14.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
+-    sha256 = "0imyjfryvvjdbai454p70zcr95m94j9xnzywrlilqdw2fqi0pqy4";
++    sha256 = "01s3rlspykbm9vmi5rfbdm3d20ip6yni69r48idqzlmhlq8ggwff";
+   };
+ 
+   patches = [
+-    # Fix tests with gnupg > 2.2.19
+-    # https://dev.gnupg.org/T4820
+-    (fetchpatch {
+-      name = "cff600f1f65a2164ab25ff2b039cba008776ce62.patch";
+-      url = "http://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;a=patch;h=cff600f1f65a2164ab25ff2b039cba008776ce62";
+-      sha256 = "0ds3pvcws37q4hr4g5iwg2b98fj6whvhhcbm9c8f1kgp7dlpdw7n";
+-    })
+-    (fetchpatch {
++    (fetchpatch { # gpg: Send --with-keygrip when listing keys
+       name = "c4cf527ea227edb468a84bf9b8ce996807bd6992.patch";
+       url = "http://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;a=patch;h=c4cf527ea227edb468a84bf9b8ce996807bd6992";
+       sha256 = "0y0b0lb2nq5p9kx13b59b2jaz157mvflliw1qdvg1v1hynvgb8m4";
+@@ -79,6 +72,7 @@ stdenv.mkDerivation rec {
  
    meta = with stdenv.lib; {
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-index 15eaf12207fc..eb86d5955971 100644
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ b/pkgs/development/tools/build-managers/scons/default.nix
-@@ -12,7 +12,7 @@ in {
-     sha256 = "1yzq2gg9zwz9rvfn42v5jzl3g4qf1khhny6zfbi2hib55zvg60bq";
-   }).override { python3Packages = python2Packages; };
-   scons_latest = mkScons {
--    version = "4.0.0";
--    sha256 = "1ikw5lh0h206xd74g39jdlrcicb18jj3j80hvm4nbrfgxv1hvibc";
-+    version = "4.0.1";
-+    sha256 = "0z00l9wzaiqyjq0hapbvsjclvcfjjjq04kmxi7ffq966nl2d2bkj";
-   };
- }
+     homepage = "https://gnupg.org/software/gpgme/index.html";
++    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;a=blob;f=NEWS;hb=refs/tags/gpgme-${version}";
+     description = "Library for making GnuPG easier to use";
+     longDescription = ''
+       GnuPG Made Easy (GPGME) is a library designed to make access to GnuPG
