@@ -1,17 +1,19 @@
 From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] farge: init at 1.0.8
-Date: Mon, 27 Jul 2020 08:15:43 +0000
-Message-ID: <93793.c664192768@nixpkgs.nixlore.dev>
-In-Reply-To: <93793@nixpkgs.nixlore.dev>
-References: <93793@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 08:21:53 +0000
+Message-ID: <93793.rc460723881@nixpkgs.nixlore.dev>
+In-Reply-To: <93793.patch.3317b289b976@nixpkgs.nixlore.dev>
+References: <93793@nixpkgs.nixlore.dev> <93793.patch.3317b289b976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93793#issuecomment-664192768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93793#discussion_r460723881
 X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello :) I'm not a nixpkgs guru. But I would add two things:
-1) Adding a package to top-level/all-packages isn't worth a separate commit, this change should go into `farge: init at 1.0.8`. I think instead it would make more sense to have two commits, `maintainers: add loafofpiecrust` (where you only add yourself to the maintainers list) and `farge: init at 1.0.8`.
-2) This packages doesn't work for me on X11, it seems it needs `colorpicker` for that.
+> diff --git a/pkgs/applications/graphics/farge/default.nix b/pkgs/applications/graphics/farge/default.nix
+> @@ -0,0 +1,31 @@
+> +{ config, lib, pkgs, stdenv, fetchFromGitHub, waylandSupport ? true
+
+You don't need config and pkgs as function arguments here. config isn't used at all, and instead of pkgs, you can directly have bash, imagemagick, slurp, grim, wl-clipboard and feh as arguments.
