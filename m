@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/boot: some documentation improvements
-Date: Mon, 27 Jul 2020 01:06:55 +0000
-Message-ID: <93942.rc460599923@nixpkgs.nixlore.dev>
-In-Reply-To: <93942.patch.5e86bba0827a@nixpkgs.nixlore.dev>
-References: <93942@nixpkgs.nixlore.dev> <93942.patch.5e86bba0827a@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 01:10:09 +0000
+Message-ID: <93942.rc460600406@nixpkgs.nixlore.dev>
+In-Reply-To: <93942.rc460599923@nixpkgs.nixlore.dev>
+References: <93942@nixpkgs.nixlore.dev> <93942.rc460599923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93942#discussion_r460599923
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93942#discussion_r460600406
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +                        # documentation for fileSystems.<name?>.neededForBoot
 >                       || elem fs.mountPoint [ "/" "/nix" "/nix/store" "/var" "/var/log" "/var/lib" "/etc" ];
 
-how about add a variable that can be accessed at `utils.*` and use that in the option description?
+Good idea, that makes it easier to maintain the description. By "variable" I guess you just mean a constant, right? I guess you are not proposing to make this user-customizable (since the user can just use `fileSystems.<name?>.neededForBoot` if they want to add to this list).
