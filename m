@@ -1,19 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "piq9117" <piq9117@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [20.03] element-{web,desktop}: backport version bump & rename
-Date: Mon, 27 Jul 2020 01:43:28 +0000
-Message-ID: <93773.r455423103@nixpkgs.nixlore.dev>
-In-Reply-To: <93773@nixpkgs.nixlore.dev>
-References: <93773@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages.hasql-migration unbroken
+Date: Mon, 27 Jul 2020 01:44:41 +0000
+Message-ID: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93773#pullrequestreview-455423103
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943
+X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Built `hasql-migration` with the command below, no errors found.
+```
+nix-build --no-out-link -A haskellPackages.hasql-migration --arg config '{ allowBroken = true; }'
+```
+###### Things done
 
-Haven't tested, but I believe this was okay.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93943
+base-commit: f0f059789e33ed5330f296b9a2808fb0a30e0c56
