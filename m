@@ -1,54 +1,33 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cq-editor aborts when started
-Date: Mon, 27 Jul 2020 08:30:11 +0000
-Message-ID: <93956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix haskellPackages.zre, dontCheck for haskellPackages.haskeline_0_8_0_0
+Date: Mon, 27 Jul 2020 08:38:32 +0000
+Message-ID: <93957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93956
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93957
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-the cq-editor application fails to launch and aborts almost immediately.
+###### Motivation for this change
 
-```
-λ nix-shell -p cq-editor
+Fix for `zre` requiring `repline 0.4`.
 
-[nix-shell:~]$ CQ-editor
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Things done
 
-Aborted (core dumped)
-
-[nix-shell:~]$
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Type into the terminal `nix-shell -p cq-editor`
-2. Type into the terminal `CQ-editor`.
-
-**Expected behavior**
-I expected cq-editor to be started.
-
-**Notify maintainers**
-@costrouc  @marcus7070
-
-**Metadata**
-
-```
-λ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.37, NixOS, 20.09pre228204.467ce5a9f45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.5`
- - channels(root): `"nixos-20.09pre235279.5717d9d2f7c"`
- - channels(rowan.goemans): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93956
+GitHub: https://github.com/NixOS/nixpkgs/pull/93957
+base-commit: b49f799a40f4284761db0aadd689bb9348aeb1d5
