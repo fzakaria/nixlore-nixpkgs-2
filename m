@@ -1,19 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bitcoind: change to multi-instance + add tests
-Date: Mon, 27 Jul 2020 07:24:57 +0000
-Message-ID: <93700.c664169384@nixpkgs.nixlore.dev>
-In-Reply-To: <93700@nixpkgs.nixlore.dev>
-References: <93700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-unstable: 2020-06-23 -> 2020-07-28
+Date: Mon, 27 Jul 2020 07:27:44 +0000
+Message-ID: <93945.c664170503@nixpkgs.nixlore.dev>
+In-Reply-To: <93945@nixpkgs.nixlore.dev>
+References: <93945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93700#issuecomment-664169384
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93945#issuecomment-664170503
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse hmm, good point, but I don't consider this to be a major rewrite, at least running both testnet and mainnet networks at the same time is a standard feature that has been omitted in the previous module. I like the rewrite, the previous code was a mess (understandable, if we consider what a mess the upstream bitcoin node is).
-> 
-> @1000101 as mentioned, please note this change in the release notes and if possible, add yourself as maintainer (I guess you are fine with it given you added yourself to the test?).
-
-@mmahut yeap, will do
+I would prefer to remove `hydra-unstable` from Nixpkgs. I don't think we should maintain yet another version of Nix in Nixpkgs just for a pretty niche use case.
