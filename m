@@ -1,51 +1,34 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] lvm2: make --enable-cmdlib optional
-Date: Mon, 27 Jul 2020 01:44:57 +0000
-Message-ID: <93943.patch.198d1e6f5cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] lvm2: don't embed ./configure line in lvm2 binary
+Date: Mon, 27 Jul 2020 01:44:58 +0000
+Message-ID: <93943.patch.df67459b89d6@nixpkgs.nixlore.dev>
 In-Reply-To: <93943@nixpkgs.nixlore.dev>
 References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/198d1e6f5cb3eaca9f09ca05c28edc0bb1a1ace1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/df67459b89d69b9edde653efa6cb8d702179be0b
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be mostly used to simplify LV management tasks from a web
-interface
-(https://www.redhat.com/archives/linux-lvm/2008-September/msg00029.html),
-and is as fat as the `lvm` binary itself
 ---
- pkgs/os-specific/linux/lvm2/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/lvm2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index bb06b10c23b5..0e5a349da024 100644
+index 0e5a349da024..6d62d770e4d7 100644
 --- a/pkgs/os-specific/linux/lvm2/default.nix
 +++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -5,10 +5,14 @@
- , utillinux
- , libuuid
- , thin-provisioning-tools, libaio
-+, enable_cmdlib ? false
- , enable_dmeventd ? false
- , udev ? null
- }:
+@@ -49,6 +49,11 @@ stdenv.mkDerivation rec {
+     substituteInPlace libdm/make.tmpl.in --replace "@systemdsystemunitdir@" "$out/lib/systemd/system"
+   '';
  
-+# configure: error: --enable-dmeventd requires --enable-cmdlib to be used as well
-+assert enable_dmeventd -> enable_cmdlib;
++  postConfigure = ''
++    sed -i 's|^#define LVM_CONFIGURE_LINE.*$|#define LVM_CONFIGURE_LINE "<removed>"|g' ./include/configure.h
++  '';
 +
- stdenv.mkDerivation rec {
-   pname = "lvm2" + stdenv.lib.optionalString enable_dmeventd "with-dmeventd";
-   version = "2.03.09";
-@@ -24,8 +28,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-readline"
-     "--enable-pkgconfig"
--    "--enable-cmdlib"
-   ] ++ stdenv.lib.optional enable_dmeventd " --enable-dmeventd"
-+  ++ stdenv.lib.optional enable_cmdlib "--enable-cmdlib"
-   ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-     "ac_cv_func_realloc_0_nonnull=yes"
++
+   patches = stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+     (fetchpatch {
+       name = "fix-stdio-usage.patch";
