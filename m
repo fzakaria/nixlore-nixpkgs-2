@@ -1,20 +1,19 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squeezer: init at 2.5.4
-Date: Mon, 27 Jul 2020 11:37:53 +0000
-Message-ID: <93816.c664344982@nixpkgs.nixlore.dev>
-In-Reply-To: <93816@nixpkgs.nixlore.dev>
-References: <93816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
+Date: Mon, 27 Jul 2020 11:55:25 +0000
+Message-ID: <93946.c664351988@nixpkgs.nixlore.dev>
+In-Reply-To: <93946@nixpkgs.nixlore.dev>
+References: <93946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93816#issuecomment-664344982
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#issuecomment-664351988
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, this PR needs either:
+> Is this really related to #92807? Your case seems to differ since that issue was fixed by the update to Mesa 20.1.3 which didn't fix it for you. So you seem to be hitting another issue.
 
-- help in figuring out how to build the VST2 version without legal problems, or
-- wait, until the upstream repo includes a VST3 version of it that we can distribute.
+I'm not sure if it's the same problem everyone in that thread was having, but this comment mentions `ac_rtld error: !part->elf`, which I believe is caused by the cache collision:
 
-Meanwhile, this package definition is working (I'm using it in a personal overlay) and you can use this if you want to add squeezer to your VST collection on NixOS, by creating an overlay and adding it manually.
+https://github.com/NixOS/nixpkgs/issues/92807#issuecomment-657065751
