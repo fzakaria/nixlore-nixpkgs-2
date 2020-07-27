@@ -1,53 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 90: mysql-8.0.17: 32 advisories [7.2]
+Subject: Vulnerability roundup 90: synergy-1.8.8: 1 advisory [6.5]
 Date: Mon, 27 Jul 2020 14:33:06 +0000
-Message-ID: <93987@nixpkgs.nixlore.dev>
+Message-ID: <93988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93988
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mysql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mysql+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=synergy&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=synergy+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-14663](https://nvd.nist.gov/vuln/detail/CVE-2020-14663) CVSSv3=7.2 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14678](https://nvd.nist.gov/vuln/detail/CVE-2020-14678) CVSSv3=7.2 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14697](https://nvd.nist.gov/vuln/detail/CVE-2020-14697) CVSSv3=7.2 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14539](https://nvd.nist.gov/vuln/detail/CVE-2020-14539) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14576](https://nvd.nist.gov/vuln/detail/CVE-2020-14576) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14591](https://nvd.nist.gov/vuln/detail/CVE-2020-14591) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14619](https://nvd.nist.gov/vuln/detail/CVE-2020-14619) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14680](https://nvd.nist.gov/vuln/detail/CVE-2020-14680) CVSSv3=6.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14643](https://nvd.nist.gov/vuln/detail/CVE-2020-14643) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14651](https://nvd.nist.gov/vuln/detail/CVE-2020-14651) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14550](https://nvd.nist.gov/vuln/detail/CVE-2020-14550) CVSSv3=5.3 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14540](https://nvd.nist.gov/vuln/detail/CVE-2020-14540) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14547](https://nvd.nist.gov/vuln/detail/CVE-2020-14547) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14567](https://nvd.nist.gov/vuln/detail/CVE-2020-14567) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14568](https://nvd.nist.gov/vuln/detail/CVE-2020-14568) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14575](https://nvd.nist.gov/vuln/detail/CVE-2020-14575) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14586](https://nvd.nist.gov/vuln/detail/CVE-2020-14586) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14597](https://nvd.nist.gov/vuln/detail/CVE-2020-14597) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14614](https://nvd.nist.gov/vuln/detail/CVE-2020-14614) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14620](https://nvd.nist.gov/vuln/detail/CVE-2020-14620) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14623](https://nvd.nist.gov/vuln/detail/CVE-2020-14623) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14624](https://nvd.nist.gov/vuln/detail/CVE-2020-14624) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14631](https://nvd.nist.gov/vuln/detail/CVE-2020-14631) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14632](https://nvd.nist.gov/vuln/detail/CVE-2020-14632) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14641](https://nvd.nist.gov/vuln/detail/CVE-2020-14641) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14654](https://nvd.nist.gov/vuln/detail/CVE-2020-14654) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14656](https://nvd.nist.gov/vuln/detail/CVE-2020-14656) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14702](https://nvd.nist.gov/vuln/detail/CVE-2020-14702) CVSSv3=4.9 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14553](https://nvd.nist.gov/vuln/detail/CVE-2020-14553) CVSSv3=4.3 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14559](https://nvd.nist.gov/vuln/detail/CVE-2020-14559) CVSSv3=4.3 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14633](https://nvd.nist.gov/vuln/detail/CVE-2020-14633) CVSSv3=2.7 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-14634](https://nvd.nist.gov/vuln/detail/CVE-2020-14634) CVSSv3=2.7 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-15117](https://nvd.nist.gov/vuln/detail/CVE-2020-15117) CVSSv3=6.5 (nixos-20.03)
 
-Scanned versions: nixos-20.03: b50d55871fb; nixos-unstable: 28fce082c8c. May contain false positives.
+Scanned versions: nixos-20.03: b50d55871fb. May contain false positives.
 
-Cc @orivej
+Cc @aszlig
+Cc @enzime
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/93987
+GitHub: https://github.com/NixOS/nixpkgs/issues/93988
