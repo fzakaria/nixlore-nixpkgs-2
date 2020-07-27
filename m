@@ -1,40 +1,46 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qdirstat: 1.6.1 -> 1.7
-Date: Mon, 27 Jul 2020 21:31:55 +0000
-Message-ID: <94031.patch.fcef77df2ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qdirstat: remove unnecessary rec expression
+Date: Mon, 27 Jul 2020 21:31:56 +0000
+Message-ID: <94031.patch.a313e2e43a66@nixpkgs.nixlore.dev>
 In-Reply-To: <94031@nixpkgs.nixlore.dev>
 References: <94031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031/commits/fcef77df2ec604bf32d1bbb0114e0e2dedbc4eda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031/commits/a313e2e43a66e4bbb420e69001aa62782d4e0056
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/qdirstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/qdirstat/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
-index c57153fe0e0d..0df352aaf8c7 100644
+index 0df352aaf8c7..e9f049159bfa 100644
 --- a/pkgs/applications/misc/qdirstat/default.nix
 +++ b/pkgs/applications/misc/qdirstat/default.nix
-@@ -3,7 +3,7 @@
+@@ -3,17 +3,19 @@
  , makeWrapper, perlPackages, mkDerivation }:
  
  let
--  version = "1.6.1";
-+  version = "1.7";
- in mkDerivation rec {
+-  version = "1.7";
+-in mkDerivation rec {
    pname = "qdirstat";
-   inherit version;
-@@ -12,7 +12,7 @@ in mkDerivation rec {
+-  inherit version;
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
      owner = "shundhammer";
-     repo = "qdirstat";
+-    repo = "qdirstat";
++    repo = pname;
      rev = version;
--    sha256 = "0q77a347qv1aka6sni6l03zh5jzyy9s74aygg554r73g01kxczpb";
-+    sha256 = "163x3fxra0l3vvrzm25mh7jvcwjbmwsqlpppkxx76mkz9a1769fy";
+     sha256 = "163x3fxra0l3vvrzm25mh7jvcwjbmwsqlpppkxx76mkz9a1769fy";
    };
++in
++
++mkDerivation {
++  inherit pname version src;
  
    nativeBuildInputs = [ qmake makeWrapper ];
+ 
