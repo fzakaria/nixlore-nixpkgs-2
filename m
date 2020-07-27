@@ -1,30 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
-Date: Mon, 27 Jul 2020 21:11:13 +0000
-Message-ID: <93836.rc461172389@nixpkgs.nixlore.dev>
-In-Reply-To: <93836.rc460573901@nixpkgs.nixlore.dev>
-References: <93836@nixpkgs.nixlore.dev> <93836.rc460573901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Partial revert of #76542's strict hostname checks
+Date: Mon, 27 Jul 2020 21:13:55 +0000
+Message-ID: <94022.r456130939@nixpkgs.nixlore.dev>
+In-Reply-To: <94022@nixpkgs.nixlore.dev>
+References: <94022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r461172389
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022#pullrequestreview-456130939
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +        after    = [ "network.target" ];
-> +        serviceConfig = {
-> +          User = "root";
-> +          ExecStart = ''${pkgs.teleport}/bin/teleport start ${cmdlineArgs}'';
-> +          ExecStop = ''/run/current-system/sw/bin/kill -HUP $MAINPID'';
-> +          PIDFile = "/var/run/teleport.pid";
-> +          Restart  = "on-failure";
-> +          WorkingDirectory = "${cfg.dataDir}";
+Changes requested.
 
-Yes, that is the line I made the comment on.
-```suggestion
-          WorkingDirectory = cfg.dataDir;
-```
+Before we merge this we also need to update the release notes in `nixos/doc/manual/release-notes/rl-2009.xml`.
+
+Other than that I'm fine if we don't enforce the recommendations / best practices anymore (enforcing a recommended syntax was always critical and for that reason I guess I'd actually even prefer only documenting the recommendation in the option instead of enforcing it - but personally I'm fine with it either way and I'd prefer the current implementation if it where only enforced by Linux/systemd).
