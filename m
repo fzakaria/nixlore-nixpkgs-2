@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: graylog-3.3.2: 1 advisory [8.1]
-Date: Mon, 27 Jul 2020 15:16:15 +0000
-Message-ID: <94001.c664458631@nixpkgs.nixlore.dev>
-In-Reply-To: <94001@nixpkgs.nixlore.dev>
-References: <94001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: add GitHub only r packages
+Date: Mon, 27 Jul 2020 15:19:44 +0000
+Message-ID: <93883.c664460564@nixpkgs.nixlore.dev>
+In-Reply-To: <93883@nixpkgs.nixlore.dev>
+References: <93883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94001#issuecomment-664458631
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93883#issuecomment-664460564
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. What I don't understand is is whether the changes are related to the security fix (if not, why don't they publish two releases?).
-
-However, I don't have time for this atm, will think about it tomorrow.
+The CRAN bump should probably be done separately.
