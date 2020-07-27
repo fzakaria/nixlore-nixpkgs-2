@@ -1,33 +1,51 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Partial revert of #76542's strict hostname checks
-Date: Mon, 27 Jul 2020 18:32:19 +0000
-Message-ID: <94022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "nixos: Require networking.hostName to be a valid DNS label"
+Date: Mon, 27 Jul 2020 18:32:20 +0000
+Message-ID: <94022.patch.87be60db4047@nixpkgs.nixlore.dev>
+In-Reply-To: <94022@nixpkgs.nixlore.dev>
+References: <94022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022/commits/87be60db4047ef3c9871c31235285a5d4810e065
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Some networks depend on the hostname being a FQDN, and migrating is
+not a trivial task. See the tracking issue in #94011, and the PR
+containing the reverted commit: #76542
 
-See #94011 for context, but in general this check is a bit too strict.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 993baa587c4b82e791686f6ce711bcd4ee8ef933.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94022
-base-commit: c83e13315caadef275a5d074243c67503c558b3b
+ nixos/modules/tasks/network-interfaces.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 78d669669499..3258e7e61a35 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -376,20 +376,10 @@ in
+ 
+     networking.hostName = mkOption {
+       default = "nixos";
+-      # Only allow hostnames without the domain name part (i.e. no FQDNs, see
+-      # e.g. "man 5 hostname") and require valid DNS labels (recommended
+-      # syntax). Note: We also allow underscores for compatibility/legacy
+-      # reasons (as undocumented feature):
+-      type = types.strMatching
+-        "^$|^[[:alpha:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$";
++      type = types.str;
+       description = ''
+-        The name of the machine. Leave it empty if you want to obtain it from a
+-        DHCP server (if using DHCP). The hostname must be a valid DNS label (see
+-        RFC 1035 section 2.3.1: "Preferred name syntax") and as such must not
+-        contain the domain part. This means that the hostname must start with a
+-        letter, end with a letter or digit, and have as interior characters only
+-        letters, digits, and hyphen. The maximum length is 63 characters.
+-        Additionally it is recommended to only use lower-case characters.
++        The name of the machine.  Leave it empty if you want to obtain
++        it from a DHCP server (if using DHCP).
+       '';
+     };
+ 
