@@ -1,34 +1,36 @@
-From: "piq9117" <piq9117@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] haskellPackages.hasql-migration unbroken
-Date: Mon, 27 Jul 2020 01:44:41 +0000
-Message-ID: <93943@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] poppler: 0.89.0 -> 0.90.0
+Date: Mon, 27 Jul 2020 01:44:42 +0000
+Message-ID: <93943.patch.9c833ae6ae8b@nixpkgs.nixlore.dev>
+In-Reply-To: <93943@nixpkgs.nixlore.dev>
+References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/9c833ae6ae8bb66420346209506e439660c3c0cd
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Built `hasql-migration` with the command below, no errors found.
-```
-nix-build --no-out-link -A haskellPackages.hasql-migration --arg config '{ allowBroken = true; }'
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/93943
-base-commit: f0f059789e33ed5330f296b9a2808fb0a30e0c56
+ pkgs/development/libraries/poppler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 71ff58eaebeb..420cf7314543 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "poppler-${suffix}-${version}";
+-  version = "0.89.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
++  version = "0.90.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "0p4vxyl5cw8jgcy6hjb35236bhv9xy9xc21vsk2jqy1p8lv318pv";
++    sha256 = "11cnk18qnhkhari1102syk5n3k7906jpm05cr8i4vdrh6fnv1vcl";
+   };
+ 
+   outputs = [ "out" "dev" ];
