@@ -1,15 +1,24 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg22: fix reproducibility issue by applying a debian patch
-Date: Mon, 27 Jul 2020 13:11:41 +0000
-Message-ID: <93937.closed.1595855501@nixpkgs.nixlore.dev>
-In-Reply-To: <93937@nixpkgs.nixlore.dev>
-References: <93937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SL1ToPhoton: init at 0.1.3
+Date: Mon, 27 Jul 2020 13:20:12 +0000
+Message-ID: <93792.r455772692@nixpkgs.nixlore.dev>
+In-Reply-To: <93792@nixpkgs.nixlore.dev>
+References: <93792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93792#pullrequestreview-455772692
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please squash the changes into two commits having the following commit messages:
+```
+python3Packages.pyphotonfile: init at 0.2.1
+```
+```
+sl1-to-photon: init at 0.1.3
+```
+as documented in CONTRIBUTING.md
