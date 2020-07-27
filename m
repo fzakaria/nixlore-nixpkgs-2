@@ -1,128 +1,103 @@
-From: "Jaka Hudoklin" <jaka@x-truder.net>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] cloud-hypervisor: init at 0.8.0
-Date: Mon, 27 Jul 2020 01:46:15 +0000
-Message-ID: <93943.patch.26355ced1fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] cm-rgb: init at 0.3.4
+Date: Mon, 27 Jul 2020 01:46:16 +0000
+Message-ID: <93943.patch.031cc88afc4b@nixpkgs.nixlore.dev>
 In-Reply-To: <93943@nixpkgs.nixlore.dev>
 References: <93943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/26355ced1fcbe4383d06dfb5291ffe9b9ed6697e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93943/commits/031cc88afc4bff97d949747d486ffb1a1e7a25ca
 X-GitHub-Login: piq9117
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a set of utilities to control AMD Wraith Prism RGB LEDs.
 ---
- .../cargo-lock-vendor-fix.patch               | 53 +++++++++++++++++++
- .../cloud-hypervisor/default.nix              | 28 ++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 83 insertions(+)
- create mode 100644 pkgs/applications/virtualization/cloud-hypervisor/cargo-lock-vendor-fix.patch
- create mode 100644 pkgs/applications/virtualization/cloud-hypervisor/default.nix
+ pkgs/tools/system/cm-rgb/default.nix | 63 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/tools/system/cm-rgb/default.nix
 
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/cargo-lock-vendor-fix.patch b/pkgs/applications/virtualization/cloud-hypervisor/cargo-lock-vendor-fix.patch
+diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
 new file mode 100644
-index 000000000000..7a7378faa58b
+index 000000000000..acfe440b5d5c
 --- /dev/null
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/cargo-lock-vendor-fix.patch
-@@ -0,0 +1,53 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index e566ed25..a661a963 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -689,7 +689,7 @@ dependencies = [
-+  "serde",
-+  "serde_derive",
-+  "serde_json",
-+- "vfio-bindings 0.2.0 (git+https://github.com/rust-vmm/vfio-bindings)",
-++ "vfio-bindings",
-+  "vfio-ioctls",
-+  "vm-allocator",
-+  "vm-device",
-+@@ -1346,17 +1346,12 @@ checksum = "f1bddf1187be692e79c5ffeab891132dfb0f236ed36a43c7ed39f1165ee20191"
-+ [[package]]
-+ name = "vfio-bindings"
-+ version = "0.2.0"
-+-source = "git+https://github.com/rust-vmm/vfio-bindings#f08cbcbf4041c981441d9c036c49ebad5098ed1c"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "4a21f546f2bda37f5a8cfb138c87f95b8e34d2d78d6a7a92ba3785f4e08604a7"
-+ dependencies = [
-+  "vmm-sys-util",
-+ ]
-+ 
-+-[[package]]
-+-name = "vfio-bindings"
-+-version = "0.2.0"
-+-source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "4a21f546f2bda37f5a8cfb138c87f95b8e34d2d78d6a7a92ba3785f4e08604a7"
-+-
-+ [[package]]
-+ name = "vfio-ioctls"
-+ version = "0.1.0"
-+@@ -1366,7 +1361,7 @@ dependencies = [
-+  "kvm-bindings",
-+  "kvm-ioctls",
-+  "log 0.4.8",
-+- "vfio-bindings 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
-++ "vfio-bindings",
-+  "vm-memory",
-+  "vmm-sys-util",
-+ ]
-+diff --git a/pci/Cargo.toml b/pci/Cargo.toml
-+index 9c6955c7..4ecf8e6b 100644
-+--- a/pci/Cargo.toml
-++++ b/pci/Cargo.toml
-+@@ -23,5 +23,5 @@ vm-memory = "0.2.1"
-+ vm-migration = { path = "../vm-migration" }
-+ 
-+ [dependencies.vfio-bindings]
-+-git = "https://github.com/rust-vmm/vfio-bindings"
-++version = "0.2.0"
-+ features = ["fam-wrappers"]
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-new file mode 100644
-index 000000000000..59c97c4a8dea
---- /dev/null
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchFromGitHub, rustPlatform, pkgconfig, openssl }:
++++ b/pkgs/tools/system/cm-rgb/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv
++, buildPythonApplication
++, fetchFromGitHub
++, atk
++, gobject-introspection
++, wrapGAppsHook
++, click
++, hidapi
++, psutil
++, pygobject3
++}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "cloud-hypervisor";
-+  version = "0.8.0";
++buildPythonApplication rec {
++  pname = "cm-rgb";
++  version = "0.3.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "cloud-hypervisor";
++    owner = "gfduszynski";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "h2aWWjycTm84TS89/vhqnAvwOqeeSDtvvCt+Is6I0eI=";
++    sha256 = "04brldaa2zpvzkcg43i5hpbj03d1nqrgiplm5nh4shn12cif19ag";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ openssl ];
++  nativeBuildInputs = [
++    atk
 +
-+  cargoPatches = [ ./cargo-lock-vendor-fix.patch ];
-+  cargoSha256 = "fOIB+qVDqAAgQPW3bK2NfST24GzYJeRXgaMFXyNPcPQ=";
++    # Populate GI_TYPELIB_PATH
++    gobject-introspection
++    wrapGAppsHook
++  ];
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/cloud-hypervisor/cloud-hypervisor";
-+    description = "Open source Virtual Machine Monitor (VMM) that runs on top of KVM";
-+    changelog = "https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v${version}";
-+    license = with licenses; [ asl20 bsd3 ];
-+    maintainers = with maintainers; [ offline ];
-+    platforms = [ "x86_64-linux" ];
++  propagatedBuildInputs = [
++    click
++    hidapi
++    psutil
++    pygobject3
++  ];
++
++  postInstall = ''
++    # Remove this line when/if this PR gets merged:
++    # https://github.com/gfduszynski/cm-rgb/pull/43 
++    install -m0755 scripts/cm-rgb-gui $out/bin/cm-rgb-gui
++
++    mkdir -p $out/etc/udev/rules.d
++    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
++      > $out/etc/udev/rules.d/60-cm-rgb.rules
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Control AMD Wraith Prism RGB LEDs";
++    longDescription = ''
++      cm-rgb controls AMD Wraith Prism RGB LEDS.
++
++      To permit non-root accounts to change use this utility on
++      NixOS, add this package to <literal>services.udev.packages</literal>
++      in <filename>configuration.nix</filename>.
++    '';
++    homepage = "https://github.com/gfduszynski/cm-rgb";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ danieldk ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c3a450031fa..2f067dcffab4 100644
+index c70d5e84b146..53e0a39e00a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19308,6 +19308,8 @@ in
+@@ -16752,6 +16752,8 @@ in
  
-   cloud-print-connector = callPackage ../servers/cloud-print-connector { };
+   cifs-utils = callPackage ../os-specific/linux/cifs-utils { };
  
-+  cloud-hypervisor = callPackage ../applications/virtualization/cloud-hypervisor { };
++  cm-rgb = python3Packages.callPackage ../tools/system/cm-rgb { };
 +
-   clp = callPackage ../applications/science/math/clp { };
+   cpustat = callPackage ../os-specific/linux/cpustat { };
  
-   cmatrix = callPackage ../applications/misc/cmatrix { };
+   cockroachdb = callPackage ../servers/sql/cockroachdb { };
