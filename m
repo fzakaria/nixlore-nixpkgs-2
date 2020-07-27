@@ -1,40 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] you-get: 0.4.1432 -> 0.4.1456
-Date: Mon, 27 Jul 2020 09:07:09 +0000
-Message-ID: <93961.patch.12d30aa2dc84@nixpkgs.nixlore.dev>
-In-Reply-To: <93961@nixpkgs.nixlore.dev>
-References: <93961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mprime: 29.4b7 -> 29.8b7
+Date: Mon, 27 Jul 2020 09:25:42 +0000
+Message-ID: <93962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93961/commits/12d30aa2dc84caee501c6ad93e1cbf2930b1283b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93962
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/you-get/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
-index 74599dc7d1e5..8314dc2c9a35 100644
---- a/pkgs/tools/misc/you-get/default.nix
-+++ b/pkgs/tools/misc/you-get/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "you-get";
--  version = "0.4.1432";
-+  version = "0.4.1456";
- 
-   # Tests aren't packaged, but they all hit the real network so
-   # probably aren't suitable for a build environment anyway.
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0i3gsl7wk1cn8jw79gnyv58mrrn0hmkvymrd3ic67z2ackp726s2";
-+    sha256 = "14miw5gmj571584rmdzjxf88icmb1psrsfbwpabn8blz8l5aq6bv";
-   };
- 
-   meta = with stdenv.lib; {
+Also a few cleanups while at it.
+
+The reason for changing makefile.patch to an inline
+sed/substituteInPlace is that it didn't apply anyway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93962
+base-commit: 7bf0f7301a3fdd8478e8abe81df96fbbff5fb9e7
