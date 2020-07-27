@@ -1,26 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: some documentation improvements
-Date: Mon, 27 Jul 2020 01:19:46 +0000
-Message-ID: <93942.rc460601893@nixpkgs.nixlore.dev>
-In-Reply-To: <93942.rc460599923@nixpkgs.nixlore.dev>
-References: <93942@nixpkgs.nixlore.dev> <93942.rc460599923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add matrix corporal
+Date: Mon, 27 Jul 2020 01:28:09 +0000
+Message-ID: <93777.rc460603455@nixpkgs.nixlore.dev>
+In-Reply-To: <93777.rc460572980@nixpkgs.nixlore.dev>
+References: <93777@nixpkgs.nixlore.dev> <93777.rc460572980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93942#discussion_r460601893
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#discussion_r460603455
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -4,6 +4,8 @@ rec {
-> 
->    # Check whenever fileSystem is needed for boot
->    fsNeededForBoot = fs: fs.neededForBoot
-> +                        # If you change the list below, please update the
-> +                        # documentation for fileSystems.<name?>.neededForBoot
->                       || elem fs.mountPoint [ "/" "/nix" "/nix/store" "/var" "/var/log" "/var/lib" "/etc" ];
+> diff --git a/nixos/modules/services/misc/matrix-corporal.nix b/nixos/modules/services/misc/matrix-corporal.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, pkgs, config, ... }:
+> +let
+> +  cfg = config.services.matrix-corporal;
+> +in
+> +{
+> +  options.services.matrix-corporal = {
 
-> Good idea, that makes it easier to maintain the description. By "variable" I guess you just mean a constant, right?
+Make the option `type = with types; nullOr path;` and set `default = null;`. From here you add to the `systemd` service:
+```
+  systemd.services.matrix-corporal = {
+    ...
+    preStart = optionalString (cfg.authorizationBearerTokenFile) ''
+      use jq to insert AuthorizationBearerToken: 'cat ${cfg.authorizationBearerTokenFile}' into a new copy of the file under /var/lib/matrix-corporal
+    '';
+  };
+```
 
-Yep, like a constant.
+Or some variation of that.
