@@ -1,56 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_gnome-hexgl:_0.2.0_=E2=86=92_unstable-2020-07-24?=
-Date: Mon, 27 Jul 2020 17:35:42 +0000
-Message-ID: <94018.patch.01ce25515e7f@nixpkgs.nixlore.dev>
-In-Reply-To: <94018@nixpkgs.nixlore.dev>
-References: <94018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tor-browser: 9.5 -> 9.5.3
+Date: Mon, 27 Jul 2020 17:43:43 +0000
+Message-ID: <94019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94018/commits/01ce25515e7f2b49788c31eb8fa5bc5b30a695c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94019
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.2.0 does not build against gthree 0.9.0
----
- pkgs/games/gnome-hexgl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+https://blog.torproject.org/new-release-tor-browser-951
 
-diff --git a/pkgs/games/gnome-hexgl/default.nix b/pkgs/games/gnome-hexgl/default.nix
-index 6212c1bbec19..cfa9a0b81d02 100644
---- a/pkgs/games/gnome-hexgl/default.nix
-+++ b/pkgs/games/gnome-hexgl/default.nix
-@@ -2,7 +2,7 @@
- , fetchFromGitHub
- , ninja
- , meson
--, pkgconfig
-+, pkg-config
- , gthree
- , gsound
- , epoxy
-@@ -11,19 +11,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-hexgl";
--  version = "0.2.0";
-+  version = "unstable-2020-07-24";
- 
-   src = fetchFromGitHub {
-     owner = "alexlarsson";
-     repo = "gnome-hexgl";
--    rev = version;
--    sha256 = "08iy2iciscd2wbhh6v4cpghx8r94v1ffbgla9yb3bcsdhlag0iw4";
-+    rev = "f47a351055a235730795341dcd6b2397cc4bfa0c";
-+    sha256 = "yZWGymaSUfnCP8VAEdDH64w0muSnRK/XPi1/IqTrE4k=";
-   };
- 
-   nativeBuildInputs = [
-     ninja
-     meson
--    pkgconfig
-+    pkg-config
-   ];
- 
-   buildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94019
+base-commit: 4681807395f85827ecf6961a9e99bd1f02de622f
