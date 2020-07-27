@@ -1,15 +1,17 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SL1ToPhoton: init at 0.1.3
-Date: Mon, 27 Jul 2020 13:28:11 +0000
-Message-ID: <93792.c664396407@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 13:28:21 +0000
+Message-ID: <93792.r455779850@nixpkgs.nixlore.dev>
 In-Reply-To: <93792@nixpkgs.nixlore.dev>
 References: <93792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93792#issuecomment-664396407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93792#pullrequestreview-455779850
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
