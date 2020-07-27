@@ -1,33 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxkit: use buildFlagsArray
-Date: Mon, 27 Jul 2020 19:31:42 +0000
-Message-ID: <94025.patch.67de12f99115@nixpkgs.nixlore.dev>
-In-Reply-To: <94025@nixpkgs.nixlore.dev>
-References: <94025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.27.0 -> 2.28.0
+Date: Mon, 27 Jul 2020 19:35:01 +0000
+Message-ID: <94026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94025/commits/67de12f99115fafba5ee5e2c83eec82acfee2f57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94026
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/linuxkit/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
+Git 2.28 adds several new features. Announcement: https://lkml.kernel.org/lkml/xmqq5za8hpir.fsf@gitster.c.googlers.com/
 
-diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
-index f9cecc6fc95e..eeb2102bdf0c 100644
---- a/pkgs/development/tools/misc/linuxkit/default.nix
-+++ b/pkgs/development/tools/misc/linuxkit/default.nix
-@@ -15,9 +15,7 @@ buildGoPackage rec {
- 
-   subPackages = [ "src/cmd/linuxkit" ];
- 
--  preBuild = ''
--    buildFlagsArray+=("-ldflags" "-X github.com/linuxkit/linuxkit/src/cmd/linuxkit/version.Version=${src.rev}")
--  '';
-+  buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/src/cmd/linuxkit/version.GitCommit=${src.rev} -X ${goPackagePath}/src/cmd/linuxkit/version.Version=${version}" ];
- 
-   meta = with lib; {
-     description = "A toolkit for building secure, portable and lean operating systems for containers";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94026
+base-commit: f1680774340d5443a1409c3421ced84ac1163ba9
