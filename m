@@ -1,51 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "nixos: Require networking.hostName to be a valid DNS label"
-Date: Mon, 27 Jul 2020 18:32:20 +0000
-Message-ID: <94022.patch.87be60db4047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos python test driver: handle machines with periods in hostnames
+Date: Mon, 27 Jul 2020 18:32:21 +0000
+Message-ID: <94022.patch.35a0c0a803d4@nixpkgs.nixlore.dev>
 In-Reply-To: <94022@nixpkgs.nixlore.dev>
 References: <94022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022/commits/87be60db4047ef3c9871c31235285a5d4810e065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94022/commits/35a0c0a803d4d79beb9f718ee95b8f2e3e02dd44
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some networks depend on the hostname being a FQDN, and migrating is
-not a trivial task. See the tracking issue in #94011, and the PR
-containing the reverted commit: #76542
-
-This reverts commit 993baa587c4b82e791686f6ce711bcd4ee8ef933.
 ---
- nixos/modules/tasks/network-interfaces.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 78d669669499..3258e7e61a35 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -376,20 +376,10 @@ in
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 7b8d5803aa5a..d05227bc5579 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -216,7 +216,7 @@ class Machine:
+             if cmd:
+                 match = re.search("run-(.+)-vm$", cmd)
+                 if match:
+-                    self.name = match.group(1)
++                    self.name = match.group(1).replace(".", "_")
  
-     networking.hostName = mkOption {
-       default = "nixos";
--      # Only allow hostnames without the domain name part (i.e. no FQDNs, see
--      # e.g. "man 5 hostname") and require valid DNS labels (recommended
--      # syntax). Note: We also allow underscores for compatibility/legacy
--      # reasons (as undocumented feature):
--      type = types.strMatching
--        "^$|^[[:alpha:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$";
-+      type = types.str;
-       description = ''
--        The name of the machine. Leave it empty if you want to obtain it from a
--        DHCP server (if using DHCP). The hostname must be a valid DNS label (see
--        RFC 1035 section 2.3.1: "Preferred name syntax") and as such must not
--        contain the domain part. This means that the hostname must start with a
--        letter, end with a letter or digit, and have as interior characters only
--        letters, digits, and hyphen. The maximum length is 63 characters.
--        Additionally it is recommended to only use lower-case characters.
-+        The name of the machine.  Leave it empty if you want to obtain
-+        it from a DHCP server (if using DHCP).
-       '';
-     };
+         self.script = args.get("startCommand", self.create_startcommand(args))
  
