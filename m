@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg22: 2.2.20 -> 2.2.21
-Date: Mon, 27 Jul 2020 16:03:07 +0000
-Message-ID: <93976.c664486296@nixpkgs.nixlore.dev>
-In-Reply-To: <93976@nixpkgs.nixlore.dev>
-References: <93976@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2020 16:19:48 +0000
+Message-ID: <93976.rc461009847@nixpkgs.nixlore.dev>
+In-Reply-To: <93976.rc460993862@nixpkgs.nixlore.dev>
+References: <93976@nixpkgs.nixlore.dev> <93976.rc460993862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93976#issuecomment-664486296
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93976#discussion_r461009847
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release notes look okay to me.
+> diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+> @@ -38,8 +38,10 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>    postPatch = ''
+> -    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
+> -        configure doc/dirmngr.texi doc/gnupg.info-1
+> +    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' configure doc/dirmngr.texi doc/gnupg.info-1
+> +    # Fix broken SOURCE_DATE_EPOCH usage
+> +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.am
+> +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.in
+
+I attached the Debian patch in my other PR https://github.com/NixOS/nixpkgs/pull/93937, but then I realized we should probably use SOURCE_DATE_EPOCH since this is already supported (although) broken.
