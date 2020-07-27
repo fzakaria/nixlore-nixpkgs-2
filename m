@@ -1,49 +1,48 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add KarlJoad
-Date: Mon, 27 Jul 2020 17:43:44 +0000
-Message-ID: <94019.patch.d22a8cee4e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tor-browser-bundle-bin: 9.5 -> 9.5.3
+Date: Mon, 27 Jul 2020 17:43:45 +0000
+Message-ID: <94019.patch.b03d1376de57@nixpkgs.nixlore.dev>
 In-Reply-To: <94019@nixpkgs.nixlore.dev>
 References: <94019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94019/commits/d22a8cee4e02e375f5f2b980206f9d18abb28bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94019/commits/b03d1376de57d234b3eb0616c5e4b2bf442c4858
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Squashed commits:
+1. tor-browser-bundle-bin: 9.5 -> 9.5.1
+2. tor-browser-bundle-bin: 9.5.1 -> 9.5.3
 ---
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8c901162e5e9..c53b420024ee 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4139,6 +4139,12 @@
-     github = "karantan";
-     githubId = 7062631;
-   };
-+  KarlJoad = {
-+    email = "karl@hallsby.com";
-+    github = "KarlJoad";
-+    githubId = 34152449;
-+    name = "Karl Hallsby";
-+  };
-   karolchmist = {
-     email = "info+nix@chmist.com";
-     name = "karolchmist";
 diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 4b8a1238c010..87886462a65d 100644
+index 87886462a65d..21a34539b86e 100644
 --- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
 +++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -404,7 +404,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.torproject.org/";
-     changelog = "https://gitweb.torproject.org/builders/tor-browser-build.git/plain/projects/tor-browser/Bundle-Data/Docs/ChangeLog.txt?h=maint-${version}";
-     platforms = attrNames srcs;
--    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm hax404 cap ];
-+    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm hax404 cap KarlJoad ];
-     hydraPlatforms = [];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
-     # the compound is "libre" in a strict sense (some components place certain
+@@ -91,19 +91,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+ 
+   # Upstream source
+-  version = "9.5";
++  version = "9.5.3";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "0l4fz2zkgwv2qniia4nv53a4pd79hfbgb66jn68r44diails1z08";
++      sha256 = "1kqvr0sag94xdkq85k426qq1hz2b52m315yz51w6hvc87d8332b4";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "1h4awhyaiws68s727pq9r32xqg2878dl2df4kbc2nmllwrl2fxq3";
++      sha256 = "179g00xw964d6x11wvzs84r7d6rcczx7ganqrxrs499yklscc46b";
+     };
+   };
+ in
