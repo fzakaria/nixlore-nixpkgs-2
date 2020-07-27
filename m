@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildGoModule: allow modSha256
-Date: Mon, 27 Jul 2020 12:58:04 +0000
-Message-ID: <93624.c664379995@nixpkgs.nixlore.dev>
-In-Reply-To: <93624@nixpkgs.nixlore.dev>
-References: <93624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: new mirror with upstream revisions
+Date: Mon, 27 Jul 2020 13:00:51 +0000
+Message-ID: <93968.c664381397@nixpkgs.nixlore.dev>
+In-Reply-To: <93968@nixpkgs.nixlore.dev>
+References: <93968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#issuecomment-664379995
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93968#issuecomment-664381397
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this to use https://github.com/goware/modvendor. 
-
-The vendor command is a bit long but it seems to work.
+would be nice to add a description of the mirror (who maintains it etc?) in the commit
