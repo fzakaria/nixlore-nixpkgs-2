@@ -1,27 +1,34 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pwntools + unicorn update
-Date: Mon, 27 Jul 2020 08:56:06 +0000
-Message-ID: <93927.rc460744480@nixpkgs.nixlore.dev>
-In-Reply-To: <93927.rc460570796@nixpkgs.nixlore.dev>
-References: <93927@nixpkgs.nixlore.dev> <93927.rc460570796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] finalfrontier: 0.9.3 -> 0.9.4
+Date: Mon, 27 Jul 2020 09:04:20 +0000
+Message-ID: <93960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927#discussion_r460744480
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93960
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unicorn-emu/default.nix b/pkgs/development/libraries/unicorn-emu/default.nix
-> @@ -1,18 +1,29 @@
-> [...]
->  
->    src = fetchurl {
->      url    = "https://github.com/unicorn-engine/unicorn/archive/${version}.tar.gz";
-> -    sha256 = "0z01apwmvhvdldm372ww9pjfn45awkw3m90c0h4v0nj0ihmlysis";
-> +    sha256 = "05w43jq3r97l3c8ggc745ai8m5l93p1b6q6cfp1zwzz6hl5kifiv";
->    };
->  
->    configurePhase = '' patchShebangs make.sh '';
+###### Motivation for this change
 
-You're right, that was much cleaner.
+Changelog:
+https://github.com/finalfusion/finalfrontier/releases/tag/0.9.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93960
+base-commit: 7bf0f7301a3fdd8478e8abe81df96fbbff5fb9e7
