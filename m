@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden_rs: 1.15.1 -> 1.16.1
-Date: Mon, 27 Jul 2020 13:41:35 +0000
-Message-ID: <93975.patch.e464f252a9a6@nixpkgs.nixlore.dev>
-In-Reply-To: <93975@nixpkgs.nixlore.dev>
-References: <93975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg22: 2.2.20 -> 2.2.21
+Date: Mon, 27 Jul 2020 13:42:06 +0000
+Message-ID: <93976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93975/commits/e464f252a9a65d99314829a444c66fa685723eae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93976
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
-index f2d0eb9b7d3a..78e0bb7a87d4 100644
---- a/pkgs/tools/security/bitwarden_rs/default.nix
-+++ b/pkgs/tools/security/bitwarden_rs/default.nix
-@@ -8,13 +8,13 @@ let
- 
- in rustPlatform.buildRustPackage rec {
-   pname = "bitwarden_rs";
--  version = "1.15.1";
-+  version = "1.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
-     rev = version;
--    sha256 = "1982bfprixdp8mx2hwidfvsi0zy7wmzf40m9m3cl5r7i2qydznwb";
-+    sha256 = "18w6fan133ym8n01h2yfv84h1gh1vyib75ksd6c6a554b8ka864s";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -25,7 +25,7 @@ in rustPlatform.buildRustPackage rec {
- 
-   RUSTC_BOOTSTRAP = 1;
- 
--  cargoSha256 = "08cygzgv82i10cj8lkjdah0arrdmlfcbdjwc8piwa629rr0584zf";
-+  cargoSha256 = "11a1a6q53n8gby7j2ghp8d2yi766fp9wklg48ap5i5afngj5lgzp";
-   cargoBuildFlags = [ featuresFlag ];
- 
-   checkPhase = ''
+* Version update https://lists.gnupg.org/pipermail/gnupg-announce/2020q3/000446.html
+* Fix reproducibility by fixing `SOURCE_DATE_EPOCH` usage
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/93976
+base-commit: 1e6079d819259c185ccfbc17277783c32723f556
