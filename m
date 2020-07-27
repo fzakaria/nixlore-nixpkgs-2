@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
-Date: Mon, 27 Jul 2020 11:25:22 +0000
-Message-ID: <93946.r455670801@nixpkgs.nixlore.dev>
-In-Reply-To: <93946@nixpkgs.nixlore.dev>
-References: <93946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hikari: 2.0.4 -> 2.1.0
+Date: Mon, 27 Jul 2020 11:34:02 +0000
+Message-ID: <93921.r455700007@nixpkgs.nixlore.dev>
+In-Reply-To: <93921@nixpkgs.nixlore.dev>
+References: <93921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#pullrequestreview-455670801
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93921#pullrequestreview-455700007
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this really related to #92807? Your case seems to differ since that issue was fixed by the update to Mesa 20.1.3 which didn't fix it for you. So you seem to be hitting another issue.
+Approved.
+
+Not tested, but someone else did. Change is minimal. LGTM
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>
