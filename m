@@ -1,23 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requiring `hostname` to be a single domain label is fairly heavy handed for some networks
-Date: Mon, 27 Jul 2020 21:27:35 +0000
-Message-ID: <94011.c664647631@nixpkgs.nixlore.dev>
-In-Reply-To: <94011@nixpkgs.nixlore.dev>
-References: <94011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudfoundry-cli: 6.51.0 -> 7.0.1
+Date: Mon, 27 Jul 2020 21:30:43 +0000
+Message-ID: <94030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-664647631
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94030
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This has broken large corporate users whose networks by convention use the FQDN as their hostname, and who also have decades of history and infrastructure built around this.
+###### Motivation for this change
+Bump to 7.0.1. Required some fiddling with the bash completion scripts.
 
-This is of course a problem that we'd like to avoid (as with any breaking changes) but tbh I don't really understand that argument. Couldn't they just easily revert the relevant commit in their fork?
+Tested non-nixos linux & macos 10.14.
 
-> This point about not being a strict requirement, I think, should not be made in to a strict requirement at our level.
+###### Things done
 
-Anyway, that's certainly a valid argument. And in #76542 it was only ever made into a strict requirement since NixOS also provides `networking.domain` which makes our case a bit different. But since only `networking.hostName` affects the kernel's node name I'm ok if we wouldn't want to enforce it for that reason (and to allow additional characters).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But we also need to consider that allowing dots in `networking.hostName` makes some NixOS implementations and checks more difficult and can lead to non-obvious configurations issues that can be hard to find (I think there was a comment about Postfix in the PR but I couldn't find it anymore).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94030
+base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
