@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: luajit-2.0.5: 1 advisory [7.5]
-Date: Mon, 27 Jul 2020 17:50:48 +0000
-Message-ID: <94002.closed.1595872248@nixpkgs.nixlore.dev>
-In-Reply-To: <94002@nixpkgs.nixlore.dev>
-References: <94002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kube3d 1.7.0 -> 3.0.0
+Date: Mon, 27 Jul 2020 17:55:52 +0000
+Message-ID: <93680.c664547274@nixpkgs.nixlore.dev>
+In-Reply-To: <93680@nixpkgs.nixlore.dev>
+References: <93680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94002
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93680#issuecomment-664547274
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/191
