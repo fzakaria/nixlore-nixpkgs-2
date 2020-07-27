@@ -1,15 +1,35 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-disk-utility: 3.36.1 -> 3.36.3
-Date: Mon, 27 Jul 2020 07:06:02 +0000
-Message-ID: <93567.c664161550@nixpkgs.nixlore.dev>
-In-Reply-To: <93567@nixpkgs.nixlore.dev>
-References: <93567@nixpkgs.nixlore.dev>
+Subject: NSS issue prevent apps to connect anymore
+Date: Mon, 27 Jul 2020 07:07:22 +0000
+Message-ID: <93955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93567#issuecomment-664161550
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93955
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I also sent you an email to your proton address, I tried to find that invitation I am unable to find any invitation on my email nor on github.com/NixOS.
+**Describe the bug**
+Recently I noticed that the Electron applications I commonly used ceased to be able to connect to the internet. Spotify, Discord, Slack cannot connect anymore.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use latest nixpkgs channel
+2. Install Slack, Spotify or Discord
+3. They cannot connect to their respective servers
+
+**Expected behavior**
+They should be able to connect to the internet.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.10, NixOS, 20.09pre236091.28fce082c8c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre236091.28fce082c8c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/93955
