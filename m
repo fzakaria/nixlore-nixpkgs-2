@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.06.16.1 -> 2020.07.28
-Date: Mon, 27 Jul 2020 23:12:28 +0000
-Message-ID: <94036.c664684492@nixpkgs.nixlore.dev>
-In-Reply-To: <94036@nixpkgs.nixlore.dev>
-References: <94036@nixpkgs.nixlore.dev>
+Subject: Generate BLS files when GRUB is enabled
+Date: Mon, 27 Jul 2020 23:16:22 +0000
+Message-ID: <94038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94036#issuecomment-664684492
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94038
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as eeb91b03a5cef25c3931bdd4438f006a293adef9 to stable.
+### Problem description
+
+When using GNU GRUB the Boot Loader Specification (BLS) files - basically a text file in /boot/loader/entries for each boot option - are not generated automatically, unlike with systemd-boot. These files are used by some application to learn about boot options, most notably `systemctl kexec`.
+
+### Possible solution
+
+The format is described [here](https://systemd.io/BOOT_LOADER_SPECIFICATION/) and it's pretty simple. It shouldn't be too hard to change the `install-grub.pl` script to generate them: they contain the same information of a grub.cfg `menuentry`. 
+
+Note: `systemd-boot-builder.py` implements them already and could be taken as reference.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94038
