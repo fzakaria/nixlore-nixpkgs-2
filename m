@@ -1,44 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] azure-storage-azcopy: 10.4.3 -> 10.5.1
-Date: Mon, 27 Jul 2020 11:57:50 +0000
-Message-ID: <93967.patch.09bf6190b69f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] azure-storage-azcopy: fix source revision
+Date: Mon, 27 Jul 2020 11:57:51 +0000
+Message-ID: <93967.patch.7cce068583df@nixpkgs.nixlore.dev>
 In-Reply-To: <93967@nixpkgs.nixlore.dev>
 References: <93967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93967/commits/09bf6190b69feffd190602ceba9f90f4cca49e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93967/commits/7cce068583df8c817ab0d776163a8cbed6e2cdc0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/azcopy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/azcopy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
-index 903245deb31e..ee5aa60321ac 100644
+index ee5aa60321ac..bfc3f57909cc 100644
 --- a/pkgs/development/tools/azcopy/default.nix
 +++ b/pkgs/development/tools/azcopy/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "azure-storage-azcopy";
--  version = "10.4.3";
-+  version = "10.5.1";
- 
+@@ -7,7 +7,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "Azure";
      repo = "azure-storage-azcopy";
-     rev = version;
--    sha256 = "0yl7iznjyng1i3d994qrryllni702gga7h45sx8i3sgpy8544yjf";
-+    sha256 = "0bygbg1k6926ri3988wbz0b1vv6wamk799mn5nkjf0xa6gjfqqsr";
+-    rev = version;
++    rev = "v${version}";
+     sha256 = "0bygbg1k6926ri3988wbz0b1vv6wamk799mn5nkjf0xa6gjfqqsr";
    };
  
-   subPackages = [ "." ];
- 
--  vendorSha256 = "1276k2hpyr7bqp6hdi576xcdcd2c8vz100jpls663z7vb2rbpvxf";
-+  vendorSha256 = "10bpzf8f7ibx1wzd0nzh5q1ynwfjr4n1gjygq4zqqxg51ganqj82";
- 
-   postInstall = ''
-     ln -rs "$out/bin/azure-storage-azcopy" "$out/bin/azcopy"
