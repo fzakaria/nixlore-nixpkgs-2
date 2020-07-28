@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
-Date: Tue, 28 Jul 2020 14:31:18 +0000
-Message-ID: <93946.c665075611@nixpkgs.nixlore.dev>
-In-Reply-To: <93946@nixpkgs.nixlore.dev>
-References: <93946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnix-hashes: init at 0.1.0
+Date: Tue, 28 Jul 2020 14:38:01 +0000
+Message-ID: <93778.merged.1595947081@nixpkgs.nixlore.dev>
+In-Reply-To: <93778@nixpkgs.nixlore.dev>
+References: <93778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#issuecomment-665075611
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93778
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this related to patchelf 0.11?  ATM we're still using 0.9 for mesa drivers because of that bug (and I can't see this PR changing that).
+Merged into master as f4997efd5c84d3b0b816e14c34c842872df83d26.
