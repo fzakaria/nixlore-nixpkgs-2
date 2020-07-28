@@ -1,23 +1,31 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: fix CMAKE_FIND_FRAMEWORK
-Date: Tue, 28 Jul 2020 21:43:09 +0000
-Message-ID: <94090.r457050143@nixpkgs.nixlore.dev>
-In-Reply-To: <94090@nixpkgs.nixlore.dev>
-References: <94090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] undmg: 1.0.3 -> 1.0.5
+Date: Tue, 28 Jul 2020 21:43:13 +0000
+Message-ID: <94106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94090#pullrequestreview-457050143
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94106
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Not a mac OS user, but the changes make sense.
+###### Things done
 
-I am a bit puzzled that darwin-specific flags should trigger a mass rebuild on linux like this.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maybe merge in staging instead of master ?
-
-Reviewed-by: layus <layus@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94106
+base-commit: 00971ea07b592b32a67a8efcadefa1e7a1f49af3
