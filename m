@@ -1,22 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sentry-sdk: fix trytond dependency
-Date: Tue, 28 Jul 2020 16:10:25 +0000
-Message-ID: <94082.r456791447@nixpkgs.nixlore.dev>
-In-Reply-To: <94082@nixpkgs.nixlore.dev>
-References: <94082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: fix CMAKE_FIND_FRAMEWORK
+Date: Tue, 28 Jul 2020 16:31:59 +0000
+Message-ID: <94090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94082#pullrequestreview-456791447
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94090
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+#37015 introduced new macOS specific default CMake flag: `CMAKE_FIND_FRAMEWORK=last`. But it has no effect since the flag value is case sensitive and should be `CMAKE_FIND_FRAMEWORK=LAST`, see [CMake documentation](https://cmake.org/cmake/help/v3.18/variable/CMAKE_FIND_FRAMEWORK.html).
 
-LGTM
+`CMAKE_FIND_FRAMEWORK` removed as not needed anymore for these derivations:
+* openorienteering-mapper
+* weechat
+* mozart
 
-Result of nixpkgs-review pr 94082 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-- cura  - gns3-gui  - gns3-server  - octoprint  - python37Packages.sentry-sdk  - python38Packages.sentry-sdk
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94090
+base-commit: 1340776965ec0caebc17d42fcab2744abcc24dc2
