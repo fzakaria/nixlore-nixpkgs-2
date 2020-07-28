@@ -1,27 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos-generate-config: add Rust stub with tests
-Date: Tue, 28 Jul 2020 09:09:31 +0000
-Message-ID: <91353.rc461434427@nixpkgs.nixlore.dev>
-In-Reply-To: <91353.rc446120628@nixpkgs.nixlore.dev>
-References: <91353@nixpkgs.nixlore.dev> <91353.rc446120628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octoprint: freeze deps and fix build
+Date: Tue, 28 Jul 2020 14:07:37 +0000
+Message-ID: <91417.c665061758@nixpkgs.nixlore.dev>
+In-Reply-To: <91417@nixpkgs.nixlore.dev>
+References: <91417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91353#discussion_r461434427
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91417#issuecomment-665061758
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config/templates/hardware-configuration.nix.tera b/nixos/modules/installer/tools/nixos-generate-config/templates/hardware-configuration.nix.tera
-> @@ -0,0 +1,29 @@
-> [...]
-> +{
-> +  imports = {{ imports }};
-> +
-> +  boot.initrd.availableKernelModules = {{ initrd_available_kernel_modules }};
-> +  boot.initrd.kernelModules = {{ initrd_kernel_modules }};
-> +  boot.kernelModules = {{ kernel_modules }};
-> +  boot.extraModulePackages = {{ module_packages }};
-> +{%- for fs in filesystems %}
+Adding `trytond` as a propagated build input causes everything that depends on `sentry-sdk` to acquire a transitive dependency on `simplejson` though `trytond`. The presence of `simplejson` [then causes `requests` to be have differently](https://github.com/psf/requests/blob/2d39c0db054e158767ab4a755476844fe40787e7/requests/compat.py#L28-L31).
 
-It's not usable yet. I will post updates as I add new features.
+Is it possible to make the `trytond` dependency optional? As far as I understand, Sentry has special support for it if you happen to use Tryton, but if you don’t, Sentry should work fine without.
+
+**Edit**: Just moving it from `propagatedBuildInputs` to `checkInputs` works, I’ll open a PR for that.
+
+**Edit 2**: https://github.com/NixOS/nixpkgs/pull/94082
