@@ -1,30 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/system/datefudge/default.nix
-Date: Tue, 28 Jul 2020 00:46:12 +0000
-Message-ID: <94045.patch.1f0378fee718@nixpkgs.nixlore.dev>
-In-Reply-To: <94045@nixpkgs.nixlore.dev>
-References: <94045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: fixup of 322d13e
+Date: Tue, 28 Jul 2020 00:46:19 +0000
+Message-ID: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94045/commits/1f0378fee71814446513b563e7f49fb5ffe47ecc
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/datefudge/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/datefudge/default.nix b/pkgs/tools/system/datefudge/default.nix
-index 4e04f828b34b..079b6b694360 100644
---- a/pkgs/tools/system/datefudge/default.nix
-+++ b/pkgs/tools/system/datefudge/default.nix
-@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
-     rev = "debian/${version}";
-     sha256 = "1nh433yx4y4djp0bs6aawqbwk7miq7fsbs9wpjlyh2k9dvil2lrm";
-   };
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   buildInputs = [ coreutils ];
+See https://github.com/NixOS/nixpkgs/pull/93336#issuecomment-664707718
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files (qutebrowser)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @emmanuelrosa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94046
+base-commit: 3873e0d191728eabd3f0f732ffcb3e67892a3081
