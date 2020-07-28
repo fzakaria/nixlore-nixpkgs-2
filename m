@@ -1,41 +1,82 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
-Date: Tue, 28 Jul 2020 22:10:15 +0000
-Message-ID: <94108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.wxPython_4_0: remove unused dependencies
+Date: Tue, 28 Jul 2020 22:10:16 +0000
+Message-ID: <94108.patch.430936519c80@nixpkgs.nixlore.dev>
+In-Reply-To: <94108@nixpkgs.nixlore.dev>
+References: <94108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108/commits/430936519c80b080462fd625c5b500f2d730cf1f
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`wxPython_4_0` is currently broken because GStreamer 0.1 is broken. `wxPython_4_0` [apparently supports GStreamer 1.0](https://github.com/wxWidgets/Phoenix/issues/214), but looking closer at the package, I realized that the GStreamer dependency, along with many others, are not actually used.
-
-The build still succeeds even after removing many of the dependencies, and there is no way they are needed at runtime because the package retains no references to them.
-
-I also re-enabled format hardening, because that appears to have been unnecessarily inherited from wxPython 3, and the build still succeeds.
-
-I have not tested this on macOS.
-
-cc @FRidh @tbenst @evils
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The package contains no references to many of its declared dependencies, and
+the build succeeds without them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94108
-base-commit: cecc4ce36184fb1051ac6924ebf5d65b5e0668aa
+ .../python-modules/wxPython/4.0.nix           | 28 ++++---------------
+ 1 file changed, 5 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+index e185e26a4f7e..53a3f6b1e319 100644
+--- a/pkgs/development/python-modules/wxPython/4.0.nix
++++ b/pkgs/development/python-modules/wxPython/4.0.nix
+@@ -1,29 +1,18 @@
+ { lib
+ , stdenv
+-, openglSupport ? true
+-, libX11
+-, pyopengl
+ , buildPythonPackage
+ , fetchPypi
+ , pkgconfig
+-, libjpeg
+-, libtiff
+-, SDL
+-, gst-plugins-base
+-, libnotify
+-, freeglut
+-, xorg
+ , which
+ , cairo
+-, requests
+ , pango
+-, pathlib2
+ , python
+ , doxygen
+ , ncurses
+-, libpng
+-, gstreamer
+ , wxGTK
++, numpy
++, pillow
++, six
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,14 +27,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
+-
+-  buildInputs = [ libjpeg libtiff SDL
+-      gst-plugins-base libnotify freeglut xorg.libSM ncurses
+-      requests libpng gstreamer libX11
+-      pathlib2
+-      (wxGTK.gtk)
+-  ]
+-    ++ lib.optional openglSupport pyopengl;
++  buildInputs = [ ncurses wxGTK.gtk ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -71,7 +53,7 @@ buildPythonPackage rec {
+     wrapPythonPrograms
+   '';
+ 
+-  passthru = { inherit wxGTK openglSupport; };
++  passthru = { inherit wxGTK; };
+ 
+ 
+   meta = {
