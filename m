@@ -1,8 +1,8 @@
 From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Icons missing from Inkscape
-Date: Tue, 28 Jul 2020 22:22:48 +0000
-Message-ID: <94080.closed.1595974968@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2020 22:23:25 +0000
+Message-ID: <94080.reopened.1595975005@nixpkgs.nixlore.dev>
 In-Reply-To: <94080@nixpkgs.nixlore.dev>
 References: <94080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
