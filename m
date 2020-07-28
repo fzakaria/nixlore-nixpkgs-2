@@ -1,17 +1,15 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcm: 202005 -> 202007
-Date: Tue, 28 Jul 2020 07:53:12 +0000
-Message-ID: <94033.r456387299@nixpkgs.nixlore.dev>
-In-Reply-To: <94033@nixpkgs.nixlore.dev>
-References: <94033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fixup of 322d13e
+Date: Tue, 28 Jul 2020 07:54:08 +0000
+Message-ID: <94046.c664840227@nixpkgs.nixlore.dev>
+In-Reply-To: <94046@nixpkgs.nixlore.dev>
+References: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94033#pullrequestreview-456387299
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046#issuecomment-664840227
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>
+I also get `ERR_FAILED` but this has nothing to do with qutebrowser. It's related to the recent merge of `staging` and I'm currently running `git bisect`.
