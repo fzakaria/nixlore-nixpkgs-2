@@ -1,32 +1,22 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.wxPython_4_0: remove manual wrapPythonPrograms invocation
-Date: Tue, 28 Jul 2020 22:10:18 +0000
-Message-ID: <94108.patch.7f15e31671e6@nixpkgs.nixlore.dev>
-In-Reply-To: <94108@nixpkgs.nixlore.dev>
-References: <94108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add artturin
+Date: Tue, 28 Jul 2020 22:13:16 +0000
+Message-ID: <94109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108/commits/7f15e31671e6311fbf3f6ec0f5c154719cf3b61a
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94109
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was causing programs to be wrapped twice, as wrapping occurs automatically
-during the fixup phase.
----
- pkgs/development/python-modules/wxPython/4.0.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+I want to add packages in the future.
 
-diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-index cd1e5b063bdb..406493362c46 100644
---- a/pkgs/development/python-modules/wxPython/4.0.nix
-+++ b/pkgs/development/python-modules/wxPython/4.0.nix
-@@ -48,7 +48,6 @@ buildPythonPackage rec {
- 
-   installPhase = ''
-     ${python.interpreter} setup.py install --skip-build --prefix=$out
--    wrapPythonPrograms
-   '';
- 
-   passthru = { inherit wxGTK; };
+###### Things done
+
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94109
+base-commit: 4ca432d2e2c8e14263d6a2637ce0dbd2fb6660f0
