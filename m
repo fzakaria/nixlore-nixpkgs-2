@@ -1,15 +1,19 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pwntools + unicorn update
-Date: Tue, 28 Jul 2020 11:03:45 +0000
-Message-ID: <93927.c664976120@nixpkgs.nixlore.dev>
-In-Reply-To: <93927@nixpkgs.nixlore.dev>
-References: <93927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: 0.20.0 -> 0.21.0
+Date: Tue, 28 Jul 2020 11:04:27 +0000
+Message-ID: <94044.r456525799@nixpkgs.nixlore.dev>
+In-Reply-To: <94044@nixpkgs.nixlore.dev>
+References: <94044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93927#issuecomment-664976120
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94044#pullrequestreview-456525799
+X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build unicorn-emu
+Approved.
+
+Binary files work as expected.
+
+Reviewed-by: jwijenbergh <jwijenbergh@users.noreply.github.com>
