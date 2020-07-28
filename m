@@ -1,35 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add artturin
-Date: Tue, 28 Jul 2020 22:13:17 +0000
-Message-ID: <94109.patch.9a54ed7ce9ca@nixpkgs.nixlore.dev>
-In-Reply-To: <94109@nixpkgs.nixlore.dev>
-References: <94109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: 1.1 -> 1.1.1
+Date: Tue, 28 Jul 2020 22:15:59 +0000
+Message-ID: <94110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94109/commits/9a54ed7ce9caf6a5a72273577a456214b08119f3
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94110
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Patch release which adds a manpage.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e5be38377ea..ffd150f50c9a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -821,6 +821,12 @@
-     githubId = 135230;
-     name = "Aycan iRiCAN";
-   };
-+  artturin = {
-+    email = "artturin@artturin.com";
-+    github = "artturin";
-+    githubId = 56650223;
-+    name = "Artturi N";
-+  };
-   b4dm4n = {
-     email = "fabianm88@gmail.com";
-     github = "B4dM4n";
+Adding a `man` and a `doc` output, and copying the files to the
+corresponding directories.
+
+The `overrideAttrs` is necessary because `buildRustPackage` does not
+allow adding outputs.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @curiousleo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94110
+base-commit: 4ca432d2e2c8e14263d6a2637ce0dbd2fb6660f0
