@@ -1,65 +1,88 @@
 From: =?utf-8?q?Mat=C3=ADas_Lang?= <shareman1204@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pytest-pythonpath: init at 0.7.3
-Date: Tue, 28 Jul 2020 04:46:21 +0000
-Message-ID: <94054.patch.9e3b4c8c59a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.nplusone: init at 1.0.0
+Date: Tue, 28 Jul 2020 04:46:22 +0000
+Message-ID: <94054.patch.eefa8419b3c5@nixpkgs.nixlore.dev>
 In-Reply-To: <94054@nixpkgs.nixlore.dev>
 References: <94054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94054/commits/9e3b4c8c59a56bfd3a43ac00c28f43fa4549f8c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94054/commits/eefa8419b3c58ecebda705c586344c48700610c0
 X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-pythonpath/default.nix             | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-pythonpath/default.nix
+ .../python-modules/nplusone/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nplusone/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-pythonpath/default.nix b/pkgs/development/python-modules/pytest-pythonpath/default.nix
+diff --git a/pkgs/development/python-modules/nplusone/default.nix b/pkgs/development/python-modules/nplusone/default.nix
 new file mode 100644
-index 000000000000..4194b7bd0e94
+index 000000000000..c2f484cb3a92
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-pythonpath/default.nix
-@@ -0,0 +1,26 @@
-+{ buildPythonPackage, fetchPypi, lib, pytest }:
++++ b/pkgs/development/python-modules/nplusone/default.nix
+@@ -0,0 +1,49 @@
++{ blinker, buildPythonPackage, fetchFromGitHub, lib, isPy27, six, mock, pytest
++, webtest, pytestcov, pytest-django, pytest-pythonpath, flake8, sqlalchemy
++, flask_sqlalchemy, peewee }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-pythonpath";
-+  version = "0.7.3";
++  pname = "nplusone";
++  version = "1.0.0";
++  disabled = isPy27;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0qhxh0z2b3p52v3i0za9mrmjnb1nlvvyi2g23rf88b3xrrm59z33";
++  src = fetchFromGitHub {
++    owner = "jmcarp";
++    repo = "nplusone";
++    rev = "v${version}";
++    sha256 = "0qdwpvvg7dzmksz3vqkvb27n52lq5sa8i06m7idnj5xk2dgjkdxg";
 +  };
 +
-+  propagatedBuildInputs = [ pytest ];
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    pytest
++  # The tests assume the source code is in an nplusone/ directory. When using
++  # the Nix sandbox, it will be in a source/ directory instead, making the
++  # tests fail.
++  prePatch = ''
++    substituteInPlace tests/conftest.py \
++      --replace nplusone/tests/conftest source/tests/conftest
 +  '';
 +
++  checkPhase = ''
++    pytest tests/
++  '';
++
++  propagatedBuildInputs = [ six blinker ];
++  checkInputs = [
++    mock
++    pytest
++    webtest
++    pytestcov
++    pytest-django
++    pytest-pythonpath
++    flake8
++    sqlalchemy
++    flask_sqlalchemy
++    peewee
++  ];
++
 +  meta = with lib; {
-+    description =
-+      "Pytest plugin for adding to the PYTHONPATH from command line or configs";
-+    homepage = "https://github.com/bigsassy/pytest-pythonpath";
++    description = "Detecting the n+1 queries problem in Python";
++    homepage = "https://github.com/jmcarp/nplusone";
 +    maintainers = with maintainers; [ cript0nauta ];
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8059a6723cb..e45633cd699e 100644
+index e45633cd699e..148a81212076 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2655,6 +2655,8 @@ in {
+@@ -2514,6 +2514,8 @@ in {
  
-   pytest-pep257 = callPackage ../development/python-modules/pytest-pep257 { };
+   mxnet = callPackage ../development/python-modules/mxnet { };
  
-+  pytest-pythonpath = callPackage ../development/python-modules/pytest-pythonpath { };
++  nplusone = callPackage ../development/python-modules/nplusone { };
 +
-   pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
+   parsy = callPackage ../development/python-modules/parsy { };
  
-   pytest-random-order = callPackage ../development/python-modules/pytest-random-order { };
+   portalocker = callPackage ../development/python-modules/portalocker { };
