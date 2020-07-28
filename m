@@ -1,17 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: ameba-0.13.1: 1 advisory
-Date: Tue, 28 Jul 2020 10:04:31 +0000
-Message-ID: <93983.c664950103@nixpkgs.nixlore.dev>
-In-Reply-To: <93983@nixpkgs.nixlore.dev>
-References: <93983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fixup of 322d13e
+Date: Tue, 28 Jul 2020 10:07:00 +0000
+Message-ID: <94046.c664952138@nixpkgs.nixlore.dev>
+In-Reply-To: <94046@nixpkgs.nixlore.dev>
+References: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93983#issuecomment-664950103
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046#issuecomment-664952138
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes - working on improved CPE matching rules. Unfortunately this turns out to be a bit more complicated than it seemed to be on the first glance. So please have patience.
-
-See also https://github.com/flyingcircusio/vulnix/issues/62
+I'm building qtwebengine with nss 3.44 to see if it solves the issue.
