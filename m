@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Tue, 28 Jul 2020 05:03:38 +0000
-Message-ID: <93365.c664778287@nixpkgs.nixlore.dev>
-In-Reply-To: <93365@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
+Date: Tue, 28 Jul 2020 10:23:55 +0000
+Message-ID: <93293.c664960254@nixpkgs.nixlore.dev>
+In-Reply-To: <93293@nixpkgs.nixlore.dev>
+References: <93293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#issuecomment-664778287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-664960254
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/192
+@tnias remind if in a few days. If upstream does not want to review it, we just go ahead.
