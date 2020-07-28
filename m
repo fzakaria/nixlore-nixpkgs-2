@@ -1,104 +1,63 @@
 From: =?utf-8?q?C=C3=A2ju_Mihai-Drosi?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vulkan-validation-layers: 1.2.131.2 -> 1.2.141.0
-Date: Tue, 28 Jul 2020 01:52:16 +0000
-Message-ID: <94049.patch.926152f16bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] shaderc: 2019.1 -> 2020.2
+Date: Tue, 28 Jul 2020 01:52:17 +0000
+Message-ID: <94049.patch.fab03d3a39a7@nixpkgs.nixlore.dev>
 In-Reply-To: <94049@nixpkgs.nixlore.dev>
 References: <94049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049/commits/926152f16bda1c5399bbe168315376f3477932cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049/commits/fab03d3a39a7d552583b0ea4e546fc69c7d0b221
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vulkan-validation-layers/default.nix      | 28 +++++++++++++++----
- pkgs/top-level/all-packages.nix               | 12 ++++----
- 2 files changed, 28 insertions(+), 12 deletions(-)
+ pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-index 06a1e4025e1c..0d3c227291f7 100644
---- a/pkgs/development/tools/vulkan-validation-layers/default.nix
-+++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
-@@ -1,23 +1,39 @@
- { stdenv, fetchFromGitHub, cmake, writeText, python3
--, vulkan-headers, vulkan-loader, glslang
-+, vulkan-headers, vulkan-loader, glslang, spirv-headers
- , pkgconfig, xlibsWrapper, libxcb, libXrandr, wayland }:
- 
- stdenv.mkDerivation rec {
-   pname = "vulkan-validation-layers";
--  version = "1.2.131.2";
-+  version = "1.2.141.0";
- 
-   src = fetchFromGitHub {
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+index e7308973d5c6..6a0c7ded4b9c 100644
+--- a/pkgs/development/compilers/shaderc/default.nix
++++ b/pkgs/development/compilers/shaderc/default.nix
+@@ -8,24 +8,24 @@ let
+   glslang = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-ValidationLayers";
-     rev = "sdk-${version}";
--    sha256 = "1sz0388cr018ldx6ziplvk4v3zbg44pww77kv6kv5wxl69plwfcn";
-+    sha256 = "1yfas7q122kx74nbjk3wxlyacysgncvlvq081a5dp238m88vkmbj";
+     repo = "glslang";
+-    rev = "3ed344dd784ecbbc5855e613786f3a1238823e56";
+-    sha256 = "00s2arfvw78d9k9fmangqlkvkmkpqzrin3g91vfab4wr8srb09dx";
++    rev = "3ee5f2f1d3316e228916788b300d786bb574d337";
++    sha256 = "1l5h9d92mzd35pgs0wibqfg7vbl771lwnvdlcsyhf6999khn5dzv";
+   };
+   spirv-tools = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Tools";
+-    rev = "323a81fc5e30e43a04e5e22af4cba98ca2a161e6";
+-    sha256 = "1kwyh95l02w3v1ra55c836wayzw8d0m14ab7wf0ynhhyp3k2p9hv";
++    rev = "b63f0e5ed3e818870968ebf6af73317127fd07b0";
++    sha256 = "1chv30azfp76nha428ivg4ixrij6d8pxj5kn3jam87gmkmgc9zhm";
+   };
+   spirv-headers = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "204cd131c42b90d129073719f2766293ce35c081";
+-    sha256 = "1gp0mlbfccqnalaix97jxsa5i337xyzyr55wgssapy56p0q04wv2";
++    rev = "979924c8bc839e4cb1b69d03d48398551f369ce7";
++    sha256 = "07vyjlblpm4zhfds612h86lnz0qvrj5qqw5z2zzfa3m9fax7cm85";
+   };
+ in stdenv.mkDerivation rec {
+   pname = "shaderc";
+-  version = "2019.1";
++  version = "2020.2";
+ 
+   outputs = [ "out" "lib" "bin" "dev" "static" ];
+ 
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "shaderc";
+     rev = "v${version}";
+-    sha256 = "0x514rpignnb4vvl7wmijfakqc59986knjw3dh1zx0ah42xa7x37";
++    sha256 = "1sxz8872x3rdlrhmbn83r1vniq4j51jnk0ka3447fq68il4myf1w";
    };
  
--  nativeBuildInputs = [ pkgconfig cmake python3  ];
--  buildInputs = [ vulkan-headers vulkan-loader libxcb libXrandr wayland ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    cmake
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    glslang
-+    spirv-headers
-+    vulkan-headers
-+    vulkan-loader
-+    libxcb
-+    libXrandr
-+    wayland
-+  ];
-+
-   enableParallelBuilding = true;
- 
--  cmakeFlags = [ "-DGLSLANG_INSTALL_DIR=${glslang}" ];
-+  cmakeFlags = [
-+    "-DGLSLANG_INSTALL_DIR=${glslang}"
-+  ];
- 
-   # Help vulkan-loader find the validation layers
-   setupHook = writeText "setup-hook" ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8337ad3ddff4..f4b0ae7dc31c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15824,24 +15824,24 @@ in
-         src = fetchFromGitHub {
-           owner = "KhronosGroup";
-           repo = "SPIRV-Tools";
--          rev = "323a81fc5e30e43a04e5e22af4cba98ca2a161e6";
--          sha256 = "1kwyh95l02w3v1ra55c836wayzw8d0m14ab7wf0ynhhyp3k2p9hv";
-+          rev = "e128ab0d624ce7beb08eb9656bb260c597a46d0a";
-+          sha256 = "0jj8zrl3dh9fq71jc8msx3f3ifb2vjcb37nl0w4sa8sdhfff74pv";
-         };
-       });
-       spirv-headers = spirv-tools.overrideAttrs (_: {
-         src = fetchFromGitHub {
-           owner = "KhronosGroup";
-           repo = "SPIRV-Headers";
--          rev = "204cd131c42b90d129073719f2766293ce35c081";
--          sha256 = "1gp0mlbfccqnalaix97jxsa5i337xyzyr55wgssapy56p0q04wv2";
-+          rev = "ac638f1815425403e946d0ab78bac71d2bdbf3be";
-+          sha256 = "1lkhs7pxcrfkmiizcxl0w5ajx6swwjv7w3iq586ipgh571fc75gx";
-         };
-       });
-     }).overrideAttrs (_: {
-       src = fetchFromGitHub {
-         owner = "KhronosGroup";
-         repo = "glslang";
--        rev = "4fc7a33910fb8e40b970d160e1b38ab3f67fe0f3";
--        sha256 = "1dghz8zl774dx2xpa4dv8xhxirbylgyn6kx18ib4qirna1njp0zg";
-+        rev = "e00d27c6d65b7d3e72506a311d7f053da4051295";
-+        sha256 = "00lzvzk613gpm1vsdxffmx52z3c52ijwvzk4sfhh95p71kdydhgv";
-       };
-     });
-   };
+   patchPhase = ''
