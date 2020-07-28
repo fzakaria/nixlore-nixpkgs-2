@@ -1,19 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapserver: update module to work with snapcast 0.20
-Date: Tue, 28 Jul 2020 12:50:42 +0000
-Message-ID: <94071.c665020167@nixpkgs.nixlore.dev>
-In-Reply-To: <94071@nixpkgs.nixlore.dev>
-References: <94071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 2.9.3 -> 2.9.4
+Date: Tue, 28 Jul 2020 12:55:59 +0000
+Message-ID: <94069.c665022662@nixpkgs.nixlore.dev>
+In-Reply-To: <94069@nixpkgs.nixlore.dev>
+References: <94069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94071#issuecomment-665020167
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94069#issuecomment-665022662
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason I'm always gettingthe renamed trace, even though I'm not using the `controlPort` variable any more. This is also visible in the tests.
+Result of `nixpkgs-review pr 94069` [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-trace: Obsolete option `services.snapserver.controlPort' is used. It was renamed to `services.snapserver.tcp.port'.
-```
+  1 package built:
+- argo
