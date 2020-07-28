@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-server: revamp
-Date: Tue, 28 Jul 2020 07:21:30 +0000
-Message-ID: <93715.c664825635@nixpkgs.nixlore.dev>
-In-Reply-To: <93715@nixpkgs.nixlore.dev>
-References: <93715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildGoModule: allow modSha256
+Date: Tue, 28 Jul 2020 07:34:45 +0000
+Message-ID: <93624.rc461377844@nixpkgs.nixlore.dev>
+In-Reply-To: <93624.patch.67eecd42452f@nixpkgs.nixlore.dev>
+References: <93624@nixpkgs.nixlore.dev> <93624.patch.67eecd42452f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93715#issuecomment-664825635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93624#discussion_r461377844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any guidance on how to run this on my local NixOS?
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -88,6 +90,9 @@ let
+>          exit 10
+>        fi
+>        go mod vendor
+> +      if ${ lib.boolToString modvendorCopy }; then
+> +        ${modvendor}/bin/modvendor -copy="**/*.c **/*.cc **/*.cpp **/*.cxx **/*.h **/*.hh **/*.hpp **/*.hxx **/*.inc **/*.m **/*.proto **/*.s **/*.S **/*.swig **/*.swigcxx **/*.sx **/*.syso" -v
+> +      fi
 
-There are various ways, e.g. use parameter `-I nixpkgs=/path` (accepted by `nixos-rebuild`, `nix-*` and even new `nix`), where `/path` can even be like https://github.com/nixos/nixpkgs/archive/master.tar.gz
+Is this supported?
+
+```suggestion
+        ${modvendor}/bin/modvendor -copy="**/*" -v
+      fi
+```
