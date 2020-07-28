@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] github-action/ofborg: only run in main repo
-Date: Tue, 28 Jul 2020 13:51:01 +0000
-Message-ID: <94079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] github-action/ofborg: only run in main repo
+Date: Tue, 28 Jul 2020 13:51:02 +0000
+Message-ID: <94079.patch.88c60d97fc10@nixpkgs.nixlore.dev>
+In-Reply-To: <94079@nixpkgs.nixlore.dev>
+References: <94079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94079/commits/88c60d97fc10feef054b2f06e73d2f97de712952
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94079
-base-commit: 6148e0ca8569c471f46c8356450c9b6aedf49cb5
+ .github/workflows/wait-ofborg.yml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.github/workflows/wait-ofborg.yml b/.github/workflows/wait-ofborg.yml
+index b512c44a348f..3bfe5bc15a48 100644
+--- a/.github/workflows/wait-ofborg.yml
++++ b/.github/workflows/wait-ofborg.yml
+@@ -22,6 +22,8 @@ jobs:
+         done
+         echo "Timeout!"
+         exit 1
++      # ofborg is not checking forks.
++      if: github.repository_owner == 'NixOS'
+       env:
+         GITHUB_TOKEN: ${{ github.token }}
+         COMMIT: ${{ github.event.pull_request.head.sha }}
