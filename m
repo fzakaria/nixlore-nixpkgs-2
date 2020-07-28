@@ -1,18 +1,30 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 2.9.3 -> 2.9.4
-Date: Tue, 28 Jul 2020 12:55:59 +0000
-Message-ID: <94069.c665022662@nixpkgs.nixlore.dev>
-In-Reply-To: <94069@nixpkgs.nixlore.dev>
-References: <94069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.webdavclient3: init at 3.14.5
+Date: Tue, 28 Jul 2020 12:58:38 +0000
+Message-ID: <94070.rc461558682@nixpkgs.nixlore.dev>
+In-Reply-To: <94070.patch.5a680ef6d718@nixpkgs.nixlore.dev>
+References: <94070@nixpkgs.nixlore.dev> <94070.patch.5a680ef6d718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94069#issuecomment-665022662
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94070#discussion_r461558682
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 94069` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/webdavclient3/default.nix b/pkgs/development/python-modules/webdavclient3/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ dateutil lxml requests ];
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  # disable tests completely, as most of them fail due to urllib3 not being able to establish a http connection
+> +  doCheck = false;
+> +
 
-  1 package built:
-- argo
+```suggestion
+
+  pythonImportsCheck = [ "webdav3.client" ];
+```
