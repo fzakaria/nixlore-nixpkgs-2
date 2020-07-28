@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-filter-repo: 2.27.1 -> 2.28.0
-Date: Tue, 28 Jul 2020 15:12:27 +0000
-Message-ID: <94086.patch.01676580dcd8@nixpkgs.nixlore.dev>
-In-Reply-To: <94086@nixpkgs.nixlore.dev>
-References: <94086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libredwg: 0.10.1 -> 0.10.1.3707
+Date: Tue, 28 Jul 2020 15:25:15 +0000
+Message-ID: <94087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94086/commits/01676580dcd845ff8f5504d5b2b1613d6ce53b6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94087
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/git-filter-repo/default.nix                 | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes #93994
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-filter-repo/default.nix b/pkgs/applications/version-management/git-and-tools/git-filter-repo/default.nix
-index e4c57be2357c..5a7e5bd32afb 100644
---- a/pkgs/applications/version-management/git-and-tools/git-filter-repo/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-filter-repo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-filter-repo";
--  version = "2.27.1";
-+  version = "2.28.0";
- 
-   src = fetchurl {
-     url = "https://github.com/newren/git-filter-repo/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "07r32n31ryflgz1ds3dz5s3ixv7li3scxwavy9mzbzdhq6bbzl28";
-+    sha256 = "0sa6h6k1mnhx8p8w5d88gx7cqbnxaazfj1dv47c107fk70hqvvpx";
-   };
- 
-   buildInputs = [ pythonPackages.python ];
+###### Motivation for this change
+fix vulnerability
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94087
+base-commit: 7cdb25cabeb41d0dd691263e386a0560a518cb43
