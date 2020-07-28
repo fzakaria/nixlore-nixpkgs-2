@@ -1,24 +1,39 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roon-server: revamp
-Date: Tue, 28 Jul 2020 16:32:49 +0000
-Message-ID: <93715.c665143762@nixpkgs.nixlore.dev>
-In-Reply-To: <93715@nixpkgs.nixlore.dev>
-References: <93715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
+Date: Tue, 28 Jul 2020 16:45:11 +0000
+Message-ID: <93654.c665150289@nixpkgs.nixlore.dev>
+In-Reply-To: <93654@nixpkgs.nixlore.dev>
+References: <93654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93715#issuecomment-665143762
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-665150289
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat It's being handled by the autoPatchelfHook.
+> Reguarding the question of the module storage part, one approach that can be to do something like:
+> 
+> ```nix
+>       serviceConfig = rec {
+>         User = cfg.user;
+>         Group = cfg.group;
+>         StateDirectory = "jellyfin";
+>         CacheDirectory = "jellyfin";
+>         db_version = pkgs.lib.versions.majorMinor pkgs.jellyfin.version;
+>         ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir '/var/lib/${StateDirectory}/${db_version}' --cachedir '/var/cache/${CacheDirectory}'";
+>         Restart = "on-failure";
+>       };
+> ```
+> 
+> This is the kind of approach that is used for postgresql. This is not perfect since after an upgrade you tend to have old state dir that dangle around forever. But if the main concern is about keeping old version of the data before a major upgrade, it kind of does the trick (considering that you never actually upgrade, but only create a fresh instance).
 
-@eljojo 
-> how this goes about solving the zlib issue? 
+That actually is a good idea. Wonderful, thank you. I'll make those modifications soon as I get the chance today.
 
-The original Nix code was a bit "traditional" in that it manually tried to patchelf binaries, and so missed patchelf-ing zlib into the mono runtime. My changes uses the `autoPatchelfHook` as opposed to manually calling `patchelf`. What this effectively does is scan all ELF binaries for libraries and automatically patchelf the correct `rpath`s in. Thus not only the `zlib` issue you had is fixed, but also the `alsalib` issue I had, and any other new dynlinked dependencies Roon might add in the future.
+@lsix My only question is, does this mean setup will have to be done anew after every upgrade?
 
-> any guidance on how to run this on my local NixOS? 
 
-You can add it in an overlay, but i think you'd benefit from going to `#nixos` on freenode for more interactive help on how to set those things up
+
+> Jellyfin 10.6.1 released a few hours ago, could you update the derivation?
+
+Yep definitely, should help some with the mem leaks this version can have.
