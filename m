@@ -1,33 +1,23 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "cixel" <cixel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutterPackages.beta: 1.19.0-4.3.pre -> 1.20.0-7.2.pre, flutterPackages.dev: 1.20.0-3.0.pre -> 1.21.0-1.0.pre
-Date: Tue, 28 Jul 2020 17:12:11 +0000
-Message-ID: <94092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.cpu: unstable-2020-04-05 -> unstable-2020-07-25
+Date: Tue, 28 Jul 2020 17:12:12 +0000
+Message-ID: <94089.rc461740541@nixpkgs.nixlore.dev>
+In-Reply-To: <94089.rc461737724@nixpkgs.nixlore.dev>
+References: <94089@nixpkgs.nixlore.dev> <94089.rc461737724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94092
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94089#discussion_r461740541
+X-GitHub-Login: cixel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -89,12 +89,12 @@ in rec {
+>  
+>    cpu = mkDerivation {
+>      pluginName = "cpu";
+> -    version = "unstable-2020-04-05";
+> +    version = "unstable-2020-07-25";
 
-Flutter update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/94092
-base-commit: 78215a8395f4ca1ed801c62a1c4c3e77f2c7d29f
+Fixed
