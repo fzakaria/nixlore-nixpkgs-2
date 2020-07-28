@@ -1,39 +1,23 @@
-From: "Church-" <Church-@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
-Date: Tue, 28 Jul 2020 16:45:11 +0000
-Message-ID: <93654.c665150289@nixpkgs.nixlore.dev>
-In-Reply-To: <93654@nixpkgs.nixlore.dev>
-References: <93654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Mesa cache fix
+Date: Tue, 28 Jul 2020 17:08:29 +0000
+Message-ID: <93946.c665162671@nixpkgs.nixlore.dev>
+In-Reply-To: <93946@nixpkgs.nixlore.dev>
+References: <93946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-665150289
-X-GitHub-Login: Church-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93946#issuecomment-665162671
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Reguarding the question of the module storage part, one approach that can be to do something like:
-> 
-> ```nix
->       serviceConfig = rec {
->         User = cfg.user;
->         Group = cfg.group;
->         StateDirectory = "jellyfin";
->         CacheDirectory = "jellyfin";
->         db_version = pkgs.lib.versions.majorMinor pkgs.jellyfin.version;
->         ExecStart = "${pkgs.jellyfin}/bin/jellyfin --datadir '/var/lib/${StateDirectory}/${db_version}' --cachedir '/var/cache/${CacheDirectory}'";
->         Restart = "on-failure";
->       };
-> ```
-> 
-> This is the kind of approach that is used for postgresql. This is not perfect since after an upgrade you tend to have old state dir that dangle around forever. But if the main concern is about keeping old version of the data before a major upgrade, it kind of does the trick (considering that you never actually upgrade, but only create a fresh instance).
+> Well I guess the concern was patchelf 0.11 being using on libLLVM?
 
-That actually is a good idea. Wonderful, thank you. I'll make those modifications soon as I get the chance today.
+Yes, exactly.
 
-@lsix My only question is, does this mean setup will have to be done anew after every upgrade?
+> I did build llvm 9 and 10, and the notes are intact. I also stepped through the uuid code to verify it gets used.
 
+Awesome, thanks :)
 
-
-> Jellyfin 10.6.1 released a few hours ago, could you update the derivation?
-
-Yep definitely, should help some with the mem leaks this version can have.
+@vcunat do you have an opinion / any comments regarding ff4481bada95e75f2f9fbdfcc3e605c0f560bd05? I think it's the way to go but I cannot really estimate the potential regressions. The main drivers should all be fine but as @corngood noted [here](https://github.com/NixOS/nixpkgs/pull/93946#discussion_r460851558) not everything is using a build-id yet. If we encounter regressions we could then fix them properly (mesa shouldn't rely on any timestamps for reproducible builds and they seem to agree) but it might be difficult for users to track these regressions down (which is my main concern as I know how annoying graphics bugs can unfortunately be). But I don't have any objections if anyone would like to merge this right away, I just don't want to make that decision alone with my limited knowledge. (And I guess Mesa updates regularly come with some regressions/bugs anyway, so I might be just overthinking this.)
