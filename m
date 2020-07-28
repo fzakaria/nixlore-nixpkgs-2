@@ -1,26 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/darwin: enable tapi support in cctools
-Date: Tue, 28 Jul 2020 10:28:25 +0000
-Message-ID: <93912.rc461480057@nixpkgs.nixlore.dev>
-In-Reply-To: <93912.rc461140541@nixpkgs.nixlore.dev>
-References: <93912@nixpkgs.nixlore.dev> <93912.rc461140541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.27.0 -> 2.28.0
+Date: Tue, 28 Jul 2020 10:39:40 +0000
+Message-ID: <94026.c664966601@nixpkgs.nixlore.dev>
+In-Reply-To: <94026@nixpkgs.nixlore.dev>
+References: <94026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93912#discussion_r461480057
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94026#issuecomment-664966601
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
-> @@ -10,7 +10,10 @@ stdenv.mkDerivation {
->    };
->  
->    nativeBuildInputs = [ cmake python3 ];
-> -  buildInputs = [ clang_6.cc ];
-> +
-> +  # ncurses is required here to avoid a reference to bootstrap-tools, which is
-> +  # not allowed for the stdenv.
-> +  buildInputs = [ ncurses clang_6.cc ];
-
-Looking closer, I don't think clang is intended to be an external dependency. I've pushed an update but I'm still waiting for it to test building stdenv locally.
+Pushed as d42bcde652ed0f19c04c71cc2d70e7d395739b38.
