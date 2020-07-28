@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfinfo: 1.0.1 -> 1.1.0
-Date: Tue, 28 Jul 2020 21:49:25 +0000
-Message-ID: <94062.merged.1595972965@nixpkgs.nixlore.dev>
-In-Reply-To: <94062@nixpkgs.nixlore.dev>
-References: <94062@nixpkgs.nixlore.dev>
+Subject: Re: Icons missing from Inkscape
+Date: Tue, 28 Jul 2020 21:49:31 +0000
+Message-ID: <94080.c665301342@nixpkgs.nixlore.dev>
+In-Reply-To: <94080@nixpkgs.nixlore.dev>
+References: <94080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94062
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94080#issuecomment-665301342
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a144c554d530bb54b78c3a25b23742fa5d4f3e.
+> Inkscape 0.92.5 (2060ec1f9f, 2020-04-08)
+
+Oh, I vaguely recall having this same icon problem. I think it was fixed by globally installing an icon theme. A bad, unclean solution. But maybe this anecdote could help with debugging.
+
+```
+$ history 1203 | head
+ 1203  nix-shell -p inkscape
+ 1204  nix-env -iA nixos.gnome3.adwaita-icon-theme
+```
+
+Side note: shell history ftw!
