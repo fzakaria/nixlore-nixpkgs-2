@@ -1,41 +1,45 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 84.0.4147.89 -> 84.0.4147.105
-Date: Tue, 28 Jul 2020 10:20:41 +0000
-Message-ID: <94066.patch.bf02beb099ec@nixpkgs.nixlore.dev>
-In-Reply-To: <94066@nixpkgs.nixlore.dev>
-References: <94066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] obs: gstreamer plugin
+Date: Tue, 28 Jul 2020 10:23:48 +0000
+Message-ID: <94067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94066/commits/bf02beb099ec4b21d4b53d7dab5aee91a7ab189b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94067
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2020/07/stable-channel-update-for-desktop_27.html
+###### Motivation for this change
+Add the [obs-gstreamer](https://github.com/fzwoch/obs-gstreamer) OBS plugin (useful for things like attaching sources OBS doesn't support natively, but gstreamer does, like firewire (H)DV cameras, among other things).
 
-This update includes 8 security fixes.
+###### Need help with
+Currently there are two issues with path lookup:
+1. [obs doesn't know about plugins outside its own package](https://github.com/NixOS/nixpkgs/issues/77627) - can be worked around by `ln -s ~/.nix-profile/lib/obs-plugins/obs-gstreamer.so ~/.config/obs-studio/plugin/obs-gstreamer/bin/64bit/`
+2. obs doesn't know where to look for gstreamer plugins, required by this package. Can be worked around by looking up the store path of gstreamer and gstreamer-plugins and doing
+```
+export GST_PLUGIN_SYSTEM_PATH_1_0=/nix/store/789ac60d8hdyhgbi5arx26m34zp410ik-gst-plugins-base-1.16.2/lib/:/nix/store/2j71zkvld1r8vhyk44xilcid9sybjpqw-gstreamer-1.16.2/lib
+```
+I am not sure if #1 needs patching OBS to support loading plugins from the system and user profiles (at least i can't find any environment variables to tweak [by searching for getenv calls](https://github.com/obsproject/obs-studio/search?q=getenv&unscoped_q=getenv) in its source code).
 
-CVEs:
-CVE-2020-6537 CVE-2020-6538 CVE-2020-6532 CVE-2020-6539 CVE-2020-6540
-CVE-2020-6541
+About #2 - have no idea how to fix this... Still a nixpkgs newbie...
+
+(cc @jb55 @MP2E from `default.nix` maintainers).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 92282447d665..81cc31aacc8f 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -11,8 +11,8 @@
-     version = "86.0.4209.2";
-   };
-   stable = {
--    sha256 = "0yf6j0459qzr677zsa2apmfz0x0ndlscvwj1a5v40nqjijchv5qp";
--    sha256bin64 = "1hzhgvs2ykqsncpnbnhzh09sw1vlsdfjhs06z5gc80l47brdi3wz";
--    version = "84.0.4147.89";
-+    sha256 = "1b6cqnwx76pp4y5hvz3qm8lm1ayaxr5578k76164acr35bmypx6a";
-+    sha256bin64 = "0znxq5ncyvyysx3p8xikzg8jm8jr51k478y29m985x6c5p5a4zyw";
-+    version = "84.0.4147.105";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/94067
+base-commit: f52e3212cb43eabc59a2fe5b026ebd7869411604
