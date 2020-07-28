@@ -1,36 +1,41 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "syberant" <sybrand@neuralcoding.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dwm: add conf option
-Date: Tue, 28 Jul 2020 23:31:34 +0000
-Message-ID: <94115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dwm: add conf option Allow users to set their own config.def.h configuration file for dwm.
+Date: Tue, 28 Jul 2020 23:31:35 +0000
+Message-ID: <94115.patch.1371d3df8ad7@nixpkgs.nixlore.dev>
+In-Reply-To: <94115@nixpkgs.nixlore.dev>
+References: <94115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94115/commits/1371d3df8ad77e2373b73f98d7c127d6cfd3ae43
 X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This allows a user to set the config file, it's based on the [st derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/st/default.nix) but also allows derivations and paths in a straightforward way.
-
-For reference: There has been one previous issue (#44300) about adding this but that ended with someone using their own fork and thus not needing this functionality anymore.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-**Edited:** Linked issue.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94115
-base-commit: 5ae739c10e61e2b5c0a3506ce9b7accd1d0d8693
+ pkgs/applications/window-managers/dwm/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
+index 8f9c28c78511..7fddeb451fbd 100644
+--- a/pkgs/applications/window-managers/dwm/default.nix
++++ b/pkgs/applications/window-managers/dwm/default.nix
+@@ -1,4 +1,6 @@
+-{stdenv, fetchurl, libX11, libXinerama, libXft, patches ? []}:
++{stdenv, fetchurl, libX11, libXinerama, libXft, writeText, patches ? [], conf ? null}:
++
++with stdenv.lib;
+ 
+ let
+   name = "dwm-6.2";
+@@ -18,6 +20,10 @@ stdenv.mkDerivation {
+   # Allow users set their own list of patches
+   inherit patches;
+ 
++  # Allow users to set the config.def.h file containing the configuration
++  postPatch = let configFile = if isDerivation conf || builtins.isPath conf then conf else writeText "config.def.h" conf;
++  in optionalString (conf!=null) "cp ${configFile} config.def.h";
++
+   buildPhase = " make ";
+ 
+   meta = {
