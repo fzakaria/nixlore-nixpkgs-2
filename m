@@ -1,30 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.webdavclient3: init at 3.14.5
-Date: Tue, 28 Jul 2020 12:58:38 +0000
-Message-ID: <94070.rc461558682@nixpkgs.nixlore.dev>
-In-Reply-To: <94070.patch.5a680ef6d718@nixpkgs.nixlore.dev>
-References: <94070@nixpkgs.nixlore.dev> <94070.patch.5a680ef6d718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfinfo: 1.0.1 -> 1.1.0
+Date: Tue, 28 Jul 2020 12:59:31 +0000
+Message-ID: <94062.r456604328@nixpkgs.nixlore.dev>
+In-Reply-To: <94062@nixpkgs.nixlore.dev>
+References: <94062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94070#discussion_r461558682
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94062#pullrequestreview-456604328
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/webdavclient3/default.nix b/pkgs/development/python-modules/webdavclient3/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ dateutil lxml requests ];
-> +
-> +  checkInputs = [ pytestCheckHook ];
-> +
-> +  # disable tests completely, as most of them fail due to urllib3 not being able to establish a http connection
-> +  doCheck = false;
-> +
+Approved.
 
-```suggestion
-
-  pythonImportsCheck = [ "webdav3.client" ];
-```
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
