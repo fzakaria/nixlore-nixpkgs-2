@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-tui: 0.20.0 -> 0.21.0
-Date: Tue, 28 Jul 2020 00:45:36 +0000
-Message-ID: <94044.patch.cbb21781a76f@nixpkgs.nixlore.dev>
-In-Reply-To: <94044@nixpkgs.nixlore.dev>
-References: <94044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] datefudge: work correctly even if GNU date is not in PATH
+Date: Tue, 28 Jul 2020 00:46:09 +0000
+Message-ID: <94045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94044/commits/cbb21781a76f746edce48bfcf551a11f6caed1be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94045
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Examples in manual assumes advanced features from date(1) like "last
+Friday", which only available in GNU coreutils version of date(1)
+utility. Without this patch, most examples from datefudge(1) manual will
+fail in busybox environment, which is confusing.
 
-diff --git a/pkgs/applications/audio/spotify-tui/default.nix b/pkgs/applications/audio/spotify-tui/default.nix
-index 693de28bf472..16c8623bd7bd 100644
---- a/pkgs/applications/audio/spotify-tui/default.nix
-+++ b/pkgs/applications/audio/spotify-tui/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "spotify-tui";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "Rigellute";
-     repo = "spotify-tui";
-     rev = "v${version}";
--    sha256 = "1gdsk620md5nv1r05jysmfhpbcidh15wzyiklkazsb6cppm6qsiy";
-+    sha256 = "0pvgq8r1bb7bdxm50hxl0n7ajplpzp1gnf6j55dn6xwck0syml9y";
-   };
- 
--  cargoSha256 = "0irfdmik6nrpfs9yzva5q351cfyf1cijxa2a08prwdccrivdk98a";
-+  cargoSha256 = "07v1qm5ky99j2lwbl00g80z0f8hfrpwgyqsm8fnda6y9s3vzzdgz";
- 
-   nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkgconfig python3 ];
-   buildInputs = [ ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94045
+base-commit: 71d0e49b24ce41dffe5b6d492cb122ccd084536f
