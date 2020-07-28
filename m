@@ -1,40 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "heapslip" <heapslip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-files: 4.4.3 -> 4.4.4
-Date: Tue, 28 Jul 2020 11:45:09 +0000
-Message-ID: <94072.patch.731988216235@nixpkgs.nixlore.dev>
-In-Reply-To: <94072@nixpkgs.nixlore.dev>
-References: <94072@nixpkgs.nixlore.dev>
+Subject: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Tue, 28 Jul 2020 11:47:57 +0000
+Message-ID: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94072/commits/731988216235eb1aa27b60d985202a4da34ef094
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073
+X-GitHub-Login: heapslip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+After upgrade, fontconfig fails and various programs stop working (fx kitty / alacritty).
+It seems that there's a problem with the fonts.conf file.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 346971d4fb41..6ada1a340d17 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -30,7 +30,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "4.4.3";
-+  version = "4.4.4";
- 
-   repoName = "files";
- 
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "14i5icgpsy78mr7w6cav38p7shfk784b6nlxz9y72rbcxky036yc";
-+    sha256 = "1hsh9kg30l90r2aqrrap1nfmgjf0la8mfd8h4xm6d7acailcnhmb";
-   };
- 
-   passthru = {
+**To Reproduce**
+Steps to reproduce the behavior:
+1. upgrade on nightly
+2. try to open kitty / alacritty
+3. ...
+
+Alacritty error:
+```
+Fontconfig error: Cannot load config file from /etc/fonts/2.11/fonts.conf
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94073
