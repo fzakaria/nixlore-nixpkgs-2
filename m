@@ -1,15 +1,33 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 84.0.4147.89 -> 84.0.4147.105
-Date: Tue, 28 Jul 2020 20:55:26 +0000
-Message-ID: <94066.c665277908@nixpkgs.nixlore.dev>
-In-Reply-To: <94066@nixpkgs.nixlore.dev>
-References: <94066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inform6: init at 6.34-6.12.2
+Date: Tue, 28 Jul 2020 21:18:07 +0000
+Message-ID: <94105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94066#issuecomment-665277908
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94105
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on x86_64.  Guess I'm a little late this time :)
+###### Motivation for this change
+
+nixpkgs already has Inform 7, which is a lovely design system for creating interactive fiction (text adventures) using a natural language compiler and a rich IDE. However, underlying Inform 7 is a C-like language, Inform 6, which has a much simpler toolchain and its own compiler and standard libraries, which I have packaged for nix here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94105
+base-commit: 71412714101e19f5b530fea8e6b5fc9733523011
