@@ -1,32 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: fixup of 322d13e
-Date: Tue, 28 Jul 2020 00:46:20 +0000
-Message-ID: <94046.patch.0ecdee53d88b@nixpkgs.nixlore.dev>
-In-Reply-To: <94046@nixpkgs.nixlore.dev>
-References: <94046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gplates: 2.0.0 -> 2.2.0, unbreak
+Date: Tue, 28 Jul 2020 00:58:36 +0000
+Message-ID: <94047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046/commits/0ecdee53d88b45b137aeed0119f28cdec10fc1d7
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94047
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Webkit should never be the default backend.
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 82ec598371ae..5af14805bd85 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -4,7 +4,7 @@
- , libxslt, gst_all_1 ? null
- , withPdfReader      ? true
- , withMediaPlayback  ? true
--, backend            ? "webkit"
-+, backend            ? "webengine"
- }:
- 
- assert withMediaPlayback -> gst_all_1 != null;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94047
+base-commit: 3873e0d191728eabd3f0f732ffcb3e67892a3081
