@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/evdevremapkeys: init
-Date: Tue, 28 Jul 2020 23:05:20 +0000
-Message-ID: <94100.r457087392@nixpkgs.nixlore.dev>
-In-Reply-To: <94100@nixpkgs.nixlore.dev>
-References: <94100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.1 -> 1.1.1
+Date: Tue, 28 Jul 2020 23:13:13 +0000
+Message-ID: <94110.merged.1595977993@nixpkgs.nixlore.dev>
+In-Reply-To: <94110@nixpkgs.nixlore.dev>
+References: <94110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#pullrequestreview-457087392
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94110
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've left some comments I hope you find useful.
+Merged into master as 5ae739c10e61e2b5c0a3506ce9b7accd1d0d8693.
