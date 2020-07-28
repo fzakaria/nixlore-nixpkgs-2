@@ -1,35 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: fixup of 322d13e
-Date: Tue, 28 Jul 2020 00:46:19 +0000
-Message-ID: <94046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: fixup of 322d13e
+Date: Tue, 28 Jul 2020 00:46:20 +0000
+Message-ID: <94046.patch.0ecdee53d88b@nixpkgs.nixlore.dev>
+In-Reply-To: <94046@nixpkgs.nixlore.dev>
+References: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046/commits/0ecdee53d88b45b137aeed0119f28cdec10fc1d7
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/93336#issuecomment-664707718
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s)
-- [x] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution of all binary files (qutebrowser)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @emmanuelrosa
-
+Webkit should never be the default backend.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94046
-base-commit: 3873e0d191728eabd3f0f732ffcb3e67892a3081
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 82ec598371ae..5af14805bd85 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -4,7 +4,7 @@
+ , libxslt, gst_all_1 ? null
+ , withPdfReader      ? true
+ , withMediaPlayback  ? true
+-, backend            ? "webkit"
++, backend            ? "webengine"
+ }:
+ 
+ assert withMediaPlayback -> gst_all_1 != null;
