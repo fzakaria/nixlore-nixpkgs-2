@@ -1,37 +1,33 @@
-From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
+From: "xaverh" <xaverh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliza: 1.48.10 -> 1.98.31
-Date: Tue, 28 Jul 2020 14:59:44 +0000
-Message-ID: <94084.patch.9b36abef65f5@nixpkgs.nixlore.dev>
-In-Reply-To: <94084@nixpkgs.nixlore.dev>
-References: <94084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
+Date: Tue, 28 Jul 2020 15:06:26 +0000
+Message-ID: <94085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94084/commits/9b36abef65f5a62a5a6bfaf4484a2e846ae95710
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085
+X-GitHub-Login: xaverh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/medicine/aliza/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/medicine/aliza/default.nix b/pkgs/applications/science/medicine/aliza/default.nix
-index 279f602e3fd5..e5afd31bb402 100644
---- a/pkgs/applications/science/medicine/aliza/default.nix
-+++ b/pkgs/applications/science/medicine/aliza/default.nix
-@@ -3,11 +3,11 @@
- with stdenv.lib;
- stdenv.mkDerivation {
-   pname = "aliza";
--  version = "1.48.10";
-+  version = "1.98.31";
-   src = fetchurl {
-     # See https://www.aliza-dicom-viewer.com/download
--    url = "https://drive.google.com/uc?export=download&id=16WEScARaSrzJpJkyGuOUxDF95eUwGyET";
--    sha256 = "1ls16cwd0fmb5axxmy9lgf8cqrf7g7swm26f0gr2vqp4z9bw6qn3";
-+    url = "https://drive.google.com/u/0/uc?id=1VPUi10jUm3SjylVokWNxkpzOsHyJTP6_&export=download";
-+    sha256 = "0x2jr38s0rhl1jnsglay1vd1iyzlcwgi1njc5hb0m94xslrkqf9a";
-     name = "aliza.rpm";
-   };
- 
+Upstream provided an update (v 6.1.0), also there's now an upstream Makefile.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94085
+base-commit: f4997efd5c84d3b0b816e14c34c842872df83d26
