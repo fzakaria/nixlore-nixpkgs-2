@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Icons missing from Inkscape
-Date: Tue, 28 Jul 2020 20:31:00 +0000
-Message-ID: <94080.c665267233@nixpkgs.nixlore.dev>
-In-Reply-To: <94080@nixpkgs.nixlore.dev>
-References: <94080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Add the ability to optionally use NSS 3.44
+Date: Tue, 28 Jul 2020 20:31:43 +0000
+Message-ID: <94101.c665267541@nixpkgs.nixlore.dev>
+In-Reply-To: <94101@nixpkgs.nixlore.dev>
+References: <94101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94080#issuecomment-665267233
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94101#issuecomment-665267541
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjanse Oh right, that commit might be for a different channel. @inquisitiv3, what nixpkgs commit are you using to build inkscape with? You mentioned that it was from 20.03, but you only have a 20.09 unstable channel.
+In what way is this optional?
