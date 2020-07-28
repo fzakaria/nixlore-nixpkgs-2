@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightworks needs libGL.so.1
-Date: Tue, 28 Jul 2020 16:25:32 +0000
-Message-ID: <94012.c665139869@nixpkgs.nixlore.dev>
-In-Reply-To: <94012@nixpkgs.nixlore.dev>
-References: <94012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
+Date: Tue, 28 Jul 2020 16:28:32 +0000
+Message-ID: <93836.c665141416@nixpkgs.nixlore.dev>
+In-Reply-To: <93836@nixpkgs.nixlore.dev>
+References: <93836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94012#issuecomment-665139869
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#issuecomment-665141416
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #80535
-Also see #83702
+Hmm, failing. I'll add the defaults next. I assume that might be throwing it off. Since it works on my setup.
