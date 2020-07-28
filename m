@@ -1,31 +1,62 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wayvnc: 0.1.2 -> 0.2.0, neatvnc: 0.1.0 -> 0.2.0, aml: init at 0.1.0
-Date: Tue, 28 Jul 2020 13:03:22 +0000
-Message-ID: <94076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aml: init at 0.1.0
+Date: Tue, 28 Jul 2020 13:03:23 +0000
+Message-ID: <94076.patch.2f56b88d5f81@nixpkgs.nixlore.dev>
+In-Reply-To: <94076@nixpkgs.nixlore.dev>
+References: <94076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94076/commits/2f56b88d5f81932d5c2fb8a9e4f752c7fd67df1a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94076
-base-commit: 931c554ed6d77f28773ae4798265207435986068
+ pkgs/development/libraries/aml/default.nix | 23 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/aml/default.nix
+
+diff --git a/pkgs/development/libraries/aml/default.nix b/pkgs/development/libraries/aml/default.nix
+new file mode 100644
+index 000000000000..0b753618ba6a
+--- /dev/null
++++ b/pkgs/development/libraries/aml/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, meson, pkg-config, ninja }:
++
++stdenv.mkDerivation rec {
++  pname = "aml";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "any1";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1pmiflkd9idnf6p0rnmccqqlj87k8crz9ixpx6rix671vnpk0xzi";
++  };
++
++  nativeBuildInputs = [ meson pkg-config ninja ];
++
++  meta = with stdenv.lib; {
++    description = "Another main loop";
++    inherit (src.meta) homepage;
++    license = licenses.isc;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ primeos ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ba74b4ae62f..b93b673cce3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11422,6 +11422,8 @@ in
+ 
+   amdvlk = callPackage ../development/libraries/amdvlk {};
+ 
++  aml = callPackage ../development/libraries/aml { };
++
+   amrnb = callPackage ../development/libraries/amrnb { };
+ 
+   amrwb = callPackage ../development/libraries/amrwb { };
