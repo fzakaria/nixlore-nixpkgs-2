@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add vend support to go-modules
-Date: Mon, 27 Jul 2020 13:14:10 +0000
-Message-ID: <89453.c664388621@nixpkgs.nixlore.dev>
-In-Reply-To: <89453@nixpkgs.nixlore.dev>
-References: <89453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: add hybrid and dynamic sized images
+Date: Tue, 28 Jul 2020 18:33:42 +0000
+Message-ID: <89331.c665206728@nixpkgs.nixlore.dev>
+In-Reply-To: <89331@nixpkgs.nixlore.dev>
+References: <89331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-664388621
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89331#issuecomment-665206728
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gobetween` can be dropped from this PR. https://github.com/NixOS/nixpkgs/pull/93972
+tested all partitionTableTypes with my x220 and all of them booted. So this seems good to go.
