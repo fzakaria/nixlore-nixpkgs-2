@@ -1,37 +1,33 @@
-From: =?utf-8?q?Sebastian_W=C3=A5linder?= <s.walinder@gmail.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] next: Added more gstreamer plugins
-Date: Tue, 28 Jul 2020 14:58:28 +0000
-Message-ID: <94083.patch.4bea790b9ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <94083@nixpkgs.nixlore.dev>
-References: <94083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aliza: 1.48.10 -> 1.98.31
+Date: Tue, 28 Jul 2020 14:59:43 +0000
+Message-ID: <94084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94083/commits/4bea790b9ce87e0e0019967cc7f06411e83d802b
-X-GitHub-Login: walseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94084
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next now supports most video formats
----
- .../networking/browsers/next/next-gtk-webkit.nix            | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/next/next-gtk-webkit.nix b/pkgs/applications/networking/browsers/next/next-gtk-webkit.nix
-index 8039c5492408..316913be000c 100644
---- a/pkgs/applications/networking/browsers/next/next-gtk-webkit.nix
-+++ b/pkgs/applications/networking/browsers/next/next-gtk-webkit.nix
-@@ -27,8 +27,12 @@ stdenv.mkDerivation rec {
-     gsettings-desktop-schemas
-     gtk3
-     webkitgtk
--    gst_all_1.gst-plugins-base
-     gst_all_1.gstreamer
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-   ];
- 
-   makeFlags = [
+Newer aliza version available and the old build didn't download for me in 20.03 as well as unstable
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94084
+base-commit: f4997efd5c84d3b0b816e14c34c842872df83d26
