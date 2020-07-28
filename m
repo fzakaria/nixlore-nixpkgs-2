@@ -1,29 +1,33 @@
-From: "heapslip" <heapslip@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
-Date: Tue, 28 Jul 2020 11:47:57 +0000
-Message-ID: <94073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] as-tree: init at 0.12.0
+Date: Tue, 28 Jul 2020 11:57:20 +0000
+Message-ID: <94074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073
-X-GitHub-Login: heapslip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94074
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After upgrade, fontconfig fails and various programs stop working (fx kitty / alacritty).
-It seems that there's a problem with the fonts.conf file.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. upgrade on nightly
-2. try to open kitty / alacritty
-3. ...
+Add new package as-tree.
 
-Alacritty error:
-```
-Fontconfig error: Cannot load config file from /etc/fonts/2.11/fonts.conf
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94073
+GitHub: https://github.com/NixOS/nixpkgs/pull/94074
+base-commit: 126e5c1bd15a26688b387da1a33b8b20e058b15d
