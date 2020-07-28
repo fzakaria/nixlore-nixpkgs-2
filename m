@@ -1,19 +1,33 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
-Date: Tue, 28 Jul 2020 02:33:14 +0000
-Message-ID: <94049.r456260787@nixpkgs.nixlore.dev>
-In-Reply-To: <94049@nixpkgs.nixlore.dev>
-References: <94049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxHash: 0.7.4 -> 0.8.0
+Date: Tue, 28 Jul 2020 02:34:25 +0000
+Message-ID: <94051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#pullrequestreview-456260787
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94051
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Looks good, thanks! Note that this subsumes https://github.com/NixOS/nixpkgs/pull/93604.
+Changes: https://github.com/Cyan4973/xxHash/releases/tag/v0.8.0
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94051
+base-commit: ad4deefa9f593091d464522ecdefd0944a47df32
