@@ -1,69 +1,35 @@
-From: "Dominik Michael Rauh" <dmrauh@posteo.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.webdavclient3: init at 3.14.5
-Date: Tue, 28 Jul 2020 11:42:38 +0000
-Message-ID: <94070.patch.5a680ef6d718@nixpkgs.nixlore.dev>
-In-Reply-To: <94070@nixpkgs.nixlore.dev>
-References: <94070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/snapserver: update module to work with snapcast 0.20
+Date: Tue, 28 Jul 2020 11:43:47 +0000
+Message-ID: <94071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94070/commits/5a680ef6d71875039eb74ce0788aa9de62f74fc7
-X-GitHub-Login: dmrauh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94071
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/webdavclient3/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/webdavclient3/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/webdavclient3/default.nix b/pkgs/development/python-modules/webdavclient3/default.nix
-new file mode 100644
-index 000000000000..eb13cd6b9bbf
---- /dev/null
-+++ b/pkgs/development/python-modules/webdavclient3/default.nix
-@@ -0,0 +1,30 @@
-+{ buildPythonPackage, fetchPypi, isPy27, lib, dateutil, lxml, requests
-+, pytestCheckHook }:
-+
-+buildPythonPackage rec {
-+  pname = "webdavclient3";
-+  version = "3.14.5";
-+
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0yw3n5m70ysjn1ch48znpn4zr4a1bd0lsm7q2grqz7q5hfjzjwk0";
-+  };
-+
-+  propagatedBuildInputs = [ dateutil lxml requests ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  # disable tests completely, as most of them fail due to urllib3 not being able to establish a http connection
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "webdav3.client" ];
-+
-+  meta = with lib; {
-+    description = "Easy to use WebDAV Client for Python 3.x";
-+    homepage = "https://github.com/ezhov-evgeny/webdav-client-python-3";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dmrauh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8059a6723cb..61ee091dab0c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1713,6 +1713,8 @@ in {
- 
-   webapp2 = callPackage ../development/python-modules/webapp2 { };
- 
-+  webdavclient3 = callPackage ../development/python-modules/webdavclient3 { };
-+
-   wordcloud = callPackage ../development/python-modules/wordcloud { };
- 
-   wrf-python = callPackage ../development/python-modules/wrf-python { };
+With the update of snapcast from 0.15 to 0.20 in https://github.com/NixOS/nixpkgs/pull/90294 I inadvertently broke the module, since the CLI parameters changed quite a bit.
+
+This should rectify and even improve the situation.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94071
+base-commit: 609cc7bb6220733eb173832501e31649901bdf02
