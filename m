@@ -1,32 +1,32 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.wxPython_4_0: enable format hardening
-Date: Tue, 28 Jul 2020 22:10:17 +0000
-Message-ID: <94108.patch.8b76b92065fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.wxPython_4_0: remove manual wrapPythonPrograms invocation
+Date: Tue, 28 Jul 2020 22:10:18 +0000
+Message-ID: <94108.patch.7f15e31671e6@nixpkgs.nixlore.dev>
 In-Reply-To: <94108@nixpkgs.nixlore.dev>
 References: <94108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108/commits/8b76b92065fa720bab7b5300f0018bd48a8549e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108/commits/7f15e31671e6311fbf3f6ec0f5c154719cf3b61a
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was inherited from wxPython 3 and does not seem to be necessary.
+This was causing programs to be wrapped twice, as wrapping occurs automatically
+during the fixup phase.
 ---
- pkgs/development/python-modules/wxPython/4.0.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/wxPython/4.0.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-index 53a3f6b1e319..cd1e5b063bdb 100644
+index cd1e5b063bdb..406493362c46 100644
 --- a/pkgs/development/python-modules/wxPython/4.0.nix
 +++ b/pkgs/development/python-modules/wxPython/4.0.nix
-@@ -29,8 +29,6 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
-   buildInputs = [ ncurses wxGTK.gtk ];
+@@ -48,7 +48,6 @@ buildPythonPackage rec {
  
--  hardeningDisable = [ "format" ];
--
-   DOXYGEN = "${doxygen}/bin/doxygen";
+   installPhase = ''
+     ${python.interpreter} setup.py install --skip-build --prefix=$out
+-    wrapPythonPrograms
+   '';
  
-   preConfigure = lib.optionalString (!stdenv.isDarwin) ''
+   passthru = { inherit wxGTK; };
