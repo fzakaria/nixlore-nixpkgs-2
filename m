@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: passthru tests
-Date: Tue, 28 Jul 2020 21:53:49 +0000
-Message-ID: <94077.merged.1595973229@nixpkgs.nixlore.dev>
-In-Reply-To: <94077@nixpkgs.nixlore.dev>
-References: <94077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: fix CMAKE_FIND_FRAMEWORK
+Date: Tue, 28 Jul 2020 21:54:01 +0000
+Message-ID: <94090.c665303070@nixpkgs.nixlore.dev>
+In-Reply-To: <94090@nixpkgs.nixlore.dev>
+References: <94090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94077
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94090#issuecomment-665303070
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e71c525eb710989bb7362506730745764df4e1ad.
+Of course. What I was wondering is why this flag is not specific to darwin ? Like 
+``` if stdenv.platform == "darwin" then // include the flag.```.
+
+Found the answer by myself :-). Because it is a bash script, not a nix file.
