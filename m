@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caf: 0.17.5 -> 0.17.6
-Date: Tue, 28 Jul 2020 03:53:21 +0000
-Message-ID: <94053.patch.6b637050d4c4@nixpkgs.nixlore.dev>
-In-Reply-To: <94053@nixpkgs.nixlore.dev>
-References: <94053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Teleport SSH/PKI Cluster Module: Init
+Date: Tue, 28 Jul 2020 03:59:51 +0000
+Message-ID: <93836.rc461303443@nixpkgs.nixlore.dev>
+In-Reply-To: <93836.rc460574314@nixpkgs.nixlore.dev>
+References: <93836@nixpkgs.nixlore.dev> <93836.rc460574314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94053/commits/6b637050d4c412de0a0b3ac65e27a7483f0bb07c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93836#discussion_r461303443
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/caf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      dataDir = mkOption {
+> +        type = types.path;
+> +        default = "/var/lib/teleport/";
+> +        description = ''
+> +          Directory to store Teleport Service data.
+> +        '';
+> +      };
+> +      configText = mkOption {
 
-diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
-index 605df2381016..74ca27f2e3c0 100644
---- a/pkgs/development/libraries/caf/default.nix
-+++ b/pkgs/development/libraries/caf/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "actor-framework";
--  version = "0.17.5";
-+  version = "0.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "actor-framework";
-     repo = "actor-framework";
-     rev = version;
--    sha256 = "1w7sanxhh4sv4ap3ildqzlziazcy7ydx2pbjjrf3k60lcwq0lzn6";
-+    sha256 = "03pi2jcdvdxncvv3hmzlamask0db1fc5l79k9rgq9agl0swd0mnz";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This should now make more sense, with the changes I've made to define the service config file in nix expr lang.
