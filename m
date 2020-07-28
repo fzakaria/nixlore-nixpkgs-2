@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: python-2.7.18: 1 advisory [7.5]
-Date: Tue, 28 Jul 2020 09:22:57 +0000
-Message-ID: <94004.c664914184@nixpkgs.nixlore.dev>
-In-Reply-To: <94004@nixpkgs.nixlore.dev>
-References: <94004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fixup of 322d13e
+Date: Tue, 28 Jul 2020 09:25:22 +0000
+Message-ID: <94046.c664915424@nixpkgs.nixlore.dev>
+In-Reply-To: <94046@nixpkgs.nixlore.dev>
+References: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94004#issuecomment-664914184
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046#issuecomment-664915424
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/cpython/pull/21454
+> I also get ERR_FAILED but this has nothing to do with qutebrowser. It's related to the recent merge of staging and I'm currently running git bisect.
+
+Yeah, It happens even after reverting my commit. I keep getting inconsistent results with `git bisect`.
+@dotlambda did you have any luck?
