@@ -1,27 +1,36 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/evdevremapkeys: init
-Date: Tue, 28 Jul 2020 23:27:32 +0000
-Message-ID: <94100.rc461950264@nixpkgs.nixlore.dev>
-In-Reply-To: <94100.rc461942480@nixpkgs.nixlore.dev>
-References: <94100@nixpkgs.nixlore.dev> <94100.rc461942480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dwm: add conf option
+Date: Tue, 28 Jul 2020 23:31:34 +0000
+Message-ID: <94115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#discussion_r461950264
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94115
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/evdevremapkeys.nix b/nixos/modules/services/hardware/evdevremapkeys.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +  config = mkIf (cfg.devices != []) {
-> +
-> +    systemd.services.evdevremapkeys = {
-> +      description = "Remap Evdev Input";
-> +      after = [ "systemd-udev-settle.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
+###### Motivation for this change
+This allows a user to set the config file, it's based on the [st derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/st/default.nix) but also allows derivations and paths in a straightforward way.
 
-What do you mean?
+For reference: There has been one previous issue (#44300) about adding this but that ended with someone using their own fork and thus not needing this functionality anymore.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+**Edited:** Linked issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94115
+base-commit: 5ae739c10e61e2b5c0a3506ce9b7accd1d0d8693
