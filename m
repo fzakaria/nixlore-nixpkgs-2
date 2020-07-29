@@ -1,27 +1,17 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
-Date: Wed, 29 Jul 2020 16:19:35 +0000
-Message-ID: <94123.rc462424204@nixpkgs.nixlore.dev>
-In-Reply-To: <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
-References: <94123@nixpkgs.nixlore.dev> <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 16:20:39 +0000
+Message-ID: <94123.r457681884@nixpkgs.nixlore.dev>
+In-Reply-To: <94123@nixpkgs.nixlore.dev>
+References: <94123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r462424204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#pullrequestreview-457681884
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
-> @@ -1,29 +1,41 @@
-> [...]
-> -  # https://github.com/cloudflare/cfssl/pull/923 is merged
-> -  # remove patch when it becomes part of a release.
-> -  patches = [
-> -    (fetchpatch {
-> -      url    = "https://github.com/cloudflare/cfssl/commit/7e13f60773c96644db9dd8d342d42fe3a4d26f36.patch";
-> -      sha256 = "1z2v2i8yj7qpj8zj5f2q739nhrr9s59jwzfzk52wfgssl4vv5mn5";
-> -    })
-> +  subPackages = [
+Changes requested.
 
-If you don't specify this, does it break? Does it install something undesirable?
+Nit: the cfssl commit is missing a : between cfssl and the version.
