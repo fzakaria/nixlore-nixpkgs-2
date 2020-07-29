@@ -1,46 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firmwareLinuxNonFree: 2020-06-19 -> 2020-07-21
-Date: Wed, 29 Jul 2020 04:49:39 +0000
-Message-ID: <94133.patch.f982e8a7271b@nixpkgs.nixlore.dev>
-In-Reply-To: <94133@nixpkgs.nixlore.dev>
-References: <94133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam-runtime: 0.20200604.0 -> 0.20200720.0
+Date: Wed, 29 Jul 2020 04:55:25 +0000
+Message-ID: <94134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94133/commits/f982e8a7271baf09f7cdbf2a725f8e52b48bd974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94134
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/firmware-linux-nonfree/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index 67ebca014879..f8bc2aca4bf9 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "firmware-linux-nonfree";
--  version = "2020-06-19";
-+  version = "2020-07-21";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
-     rev = lib.replaceStrings ["-"] [""] version;
--    sha256 = "1v8nxz83547skyc37vynksfc5bskf5dd7b8kj5vwn5hyyx76a1yc";
-+    sha256 = "1cdwnmg5p0ph5fvfnb04agbymmh094jlw9vxmbr5m2xhsw2vshdn";
-   };
- 
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "1cnl2f5s42pybxmlpzqhjwpx33fy3na6xwnfxdk8sv7s6nzkwbiv";
-+  outputHash = "03yy3mmlfnc3gksn1h0wbqzaan8irph1rsplb3pipwlmnxchvwr3";
- 
-   meta = with stdenv.lib; {
-     description = "Binary firmware collection packaged by kernel.org";
+Bump steam runtime.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94134
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
