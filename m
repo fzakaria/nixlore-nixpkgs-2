@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NSS issue prevent apps to connect anymore
-Date: Wed, 29 Jul 2020 04:05:11 +0000
-Message-ID: <93955.c665418028@nixpkgs.nixlore.dev>
-In-Reply-To: <93955@nixpkgs.nixlore.dev>
-References: <93955@nixpkgs.nixlore.dev>
+Subject: Re: clangMultiStdenv is unable to link i686 code
+Date: Wed, 29 Jul 2020 05:04:04 +0000
+Message-ID: <94023.c665432663@nixpkgs.nixlore.dev>
+In-Reply-To: <94023@nixpkgs.nixlore.dev>
+References: <94023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93955#issuecomment-665418028
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94023#issuecomment-665432663
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This also affects Bitwarden and potentially Steam. Temporarily using nss_3_44 for the nss package in Bitwarden & Discord works.
-
-Slack also seems to work with `nss_3_44`, but not `nss_3_54`
+Been running a git bisect since yesterday, still need to do the final build but it seems like it's homing in on 704daf7a6e4e5f26c5b0ad67ed8bd1b2090aa8ed being the breaking commit.
