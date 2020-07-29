@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianoteq.{stage-trial,standard-trial,stage-6,stage-7}: init at 7.3.0
-Date: Tue, 28 Jul 2020 21:48:31 +0000
-Message-ID: <91254.c665300959@nixpkgs.nixlore.dev>
-In-Reply-To: <91254@nixpkgs.nixlore.dev>
-References: <91254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restructure acme module
+Date: Wed, 29 Jul 2020 20:22:09 +0000
+Message-ID: <91121.rc462565083@nixpkgs.nixlore.dev>
+In-Reply-To: <91121@nixpkgs.nixlore.dev>
+References: <91121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91254#issuecomment-665300959
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r462565083
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -346,6 +346,7 @@ in
+>        paperless = 315;
+>        #mailman = 316;  # removed 2019-08-30
+>        zigbee2mqtt = 317;
+> +      acme = 318;
 
-https://discourse.nixos.org/t/custom-fetch-with-auth/6046/2
+Do we need those to be fixed? Is not possible to just allocate a user?
