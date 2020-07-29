@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.astring: 0.8.3 -> 0.8.4
-Date: Wed, 29 Jul 2020 05:54:24 +0000
-Message-ID: <94150.patch.c90982426009@nixpkgs.nixlore.dev>
-In-Reply-To: <94150@nixpkgs.nixlore.dev>
-References: <94150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lit: 0.9.0 -> 0.10.0
+Date: Wed, 29 Jul 2020 05:54:28 +0000
+Message-ID: <94151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94150/commits/c9098242600974f9330c5435a97b060595b378dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94151
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/astring/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/astring/default.nix b/pkgs/development/ocaml-modules/astring/default.nix
-index b63601608919..39a686c54501 100644
---- a/pkgs/development/ocaml-modules/astring/default.nix
-+++ b/pkgs/development/ocaml-modules/astring/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg }:
- 
- stdenv.mkDerivation rec {
--  version = "0.8.3";
-+  version = "0.8.4";
-   name = "ocaml${ocaml.version}-astring-${version}";
- 
-   src = fetchurl {
-     url = "https://erratique.ch/software/astring/releases/astring-${version}.tbz";
--    sha256 = "0ixjwc3plrljvj24za3l9gy0w30lsbggp8yh02lwrzw61ls4cri0";
-+    sha256 = "0d46vj8fwlnfyd4qclfxf95gqa90anc9n889zr7f2vz2jpqp1xw0";
-   };
- 
-   buildInputs = [ ocaml findlib ocamlbuild topkg ];
+lit from llvm 10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94151
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
