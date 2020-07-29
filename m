@@ -1,56 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python38Packages.flask_testing: fix build on darwin
-Date: Wed, 29 Jul 2020 00:35:01 +0000
-Message-ID: <94117.patch.2e332100df78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python38Packages.twill: update homepage
+Date: Wed, 29 Jul 2020 00:35:02 +0000
+Message-ID: <94117.patch.6a829263f5f1@nixpkgs.nixlore.dev>
 In-Reply-To: <94117@nixpkgs.nixlore.dev>
 References: <94117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94117/commits/2e332100df78f0e7261e0af2897d9be72c8a2850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94117/commits/6a829263f5f1faa02601229d313f7f9e393a016f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-testing/default.nix  | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/twill/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flask-testing/default.nix b/pkgs/development/python-modules/flask-testing/default.nix
-index ece8843209c9..feb3766067bf 100644
---- a/pkgs/development/python-modules/flask-testing/default.nix
-+++ b/pkgs/development/python-modules/flask-testing/default.nix
-@@ -1,7 +1,4 @@
--{ stdenv, fetchPypi, buildPythonPackage, pythonOlder
--, flask, blinker, twill }:
--
--with stdenv.lib;
-+{ stdenv, fetchPypi, buildPythonPackage, isPy3k, flask, blinker, twill }:
+diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
+index 4466724ffe19..2f365fc00398 100644
+--- a/pkgs/development/python-modules/twill/default.nix
++++ b/pkgs/development/python-modules/twill/default.nix
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   doCheck = false; # pypi package comes without tests, other homepage does not provide all verisons
  
- buildPythonPackage rec {
-   pname = "Flask-Testing";
-@@ -13,13 +10,20 @@ buildPythonPackage rec {
-   };
- 
-   postPatch = ''
--    sed -i -e 's/twill==0.9.1/twill/' setup.py
-+    substituteInPlace setup.py --replace "twill==0.9.1" "twill"
-   '';
- 
--  buildInputs = optionals (pythonOlder "3.0") [ twill ];
--  propagatedBuildInputs = [ flask blinker ];
-+  propagatedBuildInputs = [ flask ];
-+
-+  checkInputs = [ blinker ] ++ stdenv.lib.optionals (!isPy3k) [ twill ];
-+
-+  # twill integration is outdated in Python 2, hence it the tests fails.
-+  # Some of the tests use localhost networking on darwin.
-+  doCheck = isPy3k && !stdenv.isDarwin;
-+
-+  pythonImportsCheck = [ "flask_testing" ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Flask unittest integration.";
-     homepage = "https://pythonhosted.org/Flask-Testing/";
-     license = licenses.bsd3;
+   meta = with lib; {
+-    homepage = "http://twill.idyll.org/";
++    homepage = "https://twill-tools.github.io/twill/";
+     description = "A simple scripting language for Web browsing";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ mic92 ];
