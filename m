@@ -1,50 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.4.3 -> 1.5.0
-Date: Wed, 29 Jul 2020 16:46:57 +0000
-Message-ID: <94182.patch.1c9e8849e993@nixpkgs.nixlore.dev>
-In-Reply-To: <94182@nixpkgs.nixlore.dev>
-References: <94182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pt2-clone: 1.20 -> 1.22, add nixos test
+Date: Wed, 29 Jul 2020 17:02:18 +0000
+Message-ID: <94183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94182/commits/1c9e8849e9935959760a4bb2573c029ac994f6b7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94183
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 82d5022f90a5..50a7844356ff 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "vault";
--  version = "1.4.3";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "145zvkh3n503l7zkqkw8laqmqcwd0igd42s4xj0nw78xj2ppj9b8";
-+    sha256 = "1bdhcsx7hwz4kb68jrrrzlbr7k744g0pym996dq1p5rvz05j3pqc";
-   };
- 
-   goPackagePath = "github.com/hashicorp/vault";
-@@ -17,10 +17,7 @@ buildGoPackage rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  buildFlagsArray = [
--    "-tags='vault'"
--    "-ldflags=\"-X github.com/hashicorp/vault/sdk/version.GitCommit='v${version}'\""
--  ];
-+  buildFlagsArray = [ "-tags=vault" "-ldflags=-s -w -X ${goPackagePath}/sdk/version.GitCommit=${src.rev}" ];
- 
-   postInstall = ''
-     echo "complete -C $out/bin/vault vault" > vault.bash
+New release, plus a test because why not
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94183
+base-commit: 9e453cc2b7d015ab7554be471f130825f2a44604
