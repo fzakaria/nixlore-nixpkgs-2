@@ -1,13 +1,13 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg22: 2.2.20 -> 2.2.21
-Date: Wed, 29 Jul 2020 19:08:49 +0000
-Message-ID: <93976.rc462524820@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 19:23:52 +0000
+Message-ID: <93976.rc462533364@nixpkgs.nixlore.dev>
 In-Reply-To: <93976.rc460993862@nixpkgs.nixlore.dev>
 References: <93976@nixpkgs.nixlore.dev> <93976.rc460993862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93976#discussion_r462524820
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93976#discussion_r462533364
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.am
 > +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.in
 
-Another thought: If we use `replace-literal -T` instead of `sed` to fix the URLs we can simply ignore the broken SOURCE_DATE_EPOCH, since that path in the Makefiles should never be triggered. :)
+I don't understand your `replace-literal` solution, feel free to elaborate. With this patch and version of gnupg (with your upstream ~sources~ changes, @wamserma) the build is entirely deterministic based solely on the dates of the upstream sources, since our modification in `postPatch` etc. no longer influences the `SOURCE_DATE_EPOCH` the build is modified to take into account.
 
-edit: support for SOURCE_DATE_EPOCH was integrated on my suggestion so the missing `$` might be partially my fault (see https://dev.gnupg.org/T4947).
-
-Short version: we introduce impurity via file modification timestamps in the postPatch hook. Debian solves this by ignoring the impurity and thus blocking it from leaking into the build result.
-With SOURCE_DATE_EPOCH we are changing the build result (specifically the timestamps inside the documentation) in an implicit, but deterministic way.
-With all the back and forth we had here and in the PR linked above, I'd vote for preventing the impurity in the first place. As long as `substituteInPlace -T` does not exists, `replace-literal -T` is the way to go.
+Unless someone @jtojnar insists on autoreconf'ing this to avoid the `sed`'ing, I will merge this tomorrow. :)
