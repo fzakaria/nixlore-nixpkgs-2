@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bitcoind: change to multi-instance + add tests
-Date: Wed, 29 Jul 2020 22:44:42 +0000
-Message-ID: <93700.r457948393@nixpkgs.nixlore.dev>
-In-Reply-To: <93700@nixpkgs.nixlore.dev>
-References: <93700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell-dicts: add support for Danish dictionary
+Date: Wed, 29 Jul 2020 22:46:49 +0000
+Message-ID: <93651.c665969100@nixpkgs.nixlore.dev>
+In-Reply-To: <93651@nixpkgs.nixlore.dev>
+References: <93651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93700#pullrequestreview-457948393
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93651#issuecomment-665969100
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity would it make sense to use `DynamicUser` at all here?
+@rycee Will you help committing this pull req?
