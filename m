@@ -1,41 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] agave: 21 -> 22
-Date: Wed, 29 Jul 2020 05:16:00 +0000
-Message-ID: <94142.patch.2dffb175746c@nixpkgs.nixlore.dev>
-In-Reply-To: <94142@nixpkgs.nixlore.dev>
-References: <94142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-canary: 0.0.104 -> 0.0.105
+Date: Wed, 29 Jul 2020 05:18:18 +0000
+Message-ID: <94143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94142/commits/2dffb175746cb38accbf8b407409797e5d9ab26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94143
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agarick/agave/releases/tag/v22
----
- pkgs/data/fonts/agave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
-index ef8da4f6c319..0c2cd1609f61 100644
---- a/pkgs/data/fonts/agave/default.nix
-+++ b/pkgs/data/fonts/agave/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "agave";
--  version = "21";
-+  version = "22";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/agarick/agave/releases/download/v${version}/Agave-Regular.ttf";
-@@ -13,7 +13,7 @@ in fetchurl {
-     install -D $downloadedFile $out/share/fonts/truetype/Agave-Regular.ttf
-   '';
- 
--  sha256 = "1q91h8p848i789jcnazx9pmhv2drypsb4b2bnxca2lcjpyn1wscr";
-+  sha256 = "1jb8f0xcv5z0l5nyx733b6zclswi82vrh2nwyyhbqzgqrl4y1h6s";
- 
-   meta = with lib; {
-     description = "truetype monospaced typeface designed for X environments";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94143
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
