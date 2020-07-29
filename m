@@ -1,36 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-runtime: 0.20200604.0 -> 0.20200720.0
-Date: Wed, 29 Jul 2020 04:55:26 +0000
-Message-ID: <94134.patch.d7dd12326f55@nixpkgs.nixlore.dev>
-In-Reply-To: <94134@nixpkgs.nixlore.dev>
-References: <94134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo-font: 0.42 -> 0.50
+Date: Wed, 29 Jul 2020 04:57:53 +0000
+Message-ID: <94135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94134/commits/d7dd12326f5518b7001629784a87acd22a20d2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94135
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
-index f2e023e056f0..4f373b9be30f 100644
---- a/pkgs/games/steam/runtime.nix
-+++ b/pkgs/games/steam/runtime.nix
-@@ -4,11 +4,11 @@ stdenv.mkDerivation rec {
- 
-   name = "steam-runtime";
-   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
--  version = "0.20200604.0";
-+  version = "0.20200720.0";
- 
-   src = fetchurl {
-     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
--    sha256 = "04ficg3lnf6ijwkj08094vgcsskfncnlhk61v2csls3wfwvkrmhv";
-+    sha256 = "03qdlr1xk84jb4c60ilis00vjhj70bxc0bbgk5g5b1883l2frljd";
-     name = "scout-runtime-${version}.tar.gz";
-   };
- 
+https://github.com/jenskutilek/sudo-font/releases/tag/v0.50
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94135
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
