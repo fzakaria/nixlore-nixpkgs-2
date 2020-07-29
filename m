@@ -1,31 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sile: add alerque as maintainer
-Date: Wed, 29 Jul 2020 12:00:51 +0000
-Message-ID: <94168.patch.0ee0a97a07ac@nixpkgs.nixlore.dev>
-In-Reply-To: <94168@nixpkgs.nixlore.dev>
-References: <94168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] convos: 4.23 -> 4.29
+Date: Wed, 29 Jul 2020 12:05:04 +0000
+Message-ID: <94169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94168/commits/0ee0a97a07ac6d72adb83747f32231a9741b1a29
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94169
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/sile/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/Nordaaker/convos/blob/4.29/Changes
 
-diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-index d6faebe245fb..209385c378ea 100644
---- a/pkgs/tools/typesetting/sile/default.nix
-+++ b/pkgs/tools/typesetting/sile/default.nix
-@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://sile-typesetter.org/";
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ doronbehar ];
-+    maintainers = with maintainers; [ doronbehar alerque ];
-     license = licenses.mit;
-   };
- }
+- removed unnecessary `rec`
+- removed fixes for tests that are fixed in this version
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94169
+base-commit: 4667d7b50d7eb305333dc18e24772aef6fa47cfd
