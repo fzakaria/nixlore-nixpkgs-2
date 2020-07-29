@@ -1,85 +1,107 @@
 From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] stdenv.mkDerivation: Accept a fixed-point function arg
-Date: Wed, 29 Jul 2020 22:33:50 +0000
-Message-ID: <94198.patch.819f004eec40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Update stdenv adapters for the modified mkDerivation
+Date: Wed, 29 Jul 2020 22:33:51 +0000
+Message-ID: <94198.patch.db631b499da9@nixpkgs.nixlore.dev>
 In-Reply-To: <94198@nixpkgs.nixlore.dev>
 References: <94198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94198/commits/819f004eec4020dfec90e0736b0e93db40a2bfc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94198/commits/db631b499da9ff633eabae1f05d206042f1eecad
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv.mkDerivation normally takes an attrset, which is often defined
-using `rec { … }` in order to allow attributes such as `version` to be
-referenced inside of other attributes such as `src`. This causes a
-problem with `overrideAttrs` where the override needs to deeply override
-everywhere the modified attributes are referenced.
-
-With this change it can now take a fixed-point function of the form
-`(self: attrs)` where the `self` parameter is the full attrset passed to
-`mkDerivation`. In the absence of overrides, lookups in `self` behave
-identically to using `rec { … }`, but if `overrideAttrs` is invoked the
-`self` attribute contains the modified attributes.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/stdenv/adapters.nix | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 993ae68e9e81..aa9904b428e2 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -7,7 +7,7 @@ let
-     # to build it. This is a bit confusing for cross compilation.
-     inherit (stdenv) hostPlatform;
-   };
--in rec {
-+
-   # `mkDerivation` wraps the builtin `derivation` function to
-   # produce derivations that use this stdenv and its shell.
-   #
-@@ -18,7 +18,7 @@ in rec {
-   #
-   # * https://nixos.org/nix/manual/#ssec-derivation
-   #   Explanation about derivations in general
--  mkDerivation =
-+  mkDerivation' =
-     {
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 8b23d3dadd2c..0813f23a3f73 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -42,9 +42,9 @@ rec {
+     { mkDerivation = args:
+       if stdenv'.hostPlatform.isDarwin
+       then throw "Cannot build fully static binaries on Darwin/macOS"
+-      else stdenv'.mkDerivation (args // {
+-        NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
+-        configureFlags = (args.configureFlags or []) ++ [
++      else (stdenv'.mkDerivation args).overrideAttrs (super: {
++        NIX_CFLAGS_LINK = toString (super.NIX_CFLAGS_LINK or "") + " -static";
++        configureFlags = (super.configureFlags or []) ++ [
+             "--disable-shared" # brrr...
+           ];
+       });
+@@ -54,14 +54,14 @@ rec {
+   # Return a modified stdenv that builds static libraries instead of
+   # shared libraries.
+   makeStaticLibraries = stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // {
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (super: {
+         dontDisableStatic = true;
+-        configureFlags = (args.configureFlags or []) ++ [
++        configureFlags = (super.configureFlags or []) ++ [
+           "--enable-static"
+           "--disable-shared"
+         ];
+-        cmakeFlags = (args.cmakeFlags or []) ++ [ "-DBUILD_SHARED_LIBS:BOOL=OFF" ];
+-        mesonFlags = (args.mesonFlags or []) ++ [ "-Ddefault_library=static" ];
++        cmakeFlags = (super.cmakeFlags or []) ++ [ "-DBUILD_SHARED_LIBS:BOOL=OFF" ];
++        mesonFlags = (super.mesonFlags or []) ++ [ "-Ddefault_library=static" ];
+       });
+     };
  
-     # These types of dependencies are all exhaustively documented in
-@@ -90,6 +90,9 @@ in rec {
-     , patches ? []
+@@ -70,8 +70,8 @@ rec {
+      consuming derivations
+   */
+   propagateBuildInputs = stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // {
+-        propagatedBuildInputs = (args.propagatedBuildInputs or []) ++ (args.buildInputs or []);
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (super: {
++        propagatedBuildInputs = (super.propagatedBuildInputs or []) ++ (super.buildInputs or []);
+         buildInputs = [];
+       });
+     };
+@@ -87,7 +87,7 @@ rec {
+            stdenv;
+   */
+   addAttrsToDerivation = extraAttrs: stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // extraAttrs); };
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (_: extraAttrs); };
  
-     , ... } @ attrs:
-+    # overrideAttrs needs access to the pre-evaluation attrs arg if it's a fixed-point function.
-+    # since our caller evaluates that for us, it gets to provide overrideAttrs too.
-+    overrideAttrs:
  
-     let
-       # TODO(@oxij, @Ericson2314): This is here to keep the old semantics, remove when
-@@ -336,8 +339,7 @@ in rec {
-       lib.extendDerivation
-         validity.handled
-         ({
--           overrideAttrs = f: mkDerivation (attrs // (f attrs));
--           inherit meta passthru;
-+           inherit meta overrideAttrs passthru;
-          } //
-          # Pass through extra attributes that are not inputs, but
-          # should be made available to Nix expressions using the
-@@ -345,4 +347,13 @@ in rec {
-          passthru)
-         (derivation derivationArg);
+   /* Return a modified stdenv that builds packages with GCC's coverage
+@@ -181,17 +181,17 @@ rec {
+      binaries have debug info, and compiler optimisations are
+      disabled. */
+   keepDebugInfo = stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // {
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (super: {
+         dontStrip = true;
+-        NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " -ggdb -Og";
++        NIX_CFLAGS_COMPILE = toString (super.NIX_CFLAGS_COMPILE or "") + " -ggdb -Og";
+       });
+     };
  
-+in rec {
-+  # Allow `mkDerivation` to take either an attrset directly, or a fixed-point function that has a
-+  # `self:` argument. The latter avoids the issues with using `rec { … }` and `overrideAttrs`.
-+  mkDerivation =
-+    attrs:
-+    let
-+      attrFun = if lib.isFunction attrs then attrs else (_: attrs);
-+      overrideAttrs = f: mkDerivation (self: let super = attrFun self; in super // (f super));
-+    in mkDerivation' (lib.fix attrFun) overrideAttrs;
- }
+ 
+   /* Modify a stdenv so that it uses the Gold linker. */
+   useGoldLinker = stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // {
+-        NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -fuse-ld=gold";
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (super: {
++        NIX_CFLAGS_LINK = toString (super.NIX_CFLAGS_LINK or "") + " -fuse-ld=gold";
+       });
+     };
+ 
+@@ -201,8 +201,8 @@ rec {
+ 
+      WARNING: this breaks purity! */
+   impureUseNativeOptimizations = stdenv: stdenv //
+-    { mkDerivation = args: stdenv.mkDerivation (args // {
+-        NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " -march=native";
++    { mkDerivation = args: (stdenv.mkDerivation args).overrideAttrs (super: {
++        NIX_CFLAGS_COMPILE = toString (super.NIX_CFLAGS_COMPILE or "") + " -march=native";
+         NIX_ENFORCE_NO_NATIVE = false;
+ 
+         preferLocalBuild = true;
