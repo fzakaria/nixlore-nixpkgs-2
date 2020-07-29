@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bison: 3.6.4 -> 3.7
-Date: Wed, 29 Jul 2020 14:17:50 +0000
-Message-ID: <94175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bison: 3.6.4 -> 3.7
+Date: Wed, 29 Jul 2020 14:17:51 +0000
+Message-ID: <94175.patch.3188f2b0ee51@nixpkgs.nixlore.dev>
+In-Reply-To: <94175@nixpkgs.nixlore.dev>
+References: <94175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94175/commits/3188f2b0ee51361b5ccb46436c43804b954600a2
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00006.html
 for release information
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94175
-base-commit: cd719c1eae306a6ba1bade46c534bc83fe8f7162
+ pkgs/development/tools/parsing/bison/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
+index ba2caac96c90..c45c1b742992 100644
+--- a/pkgs/development/tools/parsing/bison/default.nix
++++ b/pkgs/development/tools/parsing/bison/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bison";
+-  version = "3.6.4";
++  version = "3.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "1s8kmfhg7a58vm65fc977ckp8zspy8diayrcjhs3cgrqnmjdx0w1";
++    sha256 = "161rh15x1f16yb9pkb84i2jrsf557zb23dlr3ai3r2fy089dcaj9";
+   };
+ 
+   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
