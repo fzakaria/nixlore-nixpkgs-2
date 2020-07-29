@@ -1,50 +1,35 @@
-From: "Philipp Mildenberger" <philipp.mildenberger@koeln.de>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-docker: remove ldconf patch (fixes #93511)
-Date: Wed, 29 Jul 2020 22:49:44 +0000
-Message-ID: <94199.patch.40caa633aa45@nixpkgs.nixlore.dev>
-In-Reply-To: <94199@nixpkgs.nixlore.dev>
-References: <94199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_stdenv.mkDerivation:_Support_argument_being_a_f?= =?utf-8?q?ixed-point_function_(self:_{_=E2=80=A6_})_instead_of_rec_{_?= =?utf-8?q?=E2=80=A6_}?=
+Date: Wed, 29 Jul 2020 22:54:22 +0000
+Message-ID: <94198.c665971322@nixpkgs.nixlore.dev>
+In-Reply-To: <94198@nixpkgs.nixlore.dev>
+References: <94198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94199/commits/40caa633aa457978fb9eadb027da7d7157e8d813
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94198#issuecomment-665971322
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/nvidia-docker/default.nix       | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+My other thought is that overriding derivations is still annoying when dealing with fetchers. It might be nice to introduce something like `lib.recursiveUpdateDrvs` that works kind of like `lib.recursiveUpdate` by merging attrsets, except if it finds a derivation on the lhs and an attrset on the rhs it would call `overrideAttrs` on it (to be specific, if the lhs is a derivation with an `overrideAttrs` attr and the rhs is a non-derivation attrset). This way I could write
 
-diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
-index b56b88cf87ef..d0d7125721f8 100644
---- a/pkgs/applications/virtualization/nvidia-docker/default.nix
-+++ b/pkgs/applications/virtualization/nvidia-docker/default.nix
-@@ -3,18 +3,6 @@
- 
- with lib; let
- 
--  glibc-ldconf = glibc.overrideAttrs (oldAttrs: {
--    # ldconfig needs help reading libraries that have been patchelf-ed, as the
--    # .dynstr section is no longer in the first LOAD segment. See also
--    # https://sourceware.org/bugzilla/show_bug.cgi?id=23964 and
--    # https://github.com/NixOS/patchelf/issues/44
--    patches = oldAttrs.patches ++ [ (fetchpatch {
--      name = "ldconfig-patchelf.patch";
--      url = "https://sourceware.org/bugzilla/attachment.cgi?id=11444";
--      sha256 = "0nzzmq7pli37iyjrgcmvcy92piiwjybpw245ds7q43pbgdm7lc3s";
--    })];
--  });
--
-   libnvidia-container = callPackage ./libnvc.nix { };
- 
-   nvidia-container-runtime = fetchFromGitHub {
-@@ -72,7 +60,7 @@ in stdenv.mkDerivation rec {
-     wrapProgram $out/bin/nvidia-container-cli \
-       --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:/run/opengl-driver-32/lib
-     cp ${./config.toml} $out/etc/config.toml
--    substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc-ldconf}
-+    substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc}
-   '';
- 
-   meta = {
+```nix
+lib.recursiveUpdateDrvs hello {
+  version = "2.9";
+  src.outputHash = "…";
+}
+```
+
+and it would evaluate to
+
+```nix
+hello.overrideAttrs (super: {
+  version = "2.9";
+  src = super.src.overrideAttrs (_: {
+    outputHash = "…";
+  });
+})
+```
+
+This is less obviously helpful with the current state of nixpkgs, because `src` generally needs to be replaced rather than merely overridden (due to the inability to change the arguments passed to fetchers).
