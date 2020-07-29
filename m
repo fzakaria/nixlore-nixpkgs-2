@@ -1,36 +1,28 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
-Date: Wed, 29 Jul 2020 04:31:24 +0000
-Message-ID: <94073.c665424271@nixpkgs.nixlore.dev>
-In-Reply-To: <94073@nixpkgs.nixlore.dev>
-References: <94073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
+Date: Wed, 29 Jul 2020 04:36:34 +0000
+Message-ID: <94125.rc462032788@nixpkgs.nixlore.dev>
+In-Reply-To: <94125.patch.4d4b0163de2f@nixpkgs.nixlore.dev>
+References: <94125@nixpkgs.nixlore.dev> <94125.patch.4d4b0163de2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-665424271
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#discussion_r462032788
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hooray, did we finally update our fontconfig?? Thank you! :grin:
+> diff --git a/pkgs/data/fonts/apple-color-emoji/default.nix b/pkgs/data/fonts/apple-color-emoji/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "apple-color-emoji";
+> +
+> +  src = fetchurl {
+> +    url = https://github.com/samuelngs/apple-emoji-linux/releases/download/latest/AppleColorEmoji.ttf;
 
-@heapslip: are your alacritty/etc also built from nightly, or are they from elsewhere (your user profile, for example)?
-
-Reason I ask is because, well in words from a comment on the PR upgrading fontconfig (#73795):
-
-> Only if we care for people using apps build against Nixpkgs’s fontconfig 2.12 on NixOS system with fontconfig 2.14.
-
-Which is to say, if you're on NixOS with the new fontconfig ("nightly"), then apps from nixpkgs using older fontconfig will have this problem (I believe).
-
-This may happen if your terminals aren't/weren't built from nixpkgs with the new fontconfig...
-
-----
-
-As for what NixOS/Nixpkgs should do about this ("how much is this a problem" / "can we fix it easily or at least smooth the transition of users in similar situations?") I second the cc to @jtojnar who probably has the best understanding of the situation and possibilities.
-
-Meanwhile, confirming that the cause of the issue would be good (see if it is indeed using apps from nixpkgs before the bump).
-
-Something like the following should do the trick:
-`nix-store -qR $(readlink -f $(which alacritty))|grep fontconfig`
-
-EDIT: @jtojnar's github status suggests he's AFK for the week or so, FYI :)
+Please quote URLs. See https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md
+```suggestion
+    url = "https://github.com/samuelngs/apple-emoji-linux/releases/download/latest/AppleColorEmoji.ttf";
+```
