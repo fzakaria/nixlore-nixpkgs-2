@@ -1,15 +1,19 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swift: fix cflags for finding C++ headers
-Date: Wed, 29 Jul 2020 09:17:46 +0000
-Message-ID: <94160.c665545236@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 09:21:30 +0000
+Message-ID: <94160.c665547333@nixpkgs.nixlore.dev>
 In-Reply-To: <94160@nixpkgs.nixlore.dev>
 References: <94160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94160#issuecomment-665545236
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94160#issuecomment-665547333
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, but I think the situation is different here. Swift is largely built by gcc I believe. But while building Swift, its build system also compiles modified versions of LLVM and clang, which it later also runs during the build. For this local clang, these hacks are needed.
+I don't know, but I had checked that it is using clang from nixpkgs in some way, too.  EDIT: in particular
+```bash
+    # However, we want to use the wrapped compiler whenever possible.
+    export CC="${clang}/bin/clang"
+```
