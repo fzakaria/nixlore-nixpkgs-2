@@ -1,27 +1,27 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbattbar: init at 1.4.9
-Date: Wed, 29 Jul 2020 16:16:10 +0000
-Message-ID: <94102.rc462421983@nixpkgs.nixlore.dev>
-In-Reply-To: <94102.rc462114356@nixpkgs.nixlore.dev>
-References: <94102@nixpkgs.nixlore.dev> <94102.rc462114356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
+Date: Wed, 29 Jul 2020 16:17:43 +0000
+Message-ID: <94123.rc462423020@nixpkgs.nixlore.dev>
+In-Reply-To: <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
+References: <94123@nixpkgs.nixlore.dev> <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94102#discussion_r462421983
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r462423020
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xbattbar/default.nix b/pkgs/applications/misc/xbattbar/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/tools/misc/go.rice/default.nix b/pkgs/tools/misc/go.rice/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    install -m 0755 xbattbar-check-acpi $out/libexec/
-> +    install -m 0755 xbattbar-check-sys $out/libexec/
-> +  '';
+> +  subPackages = [ "." "rice" ];
 > +
 > +  meta = with stdenv.lib; {
-> +    description = "Display battery status in X11";
-> +    homepage = "https://salsa.debian.org/debian/xbattbar";
-> +    license = licenses.gpl2;
+> +    homepage = "https://github.com/GeertJohan/go.rice";
+> +    description = "A Go package that makes working with resources such as html, js, css, images, templates very easy.";
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ blaggacao ];
+> +    platforms = platforms.all;
 
-Good catch! Set to `gpl2Plus` as per upstream license header in `xbattbar.c`.
+This can be removed.
