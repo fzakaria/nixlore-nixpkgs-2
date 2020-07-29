@@ -1,17 +1,24 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] busybox: Add a default udhcpc dispatcher script
-Date: Tue, 28 Jul 2020 22:51:23 +0000
-Message-ID: <92581.c665334247@nixpkgs.nixlore.dev>
-In-Reply-To: <92581@nixpkgs.nixlore.dev>
-References: <92581@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 00:08:42 +0000
+Message-ID: <92581.rc461963222@nixpkgs.nixlore.dev>
+In-Reply-To: <92581.patch.b657c899d6fd@nixpkgs.nixlore.dev>
+References: <92581@nixpkgs.nixlore.dev> <92581.patch.b657c899d6fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92581#issuecomment-665334247
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92581#discussion_r461963222
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I do not understand what this CI error means.
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -31,6 +31,14 @@ let
+>      CONFIG_FEATURE_UTMP n
+>      CONFIG_FEATURE_WTMP n
+>    '';
+> +
+> +  debianName = "busybox_1.30.1-5";
+> +  debianTarball = fetchTarball {
 
-What does `access to URI 'http://deb.debian.org/debian/pool/main/b/busybox/busybox_1.30.1-5.debian.tar.xz' is forbidden in restricted mode` mean?
+you should use fetchzip instead of fetchTarball here. fetchTarball is a builtin, and I think has some different behavior on different Nix versions. That might be causing the CI error you're seeing.
