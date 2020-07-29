@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Emacs: Fix library_path substitution to not be a nested list for native compilation
-Date: Wed, 29 Jul 2020 12:06:06 +0000
-Message-ID: <94154.c665624753@nixpkgs.nixlore.dev>
-In-Reply-To: <94154@nixpkgs.nixlore.dev>
-References: <94154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripcord: set RIPCORD_ALLOW_UPDATES=0 to disable attempts to auto-update
+Date: Wed, 29 Jul 2020 12:46:06 +0000
+Message-ID: <94145.merged.1596026766@nixpkgs.nixlore.dev>
+In-Reply-To: <94145@nixpkgs.nixlore.dev>
+References: <94145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94154#issuecomment-665624753
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94145
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjlbach Was this supposed to be marked as draft still?
+Merged into master as a2518cf388811b2e4d7311b29338d39afbb74ce9.
