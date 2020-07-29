@@ -1,27 +1,24 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openhantek6022: init at 3.1.1
-Date: Wed, 29 Jul 2020 20:47:12 +0000
-Message-ID: <93613.rc462578561@nixpkgs.nixlore.dev>
-In-Reply-To: <93613.rc458693859@nixpkgs.nixlore.dev>
-References: <93613@nixpkgs.nixlore.dev> <93613.rc458693859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] humioctl: init at 0.25.0
+Date: Wed, 29 Jul 2020 21:02:40 +0000
+Message-ID: <93839.rc462586896@nixpkgs.nixlore.dev>
+In-Reply-To: <93839.rc462472525@nixpkgs.nixlore.dev>
+References: <93839@nixpkgs.nixlore.dev> <93839.rc462472525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93613#discussion_r462578561
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93839#discussion_r462586896
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openhantek6022/udev-rules.patch b/pkgs/applications/science/electronics/openhantek6022/udev-rules.patch
-> @@ -0,0 +1,28 @@
-> [...]
-> +index 77b34b8..e91ea0e 100644
-> +--- a/utils/udev_rules/60-hantek.rules
-> ++++ b/utils/udev_rules/60-hantek.rules
-> +@@ -1,16 +1,16 @@
-> + # rules for OpenHantek6022 (DSO program) as well as Hankek6022API (python tools)
-> + 
-> + # Hantek DSO-6022BE, without FW, with FW
-> +-SUBSYSTEM=="usb", ACTION=="add", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="04b4", ATTRS{idProduct}=="6022", TAG+="uaccess", TAG+="udev-acl"
+> diff --git a/pkgs/applications/logging/humioctl/default.nix b/pkgs/applications/logging/humioctl/default.nix
+> @@ -0,0 +1,41 @@
+> +{ buildGoModule, fetchFromGitHub, installShellFiles, stdenv }:
+> +
+> +let
+> +  version = "0.25.0";
+> +  sha256 = "1x8354m410nf9g167v0i1c77s5w2by7smdlyjwl89ixgdjw04ay3";
+> +in buildGoModule {
 
-Yep, checked, after a fresh restart, it works with the default udev rules
+I like having these at the top so that it's immediately clear which variables need to be updated for each release. Furthermore, I've come to see `rec` as an [anti-pattern](https://nix.dev/anti-patterns/language.html#rec-expression) to be avoided when possible. I have, however, made the other suggested changes.
