@@ -1,33 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdirstat: 1.6.1 -> 1.7
-Date: Wed, 29 Jul 2020 09:14:25 +0000
-Message-ID: <94031.rc462156700@nixpkgs.nixlore.dev>
-In-Reply-To: <94031.rc462133655@nixpkgs.nixlore.dev>
-References: <94031@nixpkgs.nixlore.dev> <94031.rc462133655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminal-typeracer: init at 2.0.2
+Date: Wed, 29 Jul 2020 09:15:19 +0000
+Message-ID: <93697.rc462157312@nixpkgs.nixlore.dev>
+In-Reply-To: <93697.patch.f3f65a58b164@nixpkgs.nixlore.dev>
+References: <93697@nixpkgs.nixlore.dev> <93697.patch.f3f65a58b164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031#discussion_r462156700
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697#discussion_r462157312
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
-> @@ -3,7 +3,7 @@
->  , makeWrapper, perlPackages, mkDerivation }:
->  
->  let
-> -  version = "1.6.1";
-> +  version = "1.7";
->  in mkDerivation rec {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8845,6 +8845,12 @@
+>      githubId = 1322201;
+>      name = "Yochai";
+>    };
+> +  yoctocell = {
 
-I would do this instead
-```nix
-{ stdenv, fetchFromGitHub, qmake
-, coreutils, xdg_utils, bash
-, makeWrapper, perlPackages, mkDerivation }:
+IIRC, adding yourself as a maintainer is preferred to be a separate commit.
 
-mkDerivation rec {
-  pname = "qdirstat";
-  version = "1.7";
-```
+Something like, `maintainers: add yoctocell`. Then apply the terminal-typeracer commit.
