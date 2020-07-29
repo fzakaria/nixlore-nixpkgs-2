@@ -1,35 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minetime: 1.7.3 -> 1.8.4
-Date: Wed, 29 Jul 2020 05:07:14 +0000
-Message-ID: <94138.patch.3442a8414e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <94138@nixpkgs.nixlore.dev>
-References: <94138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka-bin: 3.2.2 -> 3.3.1
+Date: Wed, 29 Jul 2020 05:09:05 +0000
+Message-ID: <94139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94138/commits/3442a8414e4af534e9db91169ebae210c1ffc8d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94139
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/minetime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/minetime/default.nix b/pkgs/applications/office/minetime/default.nix
-index 8f90973e5f8e..acc158738499 100644
---- a/pkgs/applications/office/minetime/default.nix
-+++ b/pkgs/applications/office/minetime/default.nix
-@@ -3,10 +3,10 @@
- let
-   name = "${pname}-${version}";
-   pname = "minetime";
--  version = "1.7.3";
-+  version = "1.8.4";
-   appimage = fetchurl {
-     url = "https://github.com/marcoancona/MineTime/releases/download/v${version}/${name}.AppImage";
--    sha256 = "0zz6p3mwxg9gm1sqzs582pq2nkb10lv0c3r542b9llqyzk9qv5aa";
-+    sha256 = "1gqwq1yxslnlxgahnrb2rgaa9zxc6xnyhgjkf4m03n1dnfff52j8";
-   };
-   extracted = appimageTools.extractType2 {
-     inherit name;
+https://github.com/be5invis/Iosevka/releases/tag/v3.3.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94139
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
