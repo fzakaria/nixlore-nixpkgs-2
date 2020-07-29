@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
-Date: Wed, 29 Jul 2020 04:37:05 +0000
-Message-ID: <94108.c665425659@nixpkgs.nixlore.dev>
-In-Reply-To: <94108@nixpkgs.nixlore.dev>
-References: <94108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
+Date: Wed, 29 Jul 2020 04:38:16 +0000
+Message-ID: <94125.r457188075@nixpkgs.nixlore.dev>
+In-Reply-To: <94125@nixpkgs.nixlore.dev>
+References: <94125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108#issuecomment-665425659
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#pullrequestreview-457188075
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added another commit that removes the `wrapPythonPrograms` invocation from `installPhase`. This was causing double wrapping because `wrapPythonPrograms` automatically runs during the fixup phase.
+Changes requested.
+
+Could you try and give building the fonts a shot instead? Any passing commit to upstream's repo will invalidate the sha256 hash until it is fixed by someone again. Check their readme for build instructions.
