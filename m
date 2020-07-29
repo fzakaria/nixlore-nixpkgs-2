@@ -1,15 +1,17 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages.beta: 1.19.0-4.3.pre -> 1.20.0-7.2.pre, flutterPackages.dev: 1.20.0-3.0.pre -> 1.21.0-1.0.pre
-Date: Wed, 29 Jul 2020 14:56:43 +0000
-Message-ID: <94092.c665714823@nixpkgs.nixlore.dev>
-In-Reply-To: <94092@nixpkgs.nixlore.dev>
-References: <94092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 1.1.0 -> 1.1.1
+Date: Wed, 29 Jul 2020 15:16:49 +0000
+Message-ID: <94171.r457627223@nixpkgs.nixlore.dev>
+In-Reply-To: <94171@nixpkgs.nixlore.dev>
+References: <94171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94092#issuecomment-665714823
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94171#pullrequestreview-457627223
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Done
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
