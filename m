@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Wed, 29 Jul 2020 20:27:28 +0000
-Message-ID: <91121.rc462567929@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 20:27:37 +0000
+Message-ID: <91121.rc462568023@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r462567929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r462568023
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -167,73 +158,151 @@ in import ./make-test-python.nix ({ lib, ... }: {
 > [...]
 > +
-> +      # Ensure cert comes before chain in fullchain.pem
-> +      def check_fullchain(node, cert_name):
+> +
+> +      def check_connection(node, domain):
 > +          node.succeed(
 > +              (
-> +                  "openssl crl2pkcs7 -nocrl -certfile /var/lib/acme/{cert_name}/fullchain.pem"
+> +                  "openssl s_client -brief -verify 2 -verify_return_error -CAfile /tmp/ca.crt"
+> +                  + " -servername {domain} -connect {domain}:443 < /dev/null 2>&1"
 > +                  + " | tee /proc/self/fd/2"
-> +                  + " | openssl pkcs7 -print_certs -noout | head -1 | grep {cert_name}"
 
 same as above.
