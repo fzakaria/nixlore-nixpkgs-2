@@ -1,32 +1,31 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/blockbook-frontend: adjust tests to bitcoind
-Date: Wed, 29 Jul 2020 11:01:16 +0000
-Message-ID: <94167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/blockbook-frontend: adjust tests to bitcoind
+Date: Wed, 29 Jul 2020 11:01:17 +0000
+Message-ID: <94167.patch.046a80f7a4fe@nixpkgs.nixlore.dev>
+In-Reply-To: <94167@nixpkgs.nixlore.dev>
+References: <94167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94167/commits/046a80f7a4fe22660b5ee4a02305cf2f5184f2da
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adjust tests to fit updated bitcoind service https://github.com/NixOS/nixpkgs/pull/93700
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94167
-base-commit: 4667d7b50d7eb305333dc18e24772aef6fa47cfd
+ nixos/tests/blockbook-frontend.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/blockbook-frontend.nix b/nixos/tests/blockbook-frontend.nix
+index 67d0fcab9479..5fbfc6c30c1a 100644
+--- a/nixos/tests/blockbook-frontend.nix
++++ b/nixos/tests/blockbook-frontend.nix
+@@ -8,7 +8,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     services.blockbook-frontend."test" = {
+       enable = true;
+     };
+-    services.bitcoind = {
++    services.bitcoind.mainnet = {
+       enable = true;
+       rpc = {
+         port = 8030;
