@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutterPackages.beta: 1.19.0-4.3.pre -> 1.20.0-7.2.pre, flutterPackages.dev: 1.20.0-3.0.pre -> 1.21.0-1.0.pre
-Date: Wed, 29 Jul 2020 14:54:38 +0000
-Message-ID: <94092.c665713548@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 14:56:43 +0000
+Message-ID: <94092.c665714823@nixpkgs.nixlore.dev>
 In-Reply-To: <94092@nixpkgs.nixlore.dev>
 References: <94092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94092#issuecomment-665713548
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94092#issuecomment-665714823
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace I see. Should I change it and force-push again?
-
-Yep.
+@worldofpeace Done
