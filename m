@@ -1,37 +1,50 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "Philipp Mildenberger" <philipp.mildenberger@koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-docker: remove ldconf patch (fixes #93511)
-Date: Wed, 29 Jul 2020 22:49:43 +0000
-Message-ID: <94199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-docker: remove ldconf patch (fixes #93511)
+Date: Wed, 29 Jul 2020 22:49:44 +0000
+Message-ID: <94199.patch.40caa633aa45@nixpkgs.nixlore.dev>
+In-Reply-To: <94199@nixpkgs.nixlore.dev>
+References: <94199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94199/commits/40caa633aa457978fb9eadb027da7d7157e8d813
 X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#93511
-The [bug](https://sourceware.org/bugzilla/show_bug.cgi?id=23964) listed in https://github.com/NixOS/nixpkgs/blob/5ad1cdafe15d4ea79ae6abcddc360dd2de35b44e/pkgs/applications/virtualization/nvidia-docker/default.nix#L9 was fixed by https://sourceware.org/git/gitweb.cgi?p=glibc.git;h=58e8f5fd2ba47b6dc47fd4d0a35e4175c7c87aaa
-
-Thus the applied patch isn't necessary anymore (and breaks this package)
-
-###### Things done
-
-Removed the redundant patch.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94199
-base-commit: 5ad1cdafe15d4ea79ae6abcddc360dd2de35b44e
+ .../virtualization/nvidia-docker/default.nix       | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
+index b56b88cf87ef..d0d7125721f8 100644
+--- a/pkgs/applications/virtualization/nvidia-docker/default.nix
++++ b/pkgs/applications/virtualization/nvidia-docker/default.nix
+@@ -3,18 +3,6 @@
+ 
+ with lib; let
+ 
+-  glibc-ldconf = glibc.overrideAttrs (oldAttrs: {
+-    # ldconfig needs help reading libraries that have been patchelf-ed, as the
+-    # .dynstr section is no longer in the first LOAD segment. See also
+-    # https://sourceware.org/bugzilla/show_bug.cgi?id=23964 and
+-    # https://github.com/NixOS/patchelf/issues/44
+-    patches = oldAttrs.patches ++ [ (fetchpatch {
+-      name = "ldconfig-patchelf.patch";
+-      url = "https://sourceware.org/bugzilla/attachment.cgi?id=11444";
+-      sha256 = "0nzzmq7pli37iyjrgcmvcy92piiwjybpw245ds7q43pbgdm7lc3s";
+-    })];
+-  });
+-
+   libnvidia-container = callPackage ./libnvc.nix { };
+ 
+   nvidia-container-runtime = fetchFromGitHub {
+@@ -72,7 +60,7 @@ in stdenv.mkDerivation rec {
+     wrapProgram $out/bin/nvidia-container-cli \
+       --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib:/run/opengl-driver-32/lib
+     cp ${./config.toml} $out/etc/config.toml
+-    substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc-ldconf}
++    substituteInPlace $out/etc/config.toml --subst-var-by glibcbin ${lib.getBin glibc}
+   '';
+ 
+   meta = {
