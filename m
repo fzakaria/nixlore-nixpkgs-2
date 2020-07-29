@@ -1,44 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.7.1 -> 0.7.2
-Date: Wed, 29 Jul 2020 04:18:16 +0000
-Message-ID: <94131.patch.388453233cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <94131@nixpkgs.nixlore.dev>
-References: <94131@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Wed, 29 Jul 2020 04:31:24 +0000
+Message-ID: <94073.c665424271@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94131/commits/388453233cb1f44d2520f6e002f5688bdf94dcb7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-665424271
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oh hooray, did we finally update our fontconfig?? Thank you! :grin:
 
-diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
-index 2626ae719420..d4c143b0bd02 100644
---- a/pkgs/development/tools/buildkit/default.nix
-+++ b/pkgs/development/tools/buildkit/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "buildkit";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   goPackagePath = "github.com/moby/buildkit";
-   subPackages = [ "cmd/buildctl" ] ++ stdenv.lib.optionals stdenv.isLinux [ "cmd/buildkitd" ];
-@@ -11,10 +11,10 @@ buildGoPackage rec {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    sha256 = "048h69ffgmpir2ix9ldi6zrzlwxa5yz3idg5ajspz2dihmzmnwws";
-+    sha256 = "0kn2ad0rh3xlcxjxslkyrfxhv3cx88996nhxn86605x1mybxb2iq";
-   };
- 
--  buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/version.Version=${version}" ];
-+  buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/version.Version=${version} -X ${goPackagePath}/version.Revision=${src.rev}" ];
- 
-   meta = with stdenv.lib; {
-     description = "Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit";
+@heapslip: are your alacritty/etc also built from nightly, or are they from elsewhere (your user profile, for example)?
+
+Reason I ask is because, well in words from a comment on the PR upgrading fontconfig (#73795):
+
+> Only if we care for people using apps build against Nixpkgs’s fontconfig 2.12 on NixOS system with fontconfig 2.14.
+
+Which is to say, if you're on NixOS with the new fontconfig ("nightly"), then apps from nixpkgs using older fontconfig will have this problem (I believe).
+
+This may happen if your terminals aren't/weren't built from nixpkgs with the new fontconfig...
+
+----
+
+As for what NixOS/Nixpkgs should do about this ("how much is this a problem" / "can we fix it easily or at least smooth the transition of users in similar situations?") I second the cc to @jtojnar who probably has the best understanding of the situation and possibilities.
+
+Meanwhile, confirming that the cause of the issue would be good (see if it is indeed using apps from nixpkgs before the bump).
+
+Something like the following should do the trick:
+`nix-store -qR $(readlink -f $(which alacritty))|grep fontconfig`
+
+EDIT: @jtojnar's github status suggests he's AFK for the week or so, FYI :)
