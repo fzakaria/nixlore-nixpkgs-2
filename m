@@ -1,41 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spleen: 1.8.0 -> 1.8.1
-Date: Wed, 29 Jul 2020 05:20:15 +0000
-Message-ID: <94144.patch.70ba31727b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <94144@nixpkgs.nixlore.dev>
-References: <94144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripcord: set RIPCORD_ALLOW_UPDATES=0 to disable attempts to auto-update
+Date: Wed, 29 Jul 2020 05:24:37 +0000
+Message-ID: <94145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94144/commits/70ba31727b8e6ac8fa7183be0f3f7772ae344a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94145
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fcambus/spleen/blob/1.8.1/ChangeLog
----
- pkgs/data/fonts/spleen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/spleen/default.nix b/pkgs/data/fonts/spleen/default.nix
-index ace317bf35c5..bfc47b700756 100644
---- a/pkgs/data/fonts/spleen/default.nix
-+++ b/pkgs/data/fonts/spleen/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "spleen";
--  version = "1.8.0";
-+  version = "1.8.1";
- in fetchurl {
-   name = "${pname}-${version}";
-   url = "https://github.com/fcambus/spleen/releases/download/${version}/spleen-${version}.tar.gz";
-@@ -19,7 +19,7 @@ in fetchurl {
-     # create fonts.dir so NixOS xorg module adds to fp
-     ${mkfontscale}/bin/mkfontdir "$d"
-   '';
--  sha256 = "0vaawnav4k2gpwsgxn5rmkd8wyxnwsrbd0ksp749sb7rwfd3nphc";
-+  sha256 = "0m70gz1ywrhw8xfff9bgx1wv52z9fibdsmjcwhjhpd826zbz05w8";
- 
-   meta = with lib; {
-     description = "Monospaced bitmap fonts";
+This environment variable is mentioned on the ripcord webpage:
+https://cancel.fm/ripcord/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94145
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
