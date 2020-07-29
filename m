@@ -1,15 +1,15 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] humioctl: init at 0.25.0
-Date: Wed, 29 Jul 2020 17:29:08 +0000
-Message-ID: <93839.c665798412@nixpkgs.nixlore.dev>
-In-Reply-To: <93839@nixpkgs.nixlore.dev>
-References: <93839@nixpkgs.nixlore.dev>
+Subject: Re: NSS issue prevent apps to connect anymore
+Date: Wed, 29 Jul 2020 17:31:35 +0000
+Message-ID: <93955.c665799661@nixpkgs.nixlore.dev>
+In-Reply-To: <93955@nixpkgs.nixlore.dev>
+References: <93955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93839#issuecomment-665798412
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93955#issuecomment-665799661
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit Any chance I can get a +1 on this? 😄
+So #94184 for now?
