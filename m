@@ -1,32 +1,35 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scas: init at 0.4.6
-Date: Wed, 29 Jul 2020 10:11:28 +0000
-Message-ID: <94165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add siraben to maintainer-list
+Date: Wed, 29 Jul 2020 10:11:29 +0000
+Message-ID: <94165.patch.c7a8ec98987c@nixpkgs.nixlore.dev>
+In-Reply-To: <94165@nixpkgs.nixlore.dev>
+References: <94165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94165/commits/c7a8ec98987c75569f1acaeb42f07924c5aff2f5
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add scas Z80 assembler
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94165
-base-commit: f715d5a341bf4c1773ef667ab76bf64c925cb859
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3185a8f77e23..874a0faed36e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7462,6 +7462,12 @@
+     githubId = 2770647;
+     name = "Simon Vandel Sillesen";
+   };
++  siraben = {
++    email = "bensiraphob@gmail.com";
++    github = "siraben";
++    githubId = 8219659;
++    name = "Siraphob Phipathananunth";
++  };
+   siriobalmelli = {
+     email = "sirio@b-ad.ch";
+     github = "siriobalmelli";
