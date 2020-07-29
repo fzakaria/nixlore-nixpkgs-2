@@ -1,13 +1,13 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scas: init at 0.4.6
-Date: Wed, 29 Jul 2020 14:43:16 +0000
-Message-ID: <94165.rc462354669@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 14:46:07 +0000
+Message-ID: <94165.rc462356890@nixpkgs.nixlore.dev>
 In-Reply-To: <94165.patch.a05e80920511@nixpkgs.nixlore.dev>
 References: <94165@nixpkgs.nixlore.dev> <94165.patch.a05e80920511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94165#discussion_r462354669
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94165#discussion_r462356890
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ];
 > +  installTargets = [ "install" ];
 
-Is setting `installTargets` necessary? If I'm not mistaken the build script automatically uses the install target.
+Is it really needed? "install" is default target.
