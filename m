@@ -1,31 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wineStaging: don't disable xact_initial
-Date: Wed, 29 Jul 2020 05:04:16 +0000
-Message-ID: <94137.patch.3ab9c66d5dec@nixpkgs.nixlore.dev>
-In-Reply-To: <94137@nixpkgs.nixlore.dev>
-References: <94137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minetime: 1.7.3 -> 1.8.4
+Date: Wed, 29 Jul 2020 05:07:13 +0000
+Message-ID: <94138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94137/commits/3ab9c66d5decbf7033ad36deaa4fa581107c6c85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94138
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 5409c7149cbe..3c477d74d0fd 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -54,7 +54,7 @@ in rec {
-     rev = "v${version}";
- 
-     # Just keep list empty, if current release haven't broken patchsets
--    disabledPatchsets = [ "xactengine-initial" ];
-+    disabledPatchsets = [];
-   };
- 
-   winetricks = fetchFromGitHub rec {
+https://github.com/marcoancona/MineTime/releases/
+
+(for various versions released between 1.7.3 and 1.8.4)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94138
+base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
