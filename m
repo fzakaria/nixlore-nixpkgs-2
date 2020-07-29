@@ -1,40 +1,35 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/evdevremapkeys: init
-Date: Wed, 29 Jul 2020 07:34:50 +0000
-Message-ID: <94100.rc462098020@nixpkgs.nixlore.dev>
-In-Reply-To: <94100.patch.ccbe0a5ad6c7@nixpkgs.nixlore.dev>
-References: <94100@nixpkgs.nixlore.dev> <94100.patch.ccbe0a5ad6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librespot: 0.1.1 -> 0.1.3
+Date: Wed, 29 Jul 2020 07:36:53 +0000
+Message-ID: <94159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#discussion_r462098020
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94159
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/evdevremapkeys.nix b/nixos/modules/services/hardware/evdevremapkeys.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +  };
-> +
-> +  config = mkIf (cfg.devices != []) {
-> +
-> +    systemd.services.evdevremapkeys = {
-> +      description = "Remap Evdev Input";
-> +      after = [ "systemd-udev-settle.service" ];
+###### Motivation for this change
 
-I was reading the manpage of `systemd-udev-settle` and it said:
+New release available: https://github.com/librespot-org/librespot/releases/tag/v0.1.2
 
-        Using this service is not recommended.  There can be no guarantee that hardware is fully discovered at any specific
-       time, because the kernel does hardware detection asynchronously, and certain buses and devices take a very long
-       time to become ready, and also additional hardware may be plugged in at any time. Instead, services should
-       subscribe to udev events and react to any new hardware as it is discovered. Services that, based on configuration,
-       expect certain devices to appear, may warn or report failure after a timeout. This timeout should be tailored to
-       the hardware type. Waiting for systemd-udev-settle.service usually slows boot significantly, because it means
-       waiting for all unrelated events too.
+I applied nixfmt on the file, hence the multiple lines changed: let me know if this is not desirable.
 
+###### Things done
 
-I also saw that the example upstream provides doesn't depend on it https://github.com/philipl/evdevremapkeys/blob/master/examples/evdevremapkeys.service
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Why do we need it?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94159
+base-commit: b1bb5e5111a73306b3e809bdb53d0c99f3c678e2
