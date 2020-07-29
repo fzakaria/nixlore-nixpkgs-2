@@ -1,12 +1,12 @@
 From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/evdevremapkeys: init
-Date: Wed, 29 Jul 2020 16:29:06 +0000
-Message-ID: <94100.rc462430266@nixpkgs.nixlore.dev>
-In-Reply-To: <94100.rc462098020@nixpkgs.nixlore.dev>
-References: <94100@nixpkgs.nixlore.dev> <94100.rc462098020@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 16:29:34 +0000
+Message-ID: <94100.rc462430608@nixpkgs.nixlore.dev>
+In-Reply-To: <94100.rc461942480@nixpkgs.nixlore.dev>
+References: <94100@nixpkgs.nixlore.dev> <94100.rc461942480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#discussion_r462430266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#discussion_r462430608
 X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,79 @@
 > [...]
 > +
-> +  };
-> +
 > +  config = mkIf (cfg.devices != []) {
 > +
 > +    systemd.services.evdevremapkeys = {
 > +      description = "Remap Evdev Input";
 > +      after = [ "systemd-udev-settle.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
 
-Whoops, I did indeed copy this mindlessly this from somewhere else in nixpkgs during development and then forgot to actually make this sensible :). I've updated the service definition to reflect upstream's service example.
+I'm going to take a look if this is possible to harden by running as a less privileged user. But I'm also not expecting much.
