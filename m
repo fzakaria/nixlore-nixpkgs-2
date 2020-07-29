@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Wed, 29 Jul 2020 12:11:55 +0000
-Message-ID: <92106.c665627234@nixpkgs.nixlore.dev>
-In-Reply-To: <92106@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sile: 0.10.4 -> 0.10.9
+Date: Wed, 29 Jul 2020 17:35:56 +0000
+Message-ID: <92152.c665801810@nixpkgs.nixlore.dev>
+In-Reply-To: <92152@nixpkgs.nixlore.dev>
+References: <92152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106#issuecomment-665627234
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92152#issuecomment-665801810
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m I'm also experiencing a small regression - The directory `/var/lib/transmission/Downloads` is always created when the service restarts, although I have set `download-dir = "/var/lib/transmission/downloads;` (lowercase).
+I'm not quite sure why adding more PRs is the solution to drowning in PRs :man_shrugging:, but I definitely appreciate the help getting this cleaned up and presentable!
