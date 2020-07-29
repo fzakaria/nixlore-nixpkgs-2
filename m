@@ -1,40 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openiscsi: 2.1.1 -> 2.1.2
-Date: Wed, 29 Jul 2020 07:30:06 +0000
-Message-ID: <94158.patch.79f2e321c883@nixpkgs.nixlore.dev>
-In-Reply-To: <94158@nixpkgs.nixlore.dev>
-References: <94158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/evdevremapkeys: init
+Date: Wed, 29 Jul 2020 07:34:50 +0000
+Message-ID: <94100.rc462098020@nixpkgs.nixlore.dev>
+In-Reply-To: <94100.patch.ccbe0a5ad6c7@nixpkgs.nixlore.dev>
+References: <94100@nixpkgs.nixlore.dev> <94100.patch.ccbe0a5ad6c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94158/commits/79f2e321c8839211fadf680816d77a1b6eab4b45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94100#discussion_r462098020
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/open-iscsi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/evdevremapkeys.nix b/nixos/modules/services/hardware/evdevremapkeys.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +  };
+> +
+> +  config = mkIf (cfg.devices != []) {
+> +
+> +    systemd.services.evdevremapkeys = {
+> +      description = "Remap Evdev Input";
+> +      after = [ "systemd-udev-settle.service" ];
 
-diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
-index 43859dc9af3a..01bbd9a9cc16 100644
---- a/pkgs/os-specific/linux/open-iscsi/default.nix
-+++ b/pkgs/os-specific/linux/open-iscsi/default.nix
-@@ -4,7 +4,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "open-iscsi";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   nativeBuildInputs = [ autoconf automake gettext libtool perl pkgconf ];
-   buildInputs = [ kmod openisns.lib openssl systemd utillinux ];
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     owner = "open-iscsi";
-     repo = "open-iscsi";
-     rev = version;
--    sha256 = "1xa3mbid9mkajp8mr8jx6cymv0kd7yqs96jvff54n6wb9qhn9qll";
-+    sha256 = "0fazf2ighj0akrvcj3jm3kd6wl9lgznvr38g6icwfkqk7bykjkam";
-   };
- 
-   DESTDIR = "$(out)";
+I was reading the manpage of `systemd-udev-settle` and it said:
+
+        Using this service is not recommended.  There can be no guarantee that hardware is fully discovered at any specific
+       time, because the kernel does hardware detection asynchronously, and certain buses and devices take a very long
+       time to become ready, and also additional hardware may be plugged in at any time. Instead, services should
+       subscribe to udev events and react to any new hardware as it is discovered. Services that, based on configuration,
+       expect certain devices to appear, may warn or report failure after a timeout. This timeout should be tailored to
+       the hardware type. Waiting for systemd-udev-settle.service usually slows boot significantly, because it means
+       waiting for all unrelated events too.
+
+
+I also saw that the example upstream provides doesn't depend on it https://github.com/philipl/evdevremapkeys/blob/master/examples/evdevremapkeys.service
+
+Why do we need it?
