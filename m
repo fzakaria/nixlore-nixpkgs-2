@@ -1,126 +1,93 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sile: reformatting, not changing drv at all
-Date: Wed, 29 Jul 2020 12:00:48 +0000
-Message-ID: <94168.patch.251d104c2e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sile: 0.10.4 -> 0.10.9
+Date: Wed, 29 Jul 2020 12:00:49 +0000
+Message-ID: <94168.patch.1c82926a0bae@nixpkgs.nixlore.dev>
 In-Reply-To: <94168@nixpkgs.nixlore.dev>
 References: <94168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94168/commits/251d104c2e4b8ca798b2606ba4ee5b9aa6d48289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94168/commits/1c82926a0bae7cf09d883ada3ef6d500aa406253
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Put all inputs on separate lines and don't use `with stdenv.lib` for
-large scopes.
+Add poppler_utils as check dependency. Clean up some outdated comments
+and hooks. Add more outputs for better closure size.
 ---
- pkgs/tools/typesetting/sile/default.nix | 69 +++++++++++++++++++------
- 1 file changed, 53 insertions(+), 16 deletions(-)
+ pkgs/tools/typesetting/sile/default.nix | 25 ++++++++++---------------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-index a8969fd45985..28776ec838cf 100644
+index 28776ec838cf..d6faebe245fb 100644
 --- a/pkgs/tools/typesetting/sile/default.nix
 +++ b/pkgs/tools/typesetting/sile/default.nix
-@@ -1,14 +1,37 @@
--{ stdenv, darwin, fetchurl, makeWrapper, pkgconfig, autoconf, automake
--, harfbuzz, icu
--, fontconfig, lua, libiconv
--, makeFontsConf, gentium
-+{ stdenv
-+, darwin
-+, fetchurl
-+, makeWrapper
-+, pkg-config
-+, autoconf
-+, automake
-+, harfbuzz
-+, icu
-+, fontconfig
-+, lua
-+, libiconv
-+, makeFontsConf
-+, gentium
- }:
- 
--with stdenv.lib;
--
- let
--  luaEnv = lua.withPackages(ps: with ps;[cassowary cosmo compat53 linenoise lpeg lua-zlib lua_cliargs luaepnf luaexpat luafilesystem luarepl luasec luasocket stdlib vstruct]);
--
-+  luaEnv = lua.withPackages(ps: with ps; [
-+    cassowary
-+    cosmo
-+    compat53
-+    linenoise
-+    lpeg
-+    lua-zlib
-+    lua_cliargs
-+    luaepnf
-+    luaexpat
-+    luafilesystem
-+    luarepl
-+    luasec
-+    luasocket
-+    stdlib
-+    vstruct
-+  ]);
- in
+@@ -5,6 +5,7 @@
+ , pkg-config
+ , autoconf
+ , automake
++, poppler_utils
+ , harfbuzz
+ , icu
+ , fontconfig
+@@ -36,15 +37,16 @@ in
  
  stdenv.mkDerivation rec {
-@@ -20,18 +43,31 @@ stdenv.mkDerivation rec {
-     sha256 = "08j2vv6spnzz8bsh62wbdv1pjiziiba71cadscsy5hw6pklzndni";
+   pname = "sile";
+-  version = "0.10.4";
++  version = "0.10.9";
+ 
+   src = fetchurl {
+-    url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "08j2vv6spnzz8bsh62wbdv1pjiziiba71cadscsy5hw6pklzndni";
++    url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.xz";
++    sha256 = "0r55c1nz5bkgzfviw72lyh38nls9s49zi3pja7mld6q5dclazsj4";
    };
  
--  configureFlags = [ "--with-system-luarocks" ];
--
--  nativeBuildInputs = [ autoconf automake pkgconfig makeWrapper ];
--  buildInputs = [ harfbuzz icu fontconfig libiconv luaEnv ]
--  ++ optional stdenv.isDarwin darwin.apple_sdk.frameworks.AppKit
-+  configureFlags = [
-+    "--with-system-luarocks"
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    pkg-config
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    harfbuzz
-+    icu
-+    fontconfig
-+    libiconv
-+    luaEnv
-+  ]
-+  ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.AppKit
-   ;
+   configureFlags = [
+     "--with-system-luarocks"
++    "--with-manual"
+   ];
  
--  preConfigure = optionalString stdenv.isDarwin ''
-+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+   nativeBuildInputs = [
+@@ -62,6 +64,9 @@ stdenv.mkDerivation rec {
+   ]
+   ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.AppKit
+   ;
++  checkInputs = [
++    poppler_utils
++  ];
+ 
+   preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
      sed -i -e 's|@import AppKit;|#import <AppKit/AppKit.h>|' src/macfonts.m
+@@ -75,11 +80,7 @@ stdenv.mkDerivation rec {
+     ];
+   };
+ 
+-  # TODO: needs to tweak Makefile-fonts to avoid download fonts
+-  doCheck = false; /*stdenv.targetPlatform == stdenv.hostPlatform
+-  && ! stdenv.isAarch64 # random seg. faults
+-  && ! stdenv.isDarwin; # dy lib not found
+- */
++  doCheck = true;
+ 
+   enableParallelBuilding = true;
+ 
+@@ -88,16 +89,10 @@ stdenv.mkDerivation rec {
+       --replace "ASSERT(ht && ht->table && iter);" "ASSERT(ht && iter);"
    '';
  
--  NIX_LDFLAGS = optionalString stdenv.isDarwin "-framework AppKit";
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-framework AppKit";
+-  checkTarget = "examples";
+-
+-  postInstall = ''
+-    install -D -t $out/share/doc/sile documentation/sile.pdf
+-  '';
+-
+   # Hack to avoid TMPDIR in RPATHs.
+   preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
  
-   FONTCONFIG_FILE = makeFontsConf {
-     fontDirectories = [
-@@ -63,7 +99,7 @@ stdenv.mkDerivation rec {
+-  outputs = [ "out" "doc" ];
++  outputs = [ "out" "doc" "man" "dev" ];
  
-   outputs = [ "out" "doc" ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
+   meta = with stdenv.lib; {
      description = "A typesetting system";
-     longDescription = ''
-       SILE is a typesetting system; its job is to produce beautiful
-@@ -77,6 +113,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://sile-typesetter.org/";
-     platforms = platforms.unix;
-+    maintainers = with maintainers; [ doronbehar ];
-     license = licenses.mit;
-   };
- }
