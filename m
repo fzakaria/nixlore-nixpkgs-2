@@ -1,15 +1,61 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: fix CMAKE_FIND_FRAMEWORK
-Date: Wed, 29 Jul 2020 23:24:38 +0000
-Message-ID: <94090.c665980604@nixpkgs.nixlore.dev>
-In-Reply-To: <94090@nixpkgs.nixlore.dev>
-References: <94090@nixpkgs.nixlore.dev>
+Subject: fetchers should be overridable
+Date: Wed, 29 Jul 2020 23:32:48 +0000
+Message-ID: <94201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94090#issuecomment-665980604
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94201
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should have gone to staging, merged in 1a3b07cf8e7128ab6b8c58255f98f932d3c97cc9
+**Describe the bug**
+None of the fetchers that I've looked at so far support overriding the fetch arguments. This is rather annoying when trying to override derivations that use them, as I need to repeat the original fetcher in my override instead of merely overriding the arguments I want to change.
+
+This could be solved by wrapping all of the fetchers with `lib.makeOverridable`. I don't know what the performance implications are of turning these functions into functors instead, but I would hope it's negligible.
+
+I was going to simply submit a PR for this, but we have a lot more fetchers than I thought, and I didn't want to do that work unless I knew it would be accepted.
+
+As an example, if I want to change the version of `ffsend`, right now I have to write
+
+```nix
+ffsend.overrideAttrs (super: rec {
+  version = "0.2.64";
+  cargoSha256 = "…";
+  src = fetchFromGitLab {
+    owner = "timvisee";
+    repo = "ffsend";
+    rev = "v${version}";
+    sha256 = "…";
+  };
+})
+```
+
+This is repeating stuff that I really shouldn't have to do here, including the fact that ffsend uses GitLab instead of GitHub, and the repo/owner. I should be able to instead write
+
+```nix
+ffsend.overrideAttrs (super: rec {
+  version = "0.2.64";
+  cargoSha256 = "…";
+  src = super.src.override {
+    rev = "v${version}";
+    sha256 = "…";
+  };
+})
+```
+
+And with the `mkDerivation` changes proposed in #94198 that would shrink even further to
+
+```nix
+ffsend.overrideAttrs (super: {
+  version = "0.2.64";
+  cargoSha256 = "…";
+  src = super.src.override {
+    sha256 = "…";
+  };
+})
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94201
