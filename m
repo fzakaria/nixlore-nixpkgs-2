@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages.beta: 1.19.0-4.3.pre -> 1.20.0-7.2.pre, flutterPackages.dev: 1.20.0-3.0.pre -> 1.21.0-1.0.pre
-Date: Wed, 29 Jul 2020 15:35:47 +0000
-Message-ID: <94092.c665737808@nixpkgs.nixlore.dev>
-In-Reply-To: <94092@nixpkgs.nixlore.dev>
-References: <94092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ip,bytebuild: disable test suites.
+Date: Wed, 29 Jul 2020 15:36:32 +0000
+Message-ID: <94174.r457645441@nixpkgs.nixlore.dev>
+In-Reply-To: <94174@nixpkgs.nixlore.dev>
+References: <94174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94092#issuecomment-665737808
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94174#pullrequestreview-457645441
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @kolaente, merged :sparkles:
+It builds with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 94174"`.
