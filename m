@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
-Date: Wed, 29 Jul 2020 21:57:25 +0000
-Message-ID: <94085.rc462613479@nixpkgs.nixlore.dev>
-In-Reply-To: <94085.rc462353458@nixpkgs.nixlore.dev>
-References: <94085@nixpkgs.nixlore.dev> <94085.rc462353458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Add the ability to optionally use NSS 3.44
+Date: Wed, 29 Jul 2020 22:05:12 +0000
+Message-ID: <94101.c665954291@nixpkgs.nixlore.dev>
+In-Reply-To: <94101@nixpkgs.nixlore.dev>
+References: <94101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085#discussion_r462613479
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94101#issuecomment-665954291
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
-> @@ -4,21 +4,22 @@ let
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace ./Makefile --replace /usr "$out"
-> +  '';
->  
-> -  installPhase = ''
-> -    mkdir -p $out/bin
-> -    cp clipdel clipmenu clipmenud $out/bin
-> +  buildInputs = [ makeWrapper xsel clipnotify ];
-
-Technically this needs to be in `nativeBuildInputs` because `command -v` checks PATH. Otherwise it would break when cross-compiling.
+https://github.com/NixOS/nixpkgs/pull/94188 seems to be the proper fix for this issue.
