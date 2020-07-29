@@ -1,45 +1,34 @@
-From: "Victor Nawothnig" <Victor.Nawothnig@gmail.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ip: disable test suite
-Date: Wed, 29 Jul 2020 13:50:47 +0000
-Message-ID: <94174.patch.25d03ae4e767@nixpkgs.nixlore.dev>
-In-Reply-To: <94174@nixpkgs.nixlore.dev>
-References: <94174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bison: 3.6.4 -> 3.7
+Date: Wed, 29 Jul 2020 14:17:50 +0000
+Message-ID: <94175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94174/commits/25d03ae4e76751615d3968c141718701d37657ba
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94175
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+See https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00006.html
+for release information
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9879c8e6fdc7..9e82ab9f9ec4 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -463,6 +463,9 @@ self: super: {
-   # https://github.com/byteverse/bytebuild/issues/19
-   bytebuild = dontCheck super.bytebuild;
- 
-+  # https://github.com/andrewthad/haskell-ip/issues/67
-+  ip = dontCheck super.ip;
-+
-   # https://github.com/ndmitchell/shake/issues/206
-   # https://github.com/ndmitchell/shake/issues/267
-   shake = overrideCabal super.shake (drv: { doCheck = !pkgs.stdenv.isDarwin && false; });
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index b445b8415ea0..8555748bc502 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6825,7 +6825,6 @@ broken-packages:
-   - iostring
-   - iothread
-   - iotransaction
--  - ip
-   - ip2location
-   - ip2proxy
-   - ipatch
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94175
+base-commit: cd719c1eae306a6ba1bade46c534bc83fe8f7162
