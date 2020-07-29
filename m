@@ -1,21 +1,18 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
-Date: Wed, 29 Jul 2020 19:17:14 +0000
-Message-ID: <94108.c665852087@nixpkgs.nixlore.dev>
-In-Reply-To: <94108@nixpkgs.nixlore.dev>
-References: <94108@nixpkgs.nixlore.dev>
+Subject: Spacemouse support for Blender?
+Date: Wed, 29 Jul 2020 19:32:48 +0000
+Message-ID: <94191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108#issuecomment-665852087
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94191
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have you tried `import wx`? Note that `doCheck = false`.
+Has anybody ever packaged up 3D Mouse (e.g. [Spacemouse](https://www.3dconnexion.com/products/spacemouse.html)) support for Blender in Nixpkgs? Or have any tips to keep in mind before attempting to add support to NixOS/Blender?
 
-It does seem that you identified a bunch of packages that should be listed in `propagatedBuildInputs` instead of `buildInputs`, but removing them outright will break the package.
+The software is here http://spacenav.sourceforge.net/ and it seems like `spacenavd` would need to run as a NixOS service and `libspnav` would need to be made available to Blender at build-time and run-time. Right?
 
-If we want to go the route of removing dependencies that the devs say are necessary, proof isn't in the build succeeding but in the tests succeeding. 
-
-If you remove libjpeg from buildInputs, then libjpeg.so.8 is not going to be found. My understanding is that packages put in buildInputs are also available at run-time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94191
