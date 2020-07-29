@@ -1,26 +1,24 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: add conf option
-Date: Wed, 29 Jul 2020 08:14:08 +0000
-Message-ID: <94115.rc462119885@nixpkgs.nixlore.dev>
-In-Reply-To: <94115.rc462112754@nixpkgs.nixlore.dev>
-References: <94115@nixpkgs.nixlore.dev> <94115.rc462112754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teip: init at 1.2.1
+Date: Wed, 29 Jul 2020 08:17:09 +0000
+Message-ID: <94094.rc462121797@nixpkgs.nixlore.dev>
+In-Reply-To: <94094.patch.cbb5cbd8b28f@nixpkgs.nixlore.dev>
+References: <94094@nixpkgs.nixlore.dev> <94094.patch.cbb5cbd8b28f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94115#discussion_r462119885
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#discussion_r462121797
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
-> @@ -18,6 +20,10 @@ stdenv.mkDerivation {
->    # Allow users set their own list of patches
->    inherit patches;
->  
-> +  # Allow users to set the config.def.h file containing the configuration
-> +  postPatch = let configFile = if isDerivation conf || builtins.isPath conf then conf else writeText "config.def.h" conf;
-> +  in optionalString (conf!=null) "cp ${configFile} config.def.h";
-> +
->    buildPhase = " make ";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3132,6 +3132,12 @@
+>      githubId = 7385287;
+>      name = "Lana Black";
+>    };
+> +  greymd = {
 
-Just tested it, removing it still builds dwm just fine.
+IIRC, adding yourself as a maintainer is preferred to be a separate commit.
+
+Something like, maintainers: add greymd. Then apply the teip commit.
