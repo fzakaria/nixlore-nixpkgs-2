@@ -1,39 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skopeo: 1.1.0 -> 1.1.1
-Date: Wed, 29 Jul 2020 13:10:52 +0000
-Message-ID: <94171.patch.60733f81ecbc@nixpkgs.nixlore.dev>
-In-Reply-To: <94171@nixpkgs.nixlore.dev>
-References: <94171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.decorator: 4.4.1 -> 4.4.2
+Date: Wed, 29 Jul 2020 13:16:00 +0000
+Message-ID: <94172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94171/commits/60733f81ecbc35baa298b84260314184f21c04ba
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94172
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/skopeo/releases/tag/v1.1.1
----
- pkgs/development/tools/skopeo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This should fix the build of python39.pkgs.decorator.
 
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 4bf87a2eda6f..f9b1bbd9c451 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "skopeo";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "containers";
-     repo = "skopeo";
--    sha256 = "1cxhwfrp5cjdq56vzy7gmidvm1z02f0rz2r1lv0d9ymnjlsjp9s3";
-+    sha256 = "0wkpw8fizxjpfypflp7rs1q128dg4hadwzdvn8k41h7f8cbcb39x";
-   };
- 
-   outputs = [ "out" "man" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94172
+base-commit: c981eb7eb8efc40dce1653053ea1ab530712e2ee
