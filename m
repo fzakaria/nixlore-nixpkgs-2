@@ -1,12 +1,12 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
-Date: Wed, 29 Jul 2020 16:17:43 +0000
-Message-ID: <94123.rc462423020@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 16:18:30 +0000
+Message-ID: <94123.rc462423529@nixpkgs.nixlore.dev>
 In-Reply-To: <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
 References: <94123@nixpkgs.nixlore.dev> <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r462423020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r462423529
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/go.rice/default.nix b/pkgs/tools/misc/go.rice/default.nix
 > @@ -0,0 +1,27 @@
 > [...]
-> +  subPackages = [ "." "rice" ];
+> +    repo = "go.rice";
+> +    rev = "v${version}";
+> +    sha256 = "0m1pkqnx9glf3mlx5jdaby9yxccbl02jpjgpi4m7x1hb4s2gn6vx";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/GeertJohan/go.rice";
-> +    description = "A Go package that makes working with resources such as html, js, css, images, templates very easy.";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ blaggacao ];
-> +    platforms = platforms.all;
+> +  vendorSha256 = "0cb5phyl2zm1xnkhvisv0lzgknsi93yzmpayg30w7jc6z4icwnw7";
+> +
+> +  subPackages = [ "." "rice" ];
 
-This can be removed.
+You can probably remove the ".". Also, it may work just fine with no subPackages at all.
