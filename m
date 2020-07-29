@@ -1,27 +1,17 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
-Date: Wed, 29 Jul 2020 19:10:30 +0000
-Message-ID: <94123.rc462525841@nixpkgs.nixlore.dev>
-In-Reply-To: <94123.rc462424204@nixpkgs.nixlore.dev>
-References: <94123@nixpkgs.nixlore.dev> <94123.rc462424204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
+Date: Wed, 29 Jul 2020 19:11:02 +0000
+Message-ID: <94108.c665849204@nixpkgs.nixlore.dev>
+In-Reply-To: <94108@nixpkgs.nixlore.dev>
+References: <94108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r462525841
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108#issuecomment-665849204
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
-> @@ -1,29 +1,41 @@
-> [...]
-> -  # https://github.com/cloudflare/cfssl/pull/923 is merged
-> -  # remove patch when it becomes part of a release.
-> -  patches = [
-> -    (fetchpatch {
-> -      url    = "https://github.com/cloudflare/cfssl/commit/7e13f60773c96644db9dd8d342d42fe3a4d26f36.patch";
-> -      sha256 = "1z2v2i8yj7qpj8zj5f2q739nhrr9s59jwzfzk52wfgssl4vv5mn5";
-> -    })
-> +  subPackages = [
+Again, how can this start happening if there is no change to the package output?
 
-`find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique` would match a lot more which is not intended for (direct) build.
+None of those dependencies are propagated, and even if they were that would show up as a change in the output because `propagatedBuildInputs` are placed in the `$out/nix-support/propagated-build-inputs` file.
