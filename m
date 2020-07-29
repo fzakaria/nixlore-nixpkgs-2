@@ -1,29 +1,18 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
-Date: Wed, 29 Jul 2020 08:28:44 +0000
-Message-ID: <94085.rc462129025@nixpkgs.nixlore.dev>
-In-Reply-To: <94085.patch.ce37a2e34913@nixpkgs.nixlore.dev>
-References: <94085@nixpkgs.nixlore.dev> <94085.patch.ce37a2e34913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: Add the ability to optionally use NSS 3.44
+Date: Wed, 29 Jul 2020 08:31:54 +0000
+Message-ID: <94101.c665520088@nixpkgs.nixlore.dev>
+In-Reply-To: <94101@nixpkgs.nixlore.dev>
+References: <94101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085#discussion_r462129025
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94101#issuecomment-665520088
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
-> @@ -4,21 +4,22 @@ let
-> [...]
->      repo   = "clipmenu";
->      rev    = version;
-> -    sha256 = "0053j4i14lz5m2bzc5sch5id5ilr1bl196mp8fp0q8x74w3vavs9";
-> +    sha256 = "0ddj5xcwrdb2qvrndvhv8j6swcqc8dvv5i00pqk35rfk5mrl4hwv";
->    };
->  
-> -  buildInputs = [ makeWrapper ];
-> +  preBuild = ''
+I'm ok with this solution as a quick workaround but it would be better to figure out why webengine can't handle nss >3.44.
+I couldn't find a QTBUG, so maybe it's a problem in Nixpkgs...
 
-```suggestion
-  postPatch = ''
-```
+EDIT. Actually, it could simply be our Qt version is too old for this nss version, right? I should checkout @petabyteboy's PR for Qt 5.14
