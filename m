@@ -1,52 +1,45 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redhat-official-fonts: 2.2.0 -> 2.3.2
-Date: Wed, 29 Jul 2020 05:10:23 +0000
-Message-ID: <94140.patch.e659a3220366@nixpkgs.nixlore.dev>
-In-Reply-To: <94140@nixpkgs.nixlore.dev>
-References: <94140@nixpkgs.nixlore.dev>
+Subject: hydra-unstable broken on 20.03
+Date: Wed, 29 Jul 2020 05:11:25 +0000
+Message-ID: <94141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94140/commits/e659a3220366ea678e6ef944e9e94f4488090214
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94141
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/redhat-official/default.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+```
+> nixos-version
+20.03.2668.7c85b915892 (Markhor)
+> nix-shell -p hydra-unstable
+...
+make[3]: Entering directory '/build/source/src/hydra-evaluator'
+g++ -DHAVE_CONFIG_H -I. -I../..    -std=c++17 -I/nix/store/q6ccxvp6vbdlhk1cgyq257zphk6z0zfy-boehm-gc-8.0.4-dev/include -I/nix/store/bm2diphzyz526cawh9p8ix8pkja9ywh8-nix-2.4pre20200721_ff314f1-dev/include/nix -Wall -I ../libhydra -Wno-deprecated-declarations -g -O2 -std=c++17 -include nix/config.h -c -o hydra_evaluator-hydra-evaluator.o `test -f 'hydra-evaluator.cc' || echo './'`hydra-evaluator.cc
+hydra-evaluator.cc:27:27: error: template argument 1 is invalid
+   27 |     std::unique_ptr<Config> config;
+      |                           ^
+hydra-evaluator.cc:27:27: error: template argument 2 is invalid
+hydra-evaluator.cc: In constructor 'Evaluator::Evaluator()':
+hydra-evaluator.cc:61:56: error: base operand of '->' is not a pointer
+   61 |         , maxEvals(std::max((size_t) 1, (size_t) config->getIntOption("max_concurrent_evals", 4)))
+      |                                                        ^~
+hydra-evaluator.cc:60:44: error: invalid user-defined conversion from 'std::_MakeUniq<Config>::__single_object' {aka 'std::unique_ptr<Config, std::default_delete<Config> >'} to 'int' [-fpermissive]
+   60 |         : config(std::make_unique<::Config>())
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /nix/store/b3zsk4ihlpiimv3vff86bb5bxghgdzb9-gcc-9.2.0/include/c++/9.2.0/memory:80,
+                 from /nix/store/irqnph30acf1hv124xd83jr3pa0fa0dz-libpqxx-6.4.5/include/pqxx/binarystring.hxx:17,
+                 from /nix/store/irqnph30acf1hv124xd83jr3pa0fa0dz-libpqxx-6.4.5/include/pqxx/binarystring:4,
+                 from /nix/store/irqnph30acf1hv124xd83jr3pa0fa0dz-libpqxx-6.4.5/include/pqxx/pqxx:3,
+                 from ../libhydra/db.hh:3,
+                 from hydra-evaluator.cc:1:
+/nix/store/b3zsk4ihlpiimv3vff86bb5bxghgdzb9-gcc-9.2.0/include/c++/9.2.0/bits/unique_ptr.h:366:16: note: candidate is: 'std::unique_ptr<_Tp, _Dp>::operator bool() const [with _Tp = Config; _Dp = std::default_delete<Config>]' <near match>
+  366 |       explicit operator bool() const noexcept
+      |                ^~~~~~~~
+/nix/store/b3zsk4ihlpiimv3vff86bb5bxghgdzb9-gcc-9.2.0/include/c++/9.2.0/bits/unique_ptr.h:366:16: note:   return type 'bool' of explicit conversion function cannot be converted to 'int' with a qualification conversion
+make[3]: *** [Makefile:440: hydra_evaluator-hydra-evaluator.o] Error 1
+```
 
-diff --git a/pkgs/data/fonts/redhat-official/default.nix b/pkgs/data/fonts/redhat-official/default.nix
-index 44eea3774ffc..37ca9db9fa0b 100644
---- a/pkgs/data/fonts/redhat-official/default.nix
-+++ b/pkgs/data/fonts/redhat-official/default.nix
-@@ -1,16 +1,21 @@
--{ lib, fetchzip }:
--
--let version = "2.2.0"; in
--fetchzip {
-+{ lib, fetchFromGitHub }:
-+let
-+  version = "2.3.2";
-+in
-+fetchFromGitHub {
-   name = "redhat-official-${version}";
--  url = "https://github.com/RedHatOfficial/RedHatFont/archive/${version}.zip";
-+
-+  owner = "RedHatOfficial";
-+  repo = "RedHatFont";
-+  rev = version;
- 
-   postFetch = ''
--    mkdir -p $out/share/fonts/opentype
--    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-+    tar xf $downloadedFile --strip=1
-+    install -m444 -Dt $out/share/fonts/opentype OTF/*.otf
-+    install -m444 -Dt $out/share/fonts/truetype TTF/*.ttf
-   '';
- 
--  sha256 = "0yb6shgq6jrv3kq9faky66qpdbv4g580c3jl942844grwyngymyj";
-+  sha256 = "1afvxmgif61hb17g8inmxvq30vkzwh30mydlqpf0zgvaaz8qdwmv";
- 
-   meta = with lib; {
-     homepage = "https://github.com/RedHatOfficial/RedHatFont";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94141
