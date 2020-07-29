@@ -1,18 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5: Add the ability to optionally use NSS 3.44
-Date: Wed, 29 Jul 2020 08:31:54 +0000
-Message-ID: <94101.c665520088@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2020 08:34:36 +0000
+Message-ID: <94101.c665521523@nixpkgs.nixlore.dev>
 In-Reply-To: <94101@nixpkgs.nixlore.dev>
 References: <94101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94101#issuecomment-665520088
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94101#issuecomment-665521523
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm ok with this solution as a quick workaround but it would be better to figure out why webengine can't handle nss >3.44.
-I couldn't find a QTBUG, so maybe it's a problem in Nixpkgs...
+I think it might be a problem in nixpkgs, because QtWebEngine 5.15.0 with nss 3.54 doesn't work either, **so it's not our Qt version that's too old**. This version combination is advertised as a dependency [here](http://lfsbookja.osdn.jp/BLFS/svn-sysdja/x/qtwebengine.html) (tho that's not an official Qt page) and used by other distributions such as Arch Linux as well.
 
-EDIT. Actually, it could simply be our Qt version is too old for this nss version, right? I should checkout @petabyteboy's PR for Qt 5.14
+Anyways this is kind of urgent because it will probably not be caught by tests so users of the nixos-unstable and nixos-unstable-small channels will receive a broken update.
