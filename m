@@ -1,33 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dex: 0.8.0 -> 0.9.0
-Date: Wed, 29 Jul 2020 05:45:05 +0000
-Message-ID: <94148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dex: 0.8.0 -> 0.9.0
+Date: Wed, 29 Jul 2020 05:45:06 +0000
+Message-ID: <94148.patch.51ae0eb5d3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <94148@nixpkgs.nixlore.dev>
+References: <94148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94148/commits/51ae0eb5d3a4e6e25123df61b383cc4b651fc522
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/jceb/dex/compare/v0.8.0...v0.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94148
-base-commit: 65eab104a34d7db8f847d21f9c783a5f192b0f18
+ pkgs/tools/X11/dex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/dex/default.nix b/pkgs/tools/X11/dex/default.nix
+index af8188883d9b..63f339453246 100644
+--- a/pkgs/tools/X11/dex/default.nix
++++ b/pkgs/tools/X11/dex/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   program = "dex";
+   name = "${program}-${version}";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jceb";
+     repo = program;
+     rev = "v${version}";
+-    sha256 = "13dkjd1373mbvskrdrp0865llr3zvdr90sc6a6jqswh3crmgmz4k";
++    sha256 = "03aapcywnz4kl548cygpi25m8adwbmqlmwgxa66v4156ax9dqs86";
+   };
+ 
+   propagatedBuildInputs = [ python3 ];
