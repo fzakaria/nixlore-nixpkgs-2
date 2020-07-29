@@ -1,31 +1,57 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxd: 4.2 -> 4.3
-Date: Wed, 29 Jul 2020 01:21:26 +0000
-Message-ID: <94119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dqlite: 1.4.4 -> 1.5.0
+Date: Wed, 29 Jul 2020 01:21:27 +0000
+Message-ID: <94119.patch.7c9e2e750822@nixpkgs.nixlore.dev>
+In-Reply-To: <94119@nixpkgs.nixlore.dev>
+References: <94119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94119/commits/7c9e2e750822e546da10c4b6574e159035170b5f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94119
-base-commit: a2518cf388811b2e4d7311b29338d39afbb74ce9
+ pkgs/development/libraries/dqlite/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
+index 9ebdeda781de..49435ec67184 100644
+--- a/pkgs/development/libraries/dqlite/default.nix
++++ b/pkgs/development/libraries/dqlite/default.nix
+@@ -1,17 +1,15 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, file, libco-canonical
+ , libuv, raft-canonical, sqlite-replication }:
+ 
+-with stdenv.lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "dqlite";
+-  version = "1.4.4";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0wm7vkapjg8hdjm6bi48hwsf4w4ppgn3r655gqms5ssjxm50m15d";
++    sha256 = "0h7ypigj1b6xbspzc35y89jkp84v8rqiv9qgkyqlqylr7mcw952a";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook file pkgconfig ];
+@@ -27,12 +25,12 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "dev" "out" ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = ''
+       Expose a SQLite database over the network and replicate it across a
+       cluster of peers
+     '';
+-    homepage = "https://github.com/CanonicalLtd/dqlite/";
++    homepage = "https://dqlite.io/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ joko wucke13 ];
+     platforms = platforms.linux;
