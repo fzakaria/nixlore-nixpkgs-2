@@ -1,40 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monetdb: 11.37.7 -> 11.37.11
-Date: Wed, 29 Jul 2020 04:07:00 +0000
-Message-ID: <94129.patch.28f2d2faf10f@nixpkgs.nixlore.dev>
-In-Reply-To: <94129@nixpkgs.nixlore.dev>
-References: <94129@nixpkgs.nixlore.dev>
+Subject: gnome builtin screenshot tries to write a file with null filename
+Date: Wed, 29 Jul 2020 04:15:14 +0000
+Message-ID: <94130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94129/commits/28f2d2faf10f30e44204e9e187abf3dbb25f15ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94130
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/monetdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Hitting printscreen in gnome triggers gnome to take a screenshot and names it screenshot${timestamp}.png or something similar on most linux distros. in nixos unstable it does. nothing.
+**To Reproduce**
+install gnome3 on nixos unstable
+hit print screen
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
-index ec232b864637..9aec724ba62e 100644
---- a/pkgs/servers/sql/monetdb/default.nix
-+++ b/pkgs/servers/sql/monetdb/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "11.37.7";
-+  version = "11.37.11";
- in stdenv.mkDerivation {
- 
-   pname = "monetdb";
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
--    sha256 = "00z6c7z4f9ww43574nz32b06rw5ln5fy3hlml32h2wrwsg0cj5jh";
-+    sha256 = "0ch4vka64m5fbyah2730rcv7xpgy4hq26vbi8wd8mkadwna7azr5";
-   };
- 
-   postPatch = ''
+**Expected behavior**
+takes a screenshot and places it in the XDG pictures folder
+
+**Additional context**
+```
+Jul 29 00:11:45 dent .gnome-shell-wr[10353]: JS ERROR: Error: Argument 'filename' (type filename) may not be null
+                                             _resolveRelativeFilename/path<@resource:///org/gnome/shell/ui/screenshot.js:75:26
+                                             _resolveRelativeFilename@resource:///org/gnome/shell/ui/screenshot.js:75:11
+                                             _createStream@resource:///org/gnome/shell/ui/screenshot.js:104:9
+                                             ScreenshotAsync@resource:///org/gnome/shell/ui/screenshot.js:222:35
+                                             _handleMethodCall@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:371:35
+                                             _wrapJSObject/<@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:404:34
+```
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.10, NixOS, 20.09pre236091.28fce082c8c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre236091.28fce082c8c, stable-20.03.2668.7c85b915892"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94130
