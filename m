@@ -1,27 +1,22 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: tor-0.4.2.6: 1 advisory [7.5]
-Date: Wed, 29 Jul 2020 11:38:07 +0000
-Message-ID: <94015.c665613609@nixpkgs.nixlore.dev>
-In-Reply-To: <94015@nixpkgs.nixlore.dev>
-References: <94015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fixup of 322d13e
+Date: Wed, 29 Jul 2020 11:45:50 +0000
+Message-ID: <94046.c665616622@nixpkgs.nixlore.dev>
+In-Reply-To: <94046@nixpkgs.nixlore.dev>
+References: <94046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94015#issuecomment-665613609
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94046#issuecomment-665616622
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the release notes for Tor 0.4.3.6:
+> `CERT_PKIXVerifyCert`
 
-"These releases fix TROVE-2020-001, a medium-severity denial of service vulnerability affecting all versions of Tor when compiled with the NSS encryption library. (This is not the default configuration.) Using this vulnerability, an attacker could cause an affected Tor instance to crash remotely. This issue is also tracked as CVE-2020- 15572. 
+~~Sounds like it might be related to https://bugzilla.mozilla.org/show_bug.cgi?id=1651505~~
+Never mind, that's something else altogether.
 
-**Anybody running a version of Tor built with the NSS library should upgrade** 
+> Is there a way to downgrade nss so at least I can get my VPN to work?
 
-to 0.3.5.11, 0.4.2.8, 0.4.3.6, or 0.4.4.2-alpha or later. 
-
-**(If you are running a version of Tor built with OpenSSL, this bug does not affect your installation.)**"
-
-See https://blog.torproject.org/new-release-tor-03511-0428-0436-security-fixes
-
-I checked the Tor package and it doesn't have NSS as a dependency. It uses openssl.
+There is a nss_3_44 package now.
