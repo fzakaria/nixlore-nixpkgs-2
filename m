@@ -1,33 +1,58 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] the-powder-toy: 94.1 -> 95.0
-Date: Wed, 29 Jul 2020 12:47:09 +0000
-Message-ID: <94170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] the-powder-toy: 94.1 -> 95.0
+Date: Wed, 29 Jul 2020 12:47:10 +0000
+Message-ID: <94170.patch.300ba3136bee@nixpkgs.nixlore.dev>
+In-Reply-To: <94170@nixpkgs.nixlore.dev>
+References: <94170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94170/commits/300ba3136bee05e269cccd67439604d882a90616
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the-powder-toy from 94.1 to 95.0.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94170
-base-commit: a2518cf388811b2e4d7311b29338d39afbb74ce9
+ pkgs/games/the-powder-toy/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
+index 72b4bf20383a..ed0c4839611e 100644
+--- a/pkgs/games/the-powder-toy/default.nix
++++ b/pkgs/games/the-powder-toy/default.nix
+@@ -1,21 +1,20 @@
+-{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL2, lua, fftwFloat, zlib, bzip2 }:
++{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL2, lua, fftwFloat,
++  zlib, bzip2, curl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "the-powder-toy";
+-  version = "94.1";
++  version = "95.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "ThePowderToy";
++    owner = "The-Powder-Toy";
+     repo = "The-Powder-Toy";
+     rev = "v${version}";
+-    sha256 = "0w3i4zjkw52qbv3s9cgcwxrdbb1npy0ka7wygyb76xcb17bj0l0b";
++    sha256 = "18rp2g1mj0gklra06wm9dm57h73hmm301npndh0y8ap192i5s8sa";
+   };
+ 
+   nativeBuildInputs = [ scons pkgconfig ];
+ 
+-  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 ];
+-
+-  sconsFlags = "--tool=";
++  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 curl ];
+ 
+   installPhase = ''
+     install -Dm 755 build/powder* "$out/bin/powder"
+@@ -28,6 +27,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://powdertoy.co.uk/";
+     platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar siraben ];
+   };
+ }
