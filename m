@@ -1,41 +1,18 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Meshroom
-Date: Wed, 29 Jul 2020 03:30:14 +0000
-Message-ID: <94127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
+Date: Wed, 29 Jul 2020 03:31:20 +0000
+Message-ID: <94125.c665410268@nixpkgs.nixlore.dev>
+In-Reply-To: <94125@nixpkgs.nixlore.dev>
+References: <94125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94127
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#issuecomment-665410268
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Meshroom is a free, open-source 3D Reconstruction Software based on the AliceVision framework.
+>Emoji fonts (under the fonts subdirectory) are under the SIL Open Font License, version 1.1.
+>Tools and some image resources are under the Apache license, version 2.0.
 
-Here someone already started:
-
-https://github.com/NixOS/nixpkgs/issues/58389
-https://github.com/StijnDW/nixpkgs/commit/a0dbcd6d8d8b8f48f0aec90fae6697f0d3d5cd69
-
->Unfortunately there is no official MacOS release.
-
-https://github.com/alicevision/meshroom/wiki/MacOS
-
-Here Nix could really help.
-
-AUR packages:
-
-* https://aur.archlinux.org/packages/meshroom
-* https://aur.archlinux.org/packages/meshroom-git
-* https://aur.archlinux.org/packages/meshroom-bin
-
-**Metadata**
-
-* homepage URL: https://alicevision.org/#meshroom
-* source URL: https://github.com/alicevision/meshroom
-* license: MPL2 license
-* platforms: windows, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94127
+apple-emoji-linux repo itself uses Apache license. but reading above sentence, maybe It's under OFL?
