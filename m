@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: enable libpkix build
-Date: Wed, 29 Jul 2020 20:27:06 +0000
-Message-ID: <94188.c665908584@nixpkgs.nixlore.dev>
-In-Reply-To: <94188@nixpkgs.nixlore.dev>
-References: <94188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.aenum: 2.2.3 -> 2.2.4
+Date: Wed, 29 Jul 2020 20:31:02 +0000
+Message-ID: <94178.merged.1596054662@nixpkgs.nixlore.dev>
+In-Reply-To: <94178@nixpkgs.nixlore.dev>
+References: <94178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94188#issuecomment-665908584
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94178
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slack works, Discord also works. It seems it fixes the issue #93955. thank you very much @ajs124 @vcunat.
+Merged into master as 3a8a99dacd558cecbc8a2dbf0142abf2b1ce6a4e.
