@@ -1,18 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbguard: rework
-Date: Wed, 29 Jul 2020 11:57:16 +0000
-Message-ID: <93702.c665621030@nixpkgs.nixlore.dev>
-In-Reply-To: <93702@nixpkgs.nixlore.dev>
-References: <93702@nixpkgs.nixlore.dev>
+Subject: Re: clangMultiStdenv is unable to link i686 code
+Date: Wed, 29 Jul 2020 12:28:51 +0000
+Message-ID: <94023.c665634660@nixpkgs.nixlore.dev>
+In-Reply-To: <94023@nixpkgs.nixlore.dev>
+References: <94023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93702#issuecomment-665621030
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94023#issuecomment-665634660
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I set `AuditFilePath=/var/log/usbguard/usbguard-audit.log` an audit log gets written to the specified file _and_ the journal. If I do not specify a file path, there are no more audit logs in the journal.
-With `AuditFIlePath=/dev/null` the journal audit logs are still there and we can drop the file in /var/log.
-
-Also some of the options were dropped and text reworked.
+Bisect indeed blames 704daf7a6e4e5f26c5b0ad67ed8bd1b2090aa8ed. CC @Ericson2314 because you committed it, can you take a closer look at this?
