@@ -1,24 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: enable libpkix build
-Date: Thu, 30 Jul 2020 11:30:46 +0000
-Message-ID: <94188.c666310792@nixpkgs.nixlore.dev>
-In-Reply-To: <94188@nixpkgs.nixlore.dev>
-References: <94188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 1.13.0 -> 1.13.1
+Date: Thu, 30 Jul 2020 11:51:17 +0000
+Message-ID: <94226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94188#issuecomment-666310792
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94226
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK, I hope it will be fine. And this PR certainly seems to be a significant improvement anyway.
-> 
->     * libnsspem seems typically [packaged separately](https://repology.org/project/nss-pem/versions)
-> 
->     * the smime tool doesn't seem even packaged for Debian/Ubuntu
+###### Motivation for this change
+https://github.com/qutebrowser/qutebrowser/releases/tag/v1.13.1
 
-Sorry for overlooking this when doing the makefile -> gyp switch.
+###### Things done
 
-The PEM story is this whole weird thing where we ship this ancient patch introduced in #112 
-Other distros use [this](https://github.com/kdudka/nss-pem). I'm still not entirely clear on how to test any of this, as I'm sure I've stated before.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94226
+base-commit: 6eadc11005318fc4eef7da19898cff51689fb723
