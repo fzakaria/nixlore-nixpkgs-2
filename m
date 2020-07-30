@@ -1,41 +1,37 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.binwalk: add dependencies
-Date: Thu, 30 Jul 2020 23:39:05 +0000
-Message-ID: <94268.patch.f611a00844c9@nixpkgs.nixlore.dev>
-In-Reply-To: <94268@nixpkgs.nixlore.dev>
-References: <94268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: chroot: export STEAM_LD_LIBRARY_PATH
+Date: Thu, 30 Jul 2020 23:52:36 +0000
+Message-ID: <94269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94268/commits/f611a00844c997db6a2e7d8498107f82f5f46534
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94269
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
----
- pkgs/development/python-modules/binwalk/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+closes:  #93205
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index 97c6b957a437..d31113b92147 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -9,6 +9,8 @@
- , gnutar
- , p7zip
- , cabextract
-+, cramfsprogs
-+, cramfsswap
- , lzma
- , nose
- , pycrypto
-@@ -29,7 +31,7 @@ buildPythonPackage {
-     sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
-   };
- 
--  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
-+  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract cramfsswap cramfsprogs lzma pycrypto ]
-   ++ stdenv.lib.optional visualizationSupport pyqtgraph;
- 
-   # setup.py only installs version.py during install, not test
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/94269
+5 packages built:
+kodiPlugins.steam-launcher lutris steam steam-run steamcmd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94269
+base-commit: 4e8f32012384ff45db26f8402fb398d700829eb5
