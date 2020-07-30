@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soapyremote: 0.5.1 -> 0.5.2
-Date: Thu, 30 Jul 2020 11:55:10 +0000
-Message-ID: <94227.patch.85b8699dff9d@nixpkgs.nixlore.dev>
-In-Reply-To: <94227@nixpkgs.nixlore.dev>
-References: <94227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: init at 0.7.2
+Date: Thu, 30 Jul 2020 12:07:06 +0000
+Message-ID: <94225.rc462949003@nixpkgs.nixlore.dev>
+In-Reply-To: <94225.patch.d492326622a8@nixpkgs.nixlore.dev>
+References: <94225@nixpkgs.nixlore.dev> <94225.patch.d492326622a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94227/commits/85b8699dff9d620a9568c5a39ca19ed7b8fa3e78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94225#discussion_r462949003
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/soapyremote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +                MANDIR=''${!outputMan}/share/man \
+> +                INCLUDEDIR="''${!outputDev}/include" \
+> +                LIBDIR="''${!outputLib}/lib"
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p ''${!outputDevman}/share/man
+> +    mv ''${!outputMan}/share/man/man3 ''${!outputDevman}/share/man/
 
-diff --git a/pkgs/applications/radio/soapyremote/default.nix b/pkgs/applications/radio/soapyremote/default.nix
-index ed94693db41f..b49debdb1af0 100644
---- a/pkgs/applications/radio/soapyremote/default.nix
-+++ b/pkgs/applications/radio/soapyremote/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, cmake, soapysdr, avahi }:
- 
- let
--  version = "0.5.1";
-+  version = "0.5.2";
- 
- in stdenv.mkDerivation {
-   pname = "soapyremote";
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
-     owner = "pothosware";
-     repo = "SoapyRemote";
-     rev = "soapy-remote-${version}";
--    sha256 = "1qlpjg8mh564q26mni8g6bb8w9nj7hgcq86278fszxpwpnk3jsvk";
-+    sha256 = "124sy9v08fm51ds1yzrxspychn34y0rl6y48mzariianazvzmfax";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I wouldn’t bother about `devman`, it’s just more overhead for little gain (plus it’s confusing when the manpage is missing).
