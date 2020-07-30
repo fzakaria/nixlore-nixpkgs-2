@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curseofwar,curseofwar-sdl: 1.2.0 -> 1.3.0
-Date: Thu, 30 Jul 2020 11:56:09 +0000
-Message-ID: <93405.merged.1596110169@nixpkgs.nixlore.dev>
-In-Reply-To: <93405@nixpkgs.nixlore.dev>
-References: <93405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
+Date: Thu, 30 Jul 2020 12:23:00 +0000
+Message-ID: <93293.c666332031@nixpkgs.nixlore.dev>
+In-Reply-To: <93293@nixpkgs.nixlore.dev>
+References: <93293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-666332031
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8704039c9876b5dc938f76bf895f9f5e61afc68c.
+@Mic92 I didn't really look over this PR, but my setup runs pretty well with #87661 and these additional overrides:
+
+```nix
+{
+      serviceConfig = {
+        ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} -c /etc/rspamd/rspamd.conf -f";
+        Restart = "always";
+
+        User = "rspamd";
+        Group = "rspamd";
+
+        StateDirectory = "rspamd";
+        RuntimeDirectory = "rspamd";
+
+        MemoryDenyWriteExecute = false;
+        SystemCallFilter = "@basic-io @file-system @network-io @system-service"; # @system-service is **probably** enough
+        PrivateNetwork = false;
+        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
+      };
+}
+```
