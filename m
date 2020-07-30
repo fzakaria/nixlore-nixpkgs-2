@@ -1,40 +1,33 @@
-From: "Richard Marko" <srk@48.io>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.haskell-language-server+hls-ide: fix lsp-test override
-Date: Thu, 30 Jul 2020 06:59:39 +0000
-Message-ID: <94218.patch.eb1eada612f8@nixpkgs.nixlore.dev>
-In-Reply-To: <94218@nixpkgs.nixlore.dev>
-References: <94218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hisat2: 2.1.0 -> 2.2.1
+Date: Thu, 30 Jul 2020 06:59:48 +0000
+Message-ID: <94219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94218/commits/eb1eada612f86b8576b2d9933253ef1ebe7538be
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94219
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 578db07300ae..11b9110c5636 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1342,7 +1342,7 @@ self: super: {
-         })).override {
-           # we are faster than stack here
-           hie-bios = dontCheck self.hie-bios_0_6_1;
--          lsp-test = dontCheck self.lsp-test_0_11_0_2;
-+          lsp-test = dontCheck self.lsp-test_0_11_0_3;
-         });
- 
-   haskell-language-server = (overrideCabal super.haskell-language-server
-@@ -1362,7 +1362,7 @@ self: super: {
-       ghcide = self.hls-ghcide;
-       # we are faster than stack here
-       hie-bios = dontCheck self.hie-bios_0_6_1;
--      lsp-test = dontCheck self.lsp-test_0_11_0_2;
-+      lsp-test = dontCheck self.lsp-test_0_11_0_3;
-     };
- 
-   # https://github.com/kowainik/policeman/issues/57
+Update hisat2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94219
+base-commit: 008deafb4bce465ffea22b998fc0129f0ac46cb8
