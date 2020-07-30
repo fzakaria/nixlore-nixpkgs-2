@@ -1,50 +1,37 @@
-From: "jpdoyle" <jpdoyle@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `torbrowser` 9.5 unavailable
-Date: Thu, 30 Jul 2020 19:04:51 +0000
-Message-ID: <94252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graylog: 3.3.2 -> 3.3.3
+Date: Thu, 30 Jul 2020 19:21:59 +0000
+Message-ID: <94253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94252
-X-GitHub-Login: jpdoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94253
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-trying https://dist.torproject.org/torbrowser/9.5/tor-browser-linux64-9.5_en-US.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download tor-browser-linux64-9.5_en-US.tar.xz from any mirror
-```
-It looks like `9.5` has been removed and there is now only `9.5.{1,2,3}` at https://dist.torproject.org/torbrowser/
+Bumps Graylog and integrations plugins to 3.3.3 which fixes CVE-2020-15813, provides bugfixes and new features.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Try to install `torbrowser`
+Solves security issue mentioned in #94001 for nixos-unstable.
 
-**Expected behavior**
-Package installs
+/cc @Ma27
 
-**Additional context**
-Tested on NixOS with `20.03` and `unstable`.
+###### Motivation for this change
 
-**Notify maintainers**
-@offline @matejc @doublec @thoughtpolice @joachifm @hax404 @cap
+###### Things done
 
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.44, NixOS, 20.03.2304.9c42eb70cfd (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2668.7c85b915892, nixos-unstable-20.09pre236419.a45f68ccac4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94252
+GitHub: https://github.com/NixOS/nixpkgs/pull/94253
+base-commit: 82a441d3cfcccce66500e40358a241ed9ccb7c47
