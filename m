@@ -1,62 +1,34 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autotiling: init at 1.1
-Date: Thu, 30 Jul 2020 00:18:55 +0000
-Message-ID: <94203.patch.f0e0df37a224@nixpkgs.nixlore.dev>
-In-Reply-To: <94203@nixpkgs.nixlore.dev>
-References: <94203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] llvmPackages_11: start with 11.0.0rc2
+Date: Thu, 30 Jul 2020 00:42:27 +0000
+Message-ID: <94204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94203/commits/f0e0df37a224f7cb77d72e0a2acd74f41693e4f4
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94204
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/autotiling/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/misc/autotiling/default.nix
+http://lists.llvm.org/pipermail/release-testers/2020-August/001321.html
+http://lists.llvm.org/pipermail/release-testers/2020-July/001305.html
 
-diff --git a/pkgs/misc/autotiling/default.nix b/pkgs/misc/autotiling/default.nix
-new file mode 100644
-index 000000000000..b104f359363b
---- /dev/null
-+++ b/pkgs/misc/autotiling/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonApplication, fetchPypi, i3ipc, importlib-metadata }:
-+
-+buildPythonApplication rec {
-+  pname = "autotiling";
-+  version = "1.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0hwvy9bxwv9fakqqiyrkmpckxgm0z85c240p84ibdhja9sm086v0";
-+  };
-+
-+  propagatedBuildInputs = [ i3ipc importlib-metadata ];
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/nwg-piotr/autotiling";
-+    description = "Script for sway and i3 to automatically switch the horizontal / vertical window split orientation";
-+    license = licenses.gpl3Plus;
-+    platforms= platforms.linux;
-+    maintainers = with maintainers; [ artturin ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec10503b4657..8abf4631fab5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25881,6 +25881,8 @@ in
- 
-   attract-mode = callPackage ../misc/emulators/attract-mode { };
- 
-+  autotiling = python3Packages.callPackage ../misc/autotiling { };
-+
-   beep = callPackage ../misc/beep { };
- 
-   bees = callPackage ../tools/filesystems/bees { };
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94204
+base-commit: cf7a15a482174f80cdb69a6e365344be5889d94d
