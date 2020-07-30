@@ -1,25 +1,16 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockertools: fix buildLayeredImage nix-store permissions
-Date: Thu, 30 Jul 2020 20:55:31 +0000
-Message-ID: <94243.rc463265888@nixpkgs.nixlore.dev>
-In-Reply-To: <94243.rc463247079@nixpkgs.nixlore.dev>
-References: <94243@nixpkgs.nixlore.dev> <94243.rc463247079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kitty:_0.18.1_=E2=86=92_0.18.2?=
+Date: Thu, 30 Jul 2020 21:02:25 +0000
+Message-ID: <94240.c666697255@nixpkgs.nixlore.dev>
+In-Reply-To: <94240@nixpkgs.nixlore.dev>
+References: <94240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94243#discussion_r463265888
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94240#issuecomment-666697255
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-> @@ -382,4 +382,40 @@ rec {
->      contents = pkgs.bashInteractive;
->    };
->  
-> +  # buildLayeredImage with unprivileged user
-> +  bashLayeredWithUser =
-> +  let
-> +    nonRootShadowSetup = { user, uid, gid ? uid }: with pkgs; [
-
-As you said it’s not strictly necessary but I think it’s useful to have an example of how to do it and ideally with a comment explaining when one might need it.
+Well, this problem could also happen in other environments when running the tests with kitty not in the path or in `kitty/launcher`, see https://github.com/kovidgoyal/kitty/issues/2881 for example. For nixpkgs as well it's only a problem when running the tests as far as I know.
+I made a PR in https://github.com/kovidgoyal/kitty/pull/2885, which I expect to be reviewed and hopefully merged in a couple hours.
