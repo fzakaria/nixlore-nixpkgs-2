@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.46.6 -> 0.47.0
-Date: Thu, 30 Jul 2020 19:44:14 +0000
-Message-ID: <93822.c666641666@nixpkgs.nixlore.dev>
-In-Reply-To: <93822@nixpkgs.nixlore.dev>
-References: <93822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud: restrict web server support to nginx; stop sharing nginx user/group; improve setup service
+Date: Thu, 30 Jul 2020 20:27:52 +0000
+Message-ID: <93584.rc463252030@nixpkgs.nixlore.dev>
+In-Reply-To: <93584.patch.128dbb31cca3@nixpkgs.nixlore.dev>
+References: <93584@nixpkgs.nixlore.dev> <93584.patch.128dbb31cca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93822#issuecomment-666641666
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93584#discussion_r463252030
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -502,136 +501,131 @@ in {
+> [...]
+> -              '';
+> -              "~ \\.(?:png|html|ttf|ico|jpg|jpeg|bcmap|mp4|webm)$".extraConfig = ''
+> -                try_files $uri /index.php$request_uri;
+> -                access_log off;
+> -              '';
+> -            };
+> +    
+> +      services.nginx.enable = true;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/193
+What about `mkDefault true` here?
