@@ -1,13 +1,13 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: init at 0.7.2
-Date: Thu, 30 Jul 2020 12:07:06 +0000
-Message-ID: <94225.rc462949003@nixpkgs.nixlore.dev>
-In-Reply-To: <94225.patch.d492326622a8@nixpkgs.nixlore.dev>
-References: <94225@nixpkgs.nixlore.dev> <94225.patch.d492326622a8@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2020 12:11:58 +0000
+Message-ID: <94225.rc462951485@nixpkgs.nixlore.dev>
+In-Reply-To: <94225.rc462949003@nixpkgs.nixlore.dev>
+References: <94225@nixpkgs.nixlore.dev> <94225.rc462949003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94225#discussion_r462949003
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94225#discussion_r462951485
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p ''${!outputDevman}/share/man
 > +    mv ''${!outputMan}/share/man/man3 ''${!outputDevman}/share/man/
 
-I wouldn’t bother about `devman`, it’s just more overhead for little gain (plus it’s confusing when the manpage is missing).
+`nixpkgs` manual says "`$outputMan` is for man pages (except for section 3)."
+
+Maybe it's clearer, if we install user man pages to `out` directly, `man3` to `devMan` and drop the `man` output altogether?
