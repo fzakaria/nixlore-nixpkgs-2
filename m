@@ -1,37 +1,75 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] untrunc-anthwlock: init at 2020.07.18
-Date: Thu, 30 Jul 2020 16:44:31 +0000
-Message-ID: <94249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] untrunc-anthwlock: init at 2020.07.18
+Date: Thu, 30 Jul 2020 16:44:32 +0000
+Message-ID: <94249.patch.5b9ec0f003d3@nixpkgs.nixlore.dev>
+In-Reply-To: <94249@nixpkgs.nixlore.dev>
+References: <94249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94249/commits/5b9ec0f003d38d25b8c4d6a0a778f061a47912f0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [anthwlock/untrunc](https://github.com/anthwlock/untrunc).
-
-> Restore a damaged (truncated) mp4, m4v, mov, 3gp video. Provided you have a similar not broken video. And some luck.
-
-This is an improved version of [ponchio/untrunc](https://github.com/ponchio/untrunc).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94249
-base-commit: dd049a47d883ce0466b54c06f13dc08b981b63d5
+ .../tools/video/untrunc-anthwlock/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/video/untrunc-anthwlock/default.nix
+
+diff --git a/pkgs/tools/video/untrunc-anthwlock/default.nix b/pkgs/tools/video/untrunc-anthwlock/default.nix
+new file mode 100644
+index 000000000000..126952850936
+--- /dev/null
++++ b/pkgs/tools/video/untrunc-anthwlock/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, ffmpeg, libui }:
++
++stdenv.mkDerivation {
++  pname = "untrunc-anthwlock";
++  version = "2020.07.18";
++
++  src = fetchFromGitHub {
++    owner = "anthwlock";
++    repo = "untrunc";
++    rev = "a0bf2e8642ecdb7af5897ed9b0dd30a7d03520ae";
++    sha256 = "14i2lq68q990hnm2kkfamlsi67bcml85zl8yjsyxc5h8ncc2f3dp";
++  };
++
++  
++  buildInputs = [ ffmpeg libui ];
++
++  postBuild = ''
++    make untrunc-gui
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -D -t $out/bin untrunc untrunc-gui
++    runHook postInstall
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "Restore a truncated mp4/mov (improved version of ponchio/untrunc)";
++    homepage = "https://github.com/anthwlock/untrunc";
++    license = licenses.gpl2;
++    platforms = platforms.all;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e61e8e51b79..a11d03ebde7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7372,6 +7372,8 @@ in
+ 
+   untrunc = callPackage ../tools/video/untrunc { };
+ 
++  untrunc-anthwlock = callPackage ../tools/video/untrunc-anthwlock { };
++
+   up = callPackage ../tools/misc/up { };
+ 
+   upx = callPackage ../tools/compression/upx { };
