@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: init at 5.7.10
-Date: Thu, 30 Jul 2020 15:14:20 +0000
-Message-ID: <94027.c666443755@nixpkgs.nixlore.dev>
-In-Reply-To: <94027@nixpkgs.nixlore.dev>
-References: <94027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhdhomerun: git -> 20200521
+Date: Thu, 30 Jul 2020 15:44:03 +0000
+Message-ID: <93671.c666471471@nixpkgs.nixlore.dev>
+In-Reply-To: <93671@nixpkgs.nixlore.dev>
+References: <93671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94027#issuecomment-666443755
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93671#issuecomment-666471471
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had i3 and journald crash on me and executing anything but dmesg resulted in a segfault afterwards. Looking at the dmesg suggested that that might've been due to nGreedia's proprietary crap but it could also be an incompatibility introduced by Nixpkgs.
-
-I've been using this kernel ever since the PR was opened, so I'd like to have at least one more Nvidia (and preferably also ZFS) user test this for a few days before we merge.
+I'd suggest asking in #nixos @ freenode if there is any Darwin user that could help out by building the package. Basically it should be sufficient to run
+```console
+$ nix run nixpkgs.nix-review --command nix-review pr 93671
+```
+in a Nixpkgs checkout
