@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curseofwar,curseofwar-sdl: 1.2.0 -> 1.3.0
-Date: Thu, 30 Jul 2020 09:14:27 +0000
-Message-ID: <93405.rc462862517@nixpkgs.nixlore.dev>
-In-Reply-To: <93405.rc462729855@nixpkgs.nixlore.dev>
-References: <93405@nixpkgs.nixlore.dev> <93405.rc462729855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] thunderbird, thunderbird-bin: 68.10.0 -> 78.0 [High security fixes]
+Date: Thu, 30 Jul 2020 10:37:13 +0000
+Message-ID: <93227.c666288395@nixpkgs.nixlore.dev>
+In-Reply-To: <93227@nixpkgs.nixlore.dev>
+References: <93227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405#discussion_r462862517
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93227#issuecomment-666288395
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/curseofwar/default.nix b/pkgs/games/curseofwar/default.nix
-> @@ -1,28 +1,20 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "a-nikolaev";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "1bj3lv5vrnwzzkgj31pyf1lzkz10qphvzlfz7a3j4plqkczjq92y";
-> +    sha256 = "1wd71wdnj9izg5d95m81yx3684g4zdi7fsy0j5wwnbd9j34ilz1i";
->    };
+Is Thunderbird 78.1 coming?
 
-Thank you!
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-33/
