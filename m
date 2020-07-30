@@ -1,22 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bitcoind: change to multi-instance + add tests
-Date: Thu, 30 Jul 2020 11:38:01 +0000
-Message-ID: <93700.rc462935696@nixpkgs.nixlore.dev>
-In-Reply-To: <93700.rc462631975@nixpkgs.nixlore.dev>
-References: <93700@nixpkgs.nixlore.dev> <93700.rc462631975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud: restrict web server support to nginx; stop sharing nginx user/group; improve setup service
+Date: Thu, 30 Jul 2020 11:51:22 +0000
+Message-ID: <93584.rc462941877@nixpkgs.nixlore.dev>
+In-Reply-To: <93584.rc462738115@nixpkgs.nixlore.dev>
+References: <93584@nixpkgs.nixlore.dev> <93584.rc462738115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93700#discussion_r462935696
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93584#discussion_r462941877
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -531,6 +531,23 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
->       to be used for every display-manager in NixOS.
->      </para>
->     </listitem>
-> +  <listitem>
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -91,16 +91,6 @@ in {
+>        '';
+>      };
+>  
+> -    nginx.enable = mkOption {
 
-I hadn't seen. Thanks!
+I don't need it personally. We could also wait for someone to add it back ;). However it should get deprecated properly like here: https://github.com/NixOS/nixpkgs/blob/6eadc11005318fc4eef7da19898cff51689fb723/nixos/modules/tasks/network-interfaces.nix#L316
