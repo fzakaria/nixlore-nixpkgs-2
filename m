@@ -1,33 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nano: 4.9.3 -> 5.0
-Date: Thu, 30 Jul 2020 09:47:09 +0000
-Message-ID: <94221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: 4.9.3 -> 5.0
+Date: Thu, 30 Jul 2020 09:47:10 +0000
+Message-ID: <94221.patch.107790495b19@nixpkgs.nixlore.dev>
+In-Reply-To: <94221@nixpkgs.nixlore.dev>
+References: <94221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94221/commits/107790495b19f4ae4fda7ab49ae8e8d5f277ae3a
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00010.html
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94221
-base-commit: 0e623f14b645ce0e773efb700f10c28eb2b7d5fd
+ pkgs/applications/editors/nano/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index e2f041d0fd56..13a0e797adc2 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -20,11 +20,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "4.9.3";
++  version = "5.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    sha256 = "1d2i3wvsq5lvpxxinq51dcvd58xx7j0d0c2csz9hgvd06gq3hd3f";
++    sha256 = "0dmagj4p1llb1a2w0iwdrqbd9cgp0bda4s18vwh6y1ndd6z983bw";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
