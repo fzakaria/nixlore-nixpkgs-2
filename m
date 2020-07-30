@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhdhomerun: git -> 20200521
-Date: Thu, 30 Jul 2020 17:15:46 +0000
-Message-ID: <93671.closed.1596129346@nixpkgs.nixlore.dev>
-In-Reply-To: <93671@nixpkgs.nixlore.dev>
-References: <93671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.46.6 -> 0.47.0
+Date: Thu, 30 Jul 2020 19:44:14 +0000
+Message-ID: <93822.c666641666@nixpkgs.nixlore.dev>
+In-Reply-To: <93822@nixpkgs.nixlore.dev>
+References: <93822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93671
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93822#issuecomment-666641666
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/193
