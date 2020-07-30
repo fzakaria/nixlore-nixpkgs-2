@@ -1,15 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: Fix uninterpolated `CMAKE_INSTALL_PREFIX` in RPATH.
-Date: Thu, 30 Jul 2020 13:44:49 +0000
-Message-ID: <94126.merged.1596116689@nixpkgs.nixlore.dev>
-In-Reply-To: <94126@nixpkgs.nixlore.dev>
-References: <94126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvheadend: include dtv scan tables
+Date: Thu, 30 Jul 2020 13:45:54 +0000
+Message-ID: <94155.rc463007336@nixpkgs.nixlore.dev>
+In-Reply-To: <94155.patch.2245c589e9fa@nixpkgs.nixlore.dev>
+References: <94155@nixpkgs.nixlore.dev> <94155.patch.2245c589e9fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94126
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94155#discussion_r463007336
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5d6aa8b4967653aa84c668fd20586182bfb3b19f.
+> diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
+> @@ -1,10 +1,22 @@
+>  { stdenv, fetchFromGitHub, cmake, makeWrapper, pkgconfig
+>  , avahi, dbus, gettext, git, gnutar, gzip, bzip2, ffmpeg_3, libiconv, openssl, python
+> -, which, zlib }:
+> +, v4l_utils, which, zlib }:
+
+```suggestion
+, v4l-utils, which, zlib }:
+```
