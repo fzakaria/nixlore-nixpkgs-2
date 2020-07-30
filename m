@@ -1,26 +1,20 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: init at 20200521
-Date: Thu, 30 Jul 2020 19:47:01 +0000
-Message-ID: <94254.c666643107@nixpkgs.nixlore.dev>
-In-Reply-To: <94254@nixpkgs.nixlore.dev>
-References: <94254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graylog: 3.3.2 -> 3.3.3
+Date: Thu, 30 Jul 2020 19:56:25 +0000
+Message-ID: <94253.r458711639@nixpkgs.nixlore.dev>
+In-Reply-To: <94253@nixpkgs.nixlore.dev>
+References: <94253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94254#issuecomment-666643107
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94253#pullrequestreview-458711639
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee 
+Approved.
 
-The build will fail because I have some patching to do.
+LGTM. This is good to go.
+How shall we handle the issue on 20.03?
 
-From the Arch user repo:
-```
-  sed -i "s|SUBDIRS = ../libhdhomerun src|SUBDIRS = src|g" Makefile.am
-  sed -i "s|-I../../libhdhomerun|-I/usr/include/libhdhomerun|g" src/Makefile.am
-  sed -i "s|-L../../libhdhomerun -lhdhomerun|-lhdhomerun|g" src/Makefile.am
-```
-
-I know it needs the library libhdhomerun and that its filename is libhdhomerun.so. I just don't know what path to put in the file src/Makefile.am (line 2 above).
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
