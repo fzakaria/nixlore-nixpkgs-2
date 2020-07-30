@@ -1,35 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Thu, 30 Jul 2020 12:23:00 +0000
-Message-ID: <93293.c666332031@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] thunderbird, thunderbird-bin: 68.10.0 -> 78.0 [High security fixes]
+Date: Thu, 30 Jul 2020 14:28:44 +0000
+Message-ID: <93227.c666400053@nixpkgs.nixlore.dev>
+In-Reply-To: <93227@nixpkgs.nixlore.dev>
+References: <93227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-666332031
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93227#issuecomment-666400053
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I didn't really look over this PR, but my setup runs pretty well with #87661 and these additional overrides:
-
-```nix
-{
-      serviceConfig = {
-        ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} -c /etc/rspamd/rspamd.conf -f";
-        Restart = "always";
-
-        User = "rspamd";
-        Group = "rspamd";
-
-        StateDirectory = "rspamd";
-        RuntimeDirectory = "rspamd";
-
-        MemoryDenyWriteExecute = false;
-        SystemCallFilter = "@basic-io @file-system @network-io @system-service"; # @system-service is **probably** enough
-        PrivateNetwork = false;
-        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-      };
-}
-```
+https://www.thunderbird.net/en-US/thunderbird/78.1.0/releasenotes/
