@@ -1,36 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.vlc: 3.0.11 -> 3.0.11.1
-Date: Thu, 30 Jul 2020 15:35:00 +0000
-Message-ID: <94242.patch.e827315aa876@nixpkgs.nixlore.dev>
-In-Reply-To: <94242@nixpkgs.nixlore.dev>
-References: <94242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockertools: fix buildLayeredImage nix-store permissions
+Date: Thu, 30 Jul 2020 15:48:11 +0000
+Message-ID: <94243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94242/commits/e827315aa876519b7b9f89405709f5909917db81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94243
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 91fb36c39748..e655e0fbff46 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -25,11 +25,11 @@ assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null && wra
- 
- stdenv.mkDerivation rec {
-   pname = "vlc";
--  version = "3.0.11";
-+  version = "3.0.11.1";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/vlc/${version}/${pname}-${version}.tar.xz";
--    sha256 = "06a9hfl60f6l0fs5c9ma5s8np8kscm4ala6m2pdfji9lyfna351y";
-+    sha256 = "1f46h0hv7fk35zg4iczlp7ib7h2jmh8m4r5klw3g2558ib9134qq";
-   };
- 
-   # VLC uses a *ton* of libraries for various pieces of functionality, many of
+###### Motivation for this change
+Fix bug in `dockerTools.buildLayeredImage` that causes non-root containers to be not runnable.
+
+Pardon my python, but I was unsure how - in the prettiest way - to hook into the existing logic around /nix/store dir-creation.
+
+example docker error message:
+```
+docker: Error response from daemon: OCI runtime create failed: container_linux.go:349: starting container process caused "exec: \"/nix/store/3avafdzgh694z5m3rgw2vvlgsfz2gmkl-coredns-1.6.6/bin/coredns\": stat /nix/store/3avafdzgh694z5m3rgw2vvlgsfz2gmkl-coredns-1.6.6/bin/coredns: permission denied": unknown.
+```
+The cause of the error is that `/nix` and `/nix/store` has wrong permissions inside the final image, i.e.:
+```
+bash-4.4# ls -dl /nix/store/
+drw-r--r-- 32 root root 34 Jan  1  1970 /nix/store/
+```
+The top-level directories lack world execute permissions, which, is ok as long we run the image as root, but fails when the image is run as an unprivileged user.
+
+###### Steps to reproduce
+
+1. cherry-pick 4fc255e from my branch onto master
+2. `docker load <$(nix-build . -A dockerTools.examples.bashLayeredWithUser)`
+3. `docker run --rm -it -u somebody bash-layered-with-user /bin/echo "it works"`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @LnL7 @utdemir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94243
+base-commit: 471f3672b6bc5f9294d99f0743d315c9809df292
