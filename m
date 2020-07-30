@@ -1,29 +1,83 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
-Date: Thu, 30 Jul 2020 12:28:32 +0000
-Message-ID: <94125.rc462960158@nixpkgs.nixlore.dev>
-In-Reply-To: <94125.patch.4d4b0163de2f@nixpkgs.nixlore.dev>
-References: <94125@nixpkgs.nixlore.dev> <94125.patch.4d4b0163de2f@nixpkgs.nixlore.dev>
+Subject: musl: Trivial binaries built with musl will fault on nixos
+Date: Thu, 30 Jul 2020 12:30:55 +0000
+Message-ID: <94228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#discussion_r462960158
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94228
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/apple-color-emoji/default.nix b/pkgs/data/fonts/apple-color-emoji/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, pkgs, ... }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "apple-color-emoji";
-> +  version = "2020-04-13";
+**Describe the bug**
 
-Because it's not an explicitly released version, it should be denoted as "unstable". See https://nixos.org/nixpkgs/manual/#sec-package-naming
+Running statically linked musl libraries on nixos will fault in early runtime initialization. There appear to be multiple issues, first is that linking on nixos when `PIE` or `PIC` is enabled will implicitly also add the glibc ld-linux.so, which causes issues in rust binaries: https://github.com/rust-lang/rust/issues/74757, but it looks like trivial C binaries don’t work either...
 
-> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
+This is the backtrace:
 
-```suggestion
-  version = "unstable-2020-04-13";
 ```
+(gdb) bt
+#0  0x00007ffff7f7aba6 in do_init_fini () from /nix/store/d8d7k50ffblx4dkqrg4j4flj41dxbwcp-musl-1.1.24/lib/libc.so
+#1  0x00007ffff7f7bf43 in __libc_start_init () from /nix/store/d8d7k50ffblx4dkqrg4j4flj41dxbwcp-musl-1.1.24/lib/libc.so
+#2  0x00007ffff7f3fc33 in libc_start_main_stage2 () from /nix/store/d8d7k50ffblx4dkqrg4j4flj41dxbwcp-musl-1.1.24/lib/libc.so
+#3  0x0000000000401059 in _start ()
+```
+
+**To Reproduce**
+
+Observe that building static binary works:
+
+ ```
+$ nix-shell -p 'musl' --run 'echo "int main(void) { return 0; }" | musl-gcc -static -xc - && ./a.out'
+```
+
+but if run with a dynamic interpreter, the binary will fault:
+
+```
+$ /nix/store/jx19wa4xlh9n4324xdl9rjnykd19mmq3-glibc-2.30/lib/ld-linux-x86-64.so.2 ./a.out
+fish: “/nix/store/jx19wa4xlh9n4324xdl9…” terminated by signal SIGSEGV (Address boundary error)
+```
+
+Running a dynamically linked binary doesn’t work either (it encodes the same interpreter in its `DT_INTERP` elf metadata):
+
+```
+$ nix-shell -p 'musl' --run 'echo "int main(void) { return 0; }" | musl-gcc -xc - && ./a.out'
+/run/user/1000/nix-shell-8331-0/rc: line 1:  8374 Segmentation fault      (core dumped) ./a.out
+```
+
+**Expected behavior**
+
+Binaries linked against musl should work regardless of whether they are linked statically, dynamically or are position independent.
+
+**Screenshots**
+N/A
+
+**Additional context**
+N/A
+
+**Notify maintainers**
+
+@thoughtpolice @dtzWill
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.16, NixOS, 20.09pre228599.7a07f2a5edd (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre228599.7a07f2a5edd"`
+ - channels(nagisa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94228
