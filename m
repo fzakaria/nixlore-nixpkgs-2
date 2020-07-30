@@ -1,38 +1,125 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.Theano: 1.0.4 -> 1.0.5
-Date: Thu, 30 Jul 2020 06:14:18 +0000
-Message-ID: <94216.patch.b685e186ad0e@nixpkgs.nixlore.dev>
-In-Reply-To: <94216@nixpkgs.nixlore.dev>
-References: <94216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: enable libpkix build
+Date: Thu, 30 Jul 2020 06:21:40 +0000
+Message-ID: <94188.c666149663@nixpkgs.nixlore.dev>
+In-Reply-To: <94188@nixpkgs.nixlore.dev>
+References: <94188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94216/commits/b685e186ad0e3d2174af24bae46a6d8b96ca570e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94188#issuecomment-666149663
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Theano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's quite unfortunate that the missing component of NSS wasn't detected during build time (by the packages needing that).  Let's have a look at diff in files for NSS after this commit (3.54) and before the build-system change (3.52.1):
+```diff
+@@ -5,16 +5,12 @@
+ result/lib:
+ libfreebl3.chk
+ libfreebl3.so
+-libfreeblpriv3.chk
+ libfreeblpriv3.so
+-libgtest1.so
+-libgtestutil.so
+ libnss3.so
+ libnssckbi.so
+ libnssckbi-testlib.so
+ libnssdbm3.chk
+ libnssdbm3.so
+-libnsspem.so
+ libnsssysinit.so
+ libnssutil3.so
+ libpkcs11testmodule.so
+@@ -69,6 +65,7 @@
+ keythi.h
+ lowkeyi.h
+ lowkeyti.h
++mozpkix
+ nssb64.h
+ nssb64t.h
+ nssbase.h
+@@ -88,7 +85,6 @@
+ nssilock.h
+ nsslocks.h
+ nsslowhash.h
+-nsspem.h
+ nssrwlk.h
+ nssrwlkt.h
+ nssutil.h
+@@ -145,8 +141,24 @@
+ utilparst.h
+ utilrename.h
+ 
++result-dev/include/nss/mozpkix:
++Input.h
++nss_scoped_ptrs.h
++pkixcheck.h
++pkixder.h
++pkix.h
++pkixnss.h
++pkixtypes.h
++pkixutil.h
++Result.h
++test
++Time.h
++
++result-dev/include/nss/mozpkix/test:
++pkixtestnss.h
++pkixtestutil.h
++
+ result-dev/lib:
+-libcrmf.a
+ pkgconfig
+ 
+ result-dev/lib/pkgconfig:
+@@ -162,6 +174,7 @@
+ addbuiltin
+ atob
+ baddbdir
++blake2b_gtest
+ bltest
+ btoa
+ certdb_gtest
+@@ -181,15 +194,19 @@
+ ecperf
+ encodeinttest
+ fbectest
+-fipstest
++freebl_gtest
+ httpserv
++hw-support
+ listsuites
+ lowhashtest
+ makepqg
+ mangle
+ modutil
++mozpkix_gtest
++mpi_tests
+ multinit
+ nonspr10
++nss
+ nss_bogo_shim
+ nss-policy-check
+ ocspclnt
+@@ -208,6 +225,7 @@
+ pk1sign
+ pkix-errcodes
+ pp
++prng_gtest
+ pwdecrypt
+ remtest
+ rsaperf
+@@ -218,7 +236,6 @@
+ shlibsign
+ signtool
+ signver
+-smime
+ smime_gtest
+ softoken_gtest
+ ssl_gtest
+```
 
-diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
-index 88aee76fe5bc..cc2b681e415d 100644
---- a/pkgs/development/python-modules/Theano/default.nix
-+++ b/pkgs/development/python-modules/Theano/default.nix
-@@ -47,13 +47,13 @@ let
- 
- in buildPythonPackage rec {
-   pname = "Theano";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   disabled = isPyPy || pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "35c9bbef56b61ffa299265a42a4e8f8cb5a07b2997dabaef0f8830b397086913";
-+    sha256 = "129f43ww2a6badfdr6b88kzjzz2b0wk0dwkvwb55z6dsagfkk53f";
-   };
- 
-   postPatch = ''
+Suspects: libnsspem and smime.
+
+EDIT: I retried the diff on the same version (3.52.1) only changing the build system, but that seemed uninteresting &ndash; only brought one additional difference (missing `pkix-errcodes` tool).
