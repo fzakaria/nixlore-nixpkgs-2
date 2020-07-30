@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Thu, 30 Jul 2020 05:26:13 +0000
-Message-ID: <93293.c666123919@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edukai: init at 4.0/edusong: init at 1.0/eduli: init at 3.0
+Date: Thu, 30 Jul 2020 08:47:09 +0000
+Message-ID: <93232.c666234952@nixpkgs.nixlore.dev>
+In-Reply-To: <93232@nixpkgs.nixlore.dev>
+References: <93232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-666123919
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232#issuecomment-666234952
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone also tested this on archlinux according to the thread.
-@dasJ did you had another rspamd instance to test this on?
+/marvin opt-in
