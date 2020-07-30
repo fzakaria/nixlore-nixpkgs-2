@@ -1,22 +1,23 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhdhomerun: git -> 20200521
-Date: Thu, 30 Jul 2020 16:39:08 +0000
-Message-ID: <93671.c666513718@nixpkgs.nixlore.dev>
-In-Reply-To: <93671@nixpkgs.nixlore.dev>
-References: <93671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] libminc: 2.4.03 -> unstable-2020-07-17
+Date: Thu, 30 Jul 2020 16:46:00 +0000
+Message-ID: <93675.c666517636@nixpkgs.nixlore.dev>
+In-Reply-To: <93675@nixpkgs.nixlore.dev>
+References: <93675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93671#issuecomment-666513718
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93675#issuecomment-666517636
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Darwin user is here.
-> Result of `nixpkgs-review pr 93671` [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package marked as broken and skipped:
-> - kodiPlugins.pvr-hdhomerun
-> 1 package built:
-> - libhdhomerun
+Getting some weird `resource temporarily unavailable` test failures on nix.ci but `nixpkgs-review pr` succeeds locally; probably some OfBorg resource limit?
 
-Thanks. Does kodiPlugins.pvr-hdhomerun have to be fixed for this package to get merged?
+```
+36/50 Test #45: minc2-slice-test .................***Failed    0.02 sec
+/build/source/libsrc/netcdf_convenience.c:573 (from miopen): Unable to open file '/build/source/build/testdir/3D_minc2_int.mnc'
+/build/source/build/testdir/3D_minc2_int.mnc: Resource temporarily unavailable
+/build/source/libsrc2/volume.c:1390 (from miopen): Unable to open file '/build/source/build/testdir/3D_minc2_int.mnc'
+can't open /build/source/build/testdir/3D_minc2_int.mnc, error -1
+```
