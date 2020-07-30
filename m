@@ -1,15 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] humioctl: init at 0.25.0
-Date: Thu, 30 Jul 2020 02:12:48 +0000
-Message-ID: <93839.merged.1596075168@nixpkgs.nixlore.dev>
-In-Reply-To: <93839@nixpkgs.nixlore.dev>
-References: <93839@nixpkgs.nixlore.dev>
+Subject: Re: NSS issue prevent apps to connect anymore
+Date: Thu, 30 Jul 2020 02:13:07 +0000
+Message-ID: <93955.c666040330@nixpkgs.nixlore.dev>
+In-Reply-To: <93955@nixpkgs.nixlore.dev>
+References: <93955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93839
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93955#issuecomment-666040330
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaca8a71ec91d8d796d6ba11683bed716db3dd3f.
+Doesn't show up on stable qutebrowser.
+
+![1596075115_grim](https://user-images.githubusercontent.com/12755239/88872613-6fa8f280-d1cf-11ea-9926-f89148db1dbc.png)
+
+Works on firefox but can't test unstable qutebrowser because it can't access the internet.
