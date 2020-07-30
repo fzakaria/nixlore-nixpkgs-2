@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch several Zachtronics games.
-Date: Thu, 30 Jul 2020 23:22:30 +0000
-Message-ID: <93205.c666770067@nixpkgs.nixlore.dev>
-In-Reply-To: <93205@nixpkgs.nixlore.dev>
-References: <93205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 5.15.0 -> 5.25.0
+Date: Thu, 30 Jul 2020 23:56:06 +0000
+Message-ID: <93360.c666790718@nixpkgs.nixlore.dev>
+In-Reply-To: <93360@nixpkgs.nixlore.dev>
+References: <93360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-666770067
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93360#issuecomment-666790718
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main offender is this line, `export LD_LIBRARY_PATH=$STEAM_LD_LIBRARY_PATH` in `~/.local/share/Steam/steamapps/common/Opus\ Magnum/Lightning`
-
-Removing it allows me to start opus magnum, I'm assuming the other games are similarly packaged
+Thanks! I'm trying this out now. How long have you been using it?
