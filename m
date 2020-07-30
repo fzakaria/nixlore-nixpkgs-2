@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/blockbook-frontend: adjust tests to bitcoind
-Date: Thu, 30 Jul 2020 08:43:33 +0000
-Message-ID: <94167.merged.1596098613@nixpkgs.nixlore.dev>
-In-Reply-To: <94167@nixpkgs.nixlore.dev>
-References: <94167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailnag: enable to configure plugins
+Date: Thu, 30 Jul 2020 09:21:51 +0000
+Message-ID: <94202.c666253850@nixpkgs.nixlore.dev>
+In-Reply-To: <94202@nixpkgs.nixlore.dev>
+References: <94202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94167
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94202#issuecomment-666253850
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 008deafb4bce465ffea22b998fc0129f0ac46cb8.
+> Each time i run mailnag-config the passwords fields show up as empty.
+
+I don't experience this and this is unrelated. Let's discuss this at https://discourse.nixos.org/t/issues-with-gnome-keyring-and-libsecret/8370/ :).
