@@ -1,176 +1,100 @@
 From: "Kovacsics Robert" <rmk35@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] spacenav: Move misc/spacenav to tools/inputmethods/
-Date: Thu, 30 Jul 2020 13:27:22 +0000
-Message-ID: <94234.patch.9283e339e47f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] spacenav: Fix compilation of tools/inputmethods/spacenav/*
+Date: Thu, 30 Jul 2020 13:27:23 +0000
+Message-ID: <94234.patch.f5f02fc80e63@nixpkgs.nixlore.dev>
 In-Reply-To: <94234@nixpkgs.nixlore.dev>
 References: <94234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234/commits/9283e339e47ff217ba04a148f6df1653628c8bc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234/commits/f5f02fc80e636bc62dcc10a5e2c948b6fb4f7026
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/spacenav/libspnav.nix                | 14 --------------
- pkgs/misc/spacenav/spacenavd.nix               | 13 -------------
- pkgs/misc/spacenav/spnavcfg.nix                | 16 ----------------
- pkgs/tools/inputmethods/spacenav/libspnav.nix  | 14 ++++++++++++++
- pkgs/tools/inputmethods/spacenav/spacenavd.nix | 13 +++++++++++++
- pkgs/tools/inputmethods/spacenav/spnavcfg.nix  | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                |  8 ++++----
- 7 files changed, 47 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/misc/spacenav/libspnav.nix
- delete mode 100644 pkgs/misc/spacenav/spacenavd.nix
- delete mode 100644 pkgs/misc/spacenav/spnavcfg.nix
- create mode 100644 pkgs/tools/inputmethods/spacenav/libspnav.nix
- create mode 100644 pkgs/tools/inputmethods/spacenav/spacenavd.nix
- create mode 100644 pkgs/tools/inputmethods/spacenav/spnavcfg.nix
+ pkgs/tools/inputmethods/spacenav/libspnav.nix  | 10 ++++++----
+ pkgs/tools/inputmethods/spacenav/spacenavd.nix | 10 +++++++---
+ pkgs/tools/inputmethods/spacenav/spnavcfg.nix  | 13 +++++++++----
+ 3 files changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/misc/spacenav/libspnav.nix b/pkgs/misc/spacenav/libspnav.nix
-deleted file mode 100644
-index bc8411eec971..000000000000
---- a/pkgs/misc/spacenav/libspnav.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ stdenv, fetchurl, xorg }:
--
--stdenv.mkDerivation {
--  pname = "libspnav";
--  version = "0.2.3";
--  src = fetchFromGitHub {
--    owner = "FreeSpacenav";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "xxx";
--  };
--  buildInputs = [ xorg.libX11 ];
--}
--
-diff --git a/pkgs/misc/spacenav/spacenavd.nix b/pkgs/misc/spacenav/spacenavd.nix
-deleted file mode 100644
-index 941670a8a24a..000000000000
---- a/pkgs/misc/spacenav/spacenavd.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ stdenv, fetchurl, xorg }:
--
--stdenv.mkDerivation {
--  pname = "spacenavd";
--  version = "0.7.1";
--  src = fetchFromGitHub {
--    owner = "FreeSpacenav";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "xxx";
--  buildInputs = [ xorg.libX11 ];
--}
--
-diff --git a/pkgs/misc/spacenav/spnavcfg.nix b/pkgs/misc/spacenav/spnavcfg.nix
-deleted file mode 100644
-index 3a0606a1e28a..000000000000
---- a/pkgs/misc/spacenav/spnavcfg.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ stdenv, fetchurl, xorg, pkg-config, gtk2 }:
--
--stdenv.mkDerivation {
--  pname = "spnavcfg";
--  version = "0.3";
--  src = fetchFromGitHub {
--    owner = "FreeSpacenav";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "xxx";
--  buildInputs = [ xorg.libX11 pkg-config gtk2 ];
--  preConfigure = ''
--    substituteInPlace Makefile.in --replace 4775 0775
--  '';
--}
--
 diff --git a/pkgs/tools/inputmethods/spacenav/libspnav.nix b/pkgs/tools/inputmethods/spacenav/libspnav.nix
-new file mode 100644
-index 000000000000..bc8411eec971
---- /dev/null
+index bc8411eec971..2d7401124476 100644
+--- a/pkgs/tools/inputmethods/spacenav/libspnav.nix
 +++ b/pkgs/tools/inputmethods/spacenav/libspnav.nix
-@@ -0,0 +1,14 @@
-+{ stdenv, fetchurl, xorg }:
-+
-+stdenv.mkDerivation {
-+  pname = "libspnav";
-+  version = "0.2.3";
-+  src = fetchFromGitHub {
-+    owner = "FreeSpacenav";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "xxx";
-+  };
-+  buildInputs = [ xorg.libX11 ];
-+}
-+
-diff --git a/pkgs/tools/inputmethods/spacenav/spacenavd.nix b/pkgs/tools/inputmethods/spacenav/spacenavd.nix
-new file mode 100644
-index 000000000000..941670a8a24a
---- /dev/null
-+++ b/pkgs/tools/inputmethods/spacenav/spacenavd.nix
-@@ -0,0 +1,13 @@
-+{ stdenv, fetchurl, xorg }:
-+
-+stdenv.mkDerivation {
-+  pname = "spacenavd";
-+  version = "0.7.1";
-+  src = fetchFromGitHub {
-+    owner = "FreeSpacenav";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "xxx";
-+  buildInputs = [ xorg.libX11 ];
-+}
-+
-diff --git a/pkgs/tools/inputmethods/spacenav/spnavcfg.nix b/pkgs/tools/inputmethods/spacenav/spnavcfg.nix
-new file mode 100644
-index 000000000000..3a0606a1e28a
---- /dev/null
-+++ b/pkgs/tools/inputmethods/spacenav/spnavcfg.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, fetchurl, xorg, pkg-config, gtk2 }:
-+
-+stdenv.mkDerivation {
-+  pname = "spnavcfg";
-+  version = "0.3";
-+  src = fetchFromGitHub {
-+    owner = "FreeSpacenav";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "xxx";
-+  buildInputs = [ xorg.libX11 pkg-config gtk2 ];
-+  preConfigure = ''
-+    substituteInPlace Makefile.in --replace 4775 0775
-+  '';
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 359c3556263b..f68e923a7244 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2682,6 +2682,10 @@ in
-   skktools = callPackage ../tools/inputmethods/skk/skktools { };
-   skk-dicts = callPackage ../tools/inputmethods/skk/skk-dicts { };
+@@ -1,14 +1,16 @@
+-{ stdenv, fetchurl, xorg }:
++{ stdenv
++, fetchFromGitHub
++, xorg
++}:
  
-+  spacenavd = callPackage ../tools/inputmethods/spacenav/spacenavd.nix {};
-+  libspnav = callPackage ../tools/inputmethods/spacenav/libspnav.nix {};
-+  spnavcfg = callPackage ../tools/inputmethods/spacenav/spnavcfg.nix {};
-+
-   libkkc-data = callPackage ../data/misc/libkkc-data {
-     inherit (pythonPackages) marisa;
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "libspnav";
+   version = "0.2.3";
+   src = fetchFromGitHub {
+     owner = "FreeSpacenav";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "xxx";
++    sha256 = "15i615i4mr3fxr8x05zpbvcx5sqr6ksircz7v66bkvkvjj7y059x";
    };
-@@ -27246,8 +27250,4 @@ in
-   gpio-utils = callPackage ../os-specific/linux/kernel/gpio-utils.nix { };
- 
-   navidrome = callPackage ../servers/misc/navidrome {};
--
--  spacenavd = callPackage ../misc/spacenav/spacenavd.nix {};
--  libspnav = callPackage ../misc/spacenav/libspnav.nix {};
--  spnavcfg = callPackage ../misc/spacenav/spnavcfg.nix {};
+   buildInputs = [ xorg.libX11 ];
  }
+-
+diff --git a/pkgs/tools/inputmethods/spacenav/spacenavd.nix b/pkgs/tools/inputmethods/spacenav/spacenavd.nix
+index 941670a8a24a..13981f3b6006 100644
+--- a/pkgs/tools/inputmethods/spacenav/spacenavd.nix
++++ b/pkgs/tools/inputmethods/spacenav/spacenavd.nix
+@@ -1,13 +1,17 @@
+-{ stdenv, fetchurl, xorg }:
++{ stdenv
++, fetchFromGitHub
++, xorg 
++}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "spacenavd";
+   version = "0.7.1";
+   src = fetchFromGitHub {
+     owner = "FreeSpacenav";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "xxx";
++    sha256 = "1k7jrm0xp6zmf7j72nnbqb54vs7qj08arx4xa0v99ra2369q88ii";
++  };
+   buildInputs = [ xorg.libX11 ];
+ }
+ 
+diff --git a/pkgs/tools/inputmethods/spacenav/spnavcfg.nix b/pkgs/tools/inputmethods/spacenav/spnavcfg.nix
+index 3a0606a1e28a..98f052b8f305 100644
+--- a/pkgs/tools/inputmethods/spacenav/spnavcfg.nix
++++ b/pkgs/tools/inputmethods/spacenav/spnavcfg.nix
+@@ -1,16 +1,21 @@
+-{ stdenv, fetchurl, xorg, pkg-config, gtk2 }:
++{ stdenv
++, fetchFromGitHub
++, xorg
++, pkg-config
++, gtk2
++}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "spnavcfg";
+   version = "0.3";
+   src = fetchFromGitHub {
+     owner = "FreeSpacenav";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "xxx";
++    sha256 = "1ixwxg4qhmx60ik2d0dslkpdl7zmnk2lj08l3srsn8g8fv2rk7pv";
++  };
+   buildInputs = [ xorg.libX11 pkg-config gtk2 ];
+   preConfigure = ''
+     substituteInPlace Makefile.in --replace 4775 0775
+   '';
+ }
+-
