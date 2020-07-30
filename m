@@ -1,35 +1,49 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oneDNN: disable tests to avoid illegal instructions
-Date: Thu, 30 Jul 2020 08:31:47 +0000
-Message-ID: <94220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oneDNN: disable tests to avoid illegal instructions
+Date: Thu, 30 Jul 2020 08:31:48 +0000
+Message-ID: <94220.patch.2598f0e60718@nixpkgs.nixlore.dev>
+In-Reply-To: <94220@nixpkgs.nixlore.dev>
+References: <94220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94220/commits/2598f0e60718eb7b2b1716dded6a12c442b23f57
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 oneDNN tests fail on some Hydra builders because they do not support SSE
 4.2. Unfortunately, oneDNN does not seem to work without SSE 4.2, see
 issues #93692 and #93747.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94220
-base-commit: e49fb87b05f7af4c24ab2e789bba014a6c2d6257
+ pkgs/development/libraries/oneDNN/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/oneDNN/default.nix b/pkgs/development/libraries/oneDNN/default.nix
+index 80daf83de83d..865a0ab77244 100644
+--- a/pkgs/development/libraries/oneDNN/default.nix
++++ b/pkgs/development/libraries/oneDNN/default.nix
+@@ -18,21 +18,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  doCheck = true;
+-
+-  cmakeFlags = [
+-    # oneDNN compiles with -msse4.1 by default, but not all x86_64
+-    # CPUs support SSE 4.1.
+-    "-DDNNL_ARCH_OPT_FLAGS="
+-  ];
++  # Tests fail on some Hydra builders, because they do not support SSE4.2.
++  doCheck = false;
+ 
+   # The test driver doesn't add an RPath to the build libdir
+   preCheck = ''
+     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD/src
+     export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$PWD/src
+-  '' + lib.optionalString stdenv.isx86_64 ''
+-    # Use baseline SIMD in case CPU features get misdetected.
+-    export DNNL_MAX_CPU_ISA=SSE41
+   '';
+ 
+   # The cmake install gets tripped up and installs a nix tree into $out, in
