@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxml: 4.5.0 -> 4.5.2
-Date: Thu, 30 Jul 2020 16:39:18 +0000
-Message-ID: <92648.merged.1596127158@nixpkgs.nixlore.dev>
-In-Reply-To: <92648@nixpkgs.nixlore.dev>
-References: <92648@nixpkgs.nixlore.dev>
+Subject: Re: Can't run `getcap` in steam-run (symbol lookup error: getcap: undefined symbol: cap_get_nsowner)
+Date: Thu, 30 Jul 2020 16:59:32 +0000
+Message-ID: <92795.c666525442@nixpkgs.nixlore.dev>
+In-Reply-To: <92795@nixpkgs.nixlore.dev>
+References: <92795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92648
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92795#issuecomment-666525442
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 49322fa9c12a70d24184815df8b1dd5747d490ea.
+> Which are those "other things" your patch breaks?
+
+I was just referring to `~/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher: error while loading shared libraries: libcap.so.2: cannot open shared object file: No such file or directory`
