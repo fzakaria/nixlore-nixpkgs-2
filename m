@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-headers: 1.2.131.1 -> 1.2.148
-Date: Thu, 30 Jul 2020 16:26:02 +0000
-Message-ID: <94247.patch.4fe7446e17d3@nixpkgs.nixlore.dev>
-In-Reply-To: <94247@nixpkgs.nixlore.dev>
-References: <94247@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kitty:_0.18.1_=E2=86=92_0.18.2?=
+Date: Thu, 30 Jul 2020 16:26:47 +0000
+Message-ID: <94240.c666506513@nixpkgs.nixlore.dev>
+In-Reply-To: <94240@nixpkgs.nixlore.dev>
+References: <94240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94247/commits/4fe7446e17d3c88f99765e9c27cd4bfc98357358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94240#issuecomment-666506513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vulkan-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Result of `nixpkgs-review pr 94240` on darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
+> - kitty
+> 
+> ```
+> builder for '/nix/store/cc6c9qb5l1d4frav2cv80cjhv1ir3zrm-kitty-0.18.2.drv' failed with exit code 1; last 10 log lines:
+>       cache[rtype].remove(name)
+>   KeyError: '/mp-vkbse8fx'
+>   Traceback (most recent call last):
+>     File "/nix/store/rf859gichqk3rvxw7xnlavpc8zalsk62-python3-3.8.3/lib/python3.8/multiprocessing/resource_tracker.py", line 201, in main
+>       cache[rtype].remove(name)
+>   KeyError: '/mp-onh27hyr'
+>   Traceback (most recent call last):
+>     File "/nix/store/rf859gichqk3rvxw7xnlavpc8zalsk62-python3-3.8.3/lib/python3.8/multiprocessing/resource_tracker.py", line 201, in main
+>       cache[rtype].remove(name)
+>   KeyError: '/mp-bkf0meiz'
+> cannot build derivation '/nix/store/51cgkdi3qv0j1127mwvxwjmxrp2bq82b-env.drv': 1 dependencies couldn't be built
+> ```
 
-diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
-index 339269409040..86eb5de0ce44 100644
---- a/pkgs/development/libraries/vulkan-headers/default.nix
-+++ b/pkgs/development/libraries/vulkan-headers/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, cmake }:
- stdenv.mkDerivation rec {
-   pname = "vulkan-headers";
--  version = "1.2.131.1";
-+  version = "1.2.148";
- 
-   nativeBuildInputs = [ cmake ];
- 
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Headers";
-     rev = "sdk-${version}";
--    sha256 = "1yf42c2cnhx1y4wkxsdl6g653xl2vvamhpkldz6jb4ca5wk03gxf";
-+    sha256 = "07sg9j2rj5giypg1b71g005g6sfpj1av3n6i9hcq4srdfjkkk99q";
-   };
- 
-   meta = with stdenv.lib; {
+Can you do a `nix log /nix/store/cc6c9qb5l1d4frav2cv80cjhv1ir3zrm-kitty-0.18.2.drv` ?
