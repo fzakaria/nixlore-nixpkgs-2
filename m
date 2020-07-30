@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 0.100.0-153 -> 1.0.0
-Date: Thu, 30 Jul 2020 09:45:05 +0000
-Message-ID: <94209.merged.1596102305@nixpkgs.nixlore.dev>
-In-Reply-To: <94209@nixpkgs.nixlore.dev>
-References: <94209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 4.9.3 -> 5.0
+Date: Thu, 30 Jul 2020 09:47:09 +0000
+Message-ID: <94221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94209
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94221
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e623f14b645ce0e773efb700f10c28eb2b7d5fd.
+###### Motivation for this change
+
+https://lists.gnu.org/archive/html/info-gnu/2020-07/msg00010.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94221
+base-commit: 0e623f14b645ce0e773efb700f10c28eb2b7d5fd
