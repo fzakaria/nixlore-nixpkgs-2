@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edukai: init at 4.0/edusong: init at 1.0/eduli: init at 3.0
-Date: Thu, 30 Jul 2020 08:47:48 +0000
-Message-ID: <93232.c666235315@nixpkgs.nixlore.dev>
-In-Reply-To: <93232@nixpkgs.nixlore.dev>
-References: <93232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curseofwar,curseofwar-sdl: 1.2.0 -> 1.3.0
+Date: Thu, 30 Jul 2020 09:14:27 +0000
+Message-ID: <93405.rc462862517@nixpkgs.nixlore.dev>
+In-Reply-To: <93405.rc462729855@nixpkgs.nixlore.dev>
+References: <93405@nixpkgs.nixlore.dev> <93405.rc462729855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232#issuecomment-666235315
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93405#discussion_r462862517
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+> diff --git a/pkgs/games/curseofwar/default.nix b/pkgs/games/curseofwar/default.nix
+> @@ -1,28 +1,20 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "a-nikolaev";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "1bj3lv5vrnwzzkgj31pyf1lzkz10qphvzlfz7a3j4plqkczjq92y";
+> +    sha256 = "1wd71wdnj9izg5d95m81yx3684g4zdi7fsy0j5wwnbd9j34ilz1i";
+>    };
+
+Thank you!
