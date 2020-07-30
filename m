@@ -1,15 +1,16 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotwell: add glib-networking
-Date: Thu, 30 Jul 2020 10:55:34 +0000
-Message-ID: <94211.c666296404@nixpkgs.nixlore.dev>
-In-Reply-To: <94211@nixpkgs.nixlore.dev>
-References: <94211@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.pl fails when / is tmpfs
+Date: Thu, 30 Jul 2020 10:57:47 +0000
+Message-ID: <94210.c666297281@nixpkgs.nixlore.dev>
+In-Reply-To: <94210@nixpkgs.nixlore.dev>
+References: <94210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94211#issuecomment-666296404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210#issuecomment-666297281
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably backport too.
+More information on your partition/filesystem layout is going to help us a bunch. Could you provide this?
+(The main way that could help is allowing other to reproduce the problem)
