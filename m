@@ -1,20 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: install-grub.pl fails when / is tmpfs
-Date: Thu, 30 Jul 2020 03:19:10 +0000
-Message-ID: <94210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autotiling: init at 1.1
+Date: Thu, 30 Jul 2020 03:40:15 +0000
+Message-ID: <94203.rc462715677@nixpkgs.nixlore.dev>
+In-Reply-To: <94203.patch.f0e0df37a224@nixpkgs.nixlore.dev>
+References: <94203@nixpkgs.nixlore.dev> <94203.patch.f0e0df37a224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94203#discussion_r462715677
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm attempting to migrate my root onto a tmpfs. When rebuilding the system, the system errors when switching configurations and the grub boot menu doesn't get properly updated. The exact error is:
-```
-Failed to get blkid info (returned 512) for / on none at /nix/store/...-install-grub.pl line 189.
-```
+> diff --git a/pkgs/misc/autotiling/default.nix b/pkgs/misc/autotiling/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0hwvy9bxwv9fakqqiyrkmpckxgm0z85c240p84ibdhja9sm086v0";
+> +  };
+> +
+> +  propagatedBuildInputs = [ i3ipc importlib-metadata ];
+> +  doCheck = false;
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94210
+Why aren't the checks working?
