@@ -1,12 +1,12 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.vim-vsnip-integ: init at 2020-06-04
-Date: Thu, 30 Jul 2020 21:25:20 +0000
-Message-ID: <94262.patch.1b70327cf8d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.diagnostic-nvim: init at 2020-07-25
+Date: Thu, 30 Jul 2020 21:25:21 +0000
+Message-ID: <94262.patch.172b6dd2cf18@nixpkgs.nixlore.dev>
 In-Reply-To: <94262@nixpkgs.nixlore.dev>
 References: <94262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94262/commits/1b70327cf8d0848853baf76583cb202cdbd71125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94262/commits/172b6dd2cf18b98341ef62a20a38585bb4ad9e78
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5444b9b62545..926d754eb4ad 100644
+index 926d754eb4ad..3ea03d453941 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6924,6 +6924,18 @@ let
-     meta.homepage = "https://github.com/hrsh7th/vim-vsnip/";
+@@ -1338,6 +1338,18 @@ let
+     meta.homepage = "https://github.com/vmchale/dhall-vim/";
    };
  
-+  vim-vsnip-integ = buildVimPluginFrom2Nix {
-+    pname = "vim-vsnip-integ";
-+    version = "2020-06-04";
++  diagnostic-nvim = buildVimPluginFrom2Nix {
++    pname = "diagnostic-nvim";
++    version = "2020-07-25";
 +    src = fetchFromGitHub {
-+      owner = "hrsh7th";
-+      repo = "vim-vsnip-integ";
-+      rev = "5ac40adc26c9b3638395f04ccfc1c4c40f82a423";
-+      sha256 = "0q59s8rfrj2rswifhx11f201myi2nk5jc93qr25qh3wchy0pbpr3";
++      owner = "nvim-lua";
++      repo = "diagnostic-nvim";
++      rev = "03670688e70fc65eff70abb3cefe1a086ee95bf8";
++      sha256 = "02nci7n9lpz1axpwzpv34r6720iycfh43n1910ryhm4f7cxs2x61";
 +    };
-+    meta.homepage = "https://github.com/hrsh7th/vim-vsnip-integ/";
++    meta.homepage = "https://github.com/nvim-lua/diagnostic-nvim/";
 +  };
 +
-   vim-vue = buildVimPluginFrom2Nix {
-     pname = "vim-vue";
-     version = "2019-08-03";
+   direnv-vim = buildVimPluginFrom2Nix {
+     pname = "direnv-vim";
+     version = "2019-04-30";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index dff9af6fbcd7..1653bf0814b0 100644
+index 1653bf0814b0..fe323e6f8f65 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -145,6 +145,7 @@ HerringtonDarkholme/yats.vim
- honza/vim-snippets
- hotwatermorning/auto-git-diff
- hrsh7th/vim-vsnip
-+hrsh7th/vim-vsnip-integ
- hsanson/vim-android
- hsitz/VimOrganizer
- iamcco/coc-spell-checker
+@@ -388,6 +388,7 @@ ntpeters/vim-better-whitespace
+ numirias/semshi
+ nvie/vim-flake8
+ nvim-lua/completion-nvim
++nvim-lua/diagnostic-nvim
+ nvim-treesitter/completion-treesitter
+ nvim-treesitter/nvim-treesitter
+ octol/vim-cpp-enhanced-highlight
