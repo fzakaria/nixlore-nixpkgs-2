@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.enlightenment: 0.24.1 -> 0.24.2
-Date: Thu, 30 Jul 2020 01:58:37 +0000
-Message-ID: <94065.merged.1596074317@nixpkgs.nixlore.dev>
-In-Reply-To: <94065@nixpkgs.nixlore.dev>
-References: <94065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
+Date: Thu, 30 Jul 2020 02:11:47 +0000
+Message-ID: <94123.c666039838@nixpkgs.nixlore.dev>
+In-Reply-To: <94123@nixpkgs.nixlore.dev>
+References: <94123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94065
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#issuecomment-666039838
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6da2710024013e6e7c2fafb7e50be3660c0d1e8.
+Oh, I assumed the original package name prevails "go.rice" - since the nix one is to avoid the ".". I'll change that tomorrow.
