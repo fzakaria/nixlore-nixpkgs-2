@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: graylog-3.3.2: 1 advisory [8.1]
-Date: Fri, 31 Jul 2020 12:03:30 +0000
-Message-ID: <94001.closed.1596197010@nixpkgs.nixlore.dev>
-In-Reply-To: <94001@nixpkgs.nixlore.dev>
-References: <94001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinear: 2.30 -> 2.40
+Date: Fri, 31 Jul 2020 15:17:21 +0000
+Message-ID: <93759.c667174860@nixpkgs.nixlore.dev>
+In-Reply-To: <93759@nixpkgs.nixlore.dev>
+References: <93759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94001
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93759#issuecomment-667174860
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/237
