@@ -1,46 +1,15 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/88] harfbuzz: enable support for gobject-introspection
-Date: Fri, 31 Jul 2020 07:06:07 +0000
-Message-ID: <94296.patch.847fc1c80d0c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_32/88]_Merge_pull_request_#93799_from_cdepillabout/cdepi?= =?utf-8?q?llabout/harfbuzz-ena=E2=80=A6?=
+Date: Fri, 31 Jul 2020 07:06:08 +0000
+Message-ID: <94296.patch.4f5bce5a649e@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/847fc1c80d0cf07f8cfd5c267e8bdf404ac64e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/4f5bce5a649eb3323857f81cee479523c1050617
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 823c123d52ad..d27021280a33 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchurl, pkgconfig, glib, freetype, cairo, libintl
-+, gobject-introspection
- , icu, graphite2, harfbuzz # The icu variant uses and propagates the non-icu one.
- , ApplicationServices, CoreText
- , withCoreText ? false
-@@ -36,10 +37,16 @@ stdenv.mkDerivation {
-     # not auto-detected by default
-     "--with-graphite2=${if withGraphite2 then "yes" else "no"}"
-     "--with-icu=${if withIcu then "yes" else "no"}"
-+    "--with-gobject=yes"
-+    "--enable-introspection=yes"
-   ]
-     ++ stdenv.lib.optional withCoreText "--with-coretext=yes";
- 
--  nativeBuildInputs = [ pkgconfig libintl ];
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    libintl
-+    pkgconfig
-+  ];
- 
-   buildInputs = [ glib freetype cairo ] # recommended by upstream
-     ++ stdenv.lib.optionals withCoreText [ ApplicationServices CoreText ];
+[nixlore: commit 4f5bce5a649eb3323857f81cee479523c1050617 is a merge and has no patch of its own.]
