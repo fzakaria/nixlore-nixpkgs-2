@@ -1,33 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Elyhaka" <57923898+Elyhaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop-gtk: 2020-04-22 -> 2020-06-30
-Date: Fri, 31 Jul 2020 09:01:11 +0000
-Message-ID: <94311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop-gtk: 2020-04-22 -> 2020-06-30
+Date: Fri, 31 Jul 2020 09:01:12 +0000
+Message-ID: <94311.patch.1ebdab2240fb@nixpkgs.nixlore.dev>
+In-Reply-To: <94311@nixpkgs.nixlore.dev>
+References: <94311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94311/commits/1ebdab2240fb8ca37e5c218535a500cdefd112d9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating pop-gtk theme to latest revision
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94311
-base-commit: b0edcfd09bbf9e8571704cf5df8d68956c79af44
+ pkgs/data/themes/pop-gtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+index 244240dde9f7..feb2ddebb393 100644
+--- a/pkgs/data/themes/pop-gtk/default.nix
++++ b/pkgs/data/themes/pop-gtk/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pop-gtk-theme";
+-  version = "2020-04-22";
++  version = "2020-06-30";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "gtk-theme";
+-    rev = "b3f98dfd61cfff81f69cdc7f57bce7a9efaa36f4";
+-    sha256 = "0vhcc694x33sgcpbqkrc5bycbd7017k4iii0mjjxgd22jd5lzgkb";
++    rev = "8c31be9f9257375bf7a049069cb4ecbac7d281a1";
++    sha256 = "16dxxazpllcxlbiblynqq4b65wfn9k1jab8dl69l819v73z303ky";
+   };
+ 
+   nativeBuildInputs = [
