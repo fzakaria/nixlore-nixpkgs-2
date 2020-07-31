@@ -1,38 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "solna86" <solna86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbmate: 1.9.0 -> 1.9.1
-Date: Fri, 31 Jul 2020 20:01:04 +0000
-Message-ID: <94374.patch.0844c9b0eb56@nixpkgs.nixlore.dev>
-In-Reply-To: <94374@nixpkgs.nixlore.dev>
-References: <94374@nixpkgs.nixlore.dev>
+Subject: xinit: startx upstream script creates a buggy X environment and requires patching
+Date: Fri, 31 Jul 2020 20:07:23 +0000
+Message-ID: <94375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94374/commits/0844c9b0eb56ac0bc87b144a247ea434abd14f98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375
+X-GitHub-Login: solna86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/dbmate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+`services.xserver.displayManager.startx.enable = true` creates a buggy X environment. The bottom cause seems to be that `nixpkgs.xorg.xinit` requires patching as upstream is not providing a well-maintained `startx` script. This affects all nix channels.
 
-diff --git a/pkgs/development/tools/database/dbmate/default.nix b/pkgs/development/tools/database/dbmate/default.nix
-index 00babb3c824b..ee7ec9d827af 100644
---- a/pkgs/development/tools/database/dbmate/default.nix
-+++ b/pkgs/development/tools/database/dbmate/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dbmate";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "amacneil";
-     repo = "dbmate";
-     rev = "v${version}";
--    sha256 = "0v00k658b4ca9bpn2yiiy3gq5gr6hms8mlk31wf8svwsjyzjibzr";
-+    sha256 = "0s7ymw1r1k1s8kwyg6nxpgak6kh9z3649a0axdfpjnm62v283shd";
-   };
- 
-   vendorSha256 = "00vp925vf9clk5bkw5fvj34id4v548rlssizh52z9psvdizj8q5p";
+There 2 majors issues:
+
+1. A user `dbus` is never spawned and the  environment variable `DBUS_SESSION_BUS_ADDRESS` is not set. Some programs relying on `dbus` fail. For example, when `gpg` asks for a password, `pinentry` has to fall back to a non X version.
+1. A file with a magic cookie for `xauth` is never written.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable X: `services.xserver.enable = true`
+1. Enable a window manager e.g.: `services.xserver.windowManager.stumpwm.enable = true`
+1. Enable startx: `services.xserver.displayManager.startx.enable = true`
+1. Write a minimal `~/.xinitrc` to execute your window manager
+1. Reboot and run `startx`
+
+**Expected behavior**
+`startx` should behave similarly to the default `lightdm` display manager. In particular, programs relying on `dbus` should work fine.
+
+**Additional context**
+`startx` is not properly maintained by upstream. All [3 patches](https://github.com/archlinux/svntogit-packages/tree/packages/xorg-xinit/trunk) applied to Arch Linux `xorg-xinit` package seem necessary. Note Arch is one of the few distributions where `startx` is actively used and maintained.
+
+Some of the patches applied by Arch remove code upstream developers do not know why [was added originally](https://gitlab.freedesktop.org/xorg/app/xinit/-/issues/9).
+
+Furthermore, Nix has to make sure the script `share/factory/etc/X11/xinit/xinitrc.d/50-systemd-user.sh` in package `systemd` is sourced. This script is usually placed in `/etc/X11/xinit/xinitrc.d` by common distros and calls `dbus-update-activation-environment`.
+
+**Notify maintainers**
+@xeji @mlvzk @xaverdh 
+
+**Metadata**
+- system: `"x86_64-linux"`
+- host os: `Linux 5.4.54, NixOS, 20.03.2676.38516a273cd (Markhor)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.6`
+- channels(user): `""`
+- channels(root): `"nixos-20.03.2676.38516a273cd, nixpkgs-18.09-darwin-18.09pre153253.7e88992a8c7"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: xorg.xinit
+# a list of nixos modules affected by the problem
+module: services.xserver.displayManager.startx
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94375
