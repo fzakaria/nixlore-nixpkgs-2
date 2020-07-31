@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python: agate-dbf: 0.2.1 -> 0.2.2
-Date: Fri, 31 Jul 2020 08:58:26 +0000
-Message-ID: <94310.patch.57a5311dd019@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python: agate-sql: 0.5.4 -> 0.5.5
+Date: Fri, 31 Jul 2020 08:58:27 +0000
+Message-ID: <94310.patch.78ef3edbac30@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/57a5311dd0191906bb5cdfbb1c04dfe9f14d26b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/78ef3edbac3062734667080b76953f8451ceba83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/agate-dbf/default.nix | 4 ++--
+ pkgs/development/python-modules/agate-sql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/agate-dbf/default.nix b/pkgs/development/python-modules/agate-dbf/default.nix
-index bfb5300a82b1..09556ea891b3 100644
---- a/pkgs/development/python-modules/agate-dbf/default.nix
-+++ b/pkgs/development/python-modules/agate-dbf/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
+index a458f78f2624..cd7a9cd526bb 100644
+--- a/pkgs/development/python-modules/agate-sql/default.nix
++++ b/pkgs/development/python-modules/agate-sql/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-     pname = "agate-dbf";
--    version = "0.2.1";
-+    version = "0.2.2";
- 
-     propagatedBuildInputs = [ agate dbf dbfread ];
+     pname = "agate-sql";
+-    version = "0.5.4";
++    version = "0.5.5";
  
      src = fetchPypi {
        inherit pname version;
--      sha256 = "0brprva3vjypb5r9lk6zy10jazp681rxsqxzhz2lr869ir4krj80";
-+      sha256 = "589682b78c5c03f2dc8511e6e3edb659fb7336cd118e248896bb0b44c2f1917b";
+-      sha256 = "9277490ba8b8e7c747a9ae3671f52fe486784b48d4a14e78ca197fb0e36f281b";
++      sha256 = "50a39754babef6cd0d1b1e75763324a49593394fe46ab1ea9546791b5e6b69a7";
      };
  
-     meta = with stdenv.lib; {
+     propagatedBuildInputs = [ agate sqlalchemy ];
