@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python: croniter: 0.3.32 -> 0.3.34
-Date: Fri, 31 Jul 2020 08:58:56 +0000
-Message-ID: <94310.patch.3d054bc86f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python: cvxpy: 1.1.1 -> 1.1.3
+Date: Fri, 31 Jul 2020 08:58:57 +0000
+Message-ID: <94310.patch.17d4c28a34a9@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/3d054bc86f4e5a2f6894fcc3ca34112ed670d5fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/17d4c28a34a9574b0e0502002a6aad3807be1bca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/croniter/default.nix | 4 ++--
+ pkgs/development/python-modules/cvxpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
-index 42964fc797c2..05e855b12dc1 100644
---- a/pkgs/development/python-modules/croniter/default.nix
-+++ b/pkgs/development/python-modules/croniter/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 2d8fc384cc97..e0224c744ab3 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "croniter";
--  version = "0.3.32";
-+  version = "0.3.34";
+   pname = "cvxpy";
+-  version = "1.1.1";
++  version = "1.1.3";
+ 
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0d5bf45f12861c1b718c51bd6e2ab056da94e651bf22900658421cdde0ff7088";
-+    sha256 = "7186b9b464f45cf3d3c83a18bc2344cc101d7b9fd35a05f2878437b14967e964";
+-    sha256 = "b8e90af9c0046394a73144ef1b93f1f69df1ba00779bb3d607add006179ba9d9";
++    sha256 = "6ce061bd431b05b8c47faa5044cdd5ad5654da4a4bd5c4360bd3c786ee4c64eb";
    };
  
    propagatedBuildInputs = [
