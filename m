@@ -1,27 +1,29 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokalise2: init at 2.6.0
-Date: Fri, 31 Jul 2020 16:00:28 +0000
-Message-ID: <93546.rc463696050@nixpkgs.nixlore.dev>
-In-Reply-To: <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
-References: <93546@nixpkgs.nixlore.dev> <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Fri, 31 Jul 2020 16:06:39 +0000
+Message-ID: <93365.rc463698977@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93546#discussion_r463696050
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r463698977
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
+> +  src = fetchFromGitHub {
+> +    owner = "SpaceVim";
+> +    repo = "SpaceVim";
+> +    rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
+> +    sha256 = "141fl5g6i2h72dk5121v3mc0bwb812hd8qa5qw83jyz9q20jcsgn";
+> +  };
 > +
-> +  postInstall = ''
-> +    mv $out/bin/lokalise-cli-2-go $out/bin/lokalise2
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://lokalise.com";
-> +    description = "Translation platform for developers. Upload language files, translate, integrate via API.";
+> +  nativeBuildInputs = [ makeWrapper vim-customized];
 
-The folks at Lokalise have yet to provide a license lokalise/lokalise-cli-2-go#38 :shrug:
+```suggestion
+  nativeBuildInputs = [ makeWrapper vim-customized ];
+```
