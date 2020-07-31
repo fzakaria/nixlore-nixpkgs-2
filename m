@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/88] libv4l: 1.18.1 -> 1.20.0
-Date: Fri, 31 Jul 2020 07:05:42 +0000
-Message-ID: <94296.patch.1b941508f12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/88] perlPackages.CatalystXScriptServerStarman: fix for perl 5.32
+Date: Fri, 31 Jul 2020 07:05:43 +0000
+Message-ID: <94296.patch.bfea06df956f@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/1b941508f12c9d602aaecde8fdd064b9c60bd274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/bfea06df956f8d0ba6954db4c850f69bf1db7f40
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Added Pod::Parser as a dependency, since perl 5.32 no longer includes
+this module in core.
 ---
- pkgs/os-specific/linux/v4l-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
-index c23c37aa56d0..6a46db0dbac6 100644
---- a/pkgs/os-specific/linux/v4l-utils/default.nix
-+++ b/pkgs/os-specific/linux/v4l-utils/default.nix
-@@ -12,11 +12,11 @@ let
- # we need to use stdenv.mkDerivation in order not to pollute the libv4l’s closure with Qt
- in stdenv.mkDerivation rec {
-   pname = "v4l-utils";
--  version = "1.18.1";
-+  version = "1.20.0";
- 
-   src = fetchurl {
-     url = "https://linuxtv.org/downloads/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "0hpkqm2bpg1ma2shjzcf6xsrpyjd8h5cakgh8a3iyh126wjl5z15";
-+    sha256 = "1xr66y6w422hil6s7n8d61a2vhwh4im8l267amf41jvw7xqihqcm";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withUtils "lib" ++ [ "dev" ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index aa50da11edfe..ccaa97c32431 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2150,7 +2150,7 @@ let
+       ../development/perl-modules/CatalystXScriptServerStarman-fork-arg.patch
+     ];
+     buildInputs = [ TestWWWMechanizeCatalyst ];
+-    propagatedBuildInputs = [ CatalystRuntime Starman ];
++    propagatedBuildInputs = [ CatalystRuntime Starman PodParser ];
+     meta = {
+       description = "Replace the development server with Starman";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
