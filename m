@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinear: 2.30 -> 2.40
-Date: Fri, 31 Jul 2020 15:17:21 +0000
-Message-ID: <93759.c667174860@nixpkgs.nixlore.dev>
-In-Reply-To: <93759@nixpkgs.nixlore.dev>
-References: <93759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: 2.7.1 -> 2.7.2
+Date: Fri, 31 Jul 2020 15:17:23 +0000
+Message-ID: <93630.c667174871@nixpkgs.nixlore.dev>
+In-Reply-To: <93630@nixpkgs.nixlore.dev>
+References: <93630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93759#issuecomment-667174860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93630#issuecomment-667174871
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
