@@ -1,62 +1,74 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/gitea: add ssh options
-Date: Fri, 31 Jul 2020 05:47:09 +0000
-Message-ID: <94291.patch.6c258a7c212f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/gitea: add lfs options
+Date: Fri, 31 Jul 2020 05:47:10 +0000
+Message-ID: <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
 In-Reply-To: <94291@nixpkgs.nixlore.dev>
 References: <94291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291/commits/6c258a7c212fed4b4cdf13f5a2957f98989675ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291/commits/31ce2636a4219123c05e63e5a20221453ee5ca42
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitea.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ nixos/modules/services/misc/gitea.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 6c6541b93691..7fb6be5ea84b 100644
+index 7fb6be5ea84b..af80e99746be 100644
 --- a/nixos/modules/services/misc/gitea.nix
 +++ b/nixos/modules/services/misc/gitea.nix
-@@ -170,6 +170,25 @@ in
+@@ -189,6 +189,20 @@ in
          };
        };
  
-+      ssh = {
++      lfs = {
 +        enable = mkOption {
 +          type = types.bool;
-+          default = true;
-+          description = "Enable external SSH feature.";
++          default = false;
++          description = "Enables git-lfs support.";
 +        };
 +
-+        clonePort = mkOption {
-+          type = types.int;
-+          default = 22;
-+          example = 2222;
-+          description = ''
-+            SSH port displayed in clone URL.
-+            The option is required to configure a service when the external visible port
-+            differs from the local listening port i.e. if port forwarding is used.
-+          '';
++        contentDir = mkOption {
++          type = types.str;
++          default = "${cfg.stateDir}/data/lfs";
++          description = "Where to store LFS files.";
 +        };
 +      };
 +
        appName = mkOption {
          type = types.str;
          default = "gitea: Gitea Service";
-@@ -327,6 +346,13 @@ in
-           HTTP_ADDR = cfg.httpAddress;
-           HTTP_PORT = cfg.httpPort;
+@@ -353,6 +367,11 @@ in
+         (mkIf (!cfg.ssh.enable) {
+           DISABLE_SSH = true;
          })
-+        (mkIf cfg.ssh.enable {
-+          DISABLE_SSH = false;
-+          SSH_PORT = cfg.ssh.clonePort;
++        (mkIf cfg.lfs.enable {
++          LFS_START_SERVER = true;
++          LFS_CONTENT_PATH = cfg.lfs.contentDir;
 +        })
-+        (mkIf (!cfg.ssh.enable) {
-+          DISABLE_SSH = true;
-+        })
++
        ];
  
        session = {
+@@ -406,6 +425,9 @@ in
+       "d '${cfg.dump.backupDir}' 0750 ${cfg.user} gitea - -"
+       "z '${cfg.dump.backupDir}' 0750 ${cfg.user} gitea - -"
+       "Z '${cfg.dump.backupDir}' - ${cfg.user} gitea - -"
++      "d '${cfg.lfs.contentDir}' 0750 ${cfg.user} gitea - -"
++      "z '${cfg.lfs.contentDir}' 0750 ${cfg.user} gitea - -"
++      "Z '${cfg.lfs.contentDir}' - ${cfg.user} gitea - -"
+       "d '${cfg.repositoryRoot}' 0750 ${cfg.user} gitea - -"
+       "z '${cfg.repositoryRoot}' 0750 ${cfg.user} gitea - -"
+       "Z '${cfg.repositoryRoot}' - ${cfg.user} gitea - -"
+@@ -494,7 +516,7 @@ in
+         RuntimeDirectory = "gitea";
+         RuntimeDirectoryMode = "0755";
+         # Access write directories
+-        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir ];
++        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
+         UMask = "0027";
+         # Capabilities
+         CapabilityBoundingSet = "";
