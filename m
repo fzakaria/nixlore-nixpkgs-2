@@ -1,28 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
-Date: Fri, 31 Jul 2020 05:42:38 +0000
-Message-ID: <94085.rc463415581@nixpkgs.nixlore.dev>
-In-Reply-To: <94085.patch.ce37a2e34913@nixpkgs.nixlore.dev>
-References: <94085@nixpkgs.nixlore.dev> <94085.patch.ce37a2e34913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfssl: 1.3.2 -> 1.4.1
+Date: Fri, 31 Jul 2020 05:44:39 +0000
+Message-ID: <94123.rc463416046@nixpkgs.nixlore.dev>
+In-Reply-To: <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
+References: <94123@nixpkgs.nixlore.dev> <94123.patch.ab1f69b099d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085#discussion_r463415581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94123#discussion_r463416046
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
-> @@ -4,21 +4,23 @@ let
+> diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
+> @@ -1,34 +1,47 @@
 > [...]
->      repo   = "clipmenu";
->      rev    = version;
-> -    sha256 = "0053j4i14lz5m2bzc5sch5id5ilr1bl196mp8fp0q8x74w3vavs9";
-> +    sha256 = "0ddj5xcwrdb2qvrndvhv8j6swcqc8dvv5i00pqk35rfk5mrl4hwv";
->    };
+> +    "cmd/cfssl-scan"
+> +    "cmd/multirootca"
+> +    "cmd/mkbundle"
+>    ];
 >  
-> +  postPatch = ''
-> +    substituteInPlace ./Makefile --replace /usr "$out"
+> +  vendorSha256 = null;
+> +
+> +  nativeBuildInputs = [ go-rice ]
 
-You can use fetchpatch with `https://github.com/cdown/clipmenu/commit/443b58583ef216e2405e4a38d401f7c36386d21e.patch` now.
-I added it in this PR: https://github.com/cdown/clipmenu/pull/135
+```suggestion
+  nativeBuildInputs = [ go-rice ];
+```
