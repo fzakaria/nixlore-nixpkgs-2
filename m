@@ -1,92 +1,51 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/50] gnupgMinimal: move to all-packages.nix, use from inside systemd
-Date: Fri, 31 Jul 2020 16:26:48 +0000
-Message-ID: <94354.patch.c81c10624c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/50] systemd: use tags as rev, update comment explaining updating workflow.
+Date: Fri, 31 Jul 2020 16:26:49 +0000
+Message-ID: <94354.patch.38044aac5915@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/c81c10624c65927cd8008b71f878ce0b13829dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/38044aac5915e9fb0931ae76b27e73695e52a3de
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes things more consistent with how we pass in utillinuxMinimal.
-
-There's already a minimal argument in the gnupg derivation, but this
-gnupg is even more minimal. Instead of defining a gnupgSuperMinimal, we
-define it inline inside systemd.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 19 ++-----------------
- pkgs/top-level/all-packages.nix            | 19 ++++++++++++++++++-
- 2 files changed, 20 insertions(+), 18 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 161b74aea763..2609dc14bbc3 100644
+index 2609dc14bbc3..54060b156f26 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -17,22 +17,7 @@
+@@ -17,19 +17,24 @@
  , withKexectools ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) kexectools.meta.platforms, kexectools
  }:
  
--let gnupg-minimal = gnupg.override {
--  enableMinimal = true;
--  guiSupport = false;
--  pcsclite = null;
--  sqlite = null;
--  pinentry = null;
--  adns = null;
--  gnutls = null;
--  libusb1 = null;
--  openldap = null;
--  readline = null;
--  zlib = null;
--  bzip2 = null;
--};
--
--in stdenv.mkDerivation {
-+stdenv.mkDerivation {
+-stdenv.mkDerivation {
++let
    version = "246";
++in stdenv.mkDerivation {
++  inherit version;
    pname = "systemd";
  
-@@ -214,7 +199,7 @@ in stdenv.mkDerivation {
- 
-     # absolute paths to gpg & tar
-     substituteInPlace src/import/pull-common.c \
--      --replace '"gpg"' '"${gnupg-minimal}/bin/gpg"'
-+      --replace '"gpg"' '"${gnupg}/bin/gpg"'
-     for file in src/import/{{export,import,pull}-tar,import-common}.c; do
-       substituteInPlace $file \
-         --replace '"tar"' '"${gnutar}/bin/tar"'
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9db0489c7f0..a9020acc83c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18066,8 +18066,25 @@ in
-   sysstat = callPackage ../os-specific/linux/sysstat { };
- 
-   systemd = callPackage ../os-specific/linux/systemd {
--    utillinux = utillinuxMinimal; # break the cyclic dependency
-+    # break some cyclic dependencies
-+    utillinux = utillinuxMinimal;
-+    # provide a super minimal gnupg used for systemd-machined
-+    gnupg = callPackage ../tools/security/gnupg/22.nix {
-+      enableMinimal = true;
-+      guiSupport = false;
-+      pcsclite = null;
-+      sqlite = null;
-+      pinentry = null;
-+      adns = null;
-+      gnutls = null;
-+      libusb1 = null;
-+      openldap = null;
-+      readline = null;
-+      zlib = null;
-+      bzip2 = null;
-+    };
+-  # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+-  # Also fresh patches should be cherry-picked from that tree to our current one.
++  # We use systemd/systemd-stable for src, and ship NixOS-specific patches inside nixpkgs directly
++  # This has proven to be less error-prone than the previous systemd fork.
+   src = fetchFromGitHub {
+     owner = "systemd";
+     repo = "systemd-stable";
+-    rev = "ae366f3acbc1a45504e9875099b17a7e1a221d03";
++    rev = "v${version}";
+     sha256 = "0zrkyxrh5rm45f2l1rnjyv229bcyzawfw7c63jqxwix75px60dyw";
    };
-+
-   udev = systemd; # TODO: move to aliases.nix
  
-   systemd-wait = callPackage ../os-specific/linux/systemd-wait { };
++  # If these need to be regenerated, `git am path/to/00*.patch` them into a
++  # systemd worktree, rebase to the more recent systemd version, and export the
++  # patches again via `git format-patch v${version}`.
+   patches = [
+     ./0001-Start-device-units-for-uninitialised-encrypted-devic.patch
+     ./0002-Don-t-try-to-unmount-nix-or-nix-store.patch
