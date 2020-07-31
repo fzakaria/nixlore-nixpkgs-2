@@ -1,27 +1,17 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
-Date: Fri, 31 Jul 2020 22:38:04 +0000
-Message-ID: <94097.rc463874603@nixpkgs.nixlore.dev>
-In-Reply-To: <94097.rc462099629@nixpkgs.nixlore.dev>
-References: <94097@nixpkgs.nixlore.dev> <94097.rc462099629@nixpkgs.nixlore.dev>
+Subject: Re: texlive.combined: toward less derivation references
+Date: Fri, 31 Jul 2020 22:38:25 +0000
+Message-ID: <94384.c667414466@nixpkgs.nixlore.dev>
+In-Reply-To: <94384@nixpkgs.nixlore.dev>
+References: <94384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#discussion_r463874603
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94384#issuecomment-667414466
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix b/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  prePatch = ''
-> +    substituteInPlace config.mk --replace \
-> +      '/usr/include/libevdev-1.0' \
-> +      "$(pkg-config --cflags libevdev | cut -c 3-)"
-> +  '';
-> +
-> +  installPhase = ''
+As far as I understand, disabling substitutes will completely disable Hydra caching. This is not expected to improve the download speeds.
 
-Thanks! I've made this change.
+If the number of references is too big, we could make full copies of the files instead of symlinks. But I'm not sure if Hydra is able to serve the big NAR's (#88045).
