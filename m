@@ -1,22 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.11.5 -> 1.11.6
-Date: Fri, 31 Jul 2020 07:37:23 +0000
-Message-ID: <94060.r458974220@nixpkgs.nixlore.dev>
-In-Reply-To: <94060@nixpkgs.nixlore.dev>
-References: <94060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockertools: fix buildLayeredImage nix-store permissions
+Date: Fri, 31 Jul 2020 07:38:52 +0000
+Message-ID: <94243.rc463453949@nixpkgs.nixlore.dev>
+In-Reply-To: <94243.patch.f5db415e2f75@nixpkgs.nixlore.dev>
+References: <94243@nixpkgs.nixlore.dev> <94243.patch.f5db415e2f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94060#pullrequestreview-458974220
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94243#discussion_r463453949
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+> @@ -79,6 +79,16 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>              "docker rmi ${examples.nix.imageName}",
+>          )
+>  
+> +    with subtest(
+> +        "Ensure (layered) nix store has correct permissions "
+> +        "and that starting un-privileged containers works"
 
-LGTM
+```suggestion
+        "and that the container starts when its process does not have uid 0"
+```
 
-Result of nixpkgs-review pr 94060 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- conky
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+"Priviliged" refers to containers that run with capabilities that could harm the host.
