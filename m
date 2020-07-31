@@ -1,105 +1,51 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cot: init at 2.2.1
-Date: Fri, 31 Jul 2020 21:34:23 +0000
-Message-ID: <94179.rc463856931@nixpkgs.nixlore.dev>
-In-Reply-To: <94179.rc462816204@nixpkgs.nixlore.dev>
-References: <94179@nixpkgs.nixlore.dev> <94179.rc462816204@nixpkgs.nixlore.dev>
+Subject: xscreensaver-demo missing from xscreensaver package
+Date: Fri, 31 Jul 2020 21:44:14 +0000
+Message-ID: <94382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94179#discussion_r463856931
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94382
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  checkInputs = [ mock pytest ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # ignore files containing failing tests
-> +    pytest \
-> +      --ignore=COT/commands/tests/test_add_disk.py \
+**Describe the bug**
+xscreensaver-demo is both a way to preview individual screensavers and the frontend for configuring xscreensaver. It should be installed alongside all the other xscreensaver binaries; however, it isn't, although its man page is.
 
-@jonringer Yeah, I noticed that at some point, and then found the hooks needed for the other libraries, but I wasn't able to determine what I needed to input to get `disabledTests` working properly.
-
-Just using `pytestCheckHook` and `pytestFlagsArray` looks a bit nicer, anyhow.
-I'm sure it would be even better if I got the `disabledTests` arguments right...
-
-`pytestCheckHook` and `pytestFlagsArray`
-``` diff
-diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-index f6baef515f4..4a5da3204a4 100644
---- a/pkgs/development/python-modules/cot/default.nix
-+++ b/pkgs/development/python-modules/cot/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildPythonPackage, fetchPypi, pythonOlder, isPy3k
- , argcomplete, colorlog, pyvmomi, requests, verboselogs
- , psutil, pyopenssl, setuptools
--, mock, pytest
-+, mock, pytest-mock, pytestCheckHook
- }:
-
- buildPythonPackage rec {
-@@ -18,35 +18,28 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ colorlog pyvmomi requests verboselogs pyopenssl setuptools ]
-   ++ stdenv.lib.optional (pythonOlder "3.3") psutil;
-
--  checkInputs = [ mock pytest ];
--
--  checkPhase = ''
--    runHook preCheck
--
--    # ignore files containing failing tests
--    pytest \
--      --ignore=COT/commands/tests/test_add_disk.py \
--      --ignore=COT/commands/tests/test_add_file.py \
--      --ignore=COT/commands/tests/test_edit_hardware.py \
--      --ignore=COT/commands/tests/test_edit_product.py \
--      --ignore=COT/commands/tests/test_edit_properties.py \
--      --ignore=COT/commands/tests/test_inject_config.py \
--      --ignore=COT/commands/tests/test_install_helpers.py \
--      --ignore=COT/commands/tests/test_remove_file.py \
--      --ignore=COT/disks/tests/test_disk_representation.py \
--      --ignore=COT/disks/tests/test_iso.py \
--      --ignore=COT/disks/tests/test_qcow2.py \
--      --ignore=COT/disks/tests/test_raw.py \
--      --ignore=COT/disks/tests/test_vmdk.py \
--      --ignore=COT/helpers/tests/test_helper.py \
--      --ignore=COT/helpers/tests/test_qemu_img.py \
--      --ignore=COT/tests/test_utilities.py \
--      --ignore=COT/ui/tests/test_cli.py \
--      --ignore=COT/vm_description/ovf/tests/test_item.py \
--      --ignore=COT/vm_description/ovf/tests/test_ovf.py
--    runHook postCheck
--  '';
--
-+  checkInputs = [ mock pytest-mock pytestCheckHook ];
-+  pytestFlagsArray = [
-+     "--ignore=COT/commands/tests/test_add_disk.py"
-+     "--ignore=COT/commands/tests/test_add_file.py"
-+     "--ignore=COT/commands/tests/test_edit_hardware.py"
-+     "--ignore=COT/commands/tests/test_edit_product.py"
-+     "--ignore=COT/commands/tests/test_edit_properties.py"
-+     "--ignore=COT/commands/tests/test_inject_config.py"
-+     "--ignore=COT/commands/tests/test_install_helpers.py"
-+     "--ignore=COT/commands/tests/test_remove_file.py"
-+     "--ignore=COT/disks/tests/test_disk_representation.py"
-+     "--ignore=COT/disks/tests/test_iso.py"
-+     "--ignore=COT/disks/tests/test_qcow2.py"
-+     "--ignore=COT/disks/tests/test_raw.py"
-+     "--ignore=COT/disks/tests/test_vmdk.py"
-+     "--ignore=COT/helpers/tests/test_helper.py"
-+     "--ignore=COT/helpers/tests/test_qemu_img.py"
-+     "--ignore=COT/tests/test_utilities.py"
-+     "--ignore=COT/ui/tests/test_cli.py"
-+     "--ignore=COT/vm_description/ovf/tests/test_item.py"
-+     "--ignore=COT/vm_description/ovf/tests/test_ovf.py"
-+    ];
-
-   # argparse is part of the standardlib
-   prePatch = ''
+**To Reproduce**
+Steps to reproduce the behavior:
 ```
+$ nix-shell -p xscreensaver
+$ xscreensaver-demo
+xscreensaver-demo: command not found
+$ xscreensaver-command -demo
+xscreensaver-command: could not exec xscreensaver-demo: No such file or directory
+$ find /nix/store/*-xscreensaver-5.44/ -name '*xscreensaver-demo*'
+/nix/store/9xsb5679ychfx32z4qprp9q0338rkhib-xscreensaver-5.44/share/xscreensaver/glade/xscreensaver-demo.glade2
+/nix/store/9xsb5679ychfx32z4qprp9q0338rkhib-xscreensaver-5.44/share/man/man1/xscreensaver-demo.1.gz
+```
+
+**Expected behavior**
+`xscreensaver-demo` is available in `$PATH`.
+
+**Notify maintainers**
+@7c6f434c (raskin) 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.53, NixOS, 20.09pre236091.28fce082c8c (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre236091.28fce082c8c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: xscreensaver
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94382
