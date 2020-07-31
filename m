@@ -1,17 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slack: 4.4.3 -> 4.7.0 (linux), 4.6.0 -> 4.8.0 (darwin)
-Date: Fri, 31 Jul 2020 21:09:05 +0000
-Message-ID: <94337.r459479111@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 21:09:43 +0000
+Message-ID: <94337.merged.1596229783@nixpkgs.nixlore.dev>
 In-Reply-To: <94337@nixpkgs.nixlore.dev>
 References: <94337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94337#pullrequestreview-459479111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94337
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+Merged into master as ba21e8b0ef9eba17b4df3084f09bd768fdb2756a.
