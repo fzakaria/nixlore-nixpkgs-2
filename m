@@ -1,26 +1,17 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tor-browser: 9.5 -> 9.5.3
-Date: Fri, 31 Jul 2020 16:36:31 +0000
-Message-ID: <94019.c667217805@nixpkgs.nixlore.dev>
-In-Reply-To: <94019@nixpkgs.nixlore.dev>
-References: <94019@nixpkgs.nixlore.dev>
+Subject: Re: Bazel is currently broken on Darwin
+Date: Fri, 31 Jul 2020 17:02:58 +0000
+Message-ID: <93787.c667230936@nixpkgs.nixlore.dev>
+In-Reply-To: <93787@nixpkgs.nixlore.dev>
+References: <93787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94019#issuecomment-667217805
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93787#issuecomment-667230936
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-> 
-> do you mind squashing the the bump into the previous bump?
-> 
-> ```
-> git rebase -i HEAD^
-> # switch lines if commits out of order
-> # change second commit from `pick` to `squash`
-> # save and exit
-> ```
+@aherrmann proposed to check whether it’s a similar issue than what was solved in https://github.com/tweag/rules_haskell/blob/a537cd3a754e8a8a58f3bcf523de8be0b79b803d/nixpkgs/cc-toolchain.nix#L28
 
-This should do the trick.
+(He’s not available the next few days though.)
