@@ -1,40 +1,255 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/88] mesa: 2.1.3 -> 2.1.4 (#93708)
-Date: Fri, 31 Jul 2020 07:06:03 +0000
-Message-ID: <94296.patch.fadfde220f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/88] wrapGAppsHook: add tests
+Date: Fri, 31 Jul 2020 07:06:04 +0000
+Message-ID: <94296.patch.49b89afcc22b@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/fadfde220f1cfca2a446a7f9040c36ef8625aba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/49b89afcc22ba91265beddcbfd4b1fd5393c3512
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../setup-hooks/wrap-gapps-hook/default.nix   | 142 ++++++++++++++++++
+ .../setup-hooks/wrap-gapps-hook/tests/lib.nix |  30 ++++
+ .../tests/sample-project/Makefile             |  30 ++++
+ 3 files changed, 202 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+ create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 0b0db12c09cd..927ebb494f0a 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -31,7 +31,7 @@ with stdenv.lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "20.1.3";
-+  version = "20.1.4";
-   branch  = versions.major version;
- in
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index 83e4cd93c197..50ef9b0f70d0 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -2,9 +2,13 @@
+ , lib
+ , makeSetupHook
+ , makeWrapper
++, gobject-introspection
+ , gtk3
+ , librsvg
+ , dconf
++, callPackage
++, wrapGAppsHook
++, writeTextFile
+ }:
  
-@@ -46,7 +46,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "1w9b6sl82a3birmpgzn1xx6biggpvynr4hmyzxvj30pfdgabhwlq";
-+    sha256 = "1zlrczmmkcy42w332rfmlicihlnrxmkrnkpb21sl98725cf2f038";
-   };
- 
-   prePatch = "patchShebangs .";
+ makeSetupHook {
+@@ -13,4 +17,142 @@ makeSetupHook {
+     librsvg
+     makeWrapper
+   ];
++  substitutions = {
++    passthru.tests = let
++      sample-project = ./tests/sample-project;
++
++      testLib = callPackage ./tests/lib.nix { };
++      inherit (testLib) expectSomeLineContainingYInFileXToMentionZ;
++    in rec {
++      # Simple derivation containing a program and a daemon.
++      basic = stdenv.mkDerivation {
++        name = "basic";
++
++        src = sample-project;
++
++        nativeBuildInputs = [ wrapGAppsHook ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # The wrapper for executable files should add path to dconf GIO module.
++      basic-contains-dconf = let
++        tested = basic;
++      in testLib.runTest "basic-contains-dconf" (
++        testLib.skip stdenv.isDarwin ''
++          ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES=" "${dconf.lib}/lib/gio/modules"}
++          ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GIO_EXTRA_MODULES=" "${dconf.lib}/lib/gio/modules"}
++        ''
++      );
++
++      # Simple derivation containing a gobject-introspection typelib.
++      typelib-Mahjong = stdenv.mkDerivation {
++        name = "typelib-Mahjong";
++
++        src = sample-project;
++
++        installFlags = [ "typelib-Mahjong" ];
++      };
++
++      # Simple derivation using a typelib.
++      typelib-user = stdenv.mkDerivation {
++        name = "typelib-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        buildInputs = [
++          typelib-Mahjong
++        ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should populate GI_TYPELIB_PATH variable with paths
++      # to typelibs among the derivation’s dependencies.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      typelib-user-has-gi-typelib-path = let
++        tested = typelib-user;
++      in testLib.runTest "typelib-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-Mahjong}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-Mahjong}/lib/girepository-1.0"}
++      '';
++
++      # Simple derivation containing a gobject-introspection typelib in lib output.
++      typelib-Bechamel = stdenv.mkDerivation {
++        name = "typelib-Bechamel";
++
++        outputs = [ "out" "lib" ];
++
++        src = sample-project;
++
++        makeFlags = [
++          "LIBDIR=${placeholder "lib"}/lib"
++        ];
++
++        installFlags = [ "typelib-Bechamel" ];
++      };
++
++      # Simple derivation using a typelib from non-default output.
++      typelib-multiout-user = stdenv.mkDerivation {
++        name = "typelib-multiout-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        buildInputs = [
++          typelib-Bechamel
++        ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should populate GI_TYPELIB_PATH variable with paths
++      # to typelibs among the derivation’s dependencies,
++      # even when they are not in default output.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      typelib-multiout-user-has-gi-typelib-path = let
++        tested = typelib-multiout-user;
++      in testLib.runTest "typelib-multiout-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-Bechamel.lib}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-Bechamel.lib}/lib/girepository-1.0"}
++      '';
++
++      # Simple derivation that contains a typelib as well as a program using it.
++      typelib-self-user = stdenv.mkDerivation {
++        name = "typelib-self-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        installFlags = [ "typelib-Cow" "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should add the path to derivation’s own typelibs
++      # to GI_TYPELIB_PATH variable.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      # https://github.com/NixOS/nixpkgs/issues/85515
++      typelib-self-user-has-gi-typelib-path = let
++        tested = typelib-self-user;
++      in testLib.runTest "typelib-self-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-self-user}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-self-user}/lib/girepository-1.0"}
++      '';
++    };
++  };
+ } ./wrap-gapps-hook.sh
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+new file mode 100644
+index 000000000000..1757bdbbe250
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+@@ -0,0 +1,30 @@
++{ runCommand
++}:
++
++rec {
++  runTest = name: body: runCommand name { } ''
++    set -o errexit
++    ${body}
++    touch $out
++  '';
++
++  skip = cond: text:
++    if cond then ''
++      echo "Skipping test $name" > /dev/stderr
++    '' else text;
++
++  fail = text: ''
++    echo "FAIL: $name: ${text}" > /dev/stderr
++    exit 1
++  '';
++
++  expectSomeLineContainingYInFileXToMentionZ = file: filter: expected: ''
++    if ! cat "${file}" | grep "${filter}"; then
++        ${fail "The file “${file}” should include a line containing “${filter}”."}
++    fi
++
++    if ! cat "${file}" | grep "${filter}" | grep ${expected}; then
++        ${fail "The file “${file}” should include a line containing “${filter}” that also contains “${expected}”."}
++    fi
++  '';
++}
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
+new file mode 100644
+index 000000000000..5d234db11a0b
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
+@@ -0,0 +1,30 @@
++PREFIX = $(out)
++BINDIR = $(PREFIX)/bin
++LIBEXECDIR = $(PREFIX)/libexec
++LIBDIR = $(PREFIX)/lib
++TYPELIBDIR = $(LIBDIR)/girepository-1.0
++
++all:
++	echo "Compiling…"
++install:
++	echo "Installing…"
++
++bin:
++	mkdir -p $(BINDIR)
++# Adds `bin-${foo}` targets, that install `${foo}` executable to `$(BINDIR)`.
++bin-%: bin
++	touch $(BINDIR)/$(@:bin-%=%)
++	chmod +x $(BINDIR)/$(@:bin-%=%)
++
++libexec:
++	mkdir -p $(LIBEXECDIR)
++# Adds `libexec-${foo}` targets, that install `${foo}` executable to `$(LIBEXECDIR)`.
++libexec-%: libexec
++	touch $(LIBEXECDIR)/$(@:libexec-%=%)
++	chmod +x $(LIBEXECDIR)/$(@:libexec-%=%)
++
++typelib:
++	mkdir -p $(TYPELIBDIR)
++# Adds `typelib-${foo}` targets, that install `${foo}-1.0.typelib` file to `$(TYPELIBDIR)`.
++typelib-%: typelib
++	touch $(TYPELIBDIR)/$(@:typelib-%=%)-1.0.typelib
