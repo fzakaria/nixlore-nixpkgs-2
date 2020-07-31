@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undmg: 1.0.3 -> 1.0.5
-Date: Fri, 31 Jul 2020 00:56:08 +0000
-Message-ID: <94106.merged.1596156968@nixpkgs.nixlore.dev>
-In-Reply-To: <94106@nixpkgs.nixlore.dev>
-References: <94106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github actions: update and add to codeowners
+Date: Fri, 31 Jul 2020 01:10:36 +0000
+Message-ID: <94265.rc463353832@nixpkgs.nixlore.dev>
+In-Reply-To: <94265.patch.07a018ae0235@nixpkgs.nixlore.dev>
+References: <94265@nixpkgs.nixlore.dev> <94265.patch.07a018ae0235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94106
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94265#discussion_r463353832
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d861d3b505eaf5c7da53d34b24d6d7cc9694c9a4.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -10,6 +10,9 @@
+>  # This file
+>  /.github/CODEOWNERS @edolstra
+>  
+> +# GitHub actions
+> +/.github/workflows @Mic92 @zowoq
+
+@grahamc Do you want to be added here?
