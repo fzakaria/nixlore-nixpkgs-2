@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/50] staruml: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:27:18 +0000
-Message-ID: <94354.patch.1b7725e58d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/50] datadog-agent: use lib.getLib systemd instead of systemd.lib
+Date: Fri, 31 Jul 2020 16:27:19 +0000
+Message-ID: <94354.patch.d6f3b96a5d99@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/1b7725e58d291e7767b11fb60d59afc702ee319f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/d6f3b96a5d99b93ed07509c7c50f168348ed6762
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/tools/misc/staruml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
-index a1e6f57ce3d8..90c3c696526d 100644
---- a/pkgs/tools/misc/staruml/default.nix
-+++ b/pkgs/tools/misc/staruml/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeWrapper
-+{ stdenv, lib, fetchurl, makeWrapper
- , dpkg, patchelf
- , gtk2, glib, gdk-pixbuf, alsaLib, nss, nspr, GConf, cups, libgcrypt, dbus, systemd
- , libXdamage, expat }:
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index dc29a95d92b0..acf9dda51514 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -65,7 +65,7 @@ in buildGoPackage rec {
  
-     mkdir -p $out/lib
-     ln -s ${stdenv.cc.cc.lib}/lib/libstdc++.so.6 $out/lib/
--    ln -s ${systemd.lib}/lib/libudev.so.1 $out/lib/libudev.so.0
-+    ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
+     wrapProgram "$out/bin/agent" \
+       --set PYTHONPATH "$out/${python.sitePackages}" \
+-      --prefix LD_LIBRARY_PATH : ${systemd.lib}/lib
++      --prefix LD_LIBRARY_PATH : ${lib.getLib systemd}/lib
+   '';
  
-     for binary in StarUML Brackets-node; do
-       ${patchelf}/bin/patchelf \
+   meta = with stdenv.lib; {
