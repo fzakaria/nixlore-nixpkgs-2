@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/88] pcsclite: 1.8.26 -> 1.9.0
-Date: Fri, 31 Jul 2020 07:06:56 +0000
-Message-ID: <94296.patch.8b8d7140ab4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/88] Revert "pcsclite: Explicitly set ipcdir"
+Date: Fri, 31 Jul 2020 07:06:57 +0000
+Message-ID: <94296.patch.903f5dd519d1@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/8b8d7140ab4d113bb60696a48e1b426487cff7b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/903f5dd519d15b8fb02de13842907c9faa3d21ab
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit bc877d8bfcfe8c1b82687b725c823a0154c7d572.
+
+This is no longer necessary, since 1.9.0 finally uses /run by default.
+
+https://salsa.debian.org/rousseau/PCSC/commit/562ef23bc7eab3d5cc49c38f7ac0c6341ade1130
 ---
- pkgs/tools/security/pcsclite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/pcsclite/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 4e01a5792dcc..cd011dc08e71 100644
+index cd011dc08e71..98a3e8797fbf 100644
 --- a/pkgs/tools/security/pcsclite/default.nix
 +++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pcsclite";
--  version = "1.8.26";
-+  version = "1.9.0";
- 
-   outputs = [ "bin" "out" "dev" "doc" "man" ];
- 
-   src = fetchurl {
-     url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
--    sha256 = "1ndvvz0fgqwz70pijymsxmx25mzryb0zav1i8jjc067ndryvxdry";
-+    sha256 = "1y9f9zipnrmgiw0mxrvcgky8vfrcmg6zh40gbln5a93i2c1x8j01";
-   };
- 
-   patches = [ ./no-dropdir-literals.patch ];
+@@ -18,7 +18,6 @@ stdenv.mkDerivation rec {
+     # The OS should care on preparing the drivers into this location
+     "--enable-usbdropdir=/var/lib/pcsc/drivers"
+     "--enable-confdir=/etc"
+-    "--enable-ipcdir=/run/pcscd"
+   ] ++ stdenv.lib.optional stdenv.isLinux
+          "--with-systemdsystemunitdir=\${out}/etc/systemd/system"
+     ++ stdenv.lib.optional (!stdenv.isLinux)
