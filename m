@@ -1,23 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.qds_sdk: 1.12.0 -> 1.15.2
-Date: Fri, 31 Jul 2020 17:04:44 +0000
-Message-ID: <94357.r459326689@nixpkgs.nixlore.dev>
-In-Reply-To: <94357@nixpkgs.nixlore.dev>
-References: <94357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.binwalk: add dependencies
+Date: Fri, 31 Jul 2020 17:05:38 +0000
+Message-ID: <94268.rc463727276@nixpkgs.nixlore.dev>
+In-Reply-To: <94268.rc463503538@nixpkgs.nixlore.dev>
+References: <94268@nixpkgs.nixlore.dev> <94268.rc463503538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94357#pullrequestreview-459326689
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94268#discussion_r463727276
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+> @@ -29,7 +31,7 @@ buildPythonPackage {
+>      sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
+>    };
+>  
+> -  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
+> +  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract cramfsswap cramfsprogs lzma pycrypto ]
+>    ++ stdenv.lib.optional visualizationSupport pyqtgraph;
 
-LGTM
+@jonringer, you made a similar proposition below: What is that supposed to do?
 
-Result of nixpkgs-review pr 94357 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.qds_sdk
-- python38Packages.qds_sdk
+I am not too sure I am testing that correctly :confused:: I don't see any difference when I am adding the aforementioned line:
+```bash
+# cramfsswap is still not available via the binwalk package
+$ nix-shell --pure -p 'python3.withPackages(ps: with ps; [binwalk])' --run "cramfsswap"
+/tmp/nix-shell-13495-0/rc: line 1: cramfsswap: command not found
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+# while it works when imported itself
+$ nix-shell --pure -p cramfsswap --run "cramfsswap"
+Usage: cramfsswap <in> <out>
+```
