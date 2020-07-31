@@ -1,32 +1,34 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: add override qemu_full
-Date: Fri, 31 Jul 2020 19:28:42 +0000
-Message-ID: <94370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/qemu: add qemu_full package
+Date: Fri, 31 Jul 2020 19:28:43 +0000
+Message-ID: <94370.patch.f2e84260db34@nixpkgs.nixlore.dev>
+In-Reply-To: <94370@nixpkgs.nixlore.dev>
+References: <94370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94370/commits/f2e84260db34d062f54dfa1a12f5ce1021549928
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#41615
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+qemu_full enables samba and ceph support because otherwise enabling
+them triggers recompilation of qemu package that takes a long time.
+Similar options can be enabled later on. qemu_full is based on complete
+qemu package, so hostCpuOnly is not enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94370
-base-commit: 603c0d4e742f4a5cf7dea01590bb775f0e69fb07
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08c463ba8354..2a7d9fd08394 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18870,6 +18870,7 @@ in
+   prototool = callPackage ../development/tools/prototool { };
+ 
+   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
++  qemu_full = lowPrio (qemu.override { smbdSupport = true; cephSupport = true; });
+ 
+   # See `xenPackages` source for explanations.
+   # Building with `xen` instead of `xen-slim` is possible, but makes no sense.
