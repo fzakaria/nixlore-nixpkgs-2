@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: crayons: 0.3.0 -> 0.3.1
-Date: Fri, 31 Jul 2020 08:58:55 +0000
-Message-ID: <94310.patch.44f7f95b9707@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: croniter: 0.3.32 -> 0.3.34
+Date: Fri, 31 Jul 2020 08:58:56 +0000
+Message-ID: <94310.patch.3d054bc86f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/44f7f95b9707c170951aee7da250bb962bee63c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/3d054bc86f4e5a2f6894fcc3ca34112ed670d5fd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/crayons/default.nix | 4 ++--
+ pkgs/development/python-modules/croniter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crayons/default.nix b/pkgs/development/python-modules/crayons/default.nix
-index 1810f7907197..4cd9e90606b6 100644
---- a/pkgs/development/python-modules/crayons/default.nix
-+++ b/pkgs/development/python-modules/crayons/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
+index 42964fc797c2..05e855b12dc1 100644
+--- a/pkgs/development/python-modules/croniter/default.nix
++++ b/pkgs/development/python-modules/croniter/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "crayons";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "croniter";
+-  version = "0.3.32";
++  version = "0.3.34";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "50e5fa729d313e2c607ae8bf7b53bb487652e10bd8e7a1e08c4bc8bf62755ffc";
-+    sha256 = "dcb85b87aa03bb65bd3a073d012796b024cabeb086033e616759e2abb769440b";
+-    sha256 = "0d5bf45f12861c1b718c51bd6e2ab056da94e651bf22900658421cdde0ff7088";
++    sha256 = "7186b9b464f45cf3d3c83a18bc2344cc101d7b9fd35a05f2878437b14967e964";
    };
  
-   propagatedBuildInputs = [ colorama ];
+   propagatedBuildInputs = [
