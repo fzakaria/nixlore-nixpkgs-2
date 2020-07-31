@@ -1,69 +1,62 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/gitea: update sandboxing options
-Date: Fri, 31 Jul 2020 05:47:08 +0000
-Message-ID: <94291.patch.dfd32f11f3ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/gitea: add ssh options
+Date: Fri, 31 Jul 2020 05:47:09 +0000
+Message-ID: <94291.patch.6c258a7c212f@nixpkgs.nixlore.dev>
 In-Reply-To: <94291@nixpkgs.nixlore.dev>
 References: <94291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291/commits/dfd32f11f3ff1da571e499ed993dff99037e73bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291/commits/6c258a7c212fed4b4cdf13f5a2957f98989675ff
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitea.nix | 31 ++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 734bf79ddf66..6c6541b93691 100644
+index 6c6541b93691..7fb6be5ea84b 100644
 --- a/nixos/modules/services/misc/gitea.nix
 +++ b/nixos/modules/services/misc/gitea.nix
-@@ -467,27 +467,34 @@ in
-         # Runtime directory and mode
-         RuntimeDirectory = "gitea";
-         RuntimeDirectoryMode = "0755";
--
--        # Filesystem
-+        # Access write directories
-+        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir ];
-+        UMask = "0027";
-+        # Capabilities
-+        CapabilityBoundingSet = "";
-+        # Security
-+        NoNewPrivileges = true;
-+        # Sandboxing
-+        ProtectSystem = "strict";
-         ProtectHome = true;
-+        PrivateTmp = true;
-         PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProtectHostname = true;
-+        ProtectClock = true;
-         ProtectKernelTunables = true;
-         ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-         ProtectControlGroups = true;
--        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir ];
--        UMask = "0027";
--        # Caps
--        CapabilityBoundingSet = "";
--        NoNewPrivileges = true;
--        # Misc.
-+        RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
-         LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-         RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-         PrivateMounts = true;
--        PrivateUsers = true;
--        MemoryDenyWriteExecute = true;
--        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @resources @setuid @swap";
-+        # System Call Filtering
-         SystemCallArchitectures = "native";
--        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-+        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @resources @setuid @swap";
+@@ -170,6 +170,25 @@ in
+         };
        };
  
-       environment = {
++      ssh = {
++        enable = mkOption {
++          type = types.bool;
++          default = true;
++          description = "Enable external SSH feature.";
++        };
++
++        clonePort = mkOption {
++          type = types.int;
++          default = 22;
++          example = 2222;
++          description = ''
++            SSH port displayed in clone URL.
++            The option is required to configure a service when the external visible port
++            differs from the local listening port i.e. if port forwarding is used.
++          '';
++        };
++      };
++
+       appName = mkOption {
+         type = types.str;
+         default = "gitea: Gitea Service";
+@@ -327,6 +346,13 @@ in
+           HTTP_ADDR = cfg.httpAddress;
+           HTTP_PORT = cfg.httpPort;
+         })
++        (mkIf cfg.ssh.enable {
++          DISABLE_SSH = false;
++          SSH_PORT = cfg.ssh.clonePort;
++        })
++        (mkIf (!cfg.ssh.enable) {
++          DISABLE_SSH = true;
++        })
+       ];
+ 
+       session = {
