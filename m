@@ -1,89 +1,36 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.wheel: 0.33.6 -> 0.34.2
-Date: Fri, 31 Jul 2020 08:58:15 +0000
-Message-ID: <94310.patch.94b468e72e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python: jupyter_client: 6.1.5 -> 6.1.6
+Date: Fri, 31 Jul 2020 08:58:16 +0000
+Message-ID: <94310.patch.2a46532cb530@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/94b468e72e7e3e38e3567d5dcf3cb6befd7f0192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/2a46532cb530c753955d344f1ac6cf0223645f39
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- .../python-modules/wheel/default.nix          | 38 ++++++++++++-------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 4527006fadd5..fd93cbdcea37 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -1,41 +1,51 @@
- { lib
--, setuptools
--, pip
- , buildPythonPackage
- , fetchFromGitHub
--, pytest
--, pytestcov
--, coverage
--, jsonschema
- , bootstrapped-pip
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
+index 24d7ee4f71ca..39f8c71a4df6 100644
+--- a/pkgs/development/python-modules/jupyter_client/default.nix
++++ b/pkgs/development/python-modules/jupyter_client/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "wheel";
--  version = "0.33.6";
-+  version = "0.34.2";
-   format = "other";
+   pname = "jupyter_client";
+-  version = "6.1.5";
++  version = "6.1.6";
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = version;
--    sha256 = "1bg4bxazsjxp621ymaykd8l75k7rvcvwawlipmjk7nsrl72l4p0s";
-+    sha256 = "1mwh35ycv07ajnpcjc4rjdmndh6nyg03gdgag5m8c2af7z1xlcmj";
-     name = "${pname}-${version}-source";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5099cda1ac86b27b655a715c51e15bdc8bd9595b2b17adb41a2bd446bbbafc4a";
++    sha256 = "b360f8d4638bc577a4656e93f86298db755f915098dc763f6fc05da0c5d7a595";
    };
  
--  checkInputs = [ pytest pytestcov coverage ];
--  nativeBuildInputs = [ bootstrapped-pip setuptools ];
-+  nativeBuildInputs = [
-+    bootstrapped-pip
-+    setuptools
-+  ];
- 
--  catchConflicts = false;
-   # No tests in archive
-   doCheck = false;
-+  pythonImportsCheck = [ "wheel" ];
- 
-   # We add this flag to ignore the copy installed by bootstrapped-pip
-   pipInstallFlags = [ "--ignore-installed" ];
- 
--  meta = {
--    description = "A built-package format for Python";
--    license = with lib.licenses; [ mit ];
-+  meta = with lib; {
-     homepage = "https://bitbucket.org/pypa/wheel/";
-+    description = "A built-package format for Python";
-+    longDescription = ''
-+      This library is the reference implementation of the Python wheel packaging standard,
-+      as defined in PEP 427.
-+
-+      It has two different roles:
-+
-+      - A setuptools extension for building wheels that provides the bdist_wheel setuptools command
-+      - A command line tool for working with wheel files
-+
-+      It should be noted that wheel is not intended to be used as a library,
-+      and as such there is no stable, public API.
-+    '';
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ siriobalmelli ];
-   };
- }
+   propagatedBuildInputs = [
