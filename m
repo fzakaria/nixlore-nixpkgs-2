@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sed-opal-unlocker: init at 1.0.0
-Date: Thu, 30 Jul 2020 21:14:29 +0000
-Message-ID: <89518.rc463275089@nixpkgs.nixlore.dev>
-In-Reply-To: <89518.patch.7dd83e5723a3@nixpkgs.nixlore.dev>
-References: <89518@nixpkgs.nixlore.dev> <89518.patch.7dd83e5723a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add vend support to go-modules
+Date: Fri, 31 Jul 2020 02:43:26 +0000
+Message-ID: <89453.c666881732@nixpkgs.nixlore.dev>
+In-Reply-To: <89453@nixpkgs.nixlore.dev>
+References: <89453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89518#discussion_r463275089
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89453#issuecomment-666881732
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sed-opal-unlocker/default.nix b/pkgs/tools/security/sed-opal-unlocker/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    platforms = platforms.linux;
-> +  };
-> +
-> +  # Keep this separate as it's not needed to unlock a disk, just to
-> +  # generate a password hash. This keeps python3 out of the main closure,
-> +  # in case someone wants to embed this in an initramfs or PBA image.
-> +  sedutil-passhasher = stdenv.mkDerivation {
-> +    inherit version src;
-
-```suggestion
-    inherit version src meta;
-```
+@Mic92 Is this okay to merge or do you want to do the switch to nix-community in this PR?
