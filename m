@@ -1,38 +1,16 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.gsconnect: 38 -> 39
-Date: Fri, 31 Jul 2020 08:20:09 +0000
-Message-ID: <94304.patch.2dce1503a85c@nixpkgs.nixlore.dev>
-In-Reply-To: <94304@nixpkgs.nixlore.dev>
-References: <94304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
+Date: Fri, 31 Jul 2020 08:30:16 +0000
+Message-ID: <94251.c667003586@nixpkgs.nixlore.dev>
+In-Reply-To: <94251@nixpkgs.nixlore.dev>
+References: <94251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94304/commits/2dce1503a85cfc7733a0c2d726e86848d104532f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94251#issuecomment-667003586
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/gsconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-index 625b06d7405c..53f8d9e79a0e 100644
---- a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-gsconnect";
--  version = "38";
-+  version = "39";
- 
-   src = fetchFromGitHub {
-     owner = "andyholmes";
-     repo = "gnome-shell-extension-gsconnect";
-     rev = "v${version}";
--    sha256 = "1z5wn3n1sqc2xdxiq0g3dkga7srz5ak41qdyjsh9pzb5x93dxzi5";
-+    sha256 = "0d2wypf36p95v756arf06gfilpb48gp55i1xbqnqvcd10n3q4zc2";
-   };
- 
-   patches = [
+This looks like a nice and reasonable change, but my nix foo is too weak to be sure about this.
+Would be really good to know if e.g. cabal2nix makes assumptions about this. Even if we can build everything in nixpkgs with this, we could still break some downstream uses. (but maybe we should then)
