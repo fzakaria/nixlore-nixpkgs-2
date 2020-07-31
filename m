@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.colorlog: 4.1.0 -> 4.2.1
-Date: Fri, 31 Jul 2020 08:02:16 +0000
-Message-ID: <94176.r458987615@nixpkgs.nixlore.dev>
-In-Reply-To: <94176@nixpkgs.nixlore.dev>
-References: <94176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: 1.2.1 -> 1.2.2
+Date: Fri, 31 Jul 2020 08:03:02 +0000
+Message-ID: <94214.r458988051@nixpkgs.nixlore.dev>
+In-Reply-To: <94214@nixpkgs.nixlore.dev>
+References: <94214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94176#pullrequestreview-458987615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94214#pullrequestreview-458988051
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,7 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/94176
-1 package failed to build:
-python37Packages.optuna
-
-7 packages built:
-apache-airflow errbot esphome python27Packages.colorlog python37Packages.colorlog python38Packages.colorlog rapid-photo-downloader
-```
+Result of nixpkgs-review pr 94214 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- lmms
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
