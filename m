@@ -1,8 +1,8 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Some Mesa drivers break with patchelf 0.11
-Date: Fri, 31 Jul 2020 07:02:49 +0000
-Message-ID: <91145.closed.1596178969@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 07:02:55 +0000
+Message-ID: <91145.reopened.1596178975@nixpkgs.nixlore.dev>
 In-Reply-To: <91145@nixpkgs.nixlore.dev>
 References: <91145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
