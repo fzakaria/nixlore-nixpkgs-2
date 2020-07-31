@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python: google-cloud-dataproc: 0.8.0 -> 0.8.1
-Date: Fri, 31 Jul 2020 08:59:16 +0000
-Message-ID: <94310.patch.97fd843c6f7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python: google-cloud-spanner: 1.17.0 -> 1.17.1
+Date: Fri, 31 Jul 2020 08:59:17 +0000
+Message-ID: <94310.patch.3ced0008745c@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/97fd843c6f7f98da7b3166ba5762d28e16144d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/3ced0008745c768c45d64afc7df9e4cb8ca076b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_cloud_dataproc/default.nix          | 4 ++--
+ .../python-modules/google_cloud_spanner/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_dataproc/default.nix b/pkgs/development/python-modules/google_cloud_dataproc/default.nix
-index 79d24694bc6e..9c6067b50ed8 100644
---- a/pkgs/development/python-modules/google_cloud_dataproc/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_dataproc/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/google_cloud_spanner/default.nix b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+index e0158dfbaad6..ce03add44e4f 100644
+--- a/pkgs/development/python-modules/google_cloud_spanner/default.nix
++++ b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "0.8.0";
-+  version = "0.8.1";
+   pname = "google-cloud-spanner";
+-  version = "1.17.0";
++  version = "1.17.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f37327079f6bc59fafcfb7ba4855137d26190a8d31fe8ee5180460a5eebd645f";
-+    sha256 = "1ff15c9a06fd7b0402a2549142146f951ca92ebcf5f70f4c96dc9b9397d5279d";
+-    sha256 = "299e08faf2402d9c6a8e2f2b62f6eade729cecb3d27b1b635bb1f126e0ddc77e";
++    sha256 = "3240a04eaa6496e9d8bf4929f4ff04de1652621fd49555eb83b743c48ed9ca04";
    };
  
    checkInputs = [ pytest mock ];
