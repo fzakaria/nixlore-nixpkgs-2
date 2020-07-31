@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/50] vscode: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:26:58 +0000
-Message-ID: <94354.patch.789749598a3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/50] chromium: use lib.getLib systemd instead of systemd.lib
+Date: Fri, 31 Jul 2020 16:26:59 +0000
+Message-ID: <94354.patch.c56e961acdf5@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/789749598a3e7678dad4e30f0f8e2d4f319b6c15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/c56e961acdf502073d4695912bc879a853f96443
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/applications/editors/vscode/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 38d695bd74ac..57bd73d60192 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -62,7 +62,7 @@ in
-       else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
-         ++ [ libsecret libXScrnSaver ];
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index e538fb66bf9d..0bcd7c6d1b73 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, llvmPackages, gnChromium, ninja, which, nodejs, fetchpatch, gnutar
++{ stdenv, lib, llvmPackages, gnChromium, ninja, which, nodejs, fetchpatch, gnutar
  
--    runtimeDependencies = lib.optional (stdenv.isLinux) [ systemd.lib fontconfig.lib ];
-+    runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib ];
+ # default dependencies
+ , bzip2, flac, speex, libopus
+@@ -190,7 +190,7 @@ let
+       sed -i -e 's@"\(#!\)\?.*xdg-@"\1${xdg_utils}/bin/xdg-@' \
+         chrome/browser/shell_integration_linux.cc
  
-     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+-      sed -i -e '/lib_loader.*Load/s!"\(libudev\.so\)!"${systemd.lib}/lib/\1!' \
++      sed -i -e '/lib_loader.*Load/s!"\(libudev\.so\)!"${lib.getLib systemd}/lib/\1!' \
+         device/udev_linux/udev?_loader.cc
  
+       sed -i -e '/libpci_loader.*Load/s!"\(libpci\.so\)!"${pciutils}/lib/\1!' \
