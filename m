@@ -1,22 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Fri, 31 Jul 2020 14:30:04 +0000
-Message-ID: <93293.rc463645197@nixpkgs.nixlore.dev>
-In-Reply-To: <93293.patch.3b6ef967f3ff@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev> <93293.patch.3b6ef967f3ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lokalise2: init at 2.6.0
+Date: Fri, 31 Jul 2020 16:00:28 +0000
+Message-ID: <93546.rc463696050@nixpkgs.nixlore.dev>
+In-Reply-To: <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
+References: <93546@nixpkgs.nixlore.dev> <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#discussion_r463645197
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93546#discussion_r463696050
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-> @@ -394,16 +394,43 @@ in
->        restartTriggers = [ rspamdDir ];
->  
->        serviceConfig = {
-> -        ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} --user=${cfg.user} --group=${cfg.group} --pid=/run/rspamd.pid -c /etc/rspamd/rspamd.conf -f";
+> diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mv $out/bin/lokalise-cli-2-go $out/bin/lokalise2
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://lokalise.com";
+> +    description = "Translation platform for developers. Upload language files, translate, integrate via API.";
 
-I just noticed one regression, when `postfix.enable = true`, then the rspamd socket is chowned to `postfix`. However this no longer works if rspamd is started as rspamd user right away because of lacking permissions.
+The folks at Lokalise have yet to provide a license lokalise/lokalise-cli-2-go#38 :shrug:
