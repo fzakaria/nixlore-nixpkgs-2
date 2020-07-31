@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: chroot: export STEAM_LD_LIBRARY_PATH
-Date: Thu, 30 Jul 2020 23:53:11 +0000
-Message-ID: <94269.c666786750@nixpkgs.nixlore.dev>
-In-Reply-To: <94269@nixpkgs.nixlore.dev>
-References: <94269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"actions/editorconfig:_disable_until_we_?= =?utf-8?q?can_combine_this_with_=E2=80=A6?=
+Date: Fri, 31 Jul 2020 00:21:47 +0000
+Message-ID: <94260.c666813260@nixpkgs.nixlore.dev>
+In-Reply-To: <94260@nixpkgs.nixlore.dev>
+References: <94260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94269#issuecomment-666786750
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94260#issuecomment-666813260
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aiverson
+Nice, sounds great! Maybe we should move other functionality out of ofborg and in to actions, too.
