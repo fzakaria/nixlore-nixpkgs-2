@@ -1,42 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.19.0 -> 0.20.0
-Date: Fri, 31 Jul 2020 20:27:23 +0000
-Message-ID: <94376.patch.0c174675e78d@nixpkgs.nixlore.dev>
-In-Reply-To: <94376@nixpkgs.nixlore.dev>
-References: <94376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.8.3, 8.8.4, 8.10.1: disable profiled builds on aarch64 to avoid 2GB output limit (backport)
+Date: Fri, 31 Jul 2020 20:30:39 +0000
+Message-ID: <94372.c667343745@nixpkgs.nixlore.dev>
+In-Reply-To: <94372@nixpkgs.nixlore.dev>
+References: <94372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94376/commits/0c174675e78dd7079ad743f00329259311e54a70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94372#issuecomment-667343745
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yeah, for those that rely on profiled builds it will.
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index d7ee1c2a51ff..92a9cb0044d6 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "v${version}";
--    sha256 = "0d6n51p4b8jwkfqympwxkqxssgy462m5pgv5qvm6jy5pm566qa08";
-+    sha256 = "0v9cya3x0v1fqpqswayskmm0xzbvfn4hbhz2k6b3j6fzcq2dnzj3";
-   };
- 
--  vendorSha256 = "150fj2c9qll39wiqk41w0qms0sdqiacb2z015j38kg60r8f6i4lm";
-+  vendorSha256 = "1nxl00f8dbdiykwa54qm9r0cv16zcab880ay8mlmxba7srysvb1y";
- 
-   buildFlagsArray = ''
-     -ldflags=
+On Fri, Jul 31, 2020, 21:52 Gabor Greif <notifications@github.com> wrote:
+
+> @domenkozar <https://github.com/domenkozar> Is this a good idea? Can it
+> break stuff on the release branch?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/94372#issuecomment-667322707>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAA63AZYRGLGM5KMB4VMD6TR6MOIDANCNFSM4PQZP4LQ>
+> .
+>
