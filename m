@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporary delete github actions
-Date: Fri, 31 Jul 2020 16:32:09 +0000
-Message-ID: <94355.merged.1596213129@nixpkgs.nixlore.dev>
-In-Reply-To: <94355@nixpkgs.nixlore.dev>
-References: <94355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] Staging next
+Date: Fri, 31 Jul 2020 16:32:20 +0000
+Message-ID: <94296.c667215705@nixpkgs.nixlore.dev>
+In-Reply-To: <94296@nixpkgs.nixlore.dev>
+References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94355
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296#issuecomment-667215705
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30afd2c29d94ecfda7a2e4ce3ab7c54771a7da54.
+@FRidh looking at the hydra log, this seems to be some incompatibility with `libmicrohttpd`:
+```
+../src/journal-remote/journal-remote-main.c: In function ‘setup_microhttpd_server’:
+../src/journal-remote/journal-remote-main.c:431:38: error: passing argument 5 of ‘MHD_start_daemon’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+```
+
+We can probably just disable that whole feature for now - we don't install the unit files anyways.
