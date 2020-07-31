@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combined: toward less derivation references
-Date: Fri, 31 Jul 2020 22:38:25 +0000
-Message-ID: <94384.c667414466@nixpkgs.nixlore.dev>
-In-Reply-To: <94384@nixpkgs.nixlore.dev>
-References: <94384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
+Date: Fri, 31 Jul 2020 22:39:31 +0000
+Message-ID: <94097.c667414685@nixpkgs.nixlore.dev>
+In-Reply-To: <94097@nixpkgs.nixlore.dev>
+References: <94097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94384#issuecomment-667414466
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-667414685
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand, disabling substitutes will completely disable Hydra caching. This is not expected to improve the download speeds.
+The directory layout is not correct. I need to look into this.
 
-If the number of references is too big, we could make full copies of the files instead of symlinks. But I'm not sure if Hydra is able to serve the big NAR's (#88045).
+```
+$ tree /nix/store/fx6mr1q0791aq8ws4jw33hcxmxiji7q5-dual-function-keys-1.1.0
+/nix/store/fx6mr1q0791aq8ws4jw33hcxmxiji7q5-dual-function-keys-1.1.0
+└── usr
+    └── local
+        ├── bin
+        │   └── dual-function-keys
+        └── man
+            └── man1
+                └── dual-function-keys.1
+```
