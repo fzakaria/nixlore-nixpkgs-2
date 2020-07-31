@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python: aws-adfs: 1.24.3 -> 1.24.4
-Date: Fri, 31 Jul 2020 08:58:38 +0000
-Message-ID: <94310.patch.78e70e5c9f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python: base58: 2.0.0 -> 2.0.1
+Date: Fri, 31 Jul 2020 08:58:39 +0000
+Message-ID: <94310.patch.53c6004d661d@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/78e70e5c9f4bc459de745b3b9072c81ac84888d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/53c6004d661d0fc897ff840e911cdaa944543285
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
+ pkgs/development/python-modules/base58/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index 20ed59f9e5bd..cb014896d294 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/base58/default.nix b/pkgs/development/python-modules/base58/default.nix
+index 53f5f0599e86..42f848aa846b 100644
+--- a/pkgs/development/python-modules/base58/default.nix
++++ b/pkgs/development/python-modules/base58/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "aws-adfs";
--  version = "1.24.3";
-+  version = "1.24.4";
-   disabled = isPy27;
+   pname = "base58";
+-  version = "2.0.0";
++  version = "2.0.1";
+   disabled = isPy27; # python 2 abandoned upstream
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0bcjlf5dkg2q0db0ra1ssa3hy98spflkd3ykhmlyv65rkgx8w1wv";
-+    sha256 = "601b056fa8ba4b615289def3b1aa49aa58f1f4aa6b89f3cf7cf1e0aee9f2291c";
+-    sha256 = "c83584a8b917dc52dd634307137f2ad2721a9efb4f1de32fc7eaaaf87844177e";
++    sha256 = "365c9561d9babac1b5f18ee797508cd54937a724b6e419a130abad69cec5ca79";
    };
  
-   # Relax version constraint
+   checkInputs = [ pytest pyhamcrest ];
