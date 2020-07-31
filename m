@@ -1,31 +1,42 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "bobismijnnaam" <bobismijnnaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] all-cabal-hashes: update to Hackage at 2020-07-30T22:14:54Z
-Date: Fri, 31 Jul 2020 15:30:43 +0000
-Message-ID: <94347.patch.16bd71bf8e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <94347@nixpkgs.nixlore.dev>
-References: <94347@nixpkgs.nixlore.dev>
+Subject: Re: Frama-c: No Why3 provers detected
+Date: Fri, 31 Jul 2020 15:44:15 +0000
+Message-ID: <94344.c667189626@nixpkgs.nixlore.dev>
+In-Reply-To: <94344@nixpkgs.nixlore.dev>
+References: <94344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94347/commits/16bd71bf8e4d81e810c65d636a68413b0cb307af
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94344#issuecomment-667189626
+X-GitHub-Login: bobismijnnaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@yrashk It indeed seems that frama-c needs to at least update/extend their installation docs.
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index c7528db49f11..b1b8d6ce9026 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/8af27e77a015d06c7a8fe49a430fd5334a93ebf7.tar.gz";
--  sha256 = "1w5cfcvliy1ly8iq42l76ai5wgfnrwxf6hw5kq6p913qhhrcn5wr";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/edb0920a8dbbd592d67a781d0b905728515ab623.tar.gz";
-+  sha256 = "08yvpwzw7c3xw3w970ysykj44vglqfiq057kx0axk81s68v83rcy";
- }
+After some digging in the derivation for Why3 it seems that automatically discovering provers is somewhat supported. For example, the following almost works for use with `nix-shell`:
+```
+with import <nixpkgs> {};
+let
+  unstable = import (fetchzip {
+    url = https://github.com/NixOS/nixpkgs/archive/d2ba5e2642a2542586176921327586500073670c.zip;
+    sha256 = "0q7rswis33g56ppakb2hh7mf5ykc8lhgvcf5m12xs0nxqi2qbwxq";
+  }) {};
+
+  my-frama-c = unstable.framac.overrideAttrs (oldAttrs: rec {
+    why3 = unstable.why3.passthru.withProvers [ unstable.alt-ergo ];
+  });
+in 
+  stdenv.mkDerivation {
+    name = "declarative-frama-c-env";
+  
+    buildInputs = [
+      my-frama-c
+    ];
+  }
+```
+Two problems:
+1. The why3 solver detection step in the generation does not yet use `--full-config` (see [here](https://github.com/NixOS/nixpkgs/blob/33a876e61955e641bd805b187bf164df60e15644/pkgs/applications/science/logic/why3/with-provers.nix#L22)). So the why3.conf is not generated properly, but this might be an easy fix (I guess just add `--full-config` to the invocation there?).
+2. I am not sure if the nix-generated `why3.conf` is automatically used by frama-c, since it seems to be just a random file in the store. But if this is a problem we might be able to address this by wrapping frama-c in a wrapper script that sets WHY3CONFIG to the generated why3.conf.
+
+Maybe if we can get the `withProvers` option to work, it can be included as a separate nixpkgs attribute (`pkgs.framac-altergo`)? Or we can put the `withProvers` option on the wiki for discoverability?
