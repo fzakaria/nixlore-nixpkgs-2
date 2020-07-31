@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccache: 3.7.10 -> 3.7.11
-Date: Fri, 31 Jul 2020 21:45:14 +0000
-Message-ID: <94383.patch.b66b16420c02@nixpkgs.nixlore.dev>
-In-Reply-To: <94383@nixpkgs.nixlore.dev>
-References: <94383@nixpkgs.nixlore.dev>
+Subject: texlive.combined: toward less derivation references
+Date: Fri, 31 Jul 2020 21:46:50 +0000
+Message-ID: <94384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94383/commits/b66b16420c0214d6d2c20fb57d68dee66719862d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94384
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ccache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+nix path-info --store https://cache.nixos.org -rsS /nix/store/0d0p2m27smgbhcj5zsf8hx9s6lcxvxwk-texlive-combined-full-2019
+```
+Indicates there are about 3,700 references that have to be downloaded to realize the `texlive.combined.scheme-full` attribute. Most of these packages are pretty small, so I believe we are running into significant overhead from there being this many references.
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index ead30a56e274..e0a6a8065b5a 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -2,13 +2,13 @@
- 
- let ccache = stdenv.mkDerivation rec {
-   pname = "ccache";
--  version = "3.7.10";
-+  version = "3.7.11";
- 
-   src = fetchFromGitHub {
-     owner = "ccache";
-     repo = "ccache";
-     rev = "v${version}";
--    sha256 = "0v6pvj50y18fxh2f6cx6xyg545xcpxfmrcg9bzbc6lc5acrvvjm7";
-+    sha256 = "03c6riz4vb0jipplk69c1j8arjjrjn676kglsrzqf8cidrh8j91c";
-   };
- 
-   nativeBuildInputs = [ asciidoc-full autoreconfHook gperf perl ];
+@Infinisil suggested maybe we could incorporate `allowSubstitues = false;` to limit the number of references in the combined derivation.
+
+cc @veprbl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94384
