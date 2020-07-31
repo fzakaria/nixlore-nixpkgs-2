@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.5 -> 9.5.3; fix missing source
-Date: Fri, 31 Jul 2020 16:14:40 +0000
-Message-ID: <94200.r459295906@nixpkgs.nixlore.dev>
-In-Reply-To: <94200@nixpkgs.nixlore.dev>
-References: <94200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kitty:_0.18.1_=E2=86=92_0.18.2?=
+Date: Fri, 31 Jul 2020 16:16:14 +0000
+Message-ID: <94240.c667207106@nixpkgs.nixlore.dev>
+In-Reply-To: <94240@nixpkgs.nixlore.dev>
+References: <94240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94200#pullrequestreview-459295906
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94240#issuecomment-667207106
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There is an installCheckPhase for that.
