@@ -1,36 +1,101 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "bobismijnnaam" <bobismijnnaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.more-itertools: 8.3.0 -> 8.4.0
-Date: Fri, 31 Jul 2020 14:33:14 +0000
-Message-ID: <94343.patch.3f30ea565ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <94343@nixpkgs.nixlore.dev>
-References: <94343@nixpkgs.nixlore.dev>
+Subject: Frama-c: No Why3 provers detected
+Date: Fri, 31 Jul 2020 14:37:18 +0000
+Message-ID: <94344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94343/commits/3f30ea565ca671294a88fee7f43fc3ac0732e396
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94344
+X-GitHub-Login: bobismijnnaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/more-itertools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Frama-c does not detect why3 and alt-ergo.
 
-diff --git a/pkgs/development/python-modules/more-itertools/default.nix b/pkgs/development/python-modules/more-itertools/default.nix
-index 8806bdf11cf4..ec6ce4ed3b26 100644
---- a/pkgs/development/python-modules/more-itertools/default.nix
-+++ b/pkgs/development/python-modules/more-itertools/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "more-itertools";
--  version = "8.3.0";
-+  version = "8.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "558bb897a2232f5e4f8e2399089e35aecb746e1f9191b6584a151647e89267be";
-+    sha256 = "68c70cc7167bdf5c7c9d8f6954a7837089c6a36bf565383919bb595efb8a17e5";
-   };
- 
-   checkInputs = [ nose ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. I use the following for `nix-shell`:
+```nix
+with import <nixpkgs> {};
+let
+  unstable = import (fetchzip {
+    # nixpkgs master from a few minutes ago
+    url = https://github.com/NixOS/nixpkgs/archive/d2ba5e2642a2542586176921327586500073670c.zip;
+    sha256 = "0q7rswis33g56ppakb2hh7mf5ykc8lhgvcf5m12xs0nxqi2qbwxq";
+  }) {};
+in 
+  stdenv.mkDerivation {
+    name = "frama-c-env";
+  
+    buildInputs = with unstable; [
+      framac
+      why3
+      alt-ergo
+    ];
+  }
+```It uses nixpkgs from master because just today Why3 was updated so frama-c can recognize it (#94258).
+
+2. `nix-shell frama-c.nix`
+
+3. `frama-c -wp-detect` prints `[wp] No Why3 provers detected`.
+
+**Expected behavior**
+Something along the lines of: `[wp] Detected: why3, alt-ergo.`
+
+**Screenshots**
+N.a.
+
+**Additional context**
+I've also tried:
+
+1. `why3 config --detect`. Why3 seems to detect alt-ergo (and the z3 I installed outside nix-shell, somehow), but even then frama-c does not detect any provers.
+2. Running wp on a program does not work either (also after executing `why3 config --detect`). `frama-c -wp -wp-rte -wp-prover alt-ergo swap.c` prints:
+```
+[nix-shell:~]$ frama-c -wp -wp-rte -wp-prover alt-ergo swap.c
+[kernel] Parsing swap.c (with preprocessing)
+[rte] annotating function swap
+[wp] User Error: Prover 'alt-ergo' not found in why3.conf
+[wp] Goal typed_swap_ensures_A : not tried
+[wp] Goal typed_swap_ensures_B : not tried
+[wp] Goal typed_swap_assert_rte_mem_access : not tried
+[wp] Goal typed_swap_assert_rte_mem_access_2 : not tried
+[wp] Goal typed_swap_assert_rte_mem_access_3 : not tried
+[wp] Goal typed_swap_assert_rte_mem_access_4 : not tried
+[wp] Goal typed_swap_assigns_part1 : not tried
+[wp] Goal typed_swap_assigns_part2 : not tried
+[wp] User Error: Deferred error message was emitted during execution. See above messages for more information.
+[kernel] Plug-in wp aborted: invalid user input.
+```
+Apologies if I missed a crucial install step. I am quite a noob with both nix and frama-c.
+
+**Notify maintainers**
+
+@yrashk, @vbgl
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+bobe@bobe-ThinkPad-P50:~
+$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/bb86na3vgyvj9cn30j7vsxj9s3dm6xl2-nix-info
+copying path '/nix/store/bb86na3vgyvj9cn30j7vsxj9s3dm6xl2-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-42-generic, Ubuntu, 20.04 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(bobe): `"home-manager, nixpkgs-20.09pre236138.970b2b853d4"`
+ - nixpkgs: `/home/bobe/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: framac
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94344
