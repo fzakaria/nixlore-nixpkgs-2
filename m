@@ -1,97 +1,52 @@
-From: =?utf-8?q?Holger_W=C3=BCnsche?= <holger.o.wuensche@t-online.de>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/88] clang_{5..10}: add RTTI
-Date: Fri, 31 Jul 2020 07:05:38 +0000
-Message-ID: <94296.patch.0f0b14258be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/88] libjpeg_turbo: fix static build
+Date: Fri, 31 Jul 2020 07:05:39 +0000
+Message-ID: <94296.patch.1aa45698d743@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/0f0b14258be090303c5013c2e29234040fa9766c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/1aa45698d7430e914be66dbc3ae24135dbc72df3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes problems with missing symbols when using clang as library and
-is most likely a result of llvm being build with RTTI enabled.
 ---
- pkgs/development/compilers/llvm/10/clang/default.nix | 1 +
- pkgs/development/compilers/llvm/5/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/6/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/7/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/8/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/9/clang/default.nix  | 1 +
- 6 files changed, 6 insertions(+)
+ pkgs/development/libraries/libjpeg-turbo/default.nix | 3 ++-
+ pkgs/top-level/static.nix                            | 4 ++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
-index 10026ca4eb19..35092a53c3ea 100644
---- a/pkgs/development/compilers/llvm/10/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/10/clang/default.nix
-@@ -27,6 +27,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++14"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index 1016398992fb..a2641e7ea49c 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -27,6 +27,7 @@ let
+diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+index 9bd909d3f6e8..36838341fe21 100644
+--- a/pkgs/development/libraries/libjpeg-turbo/default.nix
++++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, cmake, nasm, enableStatic ? false }:
++{ stdenv, fetchurl, fetchpatch, cmake, nasm, enableStatic ? false, enableShared ? true }:
  
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-index e2f7166354ae..27d2106a3a09 100644
---- a/pkgs/development/compilers/llvm/6/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/6/clang/default.nix
-@@ -27,6 +27,7 @@ let
+ stdenv.mkDerivation rec {
  
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
-index 18ea46ea39c4..a1b83aa099e4 100644
---- a/pkgs/development/compilers/llvm/7/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/7/clang/default.nix
-@@ -27,6 +27,7 @@ let
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
  
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
-index 3b398628e567..3fb43c02d8cf 100644
---- a/pkgs/development/compilers/llvm/8/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/8/clang/default.nix
-@@ -28,6 +28,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index c938a01f8979..9bc7a88e9123 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -28,6 +28,7 @@ let
-     cmakeFlags = [
-       "-DCMAKE_CXX_FLAGS=-std=c++11"
-       "-DCLANGD_BUILD_XPC=OFF"
-+      "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ stdenv.lib.optionals enableManpages [
-       "-DCLANG_INCLUDE_DOCS=ON"
-       "-DLLVM_ENABLE_SPHINX=ON"
+   cmakeFlags = [
+     "-DENABLE_STATIC=${if enableStatic then "1" else "0"}"
++    "-DENABLE_SHARED=${if enableShared then "1" else "0"}"
+   ];
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index fcfe856398ef..372d30a0b4e7 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -216,6 +216,10 @@ in {
+   libressl = super.libressl.override {
+     buildShared = false;
+   };
++  libjpeg_turbo = super.libjpeg_turbo.override {
++    enableStatic = true;
++    enableShared = false;
++  };
+ 
+   darwin = super.darwin // {
+     libiconv = super.darwin.libiconv.override {
