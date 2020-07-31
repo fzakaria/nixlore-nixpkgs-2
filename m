@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtstyleplugin-kvantum-qt4: 0.15.3 -> 0.16.0
-Date: Fri, 31 Jul 2020 07:35:55 +0000
-Message-ID: <94300.patch.d4a1a1227fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <94300@nixpkgs.nixlore.dev>
-References: <94300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.11.5 -> 1.11.6
+Date: Fri, 31 Jul 2020 07:37:23 +0000
+Message-ID: <94060.r458974220@nixpkgs.nixlore.dev>
+In-Reply-To: <94060@nixpkgs.nixlore.dev>
+References: <94060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94300/commits/d4a1a1227fe15e27621846e082a2296753337500
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94060#pullrequestreview-458974220
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qtstyleplugin-kvantum-qt4/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-index 2120c6938571..a5c96dc351b9 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtstyleplugin-kvantum-qt4";
--  version = "0.15.3";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "Kvantum";
-     rev = "V${version}";
--    sha256 = "0jq3y63c36nr2rprg7im9ik112p5zvhj46vzgxfbnpvskmg0cchm";
-+    sha256 = "05ihjslnv7rrp4giwvvyaiig0dpfmw3jijfaadzax8jhbyscmxsq";
-   };
- 
-   nativeBuildInputs = [ qmake4Hook ];
+LGTM
+
+Result of nixpkgs-review pr 94060 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- conky
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
