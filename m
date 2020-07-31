@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch several Zachtronics games.
-Date: Fri, 31 Jul 2020 01:44:56 +0000
-Message-ID: <93205.c666865051@nixpkgs.nixlore.dev>
-In-Reply-To: <93205@nixpkgs.nixlore.dev>
-References: <93205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edukai: init at 4.0/edusong: init at 1.0/eduli: init at 3.0
+Date: Fri, 31 Jul 2020 07:07:56 +0000
+Message-ID: <93232.rc463441856@nixpkgs.nixlore.dev>
+In-Reply-To: <93232.rc463097943@nixpkgs.nixlore.dev>
+References: <93232@nixpkgs.nixlore.dev> <93232.rc463097943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-666865051
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232#discussion_r463441856
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr <pr-number>` wait for it to finish building... then do `steam` and try to launch the game
+> diff --git a/pkgs/data/fonts/edukai/default.nix b/pkgs/data/fonts/edukai/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/
+> +    for font in ./*.ttf; do
+> +      chmod 644 $font
+> +      mv $font $out/share/fonts/
+> +    done
+> +  '';
+
+Thanks a lot!
+I added that line as `unzip` wasn't available by default when I wrote this.
+I'll change them.
