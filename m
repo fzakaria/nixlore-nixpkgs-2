@@ -1,34 +1,37 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/88] python39: 3.9.0a4 -> 3.9.0b5
-Date: Fri, 31 Jul 2020 07:06:23 +0000
-Message-ID: <94296.patch.ced8ec84884c@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/88] python37Packages.typed-ast: 1.4.0 -> 1.4.1
+Date: Fri, 31 Jul 2020 07:06:24 +0000
+Message-ID: <94296.patch.ea25fc17932e@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/ced8ec84884c9c5ed138d2c86936bfc06a95a461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/ea25fc17932e23c856297c1a1da449e91bfc3ec7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
+ pkgs/development/python-modules/typed-ast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index ce068fb4bcbc..1a04f9d0e485 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -121,9 +121,9 @@ in {
-       major = "3";
-       minor = "9";
-       patch = "0";
--      suffix = "a4";
-+      suffix = "b5";
-     };
--    sha256 = "0qzy0wlq0izxk8ii28gy70v138g6xnz9sgsxpyayls2j04l6b5vz";
-+    sha256 = "0r0m82srq4z44dahczd1cv6wgmxcpqbn5dyd8czcpk2pp9ydgqbc";
-     inherit (darwin) configd;
-     inherit passthruFun;
+diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+index 5095265e33f6..608ce8b65fea 100644
+--- a/pkgs/development/python-modules/typed-ast/default.nix
++++ b/pkgs/development/python-modules/typed-ast/default.nix
+@@ -1,12 +1,12 @@
+ { buildPythonPackage, fetchFromGitHub, lib, pythonOlder }:
+ buildPythonPackage rec {
+   pname = "typed-ast";
+-  version = "1.4.0";
++  version = "1.4.1";
+   src = fetchFromGitHub{
+     owner = "python";
+     repo = "typed_ast";
+     rev = version;
+-    sha256 = "0l0hz809f7i356kmqkvfsaswiidb98j9hs9rrjnfawzqcbffzgyb";
++    sha256 = "086r9qhls6mz1w72a6d1ld3m4fbkxklf6mgwbs8wpw0zlxjm7y40";
    };
+   # Only works with Python 3.3 and newer;
+   disabled = pythonOlder "3.3";
