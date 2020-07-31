@@ -1,37 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: pipdate: 0.5.1 -> 0.5.2
-Date: Fri, 31 Jul 2020 08:59:52 +0000
-Message-ID: <94310.patch.213f02021bad@nixpkgs.nixlore.dev>
-In-Reply-To: <94310@nixpkgs.nixlore.dev>
-References: <94310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pop-gtk: 2020-04-22 -> 2020-06-30
+Date: Fri, 31 Jul 2020 09:01:11 +0000
+Message-ID: <94311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/213f02021bad47fbb434803038116a8e8db44ec1
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94311
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipdate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
-index 5cc5789144f6..c0a34d1d8a30 100644
---- a/pkgs/development/python-modules/pipdate/default.nix
-+++ b/pkgs/development/python-modules/pipdate/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "pipdate";
--  version = "0.5.1";
-+  version = "0.5.2";
-   disabled = isPy27; # abandoned
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d10bd408e4b067a2a699badf87629a12838fa42ec74dc6140e64a09eb0dc28cf";
-+    sha256 = "507065231f2d50b6319d483432cba82aadad78be21b7a2969b5881ed8dee9ab4";
-   };
- 
-   propagatedBuildInputs = [
+Updating pop-gtk theme to latest revision
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94311
+base-commit: b0edcfd09bbf9e8571704cf5df8d68956c79af44
