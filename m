@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/50] nwjs: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:27:11 +0000
-Message-ID: <94354.patch.9fb8e4a76549@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/50] sysprof: use lib.getLib systemd instead of systemd.lib
+Date: Fri, 31 Jul 2020 16:27:12 +0000
+Message-ID: <94354.patch.661314d27be9@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/9fb8e4a765493be94e8cd9a1f252ef53a44cccab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/661314d27be97446ad5e90ce3c9734890039420c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/development/tools/nwjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/profiling/sysprof/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index ab16d9511514..4eedc003272c 100644
---- a/pkgs/development/tools/nwjs/default.nix
-+++ b/pkgs/development/tools/nwjs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, buildEnv, makeWrapper
-+{ stdenv, lib, fetchurl, buildEnv, makeWrapper
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index 620bce7a0fff..ce7313098822 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, lib
+ , desktop-file-utils
+ , fetchurl
+ , fetchpatch
+@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+     gnome3.adwaita-icon-theme
+   ];
+-  buildInputs = [ glib gtk3 pango polkit systemd.dev systemd.lib libdazzle ];
++  buildInputs = [ glib gtk3 pango polkit systemd.dev (lib.getLib systemd) libdazzle ];
  
- , xorg, alsaLib, dbus, glib, gtk3, atk, pango, freetype, fontconfig
- , gdk-pixbuf, cairo, nss, nspr, gconf, expat, systemd, libcap
-@@ -61,7 +61,7 @@ in stdenv.mkDerivation rec {
- 
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/share/nwjs/nw
- 
--      ln -s ${systemd.lib}/lib/libudev.so $out/share/nwjs/libudev.so.0
-+      ln -s ${lib.getLib systemd}/lib/libudev.so $out/share/nwjs/libudev.so.0
- 
-       libpath="$out/share/nwjs/lib/"
-       for f in "$libpath"/*.so; do
+   mesonFlags = [
+     "-Dsystemdunitdir=lib/systemd/system"
