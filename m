@@ -1,19 +1,33 @@
-From: "SlothOfAnarchy" <SlothOfAnarchy@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: 1.0.0 -> 1.1.2
-Date: Fri, 31 Jul 2020 14:12:26 +0000
-Message-ID: <94339.r459205677@nixpkgs.nixlore.dev>
-In-Reply-To: <94339@nixpkgs.nixlore.dev>
-References: <94339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment.efl: do not default to openjpeg 1
+Date: Fri, 31 Jul 2020 14:13:25 +0000
+Message-ID: <94341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94339#pullrequestreview-459205677
-X-GitHub-Login: SlothOfAnarchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94341
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I tested the resulting binary, works fine for me
+There is no apparent reason to use version 1 of  `openjpeg`. Just use the default `openjpeg`, which currerntly is `openjpeg-2.3.1`.
 
-Reviewed-by: SlothOfAnarchy <SlothOfAnarchy@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94341
+base-commit: d2ba5e2642a2542586176921327586500073670c
