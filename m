@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/50] simplenote: use lib.getLib udev instead of udev.lib
-Date: Fri, 31 Jul 2020 16:27:22 +0000
-Message-ID: <94354.patch.40cc04a8b8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/50] bluejeans: use lib.getLib udev instead of udev.lib
+Date: Fri, 31 Jul 2020 16:27:23 +0000
+Message-ID: <94354.patch.db75a25d81ca@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/40cc04a8b8da01be902b55232c079ad6aa65ee89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/db75a25d81cabdef5deb748ff935f3fbcb3c8b3a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/applications/misc/simplenote/default.nix | 3 ++-
+ .../networking/instant-messengers/bluejeans/default.nix        | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
-index 6c66987ddb51..8839dc38a532 100644
---- a/pkgs/applications/misc/simplenote/default.nix
-+++ b/pkgs/applications/misc/simplenote/default.nix
-@@ -4,6 +4,7 @@
- , fetchurl
- , makeDesktopItem
- , makeWrapper
+diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+index 0143e401c194..f8bcdc4bef7c 100644
+--- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
 +, lib
- , stdenv
- , udev
- , wrapGAppsHook
-@@ -82,7 +83,7 @@ let
-     '';
- 
-     runtimeDependencies = [
--      udev.lib
-+      (lib.getLib udev)
-     ];
- 
-     postFixup = ''
+ , fetchurl
+ , rpmextract
+ , libnotify
+@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
+         expat
+         gdk-pixbuf
+         dbus
+-        udev.lib
++        (lib.getLib udev)
+         freetype
+         nspr
+         glib
