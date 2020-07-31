@@ -1,22 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sh: 1.12.14 -> 1.13.1
-Date: Fri, 31 Jul 2020 20:48:32 +0000
-Message-ID: <93549.r459469501@nixpkgs.nixlore.dev>
-In-Reply-To: <93549@nixpkgs.nixlore.dev>
-References: <93549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Fri, 31 Jul 2020 20:53:30 +0000
+Message-ID: <93365.rc463832483@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.rc463698977@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.rc463698977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93549#pullrequestreview-459469501
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r463832483
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "SpaceVim";
+> +    repo = "SpaceVim";
+> +    rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
+> +    sha256 = "141fl5g6i2h72dk5121v3mc0bwb812hd8qa5qw83jyz9q20jcsgn";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper vim-customized];
 
-LGTM
+I appreciate it; 
 
-Result of nixpkgs-review pr 93549 [1](https://github.com/Mic92/nixpkgs-review)  17 packages built:
-- adafruit-ampy  - arion  - docker-compose  - gitless  - paperless  - python27Packages.bitbucket_api  - python27Packages.python-dotenv  - python27Packages.python-packer  - python27Packages.sh  - python37Packages.beancount_docverif  - python37Packages.python-dotenv  - python37Packages.python-packer  - python37Packages.sh  - python38Packages.beancount_docverif  - python38Packages.python-dotenv  - python38Packages.python-packer  - python38Packages.sh
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I would +1 just having a lint check against `nixfmt` or something one day :+1:
