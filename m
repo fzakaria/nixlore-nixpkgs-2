@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 4.19.0 -> 4.22.0
-Date: Fri, 31 Jul 2020 20:38:36 +0000
-Message-ID: <94378.patch.386d5c1be11f@nixpkgs.nixlore.dev>
-In-Reply-To: <94378@nixpkgs.nixlore.dev>
-References: <94378@nixpkgs.nixlore.dev>
+Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
+Date: Fri, 31 Jul 2020 20:39:18 +0000
+Message-ID: <94375.c667346966@nixpkgs.nixlore.dev>
+In-Reply-To: <94375@nixpkgs.nixlore.dev>
+References: <94375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94378/commits/386d5c1be11fa5cb29aac7359c9b43dae0028d89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-667346966
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can confirm the 2 issues:
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index acd4c9fcacce..a548177567ce 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -30,11 +30,11 @@ let
- in
- mkDerivation rec {
-   pname = "calibre";
--  version = "4.19.0";
-+  version = "4.22.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1kpj65spwr9m88vshsljpdrw5jy7bbpqgqcrvqb17abh7fnnrb4x";
-+    sha256 = "0d0wmd3ijk8px1d662igal4lfmpyzynfzs6ms1bb9nf42mq2pxai";
-   };
- 
-   patches = [
+> A user dbus is never spawned and the environment variable DBUS_SESSION_BUS_ADDRESS is not set. Some programs relying on dbus fail. For example, when gpg asks for a password, pinentry has to fall back to a non X version.
+
+I fixed that for my self with this in my `.xinitrc`:
+
+```
+if test -z "$DBUS_SESSION_BUS_ADDRESS"; then
+	eval $(dbus-launch --exit-with-session --sh-syntax)
+fi
+systemctl --user import-environment DISPLAY XAUTHORITY
+
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+	dbus-update-activation-environment --all --systemd --verbose
+fi
+```
+
+And only then, I had no issues at all with dbus related programs.
+
+Besides that, I can also confirm the 2nd issue but it was harmless and unsolvable for as far as I searched.
