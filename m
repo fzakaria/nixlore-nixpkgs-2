@@ -1,51 +1,89 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python2.pkgs.werkzeug: disable tests
-Date: Fri, 31 Jul 2020 08:58:14 +0000
-Message-ID: <94310.patch.40cede42ac2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.wheel: 0.33.6 -> 0.34.2
+Date: Fri, 31 Jul 2020 08:58:15 +0000
+Message-ID: <94310.patch.94b468e72e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/40cede42ac2f700c7e522037dc239ceefaabb8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/94b468e72e7e3e38e3567d5dcf3cb6befd7f0192
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- .../python-modules/werkzeug/default.nix            | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/wheel/default.nix          | 38 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index c3778609e576..a4146d4d3b12 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, buildPythonPackage, fetchPypi
- , itsdangerous, hypothesis
--, pytest, requests
-+, pytestCheckHook, requests
- , pytest-timeout
-+, isPy3k
-  }:
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 4527006fadd5..fd93cbdcea37 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -1,41 +1,51 @@
+ { lib
+-, setuptools
+-, pip
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pytest
+-, pytestcov
+-, coverage
+-, jsonschema
+ , bootstrapped-pip
++, setuptools
+ }:
  
  buildPythonPackage rec {
-@@ -14,11 +15,14 @@ buildPythonPackage rec {
+   pname = "wheel";
+-  version = "0.33.6";
++  version = "0.34.2";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    sha256 = "1bg4bxazsjxp621ymaykd8l75k7rvcvwawlipmjk7nsrl72l4p0s";
++    sha256 = "1mwh35ycv07ajnpcjc4rjdmndh6nyg03gdgag5m8c2af7z1xlcmj";
+     name = "${pname}-${version}-source";
    };
  
-   propagatedBuildInputs = [ itsdangerous ];
--  checkInputs = [ pytest requests hypothesis pytest-timeout ];
-+  checkInputs = [ pytestCheckHook requests hypothesis pytest-timeout ];
- 
--  checkPhase = ''
--    pytest ${stdenv.lib.optionalString stdenv.isDarwin "-k 'not test_get_machine_id'"}
--  '';
-+  disabledTests = stdenv.lib.optionals stdenv.isDarwin [
-+    "test_get_machine_id"
+-  checkInputs = [ pytest pytestcov coverage ];
+-  nativeBuildInputs = [ bootstrapped-pip setuptools ];
++  nativeBuildInputs = [
++    bootstrapped-pip
++    setuptools
 +  ];
-+
-+  # Python 2 pytest fails with INTERNALERROR due to a deprecation warning.
-+  doCheck = isPy3k;
  
-   meta = with stdenv.lib; {
-     homepage = "https://palletsprojects.com/p/werkzeug/";
+-  catchConflicts = false;
+   # No tests in archive
+   doCheck = false;
++  pythonImportsCheck = [ "wheel" ];
+ 
+   # We add this flag to ignore the copy installed by bootstrapped-pip
+   pipInstallFlags = [ "--ignore-installed" ];
+ 
+-  meta = {
+-    description = "A built-package format for Python";
+-    license = with lib.licenses; [ mit ];
++  meta = with lib; {
+     homepage = "https://bitbucket.org/pypa/wheel/";
++    description = "A built-package format for Python";
++    longDescription = ''
++      This library is the reference implementation of the Python wheel packaging standard,
++      as defined in PEP 427.
++
++      It has two different roles:
++
++      - A setuptools extension for building wheels that provides the bdist_wheel setuptools command
++      - A command line tool for working with wheel files
++
++      It should be noted that wheel is not intended to be used as a library,
++      and as such there is no stable, public API.
++    '';
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ siriobalmelli ];
+   };
+ }
