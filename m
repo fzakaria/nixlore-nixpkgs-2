@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/50] postfix-exporter: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:27:16 +0000
-Message-ID: <94354.patch.e5a0c1cec1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/50] nixpart_0_4: use lib.getLib systemd instead of systemd.lib
+Date: Fri, 31 Jul 2020 16:27:17 +0000
+Message-ID: <94354.patch.2d41f0f3f01f@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/e5a0c1cec1cf4e60ad5938b172a0e006a20b6cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/2d41f0f3f01f88925fc51907ee951d69eac21005
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/servers/monitoring/prometheus/postfix-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/nixpart/0.4/blivet.nix          | 2 +-
+ pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix b/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-index 506d334a921b..c66373e92982 100644
---- a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, nixosTests
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub, makeWrapper, nixosTests
- , systemd, withSystemdSupport ? true }:
- 
- with stdenv.lib;
-@@ -44,7 +44,7 @@ buildGoPackage rec {
- 
-   postInstall = optionalString withSystemdSupport ''
-     wrapProgram $out/bin/postfix_exporter \
--      --prefix LD_LIBRARY_PATH : "${systemd.lib}/lib"
-+      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/blivet.nix b/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
+index b05abd72bac7..6ba29cb98d40 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/blivet.nix
+@@ -30,7 +30,7 @@ buildPythonApplication rec {
+     sed -i -e 's|"lsof"|"${lsof}/bin/lsof"|' blivet/formats/fs.py
+     sed -i -r -e 's|"(u?mount)"|"${utillinux.bin}/bin/\1"|' blivet/util.py
+     sed -i -e '/find_library/,/find_library/ {
+-      c libudev = "${systemd.lib}/lib/libudev.so.1"
++      c libudev = "${stdenv.lib.getLib systemd}/lib/libudev.so.1"
+     }' blivet/pyudev.py
    '';
  
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) postfix; };
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
+index ffed57e6345e..36525e6fa3cd 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/multipath-tools.nix
+@@ -36,8 +36,8 @@ stdenv.mkDerivation rec {
+       substituteInPlace kpartx/kpartx.rules --replace /sbin/kpartx $out/sbin/kpartx
+       substituteInPlace kpartx/kpartx_id --replace /sbin/dmsetup ${lvm2}/sbin/dmsetup
+ 
+-      substituteInPlace libmultipath/defaults.h --replace /lib/udev/scsi_id ${systemd.lib}/lib/udev/scsi_id
+-      substituteInPlace libmultipath/hwtable.c --replace /lib/udev/scsi_id ${systemd.lib}/lib/udev/scsi_id
++      substituteInPlace libmultipath/defaults.h --replace /lib/udev/scsi_id ${stdenv.lib.getLib systemd}/lib/udev/scsi_id
++      substituteInPlace libmultipath/hwtable.c --replace /lib/udev/scsi_id ${stdenv.lib.getLib systemd}/lib/udev/scsi_id
+ 
+       sed -i -re '
+          s,^( *#define +DEFAULT_MULTIPATHDIR\>).*,\1 "'"$out/lib/multipath"'",
