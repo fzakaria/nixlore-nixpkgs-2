@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DavidGriffith" <DavidGriffith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.binwalk: add dependencies
-Date: Fri, 31 Jul 2020 17:16:02 +0000
-Message-ID: <94268.rc463732033@nixpkgs.nixlore.dev>
-In-Reply-To: <94268.rc463712718@nixpkgs.nixlore.dev>
-References: <94268@nixpkgs.nixlore.dev> <94268.rc463712718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inform6: init at 6.34-6.12.2
+Date: Fri, 31 Jul 2020 17:24:28 +0000
+Message-ID: <94105.c667240928@nixpkgs.nixlore.dev>
+In-Reply-To: <94105@nixpkgs.nixlore.dev>
+References: <94105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94268#discussion_r463732033
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94105#issuecomment-667240928
+X-GitHub-Login: DavidGriffith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cramfsprogs/include-sysmacros.patch b/pkgs/os-specific/linux/cramfsprogs/include-sysmacros.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index a2ef018959d..bec83c112d1 100644
-> +--- a/mkcramfs.c
-> ++++ b/mkcramfs.c
-> +@@ -22,6 +22,7 @@
-> +  * If you change the disk format of cramfs, please update fs/cramfs/README.
-> +  */
-> +
-> ++#include <sys/sysmacros.h>
-
-:(, do you mind adding a comment then? that's unfortunate
+This looks okay to me.
