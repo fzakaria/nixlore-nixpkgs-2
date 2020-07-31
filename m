@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python: Chameleon: 3.7.2 -> 3.7.4
-Date: Fri, 31 Jul 2020 08:58:52 +0000
-Message-ID: <94310.patch.d89f52dcfa9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python: cheroot: 8.3.0 -> 8.3.1
+Date: Fri, 31 Jul 2020 08:58:53 +0000
+Message-ID: <94310.patch.0e5a5de3ed78@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/d89f52dcfa9d15620bce654649979d3bf0b7159d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/0e5a5de3ed78afa2cc8edfa30257acf77dff5c7c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chameleon/default.nix | 4 ++--
+ pkgs/development/python-modules/cheroot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chameleon/default.nix b/pkgs/development/python-modules/chameleon/default.nix
-index 56cbae2befa0..96bd1aa8aaaf 100644
---- a/pkgs/development/python-modules/chameleon/default.nix
-+++ b/pkgs/development/python-modules/chameleon/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
+index 1ea6b87fa00a..d900190a363d 100644
+--- a/pkgs/development/python-modules/cheroot/default.nix
++++ b/pkgs/development/python-modules/cheroot/default.nix
+@@ -17,13 +17,13 @@
  
  buildPythonPackage rec {
-   pname = "Chameleon";
--  version = "3.7.2";
-+  version = "3.7.4";
+   pname = "cheroot";
+-  version = "8.3.0";
++  version = "8.3.1";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7adc331eb039d5c458cd78e42a76f8e470953f004ddf297bd57aa1501392aec9";
-+    sha256 = "37c01c9af720bc80a0097ebc07eb41e802917ad0006c9a77dc158479c087664b";
+-    sha256 = "a0577e1f28661727d472671a7cc4e0c12ea0cbc5220265e70f00a8b8cb628931";
++    sha256 = "7076d5845f64d729e4155ec2650ad24ee70209340d11b9e619a82e9210a579b8";
    };
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ setuptools_scm setuptools-scm-git-archive ];
