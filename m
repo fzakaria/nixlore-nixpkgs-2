@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/50] filebeat7: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:27:14 +0000
-Message-ID: <94354.patch.05a61fc30a20@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/50] loki: use lib.getLib systemd instead of systemd.lib
+Date: Fri, 31 Jul 2020 16:27:15 +0000
+Message-ID: <94354.patch.68debbe0cbc7@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/05a61fc30a2046a5c671feb602cfdc33314dcbc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/68debbe0cbc74e769247d21faf9c7a624b305500
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/misc/logging/beats/7.x.nix | 4 ++--
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
-index 61c89339fe70..465051d3726e 100644
---- a/pkgs/misc/logging/beats/7.x.nix
-+++ b/pkgs/misc/logging/beats/7.x.nix
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 668695aa8df2..cf1d5f23ff31 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, elk7Version, buildGoPackage, libpcap, systemd }:
-+{ stdenv, lib, fetchFromGitHub, elk7Version, buildGoPackage, libpcap, systemd }:
+-{ stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, systemd }:
++{ stdenv, lib, buildGoPackage, fetchFromGitHub, makeWrapper, systemd }:
  
- let beat = package : extraArgs : buildGoPackage (rec {
-       name = "${package}-${version}";
-@@ -45,7 +45,7 @@ in {
-       journal entries from Linuxes with systemd.
-     '';
-     buildInputs = [ systemd.dev ];
--    postFixup = let libPath = stdenv.lib.makeLibraryPath [ systemd.lib ]; in ''
-+    postFixup = let libPath = stdenv.lib.makeLibraryPath [ (lib.getLib systemd) ]; in ''
-       patchelf --set-rpath ${libPath} "$out/bin/journalbeat"
-     '';
-   };
+ buildGoPackage rec {
+   version = "1.5.0";
+@@ -25,7 +25,7 @@ buildGoPackage rec {
+ 
+   preFixup = stdenv.lib.optionalString stdenv.isLinux ''
+     wrapProgram $out/bin/promtail \
+-      --prefix LD_LIBRARY_PATH : "${systemd.lib}/lib"
++      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
+   '';
+ 
+   meta = with stdenv.lib; {
