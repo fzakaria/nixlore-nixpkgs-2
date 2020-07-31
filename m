@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Fri, 31 Jul 2020 16:06:39 +0000
-Message-ID: <93365.rc463698977@nixpkgs.nixlore.dev>
-In-Reply-To: <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev> <93365.patch.01f5b9aabaed@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 17:22:57 +0000
+Message-ID: <93365.rc463735129@nixpkgs.nixlore.dev>
+In-Reply-To: <93365.rc463698977@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev> <93365.rc463698977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r463698977
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r463735129
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ makeWrapper vim-customized];
 
-```suggestion
-  nativeBuildInputs = [ makeWrapper vim-customized ];
-```
+You're really digging deep for the _nit_ feedback lol.
