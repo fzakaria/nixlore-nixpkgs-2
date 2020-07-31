@@ -1,40 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cava: 0.7.1 -> 0.7.2
-Date: Fri, 31 Jul 2020 22:44:04 +0000
-Message-ID: <94386.patch.a1af43a7f7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <94386@nixpkgs.nixlore.dev>
-References: <94386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200505 -> 8.11.20200731
+Date: Fri, 31 Jul 2020 22:54:01 +0000
+Message-ID: <94321.c667418087@nixpkgs.nixlore.dev>
+In-Reply-To: <94321@nixpkgs.nixlore.dev>
+References: <94321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94386/commits/a1af43a7f7bf057bedf36488246af39486b50356
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94321#issuecomment-667418087
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like ofborgs `aarch64-linux` build has failed `x86_64-linux` build has timed out. Even though I built both on my NixOS x86_64 system. I do not have an ARM system, so if anyone else can debug it, here's the error:
 
-diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
-index f4028807ffc4..26cc8cd78da3 100644
---- a/pkgs/applications/audio/cava/default.nix
-+++ b/pkgs/applications/audio/cava/default.nix
-@@ -3,7 +3,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cava";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   buildInputs = [
-     alsaLib
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     owner = "karlstav";
-     repo = "cava";
-     rev = version;
--    sha256 = "0p2g3xxl2n425bghs1qnff30jaj9cba94j2gbhgxmwaxhz26vbk7";
-+    sha256 = "1chc08spjf5i17n8y48aqzdxsj8vvf0r2l62ldw2pqgw60dacvs1";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+```
+rts/Libdw.c:363:6: error: #error "Please implement set_initial_registers() for your arch"
+  363 | #    error "Please implement set_initial_registers() for your arch"
+      |      ^~~~~
+rts/ghc.mk:585: rts/dist/build/.depend-v-p-dyn-l-debug-thr-thr_debug-thr_l-thr_p-debug_dyn-thr_dyn-thr_debug_dyn-l_dyn-thr_l_dyn-thr_debug_p-debug_p.c_asm: No such file or directory
+```
