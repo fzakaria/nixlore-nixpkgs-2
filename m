@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python: msgpack-numpy: 0.4.6.post0 -> 0.4.6.1
-Date: Fri, 31 Jul 2020 08:59:38 +0000
-Message-ID: <94310.patch.a947738ba185@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python: nbclient: 0.4.0 -> 0.4.1
+Date: Fri, 31 Jul 2020 08:59:39 +0000
+Message-ID: <94310.patch.85bceb2380b8@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/a947738ba18528c4f382275571909aa8cd826f6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/85bceb2380b8739dfbe63170c93e44c396368b94
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
+ pkgs/development/python-modules/nbclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
-index 9be30fff5383..d380f18f7729 100644
---- a/pkgs/development/python-modules/msgpack-numpy/default.nix
-+++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+index 18704eaee08b..990854b10988 100644
+--- a/pkgs/development/python-modules/nbclient/default.nix
++++ b/pkgs/development/python-modules/nbclient/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "msgpack-numpy";
--  version = "0.4.6.post0";
-+  version = "0.4.6.1";
+   pname = "nbclient";
+-  version = "0.4.0";
++  version = "0.4.1";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "dfcb0c9cb5850e656344ac464a260e7b8b9b1c62d77c2e1d3d9ef15a88f1df6b";
-+    sha256 = "9f9b57abb2b155c2d3e411c2dd5b98f14998bd053a20c6ed0ab64a6ceb8ad51d";
+-    sha256 = "1id6m2dllkjpbv2w0yazxhlkhdd9cac6lxv9csf053il9wq322lk";
++    sha256 = "31fdb4bd45ebcd98eeda01e2c38fb391eae8a8480bdddbebb6cfd088486948a7";
    };
  
-   buildInputs = [
+   checkInputs = [ pytest xmltodict nbconvert ipywidgets ];
