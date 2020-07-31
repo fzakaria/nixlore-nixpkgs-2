@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resilio-sync: 2.7.1 -> 2.7.2
-Date: Fri, 31 Jul 2020 15:17:23 +0000
-Message-ID: <93630.c667174871@nixpkgs.nixlore.dev>
-In-Reply-To: <93630@nixpkgs.nixlore.dev>
-References: <93630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faac/faad2: other homepage
+Date: Fri, 31 Jul 2020 15:25:04 +0000
+Message-ID: <93626.c667179220@nixpkgs.nixlore.dev>
+In-Reply-To: <93626@nixpkgs.nixlore.dev>
+References: <93626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93630#issuecomment-667174871
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93626#issuecomment-667179220
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/237
+/marvin opt-in
