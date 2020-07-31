@@ -1,34 +1,45 @@
-From: "Richard Marko" <srk@48.io>
+From: "Victor Nawothnig" <Victor.Nawothnig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] haskellPackages.zre: use repline_0_4_0_0
-Date: Fri, 31 Jul 2020 15:30:37 +0000
-Message-ID: <94347.patch.d834fc7d630f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] bytebuild: disable test suite
+Date: Fri, 31 Jul 2020 15:30:38 +0000
+Message-ID: <94347.patch.907b898383b0@nixpkgs.nixlore.dev>
 In-Reply-To: <94347@nixpkgs.nixlore.dev>
 References: <94347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94347/commits/d834fc7d630ff6361fd006cb61c9277dc75500f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94347/commits/907b898383b0070dd8550c95740b645418582e6a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dc5ce78461d6..578db07300ae 100644
+index 578db07300ae..9879c8e6fdc7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1454,4 +1454,11 @@ self: super: {
-   # Testsuite trying to run `which haskeline-examples-Test`
-   haskeline_0_8_0_0 = dontCheck super.haskeline_0_8_0_0;
+@@ -460,6 +460,9 @@ self: super: {
+   bytestring-strict-builder = dontCheck super.bytestring-strict-builder;
+   bytestring-tree-builder = dontCheck super.bytestring-tree-builder;
  
-+  # Requires repline 0.4 which is the default only for ghc8101, override for the rest
-+  zre = super.zre.override {
-+    repline = self.repline_0_4_0_0.override {
-+      haskeline = self.haskeline_0_8_0_0;
-+    };
-+  };
++  # https://github.com/byteverse/bytebuild/issues/19
++  bytebuild = dontCheck super.bytebuild;
 +
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # https://github.com/ndmitchell/shake/issues/206
+   # https://github.com/ndmitchell/shake/issues/267
+   shake = overrideCabal super.shake (drv: { doCheck = !pkgs.stdenv.isDarwin && false; });
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index ed636cdc33c4..024a2ed132fb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3562,7 +3562,6 @@ broken-packages:
+   - byline
+   - bytable
+   - bytearray-parsing
+-  - bytebuild
+   - bytelog
+   - bytestring-arbitrary
+   - bytestring-builder-varword
