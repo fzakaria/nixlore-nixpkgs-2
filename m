@@ -1,15 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pop-gtk: 2020-04-22 -> 2020-06-30
-Date: Fri, 31 Jul 2020 15:12:36 +0000
-Message-ID: <94311.merged.1596208356@nixpkgs.nixlore.dev>
-In-Reply-To: <94311@nixpkgs.nixlore.dev>
-References: <94311@nixpkgs.nixlore.dev>
+Subject: Re: Frama-c: No Why3 provers detected
+Date: Fri, 31 Jul 2020 15:13:48 +0000
+Message-ID: <94344.c667172916@nixpkgs.nixlore.dev>
+In-Reply-To: <94344@nixpkgs.nixlore.dev>
+References: <94344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94311
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94344#issuecomment-667172916
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9839afde137def698fd38d689ce33fcee6e05beb.
+I also ran into this situation. I also don't know if there's any good way to solve this in nixpkgs.
+Perhaps it is best to address this at Frama-C's side (documentation)?
