@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python: cachelib: 0.1 -> 0.1.1
-Date: Fri, 31 Jul 2020 08:58:47 +0000
-Message-ID: <94310.patch.9a3e69c9bcdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python: cachetools: 4.1.0 -> 4.1.1
+Date: Fri, 31 Jul 2020 08:58:48 +0000
+Message-ID: <94310.patch.a043299992f1@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/9a3e69c9bcdbc5758b6faa801a37f3818c3aa39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/a043299992f12ce2272860fea8be435453b602e7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cachelib/default.nix | 4 ++--
+ pkgs/development/python-modules/cachetools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachelib/default.nix b/pkgs/development/python-modules/cachelib/default.nix
-index 703f3797d1bf..e73bbaa28a69 100644
---- a/pkgs/development/python-modules/cachelib/default.nix
-+++ b/pkgs/development/python-modules/cachelib/default.nix
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index f22d4fc08852..6cc6c45137f5 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "cachelib";
--  version = "0.1";
-+  version = "0.1.1";
+   pname = "cachetools";
+-  version = "4.1.0";
++  version = "4.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "13dfv0a4ahgx0wmpqv8jqhshim4229p9c1c7gcsra81pkm89p24b";
-+    sha256 = "47e95a67d68c729cbad63285a790a06f0e0d27d71624c6e44c1ec3456bb4476f";
+-    sha256 = "1d057645db16ca7fe1f3bd953558897603d6f0b9c51ed9d11eb4d071ec4e2aab";
++    sha256 = "bbaa39c3dede00175df2dc2b03d0cf18dd2d32a7de7beb68072d13043c9edb20";
    };
  
    meta = with stdenv.lib; {
