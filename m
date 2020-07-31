@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
-Date: Fri, 31 Jul 2020 04:02:08 +0000
-Message-ID: <94251.r458902829@nixpkgs.nixlore.dev>
-In-Reply-To: <94251@nixpkgs.nixlore.dev>
-References: <94251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build{Go,Rust}Package packages: editorconfig fixes
+Date: Fri, 31 Jul 2020 04:11:04 +0000
+Message-ID: <94281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94251#pullrequestreview-458902829
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94281
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks good to me.
-
-cc @peti and @maralorn about this as well.
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94281
+base-commit: ccd458053b0eaf66c1f639ee1396248d8f4431e2
