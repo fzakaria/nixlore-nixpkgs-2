@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/50] encryptr: use lib.getLib systemd instead of systemd.lib
-Date: Fri, 31 Jul 2020 16:27:20 +0000
-Message-ID: <94354.patch.135158c8c6ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/50] wire-desktop: use lib.getLib udev instead of udev.lib
+Date: Fri, 31 Jul 2020 16:27:21 +0000
+Message-ID: <94354.patch.a89a4ae87e02@nixpkgs.nixlore.dev>
 In-Reply-To: <94354@nixpkgs.nixlore.dev>
 References: <94354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/135158c8c6ade75f9414008c0141df9b31b4ed57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354/commits/a89a4ae87e02a398af3158c0776acae989010200
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/tools/security/encryptr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/wire-desktop/default.nix     | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/encryptr/default.nix b/pkgs/tools/security/encryptr/default.nix
-index b4c2bef2cf40..62311a41da37 100644
---- a/pkgs/tools/security/encryptr/default.nix
-+++ b/pkgs/tools/security/encryptr/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, glib, nss, nspr, gconf, fontconfig, freetype
-+{ stdenv, lib, fetchurl, glib, nss, nspr, gconf, fontconfig, freetype
- , pango , cairo, libX11 , libXi, libXcursor, libXext, libXfixes
- , libXrender, libXcomposite , alsaLib, libXdamage, libXtst, libXrandr
- , expat, libcap, systemd , dbus, gtk2 , gdk-pixbuf, libnotify
-@@ -36,7 +36,7 @@ in stdenv.mkDerivation rec {
-     cp -v {encryptr-bin,icudtl.dat,nw.pak} $out/bin
-     mv -v $out/bin/encryptr{-bin,}
-     cp -v lib* $out/lib
--    ln -sv ${systemd.lib}/lib/libudev.so.1 $out/lib/libudev.so.0
-+    ln -sv ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 532eeb1d0387..48eb1ef202c0 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -5,6 +5,7 @@
+ , makeDesktopItem
+ , makeWrapper
+ , stdenv
++, lib
+ , udev
+ , wrapGAppsHook
+ , cpio
+@@ -107,7 +108,7 @@ let
+     '';
  
-     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-              --set-rpath $out/lib:${rpath} \
+     runtimeDependencies = [
+-      udev.lib
++      (lib.getLib udev)
+     ];
+ 
+     postFixup = ''
