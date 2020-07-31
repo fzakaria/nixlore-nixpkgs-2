@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.17.0 -> 1.18.0
-Date: Fri, 31 Jul 2020 12:51:36 +0000
-Message-ID: <94237.c667103871@nixpkgs.nixlore.dev>
-In-Reply-To: <94237@nixpkgs.nixlore.dev>
-References: <94237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Fri, 31 Jul 2020 13:04:55 +0000
+Message-ID: <94291.rc463598419@nixpkgs.nixlore.dev>
+In-Reply-To: <94291.rc463554982@nixpkgs.nixlore.dev>
+References: <94291@nixpkgs.nixlore.dev> <94291.rc463554982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94237#issuecomment-667103871
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r463598419
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as c9f5211b769a2edc46037cafcdf4e15b694820d6
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -446,8 +446,10 @@ in
+>          Type = "simple";
+>          User = cfg.user;
+>          Group = "gitea";
+> +        RuntimeDirectory = "gitea";
+> +        RuntimeDirectoryMode = "0755";
+>          WorkingDirectory = cfg.stateDir;
+> -        ExecStart = "${gitea}/bin/gitea web";
+> +        ExecStart = "${gitea}/bin/gitea web --pid /run/gitea/gitea.pid";
+
+By default, Gitea puts its pid in `/var/run/gitea.pid`, not sure about other effects though
