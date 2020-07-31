@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: mapsplotlib: 1.2.0 -> 1.2.1
-Date: Fri, 31 Jul 2020 08:59:37 +0000
-Message-ID: <94310.patch.6fee146421b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: msgpack-numpy: 0.4.6.post0 -> 0.4.6.1
+Date: Fri, 31 Jul 2020 08:59:38 +0000
+Message-ID: <94310.patch.a947738ba185@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/6fee146421b9d88acaa3f33d2873334ae57cd16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/a947738ba18528c4f382275571909aa8cd826f6a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mapsplotlib/default.nix | 4 ++--
+ pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mapsplotlib/default.nix b/pkgs/development/python-modules/mapsplotlib/default.nix
-index a5dd00971d0a..d21d09571ad1 100644
---- a/pkgs/development/python-modules/mapsplotlib/default.nix
-+++ b/pkgs/development/python-modules/mapsplotlib/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
+index 9be30fff5383..d380f18f7729 100644
+--- a/pkgs/development/python-modules/msgpack-numpy/default.nix
++++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "mapsplotlib";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   disabled = isPy3k;
+   pname = "msgpack-numpy";
+-  version = "0.4.6.post0";
++  version = "0.4.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e0a18aa0d134407aab6130c314596732d129ff98f9a6084640a07a5b8656f836";
-+    sha256 = "7650754e3175f13a1cb4406a62e4cfeb424036377992b9c3c2e3f6c2404d06b3";
+-    sha256 = "dfcb0c9cb5850e656344ac464a260e7b8b9b1c62d77c2e1d3d9ef15a88f1df6b";
++    sha256 = "9f9b57abb2b155c2d3e411c2dd5b98f14998bd053a20c6ed0ab64a6ceb8ad51d";
    };
  
-   propagatedBuildInputs = [ matplotlib scipy pandas requests pillow ];
+   buildInputs = [
