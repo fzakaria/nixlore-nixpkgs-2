@@ -1,27 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "aiverson" <aiverson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
-Date: Fri, 31 Jul 2020 20:54:39 +0000
-Message-ID: <93365.rc463833304@nixpkgs.nixlore.dev>
-In-Reply-To: <93365.rc456686539@nixpkgs.nixlore.dev>
-References: <93365@nixpkgs.nixlore.dev> <93365.rc456686539@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch several Zachtronics games.
+Date: Fri, 31 Jul 2020 22:49:11 +0000
+Message-ID: <93205.c667416974@nixpkgs.nixlore.dev>
+In-Reply-To: <93205@nixpkgs.nixlore.dev>
+References: <93205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#discussion_r463833304
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-667416974
+X-GitHub-Login: aiverson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/spacevim/default.nix b/pkgs/applications/editors/spacevim/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  spacevimdir = writeTextDir "/init.toml" config;
-> +
-> +  spacevim = mkDerivation {
-> +    name = "spacevim";
-> +    src = fetchFromGitHub {
-> +      owner = "SpaceVim";
-> +      repo = "SpaceVim";
-> +      rev = "c937c0e2fd37207c36c8c5e53b36c41d7222fee6";
+Testing with the PR also fails to launch the game on my system. I used the steam validate local files tool to ensure that my local install is intact first. The logs seem the same as well, complaining about /etc/ld.so.cache.
 
-As an outsider: I'm in favor as a user of having `pname` be the package name; _unstable_ feels itself like a version moniker.
+And I did verify that I was using the new steam command to test using `which`.
