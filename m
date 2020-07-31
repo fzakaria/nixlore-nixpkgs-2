@@ -1,17 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Telegraf
-Date: Fri, 31 Jul 2020 12:29:15 +0000
-Message-ID: <94333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegraf: 1.14.5 -> 1.15.1
+Date: Fri, 31 Jul 2020 12:29:16 +0000
+Message-ID: <94333.patch.f68c979ac271@nixpkgs.nixlore.dev>
+In-Reply-To: <94333@nixpkgs.nixlore.dev>
+References: <94333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94333/commits/f68c979ac271ca866e3ce163164fac44eeef7356
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build on top of https://github.com/NixOS/nixpkgs/pull/94320
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94333
-base-commit: 8738de2346d73527038c531619974354a8ae344b
+ pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index dbc0b4b4c598..3b957f28c7a4 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "telegraf";
+-  version = "1.14.5";
++  version = "1.15.1";
+ 
+   goPackagePath = "github.com/influxdata/telegraf";
+ 
+@@ -14,10 +14,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "1rnrg1q0dylr62cfkzspp47w818cja3hs6bbarcksmp0s23rq6lz";
++    sha256 = "0chi1ip7h7vplsyjvsfm9zbxjfdmgk17r16j70i9492dwln9frhj";
+   };
+ 
+-  vendorSha256 = "1mjlakf88fa75qldkz62aja0wn0m6xqfr45vjy0lwpi0adc0fz70";
++  vendorSha256 = "02cfmky0zbhfwnr7c902k79az9pcywha9x7vsm82r2qqdhx1h9kz";
+ 
+   buildFlagsArray = [ ''-ldflags=
+     -w -s -X main.version=${version}
