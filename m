@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python: awkward: 0.12.21 -> 0.12.22
-Date: Fri, 31 Jul 2020 08:58:36 +0000
-Message-ID: <94310.patch.e90e891e73d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python: awkward1: 0.2.24 -> 0.2.27
+Date: Fri, 31 Jul 2020 08:58:37 +0000
+Message-ID: <94310.patch.7d331d64ea8d@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/e90e891e73d5f547a7eb3d01a9070b378d0dcdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/7d331d64ea8de0ce4e595ac78b380790fda71972
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
+ pkgs/development/python-modules/awkward1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 10e8355297cf..bff57f554d7c 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
+diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
+index 3b53dd0eeb7b..635ffac26388 100644
+--- a/pkgs/development/python-modules/awkward1/default.nix
++++ b/pkgs/development/python-modules/awkward1/default.nix
 @@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "awkward";
--  version = "0.12.21";
-+  version = "0.12.22";
+   pname = "awkward1";
+-  version = "0.2.24";
++  version = "0.2.27";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1253f1d85bda79a45d209ea467e4ba6fcaa5354c317c194945dc354a259f5aa8";
-+    sha256 = "185d93588c4cc150b2426b2764cdf2370f1807c607c1b4b057c66b2a08720c43";
+-    sha256 = "d2f4c9e3153ba18e3ef867c4804e3f17aefd0cc32b5174b38718d06ada4503e9";
++    sha256 = "c868437aabb2e95efbc522c43d47cac42e1c61904c7ddbebf2f41c6b63bb9c6f";
    };
  
-   nativeBuildInputs = [ pytestrunner ];
+   nativeBuildInputs = [ cmake ];
