@@ -1,32 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cot: init at 2.2.1
-Date: Fri, 31 Jul 2020 22:27:38 +0000
-Message-ID: <94179.rc463872129@nixpkgs.nixlore.dev>
-In-Reply-To: <94179.rc462816204@nixpkgs.nixlore.dev>
-References: <94179@nixpkgs.nixlore.dev> <94179.rc462816204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-deny: 0.7.0 -> 0.8.5
+Date: Fri, 31 Jul 2020 22:28:42 +0000
+Message-ID: <94367.c667412277@nixpkgs.nixlore.dev>
+In-Reply-To: <94367@nixpkgs.nixlore.dev>
+References: <94367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94179#discussion_r463872129
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94367#issuecomment-667412277
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  checkInputs = [ mock pytest ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # ignore files containing failing tests
-> +    pytest \
-> +      --ignore=COT/commands/tests/test_add_disk.py \
+@matthiasbeyer the issue is reproducible with 0.7.1 and 0.7.2 when building the sources in a git checkout where all dependencies are fetched using `cargo vendor`, so the vendoring seems to be the culprit.
 
-disabledTests relate to filtering the test names. 
-
-You should be able to use bash expansion as well, but I haven't used this with pytestFlagsArray:
-```
-"--ignore=COT/disks/tests/test_{vmdk,qcow2,raw,iso}.py"
-```
+For me it'd be fine to skip the test for now as it's an upstream bug, however we should report this problem to the developers.
