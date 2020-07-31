@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tig: Don't install the broken ZSH completion
-Date: Fri, 31 Jul 2020 19:03:24 +0000
-Message-ID: <94368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tig: Don't install the broken ZSH completion
+Date: Fri, 31 Jul 2020 19:03:25 +0000
+Message-ID: <94368.patch.e9c36545a7d2@nixpkgs.nixlore.dev>
+In-Reply-To: <94368@nixpkgs.nixlore.dev>
+References: <94368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94368/commits/e9c36545a7d2f451d0d21f517ca8e8b291247f84
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,35 +21,30 @@ For the meantime it seems best to simply not install it anymore so that
 the fallback implementation from ZSH can be used (more inaccurate as the
 git-log completion is reused but it is helpful to complete remotes,
 branches, tags, etc. and doesn't emit an error to the console).
-
-###### Motivation for this change
-
-Without this change (errors and broken output when trying to use the completion):
-```console
-$ tig orWARNING: this script is deprecated, please see git-completion.zsh
-__git_complete: command not found
-
-$ tig __tig_main: command not found
-                tig ori__tig_main: command not found
-file            tig ori__tig_main: command not found
-Sorry, no matchetig ori   
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @bjornfor @domenkozar @qknight @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94368
-base-commit: c31de496b516767194c58ccb56c60cfae52dbbc1
+ .../version-management/git-and-tools/tig/default.nix     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+index cb03a9b42a25..9415c0eecf16 100644
+--- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+@@ -34,13 +34,14 @@ stdenv.mkDerivation rec {
+     # fixes tig-completion __git-complete dependency
+     sed -i '1s;^;source ${git}/share/bash-completion/completions/git\n;' contrib/tig-completion.bash
+ 
+-    substituteInPlace contrib/tig-completion.zsh \
+-      --replace 'e=$(dirname ''${funcsourcetrace[1]%:*})/tig-completion.bash' "e=$out/share/bash-completion/completions/tig"
+-
+     install -D contrib/tig-completion.bash $out/share/bash-completion/completions/tig
+-    install -D contrib/tig-completion.zsh $out/share/zsh/site-functions/_tig
+     cp contrib/vim.tigrc $out/etc/
+ 
++    # Note: Until https://github.com/jonas/tig/issues/940 is resolved it is best
++    # not to install the ZSH completion so that the fallback implemenation from
++    # ZSH can be used (Completion/Unix/Command/_git: "_tig () { _git-log }"):
++    #install -D contrib/tig-completion.zsh $out/share/zsh/site-functions/_tig
++
+     wrapProgram $out/bin/tig \
+       --prefix PATH ':' "${git}/bin"
+   '';
