@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: nbval: 0.9.5 -> 0.9.6
-Date: Fri, 31 Jul 2020 08:59:40 +0000
-Message-ID: <94310.patch.263abdf68d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: netCDF4: 1.5.3 -> 1.5.4
+Date: Fri, 31 Jul 2020 08:59:41 +0000
+Message-ID: <94310.patch.ab48efc8c2ce@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/263abdf68d053e7fb9b46535e019a238fa485a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/ab48efc8c2ce8d1de1b70d5e93614073dab5a679
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbval/default.nix | 4 ++--
+ pkgs/development/python-modules/netcdf4/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
-index 41f5425317d6..198f139b1128 100644
---- a/pkgs/development/python-modules/nbval/default.nix
-+++ b/pkgs/development/python-modules/nbval/default.nix
-@@ -15,11 +15,11 @@
- 
+diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+index 62373ebc42d6..874ca53d34fb 100644
+--- a/pkgs/development/python-modules/netcdf4/default.nix
++++ b/pkgs/development/python-modules/netcdf4/default.nix
+@@ -3,13 +3,13 @@
+ }:
  buildPythonPackage rec {
-   pname = "nbval";
--  version = "0.9.5";
-+  version = "0.9.6";
+   pname = "netCDF4";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1xh2p7g5s5g06caaraf3dsz69bpj7dgw2h3ss67kci789aspnwp8";
-+    sha256 = "cfefcd2ef66ee2d337d0b252c6bcec4023384eb32e8b9e5fcc3ac80ab8cd7d40";
+-    sha256 = "2a3ca855848f4bbf07fac366da77a681fcead18c0a8813d91d46302f562dc3be";
++    sha256 = "941de6f3623b6474ecb4d043be5990690f7af4cf0d593b31be912627fe5aad03";
    };
  
-   checkInputs = [
+   checkInputs = [ pytest ];
