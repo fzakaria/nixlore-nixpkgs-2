@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python: sounddevice: 0.3.15 -> 0.4.0
-Date: Fri, 31 Jul 2020 08:58:21 +0000
-Message-ID: <94310.patch.2f3481f41c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python: tqdm: 4.47.0 -> 4.48.0
+Date: Fri, 31 Jul 2020 08:58:22 +0000
+Message-ID: <94310.patch.10ac40d4c8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/2f3481f41c9b0a596aa3ff288e5fd07315e5f2b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/10ac40d4c8e9701a4ce82b79b33fa89ed4b11a12
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sounddevice/default.nix | 4 ++--
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sounddevice/default.nix b/pkgs/development/python-modules/sounddevice/default.nix
-index 9a6baf80f04a..21dd487aafe3 100644
---- a/pkgs/development/python-modules/sounddevice/default.nix
-+++ b/pkgs/development/python-modules/sounddevice/default.nix
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index 7d326ea152b8..d3f83cec4812 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
 @@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "sounddevice";
--  version = "0.3.15";
-+  version = "0.4.0";
+   pname = "tqdm";
+-  version = "4.47.0";
++  version = "4.48.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "028f6e5df83027f4bfba5d6d61e6d46eb8689f9e647825e09f539920dee17d2c";
-+    sha256 = "007cfef077c447eebbdbca3d510ca4365c211c2c6c4d2912d6eec43c8cbcbc02";
+-    sha256 = "63ef7a6d3eb39f80d6b36e4867566b3d8e5f1fe3d6cb50c5e9ede2b3198ba7b7";
++    sha256 = "6baa75a88582b1db6d34ce4690da5501d2a1cb65c34664840a456b2c9f794d29";
    };
  
-   propagatedBuildInputs = [ cffi numpy portaudio ];
+   checkInputs = [ nose coverage glibcLocales flake8 ];
