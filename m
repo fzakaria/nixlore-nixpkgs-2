@@ -1,67 +1,19 @@
-From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
+From: "bobismijnnaam" <bobismijnnaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chruby-fish: init at 0.8.2
-Date: Fri, 31 Jul 2020 14:57:09 +0000
-Message-ID: <94345.patch.ec0f69b0a907@nixpkgs.nixlore.dev>
-In-Reply-To: <94345@nixpkgs.nixlore.dev>
-References: <94345@nixpkgs.nixlore.dev>
+Subject: Re: Frama-c: No Why3 provers detected
+Date: Fri, 31 Jul 2020 15:03:03 +0000
+Message-ID: <94344.c667166859@nixpkgs.nixlore.dev>
+In-Reply-To: <94344@nixpkgs.nixlore.dev>
+References: <94344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94345/commits/ec0f69b0a907386796738bfeb852664d610283ab
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94344#issuecomment-667166859
+X-GitHub-Login: bobismijnnaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/chruby-fish/default.nix        | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/misc/chruby-fish/default.nix
+It seems I was 20 minutes too eager to create this issue. Some more googling lead me to the following [thread](http://linux-unix-open-source.1053819.n5.nabble.com/frama-c-can-t-start-up-on-simple-example-td5982281.html), which links to [this](https://git.frama-c.com/pub/frama-c/-/issues/12) gitlab issue, stating that instead of `why3 config --detect` one should use `why3 config --full-config`. Apparently this changed in why3 1.3, but it has not yet propagated to the frama-c website docs. I've tested this and it indeed works for the `-wp` command mentioned in the issue.
 
-diff --git a/pkgs/development/tools/misc/chruby-fish/default.nix b/pkgs/development/tools/misc/chruby-fish/default.nix
-new file mode 100644
-index 000000000000..6268c740e212
---- /dev/null
-+++ b/pkgs/development/tools/misc/chruby-fish/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, fetchFromGitHub, chruby }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "chruby-fish";
-+  version = "0.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "JeanMertz";
-+    repo = "chruby-fish";
-+    rev = "v${version}";
-+    sha256 = "15q0ywsn9pcypbpvlq0wb41x4igxm9bsvhg9a05dqw1n437qjhyb";
-+  };
-+
-+  postInstall = ''
-+    sed -i -e '1iset CHRUBY_ROOT ${chruby}' $out/share/chruby/auto.fish
-+    sed -i -e '1iset CHRUBY_ROOT ${chruby}' $out/share/chruby/chruby.fish
-+  '';
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "Thin wrapper around chruby to make it work with the Fish shell";
-+    homepage = "https://github.com/JeanMertz/chruby-fish";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.cohei ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74d17ec44be2..67d4e332bf13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10753,6 +10753,8 @@ in
- 
-   chruby = callPackage ../development/tools/misc/chruby { rubies = null; };
- 
-+  chruby-fish = callPackage ../development/tools/misc/chruby-fish { };
-+
-   cl-launch = callPackage ../development/tools/misc/cl-launch {};
- 
-   cloud-nuke = callPackage ../development/tools/cloud-nuke { };
+I think it would be nice if the nix version of frama-c + provers would not require you to run this initial "why3 bootstrapping" command, but unfortunately I have no idea how to approach this. If other people have tips/ideas/leads for me however I'd be interested.
+
+Re: the issue, if it is normal that this magic why3 command needs to be run first, it can be closed as far as I'm concerned. But if we want to get rid of that step maybe we should keep it open.
