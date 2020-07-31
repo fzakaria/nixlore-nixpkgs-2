@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python: agate-sql: 0.5.4 -> 0.5.5
-Date: Fri, 31 Jul 2020 08:58:27 +0000
-Message-ID: <94310.patch.78ef3edbac30@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python: aioharmony: 0.2.5 -> 0.2.6
+Date: Fri, 31 Jul 2020 08:58:28 +0000
+Message-ID: <94310.patch.dc1462cdd7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/78ef3edbac3062734667080b76953f8451ceba83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/dc1462cdd7ce1decf4bef2220a535fd5992795bc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/agate-sql/default.nix | 4 ++--
+ pkgs/development/python-modules/aioharmony/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
-index a458f78f2624..cd7a9cd526bb 100644
---- a/pkgs/development/python-modules/agate-sql/default.nix
-+++ b/pkgs/development/python-modules/agate-sql/default.nix
+diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
+index c0be6bf1455d..0b6c68de8b4c 100644
+--- a/pkgs/development/python-modules/aioharmony/default.nix
++++ b/pkgs/development/python-modules/aioharmony/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-     pname = "agate-sql";
--    version = "0.5.4";
-+    version = "0.5.5";
+   pname = "aioharmony";
+-  version = "0.2.5";
++  version = "0.2.6";
  
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "9277490ba8b8e7c747a9ae3671f52fe486784b48d4a14e78ca197fb0e36f281b";
-+      sha256 = "50a39754babef6cd0d1b1e75763324a49593394fe46ab1ea9546791b5e6b69a7";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "11mv52dwyccza09nbh2l7r9l3k06c5rzml3zinqbyznfxg3gaxi0";
++    sha256 = "90f4d1220d44b48b21a57e0273aa3c4a51599d0097af88e8be26df151e599344";
+   };
  
-     propagatedBuildInputs = [ agate sqlalchemy ];
+   disabled = !isPy3k;
