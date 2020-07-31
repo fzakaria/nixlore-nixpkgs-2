@@ -1,16 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: 1.5.1 -> 1.6.0
-Date: Fri, 31 Jul 2020 18:01:18 +0000
-Message-ID: <94156.c667257495@nixpkgs.nixlore.dev>
-In-Reply-To: <94156@nixpkgs.nixlore.dev>
-References: <94156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chruby-fish: init at 0.8.2
+Date: Fri, 31 Jul 2020 18:06:09 +0000
+Message-ID: <94345.rc463755604@nixpkgs.nixlore.dev>
+In-Reply-To: <94345.patch.ec0f69b0a907@nixpkgs.nixlore.dev>
+References: <94345@nixpkgs.nixlore.dev> <94345.patch.ec0f69b0a907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94156#issuecomment-667257495
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94345#discussion_r463755604
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-more cpu and RAM for the Machine Learning throne:
-![Selection_040](https://user-images.githubusercontent.com/7673602/89063477-1fd84180-d31d-11ea-8fd8-beee954960b5.png)
+> diff --git a/pkgs/development/tools/misc/chruby-fish/default.nix b/pkgs/development/tools/misc/chruby-fish/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "15q0ywsn9pcypbpvlq0wb41x4igxm9bsvhg9a05dqw1n437qjhyb";
+> +  };
+> +
+> +  installFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = {
+> +    description = "Thin wrapper around chruby to make it work with the Fish shell";
+> +    homepage = "https://github.com/JeanMertz/chruby-fish";
+
+Doesn't that means that you should wrap this with chruby?
