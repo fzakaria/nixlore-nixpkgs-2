@@ -1,23 +1,33 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
-Date: Fri, 31 Jul 2020 13:06:54 +0000
-Message-ID: <94291.rc463599358@nixpkgs.nixlore.dev>
-In-Reply-To: <94291.rc463563284@nixpkgs.nixlore.dev>
-References: <94291@nixpkgs.nixlore.dev> <94291.rc463563284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] enlightenment: use individual directories for packages in attribute set
+Date: Fri, 31 Jul 2020 13:09:15 +0000
+Message-ID: <94336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r463599358
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94336
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -357,12 +384,22 @@ in
->      };
->  
->      systemd.tmpfiles.rules = [
+###### Motivation for this change
 
-You mean the `conf`, `custom` and `log` directories? IIRC it does that if you install it through the web wizard but probably not when installing it the way it is installed in nix.
+In order to better organizing the files, each package in the `enlightenment` attribute set is being moved to its own directory under `pkgs/desktops/enlightement`.
 
-(I'll ask the other maintainers if they know more about this)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94336
+base-commit: 3c8063df110bf82470b08f39ad9413f931af9a08
