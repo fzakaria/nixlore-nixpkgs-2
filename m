@@ -1,50 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/88] wrapGAppsHook: add comments
-Date: Fri, 31 Jul 2020 07:06:05 +0000
-Message-ID: <94296.patch.0be3b18d3e17@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/88] Merge pull request #92626 from r-ryantm/auto-update/v4l-utils
+Date: Fri, 31 Jul 2020 07:06:06 +0000
+Message-ID: <94296.patch.4538cb330d97@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/0be3b18d3e172549b25acf504d31daea541acc84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/4538cb330d972956d42f30c834e306812e2848b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../setup-hooks/wrap-gapps-hook/default.nix   | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 50ef9b0f70d0..5a87893d9726 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -12,9 +12,26 @@
- }:
- 
- makeSetupHook {
--  deps = lib.optional (!stdenv.isDarwin) dconf.lib ++ [
-+  deps = lib.optionals (!stdenv.isDarwin) [
-+    # It is highly probable that a program will use GSettings,
-+    # at minimum through GTK file chooser dialogue.
-+    # Let’s add a GIO module for “dconf” GSettings backend
-+    # to avoid falling back to “memory” backend. This is
-+    # required for GSettings-based settings to be persisted.
-+    # Unfortunately, it also requires the user to have dconf
-+    # D-Bus service enabled globally (e.g. through a NixOS module).
-+    dconf.lib
-+  ] ++ [
-+    # TODO: remove this, packages should depend on GTK explicitly.
-     gtk3
-+
-+    # librsvg provides a module for gdk-pixbuf to allow rendering
-+    # SVG icons. Most icon themes are SVG-based and so are some
-+    # graphics in GTK (e.g. cross for closing window in window title bar)
-+    # so it is pretty much required for applications using GTK.
-     librsvg
-+
-+    # We use the wrapProgram function.
-     makeWrapper
-   ];
-   substitutions = {
+[nixlore: commit 4538cb330d972956d42f30c834e306812e2848b2 is a merge and has no patch of its own.]
