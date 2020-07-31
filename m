@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github actions: update and add to codeowners
-Date: Fri, 31 Jul 2020 04:49:57 +0000
-Message-ID: <94265.rc463403283@nixpkgs.nixlore.dev>
-In-Reply-To: <94265.rc463401872@nixpkgs.nixlore.dev>
-References: <94265@nixpkgs.nixlore.dev> <94265.rc463401872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule packages: editorconfig fixes
+Date: Fri, 31 Jul 2020 04:50:53 +0000
+Message-ID: <94280.merged.1596171053@nixpkgs.nixlore.dev>
+In-Reply-To: <94280@nixpkgs.nixlore.dev>
+References: <94280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94265#discussion_r463403283
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94280
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-> @@ -1,19 +1,20 @@
-> [...]
->      runs-on: ubuntu-latest
->      steps:
->      - uses: actions/checkout@v2
-> -    - uses: technote-space/get-diff-action@v1.2.8
-> -    - name: editorconfig check
-> +    - uses: technote-space/get-diff-action@v2.0.2
-> +    - name: Checking EditorConfig
-> +      if: github.repository_owner == 'NixOS'
-
-Wouldn't we only want to run it here and not in forks?
+Merged into master as af2055de21e619ea6569421c2a252c8bcca8fb62.
