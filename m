@@ -1,48 +1,36 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/88] rustc: use LLVM 10
-Date: Fri, 31 Jul 2020 07:06:50 +0000
-Message-ID: <94296.patch.41d681c85fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/88] valgrind: 3.15.0 -> 3.16.1
+Date: Fri, 31 Jul 2020 07:06:51 +0000
+Message-ID: <94296.patch.50a5c1853d57@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/41d681c85fee54549ba54a0f56705424cf837e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/50a5c1853d571c26bab9f22e49e94ff13e1ffc92
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes rust-lang/rust#74585
 ---
- pkgs/development/compilers/rust/rustc.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/analysis/valgrind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 734a94f76905..65d8920c4a4c 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -1,6 +1,6 @@
- { stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget
- , fetchurl, file, python3
--, llvm_9, darwin, cmake, rust, rustPlatform
-+, llvm_10, darwin, cmake, rust, rustPlatform
- , pkgconfig, openssl
- , which, libffi
- , withBundledLLVM ? false
-@@ -14,12 +14,12 @@ let
-   inherit (stdenv.lib) optionals optional optionalString;
-   inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 9d8e999c385c..7db603543051 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl, gdb, cctools, xnu, bootstrap_cmds }:
  
--  llvmSharedForBuild = pkgsBuildBuild.llvm_9.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvm_9.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvm_9.override { enableSharedLibraries = true; };
-+  llvmSharedForBuild = pkgsBuildBuild.llvm_10.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvm_10.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvm_10.override { enableSharedLibraries = true; };
+ stdenv.mkDerivation rec {
+-  name = "valgrind-3.15.0";
++  name = "valgrind-3.16.1";
  
-   # For use at runtime
--  llvmShared = llvm_9.override { enableSharedLibraries = true; };
-+  llvmShared = llvm_10.override { enableSharedLibraries = true; };
- in stdenv.mkDerivation rec {
-   pname = "rustc";
-   inherit version;
+   src = fetchurl {
+     url = "https://sourceware.org/pub/valgrind/${name}.tar.bz2";
+-    sha256 = "1ccawxrni8brcvwhygy12iprkvz409hbr9xkk1bd03gnm2fplz21";
++    sha256 = "1jik19rcd34ip8a5c9nv5wfj8k8maqb8cyclr4xhznq2gcpkl7y9";
+   };
+ 
+   outputs = [ "out" "dev" "man" "doc" ];
