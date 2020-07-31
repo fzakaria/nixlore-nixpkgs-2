@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxr-loader: 1.0.9 -> 1.0.10
-Date: Fri, 31 Jul 2020 05:46:53 +0000
-Message-ID: <94290.patch.cf6e8ac128cf@nixpkgs.nixlore.dev>
-In-Reply-To: <94290@nixpkgs.nixlore.dev>
-References: <94290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Fri, 31 Jul 2020 05:47:03 +0000
+Message-ID: <94291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94290/commits/cf6e8ac128cfd91cffe0db880c97e97f986539fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update tmpfiles rules, enable data access only for 'gitea' group.
+Created option 'backupDir' to place gitea file dumps in custom path.
+Add pid file, need to rotate the logы files using logrotate.
+Added socket options to work with nginx over a socket.
 
-diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
-index 47f9afe18619..6c5f2af3a52f 100644
---- a/pkgs/development/libraries/openxr-loader/default.nix
-+++ b/pkgs/development/libraries/openxr-loader/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.0.9";
-+  version = "1.0.10";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     rev = "release-${version}";
--    sha256 = "0xm5bwbsv2qlx1mg9zr98q7rm5hginrff4z0ahv7jrqrzv24acp7";
-+    sha256 = "1igxyji2ab3gki1hlndvws1b2868mk1n3c4c3y5z0h3g713zw9ap";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
+cc @aanderse @srhb @c0deaddict @dasJ @Ma27 @Mic92 @flokli
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94291
+base-commit: 8e2b14aceb1d40c7e8b84c03a7c78955359872bb
