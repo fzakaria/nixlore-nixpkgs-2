@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python: django-q: 1.2.3 -> 1.2.4
-Date: Fri, 31 Jul 2020 08:59:05 +0000
-Message-ID: <94310.patch.e71d2f905cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python: dulwich: 0.20.2 -> 0.20.5
+Date: Fri, 31 Jul 2020 08:59:06 +0000
+Message-ID: <94310.patch.b06999ab8156@nixpkgs.nixlore.dev>
 In-Reply-To: <94310@nixpkgs.nixlore.dev>
 References: <94310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/e71d2f905cae3934252acddbd39078818a5b1f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94310/commits/b06999ab8156aa814544b828e280fdb83e3b313a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-q/default.nix | 4 ++--
+ pkgs/development/python-modules/dulwich/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
-index cf5a518c6d09..9c19903a3f5f 100644
---- a/pkgs/development/python-modules/django-q/default.nix
-+++ b/pkgs/development/python-modules/django-q/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 9a0f275cff7d..de0d6f4c3e29 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -4,12 +4,12 @@
+ , git, glibcLocales }:
  
  buildPythonPackage rec {
-   pname = "django-q";
--  version = "1.2.3";
-+  version = "1.2.4";
+-  version = "0.20.2";
++  version = "0.20.5";
+   pname = "dulwich";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "aa17950a75dc1fe4636b24ddba37ad3a7b660ce279b2f70f2a301135364fbe58";
-+    sha256 = "6838e6dda377ab6bd31f5721a66aa6d19ad9a88ca9c03cbb464b2321d3c4c979";
+-    sha256 = "273fa401e11c215ed81a4a0c8474ed06aeae31900974fdd4a87af5df0e458115";
++    sha256 = "98484ede022da663c96b54bc8dcdb4407072cb50efd5d20d58ca4e7779931305";
    };
  
-   propagatedBuildInputs = [
+   LC_ALL = "en_US.UTF-8";
