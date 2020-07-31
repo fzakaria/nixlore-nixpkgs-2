@@ -1,58 +1,65 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/88] monero: use latest protobuf
-Date: Fri, 31 Jul 2020 07:06:17 +0000
-Message-ID: <94296.patch.c09f880fc3c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/88] or-tools: 7.6 -> 7.7
+Date: Fri, 31 Jul 2020 07:06:18 +0000
+Message-ID: <94296.patch.7839270bb0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/c09f880fc3c406e7e6b9103cd65eb81d5019f428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/7839270bb0bd12897e1e6ec67d0f851caacefb3c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/monero/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 2 --
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ .../libraries/science/math/or-tools/default.nix  | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
-index 255cb8aaeabb..569a9b17045c 100644
---- a/pkgs/applications/blockchains/monero/default.nix
-+++ b/pkgs/applications/blockchains/monero/default.nix
-@@ -2,7 +2,7 @@
- , cmake, pkgconfig
- , boost, miniupnpc, openssl, unbound
- , zeromq, pcsclite, readline, libsodium, hidapi
--, pythonProtobuf, randomx, rapidjson, libusb-compat-0_1
-+, protobuf, randomx, rapidjson, libusb-compat-0_1
- , CoreData, IOKit, PCSC
- }:
+diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+index a69ae5af15f3..926f7ba4789c 100644
+--- a/pkgs/development/libraries/science/math/or-tools/default.nix
++++ b/pkgs/development/libraries/science/math/or-tools/default.nix
+@@ -1,20 +1,16 @@
+ { stdenv, fetchFromGitHub, cmake, abseil-cpp, gflags, which
+-, lsb-release, glog, protobuf3_11, cbc, zlib
++, lsb-release, glog, protobuf, cbc, zlib
+ , ensureNewerSourcesForZipFilesHook, python, swig }:
  
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     boost miniupnpc openssl unbound
-     zeromq pcsclite readline
-     libsodium hidapi randomx rapidjson
--    pythonProtobuf libusb-compat-0_1
-+    protobuf libusb-compat-0_1
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
+-let
+-  protobuf = protobuf3_11;
+-  pythonProtobuf = python.pkgs.protobuf.override { inherit protobuf; };
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "or-tools";
+-  version = "7.6";
++  version = "7.7";
  
-   cmakeFlags = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2f81401579b..0cc177b64665 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23772,12 +23772,10 @@ in
-   monero = callPackage ../applications/blockchains/monero {
-     inherit (darwin.apple_sdk.frameworks) CoreData IOKit PCSC;
-     boost = boost17x;
--    pythonProtobuf = python3Packages.protobuf.override { protobuf = protobuf3_10; };
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "or-tools";
+     rev = "v${version}";
+-    sha256 = "0605q3y7vh7x7m9azrbkx44blq12zrab6v28b9wmpcn1lmykbw1b";
++    sha256 = "06ig9a1afmzgzcg817y0rdq49ahll0q9y7bhhg9d89x6zy959ypv";
    };
  
-   monero-gui = libsForQt5.callPackage ../applications/blockchains/monero-gui {
-     boost = boost17x;
--    protobuf = protobuf3_10;
-   };
+   # The original build system uses cmake which does things like pull
+@@ -33,7 +29,7 @@ in stdenv.mkDerivation rec {
  
-   masari = callPackage ../applications/blockchains/masari.nix { boost = boost165; };
+   makeFlags = [
+     "prefix=${placeholder "out"}"
+-    "PROTOBUF_PYTHON_DESC=${pythonProtobuf}/${python.sitePackages}/google/protobuf/descriptor_pb2.py"
++    "PROTOBUF_PYTHON_DESC=${python.pkgs.protobuf}/${python.sitePackages}/google/protobuf/descriptor_pb2.py"
+   ];
+   buildFlags = [ "cc" "pypi_archive" ];
+ 
+@@ -54,7 +50,7 @@ in stdenv.mkDerivation rec {
+   ];
+   propagatedBuildInputs = [
+     abseil-cpp gflags glog protobuf cbc
+-    pythonProtobuf python.pkgs.six
++    python.pkgs.protobuf python.pkgs.six
+   ];
+ 
+   enableParallelBuilding = true;
