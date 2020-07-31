@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] github actions: update and add to codeowners
-Date: Fri, 31 Jul 2020 04:53:33 +0000
-Message-ID: <94265.rc463404038@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 05:00:17 +0000
+Message-ID: <94265.rc463405659@nixpkgs.nixlore.dev>
 In-Reply-To: <94265.rc463401872@nixpkgs.nixlore.dev>
 References: <94265@nixpkgs.nixlore.dev> <94265.rc463401872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94265#discussion_r463404038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94265#discussion_r463405659
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    - name: Checking EditorConfig
 > +      if: github.repository_owner == 'NixOS'
 
-Maybe I'm misunderstanding this specific condition? I've seen similar checks to prevent actions running when not in the original repo?
+Reverted.
