@@ -1,34 +1,15 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/qemu: add qemu_full package
-Date: Fri, 31 Jul 2020 19:28:43 +0000
-Message-ID: <94370.patch.f2e84260db34@nixpkgs.nixlore.dev>
-In-Reply-To: <94370@nixpkgs.nixlore.dev>
-References: <94370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tig: Don't install the broken ZSH completion
+Date: Fri, 31 Jul 2020 19:31:05 +0000
+Message-ID: <94368.merged.1596223865@nixpkgs.nixlore.dev>
+In-Reply-To: <94368@nixpkgs.nixlore.dev>
+References: <94368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94370/commits/f2e84260db34d062f54dfa1a12f5ce1021549928
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94368
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qemu_full enables samba and ceph support because otherwise enabling
-them triggers recompilation of qemu package that takes a long time.
-Similar options can be enabled later on. qemu_full is based on complete
-qemu package, so hostCpuOnly is not enabled.
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08c463ba8354..2a7d9fd08394 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18870,6 +18870,7 @@ in
-   prototool = callPackage ../development/tools/prototool { };
- 
-   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
-+  qemu_full = lowPrio (qemu.override { smbdSupport = true; cephSupport = true; });
- 
-   # See `xenPackages` source for explanations.
-   # Building with `xen` instead of `xen-slim` is possible, but makes no sense.
+Merged into master as 1df6682971f8c20b9a85910b142db50973646c91.
