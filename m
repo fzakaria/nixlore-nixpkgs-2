@@ -1,29 +1,15 @@
-From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixing/adding python27 derivations
-Date: Fri, 31 Jul 2020 10:55:20 +0000
-Message-ID: <93978.rc463544205@nixpkgs.nixlore.dev>
-In-Reply-To: <93978.rc463449601@nixpkgs.nixlore.dev>
-References: <93978@nixpkgs.nixlore.dev> <93978.rc463449601@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 90: graylog-3.3.2: 1 advisory [8.1]
+Date: Fri, 31 Jul 2020 12:03:30 +0000
+Message-ID: <94001.c667085960@nixpkgs.nixlore.dev>
+In-Reply-To: <94001@nixpkgs.nixlore.dev>
+References: <94001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93978#discussion_r463544205
-X-GitHub-Login: jpgu-epam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94001#issuecomment-667085960
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-blockdiag/2.nix b/pkgs/development/python-modules/sphinxcontrib-blockdiag/2.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +, sphinx-testing
-> +, sphinx
-> +, blockdiag
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "sphinxcontrib-blockdiag";
-> +  version = "1.5.5";
-
-> generally the convention of `<num>.nix` follows the major version number of the package, not the interpreter version, this file should be `sphinxcontrib-blockdiag/1.nix`
-
-ACK
+Fixed on `master` in 1bb1b6708708be99be95604fc2e225b327941724 and on `release-20.03` in 3de1ba01fd68d3cea088e615c76cd1aea3e5472e.
