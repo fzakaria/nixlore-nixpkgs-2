@@ -1,15 +1,15 @@
-From: "aiverson" <aiverson@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch several Zachtronics games.
-Date: Fri, 31 Jul 2020 00:00:54 +0000
-Message-ID: <93205.c666797456@nixpkgs.nixlore.dev>
-In-Reply-To: <93205@nixpkgs.nixlore.dev>
-References: <93205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-deploy: move out of nodePackages
+Date: Fri, 31 Jul 2020 00:55:53 +0000
+Message-ID: <93541.merged.1596156953@nixpkgs.nixlore.dev>
+In-Reply-To: <93541@nixpkgs.nixlore.dev>
+References: <93541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-666797456
-X-GitHub-Login: aiverson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93541
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing that on my system, the edit you suggested does not allow the game to run successfully.
+Merged into master as 5a741d16ff7d743f934ea73ea3c3df691bf27c4b.
