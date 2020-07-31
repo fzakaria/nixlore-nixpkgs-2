@@ -1,24 +1,27 @@
 From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildDartPackage: init, dart-sass: init at 1.26.10
-Date: Fri, 31 Jul 2020 18:25:32 +0000
-Message-ID: <92814.rc463764493@nixpkgs.nixlore.dev>
-In-Reply-To: <92814.rc463264999@nixpkgs.nixlore.dev>
-References: <92814@nixpkgs.nixlore.dev> <92814.rc463264999@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2020 18:31:04 +0000
+Message-ID: <92814.rc463767019@nixpkgs.nixlore.dev>
+In-Reply-To: <92814.rc463266315@nixpkgs.nixlore.dev>
+References: <92814@nixpkgs.nixlore.dev> <92814.rc463266315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92814#discussion_r463764493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92814#discussion_r463767019
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
-> @@ -0,0 +1,136 @@
-> +---
-> +title: Dart
-> +author: Tad Fisher
-> +date: 2020-07-09
-> +---
+> diff --git a/pkgs/build-support/dart/default.nix b/pkgs/build-support/dart/default.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +    let depsPname = "${pname}-deps";
+> +    in (stdenv.mkDerivation rec {
+> +      pname = depsPname;
+> +      inherit version src srcs;
 > +
+> +      nativeBuildInputs = [ dart ];
+> +
+> +      phases = "unpackPhase patchPhase buildPhase installPhase";
 
-Ah, I copied this from the rust documentation. Might be worth removing the header from that file as well?
+That's... unfortunate, because one has to know all phases the generic builder runs. I will make this change, however.
