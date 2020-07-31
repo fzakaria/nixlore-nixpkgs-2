@@ -1,46 +1,39 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] input-fonts: 2019-11-25 -> 2020-07-24
-Date: Fri, 31 Jul 2020 06:27:55 +0000
-Message-ID: <94293.patch.42a5bf6a9abc@nixpkgs.nixlore.dev>
-In-Reply-To: <94293@nixpkgs.nixlore.dev>
-References: <94293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ndi: 4.5.1 -> 4.5.3
+Date: Fri, 31 Jul 2020 06:29:28 +0000
+Message-ID: <94294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94293/commits/42a5bf6a9abc50795d160fb3cfe44f78d9b3a69b
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94294
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/input-fonts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/input-fonts/default.nix b/pkgs/data/fonts/input-fonts/default.nix
-index 2db7e259a352..5eeff565c58c 100644
---- a/pkgs/data/fonts/input-fonts/default.nix
-+++ b/pkgs/data/fonts/input-fonts/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   pname = "input-fonts";
--  version = "2019-11-25"; # date of the download and checksum
-+  version = "2020-07-24"; # date of the download and checksum
- 
-   src = requireFile {
-     name = "Input-Font.zip";
-     url = "https://input.fontbureau.com/download/";
--    sha256 = "10rax2a7vzidcs7kyfg5lv5bwp9i7kvjpdcsd10p0517syijkp3b";
-+    sha256 = "1wacfy12ykgx33dvggcbivji6671vl5qnp4m8kpjipydffzaxqdr";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
--  outputHash = "15sdhqqqd4jgk80fw7ncx49avi9cxbdgyrvnrfya0066x4q4r6lv";
-+  outputHash = "1dda1dw2p56v1yp2qdzq38y1nksxgvcss48n5gp019imxjkrkg94";
- 
-   meta = with stdenv.lib; {
-     description = "Fonts for Code, from Font Bureau";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/7rg77cq0ad1f3549iz52a41iz7afph9a-ndi-4	  94.4M
+can't check the previous version, I don't have the tarball.
+
+~"Tested compilation of all pkgs that depend on this change" stills need to be run. I'm running it right now but it's getting late and on the last try my laptop softlocked.~
+
+2 packages built:
+ndi obs-ndi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94294
+base-commit: b75f2114eabc5c7f9aea1a9ce7142f494c5bc01c
