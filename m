@@ -1,53 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/88] python3Packages.lxml: 4.5.0 -> 4.5.2
-Date: Fri, 31 Jul 2020 07:06:42 +0000
-Message-ID: <94296.patch.49322fa9c12a@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/88] Cython 0.29.19 -> 0.29.21
+Date: Fri, 31 Jul 2020 07:06:43 +0000
+Message-ID: <94296.patch.1c82cf4cbb21@nixpkgs.nixlore.dev>
 In-Reply-To: <94296@nixpkgs.nixlore.dev>
 References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/49322fa9c12a70d24184815df8b1dd5747d490ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296/commits/1c82cf4cbb2148f77c4890539815af9b9faf80eb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Required for latest Numpy to build, among other things.
 ---
- pkgs/development/python-modules/lxml/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index f39e71ed6901..aa009e0a3e73 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub
-+{ lib, buildPythonPackage, fetchFromGitHub
- , cython
- , libxml2
- , libxslt
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 3d5afd52abdd..84f54fd7af62 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -26,11 +26,11 @@ let
  
- buildPythonPackage rec {
-   pname = "lxml";
--  version = "4.5.0";
-+  version = "4.5.2";
+ in buildPythonPackage rec {
+   pname = "Cython";
+-  version = "0.29.19";
++  version = "0.29.21";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "1i3bhg8xb502afq4ar3kgvvi1hy83l4af2gznfwqvb5b221fr7ak";
-+    sha256 = "1d0cpwdjxfzwjzmnz066ibzicyj2vhx15qxmm775l8hxqi65xps4";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0n2j87nka8cs772qc60d0c7lrpvsw0y8p3qzvhrsi3nmq1yqmycp";
++    sha256 = "1bcwpra7c6k30yvic3sw2v3rq2dr40ypc4zqif6kr52mpn4wnyp5";
    };
  
-   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "lxml" "lxml.etree" ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Pythonic binding for the libxml2 and libxslt libraries";
-     homepage = "https://lxml.de";
-     license = licenses.bsd3;
+   nativeBuildInputs = [
