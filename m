@@ -1,59 +1,25 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Idris2: all compilations fail
-Date: Fri, 31 Jul 2020 21:24:49 +0000
-Message-ID: <94381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200505 -> 8.11.20200731
+Date: Fri, 31 Jul 2020 21:27:36 +0000
+Message-ID: <94321.c667371060@nixpkgs.nixlore.dev>
+In-Reply-To: <94321@nixpkgs.nixlore.dev>
+References: <94321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94381
-X-GitHub-Login: theduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94321#issuecomment-667371060
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> @utdemir Could you rebase this on the `haskell-updates` branch?
+> 
+> Oh, and it looks like the `grahamcofborg-eval` check is failing. It appears to be related to this PR?
 
-There seems to be an issue with the `idris2` `0.2.0` package on `NixOS`.
+Done, and yes, it was related to this PR, I just fixed it; thanks!
+ 
+> Also, after rebasing, could you try to get ofborg to build some of these packages for you? I'd like to see that it actually is building successfully.
 
-Trying to compile any source file results in errors, regardless of the file content.
+I do not think ofborg trusts me enough to do that, and even if it did I do not know if we should make it compile two GHC's, might be a bit heavy. If that is fine, someone with enough permissions can run:
 
-```bash
-❯ idris2 -o hello hello.idris
-Uncaught error: INTERNAL ERROR: build/ttc/hello.ttc: File Read Error
-```
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA nixos.idris2`
-2. `touch hello.idris && idris2 -o hello ./hello.idris`
-
-**Expected behavior**
-
-The idris2 compiler works correctly.
-
-**Notify maintainers**
-
-@wchresta 
-
-**Metadata**
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.50, NixOS, 20.09pre233323.dc80d7bc4a2 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.09pre233323.dc80d7bc4a2"`
- - channels(theduke): `"home-manager, nixos-20.09pre236419.a45f68ccac4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: idris2
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94381
+@grahamcofborg build haskell.compiler.ghcHEAD haskell.compiler.native-bignum.ghcHEAD
