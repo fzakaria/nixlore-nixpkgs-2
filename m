@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thc-hydra: 9.0 -> 9.1
-Date: Fri, 31 Jul 2020 11:32:47 +0000
-Message-ID: <94327.patch.f169fcf89383@nixpkgs.nixlore.dev>
-In-Reply-To: <94327@nixpkgs.nixlore.dev>
-References: <94327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Fri, 31 Jul 2020 11:34:46 +0000
+Message-ID: <94291.rc463559029@nixpkgs.nixlore.dev>
+In-Reply-To: <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
+References: <94291@nixpkgs.nixlore.dev> <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94327/commits/f169fcf89383c671374158bfb52974cd2d8fc632
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r463559029
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/thc-hydra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -206,6 +206,18 @@ in
+> [...]
+>  
+> +      enableSocket = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Configure Gitea to listen on a unix socket instead of the default TCP port.";
+> +      };
+> +
+> +      permSocket = mkOption {
 
-diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index aa36901e46b9..f83d2675c6ac 100644
---- a/pkgs/tools/security/thc-hydra/default.nix
-+++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "thc-hydra";
--  version = "9.0";
-+  version = "9.1";
- 
-   src = fetchFromGitHub {
-     owner = "vanhauser-thc";
-     repo = "thc-hydra";
-     rev = "v${version}";
--    sha256 = "09d2f55wky1iabnl871d4r6dyyvr8zhp47d9j1p6d0pvdv93kl4z";
-+    sha256 = "1533h9z5jdlazwy0z7ll2753i507wq55by7rm9lh6y59889p0hps";
-   };
- 
-   postPatch = let
+What is your use case for permissions other than `666`? I'm not sure this actually needs an option. **If** it isn't common to change the value the sysadmin can add `services.gitea.settings.UNIX_SOCKET_PERMISSION = "666";`.
