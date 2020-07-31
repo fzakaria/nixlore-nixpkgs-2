@@ -1,15 +1,21 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.4.3 -> 4.7.0 (linux), 4.6.0 -> 4.8.0 (darwin)
+Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
 Date: Fri, 31 Jul 2020 20:48:06 +0000
-Message-ID: <94337.c667350018@nixpkgs.nixlore.dev>
-In-Reply-To: <94337@nixpkgs.nixlore.dev>
-References: <94337@nixpkgs.nixlore.dev>
+Message-ID: <94375.c667350011@nixpkgs.nixlore.dev>
+In-Reply-To: <94375@nixpkgs.nixlore.dev>
+References: <94375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94337#issuecomment-667350018
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-667350011
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed, this works on NixOS. I assume you've tested on OS X? :)
+I think dbus-launch and DBUS_SESSIONBUS_ADDRESS are deprecated or will soon be.
+I start the bus and user session like this
+```
+dbus-daemon --session --address="unix:path=/run/user/$(id -u)/bus" &
+systemctl --user import-environment DISPLAY XAUTHORITY
+systemctl --user start graphical-session.target
+```
