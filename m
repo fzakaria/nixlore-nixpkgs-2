@@ -1,21 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
-Date: Fri, 31 Jul 2020 20:48:06 +0000
-Message-ID: <94375.c667350011@nixpkgs.nixlore.dev>
-In-Reply-To: <94375@nixpkgs.nixlore.dev>
-References: <94375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-deny: 0.7.0 -> 0.8.5
+Date: Fri, 31 Jul 2020 20:49:29 +0000
+Message-ID: <94367.c667350478@nixpkgs.nixlore.dev>
+In-Reply-To: <94367@nixpkgs.nixlore.dev>
+References: <94367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-667350011
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94367#issuecomment-667350478
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think dbus-launch and DBUS_SESSIONBUS_ADDRESS are deprecated or will soon be.
-I start the bus and user session like this
-```
-dbus-daemon --session --address="unix:path=/run/user/$(id -u)/bus" &
-systemctl --user import-environment DISPLAY XAUTHORITY
-systemctl --user start graphical-session.target
-```
+Will take a look at the failing test.
