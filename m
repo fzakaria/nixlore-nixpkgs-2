@@ -1,33 +1,29 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/darwin: enable tapi support in cctools
-Date: Fri, 31 Jul 2020 08:13:41 +0000
-Message-ID: <93912.rc463469422@nixpkgs.nixlore.dev>
-In-Reply-To: <93912.rc463319925@nixpkgs.nixlore.dev>
-References: <93912@nixpkgs.nixlore.dev> <93912.rc463319925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.opt-einsum: 3.2.1 -> 3.3.0
+Date: Fri, 31 Jul 2020 09:18:21 +0000
+Message-ID: <93907.c667024463@nixpkgs.nixlore.dev>
+In-Reply-To: <93907@nixpkgs.nixlore.dev>
+References: <93907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93912#discussion_r463469422
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93907#issuecomment-667024463
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -100,6 +100,8 @@ in rec {
->          cp ${cctools_}/bin/$i $out/bin
->        done
->  
-> +      cp -d ${darwin.libtapi}/lib/libtapi* $out/lib
+It looks like 3.2.1 is broken in the latest nixpkgs-unstable, but I can build 3.3.0.
 
-`libtapi` is enabled everywhere, so the `ld` that's included in the bootstrap tools now depends on `libtapi`. The intent is to make sure that the bootstrap tools can be updated, but this change doesn't require a bootstrap tools update.
-
-Removing this causes
 ```
-$ nix-build pkgs/stdenv/darwin/make-bootstrap-tools.nix -A test
-[...]
-dyld: Library not loaded: @rpath/libtapi.dylib
-  Referenced from: /nix/store/ym4nscqv1h7sxn6b6dby0i4106lcw9sr-unpack/bin/ld
-  Reason: image not found
+builder for '/nix/store/xmhxh0hrf1qgznmvav8m59dalj7a2zra-python3.7-opt_einsum-3.2.1.drv' failed with exit code 1; last 10 log lines:
+      
+          # If no optimization, run pure einsum
+          if optimize is False:
+              if specified_out:
+                  kwargs['out'] = out
+  >           return c_einsum(*operands, **kwargs)
+  E           ValueError: order must be one of 'C', 'F', 'A', or 'K' (got 'W')
+  
+  /nix/store/1ddc4m9alb8av6mba0vhn8yv62z9w5si-python3.7-numpy-1.19.0/lib/python3.7/site-packages/numpy/core/einsumfunc.py:1350: ValueError
+  ============= 1 failed, 5660 passed, 155 skipped in 22.75 seconds ==============
 ```
-
-I do want to regenerate the bootstrap tools as part of my overall goals. Next step is a `.tbd` based libSystem which I have on a branch. It can link `hello` on Big Sur, but there's still a decent amount of work before I can open that as a PR.
