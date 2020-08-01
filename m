@@ -1,15 +1,17 @@
-From: "aiverson" <aiverson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch several Zachtronics games.
-Date: Sat, 01 Aug 2020 02:44:28 +0000
-Message-ID: <93205.c667456503@nixpkgs.nixlore.dev>
-In-Reply-To: <93205@nixpkgs.nixlore.dev>
-References: <93205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add buildFontPackage with test
+Date: Sat, 01 Aug 2020 05:38:24 +0000
+Message-ID: <93533.c667475248@nixpkgs.nixlore.dev>
+In-Reply-To: <93533@nixpkgs.nixlore.dev>
+References: <93533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-667456503
-X-GitHub-Login: aiverson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93533#issuecomment-667475248
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested with Opus Magnum and Shenzhen I/O. Neither works.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/guidelines-on-packaging-fonts/7683/5
