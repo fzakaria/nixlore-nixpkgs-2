@@ -1,15 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch several Zachtronics games.
-Date: Fri, 31 Jul 2020 23:09:34 +0000
-Message-ID: <93205.c667421506@nixpkgs.nixlore.dev>
-In-Reply-To: <93205@nixpkgs.nixlore.dev>
-References: <93205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edukai: init at 4.0/edusong: init at 1.0/eduli: init at 3.0
+Date: Sat, 01 Aug 2020 00:19:44 +0000
+Message-ID: <93232.c667435636@nixpkgs.nixlore.dev>
+In-Reply-To: <93232@nixpkgs.nixlore.dev>
+References: <93232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93205#issuecomment-667421506
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93232#issuecomment-667435636
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which game did you test? I only tested with opus magnum
+> See also [#93232 (comment)](https://github.com/NixOS/nixpkgs/pull/93232#issuecomment-666478905)
+
+Oops! Thanks for reminding.
+@Infinisil I have them corrected.
