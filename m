@@ -2,11 +2,11 @@ From: "Luc Perkins" <luc@blockfi.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] humioctl: 0.25.0 -> 0.26.0
 Date: Sat, 01 Aug 2020 06:00:07 +0000
-Message-ID: <94411.patch.d2c941a53777@nixpkgs.nixlore.dev>
-In-Reply-To: <94411@nixpkgs.nixlore.dev>
-References: <94411@nixpkgs.nixlore.dev>
+Message-ID: <94412.patch.d2c941a53777@nixpkgs.nixlore.dev>
+In-Reply-To: <94412@nixpkgs.nixlore.dev>
+References: <94412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94411/commits/d2c941a5377742a5a2c2f828e11aea2f514cd4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94412/commits/d2c941a5377742a5a2c2f828e11aea2f514cd4cc
 X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
