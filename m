@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CPANMini: init at 1.111016
-Date: Sat, 01 Aug 2020 14:08:25 +0000
-Message-ID: <94388.c667537646@nixpkgs.nixlore.dev>
-In-Reply-To: <94388@nixpkgs.nixlore.dev>
-References: <94388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamulus: 3.5.8 -> 3.5.9
+Date: Sat, 01 Aug 2020 14:09:26 +0000
+Message-ID: <94450.c667537776@nixpkgs.nixlore.dev>
+In-Reply-To: <94450@nixpkgs.nixlore.dev>
+References: <94450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94388#issuecomment-667537646
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94450#issuecomment-667537776
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @stigtsp looks like bot still won't build `darwin` for you... frowning
-
-Yeah :cry: @grahamc help pls?
+looks good! (did a quick test-run of the client, as usual)
