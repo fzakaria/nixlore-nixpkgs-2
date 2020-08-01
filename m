@@ -1,30 +1,27 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qutebrowser: Renderer process crashed
-Date: Sat, 01 Aug 2020 02:39:00 +0000
-Message-ID: <94312.c667455863@nixpkgs.nixlore.dev>
-In-Reply-To: <94312@nixpkgs.nixlore.dev>
-References: <94312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autotiling: init at 1.1
+Date: Sat, 01 Aug 2020 02:53:21 +0000
+Message-ID: <94203.rc463912086@nixpkgs.nixlore.dev>
+In-Reply-To: <94203.rc462812533@nixpkgs.nixlore.dev>
+References: <94203@nixpkgs.nixlore.dev> <94203.rc462812533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94312#issuecomment-667455863
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94203#discussion_r463912086
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a widespread issue with `fontconfig` on NixOS right now. Unfortunately I don't have a fix for you, but keep an eye on #73795 for more info.
+> diff --git a/pkgs/misc/autotiling/default.nix b/pkgs/misc/autotiling/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ i3ipc importlib-metadata ];
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/nwg-piotr/autotiling";
+> +    description = "Script for sway and i3 to automatically switch the horizontal / vertical window split orientation";
+> +    license = licenses.gpl3;
 
-In my config right now I'm cherry picking from `nixos-stable` as a temporary fix for a similar issue on `thunderbird`:
-```nix
-{ config, lib, pkgs, options, ... }:
-let
-  nixos-stable = import <nixos-stable> {};
-in {
-  environment.systemPackages = ( with pkgs; [
-    git ag ...
-  ] ) ++ ( with nixos-stable; [
-    fontmatrix fontconfig thunderbird ...
-  ] );
-  ...
-}
-```
+done and pushed correctly i think (first time doing that)
