@@ -1,17 +1,15 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emacs: Add infrastructure for native-comp
-Date: Sat, 01 Aug 2020 02:39:01 +0000
-Message-ID: <93716.c667455866@nixpkgs.nixlore.dev>
-In-Reply-To: <93716@nixpkgs.nixlore.dev>
-References: <93716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Raspberry Pi 4B SD-Card Install Image
+Date: Sat, 01 Aug 2020 04:33:47 +0000
+Message-ID: <93824.c667467621@nixpkgs.nixlore.dev>
+In-Reply-To: <93824@nixpkgs.nixlore.dev>
+References: <93824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93716#issuecomment-667455866
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93824#issuecomment-667467621
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanrelf I'm sorry, I didn't manage to make any progress. There's the `.libc` change that was pointed out on the commit; but so far, I'm failing to compile a `libgccjit`. I got the error message "symbols referenced by indirect symbol table entries that can't be stripped" building that library, which apparently means you have to run `strip -x` on macOS... but I couldn't find out where to hook that in.
-
-Maybe we ought to report one or two other issues about Darwin builds there. /:
+Thanks for this fix -- I ran into this breakage locally and this worked like a charm.
