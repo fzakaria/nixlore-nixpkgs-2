@@ -1,51 +1,32 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/wpa_supplicant: support spaces in config file name
-Date: Sat, 01 Aug 2020 20:16:25 +0000
-Message-ID: <94473.patch.c258bfbf5e50@nixpkgs.nixlore.dev>
-In-Reply-To: <94473@nixpkgs.nixlore.dev>
-References: <94473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wayland-utils: init at 1.0.0
+Date: Sat, 01 Aug 2020 20:18:48 +0000
+Message-ID: <94474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94473/commits/c258bfbf5e5036d988a4c691ec71a3685a5aae92
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94474
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wpa_supplicant.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Add utility for inspecting current wayland session https://lists.freedesktop.org/archives/wayland-devel/2020-July/041565.html
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index a4a8a13abe68..815eed35c3bc 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -243,22 +243,22 @@ in {
-       path = [ pkgs.wpa_supplicant ];
- 
-       script = ''
--        iface_args="-s -u -D${cfg.driver} -c ${cfg.configFile}"
-+        iface_args=(-s -u -D${escapeShellArg cfg.driver} -c ${escapeShellArg cfg.configFile})
-         ${if ifaces == [] then ''
-           for i in $(cd /sys/class/net && echo *); do
-             DEVTYPE=
--            UEVENT_PATH=/sys/class/net/$i/uevent
-+            UEVENT_PATH="/sys/class/net/$i/uevent"
-             if [ -e "$UEVENT_PATH" ]; then
-               source "$UEVENT_PATH"
--              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
--                args+="''${args:+ -N} -i$i $iface_args"
-+              if [ "$DEVTYPE" = wlan -o -e "/sys/class/net/$i/wireless" ]; then
-+                args+=(''${args:+-N} -i"$i" "''${iface_args[@]}")
-               fi
-             fi
-           done
-         '' else ''
--          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
-+          args=(${concatMapStringsSep " -N " (i: ''-i${escapeShellArg i} "''${iface_args[@]}"'') ifaces})
-         ''}
--        exec wpa_supplicant $args
-+        exec wpa_supplicant "''${args[@]}"
-       '';
-     };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94474
+base-commit: c62ae96beb7e49e14a07b7982c87cf6d5018b58e
