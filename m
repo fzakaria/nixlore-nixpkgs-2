@@ -1,15 +1,18 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change to ad2p bluetooth profile with pipewire
-Date: Sat, 01 Aug 2020 07:59:40 +0000
-Message-ID: <94223.c667491709@nixpkgs.nixlore.dev>
-In-Reply-To: <94223@nixpkgs.nixlore.dev>
-References: <94223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjump: 1.3.1 -> 1.15
+Date: Sat, 01 Aug 2020 08:03:58 +0000
+Message-ID: <94405.c667492132@nixpkgs.nixlore.dev>
+In-Reply-To: <94405@nixpkgs.nixlore.dev>
+References: <94405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94223#issuecomment-667491709
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94405#issuecomment-667492132
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this and am also seeing this behavior when trying to change the profile via `pulsemixer`. (and though I don't think it matters, in my case I am commanding bluetooth via `bluetoothctl`.)
+Result of `nixpkgs-review pr 94405` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- openjump
