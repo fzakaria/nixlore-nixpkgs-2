@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fswebcam: 20140113 -> 20200725
-Date: Sat, 01 Aug 2020 10:11:51 +0000
-Message-ID: <94432.patch.68b6483cf899@nixpkgs.nixlore.dev>
-In-Reply-To: <94432@nixpkgs.nixlore.dev>
-References: <94432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.4.3 -> 0.5.0
+Date: Sat, 01 Aug 2020 10:14:05 +0000
+Message-ID: <94433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94432/commits/68b6483cf899556e86d95f70014c7d18e55cc5e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94433
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fswebcam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/fswebcam/default.nix b/pkgs/os-specific/linux/fswebcam/default.nix
-index 53a1bdbc4c7e..fc1a25633821 100644
---- a/pkgs/os-specific/linux/fswebcam/default.nix
-+++ b/pkgs/os-specific/linux/fswebcam/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libv4l, gd }:
- 
- stdenv.mkDerivation rec {
--  name = "fswebcam-20140113";
-+  name = "fswebcam-20200725";
- 
-   src = fetchurl {
-     url = "https://www.sanslogic.co.uk/fswebcam/files/${name}.tar.gz";
--    sha256 = "3ee389f72a7737700d22e0c954720b1e3bbadc8a0daad6426c25489ba9dc3199";
-+    sha256 = "1dazsrcaw9s30zz3jpxamk9lkff5dkmflp1s0jjjvdbwa0k6k6ii";
-   };
- 
-   buildInputs =
+https://github.com/alacritty/alacritty/compare/v0.4.3...v0.5.0
+
+https://github.com/alacritty/alacritty/releases/tag/v0.5.0
+
+https://github.com/alacritty/alacritty/blob/master/CHANGELOG.md#050
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94433
+base-commit: 633958732d847925f2bc360a50f008e27d3f929d
