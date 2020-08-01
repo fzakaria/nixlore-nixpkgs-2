@@ -1,63 +1,71 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opengrm-ngram: init at 1.3.11
-Date: Sat, 01 Aug 2020 18:14:43 +0000
-Message-ID: <94465.patch.59c0d1f3ad19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phonetisaurus: init at 2020-07-31
+Date: Sat, 01 Aug 2020 18:14:44 +0000
+Message-ID: <94465.patch.d29b7d91d925@nixpkgs.nixlore.dev>
 In-Reply-To: <94465@nixpkgs.nixlore.dev>
 References: <94465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94465/commits/59c0d1f3ad19d942947ac597dd810119d61c9275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94465/commits/d29b7d91d925c17d10eb521a3f6a1ccb175e563e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
 ---
- .../libraries/opengrm-ngram/default.nix       | 25 +++++++++++++++++++
+ .../libraries/phonetisaurus/default.nix       | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/opengrm-ngram/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/phonetisaurus/default.nix
 
-diff --git a/pkgs/development/libraries/opengrm-ngram/default.nix b/pkgs/development/libraries/opengrm-ngram/default.nix
+diff --git a/pkgs/development/libraries/phonetisaurus/default.nix b/pkgs/development/libraries/phonetisaurus/default.nix
 new file mode 100644
-index 000000000000..ab546c6d0d45
+index 000000000000..126a91fe2900
 --- /dev/null
-+++ b/pkgs/development/libraries/opengrm-ngram/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, autoreconfHook, fetchurl, openfst }:
++++ b/pkgs/development/libraries/phonetisaurus/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, fetchFromGitHub
++, openfst
++, pkg-config
++, python3
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "opengrm-ngram";
-+  version = "1.3.11";
++  pname = "phonetisaurus";
++  version = "2020-07-31";
 +
-+  src = fetchurl {
-+    url = "http://www.openfst.org/twiki/pub/GRM/NGramDownload/ngram-${version}.tar.gz";
-+    sha256 = "0wwpcj8qncdr9f2pmi0vhlw277dyxr85ygdi8g57xp2ifysigm05";
++  src = fetchFromGitHub {
++    owner = "AdolfVonKleist";
++    repo = pname;
++    rev = "2831870697de5b4fbcb56a6e1b975e0e1ea10deb";
++    sha256 = "1b18s5zz0l0fhqh9n9jnmgjz2hzprwzf6hx5a12zibmmam3qyriv";
 +  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  buildInputs = [ openfst ];
 +
 +  enableParallelBuilding = true;
 +
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ python3 openfst ];
++
 +  meta = with stdenv.lib; {
-+    description = "Library to make and modify n-gram language models encoded as weighted finite-state transducers";
-+    homepage = "http://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
-+    license = licenses.asl20;
++    description = "Framework for Grapheme-to-phoneme models for speech recognition using the OpenFst framework";
++    inherit (src.meta) homepage;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mic92 ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 403d9c4b158d..d3cb53ada049 100644
+index d3cb53ada049..2669a04038f1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27138,6 +27138,8 @@ in
+@@ -27140,6 +27140,8 @@ in
  
-   openfst = callPackage ../development/libraries/openfst {};
+   opengrm-ngram = callPackage ../development/libraries/opengrm-ngram {};
  
-+  opengrm-ngram = callPackage ../development/libraries/opengrm-ngram {};
++  phonetisaurus = callPackage ../development/libraries/phonetisaurus {};
 +
    duti = callPackage ../os-specific/darwin/duti {};
  
