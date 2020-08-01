@@ -1,32 +1,35 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wayland-utils: init at 1.0.0
-Date: Sat, 01 Aug 2020 20:18:48 +0000
-Message-ID: <94474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: add wkral
+Date: Sat, 01 Aug 2020 20:18:49 +0000
+Message-ID: <94474.patch.665bb393d33b@nixpkgs.nixlore.dev>
+In-Reply-To: <94474@nixpkgs.nixlore.dev>
+References: <94474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94474/commits/665bb393d33bf56fd0c3b624172b418e61b9de0f
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add utility for inspecting current wayland session https://lists.freedesktop.org/archives/wayland-devel/2020-July/041565.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94474
-base-commit: c62ae96beb7e49e14a07b7982c87cf6d5018b58e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b2c8ff1f4954..c2d9028183fa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8769,6 +8769,12 @@
+     githubId = 43315;
+     name = "William Roe";
+   };
++  wkral = {
++    email = "william.kral@gmail.com";
++    github = "wkral";
++    githubId = 105114;
++    name = "William Kral";
++  };
+   wmertens = {
+     email = "Wout.Mertens@gmail.com";
+     github = "wmertens";
