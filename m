@@ -1,15 +1,15 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgres Add syslog option
-Date: Sat, 01 Aug 2020 14:05:52 +0000
-Message-ID: <94231.c667537348@nixpkgs.nixlore.dev>
-In-Reply-To: <94231@nixpkgs.nixlore.dev>
-References: <94231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CPANMini: init at 1.111016
+Date: Sat, 01 Aug 2020 14:08:04 +0000
+Message-ID: <94388.merged.1596290884@nixpkgs.nixlore.dev>
+In-Reply-To: <94388@nixpkgs.nixlore.dev>
+References: <94388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94231#issuecomment-667537348
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94388
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe that didn't work because I still had the log collector enabled? Wait I'll try again
+Merged into master as bb96f897637abc497f286b499aeae6a7b066ef2f.
