@@ -1,70 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.vcver: init at 0.2.10
-Date: Sat, 01 Aug 2020 22:34:39 +0000
-Message-ID: <94489.patch.836e957be6ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.deepmerge: init at 0.1.0
+Date: Sat, 01 Aug 2020 22:34:40 +0000
+Message-ID: <94489.patch.ebce58f0d5ff@nixpkgs.nixlore.dev>
 In-Reply-To: <94489@nixpkgs.nixlore.dev>
 References: <94489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94489/commits/836e957be6ac8780de91ebdb09a41a22ca64a9f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94489/commits/ebce58f0d5ffabe53cc51805e72d726f03828bdc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vcver/default.nix          | 31 +++++++++++++++++++
+ .../python-modules/deepmerge/default.nix      | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/vcver/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deepmerge/default.nix
 
-diff --git a/pkgs/development/python-modules/vcver/default.nix b/pkgs/development/python-modules/vcver/default.nix
+diff --git a/pkgs/development/python-modules/deepmerge/default.nix b/pkgs/development/python-modules/deepmerge/default.nix
 new file mode 100644
-index 000000000000..74b44cddc464
+index 000000000000..1cdf0449c68c
 --- /dev/null
-+++ b/pkgs/development/python-modules/vcver/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, packaging
-+, fetchurl, python }:
++++ b/pkgs/development/python-modules/deepmerge/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, vcver }:
 +
 +buildPythonPackage rec {
-+  pname = "vcver";
-+  version = "0.2.10";
++  pname = "deepmerge";
++  version = "0.1.0";
++  disabled = isPy27;
 +
-+  src = fetchFromGitHub {
-+    owner = "toumorokoshi";
-+    repo = "vcver-python";
-+    rev = "c5d8a6f1f0e49bb25f5dbb07312e42cb4da096d6";
-+    sha256 = "1cvgs70jf7ki78338zaglaw2dkvyndmx15ybd6k4zqwwsfgk490b";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0d1ab9lxwymqxxd58j50id1wib48xym3ss5xw172i2jfwwwzfdrx";
 +  };
 +
 +  propagatedBuildInputs = [
-+    packaging
++    vcver
 +  ];
 +
-+  # circular dependency on test tool uranium https://pypi.org/project/uranium/
++  # depends on https://pypi.org/project/uranium/
 +  doCheck = false;
 +
-+  pythonImportTests = [ "vcver" ];
++  pythonImportsCheck = [ "deepmerge" ];
 +
 +  meta = with lib; {
-+    description = "Reference Implementation of vcver";
-+    homepage = "https://github.com/toumorokoshi/vcver-python";
++    description = "A toolset to deeply merge python dictionaries.";
++    homepage = "http://deepmerge.readthedocs.io/en/latest/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f06af874b91..4ec115c852ba 100644
+index 4ec115c852ba..e2daa4e36eab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4004,6 +4004,8 @@ in {
+@@ -549,6 +549,8 @@ in {
  
-   jsonschema = callPackage ../development/python-modules/jsonschema { };
+   deepdiff = callPackage ../development/python-modules/deepdiff { };
  
-+  vcver = callPackage ../development/python-modules/vcver { };
++  deepmerge = callPackage ../development/python-modules/deepmerge { };
 +
-   vcversioner = callPackage ../development/python-modules/vcversioner { };
+   django-sesame = callPackage ../development/python-modules/django-sesame { };
  
-   falcon = callPackage ../development/python-modules/falcon { };
+   bravado-core = callPackage ../development/python-modules/bravado-core { };
