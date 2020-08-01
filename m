@@ -1,29 +1,20 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma5 + i3 ignore qt theme settings
-Date: Sat, 01 Aug 2020 21:10:51 +0000
-Message-ID: <94482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.efl: do not default to openjpeg 1
+Date: Sat, 01 Aug 2020 21:14:33 +0000
+Message-ID: <94341.r459604315@nixpkgs.nixlore.dev>
+In-Reply-To: <94341@nixpkgs.nixlore.dev>
+References: <94341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94341#pullrequestreview-459604315
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using `plasma5 + i3` session, the qt theme (and color scheme) is always set to default, even if you choose a different theme in systemsettings5.
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Enable `plasma5` and `i3`
-2. Login using `plasma5 + i3` session
-3. Change the theme in the settings
+The openjpeg1  looks like something left over from an old bug that was fixed years ago: 
+https://phab.enlightenment.org/T3064
 
-**Expected behavior**
-The Qt theme and colors should match the KDE settings.
-
-**Notify maintainers**
-@ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94482
+Reviewed-by: xeji <xeji@users.noreply.github.com>
