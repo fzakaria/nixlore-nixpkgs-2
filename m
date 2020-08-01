@@ -1,31 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ardour: 6.0 -> 6.2
-Date: Sat, 01 Aug 2020 12:11:06 +0000
-Message-ID: <94440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ardour: 6.0 -> 6.2
+Date: Sat, 01 Aug 2020 12:11:07 +0000
+Message-ID: <94440.patch.8dcab1313dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <94440@nixpkgs.nixlore.dev>
+References: <94440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94440/commits/8dcab1313dc662bcdaa2eb226ed43f6e8eaed722
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94440
-base-commit: 0f8eb0b8f2e3d440556036d6cae54e9576cb901b
+ pkgs/applications/audio/ardour/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index 5090ef6a2ec8..0c38057d56f8 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -55,13 +55,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "ardour";
+-  version = "6.0";
++  version = "6.2";
+ 
+   # don't fetch releases from the GitHub mirror, they are broken
+   src = fetchgit {
+     url = "git://git.ardour.org/ardour/ardour.git";
+     rev = version;
+-    sha256 = "162jd96zahl05fdmjwvpdfjxbhd6ifbav6xqa0vv6rsdl4zk395q";
++    sha256 = "17jxbqavricy01x4ymq6d302djsqfnv84m7dm4fd8cpka0dqjp1y";
+   };
+ 
+   patches = [
