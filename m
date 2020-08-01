@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200505 -> 8.11.20200731
-Date: Sat, 01 Aug 2020 14:29:25 +0000
-Message-ID: <94321.c667540516@nixpkgs.nixlore.dev>
-In-Reply-To: <94321@nixpkgs.nixlore.dev>
-References: <94321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgres Add syslog option
+Date: Sat, 01 Aug 2020 14:40:40 +0000
+Message-ID: <94231.c667542025@nixpkgs.nixlore.dev>
+In-Reply-To: <94231@nixpkgs.nixlore.dev>
+References: <94231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94321#issuecomment-667540516
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94231#issuecomment-667542025
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ggreif assuming you tried 8.8.4 or 8.10.1 I've just pushed a fix 1353355a636d6bb2cff5d554a0c6e40861751182
-
-Thanks for the report!
+@aanderse Okay, I see, so module size appears to be a big problem (I thought it was the opposite, more = better). These logging options then shouldn't be added as separate options but as in your suggestion. You should make a PR for that.
