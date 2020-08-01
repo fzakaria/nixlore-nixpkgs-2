@@ -1,32 +1,34 @@
-From: "alexander-c-b" <alexander-c-b@users.noreply.github.com>
+From: "Alexander Bodoh" <zauratus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mfcj835dwlpr: init at 3.0.1-1, mfcj835dw-cupswrapper: init at 3.0.0-1
-Date: Sat, 01 Aug 2020 17:23:44 +0000
-Message-ID: <94461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maintainers: add 'zandroidius'
+Date: Sat, 01 Aug 2020 17:23:45 +0000
+Message-ID: <94461.patch.2ea89986651f@nixpkgs.nixlore.dev>
+In-Reply-To: <94461@nixpkgs.nixlore.dev>
+References: <94461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94461/commits/2ea89986651fb7a8db94dd9975225f854dc1cb25
 X-GitHub-Login: alexander-c-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the drivers and cups wrappers for the Brother MFCJ835DW printer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94461
-base-commit: 3541e8b4fbf01731580b2f26a3de41200213e6f1
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b2c8ff1f4954..63882d0ad477 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9031,6 +9031,11 @@
+     githubId = 1319905;
+     name = "Uma Zalakain";
+   };
++  zandroidius = {
++    email = "abodoh.github@gmail.com";
++    github = "zandroidius";
++    name = "Alexander Bodoh";
++  };
+   zaninime = {
+     email = "francesco@zanini.me";
+     github = "zaninime";
