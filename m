@@ -1,38 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cldr-emoji-annotation: 37.0_13.0_0_1 -> 37.0_13.0_0_2
-Date: Sat, 01 Aug 2020 21:25:31 +0000
-Message-ID: <94485.patch.d86151fa091d@nixpkgs.nixlore.dev>
-In-Reply-To: <94485@nixpkgs.nixlore.dev>
-References: <94485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] environment.noXlibs: disable X11 support in cairo
+Date: Sat, 01 Aug 2020 21:26:57 +0000
+Message-ID: <94486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94485/commits/d86151fa091de7dac1059c8efd8af6a2fd2bc0f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94486
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/cldr-emoji-annotation/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/cldr-emoji-annotation/default.nix b/pkgs/data/misc/cldr-emoji-annotation/default.nix
-index f2dc4213e004..8164012b69ae 100644
---- a/pkgs/data/misc/cldr-emoji-annotation/default.nix
-+++ b/pkgs/data/misc/cldr-emoji-annotation/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cldr-emoji-annotation";
--  version = "37.0_13.0_0_1";
-+  version = "37.0_13.0_0_2";
- 
-   src = fetchFromGitHub {
-     owner = "fujiwarat";
-     repo = "cldr-emoji-annotation";
-     rev = version;
--    sha256 = "19cqxyrap3p7djzzs99pndjbcvzmdv86n2m1sw2zqiwpirw7y1sy";
-+    sha256 = "0la3h6l58j9jfjvzwz65x56ijx7sppirwpqbqc06if4c2g0kzswj";
-   };
- 
-   nativeBuildInputs = [
+Adds cairo to `environment.noXlibs`. If OpenGL support in cairo is enabled without X11, the build fails with:
+```
+In file included from /nix/store/5fxfy06brjd1rzga8fdz0ay1ljyv0m4q-libglvnd-1.3.1-dev/include/EGL/egl.h:39,
+                 from cairo-gl.h:130,
+                 from cairo-gl-private.h:51,
+                 from cairo-gl-composite.c:48:
+/nix/store/5fxfy06brjd1rzga8fdz0ay1ljyv0m4q-libglvnd-1.3.1-dev/include/EGL/eglplatform.h:128:10: fatal error: X11/Xlib.h: No such file or directory
+  128 | #include <X11/Xlib.h>
+      |          ^~~~~~~~~~~~
+compilation terminated.
+```
+Therefore I made `glSupport` depend on `x11Support`.
+
+No one maintains cairo, so I'm just pinging people who worked on it recently:
+cc @symphorien @matthewbauer @dtzWill
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94486
+base-commit: 2dee11d4de586c5f4896060151a3108805f586c8
