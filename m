@@ -1,13 +1,13 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handbrake: fix Darwin build
-Date: Sat, 01 Aug 2020 19:43:27 +0000
-Message-ID: <89674.rc463993660@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2020 22:22:52 +0000
+Message-ID: <89674.rc464005952@nixpkgs.nixlore.dev>
 In-Reply-To: <89674.rc436298893@nixpkgs.nixlore.dev>
 References: <89674@nixpkgs.nixlore.dev> <89674.rc436298893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r463993660
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r464005952
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    # without xcodebuild.)
 > +    sed -e '/xcodebuild = ToolProbe/s/abort=.\+)/abort=False)/' -i make/configure.py
 
-It’s a little late but I opened https://github.com/HandBrake/HandBrake/issues/3048.
+It is way better than never.
+
+We can not permit the cost to gather all types of upstream patching, FP Nixpkgs is upstream Report generator, or otherwise, Nixpkgs would become just one huge patch of the IT world.
