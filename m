@@ -1,27 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengrm-ngram: init at 1.3.11, phonetisaurus: init at 2020-07-31
-Date: Sat, 01 Aug 2020 18:28:45 +0000
-Message-ID: <94465.rc463987508@nixpkgs.nixlore.dev>
-In-Reply-To: <94465.rc463987160@nixpkgs.nixlore.dev>
-References: <94465@nixpkgs.nixlore.dev> <94465.rc463987160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Fix missing callout in go.xml
+Date: Sat, 01 Aug 2020 18:34:16 +0000
+Message-ID: <94466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94465#discussion_r463987508
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94466
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/phonetisaurus/default.nix b/pkgs/development/libraries/phonetisaurus/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ python3 openfst ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Framework for Grapheme-to-phoneme models for speech recognition using the OpenFst framework";
-> +    inherit (src.meta) homepage;
+Pull #89453 introduced a bug in the documentation that is preventing the
+hydra build for nixpkgs-unstable from finishing. I have added the
+additional option indroduced in that patch (runVend for go modules) and
+added the callout tag so that the documenation can build again.
 
-I don't understand how. Is this something the `fetchFromGitHub` function provides?
+###### Motivation for this change
+Fix failing hydra build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94466
+base-commit: 3541e8b4fbf01731580b2f26a3de41200213e6f1
