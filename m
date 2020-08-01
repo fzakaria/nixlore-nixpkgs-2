@@ -1,15 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Mesa drivers break with patchelf 0.11
-Date: Sat, 01 Aug 2020 12:05:57 +0000
-Message-ID: <91145.c667521259@nixpkgs.nixlore.dev>
-In-Reply-To: <91145@nixpkgs.nixlore.dev>
-References: <91145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs-replication: document expected lz4 on host system
+Date: Sat, 01 Aug 2020 12:17:36 +0000
+Message-ID: <91146.c667522919@nixpkgs.nixlore.dev>
+In-Reply-To: <91146@nixpkgs.nixlore.dev>
+References: <91146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91145#issuecomment-667521259
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91146#issuecomment-667522919
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yet `iris` driver causes a segfault. I guess I should create a different issue with some backtrace.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/198
