@@ -1,33 +1,35 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "Matt Wittmann" <mcwitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vulture: init at 1.6
-Date: Sat, 01 Aug 2020 01:35:55 +0000
-Message-ID: <94396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mcwitt
+Date: Sat, 01 Aug 2020 01:35:56 +0000
+Message-ID: <94396.patch.d988033cdae7@nixpkgs.nixlore.dev>
+In-Reply-To: <94396@nixpkgs.nixlore.dev>
+References: <94396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396/commits/d988033cdae7526c13baf930e4b7de13f6f63169
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the [vulture](https://github.com/jendrikseipp/vulture) tool for detecting dead code in Python.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94396
-base-commit: 111221b93ad46bb7119686f0a89a7bf1d3ad5bd7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e36ef49760f2..709fd1e09968 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5181,6 +5181,12 @@
+     githubId = 13689192;
+     name = "Nguyễn Gia Phong";
+   };
++  mcwitt = {
++    email = "mcwitt@gmail.com";
++    github = "mcwitt";
++    githubId = 319411;
++    name = "Matt Wittmann";
++  };
+   mdaiter = {
+     email = "mdaiter8121@gmail.com";
+     github = "mdaiter";
