@@ -1,74 +1,97 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/postgresql: use a standard default value for dataDir
-Date: Sat, 01 Aug 2020 15:51:51 +0000
-Message-ID: <94454.patch.4f5fc729c733@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/postgresql: conditionally provision data directory with StateDirectory
+Date: Sat, 01 Aug 2020 15:51:52 +0000
+Message-ID: <94454.patch.e50e89e1a854@nixpkgs.nixlore.dev>
 In-Reply-To: <94454@nixpkgs.nixlore.dev>
 References: <94454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454/commits/4f5fc729c7333c45eedf65b972ca8dd651fac985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454/commits/e50e89e1a854c4b78929a322b60fe236476141f3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2009.xml      | 11 +++++++++++
- nixos/modules/services/databases/postgresql.nix |  8 +++-----
- 2 files changed, 14 insertions(+), 5 deletions(-)
+ .../modules/services/databases/postgresql.nix | 24 ++++++++++---------
+ nixos/tests/postgresql-wal-receiver.nix       |  4 ++++
+ 2 files changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index a3d9c11e520c..35ffadc17c5b 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -615,6 +615,17 @@ services.dokuwiki."mywiki" = {
-   };
-   ...
- };
-+</programlisting>
-+    </para>
-+   </listitem>
-+   <listitem>
-+    <para>
-+      The <xref linkend="opt-services.postgresql.dataDir"/> option is now set to <literal>"/var/lib/postgresql/${cfg.package.psqlSchema}"</literal> regardless of your
-+      <xref linkend="opt-system.stateVersion"/>. Users with an existing postgresql install that have a <xref linkend="opt-system.stateVersion"/> of <literal>17.09</literal> or below
-+      should double check what the value of their <xref linkend="opt-services.postgresql.dataDir"/> option is (<literal>/var/db/postgresql</literal>) and then explicitly
-+      set this value to maintain compatibility:
-+<programlisting>
-+services.postgresql.dataDir = "/var/db/postgresql";
- </programlisting>
-     </para>
-    </listitem>
 diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 579b6a4d9c67..b883134e7dcb 100644
+index b883134e7dcb..29f8eb8b7351 100644
 --- a/nixos/modules/services/databases/postgresql.nix
 +++ b/nixos/modules/services/databases/postgresql.nix
-@@ -21,7 +21,7 @@ let
-       listen_addresses = '${if cfg.enableTCPIP then "*" else "localhost"}'
-       port = ${toString cfg.port}
-       ${cfg.extraConfig}
--    ''; 
-+    '';
- 
-   groupAccessAvailable = versionAtLeast postgresql.version "11.0";
- 
-@@ -55,6 +55,7 @@ in
- 
-       dataDir = mkOption {
-         type = types.path;
-+        defaultText = "/var/lib/postgresql/\${config.services.postgresql.package.psqlSchema}";
+@@ -58,7 +58,10 @@ in
+         defaultText = "/var/lib/postgresql/\${config.services.postgresql.package.psqlSchema}";
          example = "/var/lib/postgresql/11";
          description = ''
-           Data directory for PostgreSQL.
-@@ -249,10 +250,7 @@ in
-             else if versionAtLeast config.system.stateVersion "16.03" then pkgs.postgresql_9_5
-             else throw "postgresql_9_4 was removed, please upgrade your postgresql version.");
+-          Data directory for PostgreSQL.
++          The data directory for PostgreSQL. If left as the default value
++          this directory will automatically be created before the PostgreSQL server starts, otherwise
++          the sysadmin is responsible for ensuring the directory exists with appropriate ownership
++          and permissions.
+         '';
+       };
  
--    services.postgresql.dataDir =
--      mkDefault (if versionAtLeast config.system.stateVersion "17.09"
--                  then "/var/lib/postgresql/${cfg.package.psqlSchema}"
--                  else "/var/db/postgresql");
-+    services.postgresql.dataDir = mkDefault "/var/lib/postgresql/${cfg.package.psqlSchema}";
+@@ -289,13 +292,11 @@ in
  
-     services.postgresql.authentication = mkAfter
-       ''
+         preStart =
+           ''
+-            # Create data directory.
++            # Cleanup the data directory.
+             if ! test -e ${cfg.dataDir}/PG_VERSION; then
+-              mkdir -m 0700 -p ${cfg.dataDir}
+               rm -f ${cfg.dataDir}/*.conf
+-              chown -R postgres:postgres ${cfg.dataDir}
+             fi
+-          ''; # */
++          '';
+ 
+         script =
+           ''
+@@ -310,15 +311,11 @@ in
+               ln -sfn "${pkgs.writeText "recovery.conf" cfg.recoveryConfig}" \
+                 "${cfg.dataDir}/recovery.conf"
+             ''}
+-            ${optionalString (!groupAccessAvailable) ''
+-              # postgresql pre 11.0 doesn't start if state directory mode is group accessible
+-              chmod 0700 "${cfg.dataDir}"
+-            ''}
+ 
+             exec postgres
+           '';
+ 
+-        serviceConfig =
++        serviceConfig = mkMerge [
+           { ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+             User = "postgres";
+             Group = "postgres";
+@@ -336,7 +333,12 @@ in
+             # Give Postgres a decent amount of time to clean up after
+             # receiving systemd's SIGINT.
+             TimeoutSec = 120;
+-          };
++          }
++          (mkIf (cfg.dataDir == "/var/lib/postgresql/${cfg.package.psqlSchema}") {
++            StateDirectory = "postgresql postgresql/${cfg.package.psqlSchema}";
++            StateDirectoryMode = if groupAccessAvailable then "0750" else "0700";
++          })
++        ];
+ 
+         # Wait for PostgreSQL to be ready to accept connections.
+         postStart =
+diff --git a/nixos/tests/postgresql-wal-receiver.nix b/nixos/tests/postgresql-wal-receiver.nix
+index 372dd9d8c1c1..c50746aa838e 100644
+--- a/nixos/tests/postgresql-wal-receiver.nix
++++ b/nixos/tests/postgresql-wal-receiver.nix
+@@ -28,6 +28,10 @@ let
+     meta.maintainers = with maintainers; [ pacien ];
+ 
+     machine = { ... }: {
++      # Needed because this test uses a non-default 'services.postgresql.dataDir'.
++      systemd.tmpfiles.rules = [
++        "d /var/db/postgresql 0700 postgres postgres"
++      ];
+       services.postgresql = {
+         package = postgresqlPackage;
+         enable = true;
