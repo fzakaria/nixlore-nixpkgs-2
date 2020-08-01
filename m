@@ -1,67 +1,77 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.click-datetime: init at 0.2
-Date: Sat, 01 Aug 2020 21:18:56 +0000
-Message-ID: <94483.patch.12547844376a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyHS100: init at 0.3.5.1
+Date: Sat, 01 Aug 2020 21:18:57 +0000
+Message-ID: <94483.patch.c104506df697@nixpkgs.nixlore.dev>
 In-Reply-To: <94483@nixpkgs.nixlore.dev>
 References: <94483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483/commits/12547844376a9f626747375ab6378c4e8485c598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483/commits/c104506df6972813046d5707d09cca8dd4705c3e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click-datetime/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-datetime/default.nix
+ .../python-modules/pyhs100/default.nix        | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhs100/default.nix
 
-diff --git a/pkgs/development/python-modules/click-datetime/default.nix b/pkgs/development/python-modules/click-datetime/default.nix
+diff --git a/pkgs/development/python-modules/pyhs100/default.nix b/pkgs/development/python-modules/pyhs100/default.nix
 new file mode 100644
-index 000000000000..ba710d74355d
+index 000000000000..2e6d7164b8bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-datetime/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, click }:
++++ b/pkgs/development/python-modules/pyhs100/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, click, click-datetime, deprecation
++, pytest, voluptuous }:
 +
 +buildPythonPackage rec {
-+  pname = "click-datetime";
-+  version = "0.2.0";
++  pname = "pyHS100";
++  version = "0.3.5.1";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "click-contrib";
++    owner = "GadgetReactor";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "1yxagk4wd2h77nxml19bn2y26fv2xw2n9g981ls8mjy0g51ms3gh";
++    sha256 = "1vddr9sjn6337i1vx0mm7pb3qibvl2gx6nx18vm4fajgv9vcjxny";
 +  };
 +
-+  propagatedBuildInputs = [ click ];
++  propagatedBuildInputs = [
++    click
++    click-datetime
++    deprecation
++  ];
 +
-+  # no tests
-+  doCheck = false;
++  checkInputs = [
++    pytest
++    voluptuous
++  ];
 +
-+  pythonImportsCheck = [ "click_datetime" ];
++  checkPhase = ''
++    py.test pyHS100
++  '';
 +
 +  meta = with lib; {
-+    description = "Datetime type support for click.";
-+    homepage = "https://github.com/click-contrib/click-datetime";
-+    license = licenses.mit;
++    description = "Python Library to control TPLink Switch (HS100 / HS110)";
++    homepage = "https://github.com/GadgetReactor/pyHS100";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 48a9aece0c70..11ad66f9aa81 100644
+index 11ad66f9aa81..09888fe7ee48 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2350,6 +2350,8 @@ in {
+@@ -2572,6 +2572,8 @@ in {
  
-   click-completion = callPackage ../development/python-modules/click-completion {};
+   pyhcl = callPackage ../development/python-modules/pyhcl { };
  
-+  click-datetime = callPackage ../development/python-modules/click-datetime { };
++  pyhs100 = callPackage ../development/python-modules/pyhs100 { };
 +
-   click-default-group = callPackage ../development/python-modules/click-default-group { };
+   pytest = if isPy3k then self.pytest_5 else self.pytest_4;
  
-   click-didyoumean = callPackage ../development/python-modules/click-didyoumean {};
+   pytest_5 = callPackage ../development/python-modules/pytest {
