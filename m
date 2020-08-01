@@ -1,23 +1,43 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjump: 1.3.1 -> 1.15
-Date: Sat, 01 Aug 2020 08:09:09 +0000
-Message-ID: <94405.c667492821@nixpkgs.nixlore.dev>
-In-Reply-To: <94405@nixpkgs.nixlore.dev>
-References: <94405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] firefox: 78.0.2 -> 79.0, 68.10.0esr -> 68.11.0esr, 78.1.0esr [High security fixes]
+Date: Sat, 01 Aug 2020 08:09:29 +0000
+Message-ID: <94421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94405#issuecomment-667492821
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94421
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  @das-g, I don't use this software myself so I can't very well test if everything works. I just know the basics work like drawing the UI.
+###### Motivation for this change
 
-~~I've only yet used OpenJump to display data. So if you've drawn in it (i.e. created new data or edited existing one) you've done more with it than I ever have.~~
+- High security fixes
+- Other updates and fixes.
 
-Edit: Sorry, I've misread. I see now that you wrote about "drawing the _UI_", so I assume you mean just getting the UI to display.
+https://www.mozilla.org/en-US/firefox/79.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-30/
 
-> Would you be so friendly as to test whether this solves your problems and doesn't create new ones?
+https://www.mozilla.org/en-US/firefox/78.1.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-32/
 
-This PR does indeed solve #38452: With this change OpenJump can be launched without the user having to care how to provide a JRE to it. :+1:
+https://www.mozilla.org/en-US/firefox/68.11.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-31/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94421
+base-commit: 0739f4b84f02f24af145bbb6c91f1c27e94cfd46
