@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-timer-plugin: 1.7.0 -> 1.7.1
-Date: Sat, 01 Aug 2020 20:28:50 +0000
-Message-ID: <94477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-timer-plugin: 1.7.0 -> 1.7.1
+Date: Sat, 01 Aug 2020 20:28:51 +0000
+Message-ID: <94477.patch.e0cb22161e93@nixpkgs.nixlore.dev>
+In-Reply-To: <94477@nixpkgs.nixlore.dev>
+References: <94477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94477/commits/e0cb22161e936ad0dae37d6d4ee2bb8b9a183fa9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.7.1](https://gitlab.xfce.org/panel-plugins/xfce4-timer-plugin/-/tags/xfce4-timer-plugin-1.7.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94477
-base-commit: c62ae96beb7e49e14a07b7982c87cf6d5018b58e
+ pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
+index 00b497c918d8..e9cfbd50f912 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname  = "xfce4-timer-plugin";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "16vypwwjwfk7nn4n16rfgn0z78jqrmbgxmc1r46269lrwd1m6kif";
++    sha256 = "1qr4m3n2l3rvsizsr3h7fyfajszfalqm7rhvjx2yjj8r3f8x4ljb";
+   };
+ 
+   nativeBuildInputs = [
