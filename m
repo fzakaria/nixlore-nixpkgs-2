@@ -1,34 +1,31 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv.build-tools: add libc++ to enable buildToolsVersion 29.0.3
-Date: Sat, 01 Aug 2020 14:55:37 +0000
-Message-ID: <94452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv.build-tools: add libc++ to enable buildToolsVersion 29.0.3
+Date: Sat, 01 Aug 2020 14:55:38 +0000
+Message-ID: <94452.patch.2d999d7e6e20@nixpkgs.nixlore.dev>
+In-Reply-To: <94452@nixpkgs.nixlore.dev>
+References: <94452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94452/commits/2d999d7e6e201df45b05e2a37a98cc7bc6d5f93b
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-So I can use build-tools 29.0.3, but I am unsure if we should set that as the default as many apps still want 28.0.3.
-
-@pstn have used this patch, and should be able to vouch for it :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94452
-base-commit: 452f95d55b807b87a9ef3d2bcddaf38f1bd63ec4
+ pkgs/development/mobile/androidenv/build-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
+index e648c83fa17d..536a025d15b4 100644
+--- a/pkgs/development/mobile/androidenv/build-tools.nix
++++ b/pkgs/development/mobile/androidenv/build-tools.nix
+@@ -3,7 +3,7 @@
+ deployAndroidPackage {
+   inherit package os;
+   buildInputs = [ autoPatchelfHook makeWrapper ] ++
+-    lib.optionals (os == "linux") [ pkgs.glibc pkgs.zlib pkgs.ncurses5 pkgs_i686.glibc pkgs_i686.zlib pkgs_i686.ncurses5 ];
++    lib.optionals (os == "linux") [ pkgs.glibc pkgs.zlib pkgs.ncurses5 pkgs_i686.glibc pkgs_i686.zlib pkgs_i686.ncurses5 pkgs.libcxx ];
+   patchInstructions = ''
+     ${lib.optionalString (os == "linux") ''
+       addAutoPatchelfSearchPath $packageBaseDir/lib
