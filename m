@@ -1,27 +1,17 @@
-From: "xaverh" <xaverh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
-Date: Sat, 01 Aug 2020 10:27:50 +0000
-Message-ID: <94085.rc463948404@nixpkgs.nixlore.dev>
-In-Reply-To: <94085.rc463415581@nixpkgs.nixlore.dev>
-References: <94085@nixpkgs.nixlore.dev> <94085.rc463415581@nixpkgs.nixlore.dev>
+Subject: Re: Qutebrowser: Renderer process crashed
+Date: Sat, 01 Aug 2020 10:44:36 +0000
+Message-ID: <94312.c667511936@nixpkgs.nixlore.dev>
+In-Reply-To: <94312@nixpkgs.nixlore.dev>
+References: <94312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085#discussion_r463948404
-X-GitHub-Login: xaverh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94312#issuecomment-667511936
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
-> @@ -4,21 +4,23 @@ let
-> [...]
->      repo   = "clipmenu";
->      rev    = version;
-> -    sha256 = "0053j4i14lz5m2bzc5sch5id5ilr1bl196mp8fp0q8x74w3vavs9";
-> +    sha256 = "0ddj5xcwrdb2qvrndvhv8j6swcqc8dvv5i00pqk35rfk5mrl4hwv";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace ./Makefile --replace /usr "$out"
-
-I've never used `fetchpatch` before, I hope this is the right way to do it...
+Last good nixos-unstable commit c71518e75bf067fb639d44264fdd8cf80f53d75a
+Crashes starting from nixos-unstable commit a5cc7d3197705f933d88e97c0c61849219ce76c1
+I've just temporary installed qutebrowser from c71518e75bf067fb639d44264fdd8cf80f53d75a tree
