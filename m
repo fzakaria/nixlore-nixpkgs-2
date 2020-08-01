@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inform6: init at 6.34-6.12.2
-Date: Sat, 01 Aug 2020 08:07:46 +0000
-Message-ID: <94105.merged.1596269266@nixpkgs.nixlore.dev>
-In-Reply-To: <94105@nixpkgs.nixlore.dev>
-References: <94105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
+Date: Sat, 01 Aug 2020 08:08:36 +0000
+Message-ID: <94125.r459562885@nixpkgs.nixlore.dev>
+In-Reply-To: <94125@nixpkgs.nixlore.dev>
+References: <94125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94105
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#pullrequestreview-459562885
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0739f4b84f02f24af145bbb6c91f1c27e94cfd46.
+Approved.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
