@@ -1,47 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.14.0 -> 0.14.2
-Date: Sat, 01 Aug 2020 20:28:34 +0000
-Message-ID: <94476.patch.b44e3fc0bcb4@nixpkgs.nixlore.dev>
-In-Reply-To: <94476@nixpkgs.nixlore.dev>
-References: <94476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-timer-plugin: 1.7.0 -> 1.7.1
+Date: Sat, 01 Aug 2020 20:28:50 +0000
+Message-ID: <94477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94476/commits/b44e3fc0bcb4840569233014e353546ae5d34297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94477
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index fd1c2c964a22..398ed06b6fb7 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.14.0";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = "${version}";
--    sha256 = "1ilqynjvvczxdvsfszkmrz1casrbsbklw8nbgh5l1nx8kxsp5lx7";
-+    sha256 = "1skiaiz3xyi6cf62fkg7i7ahncm7vcg3aq4s4a5lrls30gr0n288";
-   };
- 
-   nativeBuildInputs = [
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = [ openssl ];
- 
--  cargoSha256 = "0jcn1b4v9glh058sfd270b33g988n672q50f8kyhwl8xip7xzj06";
-+  cargoSha256 = "1klmdwpqk995pdyms40x7gk4l2mf4ncj7cgknl91kmyvpn4j1y4g";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+Update to version [1.7.1](https://gitlab.xfce.org/panel-plugins/xfce4-timer-plugin/-/tags/xfce4-timer-plugin-1.7.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94477
+base-commit: c62ae96beb7e49e14a07b7982c87cf6d5018b58e
