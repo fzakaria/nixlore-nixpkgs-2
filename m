@@ -1,30 +1,17 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] environment.noXlibs: disable X11 support in cairo
-Date: Sat, 01 Aug 2020 21:26:59 +0000
-Message-ID: <94486.patch.7a2b93df9fde@nixpkgs.nixlore.dev>
-In-Reply-To: <94486@nixpkgs.nixlore.dev>
-References: <94486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
+Date: Sat, 01 Aug 2020 21:35:03 +0000
+Message-ID: <94108.c667589968@nixpkgs.nixlore.dev>
+In-Reply-To: <94108@nixpkgs.nixlore.dev>
+References: <94108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94486/commits/7a2b93df9fde2ffc9219e2c25b7be5ea5cce23f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108#issuecomment-667589968
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/no-x-libs.nix | 1 +
- 1 file changed, 1 insertion(+)
+I looked into enabling the tests, but ran into various tooling related errors. I also tried `pythonImportsCheck`, but that claimed the module could not be found.
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index 873b8073fed9..81c03e76d17a 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -27,6 +27,7 @@ with lib;
-     fonts.fontconfig.enable = false;
- 
-     nixpkgs.overlays = singleton (const (super: {
-+      cairo = super.cairo.override { x11Support = false; };
-       dbus = super.dbus.override { x11Support = false; };
-       networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
-       networkmanager-l2tp = super.networkmanager-l2tp.override { withGnome = false; };
+I don't really have time to look into fixing the tests. This was supposed to be a quick and safe fix to unbreak a relatively important dependency, so I would like to get it merged without making it more complex than it needs to be.
