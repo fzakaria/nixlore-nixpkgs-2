@@ -1,32 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: 3.4.14 -> 3.4.16
-Date: Sat, 01 Aug 2020 16:34:19 +0000
-Message-ID: <94458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: 3.4.14 -> 3.4.16
+Date: Sat, 01 Aug 2020 16:34:20 +0000
+Message-ID: <94458.patch.b1c42c4c2e56@nixpkgs.nixlore.dev>
+In-Reply-To: <94458@nixpkgs.nixlore.dev>
+References: <94458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94458/commits/b1c42c4c2e562f4c3696af8dc79f50bff9939959
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://www.postfix.org/announcements/postfix-3.5.6.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94458
-base-commit: f862ef5fe4ee515e291d133661160ac8b11f1d49
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 5b19a801456d..1dff67bcc72d 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
+ 
+   pname = "postfix";
+ 
+-  version = "3.4.14";
++  version = "3.4.16";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
+-    sha256 = "1s00va2j9h5p8zynljik4f18fxj3chi7s4ag05jc4zxssaakyj03";
++    sha256 = "0x0c3a1g4czhms2g7j25rdrwpjn149gzhbvg2x97ddv722chb23p";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper m4 ];
