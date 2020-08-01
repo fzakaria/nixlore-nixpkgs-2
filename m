@@ -1,30 +1,28 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idris2: all compilations fail
-Date: Sat, 01 Aug 2020 04:12:23 +0000
-Message-ID: <94381.c667465473@nixpkgs.nixlore.dev>
-In-Reply-To: <94381@nixpkgs.nixlore.dev>
-References: <94381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] as-tree: init at 0.12.0
+Date: Sat, 01 Aug 2020 04:41:39 +0000
+Message-ID: <94074.rc463921318@nixpkgs.nixlore.dev>
+In-Reply-To: <94074.patch.bcb92f53d59b@nixpkgs.nixlore.dev>
+References: <94074@nixpkgs.nixlore.dev> <94074.patch.bcb92f53d59b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94381#issuecomment-667465473
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94074#discussion_r463921318
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested it on my nixos installation with the `nixos-unstable` (which points to the same channel as you are using in your user)  and didn't have an issue.
+> diff --git a/pkgs/tools/misc/as-tree/default.nix b/pkgs/tools/misc/as-tree/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    owner = "jez";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0c0g32pkyhyvqpgvzlw9244c80npq6s8mxy3may7q4qyd7hi3dz5";
+> +  };
+> +
+> +  cargoSha256 = "0g3x76l251g82jrd194whdsfxzlg45bhr1y6bjjfc79viz9mrr87";
+> +  cargoPatches = [ ./cargo-lock.patch ];
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.11, NixOS, 20.03.2680.c9f5211b769 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2680.c9f5211b769, nixos-hardware"`
- - channels(monoid): `"nixos-unstable-20.09pre236419.a45f68ccac4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Can you try to explicitly choose the nixos-20.09pre236419.a45f68ccac4 channel you use in your user-env and try again with that?
-
-If that doesn't work, please attach an strace.
+As far as I understand the purpose of this patch is to update the erroneous version of as-tree in Cargo.lock but it also updates the (minor) versions of other crates.
+Might I suggest updating the `rev` in `fetchFromGitHub` to use the [upstream fix](https://github.com/jez/as-tree/commit/c82bab213ad11fa52a7827146b506f44aeef4c25) instead? I (personally) think it's cleaner.
