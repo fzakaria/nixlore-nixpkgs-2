@@ -1,103 +1,58 @@
 From: "Alexander Bodoh" <zauratus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] mfcj835dw-cupswrapper: init at 3.0.0-1
-Date: Sat, 01 Aug 2020 17:23:47 +0000
-Message-ID: <94461.patch.ed04371b2493@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mfcj835dwlpr: fix brprintconf_mfcj835dw binary
+Date: Sat, 01 Aug 2020 17:23:48 +0000
+Message-ID: <94461.patch.010c946ba738@nixpkgs.nixlore.dev>
 In-Reply-To: <94461@nixpkgs.nixlore.dev>
 References: <94461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94461/commits/ed04371b2493e9ed6e71e0a9229759827c70333a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94461/commits/010c946ba738b7530816098433df3ebe27375815
 X-GitHub-Login: alexander-c-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../drivers/mfcj835dwcupswrapper/default.nix  | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/mfcj835dwcupswrapper/default.nix
+ .../cups/drivers/mfcj835dwlpr/default.nix     | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/misc/cups/drivers/mfcj835dwcupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcj835dwcupswrapper/default.nix
-new file mode 100644
-index 000000000000..e8ba84058f06
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/mfcj835dwcupswrapper/default.nix
-@@ -0,0 +1,65 @@
-+{ stdenv, fetchurl, mfcj835dwlpr, makeWrapper}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mfcj835dw-cupswrapper";
-+  version = "3.0.0-1";
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf006818/mfcj835dwcupswrapper-src-${version}.tar.gz";
-+    sha256 = "0gwpp46cvlq11lcszxqv6qvyjrrbp2hxdq34nb25gs8dnb21zic2";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ mfcj835dwlpr ];
-+
-+  buildPhase = ''
-+    cd brcupsconfig
-+    make all
-+    cd ..
-+    '';
-+
-+  installPhase = ''
-+    TARGETFOLDER=$out/opt/brother/Printers/mfcj835dw/cupswrapper
-+    mkdir -p $TARGETFOLDER
-+    cp ppd/brother_mfcj835dw_printer_en.ppd $TARGETFOLDER
-+    cp brcupsconfig/brcupsconfpt1 $TARGETFOLDER
-+    cp cupswrapper/cupswrappermfcj835dw $TARGETFOLDER
-+    sed -i -e '26,304d' $TARGETFOLDER/cupswrappermfcj835dw
-+    substituteInPlace $TARGETFOLDER/cupswrappermfcj835dw \
-+      --replace "\$ppd_file_name" "$TARGETFOLDER/brother_mfcj835dw_printer_en.ppd"
-+
-+    CPUSFILTERFOLDER=$out/lib/cups/filter
-+    mkdir -p $TARGETFOLDER $CPUSFILTERFOLDER
-+    ln -s ${mfcj835dwlpr}/lib/cups/filter/brother_lpdwrapper_mfcj835dw $out/lib/cups/filter/brother_lpdwrapper_mfcj835dw
-+    ##TODO: Use the cups filter instead of the LPR one.
-+    #cp scripts/cupswrappermfcj835dw $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw
-+    #sed -i -e '110,258!d' $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw
-+    #sed -i -e '33,40d' $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw
-+    #sed -i -e '34,35d' $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw
-+    #substituteInPlace $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw \
-+    #  --replace "/opt/brother/$``{device_model``}/$``{printer_model``}/lpd/filter$``{printer_model``}" \
-+    #    "${mfcj835dwlpr}/opt/brother/Printers/mfcj835dw/lpd/filtermfcj835dw" \
-+    #  --replace "/opt/brother/Printers/$``{printer_model``}/inf/br$``{printer_model``}rc" \
-+    #    "${mfcj835dwlpr}/opt/brother/Printers/mfcj835dw/inf/brmfcj835dwrc" \
-+    #  --replace "/opt/brother/$``{device_model``}/$``{printer_model``}/cupswrapper/brcupsconfpt1" \
-+    #    "$out/opt/brother/Printers/mfcj835dw/cupswrapper/brcupsconfpt1" \
-+    #  --replace "/usr/share/cups/model/Brother/brother_" "$out/opt/brother/Printers/mfcj835dw/cupswrapper/brother_"
-+    #substituteInPlace $CPUSFILTERFOLDER/brother_lpdwrapper_mfcj835dw \
-+    #  --replace "$``{printer_model``}" "mfcj835dw" \
-+    #  --replace "$``{printer_name``}" "MFCJ835DW"
-+    '';
-+
-+  cleanPhase = ''
-+    cd brcupsconfpt1
-+    make clean
-+    '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.brother.com/;
-+    description = "Brother MFC-J835DW CUPS wrapper driver";
-+    license = with licenses; gpl2;
-+    platforms = with platforms; linux;
-+    downloadPage = https://support.brother.com/g/b/downloadlist.aspx?c=us&lang=en&prod=mfcj835dw_us&os=128;
-+    maintainers = with maintainers; [ zandroidius ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e514eeb37238..b65e71d8f6cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26620,6 +26620,7 @@ in
-   mfcj6510dw-cupswrapper = callPackage ../misc/cups/drivers/mfcj6510dwcupswrapper { };
-   mfcj6510dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj6510dwlpr { };
+diff --git a/pkgs/misc/cups/drivers/mfcj835dwlpr/default.nix b/pkgs/misc/cups/drivers/mfcj835dwlpr/default.nix
+index 13d661cc16e3..67a9850279fd 100644
+--- a/pkgs/misc/cups/drivers/mfcj835dwlpr/default.nix
++++ b/pkgs/misc/cups/drivers/mfcj835dwlpr/default.nix
+@@ -1,24 +1,6 @@
+ { stdenv, fetchurl, pkgsi686Linux, dpkg, makeWrapper, coreutils, gnused, gawk, file, cups, utillinux, xxd, runtimeShell
+ , ghostscript, a2ps }:
  
-+  mfcj835dw-cupswrapper = callPackage ../misc/cups/drivers/mfcj835dwcupswrapper { };
-   mfcj835dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj835dwlpr { };
+-# Why:
+-# The executable "brprintconf_mfcj835dw" binary is looking for "/opt/brother/Printers/%s/inf/br%sfunc" and "/opt/brother/Printers/%s/inf/br%src".
+-# Whereby, %s is printf(3) string substitution for stdin's arg0 (the command's own filename) from the 10th char forwards, as a runtime dependency.
+-# e.g. Say the filename is "0123456789ABCDE", the runtime will be looking for /opt/brother/Printers/ABCDE/inf/brABCDEfunc.
+-# Presumably, the binary was designed to be deployed under the filename "printconf_mfcj835dw", whereby it will search for "/opt/brother/Printers/mfcj835dw/inf/brmfcj835dwfunc".
+-# For NixOS, we want to change the string to the store path of brmfcj835dwfunc and brmfcj835dwrc but we're faced with two complications:
+-# 1. Too little room to specify the nix store path. We can't even take advantage of %s by renaming the file to the store path hash since the variable is too short and can't contain the whole hash.
+-# 2. The binary needs the directory it's running from to be r/w.
+-# What:
+-# As such, we strip the path and substitution altogether, leaving only "brmfcj835dwfunc" and "brmfcj835dwrc", while filling the leftovers with nulls.
+-# Fully null terminating the cstrings is necessary to keep the array the same size and preventing overflows.
+-# We then use a shell script to link and execute the binary, func and rc files in a temporary directory.
+-# How:
+-# In the package, we dump the raw binary as a string of search-able hex values using hexdump. We execute the substitution with sed. We then convert the hex values back to binary form using xxd.
+-# We also write a shell script that invoked "mktemp -d" to produce a r/w temporary directory and link what we need in the temporary directory.
+-# Result:
+-# The user can run brprintconf_mfcj835dw in the shell.
+-
+ stdenv.mkDerivation rec {
+   pname = "mfcj835dwlpr";
+   version = "3.0.1-1";
+@@ -59,8 +41,8 @@ stdenv.mkDerivation rec {
  
-   mfcl2700dncupswrapper = callPackage ../misc/cups/drivers/mfcl2700dncupswrapper { };
+     #stripping the hardcoded path.
+     ${utillinux}/bin/hexdump -ve '1/1 "%.2X"' $out/usr/bin/brprintconf_mfcj835dw | \
+-    sed 's.2F6F70742F62726F746865722F5072696E746572732F25732F696E662F6272257366756E63.62726d66636a36353130647766756e63000000000000000000000000000000000000000000.' | \
+-    sed 's.2F6F70742F62726F746865722F5072696E746572732F25732F696E662F627225737263.62726D66636A3635313064777263000000000000000000000000000000000000000000.' | \
++    sed 's.2F6F70742F62726F746865722F5072696E746572732F25732F696E662F6272257366756E63.62726D66636A383335647766756E6300000000000000000000000000000000000000000000.' | \
++    sed 's.2F6F70742F62726F746865722F5072696E746572732F25732F696E662F627225737263.62726D66636A3833356477726300000000000000000000000000000000000000000000.' | \
+     ${xxd}/bin/xxd -r -p > $out/usr/bin/brprintconf_mfcj835dw_patched
+     chmod +x $out/usr/bin/brprintconf_mfcj835dw_patched
+     #executing from current dir. segfaults if it's not r\w.
