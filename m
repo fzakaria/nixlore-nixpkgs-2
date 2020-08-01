@@ -1,34 +1,57 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-telegram: add postgresql database driver
-Date: Sat, 01 Aug 2020 18:44:14 +0000
-Message-ID: <94467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-telegram: add postgresql database driver
+Date: Sat, 01 Aug 2020 18:44:15 +0000
+Message-ID: <94467.patch.1bee4762c333@nixpkgs.nixlore.dev>
+In-Reply-To: <94467@nixpkgs.nixlore.dev>
+References: <94467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94467/commits/1bee4762c3336b2ae4c015a692e96ee89ef0d1e6
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 PostgreSQL is listed as an officially supported database backend.
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94467
-base-commit: 3541e8b4fbf01731580b2f26a3de41200213e6f1
+ pkgs/servers/mautrix-telegram/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 8d5349dbf366..c39d4fc0d861 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -2,7 +2,14 @@
+ 
+ with python3.pkgs;
+ 
+-buildPythonPackage rec {
++let
++  # officially supported database drivers
++  dbDrivers = [
++    psycopg2
++    # sqlite driver is already shipped with python by default
++  ];
++
++in buildPythonPackage rec {
+   pname = "mautrix-telegram";
+   version = "0.8.2";
+   disabled = pythonOlder "3.6";
+@@ -32,7 +39,7 @@ buildPythonPackage rec {
+     pillow
+     lxml
+     setuptools
+-  ];
++  ] ++ dbDrivers;
+ 
+   # `alembic` (a database migration tool) is only needed for the initial setup,
+   # and not needed during the actual runtime. However `alembic` requires `mautrix-telegram`
+@@ -41,7 +48,7 @@ buildPythonPackage rec {
+   # Hence we need to patch away `alembic` from `mautrix-telegram` and create an `alembic`
+   # which has `mautrix-telegram` in its environment.
+   passthru.alembic = alembic.overrideAttrs (old: {
+-    propagatedBuildInputs = old.propagatedBuildInputs ++ [
++    propagatedBuildInputs = old.propagatedBuildInputs ++ dbDrivers ++ [
+       mautrix-telegram
+     ];
+   });
