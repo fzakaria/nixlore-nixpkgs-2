@@ -1,28 +1,29 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulture: init at 1.6
-Date: Sat, 01 Aug 2020 21:07:56 +0000
-Message-ID: <94396.r459604038@nixpkgs.nixlore.dev>
-In-Reply-To: <94396@nixpkgs.nixlore.dev>
-References: <94396@nixpkgs.nixlore.dev>
+Subject: plasma5 + i3 ignore qt theme settings
+Date: Sat, 01 Aug 2020 21:10:51 +0000
+Message-ID: <94482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396#pullrequestreview-459604038
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
+When using `plasma5 + i3` session, the qt theme (and color scheme) is always set to default, even if you choose a different theme in systemsettings5.
 
-Thanks for your contribution! The code looks good.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable `plasma5` and `i3`
+2. Login using `plasma5 + i3` session
+3. Change the theme in the settings
 
-It seems dependencies are missing:
+**Expected behavior**
+The Qt theme and colors should match the KDE settings.
 
-```
-ERROR: could not install deps [coverage, pytest, pytest-cov]; v = InvocationError(u'/build/vulture-1.6/.tox/py/bin/python -m pip install coverage pytest pytest-cov', 1)
+**Notify maintainers**
+@ttuegel
 
-3 packages failed to build:
-python27Packages.vulture python37Packages.vulture python38Packages.vulture
-```
-
-https://gist.github.com/davidak/71903b64737e4d30a6e287c754c1e3ac
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94482
