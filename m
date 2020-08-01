@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: disable tests to avoid illegal instructions
-Date: Sat, 01 Aug 2020 01:10:26 +0000
-Message-ID: <94220.r459537555@nixpkgs.nixlore.dev>
-In-Reply-To: <94220@nixpkgs.nixlore.dev>
-References: <94220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 3.7.10 -> 3.7.11
+Date: Sat, 01 Aug 2020 01:11:30 +0000
+Message-ID: <94383.merged.1596244290@nixpkgs.nixlore.dev>
+In-Reply-To: <94383@nixpkgs.nixlore.dev>
+References: <94383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94220#pullrequestreview-459537555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94383
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as f715d5a341bf4c1773ef667ab76bf64c925cb859.
