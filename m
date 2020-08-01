@@ -1,35 +1,41 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oneDNN: 1.5.1 -> 1.6
-Date: Sat, 01 Aug 2020 07:41:55 +0000
-Message-ID: <94420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oneDNN: 1.5.1 -> 1.6
+Date: Sat, 01 Aug 2020 07:41:56 +0000
+Message-ID: <94420.patch.f9861ae348ef@nixpkgs.nixlore.dev>
+In-Reply-To: <94420@nixpkgs.nixlore.dev>
+References: <94420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94420/commits/f9861ae348efa1b3fa74e4ff802f7b0c507e72f6
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/oneapi-src/oneDNN/releases/tag/v1.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94420
-base-commit: 840c782d507d60aaa49aa9e3f6d0b0e780912742
+ pkgs/development/libraries/oneDNN/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/oneDNN/default.nix b/pkgs/development/libraries/oneDNN/default.nix
+index 865a0ab77244..b2beaee0bc90 100644
+--- a/pkgs/development/libraries/oneDNN/default.nix
++++ b/pkgs/development/libraries/oneDNN/default.nix
+@@ -5,13 +5,13 @@
+ # https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
+ stdenv.mkDerivation rec {
+   pname = "oneDNN";
+-  version = "1.5.1";
++  version = "1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "oneapi-src";
+     repo = "oneDNN";
+     rev = "v${version}";
+-    sha256 = "1l66gkidldjpznp8pb01wdgrmm0rmrbndv8lzidz8fp9hf473zgl";
++    sha256 = "0w2rgr3zgk7a3cql12dpddyhz2isyqqaks4vm8p45y426pd5m64b";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
