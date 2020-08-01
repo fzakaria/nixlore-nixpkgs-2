@@ -1,38 +1,25 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfizz: 0.3.2 -> 0.4.0
-Date: Sat, 01 Aug 2020 13:14:59 +0000
-Message-ID: <94448.patch.433bf5bd6331@nixpkgs.nixlore.dev>
-In-Reply-To: <94448@nixpkgs.nixlore.dev>
-References: <94448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgres Add syslog option
+Date: Sat, 01 Aug 2020 13:15:26 +0000
+Message-ID: <94231.c667530459@nixpkgs.nixlore.dev>
+In-Reply-To: <94231@nixpkgs.nixlore.dev>
+References: <94231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94448/commits/433bf5bd63319c28c0bea58407e5315698b52239
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94231#issuecomment-667530459
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sfizz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't think you need to change log_destination, but I'm not sure.
 
-diff --git a/pkgs/applications/audio/sfizz/default.nix b/pkgs/applications/audio/sfizz/default.nix
-index acec8c54e53c..b4ff5fc56d56 100644
---- a/pkgs/applications/audio/sfizz/default.nix
-+++ b/pkgs/applications/audio/sfizz/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sfizz";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "sfztools";
-     repo = pname;
-     rev = version;
--    sha256 = "1px22x9lb6wyqfbv1jg1sbl1rsnwrzs8sm4dnas1w4ifchiv3ymd";
-+    sha256 = "0zpmvmh7n0064rxfqxb7z9rnz493k7yq7nl0vxppqnasg97jn5f3";
-     fetchSubmodules = true;
-   };
- 
+Default behavior appears to be logging to some file in `/var/lib/postgresql/PG_VERSION/log`. Enabling syslog will put everything into journalctl on a systemd machine. postgres predates system wide logging schemes so it make sense the default would be a file.
+
+> I would also think that people might want to only turn a few of these options on instead of all sometimes
+
+Probably yeah. Especially log_statement all may not always be desirable for larger apps.
+
+>  Maybe an attribute set representing the configuration file would make the situation better here.
+
+So you mean a configuration option per postgres option nested within something called logging? Yeah I can rework it into that.
