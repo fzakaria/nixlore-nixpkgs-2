@@ -1,25 +1,31 @@
 From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200505 -> 8.11.20200731
-Date: Sat, 01 Aug 2020 09:27:24 +0000
-Message-ID: <94321.c667502690@nixpkgs.nixlore.dev>
-In-Reply-To: <94321@nixpkgs.nixlore.dev>
-References: <94321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc-{8.8.3, 8.8.4, 8.10.1}: fix typos
+Date: Sat, 01 Aug 2020 09:33:15 +0000
+Message-ID: <94430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94321#issuecomment-667502690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94430
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@utdemir Thanks for doing this, it will be simpler to follow up on GHC 9.0 after this patch!
+###### Motivation for this change
 
-@cdepillabout this looks totally reasonable to me.
+###### Things done
 
-It appears that the non-gmp builds are wonky on aarch64 too:
-```
-configuring
-/nix/store/iccnwksp0hfffsv3x7qcf73f043b4znq-stdenv-linux/setup: line 106: GhcLibWays: command not found
-error: --- Error --- nix-daemon
-```
-Maybe @domenkozar can comment.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94430
+base-commit: c21f7e83fc7937d6ca01b0bf55ae04604c0a7ef7
