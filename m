@@ -1,22 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: add useDane config option
-Date: Sat, 01 Aug 2020 17:40:32 +0000
-Message-ID: <94270.rc463983638@nixpkgs.nixlore.dev>
-In-Reply-To: <94270.rc463958695@nixpkgs.nixlore.dev>
-References: <94270@nixpkgs.nixlore.dev> <94270.rc463958695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
+Date: Sat, 01 Aug 2020 17:42:50 +0000
+Message-ID: <94454.c667564709@nixpkgs.nixlore.dev>
+In-Reply-To: <94454@nixpkgs.nixlore.dev>
+References: <94454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94270#discussion_r463983638
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#issuecomment-667564709
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -25,6 +25,8 @@ let
->  
->    clientRestrictions = concatStringsSep ", " (clientAccess ++ dnsBl);
->  
-> +  smtpTlsSecurityLevel = if cfg.useDane then "dane" else "may";
+> Thanks a lot.
+> 
+> I wonder whether we should move `ExecStartPost` out of the main unit into a separate unit, though, since using `runuser` to switch to the superuser screams "uuuugly!" to me :-D
 
-I would go for `tlsSecurityLevel`.
+The scope of this PR is perfect in my opinion. I have 3 PRs to follow this one, 1 of which is doing exactly that :smile: 
+
+@GrahamcOfBorg test postgresql postgresql-wal-receiver
