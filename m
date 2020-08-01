@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humioctl: 0.25.0 -> 0.26.0
-Date: Sat, 01 Aug 2020 06:44:52 +0000
-Message-ID: <94411.merged.1596264292@nixpkgs.nixlore.dev>
-In-Reply-To: <94411@nixpkgs.nixlore.dev>
-References: <94411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc 8.8.3, 8.8.4, 8.10.1: disable profiled builds on aarch64 to avoid 2GB output limit (backport)
+Date: Sat, 01 Aug 2020 06:45:15 +0000
+Message-ID: <94372.c667483505@nixpkgs.nixlore.dev>
+In-Reply-To: <94372@nixpkgs.nixlore.dev>
+References: <94372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94411
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94372#issuecomment-667483505
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 945a1e96a31c01d8fd1ace9bc49faba0c8538ed1.
+These ghc branches apparently aren't supported there.  They're bootstrapped from 8.6.3-binary which does not have aarch64 version.  On master that was solved by 5180ec350 (after 3c7ef6bc).
