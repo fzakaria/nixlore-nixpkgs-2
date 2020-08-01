@@ -1,74 +1,56 @@
-From: "syberant" <sybrand@neuralcoding.com>
+From: "enolan" <enolan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjump: 1.3.1 -> 1.15 Also fixes #38452
-Date: Sat, 01 Aug 2020 05:09:20 +0000
-Message-ID: <94405.patch.d32743abe03e@nixpkgs.nixlore.dev>
-In-Reply-To: <94405@nixpkgs.nixlore.dev>
-References: <94405@nixpkgs.nixlore.dev>
+Subject: can't switch panes away from processes in GNOME system monitor
+Date: Sat, 01 Aug 2020 05:13:07 +0000
+Message-ID: <94406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94405/commits/d32743abe03ed94bcb6dc488c0f982f8645a41cf
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94406
+X-GitHub-Login: enolan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/openjump/default.nix | 36 ++++++++++-----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+**Describe the bug**
+If I click on the "Resources" or "File Systems" buttons the display switches to the correct pane for a tiny fraction of a second then immediately switches back to proceses.
 
-diff --git a/pkgs/applications/misc/openjump/default.nix b/pkgs/applications/misc/openjump/default.nix
-index e537180686cd..544329ec5e79 100644
---- a/pkgs/applications/misc/openjump/default.nix
-+++ b/pkgs/applications/misc/openjump/default.nix
-@@ -1,33 +1,33 @@
--{ stdenv, fetchurl, unzip, runtimeShell }:
-+{ stdenv, fetchurl, unzip, makeWrapper
-+, coreutils, gawk, which, gnugrep, findutils
-+, jdk
-+}:
- 
- stdenv.mkDerivation {
--  name = "openjump-1.3.1";
-+  pname = "openjump";
-+  version = "1.15";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/jump-pilot/OpenJUMP/1.3.1/openjump-1.3.1.zip";
--    sha256 = "0y4z53yx0x7rp3c8rnj028ni3gr47r35apgcpqp3jl7r2di6zgqm";
-+    url = "mirror://sourceforge/jump-pilot/OpenJUMP/1.15/OpenJUMP-Portable-1.15-r6241-CORE.zip";
-+    sha256 = "12snzkv83w6khcdqzp6xahqapwp82af6c7j2q8n0lj62hk79rfgl";
-   };
- 
--  # ln jump.log hack: a different user will probably get a permission denied
--  # error. Still this is better than getting it always.
--  # TODO: build from source and patch this
-+  # TODO: build from source
-   unpackPhase = ''
-     mkdir -p $out/bin;
-     cd $out; unzip $src
--    s=$out/bin/OpenJump
--    dir=$(echo $out/openjump-*)
--    cat >> $s << EOF
--    #!${runtimeShell}
--    cd $dir/bin
--    exec ${stdenv.shell} openjump.sh
--    EOF
--    chmod +x $s
--    ln -s /tmp/openjump.log $dir/bin/jump.log
-   '';
- 
--  installPhase = ":";
-+  buildInputs = [unzip makeWrapper];
- 
--  buildInputs = [unzip];
-+  installPhase = ''
-+    dir=$(echo $out/OpenJUMP-*)
-+
-+    chmod +x $dir/bin/oj_linux.sh
-+    makeWrapper $dir/bin/oj_linux.sh $out/bin/OpenJump \
-+      --set JAVA_HOME ${jdk.home} \
-+      --set PATH "${coreutils}/bin:${gawk}/bin:${which}/bin:${gnugrep}/bin:${findutils}/bin"
-+  '';
- 
-   meta = {
-     description = "Open source Geographic Information System (GIS) written in the Java programming language";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open GNOME system monitor
+2. Click "resources"
+3. Be disappointed
+
+**Expected behavior**
+It should stay on the pane you click on until you click on another one.
+
+**Additional context**
+I'm running Awesome WM and not the actual GNOME desktop environment. Don't know if that matters.
+
+Also, this message is printed in the console output:
+`(gnome-system-monitor:27260): dconf-WARNING **: 22:05:21.138: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files`.
+It appears twice when the application starts, then appears once each time I try to change panes.
+
+**Notify maintainers**
+@hedning
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.50, NixOS, 20.03.2651.0a40a3999eb (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2676.38516a273cd, unstable-20.03pre200828.1e7ddf233a5"`
+ - channels(enolan): `"nixos-20.03.2516.674ab2dffa5, unstable-20.09pre234236.c87c474b17a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94406
