@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem: init at 2020-03-26
-Date: Sat, 01 Aug 2020 09:09:00 +0000
-Message-ID: <89192.c667500148@nixpkgs.nixlore.dev>
-In-Reply-To: <89192@nixpkgs.nixlore.dev>
-References: <89192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nslcd: pull in network-online.target
+Date: Sat, 01 Aug 2020 23:25:05 +0000
+Message-ID: <89323.closed.1596324305@nixpkgs.nixlore.dev>
+In-Reply-To: <89323@nixpkgs.nixlore.dev>
+References: <89323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89192#issuecomment-667500148
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89323
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed without merging.
