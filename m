@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.west: init at 0.7.2
-Date: Fri, 31 Jul 2020 21:25:41 +0000
-Message-ID: <92713.r459486230@nixpkgs.nixlore.dev>
-In-Reply-To: <92713@nixpkgs.nixlore.dev>
-References: <92713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkcut: init at 2.1.1
+Date: Sat, 01 Aug 2020 09:32:55 +0000
+Message-ID: <92990.c667503427@nixpkgs.nixlore.dev>
+In-Reply-To: <92990@nixpkgs.nixlore.dev>
+References: <92990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92713#pullrequestreview-459486230
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990#issuecomment-667503427
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of nixpkgs-review pr 92713 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.west  - python38Packages.west
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/197
