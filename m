@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengrm-ngram: init at 1.3.11, phonetisaurus: init at 2020-07-31
-Date: Sat, 01 Aug 2020 19:44:52 +0000
-Message-ID: <94465.c667578507@nixpkgs.nixlore.dev>
-In-Reply-To: <94465@nixpkgs.nixlore.dev>
-References: <94465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: add postgresql database driver
+Date: Sat, 01 Aug 2020 19:46:09 +0000
+Message-ID: <94467.r459599775@nixpkgs.nixlore.dev>
+In-Reply-To: <94467@nixpkgs.nixlore.dev>
+References: <94467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94465#issuecomment-667578507
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94467#pullrequestreview-459599775
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged!
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
