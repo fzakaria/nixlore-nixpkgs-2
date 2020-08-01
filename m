@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-quick-stats: 2.1.2 -> 2.1.3
-Date: Sat, 01 Aug 2020 05:06:16 +0000
-Message-ID: <94404.patch.ecca08abe1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <94404@nixpkgs.nixlore.dev>
-References: <94404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjump: 1.3.1 -> 1.15
+Date: Sat, 01 Aug 2020 05:09:19 +0000
+Message-ID: <94405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94404/commits/ecca08abe1a167d197d862750c37eea50f82f803
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94405
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/git-quick-stats/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I was trying to fix #38452 but ended up updating the version at the same time because it was very old at this point.
+@das-g, I don't use this software myself so I can't very well test if everything works. I just know the basics work like drawing the UI. Would you be so friendly as to test whether this solves your problems and doesn't create new ones?
 
-diff --git a/pkgs/development/tools/git-quick-stats/default.nix b/pkgs/development/tools/git-quick-stats/default.nix
-index 587a23f6599d..bd5e699b4a97 100644
---- a/pkgs/development/tools/git-quick-stats/default.nix
-+++ b/pkgs/development/tools/git-quick-stats/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub }:
- stdenv.mkDerivation rec {
-   pname = "git-quick-stats";
--  version = "2.1.2";
-+  version = "2.1.3";
-   src = fetchFromGitHub {
-     repo = "git-quick-stats";
-     owner = "arzzen";
-     rev = version;
--    sha256 = "1q0iy732smad1v25da9vmlk8r5iscjrk678pq6mda9sbmiq693r3";
-+    sha256 = "0j7yd5fcqdbsad6xzi2k0j4p06w9187hhpal1gqcrh3kj13sjyi3";
-   };
-   PREFIX = builtins.placeholder "out";
-   meta = with stdenv.lib; {
+Also for any reviewer: I am very uncertain about how to package shell scripts so some feedback and suggestions when I'm doing it wrong would be much appreciated! It does work though.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94405
+base-commit: 6a84389afef7a8738d371ab56786405a8970323f
