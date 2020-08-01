@@ -1,33 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.async-upnp-client: init at 0.14.14
-Date: Sat, 01 Aug 2020 21:53:00 +0000
-Message-ID: <94487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-didl-lite: init at 1.2.4
+Date: Sat, 01 Aug 2020 21:53:01 +0000
+Message-ID: <94487.patch.41aaa2e2ac78@nixpkgs.nixlore.dev>
+In-Reply-To: <94487@nixpkgs.nixlore.dev>
+References: <94487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94487/commits/41aaa2e2ac784e6b1b69f21fcf8d4ee7441ba1a4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enables the UPNP and DLNA components in home-assistant.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94487
-base-commit: 1930604312bb5155421115cec4c9e9189eefeace
+ .../python-didl-lite/default.nix              | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-didl-lite/default.nix
+
+diff --git a/pkgs/development/python-modules/python-didl-lite/default.nix b/pkgs/development/python-modules/python-didl-lite/default.nix
+new file mode 100644
+index 000000000000..e160c1aa623f
+--- /dev/null
++++ b/pkgs/development/python-modules/python-didl-lite/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, defusedxml
++, pytest }:
++
++buildPythonPackage rec {
++  pname = "python-didl-lite";
++  version = "1.2.4";
++  disabled = pythonOlder "3.5.3";
++
++  src = fetchFromGitHub {
++    owner = "StevenLooman";
++    repo = pname;
++    rev = version;
++    sha256 = "0jf1d5m4r8qd3pn0hh1xqbkblkx9wzrrcmk7qa7q8lzfysp4z217";
++  };
++
++  propagatedBuildInputs = [
++    defusedxml
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = with lib; {
++    description = "DIDL-Lite (Digital Item Declaration Language) tools for Python";
++    homepage = "https://github.com/StevenLooman/python-didl-lite";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 48a9aece0c70..805f53941a71 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2562,6 +2562,8 @@ in {
+ 
+   pysingleton = callPackage ../development/python-modules/pysingleton { };
+ 
++  python-didl-lite = callPackage ../development/python-modules/python-didl-lite { };
++
+   python-jose = callPackage ../development/python-modules/python-jose {};
+ 
+   python-json-logger = callPackage ../development/python-modules/python-json-logger { };
