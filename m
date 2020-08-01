@@ -1,37 +1,70 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pyipp: init at 0.10.1
-Date: Sat, 01 Aug 2020 22:34:38 +0000
-Message-ID: <94489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.vcver: init at 0.2.10
+Date: Sat, 01 Aug 2020 22:34:39 +0000
+Message-ID: <94489.patch.836e957be6ac@nixpkgs.nixlore.dev>
+In-Reply-To: <94489@nixpkgs.nixlore.dev>
+References: <94489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94489/commits/836e957be6ac8780de91ebdb09a41a22ca64a9f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enable ipp support in home-assistant.
-
-The vcver and deepmerge dependencies require [uranium](https://pypi.org/project/uranium/) to run tests, but the uranium name has been squatted by https://github.com/Ultimaker/Uranium.  @abbradar @gebner
-
-IMO the ultimaker package should be renamed to ultimaker-uranium, since the pypi name should take precedence.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94489
-base-commit: 3c8063df110bf82470b08f39ad9413f931af9a08
+ .../python-modules/vcver/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vcver/default.nix
+
+diff --git a/pkgs/development/python-modules/vcver/default.nix b/pkgs/development/python-modules/vcver/default.nix
+new file mode 100644
+index 000000000000..74b44cddc464
+--- /dev/null
++++ b/pkgs/development/python-modules/vcver/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, packaging
++, fetchurl, python }:
++
++buildPythonPackage rec {
++  pname = "vcver";
++  version = "0.2.10";
++
++  src = fetchFromGitHub {
++    owner = "toumorokoshi";
++    repo = "vcver-python";
++    rev = "c5d8a6f1f0e49bb25f5dbb07312e42cb4da096d6";
++    sha256 = "1cvgs70jf7ki78338zaglaw2dkvyndmx15ybd6k4zqwwsfgk490b";
++  };
++
++  propagatedBuildInputs = [
++    packaging
++  ];
++
++  # circular dependency on test tool uranium https://pypi.org/project/uranium/
++  doCheck = false;
++
++  pythonImportTests = [ "vcver" ];
++
++  meta = with lib; {
++    description = "Reference Implementation of vcver";
++    homepage = "https://github.com/toumorokoshi/vcver-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3f06af874b91..4ec115c852ba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4004,6 +4004,8 @@ in {
+ 
+   jsonschema = callPackage ../development/python-modules/jsonschema { };
+ 
++  vcver = callPackage ../development/python-modules/vcver { };
++
+   vcversioner = callPackage ../development/python-modules/vcversioner { };
+ 
+   falcon = callPackage ../development/python-modules/falcon { };
