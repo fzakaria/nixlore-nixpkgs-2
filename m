@@ -1,31 +1,37 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.tensorflow_2: 2.1.0 -> 2.3.0
-Date: Sat, 01 Aug 2020 09:16:15 +0000
-Message-ID: <94323.c667501118@nixpkgs.nixlore.dev>
-In-Reply-To: <94323@nixpkgs.nixlore.dev>
-References: <94323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: add 3.1.0
+Date: Sat, 01 Aug 2020 09:17:13 +0000
+Message-ID: <94429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94323#issuecomment-667501118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94429
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build currently fails because it tries to download `rules_cc` during the build:
-```
-Repository rule tf_http_archive defined at:
-  /build/source/third_party/repo.bzl:134:19: in <toplevel>
-Loading: 0 packages loaded
-    currently loading: tensorflow/tools/pip_package ... (2 packages)
-    Fetching @rules_cc; fetching
-WARNING: Download from https://storage.googleapis.com/mirror.tensorflow.org/github.com/bazelbuild/rules_cc/archive/01d4a48911d5e7591ecb1c06d3b8af47fe872371.zip failed: class com.google.devtools.build.lib.bazel.repository.downloader.UnrecoverableHttpException Unknown host: storage.googleapis.com
-Loading: 0 packages loaded
-    currently loading: tensorflow/tools/pip_package ... (2 packages)
-WARNING: Download from https://github.com/bazelbuild/rules_cc/archive/01d4a48911d5e7591ecb1c06d3b8af47fe872371.zip failed: class com.google.devtools.build.lib.bazel.repository.downloader.UnrecoverableHttpException Unknown host: github.com
-Loading: 0 packages loaded
-    currently loading: tensorflow/tools/pip_package ... (2 packages)
-ERROR: An error occurred during the fetch of repository 'rules_cc':
-   java.io.IOException: Error downloading [https://storage.googleapis.com/mirror.tensorflow.org/github.com/bazelbuild/rules_cc/archive/01d4a48911d5e7591ecb1c06d3b8af47fe872371.zip, https://github.com/bazelbuild/rules_cc/archive/01d4a48911d5e7591ecb1c06d3b8af47fe872371.zip] to /build/output/external/rules_cc/01d4a48911d5e7591ecb1c06d3b8af47fe872371.zip: Unknown host: github.com
-Loading: 0 packages loaded
-```
+###### Motivation for this change
+
+Because specifically this version is required for tensorflow 2.3.0.
+
+There's a lot of duplication with bazel_3 here. In this case duplication
+seemed like the 'lesser evil' compared to making the build more generic,
+since the latter seems like it would increase complexity quite heavily.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94429
+base-commit: aa37dc8aeb73668083941412fe33936baf4943d6
