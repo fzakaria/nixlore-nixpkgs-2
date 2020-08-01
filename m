@@ -1,10 +1,12 @@
-From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
+From: "Matthew Mazzanti" <matthew.mazzanti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Fix missing callout in go.xml
-Date: Sat, 01 Aug 2020 18:34:16 +0000
-Message-ID: <94466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Fix missing callout in go.xml
+Date: Sat, 01 Aug 2020 18:34:17 +0000
+Message-ID: <94466.patch.0dcc19a3a65d@nixpkgs.nixlore.dev>
+In-Reply-To: <94466@nixpkgs.nixlore.dev>
+References: <94466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94466/commits/0dcc19a3a65dabac21f0557d12229b93e386cffc
 X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +16,29 @@ Pull #89453 introduced a bug in the documentation that is preventing the
 hydra build for nixpkgs-unstable from finishing. I have added the
 additional option indroduced in that patch (runVend for go modules) and
 added the callout tag so that the documenation can build again.
-
-###### Motivation for this change
-Fix failing hydra build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94466
-base-commit: 3541e8b4fbf01731580b2f26a3de41200213e6f1
+ doc/languages-frameworks/go.xml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+index 06901449fa29..eee4706e5519 100644
+--- a/doc/languages-frameworks/go.xml
++++ b/doc/languages-frameworks/go.xml
+@@ -40,6 +40,8 @@ pet = buildGoModule rec {
+ 
+   subPackages = [ "." ]; <co xml:id='ex-buildGoModule-2' />
+ 
++  runVend = true; <co xml:id='ex-buildGoModule-3' />
++
+   meta = with lib; {
+     description = "Simple command-line snippet manager, written in Go";
+     homepage = "https://github.com/knqyf263/pet";
+@@ -66,7 +68,7 @@ pet = buildGoModule rec {
+     </callout>
+     <callout arearefs='ex-buildGoModule-3'>
+      <para>
+-         <varname>runVend</varname> runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
++      <varname>runVend</varname> runs the vend command to generate the vendor directory. This is useful if your code depends on c code and go mod tidy does not include the needed sources to build.
+      </para>
+     </callout>
+    </calloutlist>
