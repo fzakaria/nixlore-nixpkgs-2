@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: 8.34 -> 8.35
-Date: Sat, 01 Aug 2020 20:34:55 +0000
-Message-ID: <94363.merged.1596314095@nixpkgs.nixlore.dev>
-In-Reply-To: <94363@nixpkgs.nixlore.dev>
-References: <94363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomp: init at 1.1.0
+Date: Sat, 01 Aug 2020 20:38:09 +0000
+Message-ID: <94439.r459602582@nixpkgs.nixlore.dev>
+In-Reply-To: <94439@nixpkgs.nixlore.dev>
+References: <94439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94363
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94439#pullrequestreview-459602582
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9383060c6807d408bc8a932fccfa41d668d374b.
+Approved.
+
+ran nix-review on it and tested it once.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
