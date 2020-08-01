@@ -1,49 +1,27 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "xaverh" <xaverh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sshd: change authorizedKeysFiles
-Date: Sat, 01 Aug 2020 10:21:28 +0000
-Message-ID: <94434.patch.61d334835c62@nixpkgs.nixlore.dev>
-In-Reply-To: <94434@nixpkgs.nixlore.dev>
-References: <94434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] clipmenu: 6.0.1 -> 6.1.0
+Date: Sat, 01 Aug 2020 10:27:50 +0000
+Message-ID: <94085.rc463948404@nixpkgs.nixlore.dev>
+In-Reply-To: <94085.rc463415581@nixpkgs.nixlore.dev>
+References: <94085@nixpkgs.nixlore.dev> <94085.rc463415581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94434/commits/61d334835c6288221c3035ff63e6a23dea00c912
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94085#discussion_r463948404
+X-GitHub-Login: xaverh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ssh/sshd.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
+> @@ -4,21 +4,23 @@ let
+> [...]
+>      repo   = "clipmenu";
+>      rev    = version;
+> -    sha256 = "0053j4i14lz5m2bzc5sch5id5ilr1bl196mp8fp0q8x74w3vavs9";
+> +    sha256 = "0ddj5xcwrdb2qvrndvhv8j6swcqc8dvv5i00pqk35rfk5mrl4hwv";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace ./Makefile --replace /usr "$out"
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 17f31e3a488d..f46099812ed4 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -232,9 +232,12 @@ in
-         '';
-       };
- 
-+      # These values are merged with the ones defined externally, see:
-+      # https://github.com/NixOS/nixpkgs/pull/10155
-+      # https://github.com/NixOS/nixpkgs/pull/41745
-       authorizedKeysFiles = mkOption {
-         type = types.listOf types.str;
--        default = [];
-+        default = [ ".ssh/authorized_keys" ".ssh/authorized_keys2" "/etc/ssh/authorized_keys.d/%u" ];
-         description = "Files from which authorized keys are read.";
-       };
- 
-@@ -464,12 +467,6 @@ in
-         unixAuth = cfg.passwordAuthentication;
-       };
- 
--    # These values are merged with the ones defined externally, see:
--    # https://github.com/NixOS/nixpkgs/pull/10155
--    # https://github.com/NixOS/nixpkgs/pull/41745
--    services.openssh.authorizedKeysFiles =
--      [ ".ssh/authorized_keys" ".ssh/authorized_keys2" "/etc/ssh/authorized_keys.d/%u" ];
--
-     services.openssh.extraConfig = mkOrder 0
-       ''
-         UsePAM yes
+I've never used `fetchpatch` before, I hope this is the right way to do it...
