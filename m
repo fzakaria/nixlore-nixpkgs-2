@@ -1,22 +1,25 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: add useDane config option
-Date: Sat, 01 Aug 2020 12:43:29 +0000
-Message-ID: <94270.rc463958695@nixpkgs.nixlore.dev>
-In-Reply-To: <94270.patch.a45f1453eb44@nixpkgs.nixlore.dev>
-References: <94270@nixpkgs.nixlore.dev> <94270.patch.a45f1453eb44@nixpkgs.nixlore.dev>
+Subject: python37Packages.onnx libstdc++.so.6: version `GLIBCXX_3.4.26' not found
+Date: Sat, 01 Aug 2020 12:46:46 +0000
+Message-ID: <94443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94270#discussion_r463958695
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94443
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -25,6 +25,8 @@ let
->  
->    clientRestrictions = concatStringsSep ", " (clientAccess ++ dnsBl);
->  
-> +  smtpTlsSecurityLevel = if cfg.useDane then "dane" else "may";
+Hi, I am using the unstable branch.
+When I try to import the onnx package in Python, I get the following error.
+```
+>>> import onnx
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/ln8r1m11ypy3a642g4vab9c06mqmpsdn-python3.7-onnx-1.7.0/lib/python3.7/site-packages/onnx/__init__.py", line 8, in <module>
+    from .onnx_cpp2py_export import ONNX_ML
+ImportError: /nix/store/6qx8ijrs82bnq60vp09pv46mdx4rnq9d-gcc-7.5.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.26' not found (required by /nix/store/ln8r1m11ypy3a642g4vab9c06mqmpsdn-python3.7-onnx-1.7.0/lib/python3.7/site-packages/onnx/onnx_cpp2py_export.cpython-37m-x86_64-linux-gnu.so)
+```
 
-I don't have a better name, but this value is used for `smtp_tls_security_level` and `smtpd_tls_security_level`. Maybe `computedTlsSecurityLevel` or only `tlsSecurityLevel`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94443
