@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iana-etc: 20200407 -> 20200729
-Date: Sat, 01 Aug 2020 09:23:29 +0000
-Message-ID: <94425.merged.1596273809@nixpkgs.nixlore.dev>
-In-Reply-To: <94425@nixpkgs.nixlore.dev>
-References: <94425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlp: use structured config to fix cpu governor
+Date: Sat, 01 Aug 2020 09:23:45 +0000
+Message-ID: <94064.merged.1596273825@nixpkgs.nixlore.dev>
+In-Reply-To: <94064@nixpkgs.nixlore.dev>
+References: <94064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94425
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94064
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e60478acb94d989defec3500692d76f1a564af5c.
+Merged into master as 633958732d847925f2bc360a50f008e27d3f929d.
