@@ -1,34 +1,31 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pjsip: split outputs to reduce closure
-Date: Sun, 02 Aug 2020 16:03:09 +0000
-Message-ID: <94560.patch.98592017c0a6@nixpkgs.nixlore.dev>
-In-Reply-To: <94560@nixpkgs.nixlore.dev>
-References: <94560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shipyard: init at 0.1.17
+Date: Sun, 02 Aug 2020 16:42:06 +0000
+Message-ID: <94561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94560/commits/98592017c0a602743f338737835f8804fe72df1f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94561
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pjsip/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-index 7319dd4a44fa..22aca22d6564 100644
---- a/pkgs/applications/networking/pjsip/default.nix
-+++ b/pkgs/applications/networking/pjsip/default.nix
-@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
-   # We need the libgcc_s.so.1 loadable (for pthread_cancel to work)
-   dontPatchELF = true;
- 
-+  # Most outputs retain reference to gcc - due to the samples at /share and due
-+  # to $out/bin/pjsip. Splitting the outputs reduces closure for most usages of
-+  # this derivation - as a library.
-+  outputs = [ "out" "lib" "dev" ];
-+
-   meta = with stdenv.lib; {
-     description = "A multimedia communication library written in C, implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE";
-     homepage = "https://pjsip.org/";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94561
+base-commit: fd0c2add78de18bff3303be35564efdcd8dca3f6
