@@ -1,19 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
-Date: Sun, 02 Aug 2020 20:45:38 +0000
-Message-ID: <94375.c667722687@nixpkgs.nixlore.dev>
-In-Reply-To: <94375@nixpkgs.nixlore.dev>
-References: <94375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chruby-fish: init at 0.8.2
+Date: Sun, 02 Aug 2020 20:56:43 +0000
+Message-ID: <94345.c667723803@nixpkgs.nixlore.dev>
+In-Reply-To: <94345@nixpkgs.nixlore.dev>
+References: <94345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-667722687
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94345#issuecomment-667723803
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@solna86 thank you for clarifying. If the situation can be improved by appying some simple patches to `xorg.xinit`, I'm fine with that. But we should also take care not to break existing installations or other packages depending on `xorg.xinit`.
+> That is convenient but not necessary to install chruby-fish. So I attempted to keep dependencies minimum. For example, when someone is using both chruby and chruby-fish for bash and fish respectively, this may avoid trouble.
 
-> Hence, a ~/.xinitrc that works in another systemd-based distribution like Arch won't work in NixOS without lots of modifications. 
-
-Maybe we can try to get a little closer but let's not expect 100%  compatiblity. There is no common standard for X session startup, and some differences between distros are normal.
+ehm, I meant that you can add chruby to chruby-fish path. there will be no chruby in shell path.
