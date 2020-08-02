@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Sun, 02 Aug 2020 10:28:51 +0000
-Message-ID: <94442.rc464060360@nixpkgs.nixlore.dev>
-In-Reply-To: <94442.rc463991629@nixpkgs.nixlore.dev>
-References: <94442@nixpkgs.nixlore.dev> <94442.rc463991629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.14.0 -> 0.14.2
+Date: Sun, 02 Aug 2020 10:39:25 +0000
+Message-ID: <94476.c667657400@nixpkgs.nixlore.dev>
+In-Reply-To: <94476@nixpkgs.nixlore.dev>
+References: <94476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r464060360
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94476#issuecomment-667657400
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -153,6 +153,8 @@ in
->  
->    buildFHSUserEnv = callPackage ../build-support/build-fhs-userenv { };
->  
-> +  buildFHSUserEnvBw = callPackage ../build-support/build-fhs-userenv-bw { };
-
-As I said in the other PR, the name is supposed to be temporary. Once everything is ported, we would drop the suffix entirely.
+Aarch64 error already on 0.14.0 on master.
