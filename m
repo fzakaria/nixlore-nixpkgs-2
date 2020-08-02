@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/postfix: migrate test to use tlsTrustedAuthorities
-Date: Sun, 02 Aug 2020 01:46:31 +0000
-Message-ID: <94484.c667611255@nixpkgs.nixlore.dev>
-In-Reply-To: <94484@nixpkgs.nixlore.dev>
-References: <94484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.5.4 -> 3.5.6
+Date: Sun, 02 Aug 2020 01:48:53 +0000
+Message-ID: <94457.merged.1596332933@nixpkgs.nixlore.dev>
+In-Reply-To: <94457@nixpkgs.nixlore.dev>
+References: <94457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94484#issuecomment-667611255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94457
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also adds passthru.tests.
+Merged into master as 55f1aa3f5ff939f2a9a47488088141e4b5db205b.
