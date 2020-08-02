@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.18.1 -> 4.18.2
-Date: Sun, 02 Aug 2020 10:24:55 +0000
-Message-ID: <94441.c667655916@nixpkgs.nixlore.dev>
-In-Reply-To: <94441@nixpkgs.nixlore.dev>
-References: <94441@nixpkgs.nixlore.dev>
+Subject: Re: `iris` mesa driver segfaults
+Date: Sun, 02 Aug 2020 10:25:42 +0000
+Message-ID: <94444.c667655994@nixpkgs.nixlore.dev>
+In-Reply-To: <94444@nixpkgs.nixlore.dev>
+References: <94444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94441#issuecomment-667655916
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94444#issuecomment-667655994
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... seems to work fine on ofborg though
+As for long-term improvement, I'd favor doing https://github.com/NixOS/nixpkgs/issues/44831 and then stuff becomes easier.
