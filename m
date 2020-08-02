@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: Fix #92487
-Date: Sun, 02 Aug 2020 00:47:06 +0000
-Message-ID: <93621.c667606576@nixpkgs.nixlore.dev>
-In-Reply-To: <93621@nixpkgs.nixlore.dev>
-References: <93621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
+Date: Sun, 02 Aug 2020 02:54:54 +0000
+Message-ID: <94049.c667617414@nixpkgs.nixlore.dev>
+In-Reply-To: <94049@nixpkgs.nixlore.dev>
+References: <94049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93621#issuecomment-667606576
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#issuecomment-667617414
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 7dc4385dc7b5b2c0dbfecd774cebbc87ac05c061
+closes #94247
