@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazpaint: init at 7.1.3
-Date: Sun, 02 Aug 2020 06:05:18 +0000
-Message-ID: <92284.rc464036565@nixpkgs.nixlore.dev>
-In-Reply-To: <92284.rc464034521@nixpkgs.nixlore.dev>
-References: <92284@nixpkgs.nixlore.dev> <92284.rc464034521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GHC / Haskell packages, wasm cross compilation support
+Date: Sun, 02 Aug 2020 17:15:42 +0000
+Message-ID: <92168.c667700769@nixpkgs.nixlore.dev>
+In-Reply-To: <92168@nixpkgs.nixlore.dev>
+References: <92168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92284#discussion_r464036565
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92168#issuecomment-667700769
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/lazpaint/default.nix b/pkgs/applications/graphics/lazpaint/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    sha256 = "1sfb5hmhzscz3nv4cmc192jimkg70l4z3q3yxkivhw1hwwsv9cbg";
-> +  };
-> +
-> +  nativeBuildInputs = [ lazarus fpc makeWrapper ];
-> +
-> +  buildInputs = [ pango cairo glib atk gtk2 libX11 gdk-pixbuf ];
-> +
-> +  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
-
-I don't think there is enough interest so. It's quite a niche.
+@dfordivam Looks good! Could you just update the other GHCs like I mentioned in https://github.com/NixOS/nixpkgs/pull/92168#pullrequestreview-442614430 ? Sorry I took so long to get back to your PRs.
