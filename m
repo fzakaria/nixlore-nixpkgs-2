@@ -1,26 +1,24 @@
-From: "vorot93" <vorot93@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox stutters when not set as default browser
-Date: Sun, 02 Aug 2020 02:26:02 +0000
-Message-ID: <94502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyHS100: init at 0.3.5.1
+Date: Sun, 02 Aug 2020 02:32:39 +0000
+Message-ID: <94483.rc464022332@nixpkgs.nixlore.dev>
+In-Reply-To: <94483.rc464019697@nixpkgs.nixlore.dev>
+References: <94483@nixpkgs.nixlore.dev> <94483.rc464019697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94502
-X-GitHub-Login: vorot93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483#discussion_r464022332
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox kept freezing on startup, opening preferences, interacting with address bar, etc.
+> diff --git a/pkgs/development/python-modules/click-datetime/default.nix b/pkgs/development/python-modules/click-datetime/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub
+> +, click }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "click-datetime";
+> +  version = "0.2";
 
-Profiler output:
-https://share.firefox.dev/2PhbAqx
-Apparently freezes happened because of [code responsible for checking default browser](https://dxr.mozilla.org/mozilla-central/source/browser/components/preferences/main.js#1272).
-
-After setting Firefox as default browser the freezes went away.
-
-After deleting `~/.config/mimeapps.list` Firefox started freezing again.
-
-nixos-unstable-small, Firefox 79, GNOME 3.36.4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94502
+pip treats 0.2.0 and 0.2 as the same version. Additionally, pip version check will look at the version written as part package installation.
