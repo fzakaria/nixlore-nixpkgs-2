@@ -1,29 +1,35 @@
 From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Login page timeout in dokuwiki module when no https
-Date: Sun, 02 Aug 2020 12:57:54 +0000
-Message-ID: <94550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dokuwiki: fix https redirect
+Date: Sun, 02 Aug 2020 13:00:41 +0000
+Message-ID: <94551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551
 X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dokuwiki login page does not work (timeout) when https is not enabled in the webserver.  
+Even if the webserver had https disabled, the user would still get redirected to an https url when attemting to login.
+This fixes #94550
 
-Steps to reproduce the behavior:  
-Add some user using the usersFile option and disable ```nginx.useACMEHost``` and ```nginx.forceSSL``` options.
-Click on "Log In" in the top right, fill in form, and click the login button. The page now redirects to a non-existing https url.
+###### Motivation for this change
+Fixes broken login behavior when https is disabled.
 
-Disabling these options should allow Dokuwiki to work on a non-HTTPS enabled webserver.  
-Currently when trying to login, the page will time out as the wiki redirects the user to a https version of the url.
+###### Things done
 
-While the default https enabled webserver is good for security, it is not always needed or wanted.  
-For example, when you have the wiki on an internal trusted network with no access from the internet such as a wireguard VPN of a few personal devices. In that situation, the SSL adds no value and makes it harder to use, as you would need to distribute self signed certificates to all your devices.  
-
-@dadada 
-@1000101
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94550
+GitHub: https://github.com/NixOS/nixpkgs/pull/94551
+base-commit: a645b349d68e8fea522b09e521e65e83f1bb6e40
