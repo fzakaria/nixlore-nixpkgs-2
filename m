@@ -1,36 +1,37 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] honggfuzz: patch hfuzz-cc.c to fix path to buildtime-provided clang
-Date: Sun, 02 Aug 2020 03:03:54 +0000
-Message-ID: <94506.patch.8d26dd66cc0a@nixpkgs.nixlore.dev>
-In-Reply-To: <94506@nixpkgs.nixlore.dev>
-References: <94506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Sun, 02 Aug 2020 03:07:48 +0000
+Message-ID: <94507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94506/commits/8d26dd66cc0ae7b5e5d3815d58fe228fbbc8a5ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94507
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i judged this slightly better than using a wrapper
----
- pkgs/tools/security/honggfuzz/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+follow-up to: #93686
 
-diff --git a/pkgs/tools/security/honggfuzz/default.nix b/pkgs/tools/security/honggfuzz/default.nix
-index 2846cf77b331..71146b15ea3d 100644
---- a/pkgs/tools/security/honggfuzz/default.nix
-+++ b/pkgs/tools/security/honggfuzz/default.nix
-@@ -13,6 +13,12 @@ let
-       rev = "${version}";
-       sha256 = "0dcl5a5jykgfmnfj42vl7kah9k26wg38l2g6yfh5pssmlf0nax33";
-     };
-+
-+    postPatch = ''
-+      substituteInPlace hfuzz_cc/hfuzz-cc.c \
-+        --replace '"clang' '"${clang}/bin/clang'
-+    '';
-+
-     enableParallelBuilding = true;
- 
-     nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/94507
+20 packages built:
+vimPlugins.ale vimPlugins.coc-fzf vimPlugins.coc-spell-checker vimPlugins.conjure vimPlugins.cpsm vimPlugins.fugitive vimPlugins.git-messenger-vim vimPlugins.julia-vim vimPlugins.lexima-vim vimPlugins.neoformat vimPlugins.neuron-vim vimPlugins.nvim-treesitter vimPlugins.quick-scope vimPlugins.vim-floaterm vimPlugins.vim-ps1 vimPlugins.vim-snippets vimPlugins.vim-test vimPlugins.vim-visual-multi vimPlugins.vim-vsnip vimPlugins.vimtex
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94507
+base-commit: b0d334f2f2a71d74ca494fd502404aaf5e7d1d79
