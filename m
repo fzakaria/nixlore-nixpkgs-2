@@ -1,27 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
-Date: Sun, 02 Aug 2020 01:38:25 +0000
-Message-ID: <94291.rc464018719@nixpkgs.nixlore.dev>
-In-Reply-To: <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
-References: <94291@nixpkgs.nixlore.dev> <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulture: init at 1.6
+Date: Sun, 02 Aug 2020 01:41:12 +0000
+Message-ID: <94396.rc464018905@nixpkgs.nixlore.dev>
+In-Reply-To: <94396.patch.d988033cdae7@nixpkgs.nixlore.dev>
+References: <94396@nixpkgs.nixlore.dev> <94396.patch.d988033cdae7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r464018719
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396#discussion_r464018905
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -162,6 +162,26 @@ in
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5181,6 +5181,12 @@
 > [...]
-> +        };
-> +      };
-> +
-> +      ssh = {
-> +        enable = mkOption {
-> +          type = types.bool;
-> +          default = true;
-> +          description = "Enable SSH feature.";
+>      name = "Nguyễn Gia Phong";
+>    };
+> +  mcwitt = {
+> +    email = "mcwitt@gmail.com";
+> +    github = "mcwitt";
+> +    githubId = 319411;
+> +    name = "Matt Wittmann";
+> +  };
 
-What exactly does this do? Does this turn on the built-in ssh server `gitea` has?
+Please make this into a separate commit:
+
+```
+maintainers: add mcwitt
+```
