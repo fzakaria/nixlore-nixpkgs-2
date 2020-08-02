@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix https redirect
-Date: Sun, 02 Aug 2020 13:38:34 +0000
-Message-ID: <94551.r459649493@nixpkgs.nixlore.dev>
-In-Reply-To: <94551@nixpkgs.nixlore.dev>
-References: <94551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr, ilmbase: Fix compilation on non-glibc.
+Date: Sun, 02 Aug 2020 13:49:14 +0000
+Message-ID: <94205.c667676416@nixpkgs.nixlore.dev>
+In-Reply-To: <94205@nixpkgs.nixlore.dev>
+References: <94205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551#pullrequestreview-459649493
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94205#issuecomment-667676416
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-What do you do for dns? For our internal sites I use dns challenge with let's encrypt to provision ssl certificates and it's dead simple. I would highly recommend this over the alternative (though I still approve this PR :+1:).
-
-Also I'm a huge fan of your avatar :smile:
+Updated to avoid rebuild on Darwin.
