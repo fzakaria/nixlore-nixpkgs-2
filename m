@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papirus-icon-theme: 20200702 -> 20200801
-Date: Sun, 02 Aug 2020 09:47:14 +0000
-Message-ID: <94543.patch.f5664d63e6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <94543@nixpkgs.nixlore.dev>
-References: <94543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyHS100: init at 0.3.5.1
+Date: Sun, 02 Aug 2020 09:49:55 +0000
+Message-ID: <94483.rc464057000@nixpkgs.nixlore.dev>
+In-Reply-To: <94483.patch.c104506df697@nixpkgs.nixlore.dev>
+References: <94483@nixpkgs.nixlore.dev> <94483.patch.c104506df697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94543/commits/f5664d63e6b7e1e7c42020845de64ec75ec1f486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483#discussion_r464057000
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2570,6 +2572,8 @@ in {
+>  
+>    pyhcl = callPackage ../development/python-modules/pyhcl { };
+>  
+> +  pyHS100 = callPackage ../development/python-modules/pyHS100 { };
 
-diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
-index fe64325013c5..9227ceb49158 100644
---- a/pkgs/data/icons/papirus-icon-theme/default.nix
-+++ b/pkgs/data/icons/papirus-icon-theme/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "papirus-icon-theme";
--  version = "20200702";
-+  version = "20200801";
- 
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = pname;
-     rev = version;
--    sha256 = "0p1grfgnmqawayk15qxnl09jai96avx9731qladmcbm2lik4qdpl";
-+    sha256 = "0w9ks8izxv7mkh82fnclfcdf6mif991dsbbnxsqmcbvljrmjval2";
-   };
- 
-   nativeBuildInputs = [
+normalized name, so `pyhs100`
