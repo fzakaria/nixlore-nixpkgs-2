@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gromit-mpx: 1.3 -> 1.3.1
-Date: Sun, 02 Aug 2020 02:25:14 +0000
-Message-ID: <94501.patch.1ea9d5b7b3c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gromit-mpx: add wrapGAppsHook
+Date: Sun, 02 Aug 2020 02:25:15 +0000
+Message-ID: <94501.patch.2d93b5fa74be@nixpkgs.nixlore.dev>
 In-Reply-To: <94501@nixpkgs.nixlore.dev>
 References: <94501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94501/commits/1ea9d5b7b3c0a0357466edb4812fc25ea5d95b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94501/commits/2d93b5fa74bed56d258e4618ee5756018c61d764
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gromit-mpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/gromit-mpx/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/graphics/gromit-mpx/default.nix b/pkgs/tools/graphics/gromit-mpx/default.nix
-index ebb50cfad2ee..2bcaf3c29e16 100644
+index 2bcaf3c29e16..c7f0beba8fb8 100644
 --- a/pkgs/tools/graphics/gromit-mpx/default.nix
 +++ b/pkgs/tools/graphics/gromit-mpx/default.nix
-@@ -5,13 +5,13 @@
+@@ -1,6 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig
+ , gtk, glib, pcre, libappindicator, libpthreadstubs, libXdmcp
+ , libxkbcommon, epoxy, at-spi2-core, dbus, libdbusmenu
++, wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gromit-mpx";
--  version = "1.3";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "bk138";
-     repo = "gromit-mpx";
-     rev = version;
--    sha256 = "1dkmp5rhzp56sz9cfxill2pkdz2anwb8kkxkypvk2xhqi64cvkrs";
-+    sha256 = "1dvn7vwg4fg1a3lfj5f7nij1vcxm27gyf2wr817f3qb4sx5xmjwy";
+@@ -14,7 +15,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1dvn7vwg4fg1a3lfj5f7nij1vcxm27gyf2wr817f3qb4sx5xmjwy";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+   buildInputs = [
+     cmake
+     gtk glib pcre libappindicator libpthreadstubs
