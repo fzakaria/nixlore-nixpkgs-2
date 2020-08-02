@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level: add x86_64-redox to release-cross.nix
-Date: Sun, 02 Aug 2020 17:19:35 +0000
-Message-ID: <93905.c667701271@nixpkgs.nixlore.dev>
-In-Reply-To: <93905@nixpkgs.nixlore.dev>
-References: <93905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: init at 5.7.10
+Date: Sun, 02 Aug 2020 18:45:34 +0000
+Message-ID: <94027.r459670179@nixpkgs.nixlore.dev>
+In-Reply-To: <94027@nixpkgs.nixlore.dev>
+References: <94027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93905#issuecomment-667701271
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94027#pullrequestreview-459670179
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I should adjust codowners so I'll get notifications  for these things :)
+Approved.
+
+Changes look fine to me code-style, feel free to mention me when time to merge (I might not react immediately, but will probably merge in a few days)
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
