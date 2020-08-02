@@ -1,78 +1,77 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pytest-trio: init at 0.6.0
-Date: Sun, 02 Aug 2020 19:17:28 +0000
-Message-ID: <94568.patch.37e33fe1612f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytest-tornasync: init at 0.6.0.post2
+Date: Sun, 02 Aug 2020 19:17:29 +0000
+Message-ID: <94568.patch.a364a3f8d01d@nixpkgs.nixlore.dev>
 In-Reply-To: <94568@nixpkgs.nixlore.dev>
 References: <94568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568/commits/37e33fe1612f543546d3cc1f99355b1c600fe479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568/commits/a364a3f8d01de1cd3a7df837b87ff5750d50eb74
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-trio/default.nix    | 39 +++++++++++++++++++
+ .../pytest-tornasync/default.nix              | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-trio/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-tornasync/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-trio/default.nix b/pkgs/development/python-modules/pytest-trio/default.nix
+diff --git a/pkgs/development/python-modules/pytest-tornasync/default.nix b/pkgs/development/python-modules/pytest-tornasync/default.nix
 new file mode 100644
-index 000000000000..53bdbdf1f442
+index 000000000000..be1e76d21e4f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-trio/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
-+, trio, async_generator, hypothesis, outcome, pytest, pytestcov }:
++++ b/pkgs/development/python-modules/pytest-tornasync/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildPythonPackage, fetchFromGitHub, isPy27
++, pytest, tornado }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-trio";
-+  version = "0.6.0";
-+  disabled = pythonOlder "3.5";
++  pname = "pytest-tornasync";
++  version = "0.6.0.post2";
++  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "python-trio";
++    owner = "eukaryote";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "09v2031yxm8ryhq12205ldcck76n3wwqhjjsgfmn6dxfiqb0vbw9";
++    # upstream does not keep git tags in sync with pypy releases
++    # https://github.com/eukaryote/pytest-tornasync/issues/9
++    rev = "c5f013f1f727f1ca1fcf8cc748bba7f4a2d79e56";
++    sha256 = "04cg1cfrr55dbi8nljkpcsc103i5c6p0nr46vjr0bnxgkxx03x36";
 +  };
 +
 +  propagatedBuildInputs = [
-+    trio
-+    async_generator
-+    outcome
 +    pytest
++    tornado
 +  ];
 +
 +  checkInputs = [
 +    pytest
-+    pytestcov
-+    hypothesis
++    tornado
 +  ];
 +
 +  checkPhase = ''
-+    pytest
++    pytest test
 +  '';
 +
 +  meta = with lib; {
-+    description = "Pytest plugin for trio";
-+    homepage = "https://github.com/python-trio/pytest-trio";
-+    license = licenses.asl20;
++    description = "py.test plugin for testing Python 3.5+ Tornado code";
++    homepage = "https://github.com/eukaryote/pytest-tornasync";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e4c44176387..fe08bad09687 100644
+index fe08bad09687..b98d360296b6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1420,6 +1420,8 @@ in {
  
    pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
  
-+  pytest-trio = callPackage ../development/python-modules/pytest-trio { };
++  pytest-tornasync = callPackage ../development/python-modules/pytest-tornasync { };
 +
-   pytest-twisted = callPackage ../development/python-modules/pytest-twisted { };
+   pytest-trio = callPackage ../development/python-modules/pytest-trio { };
  
-   pytest-xprocess = callPackage ../development/python-modules/pytest-xprocess { };
+   pytest-twisted = callPackage ../development/python-modules/pytest-twisted { };
