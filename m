@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Sun, 02 Aug 2020 18:55:56 +0000
-Message-ID: <91930.c667711357@nixpkgs.nixlore.dev>
-In-Reply-To: <91930@nixpkgs.nixlore.dev>
-References: <91930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-image: Add option to control sd image expansion on boot.
+Date: Sun, 02 Aug 2020 22:08:16 +0000
+Message-ID: <91955.rc464129168@nixpkgs.nixlore.dev>
+In-Reply-To: <91955.rc457707796@nixpkgs.nixlore.dev>
+References: <91955@nixpkgs.nixlore.dev> <91955.rc457707796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-667711357
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91955#discussion_r464129168
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm. Reading the log does not convince me the tests were run… Pity.
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+> @@ -203,7 +211,7 @@ in
+>        '';
+>      }) {};
+>  
+> -    boot.postBootCommands = ''
+> +    boot.postBootCommands = if config.sdImage.expandOnBoot then ''
+
+Done.
