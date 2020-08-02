@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: 3.15.1616 -> 3.16.224
-Date: Sun, 02 Aug 2020 07:50:30 +0000
-Message-ID: <94536.patch.7d9695b7f14b@nixpkgs.nixlore.dev>
-In-Reply-To: <94536@nixpkgs.nixlore.dev>
-References: <94536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
+Date: Sun, 02 Aug 2020 07:52:00 +0000
+Message-ID: <94537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94536/commits/7d9695b7f14b42c67c2c52a295a9a9ed967945c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/nomacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change dependent python version to 3.6-3.9
+Change dependent widget toolkit to pyqt5
+Add a wrapper so as to execute the application from `$out/bin`.
+Maintainers needed.
 
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index 8104b41374a9..ae7499022047 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -18,13 +18,13 @@
- 
- mkDerivation rec {
-   pname = "nomacs";
--  version = "3.15.1616";
-+  version = "3.16.224";
- 
-   src = fetchFromGitHub {
-     owner = "nomacs";
-     repo = "nomacs";
-     rev = version;
--    sha256 = "0g1saqf31zncqdiwk7aaf951j3g33bg0vcjcr5mvg600jxiinw8j";
-+    sha256 = "05d4hqg0gl3g9s2xf1hr7mc7g4cqarcap4nzxxa51fsphw2b8x16";
-   };
- 
-   enableParallelBuilding = true;
+###### Motivation for this change
+pyspread 1.99.x depends on Python 3.6-3.9 and pyqt5 instead of Python 2.7, wxPython or pygtk. Some dependent packages have also dropped Python2 support.
+A wrapper is made using `overrideAttrs` and `pythonFull.withPackages` to make it executable out of the box.
+
+It is the first time for me to package a Python application (rewrite the expressions of a package) in nixpkgs.
+There might be some better or more efficient ways to do so.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`) (Tested python36Packages.pyspread)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after) (The closure size of `pyspread` is now 706115728)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94537
+base-commit: 94bee1090426c1aaee8e20cc5bbb1e30da86c792
