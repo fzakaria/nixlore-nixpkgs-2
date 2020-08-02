@@ -1,43 +1,53 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/editorconfig.yml: separate fetch and check steps
-Date: Sun, 02 Aug 2020 22:20:27 +0000
-Message-ID: <94575.patch.c1fce8f81483@nixpkgs.nixlore.dev>
-In-Reply-To: <94575@nixpkgs.nixlore.dev>
-References: <94575@nixpkgs.nixlore.dev>
+Subject: tor-browser-bundle-bin mirror for 9.5 is down
+Date: Sun, 02 Aug 2020 22:32:30 +0000
+Message-ID: <94576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94575/commits/c1fce8f814830a5ce1f381158d315323fc01700b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94576
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+**Describe the bug**
+`tor-browser-bundle-bin` fails to install because the mirror for 9.5 appears to be down/obsolete
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index 86b89a3f558f..31b93de7c1cb 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -13,12 +13,17 @@ jobs:
-       with:
-         fetch-depth: 0
-     - uses: technote-space/get-diff-action@v2.0.3
--    - name: Checking EditorConfig
-+    - name: fetch editorconfig-checker
-       env:
-         VERSION: "2.1.0"
-         OS: "linux"
-         ARCH: "amd64"
-+        ECC_URL: "https://github.com/editorconfig-checker/editorconfig-checker/releases/download"
-       run: |
--        curl -sSf -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
-+        curl -sSf -O -L -C - $ECC_URL/$VERSION/ec-$OS-$ARCH.tar.gz && \
-         tar xzf ec-$OS-$ARCH.tar.gz && \
--        ./bin/ec-$OS-$ARCH -disable-indentation ${{ env.GIT_DIFF }}
-+        mv ./bin/ec-$OS-$ARCH ./bin/editorconfig-checker
-+    - name: Checking EditorConfig
-+      run: |
-+        ./bin/editorconfig-checker -disable-indentation \
-+        ${{ env.GIT_DIFF }}
+**To Reproduce**
+Add `tor-browser-undle-bin` to your nix config (via 20.03 or unstable channels, both are broken) and switch
+or
+`nix-env -i tor-browser-bundle-bin`
+
+**Expected behavior**
+The derivation is built successfully
+
+**Screenshots**
+The terminal output for `nix-env`:
+```
+~> nix-env -i tor-browser-bundle-bin
+warning: there are multiple derivations named 'tor-browser-bundle-bin-9.5'; using the first one
+installing 'tor-browser-bundle-bin-9.5'
+these derivations will be built:
+  /nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv
+  /nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv
+building '/nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv'...
+
+trying https://dist.torproject.org/torbrowser/9.5/tor-browser-linux64-9.5_en-US.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download tor-browser-linux64-9.5_en-US.tar.xz from any mirror
+builder for '/nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv' failed with exit code 1
+cannot build derivation '/nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv' failed
+```
+
+**Notify maintainers**
+@joachifm @offlinehacker @matejc @doublec @thoughtpolice
+
+Looks like the latest available (as of this writing) is for 9.5.3:
+https://www.torproject.org/dist/torbrowser/9.5.3/tor-browser-linux64-9.5.3_en-US.tar.xz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94576
