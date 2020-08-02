@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-okta: 1.0.2 -> 1.0.4
-Date: Sun, 02 Aug 2020 03:12:59 +0000
-Message-ID: <94348.r459616647@nixpkgs.nixlore.dev>
-In-Reply-To: <94348@nixpkgs.nixlore.dev>
-References: <94348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulture: init at 1.6
+Date: Sun, 02 Aug 2020 03:28:10 +0000
+Message-ID: <94396.rc464025960@nixpkgs.nixlore.dev>
+In-Reply-To: <94396.rc464018905@nixpkgs.nixlore.dev>
+References: <94396@nixpkgs.nixlore.dev> <94396.rc464018905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94348#pullrequestreview-459616647
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396#discussion_r464025960
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5181,6 +5181,12 @@
+> [...]
+>      name = "Nguyễn Gia Phong";
+>    };
+> +  mcwitt = {
+> +    email = "mcwitt@gmail.com";
+> +    github = "mcwitt";
+> +    githubId = 319411;
+> +    name = "Matt Wittmann";
+> +  };
 
-LGTM
-
-Result of nixpkgs-review pr 94348 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- aws-okta
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done in d988033.
