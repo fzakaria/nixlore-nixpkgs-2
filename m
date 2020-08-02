@@ -1,18 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `iris` mesa driver segfaults
-Date: Sun, 02 Aug 2020 08:27:27 +0000
-Message-ID: <94444.c667645045@nixpkgs.nixlore.dev>
-In-Reply-To: <94444@nixpkgs.nixlore.dev>
-References: <94444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: narrow pull_request event types
+Date: Sun, 02 Aug 2020 08:33:08 +0000
+Message-ID: <94511.c667645513@nixpkgs.nixlore.dev>
+In-Reply-To: <94511@nixpkgs.nixlore.dev>
+References: <94511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94444#issuecomment-667645045
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94511#issuecomment-667645513
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change:
-
-1. Mesa seems to be actually built with `iris` driver, even without extra configuration
-2. There's no segfault
+I've enabled third party Actions for whole organization.
