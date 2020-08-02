@@ -1,35 +1,40 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk14: 14.0.1 -> 14.0.2
-Date: Sun, 02 Aug 2020 11:49:19 +0000
-Message-ID: <94548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk14: 14.0.1 -> 14.0.2
+Date: Sun, 02 Aug 2020 11:49:20 +0000
+Message-ID: <94548.patch.ef7c2d3cea37@nixpkgs.nixlore.dev>
+In-Reply-To: <94548@nixpkgs.nixlore.dev>
+References: <94548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94548/commits/ef7c2d3cea3714d24669e16c290dcc8ffb703c3b
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version to make it build again.
-
-Closes #93922
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94548
-base-commit: 1f0baf9a3b598af8bfff842b638eb16eaec380cb
+ pkgs/development/compilers/openjdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
+index 063976d8765f..e51e55402675 100644
+--- a/pkgs/development/compilers/openjdk/default.nix
++++ b/pkgs/development/compilers/openjdk/default.nix
+@@ -10,7 +10,7 @@
+ 
+ let
+   major = "14";
+-  update = ".0.1";
++  update = ".0.2";
+   build = "-ga";
+ 
+   openjdk = stdenv.mkDerivation rec {
+@@ -19,7 +19,7 @@ let
+ 
+     src = fetchurl {
+       url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "0ic7dcrzk62jc65yrshs6xlclmsha7z52bia5s2bkllw1zpmdmip";
++      sha256 = "1s1pc6ihzf0awp4hbaqfxmbica0hnrg8nr7s0yd2hfn7nan8xmf3";
+     };
+ 
+     nativeBuildInputs = [ pkgconfig autoconf ];
