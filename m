@@ -1,33 +1,48 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "wjlroe" <wjlroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-lint: ignore user's overlays
-Date: Sun, 02 Aug 2020 14:57:47 +0000
-Message-ID: <94558.patch.f22881290a07@nixpkgs.nixlore.dev>
-In-Reply-To: <94558@nixpkgs.nixlore.dev>
-References: <94558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: fix build
+Date: Sun, 02 Aug 2020 15:50:55 +0000
+Message-ID: <94559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94558/commits/f22881290a078ff63c4ea66f66de99495ec8cd44
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94559
+X-GitHub-Login: wjlroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it can get tripped up importing things like the NUR packages. Since
-this is for linting Nixpkgs itself, ignoring overlays seems the way to go.
----
- maintainers/scripts/nixpkgs-lint.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/scripts/nixpkgs-lint.pl b/maintainers/scripts/nixpkgs-lint.pl
-index 638d1b2aaa16..43fb39413613 100755
---- a/maintainers/scripts/nixpkgs-lint.pl
-+++ b/maintainers/scripts/nixpkgs-lint.pl
-@@ -35,7 +35,7 @@ GetOptions("package|p=s" => \$filter,
-     ) or exit 1;
- 
- # Evaluate Nixpkgs into an XML representation.
--my $xml = `nix-env -f '$path' -qa '$filter' --xml --meta --drv-path`;
-+my $xml = `nix-env -f '$path' --arg overlays '[]' -qa '$filter' --xml --meta --drv-path`;
- die "$0: evaluation of ‘$path’ failed\n" if $? != 0;
- 
- my $info = XMLin($xml, KeyAttr => { 'item' => '+attrPath', 'meta' => 'name' }, ForceArray => 1, SuppressEmpty => '' ) or die "cannot parse XML output";
+It looks like https://github.com/NixOS/nixpkgs/pull/88248 broke the
+build for zig.
+
+The error you get when building zig on the current master branch is:
+```
+Scanning dependencies of target zig_build_libstage2
+: CommandLine Error: Option 'polly' registered more than once!
+LLVM ERROR: inconsistency in registered CommandLine options
+make[2]: *** [CMakeFiles/zig_build_libstage2.dir/build.make:77: CMakeFiles/zig_build_libstage2] Error 1
+make[1]: *** [CMakeFiles/Makefile2:252: CMakeFiles/zig_build_libstage2.dir/all] Error 2
+make: *** [Makefile:150: all] Error 2
+```
+The patch that added polly into some build args was likely necessary
+only for LLVM 10.0.0 and when that was updated to 10.0.1 it stopped
+working or became unnecessary. With this patch removed, zig builds fine
+and passes the tests.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94559
+base-commit: 34298f0673388b38902671347381780c2b3a004a
