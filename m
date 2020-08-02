@@ -1,42 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jx: 2.1.90 -> 2.1.121
-Date: Sun, 02 Aug 2020 04:00:59 +0000
-Message-ID: <94512.patch.42b1a207c961@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jx: install completions
+Date: Sun, 02 Aug 2020 04:01:00 +0000
+Message-ID: <94512.patch.ca9f18df45cf@nixpkgs.nixlore.dev>
 In-Reply-To: <94512@nixpkgs.nixlore.dev>
 References: <94512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94512/commits/42b1a207c9613de73599f7cd04d3ccf71d9b7f62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94512/commits/ca9f18df45cfcfafabf9d7b27a3de8ffb492e6e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/jx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/jx/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
-index 2f93d566d357..5ae6ddf906f5 100644
+index 5ae6ddf906f5..320c9c7d98ec 100644
 --- a/pkgs/applications/networking/cluster/jx/default.nix
 +++ b/pkgs/applications/networking/cluster/jx/default.nix
-@@ -2,16 +2,16 @@
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
  
  buildGoModule rec {
    pname = "jx";
--  version = "2.1.90";
-+  version = "2.1.121";
- 
-   src = fetchFromGitHub {
-     owner = "jenkins-x";
-     repo = "jx";
-     rev = "v${version}";
--    sha256 = "1m2gq1hh8fjgxwx2sipq56q5mlz0m3npnbsw103n2kq4xv1qf3f6";
-+    sha256 = "0bjpnh962w5wz4gj5my9g52dawxj8zccvpkxlxy1n7c3dkzjxx5j";
-   };
- 
--  vendorSha256 = "0kj6x7323fx1qhrlg789a21mh1fvhil7ng2fhmbmlwq0fcrngdnj";
-+  vendorSha256 = "0l9djgvnrgdnw7nsf05yq7qpzzzm3gasgh9a7dyc16pp2kxvza6k";
+@@ -15,12 +15,21 @@ buildGoModule rec {
  
    subPackages = [ "cmd/jx" ];
  
++  nativeBuildInputs = [ installShellFiles ];
++
+   buildFlagsArray = ''
+     -ldflags=
+     -X github.com/jenkins-x/jx/pkg/version.Version=${version}
+     -X github.com/jenkins-x/jx/pkg/version.Revision=${version}
+   '';
+ 
++  postInstall = ''
++    for shell in bash zsh; do
++      $out/bin/jx completion $shell > jx.$shell
++      installShellCompletion jx.$shell
++    done
++  '';
++
+   meta = with lib; {
+     description = "JX is a command line tool for installing and using Jenkins X.";
+     homepage = "https://jenkins-x.io";
