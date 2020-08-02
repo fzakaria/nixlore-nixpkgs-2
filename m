@@ -1,33 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gammastep: init at 2.0.1
-Date: Sun, 02 Aug 2020 18:28:56 +0000
-Message-ID: <94565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] redshift,redshift-wlr: Fix a file path in postInstall
+Date: Sun, 02 Aug 2020 18:28:57 +0000
+Message-ID: <94565.patch.3f5258b6ab47@nixpkgs.nixlore.dev>
+In-Reply-To: <94565@nixpkgs.nixlore.dev>
+References: <94565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94565/commits/3f5258b6ab472e9c831189555b5b6f0e44551ce7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Should work but I need to properly test it (on my test system it crashed but that's probably because the hardware doesn't support gamma adjustments and it looks similar to https://gitlab.com/chinstrap/gammastep/-/issues/3).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94565
-base-commit: 2c4e0f37a6d5d33666b550a1b85daf46b37f1b25
+ pkgs/applications/misc/redshift/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 05dc4c429b61..faa915383021 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -65,7 +65,7 @@ let
+       postInstall = ''
+         substituteInPlace $out/share/applications/redshift.desktop \
+           --replace 'Exec=redshift' "Exec=$out/bin/redshift"
+-        substituteInPlace $out/share/applications/redshift.desktop \
++        substituteInPlace $out/share/applications/redshift-gtk.desktop \
+           --replace 'Exec=redshift-gtk' "Exec=$out/bin/redshift-gtk"
+       '';
+ 
