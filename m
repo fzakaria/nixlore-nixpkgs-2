@@ -1,15 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building jdk14 fails
-Date: Sun, 02 Aug 2020 15:37:28 +0000
-Message-ID: <93922.closed.1596382648@nixpkgs.nixlore.dev>
-In-Reply-To: <93922@nixpkgs.nixlore.dev>
-References: <93922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kfloppy: init at 20.04.3
+Date: Sun, 02 Aug 2020 16:30:16 +0000
+Message-ID: <93903.r459661828@nixpkgs.nixlore.dev>
+In-Reply-To: <93903@nixpkgs.nixlore.dev>
+References: <93903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93922
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93903#pullrequestreview-459661828
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
