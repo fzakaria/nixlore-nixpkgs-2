@@ -1,17 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpt: 0.31.0 -> 0.32.0
-Date: Sun, 02 Aug 2020 10:23:02 +0000
-Message-ID: <94516.r459637596@nixpkgs.nixlore.dev>
-In-Reply-To: <94516@nixpkgs.nixlore.dev>
-References: <94516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.18.1 -> 4.18.2
+Date: Sun, 02 Aug 2020 10:24:55 +0000
+Message-ID: <94441.c667655916@nixpkgs.nixlore.dev>
+In-Reply-To: <94441@nixpkgs.nixlore.dev>
+References: <94441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94516#pullrequestreview-459637596
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94441#issuecomment-667655916
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mikefaille <mikefaille@users.noreply.github.com>
+... seems to work fine on ofborg though
