@@ -1,53 +1,78 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tor-browser-bundle-bin mirror for 9.5 is down
-Date: Sun, 02 Aug 2020 22:32:30 +0000
-Message-ID: <94576@nixpkgs.nixlore.dev>
+Subject: Cannot run the result of writeScriptBin when using fish shell.
+Date: Sun, 02 Aug 2020 22:38:33 +0000
+Message-ID: <94577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94576
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94577
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-`tor-browser-bundle-bin` fails to install because the mirror for 9.5 appears to be down/obsolete
+Cannot run the result of `writeScriptBin` when using fish shell.
 
 **To Reproduce**
-Add `tor-browser-undle-bin` to your nix config (via 20.03 or unstable channels, both are broken) and switch
-or
-`nix-env -i tor-browser-bundle-bin`
+Steps to reproduce the behavior:
 
-**Expected behavior**
-The derivation is built successfully
-
-**Screenshots**
-The terminal output for `nix-env`:
+1. Create a script ./hello.sh and a derivation to package it.
+./hello.sh:
 ```
-~> nix-env -i tor-browser-bundle-bin
-warning: there are multiple derivations named 'tor-browser-bundle-bin-9.5'; using the first one
-installing 'tor-browser-bundle-bin-9.5'
-these derivations will be built:
-  /nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv
-  /nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv
-building '/nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv'...
+#!/usr/bin/env bash
 
-trying https://dist.torproject.org/torbrowser/9.5/tor-browser-linux64-9.5_en-US.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download tor-browser-linux64-9.5_en-US.tar.xz from any mirror
-builder for '/nix/store/s6vpr5m3vcx2fbysr86rd5rm6i5a6cpd-tor-browser-linux64-9.5_en-US.tar.xz.drv' failed with exit code 1
-cannot build derivation '/nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/c43ggk12gikr5f80cxabppqb8zkjivmk-tor-browser-bundle-bin-9.5.drv' failed
+echo "Just saying hello:"
 ```
+./default.nix
+```
+with (import <nixpkgs> {}); {
+  my-hello = writeScriptBin "my-hello" ./hello.sh;`
+}
+```
+2. Install:
+````
+nix-env -f . -iA my-hello
+````
 
-**Notify maintainers**
-@joachifm @offlinehacker @matejc @doublec @thoughtpolice
+3. Start fish if not already running and run `my-hello`, it gives the following error:
+```
+$ fish
+$ my-hello
+Failed to execute process '/home/guillaume/.nix-profile/bin/my-hello'. Reason:
+exec: Exec format error
+The file '/home/guillaume/.nix-profile/bin/my-hello' is marked as an executable but could not be run by the operating system.
+```
+**Additional context**
 
-Looks like the latest available (as of this writing) is for 9.5.3:
-https://www.torproject.org/dist/torbrowser/9.5.3/tor-browser-linux64-9.5.3_en-US.tar.xz
+The file that `which my-hello` links to in the store, i.e. `/nix/store/...-my-hello/bin/my-hello`, contains a single line which is the path to the actual hello.sh script in the nix store:
+```
+/nix/store/...-hello.sh
+```
+I suppose it is supposed to be interpreted like a script and simply run the executable file at the given path. This maybe why fish cannot run it: it expects a shebang at the beginning of an executable script. There is a shebang at the beginning of `/nix/store/...-hello.sh`, but not at the beginning of `/nix/store/...-my-hello/bin/my-hello`. Perhaps bash can execute such files without a shebang, which would explains why it works when I use bash as my shell but not fish.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev
+copying path '/nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.53, NixOS, 20.03.2648.69af91469be (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(guillaume): `""`
+ - channels(root): `"nixos-20.03.2648.69af91469be, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixpkgs.writeScriptBin
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94576
+GitHub: https://github.com/NixOS/nixpkgs/issues/94577
