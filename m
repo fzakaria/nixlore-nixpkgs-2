@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
-Date: Sun, 02 Aug 2020 08:01:12 +0000
-Message-ID: <94291.rc464046726@nixpkgs.nixlore.dev>
-In-Reply-To: <94291.rc464039492@nixpkgs.nixlore.dev>
-References: <94291@nixpkgs.nixlore.dev> <94291.rc464039492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporary delete github actions
+Date: Sun, 02 Aug 2020 08:01:15 +0000
+Message-ID: <94355.c667642823@nixpkgs.nixlore.dev>
+In-Reply-To: <94355@nixpkgs.nixlore.dev>
+References: <94355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r464046726
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94355#issuecomment-667642823
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -431,28 +493,39 @@ in
-> [...]
-> +        RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
->          LockPersonality = true;
-> +        MemoryDenyWriteExecute = true;
->          RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
->          PrivateMounts = true;
-> -        PrivateUsers = true;
-> -        MemoryDenyWriteExecute = true;
-
-This option is now located above.
+I think the issue is this setting: https://github.com/NixOS/nixpkgs/pull/94511#issuecomment-667624219
