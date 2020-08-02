@@ -1,27 +1,15 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulture: init at 1.6
-Date: Sun, 02 Aug 2020 03:28:10 +0000
-Message-ID: <94396.rc464025960@nixpkgs.nixlore.dev>
-In-Reply-To: <94396.rc464018905@nixpkgs.nixlore.dev>
-References: <94396@nixpkgs.nixlore.dev> <94396.rc464018905@nixpkgs.nixlore.dev>
+Subject: Re: gnome builtin screenshot tries to write a file with null filename
+Date: Sun, 02 Aug 2020 03:31:09 +0000
+Message-ID: <94130.c667620905@nixpkgs.nixlore.dev>
+In-Reply-To: <94130@nixpkgs.nixlore.dev>
+References: <94130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94396#discussion_r464025960
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94130#issuecomment-667620905
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5181,6 +5181,12 @@
-> [...]
->      name = "Nguyễn Gia Phong";
->    };
-> +  mcwitt = {
-> +    email = "mcwitt@gmail.com";
-> +    github = "mcwitt";
-> +    githubId = 319411;
-> +    name = "Matt Wittmann";
-> +  };
-
-Done in d988033.
+im sure thats it will test tomorrow morning
