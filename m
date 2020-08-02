@@ -1,21 +1,31 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ishan9299" <ishan9299@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2020.725.0 -> 2020.801.0
-Date: Sun, 02 Aug 2020 08:05:43 +0000
-Message-ID: <94468.r459629440@nixpkgs.nixlore.dev>
-In-Reply-To: <94468@nixpkgs.nixlore.dev>
-References: <94468@nixpkgs.nixlore.dev>
+Subject: Switcheroo package.
+Date: Sun, 02 Aug 2020 08:08:49 +0000
+Message-ID: <94538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94468#pullrequestreview-459629440
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94538
+X-GitHub-Login: ishan9299
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There is a similar issue over here #87005 I am opening one here as there aren't any interactions going on over there. So feel free to close this.
 
-Built with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 94468"`. Builds and runs just fine.
+**Project description**
+It  allows to launch applications using our discrete graphics card from the menu at least in gnome. It does not work in plasma as stated by the developer [here](http://www.hadess.net/2019/12/dual-gpu-support-follow-up-nvidia.html).
 
-You can thick the 3rd checkbox in the description-
+It is already present in major distributions like -
++ Ubuntu
++ Fedora
++ Pop_OS!
++ Arch(via AUR)
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+**Metadata**
+
+* source URL:https://gitlab.freedesktop.org/hadess/switcheroo-control/
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94538
