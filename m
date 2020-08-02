@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_2: 2.6.1 -> 2.6.2
-Date: Sun, 02 Aug 2020 07:34:49 +0000
-Message-ID: <94401.merged.1596353689@nixpkgs.nixlore.dev>
-In-Reply-To: <94401@nixpkgs.nixlore.dev>
-References: <94401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Sun, 02 Aug 2020 07:36:32 +0000
+Message-ID: <94291.rc464044414@nixpkgs.nixlore.dev>
+In-Reply-To: <94291.rc463559029@nixpkgs.nixlore.dev>
+References: <94291@nixpkgs.nixlore.dev> <94291.rc463559029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94401
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r464044414
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dd902360e4e6542aef7bdd9e36b63eb5da02bd6.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -206,6 +206,18 @@ in
+> [...]
+>  
+> +      enableSocket = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Configure Gitea to listen on a unix socket instead of the default TCP port.";
+> +      };
+> +
+> +      permSocket = mkOption {
+
+I think it's better to add this protection option.
