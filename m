@@ -1,41 +1,33 @@
-From: "Stijn DW" <stekke@airmail.cc>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dokuwiki: fix https redirect
-Date: Sun, 02 Aug 2020 13:00:42 +0000
-Message-ID: <94551.patch.f7b6bfd11357@nixpkgs.nixlore.dev>
-In-Reply-To: <94551@nixpkgs.nixlore.dev>
-References: <94551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.2.1 -> 1.2.2
+Date: Sun, 02 Aug 2020 13:14:45 +0000
+Message-ID: <94552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551/commits/f7b6bfd113572e8b037bc701e898d78ae6c40104
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94552
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if the webserver had https disabled, the user would still get redirected to an https url when attemting to login.
----
- nixos/modules/services/web-apps/dokuwiki.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-index 33a828fa2cb3..fe6b9210d246 100644
---- a/nixos/modules/services/web-apps/dokuwiki.nix
-+++ b/nixos/modules/services/web-apps/dokuwiki.nix
-@@ -321,7 +321,7 @@ in
-       enable = true;
-       virtualHosts = mapAttrs (hostName: cfg:  mkMerge [ cfg.nginx {
-         root = mkForce "${pkg hostName cfg}/share/dokuwiki";
--        extraConfig = "fastcgi_param HTTPS on;";
-+        extraConfig = lib.optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;";
- 
-         locations."~ /(conf/|bin/|inc/|install.php)" = {
-           extraConfig = "deny all;";
-@@ -359,7 +359,7 @@ in
-               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-               fastcgi_param REDIRECT_STATUS 200;
-               fastcgi_pass unix:${config.services.phpfpm.pools."dokuwiki-${hostName}".socket};
--              fastcgi_param HTTPS on;
-+              ${lib.optionalString (cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME) "fastcgi_param HTTPS on;"}
-           '';
-         };
-       }]) eachSite;
+Bump `deno` to version `1.2.2`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94552
+base-commit: b37f77420e11d2d2ec060cf8d352550fffe0960c
