@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbazaar-client: 2.4.6 -> 2.4.7
-Date: Sun, 02 Aug 2020 08:18:48 +0000
-Message-ID: <94539.patch.a39ce60e0dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <94539@nixpkgs.nixlore.dev>
-References: <94539@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.uranium name squatted by Ultimakers Uranium package
+Date: Sun, 02 Aug 2020 08:19:22 +0000
+Message-ID: <94498.c667644359@nixpkgs.nixlore.dev>
+In-Reply-To: <94498@nixpkgs.nixlore.dev>
+References: <94498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94539/commits/a39ce60e0dbfa073a8c723f8291672bea86c5f67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94498#issuecomment-667644359
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/openbazaar/client.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Pypi should be the authoritative place for package names.
 
-diff --git a/pkgs/applications/networking/openbazaar/client.nix b/pkgs/applications/networking/openbazaar/client.nix
-index 07f374097f24..f011f9aef4ea 100644
---- a/pkgs/applications/networking/openbazaar/client.nix
-+++ b/pkgs/applications/networking/openbazaar/client.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openbazaar-client";
--  version = "2.4.6";
-+  version = "2.4.7";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenBazaar/openbazaar-desktop/releases/download/v${version}/openbazaar2client_${version}_amd64.deb";
--    sha256 = "1p190az8llqh3089aygwash10wqqqfnjl2wvksn6bvx5wm5dpg1p";
-+    sha256 = "04wwljaiqm8rsdrzngqrzrjzfrjsrfsaa60c904zhbhmsqc7y4f1";
-   };
- 
-   dontBuild = true;
+I don't particularly care about the package names.  Though it is of course disruptive when they change.
+
+However, the python package names in nixpkgs already do not correspond to the pypi package names.
+ - Sometimes the capitalization differs, `PyYAML` vs. `python3Packages.pyyaml`
+ - Sometimes dashes are used instead of underscores, `aiohttp-socks` vs. `python3Packages.aiohttp_socks`
+ - Sometimes parts of the name are dropped, `python-dateutil` vs. `python3Packages.dateutil`
+
+We also have other packages that are not on pypi, such as `python3Packages.pythonocc-core`.  How should these be named if there is no pypi name?
+
+I think it would be nice to change the nixpkgs package names so that they match the pypi package names where possible (i.e. `PyYAML`, etc.).  But I don't think we should rename existing packages just because they haven't been published on pypi.
