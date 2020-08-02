@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jdupes: 1.17.0 -> 1.18.2
-Date: Sun, 02 Aug 2020 03:40:09 +0000
-Message-ID: <94509.patch.9ef100c35323@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jdupes: fix build on Darwin
+Date: Sun, 02 Aug 2020 03:40:10 +0000
+Message-ID: <94509.patch.b87268ff2ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <94509@nixpkgs.nixlore.dev>
 References: <94509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94509/commits/9ef100c35323c4dfd011362947970967eb2c7305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94509/commits/b87268ff2ebe94a559463c3b3a12258bfbf564bf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+jdupes was compiled with HARDEN=1. This adds the '-z' option to `ld`, which is
+not available LLVM ld. Only enable the HARDEN option for GNU toolchains.
 ---
- pkgs/tools/misc/jdupes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/jdupes/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
-index e30a5e62286a..74ccb55240ae 100644
+index 74ccb55240ae..7d559a1468e3 100644
 --- a/pkgs/tools/misc/jdupes/default.nix
 +++ b/pkgs/tools/misc/jdupes/default.nix
-@@ -2,13 +2,13 @@
+@@ -19,10 +19,11 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "jdupes";
--  version = "1.17.0";
-+  version = "1.18.2";
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+-    "HARDEN=1"
+   ] ++ stdenv.lib.optionals stdenv.isLinux [
+     "ENABLE_DEDUPE=1"
+     "STATIC_DEDUPE_H=1"
++  ] ++ stdenv.lib.optionals stdenv.cc.isGNU [
++    "HARDEN=1"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "jbruchon";
-     repo  = "jdupes";
-     rev   = "v${version}";
--    sha256 = "1c81xcjzfp4fd2zbq3jbknkqlrn0l5wkr08sgvcsxxvqa80338xv";
-+    sha256 = "1gaqdcz0s31qncar9dzlr8izv50zlk4y6dgdm9xjk6as2g8b0fkk";
-     # Unicode file names lead to different checksums on HFS+ vs. other
-     # filesystems because of unicode normalisation. The testdir
-     # directories have such files and will be removed.
+   enableParallelBuilding = true;
