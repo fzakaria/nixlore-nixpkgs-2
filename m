@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox stutters when not set as default browser
-Date: Sun, 02 Aug 2020 12:46:26 +0000
-Message-ID: <94502.c667669876@nixpkgs.nixlore.dev>
-In-Reply-To: <94502@nixpkgs.nixlore.dev>
-References: <94502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 11.0.7 -> 11.0.8
+Date: Sun, 02 Aug 2020 12:56:30 +0000
+Message-ID: <94528.merged.1596372990@nixpkgs.nixlore.dev>
+In-Reply-To: <94528@nixpkgs.nixlore.dev>
+References: <94528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94502#issuecomment-667669876
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94528
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should mention nixos-unstable-small is not a good choice for user of a graphical environment. This is because the tests that run in order for that channel to advance are much fewer, and while this makes it advance faster (and nixos-unstable can be frequently blocked), this means tests like the gnome3 tests could fail and the environment could be broken. Just thought I should mention this.
+Merged into master as 7dd96f84c17b0a4c7e2a555a8664f21fa0bee63b.
