@@ -1,19 +1,15 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 0.18.2 -> 0.19.2
-Date: Sun, 02 Aug 2020 16:38:49 +0000
-Message-ID: <94540.r459662426@nixpkgs.nixlore.dev>
-In-Reply-To: <94540@nixpkgs.nixlore.dev>
-References: <94540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2020.725.0 -> 2020.801.0
+Date: Sun, 02 Aug 2020 16:53:36 +0000
+Message-ID: <94468.c667698097@nixpkgs.nixlore.dev>
+In-Reply-To: <94468@nixpkgs.nixlore.dev>
+References: <94468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94540#pullrequestreview-459662426
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94468#issuecomment-667698097
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+@ryantm Thanks for the bot update. Does all packages from GitHub with `updateScript` handled by the bot?
