@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.18.1 -> 4.18.2
-Date: Sun, 02 Aug 2020 11:35:50 +0000
-Message-ID: <94441.merged.1596368150@nixpkgs.nixlore.dev>
-In-Reply-To: <94441@nixpkgs.nixlore.dev>
-References: <94441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2020.725.0 -> 2020.801.0
+Date: Sun, 02 Aug 2020 11:43:44 +0000
+Message-ID: <94468.c667663622@nixpkgs.nixlore.dev>
+In-Reply-To: <94468@nixpkgs.nixlore.dev>
+References: <94468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94441
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94468#issuecomment-667663622
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f0baf9a3b598af8bfff842b638eb16eaec380cb.
+This PR is aiming for the same thing as : https://github.com/NixOS/nixpkgs/pull/94542
