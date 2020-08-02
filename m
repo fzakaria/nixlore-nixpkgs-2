@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xscreensaver-demo missing from xscreensaver package
-Date: Sun, 02 Aug 2020 23:15:28 +0000
-Message-ID: <94382.closed.1596410128@nixpkgs.nixlore.dev>
-In-Reply-To: <94382@nixpkgs.nixlore.dev>
-References: <94382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcxdumptool: 6.0.7 -> 6.1.0
+Date: Sun, 02 Aug 2020 23:46:25 +0000
+Message-ID: <94503.r459689414@nixpkgs.nixlore.dev>
+In-Reply-To: <94503@nixpkgs.nixlore.dev>
+References: <94503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94382
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94503#pullrequestreview-459689414
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+@Mic92 I don't believe there is any requirement that they be updated in sync.
+
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
