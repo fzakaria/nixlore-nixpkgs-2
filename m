@@ -1,36 +1,40 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xscreensaver: fix xscreensaver-demo build
-Date: Sun, 02 Aug 2020 18:39:14 +0000
-Message-ID: <94566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xscreensaver: fix xscreensaver-demo build
+Date: Sun, 02 Aug 2020 18:39:15 +0000
+Message-ID: <94566.patch.c26f10dc4d3b@nixpkgs.nixlore.dev>
+In-Reply-To: <94566@nixpkgs.nixlore.dev>
+References: <94566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94566/commits/c26f10dc4d3bf22b6690f03fdbfb32c2747fc855
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #94382
-
-Will self-merge
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94566
-base-commit: 7b193a9d0b794f392d8f8fc30e601d742c247b67
+ pkgs/misc/screensavers/xscreensaver/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
+index 1dd09852d27c..71108c9c6899 100644
+--- a/pkgs/misc/screensavers/xscreensaver/default.nix
++++ b/pkgs/misc/screensavers/xscreensaver/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, bc, perl, perlPackages, pam, libXext, libXScrnSaver, libX11
+ , libXrandr, libXmu, libXxf86vm, libXrender, libXxf86misc, libjpeg, libGLU, libGL, gtk2
+-, libxml2, libglade, intltool, xorg, makeWrapper, gle
++, libxml2, libglade, intltool, xorg, makeWrapper, gle, gdk-pixbuf, gdk-pixbuf-xlib
+ , forceInstallAllHacks ? false
+ }:
+ 
+@@ -16,7 +16,8 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ pkgconfig bc perl libjpeg libGLU libGL gtk2 libxml2 libglade pam
+       libXext libXScrnSaver libX11 libXrandr libXmu libXxf86vm libXrender
+-      libXxf86misc intltool xorg.appres makeWrapper gle
++      libXxf86misc intltool xorg.appres makeWrapper gle gdk-pixbuf
++      gdk-pixbuf-xlib
+     ];
+ 
+   preConfigure =
