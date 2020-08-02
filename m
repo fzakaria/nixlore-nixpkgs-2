@@ -1,28 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
-Date: Sun, 02 Aug 2020 07:11:27 +0000
-Message-ID: <93431.c667638536@nixpkgs.nixlore.dev>
-In-Reply-To: <93431@nixpkgs.nixlore.dev>
-References: <93431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
+Date: Sun, 02 Aug 2020 08:09:31 +0000
+Message-ID: <93450.c667643577@nixpkgs.nixlore.dev>
+In-Reply-To: <93450@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431#issuecomment-667638536
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-667643577
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sorki 
+> @ardumont sure. 
 
-> This fixes the case when Jack Audio Daemon is running
-as a service via services.jack.jackd and Pulseaudio
-running as a user service.
+done.
+everything is still fine (build and tests).
 
-Ok, I've added the following configuration rebooted and sound works for me without this PR
-```nix
-  services.jack.jackd.enable = true;
-  users.extraUsers.gnidorah.extraGroups = [ "jackaudio" ];
-  hardware.pulseaudio.enable = true;
-  hardware.pulseaudio.systemWide = false;
-```
-Could you please provide a case when this PR is needed? Which programs to use for test etc?
+> We really should find someone who uses mediatomb to test and review this...
+
+It'd be neat because since the release notes got updated, I gather conflicts will happen more often...
+
+I note you are still noted as requesting changes. But as far as I know and remember, I addressed all your points, didn't I?
+
+;)
