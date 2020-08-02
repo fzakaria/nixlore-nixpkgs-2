@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporary delete github actions
-Date: Sun, 02 Aug 2020 08:01:15 +0000
-Message-ID: <94355.c667642823@nixpkgs.nixlore.dev>
-In-Reply-To: <94355@nixpkgs.nixlore.dev>
-References: <94355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2020.725.0 -> 2020.801.0
+Date: Sun, 02 Aug 2020 08:05:43 +0000
+Message-ID: <94468.r459629440@nixpkgs.nixlore.dev>
+In-Reply-To: <94468@nixpkgs.nixlore.dev>
+References: <94468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94355#issuecomment-667642823
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94468#pullrequestreview-459629440
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the issue is this setting: https://github.com/NixOS/nixpkgs/pull/94511#issuecomment-667624219
+Approved.
+
+Built with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 94468"`. Builds and runs just fine.
+
+You can thick the 3rd checkbox in the description-
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
