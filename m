@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
-Date: Sun, 02 Aug 2020 05:34:08 +0000
-Message-ID: <94291.rc464034298@nixpkgs.nixlore.dev>
-In-Reply-To: <94291.rc464018719@nixpkgs.nixlore.dev>
-References: <94291@nixpkgs.nixlore.dev> <94291.rc464018719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homeassistant: 0.113.0 -> 0.113.3
+Date: Sun, 02 Aug 2020 05:41:09 +0000
+Message-ID: <94475.c667631234@nixpkgs.nixlore.dev>
+In-Reply-To: <94475@nixpkgs.nixlore.dev>
+References: <94475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r464034298
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94475#issuecomment-667631234
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -162,6 +162,26 @@ in
-> [...]
-> +        };
-> +      };
-> +
-> +      ssh = {
-> +        enable = mkOption {
-> +          type = types.bool;
-> +          default = true;
-> +          description = "Enable SSH feature.";
-
-Update description.
+@GrahamcOfBorg build home-assistant
