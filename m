@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxdumptool: 6.0.7 -> 6.1.0
-Date: Sun, 02 Aug 2020 02:45:20 +0000
-Message-ID: <94503.patch.78971f3faf12@nixpkgs.nixlore.dev>
-In-Reply-To: <94503@nixpkgs.nixlore.dev>
-References: <94503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyHS100: init at 0.3.5.1
+Date: Sun, 02 Aug 2020 02:48:55 +0000
+Message-ID: <94483.rc464023356@nixpkgs.nixlore.dev>
+In-Reply-To: <94483.rc464019697@nixpkgs.nixlore.dev>
+References: <94483@nixpkgs.nixlore.dev> <94483.rc464019697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94503/commits/78971f3faf120b50b0fd32ee1b4382feae33775d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483#discussion_r464023356
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hcxdumptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/click-datetime/default.nix b/pkgs/development/python-modules/click-datetime/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub
+> +, click }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "click-datetime";
+> +  version = "0.2";
 
-diff --git a/pkgs/tools/security/hcxdumptool/default.nix b/pkgs/tools/security/hcxdumptool/default.nix
-index b59cef139428..a41d925223ac 100644
---- a/pkgs/tools/security/hcxdumptool/default.nix
-+++ b/pkgs/tools/security/hcxdumptool/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hcxdumptool";
--  version = "6.0.7";
-+  version = "6.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = "hcxdumptool";
-     rev = version;
--    sha256 = "14w4f63nrcwhqj753rjif9cgs1xh1r1619827p69dz0v2x3xdvn1";
-+    sha256 = "10dhv8lgsciw6w9r328k50pv1ldldf9wikplgh0dq98djlf0l961";
-   };
- 
-   buildInputs = [ openssl ];
+not to mention, nixpkgs-update is able update the package, if the version gets parameterized
