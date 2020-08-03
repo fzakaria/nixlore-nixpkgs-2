@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-music: 0.11.0 -> 0.11.7
-Date: Mon, 03 Aug 2020 10:34:48 +0000
-Message-ID: <93970.c667947801@nixpkgs.nixlore.dev>
-In-Reply-To: <93970@nixpkgs.nixlore.dev>
-References: <93970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.0.21 -> 2.0.23
+Date: Mon, 03 Aug 2020 11:16:35 +0000
+Message-ID: <93670.c667965173@nixpkgs.nixlore.dev>
+In-Reply-To: <93670@nixpkgs.nixlore.dev>
+References: <93670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93970#issuecomment-667947801
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93670#issuecomment-667965173
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://gitlab.com/sublime-music/sublime-music/-/blob/v0.11.7/CHANGELOG.rst) look okay though we might want to switch to 0.11.7, which has been released in the meanwhile. https://gitlab.com/sublime-music/sublime-music/-/issues/179 might be problematic.
+@ofborg build miniflux miniflux.tests
