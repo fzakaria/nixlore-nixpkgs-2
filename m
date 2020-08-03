@@ -1,27 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zigbee2mqtt: 1.14.1 -> 1.14.2
-Date: Mon, 03 Aug 2020 14:18:11 +0000
-Message-ID: <94583.rc464443122@nixpkgs.nixlore.dev>
-In-Reply-To: <94583.rc464411476@nixpkgs.nixlore.dev>
-References: <94583@nixpkgs.nixlore.dev> <94583.rc464411476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/dokuwiki: drop SSL forcing and document incompatibility
+Date: Mon, 03 Aug 2020 14:20:30 +0000
+Message-ID: <94609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583#discussion_r464443122
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94609
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
-> @@ -0,0 +1,30 @@
-> [...]
-> +rm package.json npm-shrinkwrap.json
-> +
-> +{
-> +    cd ../../..
-> +    nix-update --version "$TARGET_VERSION" --build zigbee2mqtt
-> +}
-> +
-> +git add ./default.nix ./node-packages.nix
+###### Motivation for this change
+Dropping configuration which was forcing user to use Let's encrypt and SSL as default. It was non-intuitive and causing problems in some configurations.
 
-Indeed, done!
+Moreover, I've documented breaking changes introduced in https://github.com/NixOS/nixpkgs/pull/83769.
+
+Following up on https://github.com/NixOS/nixpkgs/pull/94551.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94609
+base-commit: 8ae7f8c35998a857f57512ecb7f0fa318ca88463
