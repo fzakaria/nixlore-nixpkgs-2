@@ -1,17 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.brother: init at 0.1.14
-Date: Mon, 03 Aug 2020 14:34:57 +0000
-Message-ID: <94568.c668057659@nixpkgs.nixlore.dev>
-In-Reply-To: <94568@nixpkgs.nixlore.dev>
-References: <94568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: improve error message for invalid values in `relatedPackages'
+Date: Mon, 03 Aug 2020 14:42:47 +0000
+Message-ID: <94611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568#issuecomment-668057659
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94611
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set pytest-toransync to >=3.5.
+###### Motivation for this change
 
-The python3.7 version of brother is failing in asynctest, which has had its test disabled for 3.8, which is apparently also necessary for 3.7, see 25b91c2059b04268e70c5d73aac661f85bef48f6.
+As reported in NixOS discourse[1], tracking down invalid values in
+`relatedPackages`[2] (i.e. list-items that don't exist in `pkgs`) is
+fairly hard as the message "Invalid package attribute path `foobar`"
+is quite unhelpful and the trace doesn't point to the source of the
+problem either.
+
+This patch improves the error message by mentioning that the issue is an
+invalid `relatedPackages`-declaration in $optionName.
+
+[1] https://discourse.nixos.org/t/invalid-package-attribute-path-nextcloud19/8403/9
+[2] https://nixos.org/nixpkgs/manual/#sec-functions-library-options
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94611
+base-commit: 8ae7f8c35998a857f57512ecb7f0fa318ca88463
