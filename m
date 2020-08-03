@@ -1,15 +1,19 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: 3.6.4 -> 3.7
-Date: Mon, 03 Aug 2020 07:27:30 +0000
-Message-ID: <94175.closed.1596439650@nixpkgs.nixlore.dev>
-In-Reply-To: <94175@nixpkgs.nixlore.dev>
-References: <94175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix https redirect
+Date: Mon, 03 Aug 2020 08:01:05 +0000
+Message-ID: <94551.r459823192@nixpkgs.nixlore.dev>
+In-Reply-To: <94551@nixpkgs.nixlore.dev>
+References: <94551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94175
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551#pullrequestreview-459823192
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I support this change in addition to adding a test https://github.com/StijnDW/nixpkgs/pull/1
+
+Reviewed-by: dadada <dadada@users.noreply.github.com>
