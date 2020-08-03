@@ -1,17 +1,21 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/darwin: assemble full clang toolchain
-Date: Mon, 03 Aug 2020 09:27:56 +0000
-Message-ID: <94427.c667915381@nixpkgs.nixlore.dev>
-In-Reply-To: <94427@nixpkgs.nixlore.dev>
-References: <94427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix https redirect
+Date: Mon, 03 Aug 2020 09:33:02 +0000
+Message-ID: <94551.r459884496@nixpkgs.nixlore.dev>
+In-Reply-To: <94551@nixpkgs.nixlore.dev>
+References: <94551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94427#issuecomment-667915381
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551#pullrequestreview-459884496
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current state of this now is able to build `perlPackages.LocaleGettext` from an updated bootstrap tools. I put together a [simple analysis](https://github.com/thefloweringash/analyse-stdenv) for the structure of the stdenv and verified that this doesn't not change the structure in any interesting way. Since `llvmPackages_7.compiler-rt` depends on llvm, it is delayed until the same stage as the first llvm rebuild by copying it up from bootstrap tools until then.
+Approved.
 
-The only remaining mystery is if `libcxxabi` is required. Including it in the same way as the main clang expression causes `libcxx` to reference two different `libcxxabi` packages.
+I basically agree with what @aanderse said. Just for the record, I was thinking about dropping the current SSL configuration altogether as it's imposing a given configuration on the user rather than leaving it up to him/her: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410188690
+
+@dadada I think we should also document this service in the 20.09 release notes as the service changed from single-site to multi-site and this may break existing configuration.
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
