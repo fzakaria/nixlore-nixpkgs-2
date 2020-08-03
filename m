@@ -1,53 +1,70 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libsvm: make it possible to use it for saga
-Date: Mon, 03 Aug 2020 19:28:01 +0000
-Message-ID: <94619.patch.0eafcccbc200@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dxflib: install a dxflib.pc file,
+Date: Mon, 03 Aug 2020 19:28:02 +0000
+Message-ID: <94619.patch.308600ce7e44@nixpkgs.nixlore.dev>
 In-Reply-To: <94619@nixpkgs.nixlore.dev>
 References: <94619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94619/commits/0eafcccbc2007ff12d709ea77d295707d847ca13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94619/commits/308600ce7e446fd58704d78dcbc7a37c4fc040f3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-saga, as possibly other packages too, searches for svm.h in
-include/libsvm/svm.h. Since the package doesn't hold a proper install
-target, it should be OK to link the `svm.h` to `libsvm/svm.h` in
-`$out/include/`.
+Based on fedora's dxflib package
+(https://src.fedoraproject.org/rpms/libdxflib/blob/master/f/libdxflib.spec)
+We install a dxflib.pc file that enables e.g saga detect dxflib.
 ---
- pkgs/development/libraries/libsvm/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/dxflib/default.nix | 36 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsvm/default.nix b/pkgs/development/libraries/libsvm/default.nix
-index 0709f3867e45..5dc4deb30be9 100644
---- a/pkgs/development/libraries/libsvm/default.nix
-+++ b/pkgs/development/libraries/libsvm/default.nix
-@@ -10,18 +10,19 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/dxflib/default.nix b/pkgs/development/libraries/dxflib/default.nix
+index 8d8b41e0609b..e1cb8d2d9e26 100644
+--- a/pkgs/development/libraries/dxflib/default.nix
++++ b/pkgs/development/libraries/dxflib/default.nix
+@@ -1,12 +1,40 @@
+-{stdenv, fetchurl}:
++{ stdenv
++, fetchurl
++, qt5
++}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.12.2";
++  version = "3.17.0";
+   pname = "dxflib";
+   src = fetchurl {
+-    url = "http://www.qcad.org/archives/dxflib/${pname}-${version}.src.tar.gz";
+-    sha256 = "20ad9991eec6b0f7a3cc7c500c044481a32110cdc01b65efa7b20d5ff9caefa9";
++    url = "http://www.qcad.org/archives/dxflib/${pname}-${version}-src.tar.gz";
++    sha256 = "09yjgzh8677pzkkr7a59pql5d11451c22pxksk2my30mapxsri96";
    };
++  nativeBuildInputs = [
++    qt5.qmake
++  ];
++  preConfigure = ''
++    sed -i 's/CONFIG += staticlib/CONFIG += shared/' dxflib.pro
++  '';
++  installPhase = ''
++    install -d -m 0755 $out/lib
++    cp -pr *.so* $out/lib
++    install -d -m 0755 $out/include/dxflib
++    cp -pr src/*.h $out/include/dxflib
++    # Generate pkgconfig file
++    install -d -m 0755 $out/lib/pkgconfig
++    cat << 'EOF' > $out/lib/pkgconfig/dxflib.pc
++    prefix=${placeholder "out"}
++    libdir=${placeholder "out"}/lib
++    includedir=${placeholder "out"}/include
++    Name: dxflib
++    Description: A C++ library for reading and writing DXF files
++    Version: %{version}
++    Libs: -L${placeholder "out"}/lib -ldxflib
++    Cflags: -I${placeholder "out"}/include/dxflib
++    EOF
++  '';
++  doCheck = true;
  
-   buildPhase = ''
--  make
--  make lib
-+    make
-+    make lib
-   '';
- 
-   installPhase = let
-     libSuff = stdenv.hostPlatform.extensions.sharedLibrary;
-   in ''
--    mkdir -p $out/lib $out/bin $out/include;
--    cp libsvm.so.2 $out/lib/libsvm.2${libSuff};
--    ln -s $out/lib/libsvm.2${libSuff} $out/lib/libsvm${libSuff};
--    cp svm-scale svm-train svm-predict $out/bin;
--    cp svm.h $out/include;
-+    install -D libsvm.so.2 $out/lib/libsvm.2${libSuff}
-+    ln -s $out/lib/libsvm.2${libSuff} $out/lib/libsvm${libSuff}
-+    install -Dt $out/bin/ svm-scale svm-train svm-predict
-+    install -Dm644 -t $out/include svm.h
-+    mkdir $out/include/libsvm
-+    ln -s $out/include/svm.h $out/include/libsvm/svm.h
-   '';
- 
-   postFixup = stdenv.lib.optionalString stdenv.isDarwin ''
+   meta = {
+     maintainers = with stdenv.lib.maintainers; [raskin];
