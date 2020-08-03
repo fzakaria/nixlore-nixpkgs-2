@@ -1,24 +1,17 @@
-From: "evanrelf" <evanrelf@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emacs: Add infrastructure for native-comp
-Date: Mon, 03 Aug 2020 17:02:30 +0000
-Message-ID: <93716.c668133406@nixpkgs.nixlore.dev>
-In-Reply-To: <93716@nixpkgs.nixlore.dev>
-References: <93716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
+Date: Mon, 03 Aug 2020 17:09:43 +0000
+Message-ID: <94049.c668137098@nixpkgs.nixlore.dev>
+In-Reply-To: <94049@nixpkgs.nixlore.dev>
+References: <94049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93716#issuecomment-668133406
-X-GitHub-Login: evanrelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#issuecomment-668137098
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@antifuchs Could it be because `stdenv.cc` on Darwin is set to `clang`?
-
-```
-nix-repl> pkgs.stdenv.cc.cc.name
-"clang-7.1.0"
-```
-
-You probably need to force it to use `gcc` explicitly, rather than `stdenv.cc`.
-
-**EDIT:** Actually I think I misunderstood the error... it's complaining about `libgccjit` failing, not the C compiler failing to work with it.
+I see two solutions:
+1) we drop the https://code.videolan.org/videolan/libplacebo/-/commit/82e3be1839379791b58e98eb049415b42888d5b0.patch from libplacebo
+2) we update shaderc or glslang to newer versions: the header which is causing us trouble is in glslang, not shaderc. But for some reason #93604 broke on shaderc, maybe because libplacebo got the header from shaderc's glslang dependency?
