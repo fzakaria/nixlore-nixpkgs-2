@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xpadneo: 0.8.1 -> 0.8.2
-Date: Mon, 03 Aug 2020 17:57:04 +0000
-Message-ID: <93847.r460230024@nixpkgs.nixlore.dev>
-In-Reply-To: <93847@nixpkgs.nixlore.dev>
-References: <93847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: init at 5.7.10
+Date: Mon, 03 Aug 2020 18:46:38 +0000
+Message-ID: <94027.c668182928@nixpkgs.nixlore.dev>
+In-Reply-To: <94027@nixpkgs.nixlore.dev>
+References: <94027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93847#pullrequestreview-460230024
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94027#issuecomment-668182928
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Change attribute in commit message to `linuxPackages.xpadneo`
+I'm testing 5.7.10-zen1 since yesterday. So far no problems.
