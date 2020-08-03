@@ -1,35 +1,66 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] licenses: add bsdProtection
-Date: Mon, 03 Aug 2020 20:33:36 +0000
-Message-ID: <94622.patch.115cce9be672@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.bsdiff4: init at 1.2.0
+Date: Mon, 03 Aug 2020 20:33:37 +0000
+Message-ID: <94622.patch.f408eda3d3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <94622@nixpkgs.nixlore.dev>
 References: <94622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94622/commits/115cce9be6728d498d8428f57e695ea4e4dae265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94622/commits/f408eda3d3b3844f314745f0c9e4faea93def920
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://spdx.org/licenses/BSD-Protection.html
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/bsdiff4/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bsdiff4/default.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 2c6da3a865f8..2f9fc04cb7cb 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -110,6 +110,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-     fullName = ''BSD 4-clause "Original" or "Old" License'';
-   };
- 
-+  bsdProtection = spdx {
-+    spdxId = "BSD-Protection";
-+    fullName = "BSD Protection License";
+diff --git a/pkgs/development/python-modules/bsdiff4/default.nix b/pkgs/development/python-modules/bsdiff4/default.nix
+new file mode 100644
+index 000000000000..aabcd4de9343
+--- /dev/null
++++ b/pkgs/development/python-modules/bsdiff4/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, aflplusplus
++}:
++
++buildPythonPackage rec {
++  pname = "bsdiff4";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "17fc0dd4204x5gqapvbrc4kv83jdajs00jxm739586pl0iapybrw";
 +  };
 +
-   bsl11 = {
-     fullName = "Business Source License 1.1";
-     url = "https://mariadb.com/bsl11";
++  checkPhase = ''
++    mv bsdiff4 _bsdiff4
++    python -c 'import bsdiff4; bsdiff4.test()'
++  '';
++
++  meta = with stdenv.lib; {
++    description = "binary diff and patch using the BSDIFF4-format";
++    homepage = "https://github.com/ilanschnell/bsdiff4";
++    license = licenses.bsdProtection;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61ee091dab0c..93d361ce6892 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2225,6 +2225,8 @@ in {
+ 
+   bsddb3 = callPackage ../development/python-modules/bsddb3 { };
+ 
++  bsdiff4 = callPackage ../development/python-modules/bsdiff4 { };
++
+   bkcharts = callPackage ../development/python-modules/bkcharts { };
+ 
+   bokeh = callPackage ../development/python-modules/bokeh { };
