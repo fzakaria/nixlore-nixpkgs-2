@@ -1,18 +1,16 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] MIDIVisualizer: init at 5.1
-Date: Mon, 03 Aug 2020 23:11:10 +0000
-Message-ID: <93944.c668284325@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2020 23:12:17 +0000
+Message-ID: <93944.c668284650@nixpkgs.nixlore.dev>
 In-Reply-To: <93944@nixpkgs.nixlore.dev>
 References: <93944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93944#issuecomment-668284325
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93944#issuecomment-668284650
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You pinged the wrong person. ;)
-
-Just change ``pkgconfig`` to ``pkg-config``.
-That's all.
+Ops haha 
+thank you, I'll change that!
