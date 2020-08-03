@@ -1,25 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zigbee2mqtt: 1.14.1 -> 1.14.2
-Date: Mon, 03 Aug 2020 01:58:04 +0000
-Message-ID: <94583.patch.98c2bd1b13cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zigbee2mqtt: add passthru test
+Date: Mon, 03 Aug 2020 01:58:05 +0000
+Message-ID: <94583.patch.87b83648519b@nixpkgs.nixlore.dev>
 In-Reply-To: <94583@nixpkgs.nixlore.dev>
 References: <94583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583/commits/98c2bd1b13cb70c8929ec7cdc3773672f0c97910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583/commits/87b83648519ba11d5aa4a375756ec56996440820
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/zigbee2mqtt/default.nix       |    4 +-
- pkgs/servers/zigbee2mqtt/node-packages.nix | 4064 ++++++++------------
- 2 files changed, 1604 insertions(+), 2464 deletions(-)
-
-[nixlore: this patch is 304304 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/servers/zigbee2mqtt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-diff --git a/pkgs/servers/zigbee2mqtt/node-packages.nix b/pkgs/servers/zigbee2mqtt/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/98c2bd1b13cb70c8929ec7cdc3773672f0c97910.patch
+index ceb069f1785d..ad351c89a668 100644
+--- a/pkgs/servers/zigbee2mqtt/default.nix
++++ b/pkgs/servers/zigbee2mqtt/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, stdenv, system, dataDir ? "/opt/zigbee2mqtt/data" }:
++{ pkgs, stdenv, system, dataDir ? "/opt/zigbee2mqtt/data", nixosTests }:
+ let
+   package = (import ./node.nix { inherit pkgs system; }).package;
+ in
+@@ -23,6 +23,8 @@ package.override rec {
+     sha256 = "0yv51rds28az5pqzgkprhrzwmky29l1mvqb73l7dbs8qlx8x1x52";
+   };
+ 
++  passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
++
+   meta = with pkgs.stdenv.lib; {
+     description = "Zigbee to MQTT bridge using zigbee-shepherd";
+     license = licenses.gpl3;
