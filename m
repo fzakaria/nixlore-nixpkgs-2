@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_meson:_0.54.2_=E2=86=92_0.55.0?=
-Date: Mon, 03 Aug 2020 21:49:17 +0000
-Message-ID: <93011.c668258715@nixpkgs.nixlore.dev>
-In-Reply-To: <93011@nixpkgs.nixlore.dev>
-References: <93011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 6.0 -> 6.2
+Date: Mon, 03 Aug 2020 21:50:43 +0000
+Message-ID: <93014.c668259266@nixpkgs.nixlore.dev>
+In-Reply-To: <93014@nixpkgs.nixlore.dev>
+References: <93014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011#issuecomment-668258715
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93014#issuecomment-668259266
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because config-tools are such a pain, I bet we're having trouble with many of them anyways, so I would deal with it on an as-needed basis.
+I forgot this PR existed, did one myself, and it got merged. https://github.com/NixOS/nixpkgs/pull/94440
+:shrug:
