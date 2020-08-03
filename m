@@ -1,17 +1,21 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
-Date: Mon, 03 Aug 2020 16:07:59 +0000
-Message-ID: <94610.c668107339@nixpkgs.nixlore.dev>
-In-Reply-To: <94610@nixpkgs.nixlore.dev>
-References: <94610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gammastep: init at 2.0.1
+Date: Mon, 03 Aug 2020 16:12:28 +0000
+Message-ID: <94565.c668109618@nixpkgs.nixlore.dev>
+In-Reply-To: <94565@nixpkgs.nixlore.dev>
+References: <94565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-668107339
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94565#issuecomment-668109618
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the static UIDs/GIDs as suggested in nixos/rfcs#52, I think this is backwards compatible.
+I did test this successfully on Sway now. Gammastep is now recommended in the Sway wiki as Redshift replacement (instead of the previous fork (`redshift-wlr`)):
+- https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives
+- https://github.com/swaywm/sway/wiki#redshift-equivalent
 
-`DynamicUser` should be possible with `ExecStart = !slapd ...` (we need root initially to open sockets) and continuing to rely on `slapd` to drop permissions. This would not be compatible with user-defined data directories, if people are OK with that I can work on implementing it.
+@globin @yegortimoshenko mind if I reuse the `mkRedshift` for this? It seemed to make sense for now as the expression is quite complex and `gammastep` is a fork of `redshift`.
+
+And we can probably replace `redshift-wlr` with `gammastep` in the future but I wouldn't do it right away.
