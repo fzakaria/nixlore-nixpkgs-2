@@ -1,33 +1,31 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dokuwiki: fix path to ACL
-Date: Mon, 03 Aug 2020 21:42:29 +0000
-Message-ID: <94624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dokuwiki: fix path to ACL
+Date: Mon, 03 Aug 2020 21:42:30 +0000
+Message-ID: <94624.patch.938bd67988a7@nixpkgs.nixlore.dev>
+In-Reply-To: <94624@nixpkgs.nixlore.dev>
+References: <94624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94624/commits/938bd67988a71ed73533325fb679065ac2fb6ed7
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/94623
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94624
-base-commit: 56f2d53f26215058e9ed3bba5cfa72cd36a430b3
+ nixos/modules/services/web-apps/dokuwiki.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index 76e18266a273..ef07373ffd38 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -95,7 +95,7 @@ let
+ 
+       aclFile = mkOption {
+         type = with types; nullOr str;
+-        default = if (config.aclUse && config.acl == null) then "/var/lib/dokuwiki/${name}/users.auth.php" else null;
++        default = if (config.aclUse && config.acl == null) then "/var/lib/dokuwiki/${name}/acl.auth.php" else null;
+         description = ''
+           Location of the dokuwiki acl rules. Mutually exclusive with services.dokuwiki.acl
+           Mutually exclusive with services.dokuwiki.acl which is preferred.
