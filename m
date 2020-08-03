@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.4.4 -> 1.4.5
-Date: Mon, 03 Aug 2020 17:34:55 +0000
-Message-ID: <94408.merged.1596476095@nixpkgs.nixlore.dev>
-In-Reply-To: <94408@nixpkgs.nixlore.dev>
-References: <94408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Mon, 03 Aug 2020 18:11:02 +0000
+Message-ID: <94291.rc464580279@nixpkgs.nixlore.dev>
+In-Reply-To: <94291.rc464395638@nixpkgs.nixlore.dev>
+References: <94291@nixpkgs.nixlore.dev> <94291.rc464395638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94408
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r464580279
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35735ac930c640121ff4f4d4d473e93e511fdc19.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -162,6 +162,44 @@ in
+> [...]
+> +        backupDir = mkOption {
+> +          type = types.str;
+> +          default = "${cfg.stateDir}/dump";
+> +          description = "Path to the dump files.";
+> +        };
+> +      };
+> +
+> +      ssh = {
+
+In my case, ssh didn't work for me right away, I had to look for the reason. The `clonePort` description provides a quick fix if NAT is in use.
