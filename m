@@ -1,19 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Add missing dependency on coreutils
-Date: Mon, 03 Aug 2020 10:34:33 +0000
-Message-ID: <94578.r459922684@nixpkgs.nixlore.dev>
-In-Reply-To: <94578@nixpkgs.nixlore.dev>
-References: <94578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zigbee2mqtt: 1.14.1 -> 1.14.2
+Date: Mon, 03 Aug 2020 10:34:40 +0000
+Message-ID: <94583.c667947741@nixpkgs.nixlore.dev>
+In-Reply-To: <94583@nixpkgs.nixlore.dev>
+References: <94583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94578#pullrequestreview-459922684
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583#issuecomment-667947741
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The tests seem to have been skipped
 
-Not having coreutils in `$PATH` seems a bit extreme (though I haven't checked the default for systemd units) but it seems like a good idea anyway (at least until we can drop that `$LD_PRELOAD` hack).
+- The following builds were skipped because they don't evaluate on x86_64-linux: zigbee2mqtt.passthru.tests
+- The following builds were skipped because they don't evaluate on aarch64-linux: zigbee2mqtt.passthru.tests
 
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Anyone has a clue why?
