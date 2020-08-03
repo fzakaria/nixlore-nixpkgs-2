@@ -1,17 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.15.1616 -> 3.16.224
-Date: Mon, 03 Aug 2020 20:24:17 +0000
-Message-ID: <94536.c668223934@nixpkgs.nixlore.dev>
-In-Reply-To: <94536@nixpkgs.nixlore.dev>
-References: <94536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyHS100: init at 0.3.5.1
+Date: Mon, 03 Aug 2020 20:52:38 +0000
+Message-ID: <94483.r460333034@nixpkgs.nixlore.dev>
+In-Reply-To: <94483@nixpkgs.nixlore.dev>
+References: <94483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94536#issuecomment-668223934
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94483#pullrequestreview-460333034
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build on my machine, basic functionality (viewing jpgs, some simple editing) seems to work. LGTM. Only tested on x86 NixOS, but I don't expect much regressions if the build succeeds.
+Approved.
 
-Looking through the diffs does not show any obvious compatibility issues.
+LGTM
+
+Result of nixpkgs-review pr 94483 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+- python27Packages.click-datetime  - python37Packages.click-datetime  - python37Packages.pyhs100  - python38Packages.click-datetime  - python38Packages.pyhs100
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
