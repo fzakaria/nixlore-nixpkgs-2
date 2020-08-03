@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build(deps): bump technote-space/get-diff-action from v2.0.2 to v2.0.3
-Date: Mon, 03 Aug 2020 09:30:47 +0000
-Message-ID: <94593.merged.1596447047@nixpkgs.nixlore.dev>
-In-Reply-To: <94593@nixpkgs.nixlore.dev>
-References: <94593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: add hyperv driver
+Date: Mon, 03 Aug 2020 09:34:18 +0000
+Message-ID: <94599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94593
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94599
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4ba980a27a23957b2905a5abcba55a44e1f2565.
+###### Motivation for this change
+To add Hyper-V support to libvirt
+
+###### Things done
+
+It builds, and `virsh --connect hyperv://host/` no longer complains, but I haven't tested connecting to an actual Hyper-V server yet.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - Increase in closure size: 1.7M
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94599
+base-commit: 1aa915c09dfe5d70570a59646df37ea718e93148
