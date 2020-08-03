@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wheel: 0.33.6 -> 0.34.2
-Date: Mon, 03 Aug 2020 20:24:36 +0000
-Message-ID: <92944.c668224078@nixpkgs.nixlore.dev>
-In-Reply-To: <92944@nixpkgs.nixlore.dev>
-References: <92944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_meson:_0.54.2_=E2=86=92_0.55.0?=
+Date: Mon, 03 Aug 2020 21:04:15 +0000
+Message-ID: <93011.c668241155@nixpkgs.nixlore.dev>
+In-Reply-To: <93011@nixpkgs.nixlore.dev>
+References: <93011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92944#issuecomment-668224078
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011#issuecomment-668241155
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went on vacation and this  fell off my plate.
+I would just merge and hope for the best. We can make the cross file unconditionally contain stuff like 
+```
+qmake = '${stdenv.cc.hostPrefix}qmake'
+```
+which I think will work.
