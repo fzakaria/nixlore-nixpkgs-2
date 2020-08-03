@@ -1,51 +1,32 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Zig fails to build
-Date: Mon, 03 Aug 2020 16:46:10 +0000
-Message-ID: <94613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linux_5_8: init at 5.8
+Date: Mon, 03 Aug 2020 17:23:59 +0000
+Message-ID: <94614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94613
-X-GitHub-Login: svmhdvn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94614
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`nixpkgs.zig` fails to build on nixpkgs master
+###### Motivation for this change
+https://lore.kernel.org/lkml/20200802220243.GA20003@Gentoo/T/
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build --no-out-link -A zig`
+###### Things done
 
-**Additional context**
-Terminal output
-```
-Scanning dependencies of target zig0
-[ 98%] Building CXX object CMakeFiles/zig0.dir/src/main.cpp.o
-[ 98%] Building CXX object CMakeFiles/zig0.dir/src/stage2.cpp.o
-[ 99%] Linking CXX executable zig0
-[ 99%] Built target zig0
-Scanning dependencies of target zig_build_libstage2
-: CommandLine Error: Option 'polly' registered more than once!
-LLVM ERROR: inconsistency in registered CommandLine options
-make[2]: *** [CMakeFiles/zig_build_libstage2.dir/build.make:77: CMakeFiles/zig_build_libstage2] Error 1
-make[1]: *** [CMakeFiles/Makefile2:252: CMakeFiles/zig_build_libstage2.dir/all] Error 2
-make: *** [Makefile:150: all] Error 2
-builder for '/nix/store/bix9iqj77x932pzvlwdn5f8zhrx7qifs-zig-0.6.0.drv' failed with exit code 2
-error: build of '/nix/store/bix9iqj77x932pzvlwdn5f8zhrx7qifs-zig-0.6.0.drv' failed
-```
-
-**Notify maintainers**
-@andrewrk 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.54, NixOS, 20.09pre236419.a45f68ccac4 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre236419.a45f68ccac4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94613
+GitHub: https://github.com/NixOS/nixpkgs/pull/94614
+base-commit: 6e4d33a0019282c1d3c1bcd5c2fb2a0dba43bb46
