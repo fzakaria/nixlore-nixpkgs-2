@@ -1,31 +1,22 @@
-From: "dadada" <dadada@dadada.li>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dokuwiki: fix path to ACL
-Date: Mon, 03 Aug 2020 21:42:30 +0000
-Message-ID: <94624.patch.938bd67988a7@nixpkgs.nixlore.dev>
-In-Reply-To: <94624@nixpkgs.nixlore.dev>
-References: <94624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zigbee2mqtt: 1.14.1 -> 1.14.2
+Date: Mon, 03 Aug 2020 21:46:33 +0000
+Message-ID: <94583.rc464679250@nixpkgs.nixlore.dev>
+In-Reply-To: <94583.rc464504464@nixpkgs.nixlore.dev>
+References: <94583@nixpkgs.nixlore.dev> <94583.rc464504464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94624/commits/938bd67988a71ed73533325fb679065ac2fb6ed7
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583#discussion_r464679250
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/dokuwiki.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+> @@ -1,9 +1,9 @@
+> -{ pkgs, stdenv, system, dataDir ? "/opt/zigbee2mqtt/data" }:
+> +{ pkgs, stdenv, system, dataDir ? "/opt/zigbee2mqtt/data", nixosTests }:
 
-diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-index 76e18266a273..ef07373ffd38 100644
---- a/nixos/modules/services/web-apps/dokuwiki.nix
-+++ b/nixos/modules/services/web-apps/dokuwiki.nix
-@@ -95,7 +95,7 @@ let
- 
-       aclFile = mkOption {
-         type = with types; nullOr str;
--        default = if (config.aclUse && config.acl == null) then "/var/lib/dokuwiki/${name}/users.auth.php" else null;
-+        default = if (config.aclUse && config.acl == null) then "/var/lib/dokuwiki/${name}/acl.auth.php" else null;
-         description = ''
-           Location of the dokuwiki acl rules. Mutually exclusive with services.dokuwiki.acl
-           Mutually exclusive with services.dokuwiki.acl which is preferred.
+The default dataDir of the package conforms with the documentation of zigbee2mqtt, for non-NixOS nix users.
+The NixOS module has its own default, which is `/var/lib/zigbee2mqtt`.
+We could change the package to also default to `/var/lib/zigbee2mqtt`, but I think it makes sense to use the upstream default for non-NixOS distros.
