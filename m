@@ -1,23 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build(deps): bump technote-space/get-diff-action from v2.0.2 to v2.0.3
-Date: Mon, 03 Aug 2020 09:14:17 +0000
-Message-ID: <94593.rc464291490@nixpkgs.nixlore.dev>
-In-Reply-To: <94593.rc464260849@nixpkgs.nixlore.dev>
-References: <94593@nixpkgs.nixlore.dev> <94593.rc464260849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/wait-ofborg.yml: double timeout if base branch is staging
+Date: Mon, 03 Aug 2020 09:27:34 +0000
+Message-ID: <94584.c667915202@nixpkgs.nixlore.dev>
+In-Reply-To: <94584@nixpkgs.nixlore.dev>
+References: <94584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94593#discussion_r464291490
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94584#issuecomment-667915202
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-> @@ -10,6 +10,8 @@ jobs:
->      runs-on: ubuntu-latest
->      steps:
->      - uses: actions/checkout@v2
-> +      with:
-> +        fetch-depth: 0
-
-Didn't get that in mine - https://github.com/eyJhb/nixpkgs/pull/1/files
+@grahamc There is currently a bug/feature? In the github api that does not show pending third-party checks. They are only shown once finished. One hack could be to just check shown as finished, than `Waiting for ofborg` would finish earlier.
