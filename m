@@ -1,22 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.bsdiff4: init at 1.2.0
-Date: Mon, 03 Aug 2020 21:39:36 +0000
-Message-ID: <94622.r460358856@nixpkgs.nixlore.dev>
-In-Reply-To: <94622@nixpkgs.nixlore.dev>
-References: <94622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dokuwiki: fix path to ACL
+Date: Mon, 03 Aug 2020 21:42:29 +0000
+Message-ID: <94624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94622#pullrequestreview-460358856
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94624
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes https://github.com/NixOS/nixpkgs/issues/94623
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 94622 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.bsdiff4  - python37Packages.bsdiff4  - python38Packages.bsdiff4
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94624
+base-commit: 56f2d53f26215058e9ed3bba5cfa72cd36a430b3
