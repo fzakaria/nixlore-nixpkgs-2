@@ -1,15 +1,34 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes/rl-2009: amend bitcoind incompatibility
-Date: Mon, 03 Aug 2020 13:56:56 +0000
-Message-ID: <94166.merged.1596463016@nixpkgs.nixlore.dev>
-In-Reply-To: <94166@nixpkgs.nixlore.dev>
-References: <94166@nixpkgs.nixlore.dev>
+Subject: Re: gnome builtin screenshot tries to write a file with null filename
+Date: Mon, 03 Aug 2020 14:05:20 +0000
+Message-ID: <94130.c668041686@nixpkgs.nixlore.dev>
+In-Reply-To: <94130@nixpkgs.nixlore.dev>
+References: <94130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94166
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94130#issuecomment-668041686
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4181ae25bffd50169b3c2ff951db3b7f84afa8c0.
+im not sure how xdg is supposed to work in that regard but running 
+```
+$  xdg-user-dir PICTURES
+/home/mog/Pictures
+```
+and the file
+
+```
+more ~/.config/user-dirs.dirs
+XDG_DESKTOP_DIR=$HOME
+XDG_DOCUMENTS_DIR=$HOME/sync/docs
+XDG_DOWNLOAD_DIR=$HOME/downloads
+XDG_MUSIC_DIR=$HOME/sync/global/music
+XDG_PICTURES_DIR=$HOME/Pictures
+XDG_PUBLICSHARE_DIR=$HOME/public
+XDG_TEMPLATES_DIR=$HOME/sync/global
+XDG_VIDEOS_DIR=$HOME/sync/towatch
+```
+
+seems to be populated correctly as well.
