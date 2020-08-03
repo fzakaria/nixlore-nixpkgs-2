@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_meson:_0.54.2_=E2=86=92_0.55.0?=
-Date: Mon, 03 Aug 2020 14:43:25 +0000
-Message-ID: <93011.c668061948@nixpkgs.nixlore.dev>
-In-Reply-To: <93011@nixpkgs.nixlore.dev>
-References: <93011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkcut: init at 2.1.1
+Date: Mon, 03 Aug 2020 17:10:30 +0000
+Message-ID: <92990.rc464546298@nixpkgs.nixlore.dev>
+In-Reply-To: <92990.patch.38b39526be5c@nixpkgs.nixlore.dev>
+References: <92990@nixpkgs.nixlore.dev> <92990.patch.38b39526be5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011#issuecomment-668061948
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92990#discussion_r464546298
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure about the extent of the breakage. Could we make a hydra jobset for this branch running `release-cross.nix`? Or do we just merge this to staging and hope for the best?
+> diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  # QtApplication.instance() does not work during tests?
+> +  doCheck = false;
+> +
+> +  postFixup = ''
+> +    wrapQtApp $out/bin/inkcut
+> +  '';
+
+avoid double wrapping
+```suggestion
+  dontWrapQtApps = true;
+  makeWrapperArgs = [ "''${qtWrapperArgs[@]}" ];
+```
