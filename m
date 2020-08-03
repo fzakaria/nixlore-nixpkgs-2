@@ -1,27 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: separate fetch and check steps
-Date: Mon, 03 Aug 2020 15:03:44 +0000
-Message-ID: <94575.rc464472594@nixpkgs.nixlore.dev>
-In-Reply-To: <94575.rc464469097@nixpkgs.nixlore.dev>
-References: <94575@nixpkgs.nixlore.dev> <94575.rc464469097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] katago: 1.4.4 -> 1.5.0
+Date: Mon, 03 Aug 2020 15:03:46 +0000
+Message-ID: <94612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94575#discussion_r464472594
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94612
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-> @@ -13,12 +13,17 @@ jobs:
-> [...]
-> -        curl -sSf -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker/releases/download/$VERSION/ec-$OS-$ARCH.tar.gz && \
-> +        curl -sSf -O -L -C - $ECC_URL/$VERSION/ec-$OS-$ARCH.tar.gz && \
->          tar xzf ec-$OS-$ARCH.tar.gz && \
-> -        ./bin/ec-$OS-$ARCH -disable-indentation ${{ env.GIT_DIFF }}
-> +        mv ./bin/ec-$OS-$ARCH ./bin/editorconfig-checker
-> +    - name: Checking EditorConfig
-> +      run: |
-> +        ./bin/editorconfig-checker -disable-indentation \
+###### Motivation for this change
 
-Okay, works for me.
+Updating to version 1.5.0 of KataGo.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94612
+base-commit: f2848673ceee9785adf329eb0132ce2e34291d52
