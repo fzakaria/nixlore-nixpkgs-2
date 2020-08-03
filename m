@@ -1,23 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/wait-ofborg.yml: double timeout if base branch is staging
-Date: Mon, 03 Aug 2020 09:28:04 +0000
-Message-ID: <94584.rc464298898@nixpkgs.nixlore.dev>
-In-Reply-To: <94584.patch.30f806a87bc1@nixpkgs.nixlore.dev>
-References: <94584@nixpkgs.nixlore.dev> <94584.patch.30f806a87bc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build(deps): bump technote-space/get-diff-action from v2.0.2 to v2.0.3
+Date: Mon, 03 Aug 2020 09:29:39 +0000
+Message-ID: <94593.rc464299820@nixpkgs.nixlore.dev>
+In-Reply-To: <94593.rc464260849@nixpkgs.nixlore.dev>
+References: <94593@nixpkgs.nixlore.dev> <94593.rc464260849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94584#discussion_r464298898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94593#discussion_r464299820
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/wait-ofborg.yml b/.github/workflows/wait-ofborg.yml
-> @@ -7,9 +7,11 @@ jobs:
+> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+> @@ -10,6 +10,8 @@ jobs:
+>      runs-on: ubuntu-latest
 >      steps:
->      - name: Wait for ofborg CI
->        run: |
-> -        # wait for ~30min...
-> +        if [[ "$BASE_BRANCH" == "refs/heads/staging" ]]; then
+>      - uses: actions/checkout@v2
+> +      with:
+> +        fetch-depth: 0
 
-Please add a comment why this is necessary.
+It was added by @zowoq. Explanation above.
