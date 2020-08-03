@@ -1,24 +1,17 @@
-From: "vctibor" <vctibor@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kotlin native
-Date: Mon, 03 Aug 2020 22:07:18 +0000
-Message-ID: <94627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix path to ACL
+Date: Mon, 03 Aug 2020 22:18:35 +0000
+Message-ID: <94624.r460376412@nixpkgs.nixlore.dev>
+In-Reply-To: <94624@nixpkgs.nixlore.dev>
+References: <94624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94627
-X-GitHub-Login: vctibor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94624#pullrequestreview-460376412
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Kotlin can compile to native targets but this version of compiler is distributed separately from main kotlin compiler distribution. Please add kotlin native to either kotlin ackage or its own package.
+Approved.
 
-**Metadata**
-
-* homepage URL: https://kotlinlang.org/
-* source URL: https://github.com/JetBrains/kotlin/releases/tag/v1.3.72
-* license: apache
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94627
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
