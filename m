@@ -1,23 +1,33 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: add test for login
-Date: Mon, 03 Aug 2020 19:46:10 +0000
-Message-ID: <94617.rc464625435@nixpkgs.nixlore.dev>
-In-Reply-To: <94617.patch.20f052b6f698@nixpkgs.nixlore.dev>
-References: <94617@nixpkgs.nixlore.dev> <94617.patch.20f052b6f698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] real_time_config_quick_scan:unstable-2020-08-03 -> unstable-2020-07-23
+Date: Mon, 03 Aug 2020 19:47:19 +0000
+Message-ID: <94621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94617#discussion_r464625435
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94621
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
-> @@ -46,6 +46,7 @@ in {
->      };
->      services.dokuwiki."site2.local" = {
->        aclUse = true;
+also resolve suggestions from https://github.com/NixOS/nixpkgs/pull/78998
 
-```suggestion
-```
-This is true by default.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94621
+base-commit: 64a8d0115bbf43b5fd618d366040bafb83504cbd
