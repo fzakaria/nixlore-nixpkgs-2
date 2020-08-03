@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: separate fetch and check steps
-Date: Mon, 03 Aug 2020 15:00:48 +0000
-Message-ID: <94575.rc464470572@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2020 15:03:44 +0000
+Message-ID: <94575.rc464472594@nixpkgs.nixlore.dev>
 In-Reply-To: <94575.rc464469097@nixpkgs.nixlore.dev>
 References: <94575@nixpkgs.nixlore.dev> <94575.rc464469097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94575#discussion_r464470572
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94575#discussion_r464472594
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      run: |
 > +        ./bin/editorconfig-checker -disable-indentation \
 
-It's for when multiple files are edited so that they are all after the break rather than being cut off.
+Okay, works for me.
