@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.21 -> 2.0.23
-Date: Mon, 03 Aug 2020 11:16:35 +0000
-Message-ID: <93670.c667965173@nixpkgs.nixlore.dev>
-In-Reply-To: <93670@nixpkgs.nixlore.dev>
-References: <93670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mysql: add statements option to replace initialDatabases, ensureDatabases, and ensureUsers options
+Date: Mon, 03 Aug 2020 12:14:06 +0000
+Message-ID: <94048.c667989419@nixpkgs.nixlore.dev>
+In-Reply-To: <94048@nixpkgs.nixlore.dev>
+References: <94048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93670#issuecomment-667965173
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94048#issuecomment-667989419
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build miniflux miniflux.tests
+@Izorkin you can't scope a `let` across modules like that or provide a variable to `mysql/mariadb` for authentication plugin types so I don't see a great way to achieve this... only several less than ideal ways.
