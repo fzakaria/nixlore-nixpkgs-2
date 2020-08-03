@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dune-release:_1.3.3_=E2=86=92_1.4.0?=
-Date: Sun, 02 Aug 2020 13:01:03 +0000
-Message-ID: <93168.merged.1596373263@nixpkgs.nixlore.dev>
-In-Reply-To: <93168@nixpkgs.nixlore.dev>
-References: <93168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.get-graphql-schema: init at 2.1.2
+Date: Mon, 03 Aug 2020 10:52:18 +0000
+Message-ID: <93179.c667954989@nixpkgs.nixlore.dev>
+In-Reply-To: <93179@nixpkgs.nixlore.dev>
+References: <93179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93168
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93179#issuecomment-667954989
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b37f77420e11d2d2ec060cf8d352550fffe0960c.
+This PR got stale again for lack of someone available to merge it. I'll rebase again only once someone tells me they will merge it afterwards.
