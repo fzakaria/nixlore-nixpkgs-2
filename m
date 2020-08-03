@@ -1,15 +1,19 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliza: 1.48.10 -> 1.98.31
-Date: Mon, 03 Aug 2020 15:40:08 +0000
-Message-ID: <94084.c668092954@nixpkgs.nixlore.dev>
-In-Reply-To: <94084@nixpkgs.nixlore.dev>
-References: <94084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.4.4 -> 1.4.5
+Date: Mon, 03 Aug 2020 17:34:02 +0000
+Message-ID: <94408.r460213671@nixpkgs.nixlore.dev>
+In-Reply-To: <94408@nixpkgs.nixlore.dev>
+References: <94408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94084#issuecomment-668092954
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94408#pullrequestreview-460213671
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else required to get this merged?
+Approved.
+
+Changes look okay: https://github.com/fwupd/fwupd/releases/tag/1.4.5
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
