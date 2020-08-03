@@ -1,33 +1,78 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zigbee2mqtt: 1.14.1 -> 1.14.2
-Date: Mon, 03 Aug 2020 01:58:02 +0000
-Message-ID: <94583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zigbee2mqtt: upgrade deps.sh to update.sh
+Date: Mon, 03 Aug 2020 01:58:03 +0000
+Message-ID: <94583.patch.9d284f35488c@nixpkgs.nixlore.dev>
+In-Reply-To: <94583@nixpkgs.nixlore.dev>
+References: <94583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94583/commits/9d284f35488c5744e2c7f2ccb1fefd12eecfd7ed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1.14.2 adds support for https://www.tindie.com/products/slaesh/cc2652-zigbee-coordinator-or-openthread-router/.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94583
-base-commit: 4181ae25bffd50169b3c2ff951db3b7f84afa8c0
+ pkgs/servers/zigbee2mqtt/deps.sh   | 15 ---------------
+ pkgs/servers/zigbee2mqtt/update.sh | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+), 15 deletions(-)
+ delete mode 100755 pkgs/servers/zigbee2mqtt/deps.sh
+ create mode 100755 pkgs/servers/zigbee2mqtt/update.sh
+
+diff --git a/pkgs/servers/zigbee2mqtt/deps.sh b/pkgs/servers/zigbee2mqtt/deps.sh
+deleted file mode 100755
+index c5c66a6a7a83..000000000000
+--- a/pkgs/servers/zigbee2mqtt/deps.sh
++++ /dev/null
+@@ -1,15 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p nodePackages.node2nix nodejs-12_x
+-VERSION=1.14.1
+-ZIGBEE2MQTT=https://raw.githubusercontent.com/Koenkk/zigbee2mqtt/$VERSION
+-
+-wget $ZIGBEE2MQTT/package.json
+-wget $ZIGBEE2MQTT/npm-shrinkwrap.json
+-
+-node2nix --nodejs-12 \
+-  -l npm-shrinkwrap.json \
+-  -c node.nix \
+-  --bypass-cache \
+-  --no-copy-node-env \
+-  --node-env ../../development/node-packages/node-env.nix
+-rm package.json npm-shrinkwrap.json
+diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
+new file mode 100755
+index 000000000000..7fd32dff4634
+--- /dev/null
++++ b/pkgs/servers/zigbee2mqtt/update.sh
+@@ -0,0 +1,30 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p nodePackages.node2nix nodejs-12_x curl jq nix-update
++
++CURRENT_VERSION=$(nix eval --raw '(with import ../../.. {}; zigbee2mqtt.version)')
++TARGET_VERSION=$(curl https://api.github.com/repos/Koenkk/zigbee2mqtt/releases/latest | jq -r ".tag_name")
++ZIGBEE2MQTT=https://github.com/Koenkk/zigbee2mqtt/raw/$TARGET_VERSION
++
++if [[ "$CURRENT_VERSION" == "$TARGET_VERSION" ]]; then
++    echo "zigbee2mqtt is up-to-date: ${CURRENT_VERSION}"
++    exit 0
++fi
++
++wget $ZIGBEE2MQTT/package.json
++wget $ZIGBEE2MQTT/npm-shrinkwrap.json
++
++node2nix --nodejs-12 \
++  -l npm-shrinkwrap.json \
++  -c node.nix \
++  --bypass-cache \
++  --no-copy-node-env \
++  --node-env ../../development/node-packages/node-env.nix
++rm package.json npm-shrinkwrap.json
++
++{
++    cd ../../..
++    nix-update --version "$TARGET_VERSION" --build zigbee2mqtt
++}
++
++git add ./default.nix ./node-packages.nix ./node.nix
++git commit -m "zigbee2mqtt: ${CURRENT_VERSION} -> ${TARGET_VERSION}"
