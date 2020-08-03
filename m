@@ -1,27 +1,34 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
-Date: Mon, 03 Aug 2020 12:34:30 +0000
-Message-ID: <93654.c667997915@nixpkgs.nixlore.dev>
-In-Reply-To: <93654@nixpkgs.nixlore.dev>
-References: <93654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add matrix corporal
+Date: Mon, 03 Aug 2020 12:36:28 +0000
+Message-ID: <93777.c667998771@nixpkgs.nixlore.dev>
+In-Reply-To: <93777@nixpkgs.nixlore.dev>
+References: <93777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-667997915
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#issuecomment-667998771
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ultimately, I think it should be up for the user / sysadmin to decide how and if they want to backup the jellyfin state directory. One solution that could be nice is to do it the PostgreSQL way, and use the `system.stateVersion` option to check if we want to upgrade to 10.6+, by adding the `package` option, and doing something like this:
-
+https://github.com/NixOS/nixpkgs/pull/75584 has been merged and makes creating `settings` options easier. Right from the PR description you can see how adding a generic `settings` option becomes pretty straightforward:
 ```nix
-{
-  services.jellyfin.package = mkDefault (
-    if versionAtLeast config.system.stateVersion "20.09" then pkgs.jellyfin
-    else pkgs.jellyfin_10_5);
+{ lib, config, pkgs, ... }:
+let
+  format = pkgs.formats.json {};
+in {
+  options.settings = lib.mkOption {
+    type = format.type;
+    default = {};
+  };
+
+  config = {
+    settings.foo = 10;
+    settings.bar.baz = "Hello";
+    environment.etc.test.source = format.generate "config.json" config.settings;
+  };
 }
 ```
 
-That would mean we would also have to add the `jellyfin_10_5` pkg, and print a friendly warning to the user if the `stateVersion` is less than `20.09`.
-
-Sorry to ask you that again, but could you also update the version to the recently released 10.6.2?
+I would recommend using this approach here. If interested and you have any questions, please let me know.
