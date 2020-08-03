@@ -1,17 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: 2020-06-23 -> 2020-07-28
-Date: Mon, 03 Aug 2020 17:14:20 +0000
-Message-ID: <93945.c668139247@nixpkgs.nixlore.dev>
-In-Reply-To: <93945@nixpkgs.nixlore.dev>
-References: <93945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
+Date: Mon, 03 Aug 2020 17:22:16 +0000
+Message-ID: <93654.c668142950@nixpkgs.nixlore.dev>
+In-Reply-To: <93654@nixpkgs.nixlore.dev>
+References: <93654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93945#issuecomment-668139247
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-668142950
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did this change the setup requirements for signing? I have a hydra running on 20.03 and I’m seeing failures when building on remote builders due to paths lacking signatures. See [example build](https://hydra.cons.org.nz/build/9182) and [hydra-queue-runner log](https://gist.github.com/thefloweringash/8aba7a69224c5f4ff7fc954425090941).
+Hmm, okay. No I think you do have the right of it ya.
 
-The bump includes a [change to how paths are copied](https://github.com/NixOS/hydra/commit/7622cbfe3706767a9e7635c1bd23c7f2a9eea4bf#diff-09d35108797d5e4cc3e05fb040546314L432-R478), which looks related.
+I'll go with that implementation idea.
