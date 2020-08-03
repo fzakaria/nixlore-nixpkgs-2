@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbguard: rework
-Date: Mon, 03 Aug 2020 12:20:52 +0000
-Message-ID: <93702.c667992222@nixpkgs.nixlore.dev>
-In-Reply-To: <93702@nixpkgs.nixlore.dev>
-References: <93702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
+Date: Mon, 03 Aug 2020 12:34:30 +0000
+Message-ID: <93654.c667997915@nixpkgs.nixlore.dev>
+In-Reply-To: <93654@nixpkgs.nixlore.dev>
+References: <93654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93702#issuecomment-667992222
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-667997915
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @tnias
+Ultimately, I think it should be up for the user / sysadmin to decide how and if they want to backup the jellyfin state directory. One solution that could be nice is to do it the PostgreSQL way, and use the `system.stateVersion` option to check if we want to upgrade to 10.6+, by adding the `package` option, and doing something like this:
+
+```nix
+{
+  services.jellyfin.package = mkDefault (
+    if versionAtLeast config.system.stateVersion "20.09" then pkgs.jellyfin
+    else pkgs.jellyfin_10_5);
+}
+```
+
+That would mean we would also have to add the `jellyfin_10_5` pkg, and print a friendly warning to the user if the `stateVersion` is less than `20.09`.
+
+Sorry to ask you that again, but could you also update the version to the recently released 10.6.2?
