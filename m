@@ -1,27 +1,24 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] llvmPackages_11: start with 11.0.0rc2
-Date: Mon, 03 Aug 2020 10:48:10 +0000
-Message-ID: <94204.rc464337382@nixpkgs.nixlore.dev>
-In-Reply-To: <94204.patch.5941dbb5a035@nixpkgs.nixlore.dev>
-References: <94204@nixpkgs.nixlore.dev> <94204.patch.5941dbb5a035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F12:_8.12+=CE=B21_=E2=86=92_8.12.0;_co?= =?utf-8?q?qPackages.equations:_1.2.2_=E2=86=92_1.2.3?=
+Date: Mon, 03 Aug 2020 10:49:47 +0000
+Message-ID: <94230.rc464338105@nixpkgs.nixlore.dev>
+In-Reply-To: <94230.patch.2f74a4cabe86@nixpkgs.nixlore.dev>
+References: <94230@nixpkgs.nixlore.dev> <94230.patch.2f74a4cabe86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94204#discussion_r464337382
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94230#discussion_r464338105
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/clang/purity.patch b/pkgs/development/compilers/llvm/11/clang/purity.patch
-> @@ -0,0 +1,30 @@
-> [...]
-> +-    if (!Args.hasArg(options::OPT_shared) && !IsStaticPIE) {
-> +-      const std::string Loader =
-> +-          D.DyldPrefix + ToolChain.getDynamicLinker(Args);
-> +-      CmdArgs.push_back("-dynamic-linker");
-> +-      CmdArgs.push_back(Args.MakeArgString(Loader));
-> +-    }
-> +   }
-> +
+> diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
+> @@ -59,7 +59,9 @@ stdenv.mkDerivation rec {
+>      sha256 = param.sha256;
+>    };
+>  
+> -  buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ];
+> +  buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ]
+> +  ++ stdenv.lib.optional (stdenv.lib.versionAtLeast coq.coq-version "8.12") num
 
-Oops, I committed too soon. Should I touch it up?
+Can you explain what changed that necessitates this starting with 8.12? I've also observed this failure in aac-tactics (cf. coq-community/aac-tactics#61) but it left me puzzled regarding its origin. Note that this fix is not sufficient, you need the same for Bignums (cf. the failing checks).
