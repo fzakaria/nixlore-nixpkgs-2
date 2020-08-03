@@ -1,81 +1,57 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] nixos/openldap: Add support for base64 values
-Date: Mon, 03 Aug 2020 14:28:35 +0000
-Message-ID: <94610.patch.adda7e62d0c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] nixos/openldap: Add release-notes for OLC config
+Date: Mon, 03 Aug 2020 14:28:36 +0000
+Message-ID: <94610.patch.5fafbee87a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <94610@nixpkgs.nixlore.dev>
 References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610/commits/adda7e62d0c2a80aa85e0c22ad806874812f9f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610/commits/5fafbee87a3ecce798df55bbaaabcead43fc17b6
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/openldap.nix | 44 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 12 deletions(-)
+ nixos/doc/manual/release-notes/rl-2103.xml    | 8 ++++++++
+ nixos/modules/services/databases/openldap.nix | 8 +-------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index 10d5cda77464..845aa8415040 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -185,6 +185,14 @@
+      which is the new stable release.  OpenAFS 1.6 was removed.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The <literal>openldap</literal> module now has support for OLC-style
++      configuration, users of the <literal>configDir</literal> option may wish
++      to migrate. If you continue to use <literal>configDir</literal>, ensure that
++      <literal>olcPidFile</literal> is set to <literal>/run/slapd/slapd.pid</literal>.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
 diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 0def1e8c34de..cb51a3cc575c 100644
+index cb51a3cc575c..f9355201602c 100644
 --- a/nixos/modules/services/databases/openldap.nix
 +++ b/nixos/modules/services/databases/openldap.nix
-@@ -28,17 +28,31 @@ let
-   configDir = if cfg.configDir != null then cfg.configDir else "/etc/openldap/slapd.d";
+@@ -421,13 +421,7 @@ in {
+           let oldValue = (getAttr old cfg);
+           in if (isList oldValue) then "[ ${concatStringsSep " " oldValue} ]" else oldValue
+         )}
+-    '') deprecations)) ++ (optional (cfg.configDir != null && (versionOlder config.system.stateVersion "20.09")) ''
+-      The attribute `services.openldap.settings` now exists, and may be more
+-      useful than `services.openldap.configDir`. If you continue to use
+-      `configDir`, ensure that `olcPidFile` is set to "/run/slapd/slapd.pid".
+-
+-      Set `system.stateVersion` to "20.09" or greater to silence this message.
+-    '');
++    '') deprecations));
  
-   ldapValueType = let
--    singleLdapValueType = types.either types.str (types.submodule {
--      options = {
--        path = mkOption {
--          type = types.path;
--          description = ''
--            A path containing the LDAP attribute. This is included at run-time, so
--            is recommended for storing secrets.
--          '';
-+    singleLdapValueType = types.oneOf [
-+      types.str
-+      (types.submodule {
-+        options = {
-+          path = mkOption {
-+            type = types.path;
-+            description = ''
-+              A path containing the LDAP attribute. This is included at run-time, so
-+              is recommended for storing secrets.
-+            '';
-+          };
-         };
--      };
--    });
-+      })
-+      (types.submodule {
-+        options = {
-+          base64 = mkOption {
-+            type = types.str;
-+            description = ''
-+              A base64-encoded LDAP attribute. Useful for storing values which
-+              contain special characters (e.g. newlines) in LDIF files.
-+            '';
-+          };
-+        };
-+      })
-+    ];
-   in types.either singleLdapValueType (types.listOf singleLdapValueType);
- 
-   ldapAttrsType =
-@@ -83,8 +97,14 @@ let
-     in types.submodule { inherit options; };
- 
-   valueToLdif = attr: values: let
--    singleValueToLdif = value: if lib.isAttrs value then "${attr}:< file://${value.path}" else "${attr}: ${value}";
--  in if lib.isList values then map singleValueToLdif values else [ (singleValueToLdif values) ];
-+    listValues = if lib.isList values then values else lib.singleton values;
-+  in map (value:
-+    if lib.isAttrs value then
-+      if lib.hasAttr "path" value
-+      then "${attr}:< file://${value.path}"
-+      else "${attr}:: ${value.base64}"
-+    else "${attr}: ${lib.replaceStrings [ "\n" ] [ "\n " ] value}"
-+  ) listValues;
- 
-   attrsToLdif = dn: { attrs, children, includes, ... }: [''
-     dn: ${dn}
+     assertions = [{
+       assertion = !(cfg.rootpwFile != null && cfg.rootpw != null);
