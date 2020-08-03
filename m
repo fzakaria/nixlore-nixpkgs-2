@@ -1,34 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python package name normalization
-Date: Mon, 03 Aug 2020 22:48:46 +0000
-Message-ID: <94629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: add test for login
+Date: Mon, 03 Aug 2020 22:52:24 +0000
+Message-ID: <94617.rc464702770@nixpkgs.nixlore.dev>
+In-Reply-To: <94617.rc464638503@nixpkgs.nixlore.dev>
+References: <94617@nixpkgs.nixlore.dev> <94617.rc464638503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94629
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94617#discussion_r464702770
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There's still a few python packages which aren't normalized E.g. `Fabric, FormEncode`
+> diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
+> @@ -70,6 +71,18 @@ in {
+> [...]
+> +
+> +    users_file = open("/tmp/users.auth.php", "a")
+> +    users_file.write(
+> +        "admin:$2y$10$ijdBQMzSVV20SrKtCna8gue36vnsbVm2wItAXvdm876sshI4uwy6S:Admin:admin@example.test:user\n"
+> +    )
+> +    users_file.close()
+> +    machine.succeed(
+> +        "curl -sSfL --data 'u=admin' --data 'p=password' 'http://site2.local/doku.php?do=login' | grep 'Admin'"
 
-It would be nice if we did a normalization pass, and gave a warning to the user if they do use the non-normalized name.
+Using the cookie jar seems like the sensible option.
 
-Ideally this could be done before the 20.09 release
-
-cc @FRidh 
-
-when I have time, i could create an example PR, however, my current plan would be:
-
-```
-  Fabric = callPackage ../development/python-modules/Fabric { };
-```
-to
-```
-    fabric = callPackage ../development/python-modules/fabric { };
-    Fabric = lib.warn "Fabric has been deprecated, please use 'fabric' instead" self.fabric;
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94629
+`/tmp/users.auth.php` did not work because the file was lost somewhere between the `testScript` and `machine.succeed`. Using `machine.succeed` to write the file works. I would prefer this in favor of the approach involving `let usersFile`, since in that case the file would be write-only, which is different from production.
