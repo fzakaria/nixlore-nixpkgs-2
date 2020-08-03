@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homeassistant: 0.113.0 -> 0.113.3
-Date: Mon, 03 Aug 2020 14:59:53 +0000
-Message-ID: <94475.merged.1596466793@nixpkgs.nixlore.dev>
-In-Reply-To: <94475@nixpkgs.nixlore.dev>
-References: <94475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mgit: Init at 0.1.10
+Date: Mon, 03 Aug 2020 15:15:56 +0000
+Message-ID: <94173.rc464480289@nixpkgs.nixlore.dev>
+In-Reply-To: <94173.patch.67f1a39d5fb0@nixpkgs.nixlore.dev>
+References: <94173@nixpkgs.nixlore.dev> <94173.patch.67f1a39d5fb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94475
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94173#discussion_r464480289
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df5103333006b02a35caad8e6db898263e8bd72e.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9203,4 +9203,10 @@
+>      github = "deifactor";
+>      githubId = 30192992;
+>    };
+> +  koozz = {
+
+:abcd: Users are mostly inserted by alphabetical order. Could you find the next best spot for your username.
