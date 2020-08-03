@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix https redirect
-Date: Mon, 03 Aug 2020 14:22:02 +0000
-Message-ID: <94551.c668050738@nixpkgs.nixlore.dev>
-In-Reply-To: <94551@nixpkgs.nixlore.dev>
-References: <94551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homeassistant: 0.113.0 -> 0.113.3
+Date: Mon, 03 Aug 2020 14:59:53 +0000
+Message-ID: <94475.merged.1596466793@nixpkgs.nixlore.dev>
+In-Reply-To: <94475@nixpkgs.nixlore.dev>
+References: <94475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551#issuecomment-668050738
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Either or. I'm simply hoping that the action items will have someone to follow-up on them smile
-
-Ok, I did both :) https://github.com/NixOS/nixpkgs/pull/94609.
+Merged into master as df5103333006b02a35caad8e6db898263e8bd72e.
