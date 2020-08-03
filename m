@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restinio: init at 0.6.8.1
-Date: Mon, 03 Aug 2020 05:22:17 +0000
-Message-ID: <94460.c667809095@nixpkgs.nixlore.dev>
-In-Reply-To: <94460@nixpkgs.nixlore.dev>
-References: <94460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: fix cflags for finding C++ headers
+Date: Mon, 03 Aug 2020 06:59:41 +0000
+Message-ID: <94160.r459789200@nixpkgs.nixlore.dev>
+In-Reply-To: <94160@nixpkgs.nixlore.dev>
+References: <94160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94460#issuecomment-667809095
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94160#pullrequestreview-459789200
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last push is an attempt to make the build succeed on Darwin, not like the latest: https://github.com/NixOS/nixpkgs/pull/94460/checks?check_run_id=937777778
+Approved.
+
+Yes, why not.  Until someone finds a nicer way.  I confirm the build gets fixed by this.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
