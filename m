@@ -1,21 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: fix https redirect
-Date: Mon, 03 Aug 2020 09:33:02 +0000
-Message-ID: <94551.r459884496@nixpkgs.nixlore.dev>
-In-Reply-To: <94551@nixpkgs.nixlore.dev>
-References: <94551@nixpkgs.nixlore.dev>
+Subject: Re: MESA-LOADER: failed to open $driver
+Date: Mon, 03 Aug 2020 10:02:22 +0000
+Message-ID: <94315.c667933494@nixpkgs.nixlore.dev>
+In-Reply-To: <94315@nixpkgs.nixlore.dev>
+References: <94315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94551#pullrequestreview-459884496
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94315#issuecomment-667933494
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am seeing the same issue with qemu when trying to start Redox OS:
 
-I basically agree with what @aanderse said. Just for the record, I was thinking about dropping the current SSL configuration altogether as it's imposing a given configuration on the user rather than leaving it up to him/her: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410188690
+```
+SDL_VIDEO_X11_DGAMOUSE=0 qemu-system-x86_64 -display sdl -d cpu_reset -d guest_errors -smp 4 -m 2048 -chardev stdio,id=debug,signal=off,mux=on,"" -serial chardev:debug -mon chardev=debug -machine q35 -device ich9-intel-hda -device hda-d\
+        -drive file=build/harddrive.bin,format=raw \
+        -drive file=build/extra.bin,format=raw
+libGL error: MESA-LOADER: failed to open radeonsi (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: radeonsi
+libGL error: MESA-LOADER: failed to open radeonsi (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: radeonsi
+libGL error: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: swrast
+X Error of failed request:  GLXBadContext
+  Major opcode of failed request:  152 (GLX)
+  Minor opcode of failed request:  6 (X_GLXIsDirect)
+  Serial number of failed request:  111
+  Current serial number in output stream:  110
+make: *** [mk/qemu.mk:61: qemu] Error 1
+```
 
-@dadada I think we should also document this service in the 20.09 release notes as the service changed from single-site to multi-site and this may break existing configuration.
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+(Obviously qemu without graphics still works)
