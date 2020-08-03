@@ -1,36 +1,84 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dokuwiki: drop SSL forcing and document incompatibility
-Date: Mon, 03 Aug 2020 14:20:30 +0000
-Message-ID: <94609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/dokuwiki: drop SSL forcing
+Date: Mon, 03 Aug 2020 14:20:31 +0000
+Message-ID: <94609.patch.850b3ea028c3@nixpkgs.nixlore.dev>
+In-Reply-To: <94609@nixpkgs.nixlore.dev>
+References: <94609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94609/commits/850b3ea028c312ae7e59584e83f0ec694d052b19
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Dropping configuration which was forcing user to use Let's encrypt and SSL as default. It was non-intuitive and causing problems in some configurations.
-
-Moreover, I've documented breaking changes introduced in https://github.com/NixOS/nixpkgs/pull/83769.
-
-Following up on https://github.com/NixOS/nixpkgs/pull/94551.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94609
-base-commit: 8ae7f8c35998a857f57512ecb7f0fa318ca88463
+ nixos/modules/services/web-apps/dokuwiki.nix | 17 +++++++----------
+ nixos/tests/dokuwiki.nix                     |  8 --------
+ 2 files changed, 7 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index fe6b9210d246..ab6ce749ad51 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -249,22 +249,19 @@ let
+       nginx = mkOption {
+         type = types.submodule (
+           recursiveUpdate
+-            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
+-            {
+-              # Enable encryption by default,
+-              options.forceSSL.default = true;
+-              options.enableACME.default = true;
+-            }
++            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; }) {}
+         );
+-        default = {forceSSL = true; enableACME = true;};
++        default = {};
+         example = {
+           serverAliases = [
+             "wiki.\${config.networking.domain}"
+           ];
+-          enableACME = false;
++          # To enable encryption and let let's encrypt take care of certificate
++          forceSSL = true;
++          enableACME = true;
+         };
+         description = ''
+-          With this option, you can customize the nginx virtualHost which already has sensible defaults for DokuWiki.
++          With this option, you can customize the nginx virtualHost settings.
+         '';
+       };
+     };
+@@ -276,7 +273,7 @@ in
+     services.dokuwiki = mkOption {
+       type = types.attrsOf (types.submodule siteOpts);
+       default = {};
+-      description = "Sepcification of one or more dokuwiki sites to service.";
++      description = "Sepcification of one or more dokuwiki sites to serve.";
+     };
+   };
+ 
+diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
+index 4f00521c2021..260316a3833b 100644
+--- a/nixos/tests/dokuwiki.nix
++++ b/nixos/tests/dokuwiki.nix
+@@ -39,18 +39,10 @@ in {
+     services.dokuwiki."site1.local" = {
+       aclUse = false;
+       superUser = "admin";
+-      nginx = {
+-        forceSSL = false;
+-        enableACME = false;
+-      };
+     };
+     services.dokuwiki."site2.local" = {
+       aclUse = true;
+       superUser = "admin";
+-      nginx = {
+-        forceSSL = false;
+-        enableACME = false;
+-      };
+       templates = [ template-bootstrap3 ];
+       plugins = [ plugin-icalevents ];
+     };
