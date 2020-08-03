@@ -1,13 +1,13 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dokuwiki: add test for login
-Date: Mon, 03 Aug 2020 22:52:24 +0000
-Message-ID: <94617.rc464702770@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2020 22:56:01 +0000
+Message-ID: <94617.rc464703954@nixpkgs.nixlore.dev>
 In-Reply-To: <94617.rc464638503@nixpkgs.nixlore.dev>
 References: <94617@nixpkgs.nixlore.dev> <94617.rc464638503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94617#discussion_r464702770
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94617#discussion_r464703954
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    machine.succeed(
 > +        "curl -sSfL --data 'u=admin' --data 'p=password' 'http://site2.local/doku.php?do=login' | grep 'Admin'"
 
-Using the cookie jar seems like the sensible option.
-
-`/tmp/users.auth.php` did not work because the file was lost somewhere between the `testScript` and `machine.succeed`. Using `machine.succeed` to write the file works. I would prefer this in favor of the approach involving `let usersFile`, since in that case the file would be write-only, which is different from production.
+Great job!
