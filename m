@@ -1,32 +1,59 @@
 From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] borgbackup: Clarify type of backupCommand and set a default
-Date: Tue, 04 Aug 2020 22:15:35 +0000
-Message-ID: <94685.patch.ac7c2e8bb4b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] borgbackup: Remove some duplicate code
+Date: Tue, 04 Aug 2020 22:15:36 +0000
+Message-ID: <94685.patch.7fed1a9b7d21@nixpkgs.nixlore.dev>
 In-Reply-To: <94685@nixpkgs.nixlore.dev>
 References: <94685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685/commits/ac7c2e8bb4b709c19b69d09f1f6a9ebba121c9f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685/commits/7fed1a9b7d215a43e3a5cc2b3afb33e9af2a6218
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/borgbackup.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/backup/borgbackup.nix | 30 +++++++-------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
 diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index ad3a8b15fa33..79dff6400f59 100644
+index 79dff6400f59..ca1c920d6e0e 100644
 --- a/nixos/modules/services/backup/borgbackup.nix
 +++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -256,7 +256,8 @@ in {
-           };
- 
-           backupCommand = mkOption {
--            type = types.str;
-+            type = with types; nullOr str;
-+            default = null;
-             description = ''
-               Backup the stdout of this program instead of filesystem paths.
-               You must set <option>paths</option> to <literal>-</literal>
+@@ -41,26 +41,16 @@ let
+         $extraInitArgs
+       ${cfg.postInit}
+     fi
+-  '' + (
+-    if (cfg.paths == [ "-" ]) then
+-      ''
+-        ${cfg.backupCommand} | borg create $extraArgs \
+-          --compression ${cfg.compression} \
+-          --exclude-from ${mkExcludeFile cfg} \
+-          $extraCreateArgs \
+-          "::$archiveName$archiveSuffix" \
+-          -
+-      ''
+-    else
+-      ''
+-        borg create $extraArgs \
+-          --compression ${cfg.compression} \
+-          --exclude-from ${mkExcludeFile cfg} \
+-          $extraCreateArgs \
+-          "::$archiveName$archiveSuffix" \
+-          ${escapeShellArgs cfg.paths}
+-      ''
+-    ) + optionalString cfg.appendFailedSuffix ''
++  '' + optionalString (cfg.backupCommand != null) ''
++    ${cfg.backupCommand} | \
++  '' + ''
++    borg create $extraArgs \
++      --compression ${cfg.compression} \
++      --exclude-from ${mkExcludeFile cfg} \
++      $extraCreateArgs \
++      "::$archiveName$archiveSuffix" \
++      ${escapeShellArgs cfg.paths}
++  '' + optionalString cfg.appendFailedSuffix ''
+     borg rename $extraArgs \
+       "::$archiveName$archiveSuffix" "$archiveName"
+   '' + ''
