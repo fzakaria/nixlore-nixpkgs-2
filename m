@@ -1,22 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang, cc-wrapper: Move `--gcc-toolchain` logic into CC wrapper
-Date: Tue, 04 Aug 2020 19:21:27 +0000
-Message-ID: <94582.rc465274881@nixpkgs.nixlore.dev>
-In-Reply-To: <94582.rc464864500@nixpkgs.nixlore.dev>
-References: <94582@nixpkgs.nixlore.dev> <94582.rc464864500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add build action
+Date: Tue, 04 Aug 2020 19:21:39 +0000
+Message-ID: <94658.rc465274974@nixpkgs.nixlore.dev>
+In-Reply-To: <94658.rc465184311@nixpkgs.nixlore.dev>
+References: <94658@nixpkgs.nixlore.dev> <94658.rc465184311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94582#discussion_r465274881
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#discussion_r465274974
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -265,6 +265,7 @@ stdenv.mkDerivation {
->      ##
->      + optionalString (isClang && libcxx == null && !(stdenv.targetPlatform.useLLVM or false) && gccForLibs != null) ''
->  
-> +      echo "--gcc-toolchain=${gccForLibs}" >> $out/nix-support/cc-cflags
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -0,0 +1,28 @@
+> [...]
+> +    steps:
+> +    - uses: actions/checkout@v2
+> +      with:
+> +        fetch-depth: 0
+> +    - uses: cachix/install-nix-action@v10
+> +      with:
+> +        nix_path: nixpkgs=.
+> +    - uses: kloenk/ofbuild@0.0.2
 
-Ah. I don't think there is. If there was it probably *would* use `--gcc-toolchain`. (When build finally build all the GCC libraries in separate derivations, this will be much easier!)
+Makes sense the code itself just parses git commit messages so complexity will be kept low.
