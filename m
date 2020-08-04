@@ -1,33 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ppx=5Fderiving=5Fyojson:_3.5.2_?= =?utf-8?q?=E2=86=92_3.5.3?=
-Date: Tue, 04 Aug 2020 09:29:23 +0000
-Message-ID: <94647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppx=5Fderiving=5Fyojson:_3.5.2_?= =?utf-8?q?=E2=86=92_3.5.3?=
+Date: Tue, 04 Aug 2020 09:29:24 +0000
+Message-ID: <94647.patch.d347e9b6f56a@nixpkgs.nixlore.dev>
+In-Reply-To: <94647@nixpkgs.nixlore.dev>
+References: <94647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94647/commits/d347e9b6f56a92d77e78a1d5495db5a719f61198
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94647
-base-commit: 04f9cd0b0c118367a0c0ac54301402c7b9985732
+ .../development/ocaml-modules/ppx_deriving_yojson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+index 5faaca810394..9af2c6edb320 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+@@ -4,7 +4,7 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_deriving_yojson";
+-  version = "3.5.2";
++  version = "3.5.3";
+ 
+   minimumOCamlVersion = "4.04";
+ 
+@@ -12,7 +12,7 @@ buildDunePackage rec {
+     owner = "ocaml-ppx";
+     repo = "ppx_deriving_yojson";
+     rev = "v${version}";
+-    sha256 = "1vbhmnhnj1aa4jrp8xqi52nggwj7vrml83z2j0r0qzvl65v02mc0";
++    sha256 = "030638gp39mr4hkilrjhd98q4s8gjqxifm6fy6bwqrg74hmrl2y5";
+   };
+ 
+   buildInputs = [ ppxfind ounit ];
