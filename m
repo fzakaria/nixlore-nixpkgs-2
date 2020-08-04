@@ -1,19 +1,15 @@
-From: "Likivik" <Likivik@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
-Date: Tue, 04 Aug 2020 19:27:00 +0000
-Message-ID: <94073.c668781576@nixpkgs.nixlore.dev>
-In-Reply-To: <94073@nixpkgs.nixlore.dev>
-References: <94073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa.drivers: build with patchelf's master
+Date: Tue, 04 Aug 2020 19:37:27 +0000
+Message-ID: <94532.closed.1596569847@nixpkgs.nixlore.dev>
+In-Reply-To: <94532@nixpkgs.nixlore.dev>
+References: <94532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-668781576
-X-GitHub-Login: Likivik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94532
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can use fontconfig from older nixpkgs commit: `nix run -f https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz fontconfig -c fc-cache -f`.
-> 
-> But if Firefox still crashes, something else must be going on.
-
-Thank you very much! It worked indeed.
+Closed without merging.
