@@ -1,19 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Define a i686-genode system double
-Date: Tue, 04 Aug 2020 15:54:02 +0000
-Message-ID: <94668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Define a i686-genode system double
+Date: Tue, 04 Aug 2020 15:54:03 +0000
+Message-ID: <94668.patch.691822f08998@nixpkgs.nixlore.dev>
+In-Reply-To: <94668@nixpkgs.nixlore.dev>
+References: <94668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94668/commits/691822f08998b89f20e4375304f19f4ac1ce893f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Better to define this platform now rather than later.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94668
-base-commit: 5b543ef2148eb704beeb1db1d103add89eb29c90
+ lib/systems/doubles.nix | 2 +-
+ lib/tests/systems.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index c0e78595d85d..fb7d722e737e 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -38,7 +38,7 @@ let
+ 
+     "js-ghcjs"
+ 
+-    "aarch64-genode" "x86_64-genode"
++    "aarch64-genode" "i686-genode" "x86_64-genode"
+   ];
+ 
+   allParsed = map parse.mkSystemFromString all;
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index ea8ceedd43f7..f691b2da3165 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -15,14 +15,14 @@ in with lib.systems.doubles; lib.runTests {
+   testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ js ++ genode ++ redox);
+ 
+   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-none" "armv7a-linux" "armv7l-linux" "arm-none" "armv7a-darwin" ];
+-  testi686 = mseteq i686 [ "i686-linux" "i686-freebsd" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
++  testi686 = mseteq i686 [ "i686-linux" "i686-freebsd" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
+   testmips = mseteq mips [ "mipsel-linux" ];
+   testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-none" ];
+ 
+   testcygwin = mseteq cygwin [ "i686-cygwin" "x86_64-cygwin" ];
+   testdarwin = mseteq darwin [ "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ];
+   testfreebsd = mseteq freebsd [ "i686-freebsd" "x86_64-freebsd" ];
+-  testgenode = mseteq genode [ "aarch64-genode" "x86_64-genode" ];
++  testgenode = mseteq genode [ "aarch64-genode" "i686-genode" "x86_64-genode" ];
+   testredox = mseteq redox [ "x86_64-redox" ];
+   testgnu = mseteq gnu (linux /* ++ kfreebsd ++ ... */);
+   testillumos = mseteq illumos [ "x86_64-solaris" ];
