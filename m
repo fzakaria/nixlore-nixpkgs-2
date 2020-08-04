@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Customizing vim breaks remembering last file position
-Date: Tue, 04 Aug 2020 20:53:53 +0000
-Message-ID: <94350.c668819861@nixpkgs.nixlore.dev>
-In-Reply-To: <94350@nixpkgs.nixlore.dev>
-References: <94350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.14.2 -> 1.14.3
+Date: Tue, 04 Aug 2020 21:08:00 +0000
+Message-ID: <94410.merged.1596575280@nixpkgs.nixlore.dev>
+In-Reply-To: <94410@nixpkgs.nixlore.dev>
+References: <94410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94350#issuecomment-668819861
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94410
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why _should_ Vim remember the last file position? I use https://github.com/zhimsel/vim-stay .
+Merged into master as 6a71386895216184e8d298faeceb21081fa6398c.
