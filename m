@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] Staging next
-Date: Tue, 04 Aug 2020 09:25:40 +0000
-Message-ID: <94296.c668488368@nixpkgs.nixlore.dev>
-In-Reply-To: <94296@nixpkgs.nixlore.dev>
-References: <94296@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B22_=E2=86=92_4.11.0+=CE=B23?=
+Date: Tue, 04 Aug 2020 09:26:35 +0000
+Message-ID: <94056.merged.1596533195@nixpkgs.nixlore.dev>
+In-Reply-To: <94056@nixpkgs.nixlore.dev>
+References: <94056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296#issuecomment-668488368
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94056
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtwebkit fails https://hydra.nixos.org/build/124672735
-I thought that was deprecated and that applications such as kmail would not depend on it any longer. It seems it's used via messagelib, which I think not necessarily needs qtwebkit.
+Merged into master as 04f9cd0b0c118367a0c0ac54301402c7b9985732.
