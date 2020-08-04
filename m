@@ -1,44 +1,35 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] borgbackup: Add assertion for backupCommand
-Date: Tue, 04 Aug 2020 22:15:37 +0000
-Message-ID: <94685.patch.617717839282@nixpkgs.nixlore.dev>
-In-Reply-To: <94685@nixpkgs.nixlore.dev>
-References: <94685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patchShebangs: performance/readability optimization
+Date: Tue, 04 Aug 2020 22:16:00 +0000
+Message-ID: <94642.rc465360973@nixpkgs.nixlore.dev>
+In-Reply-To: <94642.patch.6e3f4c90790f@nixpkgs.nixlore.dev>
+References: <94642@nixpkgs.nixlore.dev> <94642.patch.6e3f4c90790f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685/commits/61771783928200b51feee42bb9c5796434fe1f96
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#discussion_r465360973
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgbackup.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -50,29 +50,29 @@ patchShebangs() {
+> [...]
+> 
+> -        if $(echo "$oldPath" | grep -q "/bin/env$"); then
+> +        if [[ "$oldPath" == *"/bin/env" ]]; then
+>              # Check for unsupported 'env' functionality:
+>              # - options: something starting with a '-'
+>              # - environment variables: foo=bar
+> -            if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
+> +            if [[ "$arg0" == "-"* ]] || [[ "$arg0" == *"="* ]]; then
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index ca1c920d6e0e..04c2d20754d5 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -182,6 +182,13 @@ let
-       + " without at least one public key";
-   };
- 
-+  mkCommandAssertions = name: cfg: {
-+    assertion = (cfg.backupCommand != null) -> (cfg.paths == [ "-" ]);
-+    message = ''
-+      borgbackup.jobs.${name}.paths must be set to [ "-" ] while specifying a backupCommand!
-+    '';
-+  };
-+
-   mkRemovableDeviceAssertions = name: cfg: {
-     assertion = !(isLocalPath cfg.repo) -> !cfg.removableDevice;
-     message = ''
-@@ -671,6 +678,7 @@ in {
-       assertions =
-         mapAttrsToList mkPassAssertion jobs
-         ++ mapAttrsToList mkKeysAssertion repos
-+        ++ mapAttrsToList mkCommandAssertions jobs
-         ++ mapAttrsToList mkRemovableDeviceAssertions jobs;
- 
-       system.activationScripts = mapAttrs' mkActivationScript jobs;
+Could simplify to
+```suggestion
+            if [[ $arg0 == "-"* || $arg0 == *"="* ]]; then
+```
+or even (I believe)
+```suggestion
+            if [[ $arg0 == -* || $arg0 == *=* ]]; then
+```
+but I think the first is a bit more clear.
