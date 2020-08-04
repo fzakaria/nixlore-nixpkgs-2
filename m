@@ -1,32 +1,18 @@
-From: "Moritz Schaefer" <mail@moritzs.de>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add imagemagick to exwm's emacs
-Date: Tue, 04 Aug 2020 09:51:19 +0000
-Message-ID: <94648.patch.65b65b3eafc5@nixpkgs.nixlore.dev>
-In-Reply-To: <94648@nixpkgs.nixlore.dev>
-References: <94648@nixpkgs.nixlore.dev>
+Subject: Re: emacs: doesn't display # or ' anymore
+Date: Tue, 04 Aug 2020 09:55:51 +0000
+Message-ID: <94628.c668502393@nixpkgs.nixlore.dev>
+In-Reply-To: <94628@nixpkgs.nixlore.dev>
+References: <94628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94648/commits/65b65b3eafc57bdeab77cd0ea26603bb2402184a
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94628#issuecomment-668502393
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/exwm.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Additional info:
 
-diff --git a/nixos/modules/services/x11/window-managers/exwm.nix b/nixos/modules/services/x11/window-managers/exwm.nix
-index dc1d957c1709..42c55e76e0c6 100644
---- a/nixos/modules/services/x11/window-managers/exwm.nix
-+++ b/nixos/modules/services/x11/window-managers/exwm.nix
-@@ -12,7 +12,8 @@ let
-     ''}
-   '';
-   packages = epkgs: cfg.extraPackages epkgs ++ [ epkgs.exwm ];
--  exwm-emacs = pkgs.emacsWithPackages packages;
-+  emacs = pkgs.emacs.override { imagemagick = pkgs.imagemagickBig; };
-+  exwm-emacs = (pkgs.emacsPackagesNgGen emacs).emacsWithPackages packages;
- in
- 
- {
+1. seems to also affect `+`
+2. doesn't affect session running in terminal with `emacs -nw`
