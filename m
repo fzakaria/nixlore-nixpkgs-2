@@ -1,24 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.brother: init at 0.1.14
-Date: Tue, 04 Aug 2020 19:52:21 +0000
-Message-ID: <94568.rc465292906@nixpkgs.nixlore.dev>
-In-Reply-To: <94568.rc465290462@nixpkgs.nixlore.dev>
-References: <94568@nixpkgs.nixlore.dev> <94568.rc465290462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.iterfzf: init at 0.5.0.20.0
+Date: Tue, 04 Aug 2020 19:54:06 +0000
+Message-ID: <94661.rc465293766@nixpkgs.nixlore.dev>
+In-Reply-To: <94661.patch.39fa7a0a75e0@nixpkgs.nixlore.dev>
+References: <94661@nixpkgs.nixlore.dev> <94661.patch.39fa7a0a75e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568#discussion_r465292906
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661#discussion_r465293766
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-tornasync/default.nix b/pkgs/development/python-modules/pytest-tornasync/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub
-> +, pytest, tornado }:
+> diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0nrfq1zj4pwlgyd8ra5wl7skdbzvnxdh7wwhyh83y7yax8sp1xvj";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  pname = "pytest-tornasync";
-> +  version = "0.6.0.post2";
+> +  propagatedBuildInputs = [
+> +    fzf
+> +  ];
 
-Hah, weird. I tought I already pushed that back when I remarked about it in https://github.com/NixOS/nixpkgs/pull/94568#issuecomment-668057659. :tired_face:
+this will propagate the fzf command to the environment which should be avoided. Patching should be used instead
+```suggestion
+  prePatch = ''
+    substituteInPlace iterfzf/__init__.py  \
+      --replace "EXECUTABLE_NAME = 'fzf.exe' if sys.platform == 'win32' else 'fzf'" \
+        "EXECUTABLE_NAME = 'fzf.exe' if sys.platform == 'win32' else '${fzf}/bin/fzf'
+  '';
+```
