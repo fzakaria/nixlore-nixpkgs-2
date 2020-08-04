@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_meson:_0.54.2_=E2=86=92_0.55.0?=
-Date: Tue, 04 Aug 2020 02:04:51 +0000
-Message-ID: <93011.merged.1596506691@nixpkgs.nixlore.dev>
-In-Reply-To: <93011@nixpkgs.nixlore.dev>
-References: <93011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wheel: 0.33.6 -> 0.34.2
+Date: Tue, 04 Aug 2020 03:02:28 +0000
+Message-ID: <92944.c668352717@nixpkgs.nixlore.dev>
+In-Reply-To: <92944@nixpkgs.nixlore.dev>
+References: <92944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93011
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92944#issuecomment-668352717
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5b543ef2148eb704beeb1db1d103add89eb29c90.
+we periodically do large python package set updates. That would probably be a more appropriate time. Plus we have hydra compute resources, so we can efficiently build large package sets.
