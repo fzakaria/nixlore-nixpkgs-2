@@ -1,8 +1,8 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa.drivers: build with patchelf's master
-Date: Tue, 04 Aug 2020 19:37:27 +0000
-Message-ID: <94532.closed.1596569847@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2020 19:37:39 +0000
+Message-ID: <94532.merged.1596569859@nixpkgs.nixlore.dev>
 In-Reply-To: <94532@nixpkgs.nixlore.dev>
 References: <94532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6a617de2c41eb15dee7c08fccffc0bee9c1ae125.
