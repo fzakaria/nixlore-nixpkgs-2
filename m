@@ -1,33 +1,37 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotty: 0.23.0-RC1 -> 0.26.0-RC1
-Date: Tue, 04 Aug 2020 18:49:49 +0000
-Message-ID: <94674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotty: 0.23.0-RC1 -> 0.26.0-RC1
+Date: Tue, 04 Aug 2020 18:49:50 +0000
+Message-ID: <94674.patch.d0ba3f3d8a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <94674@nixpkgs.nixlore.dev>
+References: <94674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94674/commits/d0ba3f3d8a9ffd06853887a168577ee7005c2034
 X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump dotty research compiler to a more recent version which includes more language features.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Tested dotty compiler with a small Scala program
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94674
-base-commit: 6ed882d7e831c191cd729ccd3d2662a612ffd7fb
+ pkgs/development/compilers/scala/dotty-bare.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/scala/dotty-bare.nix b/pkgs/development/compilers/scala/dotty-bare.nix
+index d3f126052f5d..9b0602270672 100644
+--- a/pkgs/development/compilers/scala/dotty-bare.nix
++++ b/pkgs/development/compilers/scala/dotty-bare.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, jre, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.23.0-RC1";
++  version = "0.26.0-RC1";
+   pname = "dotty-bare";
+ 
+   src = fetchurl {
+     url = "https://github.com/lampepfl/dotty/releases/download/${version}/dotty-${version}.tar.gz";
+-    sha256 = "0c64dw2qp8mhgsll8viqaiy34wq1ablkbc4bi813a1r4nqg57sv0";
++    sha256 = "16njy9f0lk7q5x5w1k4yqy644005w4cxhq20r8i2qslhxjndz66f";
+   };
+ 
+   propagatedBuildInputs = [ jre ncurses.dev ] ;
