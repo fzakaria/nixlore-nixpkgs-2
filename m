@@ -1,87 +1,112 @@
 From: "Moritz Scheuren" <m.scheuren@oyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackage.liblarch: init at 3.0.1
-Date: Tue, 04 Aug 2020 22:25:55 +0000
-Message-ID: <94686.patch.bed192427b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gtg: init at 0.4.0
+Date: Tue, 04 Aug 2020 22:25:56 +0000
+Message-ID: <94686.patch.bca02ca6862d@nixpkgs.nixlore.dev>
 In-Reply-To: <94686@nixpkgs.nixlore.dev>
 References: <94686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94686/commits/bed192427b94e606d90c716be6e2a0413911a100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94686/commits/bca02ca6862d652fce4df143c302e2581489d329
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/liblarch/default.nix       | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/liblarch/default.nix
+ pkgs/applications/office/gtg/default.nix | 73 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/applications/office/gtg/default.nix
 
-diff --git a/pkgs/development/python-modules/liblarch/default.nix b/pkgs/development/python-modules/liblarch/default.nix
+diff --git a/pkgs/applications/office/gtg/default.nix b/pkgs/applications/office/gtg/default.nix
 new file mode 100644
-index 000000000000..d3574af9d314
+index 000000000000..5491f526c98e
 --- /dev/null
-+++ b/pkgs/development/python-modules/liblarch/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/applications/office/gtg/default.nix
+@@ -0,0 +1,73 @@
 +{ stdenv
 +, fetchFromGitHub
-+, buildPythonPackage
-+, python
-+, pygobject3
-+, xvfb_run
-+, gobject-introspection
++, meson
++, python3Packages
++, pkgconfig
++, ninja
 +, gtk3
-+, pythonOlder
++, wrapGAppsHook
++, glib
++, itstool
++, gettext
++, pango
++, gdk-pixbuf
++, gobject-introspection
 +}:
 +
-+buildPythonPackage rec {
-+  version = "3.0.1";
-+  pname = "liblarch";
-+  disabled = pythonOlder "3.5.0";
++python3Packages.buildPythonApplication rec {
++  pname = "gtg";
++  version = "0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "getting-things-gnome";
-+    repo = "liblarch";
-+    rev = "v${version}";
-+    sha256 = "0xv2mfvyzipbny3iz8vll77wsqxfwh28xj6bj1ff0l452waph45m";
++      owner = "getting-things-gnome";
++      repo = "gtg";
++      rev = "6623731f301c1b9c7b727e009f4a6462ad381c68";
++      sha256 = "14gxgg4nl0ki3dn913041jpyfhxsj90fkd55z6mmpyklhr8mwss1";
 +  };
 +
-+  checkInputs = [
-+    gobject-introspection # for setup hook
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    wrapGAppsHook
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
 +    gtk3
++    itstool
++    gettext
++    pango
++    gdk-pixbuf
 +  ];
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3Packages; [
++    pycairo
 +    pygobject3
++    lxml
++    dbus-python
++    gst-python
++    liblarch
++    pyxdg # can probably be removed after next release
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    ${xvfb_run}/bin/xvfb-run -s '-screen 0 800x600x24' \
-+      ${python.interpreter} nix_run_setup test
-+    runHook postCheck
-+  '';
++  format = "other";
++  strictDeps = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A python library built to easily handle data structure such are lists, trees and acyclic graphs";
-+    homepage = "https://github.com/getting-things-gnome/liblarch";
-+    downloadPage = "https://github.com/getting-things-gnome/liblarch/releases";
-+    license = licenses.lgpl3Only;
++    description = "
++      Getting Things GNOME! (GTG) is a personal tasks and TODO-list items organizer for the GNOME desktop environment and inspired by the ''Getting Things Done'' (GTD) methodology.
++    ";
++    longDescription = "
++      GTG is designed with flexibility, adaptability, and ease of use in mind so it can be used as more than just GTD software.
++      GTG is intended to help you track everything you need to do and need to know, from small tasks to large projects.
++    ";
++    homepage = "https://wiki.gnome.org/Apps/GTG";
++    downloadPage = "https://github.com/getting-things-gnome/gtg/releases";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ oyren ];
-+    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b580e3f834c1..622a1b03da8c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3603,6 +3603,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 191b6b32ecef..87c972e9760b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1996,6 +1996,8 @@ in
  
-   rotate-backups = callPackage ../tools/backup/rotate-backups { };
+   gthree = callPackage ../development/libraries/gthree { };
  
-+  liblarch = callPackage ../development/python-modules/liblarch { };
++  gtg = callPackage ../applications/office/gtg { };
 +
-   librosa = callPackage ../development/python-modules/librosa { };
+   gti = callPackage ../tools/misc/gti { };
  
-   samplerate = callPackage ../development/python-modules/samplerate { };
+   hdate = callPackage ../applications/misc/hdate { };
