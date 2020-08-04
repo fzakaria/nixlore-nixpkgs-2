@@ -1,19 +1,31 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.0.26 -> 2.0.36
-Date: Tue, 04 Aug 2020 03:49:40 +0000
-Message-ID: <94635.r460477172@nixpkgs.nixlore.dev>
-In-Reply-To: <94635@nixpkgs.nixlore.dev>
-References: <94635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 4.3 -> 4.4
+Date: Tue, 04 Aug 2020 03:54:57 +0000
+Message-ID: <94638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94635#pullrequestreview-460477172
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94638
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Tested by running `nix-build -A awscli2 https://github.com/davegallant/nixpkgs/archive/5e11e57c61cd9af4d9d8db62ded55bf948fcc4cb.tar.gz` and then running a couple of commands against my AWS account.
+###### Things done
 
-Reviewed-by: endgame <endgame@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94638
+base-commit: d418434d127bd2423b9115768d9cbf80ed5da52a
