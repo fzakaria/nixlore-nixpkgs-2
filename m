@@ -1,45 +1,32 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iso-image: make squashfs compression easily configurable
-Date: Tue, 04 Aug 2020 13:47:37 +0000
-Message-ID: <94660.patch.7f5000c78432@nixpkgs.nixlore.dev>
-In-Reply-To: <94660@nixpkgs.nixlore.dev>
-References: <94660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.iterfzf: init at 0.5.0.20.0
+Date: Tue, 04 Aug 2020 14:11:29 +0000
+Message-ID: <94661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94660/commits/7f5000c784320747ac6736d722a3d18fb1099727
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+I'm slowly working on packaging the Remt tool for Remarkable Tablets.  This package is required, and not packaged in NixOS.
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 1cd2252ecf24..405fbfa10dbf 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -417,6 +417,14 @@ in
-       '';
-     };
- 
-+    isoImage.squashfsCompression = mkOption {
-+      default = "xz -Xdict-size 100%";
-+      description = ''
-+        Compression settings to use for the squashfs nix store.
-+      '';
-+      example = "zstd -Xcompression-level 6";
-+    };
-+
-     isoImage.edition = mkOption {
-       default = "";
-       description = ''
-@@ -614,6 +622,7 @@ in
-     # Create the squashfs image that contains the Nix store.
-     system.build.squashfsStore = pkgs.callPackage ../../../lib/make-squashfs.nix {
-       storeContents = config.isoImage.storeContents;
-+      comp = config.isoImage.squashfsCompression;
-     };
- 
-     # Individual files to be included on the CD, outside of the Nix
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94661
+base-commit: 33fc9b1c6dec3287425ad88e60e6534e33d1f9b9
