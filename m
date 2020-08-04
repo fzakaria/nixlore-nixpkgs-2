@@ -1,31 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxd: 4.3 -> 4.4
-Date: Tue, 04 Aug 2020 03:54:57 +0000
-Message-ID: <94638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxd: 4.3 -> 4.4
+Date: Tue, 04 Aug 2020 03:54:58 +0000
+Message-ID: <94638.patch.c583d3d139b7@nixpkgs.nixlore.dev>
+In-Reply-To: <94638@nixpkgs.nixlore.dev>
+References: <94638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94638/commits/c583d3d139b72dd9d722293da3efd893940fd425
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94638
-base-commit: d418434d127bd2423b9115768d9cbf80ed5da52a
+ pkgs/tools/admin/lxd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index 7c0f7de7e20a..2e8ff96d41a8 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -18,13 +18,13 @@ let
+ in
+ buildGoPackage rec {
+   pname = "lxd";
+-  version = "4.3";
++  version = "4.4";
+ 
+   goPackagePath = "github.com/lxc/lxd";
+ 
+   src = fetchurl {
+     url = "https://github.com/lxc/lxd/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "07yakpnh1qf1jdb8ry0pmzh74skyc86xbz45jd02cbba13k1x2dn";
++    sha256 = "0fk42spz57nfmwy6xn02nnlkq01111x03psjq003k2785ah4xk1h";
+   };
+ 
+   postPatch = ''
