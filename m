@@ -1,33 +1,40 @@
-From: "alevy" <alevy@users.noreply.github.com>
+From: "Amit Aryeh Levy" <amit@amitlevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: 4.7.0 -> 4.8.0 (linux)
-Date: Tue, 04 Aug 2020 16:48:46 +0000
-Message-ID: <94669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: 4.7.0 -> 4.8.0 (linux)
+Date: Tue, 04 Aug 2020 16:48:47 +0000
+Message-ID: <94669.patch.e27fae78d3d2@nixpkgs.nixlore.dev>
+In-Reply-To: <94669@nixpkgs.nixlore.dev>
+References: <94669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94669/commits/e27fae78d3d2ebff10d125f733941a62c3025b1b
 X-GitHub-Login: alevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Update to 4.8.0 on linux ([Slack for Linux - Release Notes](https://slack.com/intl/en-ru/release-notes/linux))
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94669
-base-commit: 2d6cbbe4627f6fe4a179c681537b0a3e4f59b732
+ .../networking/instant-messengers/slack/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index bebafe431932..777aabf021b7 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -41,7 +41,7 @@ let
+   pname = "slack";
+   version = {
+     x86_64-darwin = "4.8.0";
+-    x86_64-linux = "4.7.0";
++    x86_64-linux = "4.8.0";
+   }.${system} or throwSystem;
+ 
+   src = let
+@@ -53,7 +53,7 @@ let
+     };
+     x86_64-linux = fetchurl {
+       url = "${base}/linux_releases/slack-desktop-${version}-amd64.deb";
+-      sha256 = "1nwyl70caaz9k0hccfpkjli0jjc6m9zbjb3nf4bwmykpbxbzr9w3";
++      sha256 = "0q8qpz5nwhps7y5gq1bl8hjw7vsk789srrv39hzc7jrl8f1bxzk0";
+     };
+   }.${system} or throwSystem;
+ 
