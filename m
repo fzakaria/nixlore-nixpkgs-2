@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNeovim: fix darwin build
-Date: Tue, 04 Aug 2020 06:42:48 +0000
-Message-ID: <94643.merged.1596523368@nixpkgs.nixlore.dev>
-In-Reply-To: <94643@nixpkgs.nixlore.dev>
-References: <94643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: remove branch restriction
+Date: Tue, 04 Aug 2020 06:52:31 +0000
+Message-ID: <94641.c668415020@nixpkgs.nixlore.dev>
+In-Reply-To: <94641@nixpkgs.nixlore.dev>
+References: <94641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94643
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94641#issuecomment-668415020
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7aae2e34dabbc912fa4caa59d98a993f129d21f.
+I just thought it was more effort to remove this actually on every branch off. At least in long term.
