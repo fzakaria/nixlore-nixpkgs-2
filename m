@@ -1,24 +1,29 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: 3.34.1 -> 3.36.3
-Date: Tue, 04 Aug 2020 21:00:13 +0000
-Message-ID: <94656.c668822832@nixpkgs.nixlore.dev>
-In-Reply-To: <94656@nixpkgs.nixlore.dev>
-References: <94656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 245.6 -> 245.7
+Date: Tue, 04 Aug 2020 21:07:08 +0000
+Message-ID: <94681.rc465330717@nixpkgs.nixlore.dev>
+In-Reply-To: <94681.rc465317254@nixpkgs.nixlore.dev>
+References: <94681@nixpkgs.nixlore.dev> <94681.rc465317254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94656#issuecomment-668822832
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94681#discussion_r465330717
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we actually have plymouth on PATH?
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -31,16 +31,16 @@ let gnupg-minimal = gnupg.override {
+> [...]
+>    # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+>    # Also fresh patches should be cherry-picked from that tree to our current one.
+>    src = fetchFromGitHub {
+>      owner = "systemd";
+>      repo = "systemd-stable";
+> -    rev = "aa0cb635f1f6a4d9b50ed2cca7782f3f751be933";
+> -    sha256 = "191f0r1g946bsqxky00z78wygsxi9pld11y2q4374bshnpsff2ll";
+> +    rev = "1e6233ed07f7af08550fffa7a885cac1ac67a2c3";
 
-Yeah, it should be available when `boot.plymouth.enable` is true: 
-https://github.com/NixOS/nixpkgs/blob/3bc1b7bf6fae7677b096fa8128e8cc4280ef7164/nixos/modules/system/boot/plymouth.nix#L87
+This did beat us in the past - back in the time when we still kept our own nixos/systemd repo - see the (outdated) comment above.
 
-So sort of an accident, but means we don't need to keep plymouth in the closure I guess.
-
-> might know better if the VT changes affect us.
-
-Looks like they simply make sure user sessions aren't launched on GDM's designated VT (7 in our case). Don't think that should affect us at all tbh as it's already fairly unlikely for GDM to launch a session on VT7 in the first place.
+I propose leaving it this way for this minor bump but I'll tackle it in #94354.
