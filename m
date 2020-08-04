@@ -1,32 +1,66 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.iterfzf: init at 0.5.0.20.0
-Date: Tue, 04 Aug 2020 14:11:29 +0000
-Message-ID: <94661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.iterfzf: init at 0.5.0.20.0
+Date: Tue, 04 Aug 2020 14:11:30 +0000
+Message-ID: <94661.patch.39fa7a0a75e0@nixpkgs.nixlore.dev>
+In-Reply-To: <94661@nixpkgs.nixlore.dev>
+References: <94661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661/commits/39fa7a0a75e04cd0414a5259ae43705766fbf479
 X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'm slowly working on packaging the Remt tool for Remarkable Tablets.  This package is required, and not packaged in NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94661
-base-commit: 33fc9b1c6dec3287425ad88e60e6534e33d1f9b9
+ .../python-modules/iterfzf/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iterfzf/default.nix
+
+diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
+new file mode 100644
+index 000000000000..a766a2b6ca83
+--- /dev/null
++++ b/pkgs/development/python-modules/iterfzf/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fzf, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "iterfzf";
++  version = "0.5.0.20.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0by5pk7w1j2xzhj4l0nw09sz9025pdskbf1b7k87kfkwgbc08vrb";
++  };
++
++  prePatch = ''
++    substituteInPlace iterfzf/__init__.py \
++                      --replace "EXECUTABLE_NAME = 'fzf.exe' if sys.platform == 'win32' else 'fzf'" \
++                      "EXECUTABLE_NAME = 'fzf.exe' if sys.platform == 'win32' else '${fzf}/bin/fzf'"
++  '';
++
++  pythonImportsCheck = [ "iterfzf" ];
++
++  meta = with lib; {
++    description = "Pythonic interface to fzf";
++    homepage = "https://github.com/dahlia/iterfzf";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ swflint ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 453634d68afe..b7fd71eaa657 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3213,6 +3213,8 @@ in {
+ 
+   itemloaders = callPackage ../development/python-modules/itemloaders { };
+ 
++  iterfzf = callPackage ../development/python-modules/iterfzf { };
++
+   iterm2 = callPackage ../development/python-modules/iterm2 { };
+ 
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
