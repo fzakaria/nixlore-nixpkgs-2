@@ -1,17 +1,24 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: remove unused dependencies
-Date: Tue, 04 Aug 2020 14:45:24 +0000
-Message-ID: <94108.c668639922@nixpkgs.nixlore.dev>
-In-Reply-To: <94108@nixpkgs.nixlore.dev>
-References: <94108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
+Date: Tue, 04 Aug 2020 15:17:55 +0000
+Message-ID: <94442.rc465129405@nixpkgs.nixlore.dev>
+In-Reply-To: <94442.rc463991629@nixpkgs.nixlore.dev>
+References: <94442@nixpkgs.nixlore.dev> <94442.rc463991629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94108#issuecomment-668639922
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r465129405
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see this PR being merged (or something being done to get wxpython4 working again)!
-Is there anything i could help with?
-Cheers!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -153,6 +153,8 @@ in
+>  
+>    buildFHSUserEnv = callPackage ../build-support/build-fhs-userenv { };
+>  
+> +  buildFHSUserEnvBw = callPackage ../build-support/build-fhs-userenv-bw { };
+
+I've made it clearer what is what now.
+
+I also changed chrootenv -> fhsenv where applicable.
