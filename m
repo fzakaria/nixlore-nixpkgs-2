@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python: alerta-server: 7.5.5 -> 7.5.6
-Date: Tue, 04 Aug 2020 20:09:26 +0000
-Message-ID: <94679.patch.f8457eacfedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python: alerta: 7.5.1 -> 7.5.7
+Date: Tue, 04 Aug 2020 20:09:27 +0000
+Message-ID: <94679.patch.8f9b75d8343f@nixpkgs.nixlore.dev>
 In-Reply-To: <94679@nixpkgs.nixlore.dev>
 References: <94679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/f8457eacfedc3d480ed725ddbb4193de23842468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/8f9b75d8343fe3a73b0b30067acccc56654f2fa3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alerta-server/default.nix | 4 ++--
+ pkgs/development/python-modules/alerta/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alerta-server/default.nix b/pkgs/development/python-modules/alerta-server/default.nix
-index f603de71855c..b9fb265f252b 100644
---- a/pkgs/development/python-modules/alerta-server/default.nix
-+++ b/pkgs/development/python-modules/alerta-server/default.nix
+diff --git a/pkgs/development/python-modules/alerta/default.nix b/pkgs/development/python-modules/alerta/default.nix
+index ae984bbd38b5..cdfea1f4c30a 100644
+--- a/pkgs/development/python-modules/alerta/default.nix
++++ b/pkgs/development/python-modules/alerta/default.nix
 @@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "alerta-server";
--  version = "7.5.5";
-+  version = "7.5.6";
+   pname = "alerta";
+-  version = "7.5.1";
++  version = "7.5.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f6d80654f063af45167c6b4f5f25a9015e728f3f600c5565ddb85964b8c9874b";
-+    sha256 = "507abdb64c8b83c8ff0c21e39b03a21ccd7884ca3ce31afacea2d97e4d39f2e8";
+-    sha256 = "e903d4b097d4650983faecedc4e2dffd27a962b671643098f8425f9a19884d0f";
++    sha256 = "849966c05e9899ac72af23991e9f17271c42bba89035c49d257a9dd96b54695b";
    };
  
-   propagatedBuildInputs = [ python-dateutil requests pymongo raven bcrypt flask pyjwt flask-cors psycopg2 pytz flask-compress jinja2 pyyaml];
+   propagatedBuildInputs = [ six click requests pytz tabulate ];
