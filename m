@@ -1,34 +1,103 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpupower-gui: init at 0.8.0
-Date: Tue, 04 Aug 2020 19:41:13 +0000
-Message-ID: <94676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpupower-gui: init at 0.8.0
+Date: Tue, 04 Aug 2020 19:41:14 +0000
+Message-ID: <94676.patch.557a7f342b85@nixpkgs.nixlore.dev>
+In-Reply-To: <94676@nixpkgs.nixlore.dev>
+References: <94676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94676/commits/557a7f342b851a93db465fc7b7861088b52f3bfb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-related thread: https://discourse.nixos.org/t/how-to-switch-cpu-governor-on-battery-power/8446
-
-Unfortunately, this program needs a dedicated systemd service to work properly (The service file is present in the build output, just needs to be configured with nixos). I didn't want to go through the pain of also creating a nixos module for a program that I'm unlikely to use.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94676
-base-commit: 6a617de2c41eb15dee7c08fccffc0bee9c1ae125
+ .../system/cpupower-gui/default.nix           | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/system/cpupower-gui/default.nix
+
+diff --git a/pkgs/applications/system/cpupower-gui/default.nix b/pkgs/applications/system/cpupower-gui/default.nix
+new file mode 100644
+index 000000000000..b1a487d8e9c4
+--- /dev/null
++++ b/pkgs/applications/system/cpupower-gui/default.nix
+@@ -0,0 +1,64 @@
++{ lib, stdenv, fetchFromGitHub
++, desktop-file-utils
++, gettext
++, glib
++, gobject-introspection
++, gtk3
++, hicolor-icon-theme
++, meson
++, ninja
++, pkg-config
++, python3
++, systemd
++, wrapGAppsHook
++}:
++
++let
++  # use pythonEnv, so that patchShebang fixup will choose this interpreter
++  pythonEnv = python3.withPackages(ps: with ps; [
++    pygobject3
++    dbus-python
++  ]);
++in
++
++stdenv.mkDerivation rec {
++  pname = "cpupower-gui";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "vagnum08";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0iklhnsw76mclzj177kg8zd6jvg0rpmsslr5mwddv6n0ayx2sj7m";
++  };
++
++  nativeBuildInputs = [
++    hicolor-icon-theme # needed for postinstall script
++    desktop-file-utils # needed for update-desktop-database
++    meson
++    ninja
++    glib # needed for glib-compile-scemas
++    pkg-config
++    wrapGAppsHook
++    gettext
++    pythonEnv
++    gtk3
++    gobject-introspection # need for gtk namespace to be available
++  ];
++
++  mesonFlags = [
++    "--datadir=${placeholder "out"}/share"
++    "-Dsystemddir=${placeholder "out"}"
++  ];
++
++  preConfigure = ''
++    patchShebangs ./build-aux/meson/postinstall.py
++  '';
++
++  meta = with lib; {
++    description = "Change the frequency limits of your cpu and its governor";
++    homepage = "https://github.com/vagnum08/cpupower-gui/";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16cc4dcfbf25..d207feda0f80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -179,6 +179,8 @@ in
+ 
+   cpu-x = callPackage ../applications/misc/cpu-x { };
+ 
++  cpupower-gui = callPackage ../applications/system/cpupower-gui { };
++
+   dhallToNix = callPackage ../build-support/dhall-to-nix.nix {
+     inherit dhall-nix;
+   };
