@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_5_8: init at 5.8
-Date: Tue, 04 Aug 2020 20:13:04 +0000
-Message-ID: <94614.closed.1596571984@nixpkgs.nixlore.dev>
-In-Reply-To: <94614@nixpkgs.nixlore.dev>
-References: <94614@nixpkgs.nixlore.dev>
+Subject: Re: Python package name normalization
+Date: Tue, 04 Aug 2020 20:14:17 +0000
+Message-ID: <94629.c668802600@nixpkgs.nixlore.dev>
+In-Reply-To: <94629@nixpkgs.nixlore.dev>
+References: <94629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94614
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94629#issuecomment-668802600
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll put some time into it this week. Hopefully it will be <100 packages
