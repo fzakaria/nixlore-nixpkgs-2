@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: 1.4.4 -> 1.5.0
-Date: Tue, 04 Aug 2020 07:15:29 +0000
-Message-ID: <94612.merged.1596525329@nixpkgs.nixlore.dev>
-In-Reply-To: <94612@nixpkgs.nixlore.dev>
-References: <94612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patchShebangs: performance/readability optimization
+Date: Tue, 04 Aug 2020 07:21:31 +0000
+Message-ID: <94642.c668427404@nixpkgs.nixlore.dev>
+In-Reply-To: <94642@nixpkgs.nixlore.dev>
+References: <94642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94612
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#issuecomment-668427404
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a6aa1131050c182bc258c7ae86b96597df263f.
+The following built for me:
+
+```
+nix-build -A tests.patch-shebangs
+```
