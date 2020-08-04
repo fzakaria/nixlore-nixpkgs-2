@@ -1,28 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] patchShebangs: performance/readability optimization
-Date: Tue, 04 Aug 2020 22:37:56 +0000
-Message-ID: <94642.rc465368974@nixpkgs.nixlore.dev>
-In-Reply-To: <94642.patch.6e3f4c90790f@nixpkgs.nixlore.dev>
-References: <94642@nixpkgs.nixlore.dev> <94642.patch.6e3f4c90790f@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2020 22:40:29 +0000
+Message-ID: <94642.rc465369789@nixpkgs.nixlore.dev>
+In-Reply-To: <94642.rc465360973@nixpkgs.nixlore.dev>
+References: <94642@nixpkgs.nixlore.dev> <94642.rc465360973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#discussion_r465368974
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#discussion_r465369789
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -84,19 +84,18 @@ patchShebangs() {
->          fi
+> @@ -50,29 +50,29 @@ patchShebangs() {
+> [...]
 > 
->          # Strip trailing whitespace introduced when no arguments are present
-> -        newInterpreterLine="$(echo "$newPath $args" | sed 's/[[:space:]]*$//')"
-> +        newInterpreterLine=$(sed 's/[[:space:]]*$//' <<< "$newPath $args")
+> -        if $(echo "$oldPath" | grep -q "/bin/env$"); then
+> +        if [[ "$oldPath" == *"/bin/env" ]]; then
+>              # Check for unsupported 'env' functionality:
+>              # - options: something starting with a '-'
+>              # - environment variables: foo=bar
+> -            if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
+> +            if [[ "$arg0" == "-"* ]] || [[ "$arg0" == *"="* ]]; then
 
-If you want to avoid starting up a process
-```suggestion
-        newInterpreterLine="$newPath $args"
-        newInterpreterLine=${newInterpreterLine%${newInterpreterLine##*[![:space:]]}}
-```
-But it may raise a few eyebrows 😉
+I did not even no this was possible.
