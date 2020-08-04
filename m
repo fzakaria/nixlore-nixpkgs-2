@@ -1,21 +1,24 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add build action
-Date: Tue, 04 Aug 2020 16:48:57 +0000
-Message-ID: <94658.c668707193@nixpkgs.nixlore.dev>
-In-Reply-To: <94658@nixpkgs.nixlore.dev>
-References: <94658@nixpkgs.nixlore.dev>
+Subject: Packaging request : hdt
+Date: Tue, 04 Aug 2020 16:51:35 +0000
+Message-ID: <94670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#issuecomment-668707193
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94670
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's to migrate responsibilities from ofborg. 
+Project description
+C++ implementation of the HDT compression format
 
-Do you mean that this is intended to replace ofborg?
+Metadata
 
-> The idea is to combined this with a binary cache 
+    homepage URL: www.rdfhdt.org
+    source URL: https://github.com/rdfhdt/hdt-cpp
+    license: lgpl3
+    platforms: linux
 
-Who has write access to this binary cache?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94670
