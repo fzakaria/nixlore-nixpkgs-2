@@ -1,27 +1,33 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpytop: init at 1.0.0
-Date: Tue, 04 Aug 2020 04:01:06 +0000
-Message-ID: <94625.rc464785199@nixpkgs.nixlore.dev>
-In-Reply-To: <94625.patch.616962ffd9de@nixpkgs.nixlore.dev>
-References: <94625@nixpkgs.nixlore.dev> <94625.patch.616962ffd9de@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recursive: 1.052 -> 1.053
+Date: Tue, 04 Aug 2020 04:01:37 +0000
+Message-ID: <94639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94625#discussion_r464785199
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94639
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  phases = [ "unpackPhase" "installPhase" ];
-> +
-> +  buildInputs = [ python3Packages.python makeWrapper ];
-> +  propagatedBuildInputs = [ python3Packages.psutil ];
-> +
-> +  installPhase = ''
-> +    sed -i -e "s#/usr/\[local/\]#$out/#g" \
 
-Should this happen in `fixupPhase`?
+###### Motivation for this change
+https://github.com/arrowtype/recursive/releases/tag/1.053
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94639
+base-commit: 2d6c2690f66decc5c6379a6b0310497b03f63d1b
