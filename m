@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.brother: init at 0.1.14
-Date: Tue, 04 Aug 2020 20:00:40 +0000
-Message-ID: <94568.rc465297159@nixpkgs.nixlore.dev>
-In-Reply-To: <94568.rc465290462@nixpkgs.nixlore.dev>
-References: <94568@nixpkgs.nixlore.dev> <94568.rc465290462@nixpkgs.nixlore.dev>
+Subject: Re: Python package name normalization
+Date: Tue, 04 Aug 2020 20:04:58 +0000
+Message-ID: <94629.c668798477@nixpkgs.nixlore.dev>
+In-Reply-To: <94629@nixpkgs.nixlore.dev>
+References: <94629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568#discussion_r465297159
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94629#issuecomment-668798477
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-tornasync/default.nix b/pkgs/development/python-modules/pytest-tornasync/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub
-> +, pytest, tornado }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pytest-tornasync";
-> +  version = "0.6.0.post2";
-
-Done, thanks!
+That's harder. The best we can do is extend the error stating the actual attributes need to be fixed.
