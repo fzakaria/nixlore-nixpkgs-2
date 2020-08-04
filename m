@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20200702 -> 20200801
-Date: Mon, 03 Aug 2020 23:54:04 +0000
-Message-ID: <94543.merged.1596498844@nixpkgs.nixlore.dev>
-In-Reply-To: <94543@nixpkgs.nixlore.dev>
-References: <94543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projectm: 3.1.3 -> 3.1.7
+Date: Tue, 04 Aug 2020 02:31:18 +0000
+Message-ID: <94298.merged.1596508278@nixpkgs.nixlore.dev>
+In-Reply-To: <94298@nixpkgs.nixlore.dev>
+References: <94298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94543
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94298
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f1f727c605f5ec75af6a6aedd835a0d7f32ff0.
+Merged into master as 3d96a42d2aad4b010ef69f3f94053a9eb62d2352.
