@@ -1,26 +1,24 @@
-From: "koozz" <koozz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mgit: Init at 0.1.10
-Date: Tue, 04 Aug 2020 09:31:19 +0000
-Message-ID: <94173.rc464923633@nixpkgs.nixlore.dev>
-In-Reply-To: <94173.rc464888924@nixpkgs.nixlore.dev>
-References: <94173@nixpkgs.nixlore.dev> <94173.rc464888924@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F12:_8.12+=CE=B21_=E2=86=92_8.12.0;_co?= =?utf-8?q?qPackages.equations:_1.2.2_=E2=86=92_1.2.3?=
+Date: Tue, 04 Aug 2020 09:32:47 +0000
+Message-ID: <94230.rc464924488@nixpkgs.nixlore.dev>
+In-Reply-To: <94230.rc464338105@nixpkgs.nixlore.dev>
+References: <94230@nixpkgs.nixlore.dev> <94230.rc464338105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94173#discussion_r464923633
-X-GitHub-Login: koozz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94230#discussion_r464924488
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4366,6 +4366,12 @@
->      githubId = 15692230;
->      name = "Muhammad Herdiansyah";
+> diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
+> @@ -59,7 +59,9 @@ stdenv.mkDerivation rec {
+>      sha256 = param.sha256;
 >    };
-> +  koozz = {
-> +    name = "Jan van den Berg";
-> +    email = "264371+koozz@users.noreply.github.com";
-> +    github = "koozz";
-> +    githubId = 264371;
+>  
+> -  buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ];
+> +  buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ]
+> +  ++ stdenv.lib.optional (stdenv.lib.versionAtLeast coq.coq-version "8.12") num
 
-Weird, I found the noreply-email in my GitHub settings and copied that. Fixed it now.
+I don’t know. This seems to be a change between the β and the release.
