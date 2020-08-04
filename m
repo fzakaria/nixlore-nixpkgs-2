@@ -1,36 +1,32 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycli: 1.22.1 -> 1.22.2
-Date: Tue, 04 Aug 2020 10:27:24 +0000
-Message-ID: <94651.patch.b00d9a3c1358@nixpkgs.nixlore.dev>
-In-Reply-To: <94651@nixpkgs.nixlore.dev>
-References: <94651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune: 2020.01.16 -> 2020.08.04
+Date: Tue, 04 Aug 2020 10:35:05 +0000
+Message-ID: <94652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94651/commits/b00d9a3c1358e56e01df3356cc1436320c31a729
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94652
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/mycli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/mawww/kakoune/releases/tag/v2020.08.04
 
-diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
-index 07106a72585f..4745d065be93 100644
---- a/pkgs/tools/admin/mycli/default.nix
-+++ b/pkgs/tools/admin/mycli/default.nix
-@@ -7,11 +7,11 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "mycli";
--  version = "1.22.1";
-+  version = "1.22.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18qxxrpdksg3s73va7nkbkwi34kg9m1pls7w4fh5f4jk4p434zsf";
-+    sha256 = "1lq2x95553vdmhw13cxcgsd2g2i32izhsb7hxd4m1iwf9b3msbpv";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94652
+base-commit: b56eb10f894ac85f124674793e92286eba318fff
