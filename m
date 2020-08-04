@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: 3.2.1 -> 3.3.0
-Date: Tue, 04 Aug 2020 09:18:38 +0000
-Message-ID: <94248.c668484997@nixpkgs.nixlore.dev>
-In-Reply-To: <94248@nixpkgs.nixlore.dev>
-References: <94248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] navi: init at 2.7.1
+Date: Tue, 04 Aug 2020 09:23:31 +0000
+Message-ID: <94469.rc464919139@nixpkgs.nixlore.dev>
+In-Reply-To: <94469.rc464864070@nixpkgs.nixlore.dev>
+References: <94469@nixpkgs.nixlore.dev> <94469.rc464864070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94248#issuecomment-668484997
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94469#discussion_r464919139
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of latest master, added the missing Pillow dependency as well. Seems like one of the checks got stuck from the previous run, so I didn't get a notification :(
+> diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "12p9l41k7isaapr0xbsm7brkjrv7i8826y029i12psz92nsynk29";
+> +  };
+> +
+> +  cargoSha256 = "11dc3gc7fyikbbgacmljhysr2sl7lmq6w3bsfcf2cqny39r25yp0";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = ''
+
+They are not really completions, they are adding key binding for navi widget, and upstream recommends [opting into it via invoking subcommand](https://github.com/denisidoro/navi#shell-widget) in your rc file — would we want to implicitly set it up for users?
