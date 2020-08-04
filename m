@@ -1,31 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildGoModule: change doCheck default to true
-Date: Tue, 04 Aug 2020 01:20:32 +0000
-Message-ID: <94632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildGoModule: change doCheck default to true
+Date: Tue, 04 Aug 2020 01:20:33 +0000
+Message-ID: <94632.patch.cc06d7a26f24@nixpkgs.nixlore.dev>
+In-Reply-To: <94632@nixpkgs.nixlore.dev>
+References: <94632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94632/commits/cc06d7a26f247df071c551a980147baff8a75ff7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94632
-base-commit: d86efcabafde898b29eaf70f3edd04e32722381e
+ nixos/doc/manual/release-notes/rl-2009.xml      | 5 +++++
+ pkgs/development/go-modules/generic/default.nix | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index d97e810b94c1..5009ef4d873b 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -664,6 +664,11 @@ services.postgresql.dataDir = "/var/db/postgresql";
+       The default output of <literal>buildGoPackage</literal> is now <literal>$out</literal> instead of <literal>$bin</literal>.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     <literal>buildGoModule</literal> <literal>doCheck</literal> now defaults to <literal>true</literal>.
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      Packages built using <literal>buildRustPackage</literal> now use <literal>release</literal>
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 68a4fe8dd6ad..25b031a8229d 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -210,7 +210,7 @@ let
+       runHook postBuild
+     '';
+ 
+-    doCheck = args.doCheck or false;
++    doCheck = args.doCheck or true;
+     checkPhase = args.checkPhase or ''
+       runHook preCheck
+ 
