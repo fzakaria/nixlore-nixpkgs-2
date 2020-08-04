@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.14.2 -> 1.14.3
-Date: Tue, 04 Aug 2020 21:08:00 +0000
-Message-ID: <94410.merged.1596575280@nixpkgs.nixlore.dev>
-In-Reply-To: <94410@nixpkgs.nixlore.dev>
-References: <94410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matplotlib: 3.2.1 -> 3.3.0
+Date: Tue, 04 Aug 2020 21:17:34 +0000
+Message-ID: <94248.rc465335785@nixpkgs.nixlore.dev>
+In-Reply-To: <94248.patch.b2ceb2363cb1@nixpkgs.nixlore.dev>
+References: <94248@nixpkgs.nixlore.dev> <94248.patch.b2ceb2363cb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94410
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94248#discussion_r465335785
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a71386895216184e8d298faeceb21081fa6398c.
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -39,7 +39,7 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs =
+>      [ cycler dateutil numpy pyparsing tornado freetype kiwisolver
+> -      libpng mock pytz ]
+> +      libpng mock pytz pillow ]
+
+pillow needs to be added to the top of the file.
+
+It's currently "undefined"
