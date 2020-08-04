@@ -1,103 +1,59 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnunet-gtk: move under gnunet directory
-Date: Tue, 04 Aug 2020 22:53:17 +0000
-Message-ID: <94689.patch.080472b6bfbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnunet: 0.12.2 -> 0.13.1
+Date: Tue, 04 Aug 2020 22:53:18 +0000
+Message-ID: <94689.patch.3d31c28cedc9@nixpkgs.nixlore.dev>
 In-Reply-To: <94689@nixpkgs.nixlore.dev>
 References: <94689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94689/commits/080472b6bfbfabd5367af88ff748dd3be545856d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94689/commits/3d31c28cedc9ec3aef9d72cf0a509f1dafc8142c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/gnunet-gtk/default.nix     | 28 -------------------
- .../networking/p2p/gnunet/gtk.nix             | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 29 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/applications/networking/p2p/gnunet-gtk/default.nix
- create mode 100644 pkgs/applications/networking/p2p/gnunet/gtk.nix
+ pkgs/applications/networking/p2p/gnunet/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/gnunet-gtk/default.nix b/pkgs/applications/networking/p2p/gnunet-gtk/default.nix
-deleted file mode 100644
-index 6a2b84dbb3d6..000000000000
---- a/pkgs/applications/networking/p2p/gnunet-gtk/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ stdenv, fetchgit, pkgconfig
--, autoreconfHook, wrapGAppsHook
--, libgcrypt, libextractor, libxml2
--, gnome3, gnunet, gnutls, gtk3 }:
--
--stdenv.mkDerivation rec {
--  pname = "gnunet-gtk";
--  version = "0.12.0";
--
--  src = fetchgit {
--    url = "https://git.gnunet.org/gnunet-gtk.git";
--    rev = "v${version}";
--    sha256 = "1ccasng1b4bj0kqhbfhiv0j1gnc4v2ka5f7wxvka3iwp90g7rax6";
--  };
--
--  nativeBuildInputs= [ autoreconfHook wrapGAppsHook pkgconfig ];
--  buildInputs = [ libgcrypt libextractor libxml2 gnunet gnome3.glade gnutls gtk3 ];
--
--  patchPhase = "patchShebangs pixmaps/icon-theme-installer";
--
--  meta = with stdenv.lib; {
--    description = "GNUnet GTK User Interface";
--    homepage = "https://git.gnunet.org/gnunet-gtk.git";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pstn ];
--    platforms = platforms.gnu ++ platforms.linux;
--  };
--}
-diff --git a/pkgs/applications/networking/p2p/gnunet/gtk.nix b/pkgs/applications/networking/p2p/gnunet/gtk.nix
-new file mode 100644
-index 000000000000..6a2b84dbb3d6
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/gnunet/gtk.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchgit, pkgconfig
-+, autoreconfHook, wrapGAppsHook
-+, libgcrypt, libextractor, libxml2
-+, gnome3, gnunet, gnutls, gtk3 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnunet-gtk";
-+  version = "0.12.0";
-+
-+  src = fetchgit {
-+    url = "https://git.gnunet.org/gnunet-gtk.git";
-+    rev = "v${version}";
-+    sha256 = "1ccasng1b4bj0kqhbfhiv0j1gnc4v2ka5f7wxvka3iwp90g7rax6";
-+  };
-+
-+  nativeBuildInputs= [ autoreconfHook wrapGAppsHook pkgconfig ];
-+  buildInputs = [ libgcrypt libextractor libxml2 gnunet gnome3.glade gnutls gtk3 ];
-+
-+  patchPhase = "patchShebangs pixmaps/icon-theme-installer";
-+
-+  meta = with stdenv.lib; {
-+    description = "GNUnet GTK User Interface";
-+    homepage = "https://git.gnunet.org/gnunet-gtk.git";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ pstn ];
-+    platforms = platforms.gnu ++ platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29a3ce3757d7..e9f198cb60dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20354,7 +20354,7 @@ in
+diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
+index 6771e6cbc45d..23a0c76026cb 100644
+--- a/pkgs/applications/networking/p2p/gnunet/default.nix
++++ b/pkgs/applications/networking/p2p/gnunet/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchurl, adns, curl, gettext, gmp, gnutls, libextractor
+ , libgcrypt, libgnurl, libidn, libmicrohttpd, libtool, libunistring
+ , makeWrapper, ncurses, pkgconfig, libxml2, sqlite, zlib
+-, libpulseaudio, libopus, libogg, jansson }:
++, libpulseaudio, libopus, libogg, jansson, libsodium }:
  
-   gnunet_git = lowPrio (callPackage ../applications/networking/p2p/gnunet/git.nix { });
+ stdenv.mkDerivation rec {
+   pname = "gnunet";
+-  version = "0.12.2";
++  version = "0.13.1";
  
--  gnunet-gtk = callPackage ../applications/networking/p2p/gnunet-gtk { };
-+  gnunet-gtk = callPackage ../applications/networking/p2p/gnunet/gtk.nix { };
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
+-    sha256 = "1mwcy7fj1rpd39w7j7k3jdwlil5s889b2qlhfdggqmhigl28na5c";
++    sha256 = "15jnca5zxng7r6m3qzq9lr73xxq0v6mvcp0lny3zrlkz5s2nmmq3";
+   };
  
-   gocr = callPackage ../applications/graphics/gocr { };
+   enableParallelBuilding = true;
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig libtool makeWrapper ];
+   buildInputs = [
+     adns curl gmp gnutls libextractor libgcrypt libgnurl libidn
+-    libmicrohttpd libunistring libxml2 ncurses gettext
++    libmicrohttpd libunistring libxml2 ncurses gettext libsodium
+     sqlite zlib libpulseaudio libopus libogg jansson
+   ];
  
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+     homepage = "https://gnunet.org/";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ vrthra ];
++    maintainers = with maintainers; [ pstn vrthra ];
+     platforms = platforms.gnu ++ platforms.linux;
+   };
+ }
