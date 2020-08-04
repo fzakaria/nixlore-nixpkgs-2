@@ -1,15 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fslint: init at 2.46
-Date: Mon, 03 Aug 2020 22:00:33 +0000
-Message-ID: <92833.c668262795@nixpkgs.nixlore.dev>
-In-Reply-To: <92833@nixpkgs.nixlore.dev>
-References: <92833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wheel: 0.33.6 -> 0.34.2
+Date: Tue, 04 Aug 2020 01:46:23 +0000
+Message-ID: <92944.c668329857@nixpkgs.nixlore.dev>
+In-Reply-To: <92944@nixpkgs.nixlore.dev>
+References: <92944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92833#issuecomment-668262795
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92944#issuecomment-668329857
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: Works for me!
+> I went on vacation and this fell off my plate.
+
+No worries at all!
+Happy you got some good R&R :)
+
+I closed because I found a way around doing an upgrade on such a central package ... I will be better equipped to submit such PRs when I get my workstation online in a few months and I have enough compute to actually build *all* dependant packages on both Darwin and Linux
