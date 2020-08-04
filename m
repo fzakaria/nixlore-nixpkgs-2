@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/jitsi-meet: init
-Date: Mon, 03 Aug 2020 19:43:37 +0000
-Message-ID: <92468.merged.1596483817@nixpkgs.nixlore.dev>
-In-Reply-To: <92468@nixpkgs.nixlore.dev>
-References: <92468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popt: 1.16 -> 1.18
+Date: Tue, 04 Aug 2020 20:01:44 +0000
+Message-ID: <92420.r461131639@nixpkgs.nixlore.dev>
+In-Reply-To: <92420@nixpkgs.nixlore.dev>
+References: <92420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92468
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92420#pullrequestreview-461131639
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4162c69b3c62aec8b5d92e3e6a69853a9ec0ca8e.
+Changes requested.
+
+patch names were changed. cc @ryantm we have a bug here. Or is it also considered a feature?
