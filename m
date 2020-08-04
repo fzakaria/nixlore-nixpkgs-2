@@ -1,27 +1,16 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navi: init at 2.7.1
-Date: Tue, 04 Aug 2020 09:23:31 +0000
-Message-ID: <94469.rc464919139@nixpkgs.nixlore.dev>
-In-Reply-To: <94469.rc464864070@nixpkgs.nixlore.dev>
-References: <94469@nixpkgs.nixlore.dev> <94469.rc464864070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] Staging next
+Date: Tue, 04 Aug 2020 09:25:40 +0000
+Message-ID: <94296.c668488368@nixpkgs.nixlore.dev>
+In-Reply-To: <94296@nixpkgs.nixlore.dev>
+References: <94296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94469#discussion_r464919139
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94296#issuecomment-668488368
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "12p9l41k7isaapr0xbsm7brkjrv7i8826y029i12psz92nsynk29";
-> +  };
-> +
-> +  cargoSha256 = "11dc3gc7fyikbbgacmljhysr2sl7lmq6w3bsfcf2cqny39r25yp0";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postInstall = ''
-
-They are not really completions, they are adding key binding for navi widget, and upstream recommends [opting into it via invoking subcommand](https://github.com/denisidoro/navi#shell-widget) in your rc file — would we want to implicitly set it up for users?
+qtwebkit fails https://hydra.nixos.org/build/124672735
+I thought that was deprecated and that applications such as kmail would not depend on it any longer. It seems it's used via messagelib, which I think not necessarily needs qtwebkit.
