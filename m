@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elinks: bump to newest version, thereby making it usable again
-Date: Sat, 01 Aug 2020 20:38:04 +0000
-Message-ID: <90593.merged.1596314284@nixpkgs.nixlore.dev>
-In-Reply-To: <90593@nixpkgs.nixlore.dev>
-References: <90593@nixpkgs.nixlore.dev>
+Subject: Re: Cannot access :FZF from within neovim anymore
+Date: Tue, 04 Aug 2020 21:07:07 +0000
+Message-ID: <90715.c668825674@nixpkgs.nixlore.dev>
+In-Reply-To: <90715@nixpkgs.nixlore.dev>
+References: <90715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90593
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90715#issuecomment-668825674
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f5bb668fdf874d3dd2eb1e09c98af31c1f22e2.
+The issue is that `fzf` (the plain go package) includes in `${fzf.out}/share/vim-plugins` the `fzf.vim` plugin file but we don't have a consensus regarding https://github.com/NixOS/nixpkgs/issues/56338 .
