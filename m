@@ -1,33 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asynctest: disable tests on python >= 3.7
-Date: Tue, 04 Aug 2020 11:04:36 +0000
-Message-ID: <94655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asynctest: disable tests on python >= 3.7
+Date: Tue, 04 Aug 2020 11:04:37 +0000
+Message-ID: <94655.patch.c14f5c562ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <94655@nixpkgs.nixlore.dev>
+References: <94655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94655/commits/c14f5c562ce28a0232196a5fd84afd059aa4f3d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The tests for asynctest fail on Python 3.7 in the same way and that breaks a few tests here (#94568) and there (#93882).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94655
-base-commit: a43791b58a6e72da232fc57a5ff4eb06c865b23e
+ pkgs/development/python-modules/asynctest/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/asynctest/default.nix b/pkgs/development/python-modules/asynctest/default.nix
+index d36328d7225b..dda3d35f6add 100644
+--- a/pkgs/development/python-modules/asynctest/default.nix
++++ b/pkgs/development/python-modules/asynctest/default.nix
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   '';
+ 
+   # https://github.com/Martiusweb/asynctest/issues/132
+-  doCheck = pythonOlder "3.8";
++  doCheck = pythonOlder "3.7";
+ 
+   checkPhase = ''
+     ${python.interpreter} -m unittest test
