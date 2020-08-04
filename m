@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.brother: init at 0.1.14
-Date: Tue, 04 Aug 2020 15:44:33 +0000
-Message-ID: <94568.c668673775@nixpkgs.nixlore.dev>
-In-Reply-To: <94568@nixpkgs.nixlore.dev>
-References: <94568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: 1.1.1 -> 1.2.0
+Date: Tue, 04 Aug 2020 15:49:33 +0000
+Message-ID: <94667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94568#issuecomment-668673775
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94667
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled the asynctest tests on python 3.7 in #94655. Thinks are looking good now afaict.
+###### Motivation for this change
+
+Small-ish update, exposing the new varlink interface. Also slight refactor of the nix expression.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @nyarly @curiousleo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94667
+base-commit: 620e15492139dfef31ec2a263f9b2f109c52bf8f
