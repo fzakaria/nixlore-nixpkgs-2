@@ -1,62 +1,87 @@
-From: "Michael Faille" <michael@faille.io>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsonnet-bundler: init at 20200804-ada055a
-Date: Tue, 04 Aug 2020 14:22:13 +0000
-Message-ID: <94662.patch.cced32bf59fb@nixpkgs.nixlore.dev>
-In-Reply-To: <94662@nixpkgs.nixlore.dev>
-References: <94662@nixpkgs.nixlore.dev>
+Subject: Git not found when trying to upgrade pubs
+Date: Tue, 04 Aug 2020 14:24:36 +0000
+Message-ID: <94663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94662/commits/cced32bf59fb9912cc79f0fa0c66f80983eb9f52
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94663
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jsonnet-bundler/default.nix               | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/jsonnet-bundler/default.nix
+(I'm not sure this is the appropriate for this report. Sorry for the inconvenience if not and please let me know.)
 
-diff --git a/pkgs/development/tools/build-managers/jsonnet-bundler/default.nix b/pkgs/development/tools/build-managers/jsonnet-bundler/default.nix
-new file mode 100644
-index 000000000000..29fa6f32168f
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/jsonnet-bundler/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildGoModule, fetchgit, lib }:
-+
-+buildGoModule rec {
-+  pname = "jsonnet-bundler";
-+  version = "20200804-${stdenv.lib.strings.substring 0 7 rev}";
-+  rev = "ada055a225fa6fc37b05bdbd838ed91b04727a6e";
-+
-+  src = fetchGit {
-+    url = "https://github.com/jsonnet-bundler/jsonnet-bundler";
-+    inherit rev;
-+  };
-+
-+  deleteVendor=true;
-+  vendorSha256 = "1h1d32zi1pfb7spprsacxg8ygrigswqqngrc8gsdzn1xbldphl5g";
-+
-+  meta = with lib; {
-+    description = "A package manager for Jsonnet";
-+    homepage = "https://github.com/jsonnet-bundler/jsonnet-bundler";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ mikefaille ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6cd026e45b86..8fd1dcfa7c66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12759,6 +12759,8 @@ in
- 
-   jsonnet = callPackage ../development/compilers/jsonnet { };
- 
-+  jsonnet-bundler = callPackage ../development/tools/build-managers/jsonnet-bundler { };
-+
-   go-jsonnet = callPackage ../development/compilers/go-jsonnet { };
- 
-   jsonrpc-glib = callPackage ../development/libraries/jsonrpc-glib { };
+**Describe the bug**
+Trying to update the package pubs to the latest version (0.8.3), the build fails when running the tests because the command `git` cannot be found. I'm new to nix and I'm not sure if this can be fixed on the nix side or not. 
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Override the pubs package like so in a file default.nix:
+
+```
+  pubs083 = pubs.overridePythonAttrs (old: rec {
+    version = "0.8.3";
+    src = fetchFromGitHub {
+      owner = "pubs";
+      repo = "pubs";
+      rev = "v{version}";
+      sha256 = "0npgsyxj7kby5laznk5ilkrychs3i68y57gphwk48w8k9fvnl3zc";
+    };
+
+    patches = [ ];
+  });
+```
+
+(I removed the patches because I believe they were applied upstream.)
+
+2. Install with `nix-env -f default.nix -iA pubs083`
+
+3. The following error appears during the test phase:
+
+```
+...
+======================================================================
+ERROR: test_git (tests.test_git.TestGitPlugin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/source/pubs/plugs/git/git.py", line 44, in _gitinit
+    self.shell('init')
+  File "/build/source/pubs/plugs/git/git.py", line 81, in shell
+    raise RuntimeError('The git plugin encountered an error when running the git command:\n' +
+RuntimeError: The git plugin encountered an error when running the git command:
+git -C /build/tmppalwuu58/pubs -c color.ui=always init
+
+Returned output:
+/bin/sh: git: not found
+...
+```
+
+**Notify maintainers**
+@gebner 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.54, NixOS, 20.09pre236721.840c782d507 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(guillaume): `""`
+ - channels(root): `"nixos-20.09pre236721.840c782d507, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: pubs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94663
