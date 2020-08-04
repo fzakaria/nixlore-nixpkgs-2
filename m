@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python: apispec: 3.3.0 -> 3.3.1
-Date: Tue, 04 Aug 2020 20:09:28 +0000
-Message-ID: <94679.patch.f81e31085b91@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python: apprise: 0.8.5 -> 0.8.6
+Date: Tue, 04 Aug 2020 20:09:29 +0000
+Message-ID: <94679.patch.09d9d46a258f@nixpkgs.nixlore.dev>
 In-Reply-To: <94679@nixpkgs.nixlore.dev>
 References: <94679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/f81e31085b919ef4080314399e35d4c0f3244cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/09d9d46a258ff166ffebe608c9d004b624a6e1ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apispec/default.nix | 4 ++--
+ pkgs/development/python-modules/apprise/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
-index 7128f9a96d0a..222f2efdd626 100644
---- a/pkgs/development/python-modules/apispec/default.nix
-+++ b/pkgs/development/python-modules/apispec/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+index d6da2610f8c5..313383f42613 100644
+--- a/pkgs/development/python-modules/apprise/default.nix
++++ b/pkgs/development/python-modules/apprise/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "apispec";
--  version = "3.3.0";
-+  version = "3.3.1";
+   pname = "apprise";
+-  version = "0.8.5";
++  version = "0.8.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "419d0564b899e182c2af50483ea074db8cb05fee60838be58bb4542095d5c08d";
-+    sha256 = "f5244ccca33f7a81309f6b3c9d458e33e869050c2d861b9f8cee24b3ad739d2b";
+-    sha256 = "aacdd54640a9c66d1c84c8f4390f63feb5a7a8741867a6b451f82ff74c8c792c";
++    sha256 = "695f9b98b7eb273901d9d28a026a69a028a57ab7d666bdf146ecc215c80b5041";
    };
  
-   checkInputs = [
+   nativeBuildInputs = [ Babel ];
