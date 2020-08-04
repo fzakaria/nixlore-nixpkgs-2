@@ -1,15 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: customRC causes regular config files not to be imported
-Date: Tue, 04 Aug 2020 21:02:11 +0000
-Message-ID: <93825.c668823615@nixpkgs.nixlore.dev>
-In-Reply-To: <93825@nixpkgs.nixlore.dev>
-References: <93825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.asdf: 2.6.0 -> 2.7.0
+Date: Tue, 04 Aug 2020 21:19:04 +0000
+Message-ID: <93882.rc465336433@nixpkgs.nixlore.dev>
+In-Reply-To: <93882.patch.9a509338ea96@nixpkgs.nixlore.dev>
+References: <93882@nixpkgs.nixlore.dev> <93882.patch.9a509338ea96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93825#issuecomment-668823615
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93882#discussion_r465336433
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, Nixpkgs lacks _automatic_ documentation to configuration options of derivations. Not automatically generated configuration docs are available [here](https://nixos.org/nixpkgs/manual/#chap-packages). You are experiencing a symptom of this big issue. I'd recommend users in general to read the source code before `.override`ing a drv. Feel free to PR a documentation section to https://nixos.org/nixpkgs/manual/#chap-packages - i.e in https://github.com/NixOS/nixpkgs/tree/67ae7987e99035e8488f03eb3180851616d97c18/doc/builders/packages/
+> diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
+> @@ -15,17 +15,17 @@
+> [...]
+> -    sha256 = "1ym9mmxjpnnlinly1rxfqj9rlyl2fv7dxc81f30n1b8n9pwc6jb5";
+> +    sha256 = "1l0miw9py311sgz0yr010b0mrznlmy6lb25ikrv3nrnv34gp8zb8";
+>    };
+> 
+>    postPatch = ''
+>      substituteInPlace setup.cfg \
+> -      --replace "semantic_version>=2.3.1,<=2.6.0" "semantic_version>=2.3.1" \
+> +      --replace "semantic_version>=2.3.1,<=2.7.0" "semantic_version>=2.3.1" \
+
+cc @r-ryantm 
+
+This is probably harmless, but nonetheless a mistake.
