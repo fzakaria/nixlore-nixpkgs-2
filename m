@@ -1,27 +1,15 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpytop: init at 1.0.0
-Date: Tue, 04 Aug 2020 18:54:24 +0000
-Message-ID: <94625.rc465260654@nixpkgs.nixlore.dev>
-In-Reply-To: <94625.rc465232072@nixpkgs.nixlore.dev>
-References: <94625@nixpkgs.nixlore.dev> <94625.rc465232072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotty: 0.23.0-RC1 -> 0.26.0-RC1
+Date: Tue, 04 Aug 2020 18:56:40 +0000
+Message-ID: <94674.c668768056@nixpkgs.nixlore.dev>
+In-Reply-To: <94674@nixpkgs.nixlore.dev>
+References: <94674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94625#discussion_r465260654
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94674#issuecomment-668768056
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "aristocratos";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0cxyrk5a9j0ymll9h5b6jq48yjy9srcxh4rmsqk8w0d14prmflgg";
-> +  };
-> +
-> +  phases = [ "unpackPhase" "fixupPhase" "installPhase" ];
-
-Oh… I think `dontBuild` fell victim to cache eviction. m(
+LGTM
