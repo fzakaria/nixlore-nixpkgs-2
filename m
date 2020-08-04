@@ -1,22 +1,20 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lorri: 1.1.1 -> 1.2.0
-Date: Tue, 04 Aug 2020 15:58:33 +0000
-Message-ID: <94667.rc465157750@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2020 16:15:25 +0000
+Message-ID: <94667.r460966695@nixpkgs.nixlore.dev>
 In-Reply-To: <94667@nixpkgs.nixlore.dev>
 References: <94667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94667#discussion_r465157750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94667#pullrequestreview-460966695
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-> @@ -10,6 +10,7 @@ let mkPrefetchScript = tool: src: deps:
->  
->      dontUnpack = true;
->  
-> +    # TODO: nix-hash doesn’t need the whole nix closure bullshit
+Changes requested.
 
-I guess this was added by accident, right?
+Please either remove the mentioned comment or split it up into another commit and explain what it's actually for.
+
+  Awful in-joke
+Please use git-badc0de <https://oleg.fi/gists/posts/2020-08-04-git-badc0de.html> next time.
