@@ -1,36 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python: distlib: 0.3.0 -> 0.3.1
-Date: Tue, 04 Aug 2020 20:10:00 +0000
-Message-ID: <94679.patch.b71f862091a1@nixpkgs.nixlore.dev>
-In-Reply-To: <94679@nixpkgs.nixlore.dev>
-References: <94679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.1.1 -> 1.2.0
+Date: Tue, 04 Aug 2020 20:10:01 +0000
+Message-ID: <94667.merged.1596571801@nixpkgs.nixlore.dev>
+In-Reply-To: <94667@nixpkgs.nixlore.dev>
+References: <94667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/b71f862091a1809f6cdc2489499e240ff173ef5f
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94667
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/distlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
-index b9a92fb2cdbe..af9b82e42dc3 100644
---- a/pkgs/development/python-modules/distlib/default.nix
-+++ b/pkgs/development/python-modules/distlib/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "distlib";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "08fyi2r246733vharl2yckw20rilci28r91mzrnnvcr638inw5if";
-+    sha256 = "edf6116872c863e1aa9d5bb7cb5e05a022c519a4594dc703843343a9ddd9bff1";
-     extension = "zip";
-   };
- 
+Merged into master as c253216595572930316f2be737dc288a1da22558.
