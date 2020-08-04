@@ -1,29 +1,45 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/iso-image: make squashfs compression easily configurable
-Date: Tue, 04 Aug 2020 13:47:36 +0000
-Message-ID: <94660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/iso-image: make squashfs compression easily configurable
+Date: Tue, 04 Aug 2020 13:47:37 +0000
+Message-ID: <94660.patch.7f5000c78432@nixpkgs.nixlore.dev>
+In-Reply-To: <94660@nixpkgs.nixlore.dev>
+References: <94660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94660/commits/7f5000c784320747ac6736d722a3d18fb1099727
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-(Re)building the ISO image currently takes ~7min on a modern system, mostly due to `squashfs` compression of the store.
-Using `zstd` at level 6 instead of `xz` drops this to ~1 minute (at the cost of a somewhat increased size obviously). This is quite relevant, e.g. if you find yourself repeatedly building `iso` images with small changes. 
-
-While in theory the compression is already configurable in `nixos/lib/make-squashfs.nix`, `iso-image.nix` does not pass this option through in a friendly manner. Change this, so people who prefer fast build times over size can just set:
-`isoImage.squashfsCompression = "zstd -Xcompression-level 6"`
-
-This is not my personal motivation, but some people may also choose e.g. `zstd` for faster decompression.
-
-###### Things done
-
-Checked that the iso image still builds with these changes as well as with `zstd`compression set as hinted above.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94660
-base-commit: edd9e3e610318d6330f0d33451af767fbc6122fe
+ nixos/modules/installer/cd-dvd/iso-image.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 1cd2252ecf24..405fbfa10dbf 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -417,6 +417,14 @@ in
+       '';
+     };
+ 
++    isoImage.squashfsCompression = mkOption {
++      default = "xz -Xdict-size 100%";
++      description = ''
++        Compression settings to use for the squashfs nix store.
++      '';
++      example = "zstd -Xcompression-level 6";
++    };
++
+     isoImage.edition = mkOption {
+       default = "";
+       description = ''
+@@ -614,6 +622,7 @@ in
+     # Create the squashfs image that contains the Nix store.
+     system.build.squashfsStore = pkgs.callPackage ../../../lib/make-squashfs.nix {
+       storeContents = config.isoImage.storeContents;
++      comp = config.isoImage.squashfsCompression;
+     };
+ 
+     # Individual files to be included on the CD, outside of the Nix
