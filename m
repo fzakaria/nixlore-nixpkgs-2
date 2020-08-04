@@ -1,54 +1,41 @@
 From: "Farid Zakaria" <fmzakari@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add fzakaria
-Date: Tue, 04 Aug 2020 18:38:39 +0000
-Message-ID: <94672.patch.547f917fd81a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_jruby:_9.2.12.0_=E2=86=92_9.2.13.0?=
+Date: Tue, 04 Aug 2020 18:38:40 +0000
+Message-ID: <94672.patch.0a68d969cd40@nixpkgs.nixlore.dev>
 In-Reply-To: <94672@nixpkgs.nixlore.dev>
 References: <94672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94672/commits/547f917fd81a78bd3da395ef9e47f5a256c79059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94672/commits/0a68d969cd40a1e8c23f0e906e5deaebb4a8e33a
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                 | 6 ++++++
- pkgs/development/interpreters/jruby/default.nix | 7 ++++---
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/jruby/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5c1890b4dd43..699519ef901d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9267,4 +9267,10 @@
-     github = "deifactor";
-     githubId = 30192992;
-   };
-+  fzakaria = {
-+    name = "Farid Zakaria";
-+    email = "farid.m.zakaria@gmail.com";
-+    github = "fzakaria";
-+    githubId = 605070;
-+  };
- }
 diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index 6ce5eb905fc8..734ab78b4c54 100644
+index 734ab78b4c54..e4511da498c7 100644
 --- a/pkgs/development/interpreters/jruby/default.nix
 +++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -46,11 +46,12 @@ jruby = stdenv.mkDerivation rec {
-     libPath = "lib/${rubyEngine}/${rubyVersion.libDir}";
+@@ -2,15 +2,15 @@
+ 
+ let
+ # The version number here is whatever is reported by the RUBY_VERSION string
+-rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "3" "3" "";
++rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "5" "7" "";
+ jruby = stdenv.mkDerivation rec {
+   pname = "jruby";
+ 
+-  version = "9.2.12.0";
++  version = "9.2.13.0";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
+-    sha256 = "013c1q1n525y9ghp369z1jayivm9bw8c1x0g5lz7479hqhj62zrh";
++    sha256 = "0n5glz6xm3skrfihzn3g5awdxpjsqn2k8k46gv449rk2l50w5a3k";
    };
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Ruby interpreter written in Java";
-     homepage = "http://jruby.org/";
--    license = with stdenv.lib.licenses; [ cpl10 gpl2 lgpl21 ];
--    platforms = stdenv.lib.platforms.unix;
-+    license = with licenses; [ cpl10 gpl2 lgpl21 ];
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.fzakaria ];
-   };
- };
- in jruby.overrideAttrs (oldAttrs: {
+   buildInputs = [ makeWrapper ];
