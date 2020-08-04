@@ -1,44 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HTTPie ignores system certificates
-Date: Tue, 04 Aug 2020 14:58:29 +0000
-Message-ID: <94666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asynctest: disable tests on python >= 3.7
+Date: Tue, 04 Aug 2020 15:12:48 +0000
+Message-ID: <94655.merged.1596553968@nixpkgs.nixlore.dev>
+In-Reply-To: <94655@nixpkgs.nixlore.dev>
+References: <94655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94666
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94655
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-HTTPie does not know about certificates in `/etc/ssl/certs/ca-certificates.crt`.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add a new CA to the system certificates
-2. Run `http get <resource>` where `resource` needs the new CA
-3. Run `curl <resource>` to see that the system certificate actually works
-
-**Expected behavior**
-
-HTTPie should know about certificates in  `/etc/ssl/certs/ca-certificates.crt`.
-
-**Notify maintainers**
-
-@schneefux
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.54, NixOS, 20.09.20200801.840c782 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
- - channels(root): `"nixos-20.09pre236721.840c782d507, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-See also: https://github.com/jakubroztocil/httpie/issues/480
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94666
+Merged into master as 96be1a8909b0197d61aeceb715802583e06ddb99.
