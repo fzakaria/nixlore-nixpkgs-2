@@ -1,28 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sunpy: fix build
-Date: Tue, 04 Aug 2020 20:31:06 +0000
-Message-ID: <94113.c668810118@nixpkgs.nixlore.dev>
-In-Reply-To: <94113@nixpkgs.nixlore.dev>
-References: <94113@nixpkgs.nixlore.dev>
+Subject: Re: plasma5 + i3 ignore qt theme settings
+Date: Tue, 04 Aug 2020 20:51:14 +0000
+Message-ID: <94482.c668818691@nixpkgs.nixlore.dev>
+In-Reply-To: <94482@nixpkgs.nixlore.dev>
+References: <94482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94113#issuecomment-668810118
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482#issuecomment-668818691
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-
-Result of `nixpkgs-review pr 94113` [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-- python27Packages.towncrier
-
-- python37Packages.sunpy
-
-- python37Packages.towncrier
-
-- python38Packages.sunpy
-
-- python38Packages.towncrier
+Did you try using qt5ct?
