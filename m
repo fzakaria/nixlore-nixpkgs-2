@@ -1,24 +1,24 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: Patch to disable paid and native infobars
-Date: Tue, 04 Aug 2020 14:38:40 +0000
-Message-ID: <94626.c668635878@nixpkgs.nixlore.dev>
-In-Reply-To: <94626@nixpkgs.nixlore.dev>
-References: <94626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang, cc-wrapper: Move `--gcc-toolchain` logic into CC wrapper
+Date: Tue, 04 Aug 2020 14:39:16 +0000
+Message-ID: <94582.rc465101292@nixpkgs.nixlore.dev>
+In-Reply-To: <94582.rc464864500@nixpkgs.nixlore.dev>
+References: <94582@nixpkgs.nixlore.dev> <94582.rc464864500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94626#issuecomment-668635878
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94582#discussion_r465101292
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace 
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -265,6 +265,7 @@ stdenv.mkDerivation {
+>      ##
+>      + optionalString (isClang && libcxx == null && !(stdenv.targetPlatform.useLLVM or false) && gccForLibs != null) ''
+>  
+> +      echo "--gcc-toolchain=${gccForLibs}" >> $out/nix-support/cc-cflags
 
-> I'm not too sure about having this. I personally think it entirely fine to have these infobars, and don't they go away after first use?
+On macOS `libcxx != null` so it shouldn't. On the other hand it might be needed with `libcxxClang` and not have it.
 
-It appears that there's is some sort of a countdown: https://github.com/cassidyjames/ephemeral/blob/main/src/InfoBars/PaidInfoBar.vala
-Also I can confirm that both infobars will show again after some time.
-
-I don't see a problem with including this patch as it is optional and users can choose to enable it if they're aware of the "warnings".
-
- If you want I can break the patch into two - one for each infobar.
+We might need to also make cc-wrapper libgcc/compiler-rt aware (something we probably should do in general) to fix that case if it is indeed messed up for `libcxxClang`.
