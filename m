@@ -1,27 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alevy" <alevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add build action
-Date: Tue, 04 Aug 2020 16:39:59 +0000
-Message-ID: <94658.rc465184311@nixpkgs.nixlore.dev>
-In-Reply-To: <94658.patch.b38cc83f8b9f@nixpkgs.nixlore.dev>
-References: <94658@nixpkgs.nixlore.dev> <94658.patch.b38cc83f8b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 4.7.0 -> 4.8.0 (linux)
+Date: Tue, 04 Aug 2020 16:48:46 +0000
+Message-ID: <94669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#discussion_r465184311
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94669
+X-GitHub-Login: alevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-> @@ -0,0 +1,28 @@
-> [...]
-> +    steps:
-> +    - uses: actions/checkout@v2
-> +      with:
-> +        fetch-depth: 0
-> +    - uses: cachix/install-nix-action@v10
-> +      with:
-> +        nix_path: nixpkgs=.
-> +    - uses: kloenk/ofbuild@0.0.2
+###### Motivation for this change
 
-I think it makes a lot of sense to put the action into nixpkgs rather than being external.
+* Update to 4.8.0 on linux ([Slack for Linux - Release Notes](https://slack.com/intl/en-ru/release-notes/linux))
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94669
+base-commit: 2d6cbbe4627f6fe4a179c681537b0a3e4f59b732
