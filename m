@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python: certifi: 2020.4.5.1 -> 2020.4.5.2
-Date: Tue, 04 Aug 2020 20:09:47 +0000
-Message-ID: <94679.patch.4c91b527fbe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python: cffi: 1.14.0 -> 1.14.1
+Date: Tue, 04 Aug 2020 20:09:48 +0000
+Message-ID: <94679.patch.c5b27305a1a9@nixpkgs.nixlore.dev>
 In-Reply-To: <94679@nixpkgs.nixlore.dev>
 References: <94679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/4c91b527fbe550fd5e7c20f788ac6a6ad509dcb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/c5b27305a1a98dc0c2e1601331ab90510150e8a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/certifi/default.nix | 4 ++--
+ pkgs/development/python-modules/cffi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 94619956cff4..9e2bbc5c88dc 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index 85dcd72a9348..a8862010c479 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "certifi";
--  version = "2020.4.5.1";
-+  version = "2020.4.5.2";
+ if isPyPy then null else buildPythonPackage rec {
+   pname = "cffi";
+-  version = "1.14.0";
++  version = "1.14.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "06b5gfs7wmmipln8f3z928d2mmx2j4b3x7pnqmj6cvmyfh8v7z2i";
-+    sha256 = "5ad7e9a056d25ffa5082862e36f119f7f7cec6457fa07ee2f8c339814b80c9b1";
+-    sha256 = "1dn279gw5ql8i5n3s5v4rnv96rhhjjfn7xq729qbl5bs2954yf1d";
++    sha256 = "b2a2b0d276a136146e012154baefaea2758ef1f56ae9f4e01c612b0831e0bd2f";
    };
  
-   pythonImportsCheck = [ "certifi" ];
+   outputs = [ "out" "dev" ];
