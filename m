@@ -1,29 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add build action
-Date: Tue, 04 Aug 2020 20:43:41 +0000
-Message-ID: <94658.rc465318848@nixpkgs.nixlore.dev>
-In-Reply-To: <94658.rc465184311@nixpkgs.nixlore.dev>
-References: <94658@nixpkgs.nixlore.dev> <94658.rc465184311@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications segfaults
+Date: Tue, 04 Aug 2020 20:50:04 +0000
+Message-ID: <94645.c668818169@nixpkgs.nixlore.dev>
+In-Reply-To: <94645@nixpkgs.nixlore.dev>
+References: <94645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#discussion_r465318848
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94645#issuecomment-668818169
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-> @@ -0,0 +1,28 @@
-> [...]
-> +    steps:
-> +    - uses: actions/checkout@v2
-> +      with:
-> +        fetch-depth: 0
-> +    - uses: cachix/install-nix-action@v10
-> +      with:
-> +        nix_path: nixpkgs=.
-> +    - uses: kloenk/ofbuild@0.0.2
-
-The complete source code, or just the compile is asset?
-
-Also not exactly sure if she need a action.yml if we move it into nixpkgs
+I'm running `nix run -f. tdesktop -c telegram-desktop` on current latest channels and I don't experience such crash. Do you have `$QT_PLUGIN_PATH` set to something? BTW, maybe it's not related but I see you are on Kernel 5.4.54 which is a bit old - currently we are at 5.7.11.
