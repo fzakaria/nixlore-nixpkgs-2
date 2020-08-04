@@ -1,27 +1,26 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-sql-exporter: init at 0.3.0
-Date: Tue, 04 Aug 2020 19:12:07 +0000
-Message-ID: <94673.rc465270028@nixpkgs.nixlore.dev>
-In-Reply-To: <94673.patch.d447c2413cba@nixpkgs.nixlore.dev>
-References: <94673@nixpkgs.nixlore.dev> <94673.patch.d447c2413cba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add build action
+Date: Tue, 04 Aug 2020 19:16:28 +0000
+Message-ID: <94658.c668776695@nixpkgs.nixlore.dev>
+In-Reply-To: <94658@nixpkgs.nixlore.dev>
+References: <94658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94673#discussion_r465270028
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#issuecomment-668776695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sql.nix b/nixos/modules/services/monitoring/prometheus/exporters/sql.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +with lib;
-> +let
-> +  cfg = config.services.prometheus.exporters.sql;
-> +in
-> +{
-> +  extraOpts = {
-> +    configFile = lib.mkOption {
-> +      type = with types; nullOr path;
+> > It's to migrate responsibilities from ofborg.
+> 
+> Do you mean that this is intended to replace ofborg?
 
-Not sure if this should be made required, i.e. simply `path`. In the future the module might get extended with yaml generation via Nix configuration, then we would need `nullOr path` anyway. But going from `path` to `nullOr path` seems to be a non-breaking change.
+Ideally yes. It's less maintenance effort in long term if we offload the github api integration to github itself. There have been some problems with webhooks in the past if I remember correctly. Also the current UI for logs is not as good as having the log output directly in github itself. But I also would like to hear @grahamc opinion on that.
+
+> 
+> > The idea is to combined this with a binary cache
+> 
+> Who has write access to this binary cache?
+
+The Github CI and repo admins. The signing key would be stored in github itself. @domenkozar offered to host it. In any case it would be kept separate from hydra.
