@@ -1,33 +1,64 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "Michael Faille" <michael@faille.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tanka: init at v0.11.1
-Date: Tue, 04 Aug 2020 13:19:05 +0000
-Message-ID: <94659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tanka: init at v0.11.1
+Date: Tue, 04 Aug 2020 13:19:06 +0000
+Message-ID: <94659.patch.ddc91f6fdca7@nixpkgs.nixlore.dev>
+In-Reply-To: <94659@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659/commits/ddc91f6fdca792faf0cbc0f098af7462bf9aeb92
 X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Tanka is a tool built by Grafana and Redhat to facilitate Kubernetes assets on jsonnet format.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94659
-base-commit: b4fc816b440c73e0be39a8db7555bffefe1e61a0
+ .../networking/cluster/tanka/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/tanka/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
+new file mode 100644
+index 000000000000..b4900a2018d7
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tanka/default.nix
+@@ -0,0 +1,25 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "tanka";
++  version = "0.11.1";
++
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0hp10qgalglsdhh6z6v4azh2hsr89mdrv1g5lssfl5jyink409yd";
++  };
++
++  vendorSha256 = "15x8fqz2d2793ivgxpd9jyr34njzi1xpyxdlfyj1b01n2vr3xg4m";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
++
++  meta = with lib; {
++    description = "Flexible, reusable and concise configuration for Kubernetes";
++    homepage = "https://github.com/grafana/tanka/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mikefaille ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6cd026e45b86..b6da506c81a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22770,6 +22770,8 @@ in
+ 
+   tambura = callPackage ../applications/audio/tambura { };
+ 
++  tanka = callPackage ../applications/networking/cluster/tanka { };
++
+   teams = callPackage ../applications/networking/instant-messengers/teams { };
+ 
+   teamspeak_client = libsForQt512.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
