@@ -1,32 +1,37 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Tue, 04 Aug 2020 03:47:34 +0000
-Message-ID: <94637@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] gcc: Fix building libgccjit on darwin, using strip -x
+Date: Tue, 04 Aug 2020 03:47:35 +0000
+Message-ID: <94637.patch.038e86ffbb76@nixpkgs.nixlore.dev>
+In-Reply-To: <94637@nixpkgs.nixlore.dev>
+References: <94637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637/commits/038e86ffbb76bd54b922e68f5514102e36bec96b
 X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To allow macOS/darwin users to build Emacs with the native-comp feature. These changes are all for problems that on Darwin, result in broken binary installs and failures to resolve the emacs derivation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The default `strip` invocation tries to strip global symbols from the
+library, and refuses because those are indirect symbol table
+references.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94637
-base-commit: ef55e4b525e4038419026476dfc9df36df2c821f
+ pkgs/development/compilers/gcc/common/pre-configure.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index fff490148007..e4a7cfb4287c 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -49,3 +49,11 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ + lib.optionalString (hostPlatform.isDarwin) ''
+   export ac_cv_func_aligned_alloc=no
+ ''
++
++# In order to properly install on macOS Catalina, strip(1) upon
++# installation must not remove external symbols, otherwise the install
++# step errors with "symbols referenced by indirect symbol table
++# entries that can't be stripped".
+++ lib.optionalString (hostPlatform.isDarwin) ''
++  export STRIP='strip -x'
++''
