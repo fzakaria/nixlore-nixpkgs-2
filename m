@@ -1,44 +1,32 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dockerTools.buildImage layers are 2x too big
-Date: Tue, 04 Aug 2020 03:13:33 +0000
-Message-ID: <94636@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] emacs: Make gccemacs build on darwin
+Date: Tue, 04 Aug 2020 03:47:34 +0000
+Message-ID: <94637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94636
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using dockerTools.buildImage, files specified as contents get added twice, resulting in an image twice too big: first by mkPureLayer (or mkRootLayer), without the /nix/store/* prefix path, directly in /, then by the layerClosures and newFiles handling of buildImage, that will pull in all the very same packages in /nix/store as separate copies.
+###### Motivation for this change
+To allow macOS/darwin users to build Emacs with the native-comp feature. These changes are all for problems that on Darwin, result in broken binary installs and failures to resolve the emacs derivation.
 
-**To Reproduce**
-1. Create an image with docker image name `${IMG}` using `buildImage`, then `docker load < result`
-2. `docker run -t -i ${IMG} ls -lid /bin/bash /nix/store/*bash-interactive*/bin/bash`
+###### Things done
 
-You'll see that the two files have different inode numbers. The same data is copied twice.
-Or you can `docker history ${IMG}` and see that layers are twice the expected size.
-
-**Expected behavior**
-Somehow the files should be copied only once. The two copies should be either as symlinks or hardlinks. In the latter case, the two steps of mkPureLayer then newFiles handling should happen in a single command that can thus share the hardlinks.
-
-This requires some major refactoring of buildImage.
-
-For added points, separate layer computation from image computation, so when chaining multiple layers, we don't need to pack then unpack N images each of N layers, which consumes O(N^2) resources both in cpu time and disk space.
-
-For yet more points, make it so that layers can be built that are independent from each other will be built in parallel, instead of requiring a total order of layers.
-
-Bonus: instead of running runAsRoot commands in a virtual machine, what about using the *much* lighter weight fakeroot, just like Debian does. This might even remove the need for two vastly separate cases mkPureLayer vs mkRootLayer.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@roberth @utdemir @alexbiehl @nlewo @grahamc
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94636
+GitHub: https://github.com/NixOS/nixpkgs/pull/94637
+base-commit: ef55e4b525e4038419026476dfc9df36df2c821f
