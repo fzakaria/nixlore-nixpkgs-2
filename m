@@ -1,12 +1,12 @@
 From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] emacs: use -B flags for native compilation dependencies
-Date: Tue, 04 Aug 2020 03:47:43 +0000
-Message-ID: <94637.patch.6ad323d0a02c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] emacs: use -B flags for native compilation dependencies
+Date: Tue, 04 Aug 2020 03:47:44 +0000
+Message-ID: <94637.patch.04fffd6cae88@nixpkgs.nixlore.dev>
 In-Reply-To: <94637@nixpkgs.nixlore.dev>
 References: <94637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637/commits/6ad323d0a02cf2afd857a4f30cfce8277a0e11cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637/commits/04fffd6cae88e676a13fa94e1f7abdaa3156e707
 X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,39 +18,38 @@ libraries) without adjusting any environmental flags: So, no need to
 wrap the program for a PATH entry containing binutils, and no need to
 explicitly pass a linker path anymore.
 ---
- pkgs/applications/editors/emacs/generic.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/emacs/generic.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 46c6a982d404..b2d9b9a1367f 100644
+index b2d9b9a1367f..9a19fb787e12 100644
 --- a/pkgs/applications/editors/emacs/generic.nix
 +++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -68,11 +68,15 @@ in stdenv.mkDerivation {
+@@ -67,13 +67,14 @@ in stdenv.mkDerivation {
+ 
      # Make native compilation work both inside and outside of nix build
      (lib.optionalString nativeComp (let
-       libPath = (lib.concatStringsSep " "
--        (builtins.map (x: ''\"-L${x}\"'') [
-+        (builtins.map (x: ''\"-B${x}\"'') [
+-      libPath = (lib.concatStringsSep " "
++      backendPath = (lib.concatStringsSep " "
+         (builtins.map (x: ''\"-B${x}\"'') [
++          # Paths necessary so the JIT compiler finds its libraries:
            "${lib.getLib libgccjit}/lib"
-           "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
-           "${lib.getLib stdenv.cc.cc}/lib"
+-          "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
+-          "${lib.getLib stdenv.cc.cc}/lib"
++          "${lib.getLib libgccjit}/lib/gcc"
            "${lib.getLib stdenv.cc.libc}/lib"
-+          "${lib.getBin stdenv.cc.cc}"
-+          "${lib.getBin stdenv.cc.cc}"
-+          "${lib.getBin stdenv.cc.bintools}"
-+          "${lib.getBin stdenv.cc.bintools.bintools}"
-         ]));
+-          "${lib.getBin stdenv.cc.cc}"
++
++          # Executable paths necessary for compilation (ld, as):
+           "${lib.getBin stdenv.cc.cc}"
+           "${lib.getBin stdenv.cc.bintools}"
+           "${lib.getBin stdenv.cc.bintools.bintools}"
+@@ -81,7 +82,7 @@ in stdenv.mkDerivation {
      in ''
        substituteInPlace lisp/emacs-lisp/comp.el --replace \
-@@ -156,11 +160,6 @@ in stdenv.mkDerivation {
-         "$out/bin/emacs"
-       patchelf --add-needed "libXcursor.so.1" "$out/bin/emacs"
-     '')
--
--    (lib.optionalString nativeComp ''
--      wrapProgram $out/bin/emacs-* --prefix PATH : "${lib.makeBinPath [ stdenv.cc.bintools stdenv.cc.bintools.bintools ]}"
--    '')
--
+         "(defcustom comp-native-driver-options nil" \
+-        "(defcustom comp-native-driver-options '(${libPath})"
++        "(defcustom comp-native-driver-options '(${backendPath})"
+     ''))
+     ""
    ];
- 
-   passthru = {
