@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications segfaults
-Date: Tue, 04 Aug 2020 07:43:05 +0000
-Message-ID: <94645.c668437432@nixpkgs.nixlore.dev>
-In-Reply-To: <94645@nixpkgs.nixlore.dev>
-References: <94645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: install prompt_spaceship_setup
+Date: Tue, 04 Aug 2020 07:46:48 +0000
+Message-ID: <94604.c668439120@nixpkgs.nixlore.dev>
+In-Reply-To: <94604@nixpkgs.nixlore.dev>
+References: <94604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94645#issuecomment-668437432
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94604#issuecomment-668439120
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, other Qt applications segfault too.
+does this make available a function to setup spaceship ? Note that there is a home-manager module.
