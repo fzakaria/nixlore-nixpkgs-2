@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: change doCheck default to true
-Date: Tue, 04 Aug 2020 06:23:03 +0000
-Message-ID: <94632.rc464825303@nixpkgs.nixlore.dev>
-In-Reply-To: <94632.patch.cea7cd902eb4@nixpkgs.nixlore.dev>
-References: <94632@nixpkgs.nixlore.dev> <94632.patch.cea7cd902eb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: remove branch restriction
+Date: Tue, 04 Aug 2020 06:27:58 +0000
+Message-ID: <94641.c668405917@nixpkgs.nixlore.dev>
+In-Reply-To: <94641@nixpkgs.nixlore.dev>
+References: <94641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94632#discussion_r464825303
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94641#issuecomment-668405917
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-> @@ -13,6 +13,8 @@ buildGoModule rec {
->  
->    vendorSha256 = "05vnysr5r3hbayss1pyifgp989kjw81h95iack8ady62k6ys5njl";
->  
-> +  doCheck = false;
+Why would we care about these types of fixes on a branch that is going to be abandoned after a few months?
 
-How do you plan to enable them?
+I think dealing with this on master will be enough trouble.
