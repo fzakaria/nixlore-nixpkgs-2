@@ -1,27 +1,73 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patchShebangs: performance/readability optimization
-Date: Tue, 04 Aug 2020 22:40:29 +0000
-Message-ID: <94642.rc465369789@nixpkgs.nixlore.dev>
-In-Reply-To: <94642.rc465360973@nixpkgs.nixlore.dev>
-References: <94642@nixpkgs.nixlore.dev> <94642.rc465360973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
+Date: Tue, 04 Aug 2020 22:43:16 +0000
+Message-ID: <94659.c668860718@nixpkgs.nixlore.dev>
+In-Reply-To: <94659@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642#discussion_r465369789
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#issuecomment-668860718
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -50,29 +50,29 @@ patchShebangs() {
-> [...]
-> 
-> -        if $(echo "$oldPath" | grep -q "/bin/env$"); then
-> +        if [[ "$oldPath" == *"/bin/env" ]]; then
->              # Check for unsupported 'env' functionality:
->              # - options: something starting with a '-'
->              # - environment variables: foo=bar
-> -            if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
-> +            if [[ "$arg0" == "-"* ]] || [[ "$arg0" == *"="* ]]; then
+Yessir ! I never saw that. But, I will in the future !
 
-I did not even no this was possible.
+Le mar. 4 août 2020 18:21, Timothy Stott <notifications@github.com> a
+écrit :
+
+> *@timstott* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/applications/networking/cluster/tanka/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/94659#discussion_r465362893>:
+>
+> > @@ -0,0 +1,23 @@
+>
+> +{ buildGoModule, fetchFromGitHub, lib }:
+>
+> +
+>
+> +buildGoModule rec {
+>
+> +  pname = "tanka";
+>
+> +  version = "0.11.1";
+>
+> +
+>
+> +  src = fetchFromGitHub {
+>
+> +    owner = "grafana";
+>
+> +    repo = pname;
+>
+> +    rev = "v${version}";
+>
+> +    sha256 = "0hp10qgalglsdhh6z6v4azh2hsr89mdrv1g5lssfl5jyink409yd";
+>
+> +  };
+>
+> +
+>
+> +  vendorSha256 = "15x8fqz2d2793ivgxpd9jyr34njzi1xpyxdlfyj1b01n2vr3xg4m";
+>
+> +
+>
+>
+> 🙋 Could we please set the package version main.Version=${version} via
+> buildFlagsArray.
+>
+> As an example the gopass package:
+>
+> https://github.com/NixOS/nixpkgs/blob/e3cba5aad991a0f355545fc0b069cbf987b577d0/pkgs/tools/security/gopass/default.nix#L25
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/94659#pullrequestreview-461216512>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAHO2FHDQBZE5LXUE3PWBB3R7CCU7ANCNFSM4PUMTNOQ>
+> .
+>
