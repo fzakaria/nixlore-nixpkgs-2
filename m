@@ -1,66 +1,100 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stdenv/patchShebangs: use builtins where possible
-Date: Tue, 04 Aug 2020 05:57:05 +0000
-Message-ID: <94642.patch.ab4c35982269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stdenv/patchShebangs: consistent conditional tests
+Date: Tue, 04 Aug 2020 05:57:06 +0000
+Message-ID: <94642.patch.cb1654ff9229@nixpkgs.nixlore.dev>
 In-Reply-To: <94642@nixpkgs.nixlore.dev>
 References: <94642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642/commits/ab4c35982269e8f1f15e07afa7fedf65c749f276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94642/commits/cb1654ff92299eb8b7ab3ee609e1555fae117097
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builtins for small input sizes should be faster due to less forking.
+according to shellcheck [[ foo == "bla" ]] && [[ ... ]] has better posix
+semantics over [ foo = "bla" -a ... ]. It is also easier to read.
 ---
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../setup-hooks/patch-shebangs.sh             | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index b48b0c50f577..fa90a6fd8054 100644
+index fa90a6fd8054..bd254be24f96 100644
 --- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
 +++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -50,8 +50,8 @@ patchShebangs() {
-     while IFS= read -r -d $'\0' f; do
-         isScript "$f" || continue
+@@ -24,10 +24,10 @@ fixupOutputHooks+=(patchShebangsAuto)
+ patchShebangs() {
+     local pathName
  
--        oldInterpreterLine=$(head -1 "$f" | tail -c+3)
--        read -r oldPath arg0 args <<< "$oldInterpreterLine"
-+        read -r oldInterpreterLine < "$f"
-+        read -r oldPath arg0 args <<< "${oldInterpreterLine:3}"
+-    if [ "$1" = "--host" ]; then
++    if [[ "$1" == "--host" ]]; then
+         pathName=HOST_PATH
+         shift
+-    elif [ "$1" = "--build" ]; then
++    elif [[ "$1" == "--build" ]]; then
+         pathName=PATH
+         shift
+     fi
+@@ -41,7 +41,7 @@ patchShebangs() {
+     local oldInterpreterLine
+     local newInterpreterLine
  
-         if [ -z "$pathName" ]; then
-             if [ -n "$strictDeps" ] && [[ "$f" = "$NIX_STORE"* ]]; then
-@@ -61,11 +61,11 @@ patchShebangs() {
-             fi
-         fi
+-    if [ $# -eq 0 ]; then
++    if [[ $# -eq 0 ]]; then
+         echo "No arguments supplied to patchShebangs" >&2
+         return 0
+     fi
+@@ -53,8 +53,8 @@ patchShebangs() {
+         read -r oldInterpreterLine < "$f"
+         read -r oldPath arg0 args <<< "${oldInterpreterLine:3}"
  
--        if $(echo "$oldPath" | grep -q "/bin/env$"); then
-+        if [[ "$oldPath" == *"/bin/env" ]]; then
+-        if [ -z "$pathName" ]; then
+-            if [ -n "$strictDeps" ] && [[ "$f" = "$NIX_STORE"* ]]; then
++        if [[ -z "$pathName" ]]; then
++            if [[ -n $strictDeps && $f == "$NIX_STORE"* ]]; then
+                 pathName=HOST_PATH
+             else
+                 pathName=PATH
+@@ -65,14 +65,14 @@ patchShebangs() {
              # Check for unsupported 'env' functionality:
              # - options: something starting with a '-'
              # - environment variables: foo=bar
--            if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
-+            if [[ "$arg0" == "-"* ]] || [[ "$arg0" == *"="* ]]; then
+-            if [[ "$arg0" == "-"* ]] || [[ "$arg0" == *"="* ]]; then
++            if [[ $arg0 == "-"* || $arg0 == *"="* ]]; then
                  echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)" >&2
                  exit 1
              fi
-@@ -84,13 +84,15 @@ patchShebangs() {
-         fi
  
-         # Strip trailing whitespace introduced when no arguments are present
--        newInterpreterLine="$(echo "$newPath $args" | sed 's/[[:space:]]*$//')"
-+        newInterpreterLine="$newPath $args"
-+        newInterpreterLine=${newInterpreterLine%${newInterpreterLine##*[![:space:]]}}
+             newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
+         else
+-            if [ "$oldPath" = "" ]; then
++            if [[ -z $oldPath ]]; then
+                 # If no interpreter is specified linux will use /bin/sh. Set
+                 # oldpath="/bin/sh" so that we get /nix/store/.../sh.
+                 oldPath="/bin/sh"
+@@ -87,8 +87,8 @@ patchShebangs() {
+         newInterpreterLine="$newPath $args"
+         newInterpreterLine=${newInterpreterLine%${newInterpreterLine##*[![:space:]]}}
  
-         if [ -n "$oldPath" -a "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ]; then
-             if [ -n "$newPath" -a "$newPath" != "$oldPath" ]; then
+-        if [ -n "$oldPath" -a "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ]; then
+-            if [ -n "$newPath" -a "$newPath" != "$oldPath" ]; then
++        if [[ -n "$oldPath" && "${oldPath:0:${#NIX_STORE}}" != "$NIX_STORE" ]]; then
++            if [[ -n "$newPath" ]] && [[ "$newPath" != "$oldPath" ]]; then
                  echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
                  # escape the escape chars so that sed doesn't interpret them
--                escapedInterpreterLine=$(echo "$newInterpreterLine" | sed 's|\\|\\\\|g')
-+                escapedInterpreterLine=${newInterpreterLine//\\/\\\\}
-+
-                 # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
-                 timestamp=$(mktemp)
-                 touch -r "$f" "$timestamp"
+                 escapedInterpreterLine=${newInterpreterLine//\\/\\\\}
+@@ -107,12 +107,12 @@ patchShebangs() {
+ }
+ 
+ patchShebangsAuto () {
+-    if [ -z "${dontPatchShebangs-}" -a -e "$prefix" ]; then
++    if [[ -z "${dontPatchShebangs-}" && -e "$prefix" ]]; then
+ 
+         # Dev output will end up being run on the build platform. An
+         # example case of this is sdl2-config. Otherwise, we can just
+         # use the runtime path (--host).
+-        if [ "$output" != out ] && [ "$output" = "$outputDev" ]; then
++        if [[ "$output" != out && "$output" = "$outputDev" ]]; then
+             patchShebangs --build "$prefix"
+         else
+             patchShebangs --host "$prefix"
