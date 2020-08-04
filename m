@@ -1,31 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asynctest: disable tests on python >= 3.7
-Date: Tue, 04 Aug 2020 11:04:37 +0000
-Message-ID: <94655.patch.c14f5c562ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <94655@nixpkgs.nixlore.dev>
-References: <94655@nixpkgs.nixlore.dev>
+Subject: Re: sshd: AuthorizedKeysCommand permissions problem
+Date: Tue, 04 Aug 2020 11:35:14 +0000
+Message-ID: <94653.c668543553@nixpkgs.nixlore.dev>
+In-Reply-To: <94653@nixpkgs.nixlore.dev>
+References: <94653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94655/commits/c14f5c562ce28a0232196a5fd84afd059aa4f3d9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94653#issuecomment-668543553
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asynctest/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+See `nixos/modules/services/misc/sssd.nix` for an example. This is configuration I include in my `nixops` network for every machine:
+```
+    environment.etc."ssh/auth" = {
+      mode = "0555";
+      text = ''
+        #!${pkgs.stdenv.shell}
+        . /etc/ssh/auth.env
+        ${pkgs.openldap}/bin/ldapsearch \
+          -H "$LDAP_URI" \
+          -w "$LDAP_PASSWORD" \
+          -D "$LDAP_BIND_DN" \
+          -b "$LDAP_BASE_DN" \
+          -o ldif-wrap=no \
+          "(sAMAccountName=$1)" sshPublicKeys | ${pkgs.gnused}/bin/sed -n 's/^[ \t]*sshPublicKeys:[ \t]*\(.*\)/\1/p'
+      '';
+    };
 
-diff --git a/pkgs/development/python-modules/asynctest/default.nix b/pkgs/development/python-modules/asynctest/default.nix
-index d36328d7225b..dda3d35f6add 100644
---- a/pkgs/development/python-modules/asynctest/default.nix
-+++ b/pkgs/development/python-modules/asynctest/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   '';
- 
-   # https://github.com/Martiusweb/asynctest/issues/132
--  doCheck = pythonOlder "3.8";
-+  doCheck = pythonOlder "3.7";
- 
-   checkPhase = ''
-     ${python.interpreter} -m unittest test
+    deployment.keys."auth.env" = {
+      user = "nobody";
+      group = "nogroup";
+      permissions = "0400";
+      destDir = "/etc/ssh";
+      keyFile = ../keys/auth.env;
+    };
+```
