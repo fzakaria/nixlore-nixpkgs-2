@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME gtd app
-Date: Tue, 04 Aug 2020 13:20:03 +0000
-Message-ID: <93370.c668592530@nixpkgs.nixlore.dev>
-In-Reply-To: <93370@nixpkgs.nixlore.dev>
-References: <93370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ser2net: 4.1.8 -> 4.2.0
+Date: Tue, 04 Aug 2020 13:21:11 +0000
+Message-ID: <93156.merged.1596547271@nixpkgs.nixlore.dev>
+In-Reply-To: <93156@nixpkgs.nixlore.dev>
+References: <93156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93370#issuecomment-668592530
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93156
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a branch I can checkout and try? Too lazy to copy and paste and create files :smile_cat:
+Merged into master as b421e80b744c8e9fd7c732eebbb9bcf43b478461.
