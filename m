@@ -1,32 +1,66 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows: add build action
-Date: Tue, 04 Aug 2020 12:48:04 +0000
-Message-ID: <94658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add build action
+Date: Tue, 04 Aug 2020 12:48:05 +0000
+Message-ID: <94658.patch.b38cc83f8b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <94658@nixpkgs.nixlore.dev>
+References: <94658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658/commits/b38cc83f8b9f6082691ea123c553355d634ee1ed
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add a github build action to build on macos and ubuntu
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94658
-base-commit: f2997db610f92bf6bf2bf292455bdb96650c91d7
+ .github/CODEOWNERS          |  1 +
+ .github/workflows/build.yml | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 .github/workflows/build.yml
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 4be9ae506ea1..52a4098a3717 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -12,6 +12,7 @@
+ 
+ # GitHub actions
+ /.github/workflows @Mic92 @zowoq
++/.github/workflows/build.yml @Mic92 @Kloenk
+ 
+ # EditorConfig
+ /.editorconfig @Mic92 @zowoq
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+new file mode 100644
+index 000000000000..2b6190bc7620
+--- /dev/null
++++ b/.github/workflows/build.yml
+@@ -0,0 +1,28 @@
++name: "Build Packages"
++
++on:
++  pull_request:
++    branches:
++      - master
++
++jobs:
++  macos:
++    runs-on: macos-latest
++    steps:
++    - uses: actions/checkout@v2
++      with:
++        fetch-depth: 0
++    - uses: cachix/install-nix-action@v10
++      with:
++        nix_path: nixpkgs=.
++    - uses: kloenk/ofbuild@0.0.2
++  ubuntu:
++    runs-on: ubuntu-latest
++    steps:
++    - uses: actions/checkout@v2
++      with:
++        fetch-depth: 0
++    - uses: cachix/install-nix-action@v10
++      with:
++        nix_path: nixpkgs=.
++    - uses: kloenk/ofbuild@0.0.2
