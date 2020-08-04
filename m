@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python: deform: 2.0.8 -> 2.0.10
-Date: Tue, 04 Aug 2020 20:09:59 +0000
-Message-ID: <94679.patch.97ef57632064@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python: distlib: 0.3.0 -> 0.3.1
+Date: Tue, 04 Aug 2020 20:10:00 +0000
+Message-ID: <94679.patch.b71f862091a1@nixpkgs.nixlore.dev>
 In-Reply-To: <94679@nixpkgs.nixlore.dev>
 References: <94679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/97ef576320644092e39e37b2217566047412451a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/b71f862091a1809f6cdc2489499e240ff173ef5f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deform/default.nix | 4 ++--
+ pkgs/development/python-modules/distlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deform/default.nix b/pkgs/development/python-modules/deform/default.nix
-index 8ede226d38b2..a3fd0f2b8f53 100644
---- a/pkgs/development/python-modules/deform/default.nix
-+++ b/pkgs/development/python-modules/deform/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
+index b9a92fb2cdbe..af9b82e42dc3 100644
+--- a/pkgs/development/python-modules/distlib/default.nix
++++ b/pkgs/development/python-modules/distlib/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "deform";
--  version = "2.0.8";
-+  version = "2.0.10";
+   pname = "distlib";
+-  version = "0.3.0";
++  version = "0.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8936b70c622406eb8c8259c88841f19eb2996dffcf2bac123126ada851da7271";
-+    sha256 = "2f4e98a5b5bdcdfff9a62f88bd17c7ee378b7c8be61738797442eed5b961d3d2";
+-    sha256 = "08fyi2r246733vharl2yckw20rilci28r91mzrnnvcr638inw5if";
++    sha256 = "edf6116872c863e1aa9d5bb7cb5e05a022c519a4594dc703843343a9ddd9bff1";
+     extension = "zip";
    };
  
-   postPatch = ''
