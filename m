@@ -1,81 +1,67 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] mesa: fold override of patchelf inside whole build
-Date: Tue, 04 Aug 2020 20:09:09 +0000
-Message-ID: <94679.patch.9febe2f8fcf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3.pkgs.matplotlib: 3.2.1 -> 3.3.0
+Date: Tue, 04 Aug 2020 20:09:10 +0000
+Message-ID: <94679.patch.8e5e7e2ad82a@nixpkgs.nixlore.dev>
 In-Reply-To: <94679@nixpkgs.nixlore.dev>
 References: <94679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/9febe2f8fcf302b98643ea035824ba82b1b28d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679/commits/8e5e7e2ad82a9432970fca6d066c5ce11bb19b8a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding it just for .drivers had the advantage of limiting rebuilds,
-but it seems less clean and apparently it can interact a bit surprisingly
-with some other overrides.  /cc #94444.
-Also this will get removed once patchelf gets updated.
 ---
- pkgs/development/libraries/mesa/default.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix             | 18 +-----------------
- 2 files changed, 12 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 7 ++++---
+ pkgs/development/python-modules/matplotlib/setup.cfg   | 3 +++
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 10540e5e3039..9a2eda5e7104 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -4,6 +4,7 @@
- , llvmPackages, libffi, libomxil-bellagio, libva-minimal
- , libelf, libvdpau, python3Packages
- , libglvnd
-+, patchelf, autoreconfHook, fetchFromGitHub
- , enableRadv ? true
- , galliumDrivers ? ["auto"]
- , driDrivers ? ["auto"]
-@@ -126,6 +127,16 @@ stdenv.mkDerivation {
-   depsBuildBuild = [ pkgconfig ];
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 03afcfe75ae3..774fbc287937 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchPypi, python, buildPythonPackage, isPy3k, pycairo, backports_functools_lru_cache
+ , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
+ , freetype, libpng, pkgconfig, mock, pytz, pygobject3, gobject-introspection
++, pillow
+ , enableGhostscript ? true, ghostscript ? null, gtk3
+ , enableGtk3 ? false, cairo
+ # darwin has its own "MacOSX" backend
+@@ -19,14 +20,14 @@ assert enableTk -> (tcl != null)
+ assert enableQt -> pyqt5 != null;
  
-   nativeBuildInputs = [
-+    (patchelf.overrideAttrs (pa: {
-+      src = fetchFromGitHub {
-+        owner = "NixOS";
-+        repo = "patchelf";
-+        rev = "61bc10176"; # current master; what matters is merge of #225
-+        sha256 = "0cy77mn77w3mn64ggp20f4ygnbxfjmddhjjhfwkva53lsirg6w93";
-+      };
-+      nativeBuildInputs = pa.nativeBuildInputs or [] ++ [ autoreconfHook ];
-+    }))
-+  ] ++ [
-     pkgconfig meson ninja
-     intltool bison flex file
-     python3Packages.python python3Packages.Mako
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4fdd8ca992ad..9f616a4a51e9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14035,23 +14035,7 @@ in
-     llvmPackages = llvmPackages_9;
-     inherit (darwin.apple_sdk.frameworks) OpenGL;
-     inherit (darwin.apple_sdk.libs) Xplugin;
--  }
--    # Temporary fix for .drivers that avoids causing lots of rebuilds; see #91145
--     // { drivers = (mesa.overrideAttrs (a: {
--            nativeBuildInputs = [
--              (patchelf.overrideAttrs (pa: {
--                src = fetchFromGitHub {
--                  owner = "NixOS";
--                  repo = "patchelf";
--                  rev = "61bc10176"; # current master; what matters is merge of #225
--                  sha256 = "0cy77mn77w3mn64ggp20f4ygnbxfjmddhjjhfwkva53lsirg6w93";
--                };
--                nativeBuildInputs = pa.nativeBuildInputs or [] ++ [ autoreconfHook ];
--              }))
--            ] ++ a.nativeBuildInputs or [];
--          })).drivers;
--        }
--    ;
-+  };
+ buildPythonPackage rec {
+-  version = "3.2.1";
++  version = "3.3.0";
+   pname = "matplotlib";
  
-   mesa_glu =  callPackage ../development/libraries/mesa-glu {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ffe2f9cdcea1086fc414e82f42271ecf1976700b8edd16ca9d376189c6d93aee";
++    sha256 = "24e8db94948019d531ce0bcd637ac24b1c8f6744ac86d2aa0eb6dbaeb1386f82";
+   };
+ 
+   XDG_RUNTIME_DIR = "/tmp";
+@@ -39,7 +40,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs =
+     [ cycler dateutil numpy pyparsing tornado freetype kiwisolver
+-      libpng mock pytz ]
++      libpng mock pytz pillow ]
+     ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
+     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
+     ++ stdenv.lib.optionals enableQt [ pyqt5 ];
+diff --git a/pkgs/development/python-modules/matplotlib/setup.cfg b/pkgs/development/python-modules/matplotlib/setup.cfg
+index 6f81985efa44..6a7738627651 100644
+--- a/pkgs/development/python-modules/matplotlib/setup.cfg
++++ b/pkgs/development/python-modules/matplotlib/setup.cfg
+@@ -1,2 +1,5 @@
+ [directories]
+ basedirlist = .
++
++[libs]
++system_freetype = true
