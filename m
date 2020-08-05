@@ -1,131 +1,137 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rust-cbindgen_0_14_1 -> rust-cbindgen_latest: 0.14.1 -> 0.14.3
-Date: Wed, 05 Aug 2020 17:35:39 +0000
-Message-ID: <94746.patch.3a9edda794bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nspr_latest: init at 4.26
+Date: Wed, 05 Aug 2020 17:35:40 +0000
+Message-ID: <94746.patch.de38facb6675@nixpkgs.nixlore.dev>
 In-Reply-To: <94746@nixpkgs.nixlore.dev>
 References: <94746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746/commits/3a9edda794bd6356efec2c78a2758740e25fa86c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746/commits/de38facb667502825b3d4dcdfc406c45ff57db22
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-firefox 79 requires this version
+firefox 79 needs this
 
-based on dc5a3f9f138fd115c83f822cfc50233073bc9c45
+based on cebca41b3c942568d1fc37ad963d428273e4a846
 ---
- .../networking/browsers/firefox/common.nix    |  4 +--
- .../tools/rust/cbindgen/0_14_1.nix            | 29 -------------------
- .../tools/rust/cbindgen/0_14_3.nix            | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 32 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/tools/rust/cbindgen/0_14_1.nix
- create mode 100644 pkgs/development/tools/rust/cbindgen/0_14_3.nix
+ .../networking/browsers/firefox/common.nix    |  6 ++-
+ pkgs/development/libraries/nspr/latest.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +-
+ 3 files changed, 60 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/nspr/latest.nix
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 7db7c7addfe2..506b5c70b921 100644
+index 506b5c70b921..bf57a36018d4 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -53,7 +53,7 @@
+@@ -16,6 +16,7 @@
  
- # dependencies requires for stable backports
+ ### backorted packages
  
--, rust-cbindgen_0_14_1
-+, rust-cbindgen_latest
++, nspr_latest
+ , nss_latest
+ , sqlite_3_31_1
  
- ## other
- 
-@@ -100,7 +100,7 @@ let
+@@ -99,6 +100,7 @@ let
+ # Firefoxs requirements
  
  nss_pkg = if lib.versionAtLeast ffversion "74" then nss_latest else nss;
++nspr_pkg = if lib.versionAtLeast ffversion "79" then nspr_latest else nspr;
  sqlite_pkg = if lib.versionAtLeast ffversion "74" then sqlite_3_31_1 else sqlite;
--rust-cbindgen_pkg = if lib.versionAtLeast ffversion "77" then rust-cbindgen_0_14_1 else rust-cbindgen;
-+rust-cbindgen_pkg = if lib.versionAtLeast ffversion "77" then rust-cbindgen_latest else rust-cbindgen;
+ rust-cbindgen_pkg = if lib.versionAtLeast ffversion "77" then rust-cbindgen_latest else rust-cbindgen;
  
- in
- 
-diff --git a/pkgs/development/tools/rust/cbindgen/0_14_1.nix b/pkgs/development/tools/rust/cbindgen/0_14_1.nix
-deleted file mode 100644
-index d96c4148ae73..000000000000
---- a/pkgs/development/tools/rust/cbindgen/0_14_1.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{ stdenv, fetchFromGitHub, rustPlatform, Security }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "rust-cbindgen";
--  version = "0.14.1";
--
--  src = fetchFromGitHub {
--    owner = "eqrion";
--    repo = "cbindgen";
--    rev = "v${version}";
--    sha256 = "0dphy7w4lgyjmj1rbj99pdql1dnfkmic78iz1jglyy6z6p3za3qj";
--  };
--
--  cargoSha256 = "13fb8cdg6r0g5jb3vaznvv5aaywrnsl2yp00h4k8028vl8jwwr79";
--
--  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
--
--  checkFlags = [
--    # https://github.com/eqrion/cbindgen/issues/338
--    "--skip test_expand"
--  ];
--
--  meta = with stdenv.lib; {
--    description = "A project for generating C bindings from Rust code";
--    homepage = https://github.com/eqrion/cbindgen;
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ andir ];
--  };
--}
-diff --git a/pkgs/development/tools/rust/cbindgen/0_14_3.nix b/pkgs/development/tools/rust/cbindgen/0_14_3.nix
+@@ -135,7 +137,7 @@ stdenv.mkDerivation ({
+     # yasm can potentially be removed in future versions
+     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+     # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
+-    nspr nss_pkg
++    nspr_pkg nss_pkg
+   ]
+   ++ lib.optionals (lib.versionOlder ffversion "75") [ libvpx sqlite ]
+   ++ lib.optional  (lib.versionAtLeast ffversion "75.0") libvpx_1_8
+@@ -307,7 +309,7 @@ stdenv.mkDerivation ({
+     version = ffversion;
+     isFirefox3Like = true;
+     gtk = gtk2;
+-    inherit nspr;
++    nspr = nspr_pkg;
+     inherit ffmpegSupport;
+     inherit gssSupport;
+     inherit execdir;
+diff --git a/pkgs/development/libraries/nspr/latest.nix b/pkgs/development/libraries/nspr/latest.nix
 new file mode 100644
-index 000000000000..04e07e587d7f
+index 000000000000..9ab89aaefbfe
 --- /dev/null
-+++ b/pkgs/development/tools/rust/cbindgen/0_14_3.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, Security }:
++++ b/pkgs/development/libraries/nspr/latest.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl
++, CoreServices ? null
++, buildPackages }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "rust-cbindgen";
-+  version = "0.14.3";
++let version = "4.26"; in
 +
-+  src = fetchFromGitHub {
-+    owner = "eqrion";
-+    repo = "cbindgen";
-+    rev = "v${version}";
-+    sha256 = "0pw55334i10k75qkig8bgcnlsy613zw2p5j4xyz8v71s4vh1a58j";
++stdenv.mkDerivation {
++  pname = "nspr";
++  inherit version;
++
++  src = fetchurl {
++    url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
++    sha256 = "0gbp3g9p4nhf0zrlvqi5883sqb9zdw0wk83lccpgskxphlni97gw";
 +  };
 +
-+  cargoSha256 = "1avdpfsylf7cdsyk0sj8xyfamj07dqxivxxwshsfckrzhizdqm50";
-+
-+  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
-+
-+  checkFlags = [
-+    # https://github.com/eqrion/cbindgen/issues/338
-+    "--skip test_expand"
++  patches = [
++    ./0001-Makefile-use-SOURCE_DATE_EPOCH-for-reproducibility.patch
 +  ];
 +
++  outputs = [ "out" "dev" ];
++  outputBin = "dev";
++
++  preConfigure = ''
++    cd nspr
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
++    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
++  '';
++
++  HOST_CC = "cc";
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  configureFlags = [
++    "--enable-optimize"
++    "--disable-debug"
++  ] ++ stdenv.lib.optional stdenv.is64bit "--enable-64bit";
++
++  postInstall = ''
++    find $out -name "*.a" -delete
++    moveToOutput share "$dev" # just aclocal
++  '';
++
++  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
++
++  enableParallelBuilding = true;
++
 +  meta = with stdenv.lib; {
-+    description = "A project for generating C bindings from Rust code";
-+    homepage = https://github.com/eqrion/cbindgen;
++    homepage = "http://www.mozilla.org/projects/nspr/";
++    description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
++    platforms = platforms.all;
 +    license = licenses.mpl20;
-+    maintainers = with maintainers; [ andir ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7b81cfea80c..7de1cc206d7b 100644
+index 7de1cc206d7b..d7558618af9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8883,7 +8883,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
+@@ -13543,8 +13543,11 @@ in
+   nspr = callPackage ../development/libraries/nspr {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
    };
++  nspr_latest = lowPrio (callPackage ../development/libraries/nspr/latest.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  });
  
--  rust-cbindgen_0_14_1 = callPackage ../development/tools/rust/cbindgen/0_14_1.nix {
-+  rust-cbindgen_latest = callPackage ../development/tools/rust/cbindgen/0_14_3.nix {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+-  nss_latest = lowPrio (callPackage ../development/libraries/nss/latest.nix { });
++  nss_latest = lowPrio (callPackage ../development/libraries/nss/latest.nix { nspr = nspr_latest;});
+   nss = lowPrio (callPackage ../development/libraries/nss { });
+   nssTools = nss.tools;
  
