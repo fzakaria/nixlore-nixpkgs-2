@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.marco: 1.24.0 -> 1.24.1
-Date: Wed, 05 Aug 2020 00:20:21 +0000
-Message-ID: <94691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.marco: 1.24.0 -> 1.24.1
+Date: Wed, 05 Aug 2020 00:20:22 +0000
+Message-ID: <94691.patch.ef5205b33265@nixpkgs.nixlore.dev>
+In-Reply-To: <94691@nixpkgs.nixlore.dev>
+References: <94691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94691/commits/ef5205b33265ddb2400b906779793a0455b336ed
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update version [1.24.1](https://github.com/mate-desktop/marco/releases/tag/v1.24.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94691
-base-commit: bf9d9cef58c98cfab982c157505e307f3404c4b0
+ pkgs/desktops/mate/marco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+index 3d36f51ab145..69beaa3cee7a 100644
+--- a/pkgs/desktops/mate/marco/default.nix
++++ b/pkgs/desktops/mate/marco/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marco";
+-  version = "1.24.0";
++  version = "1.24.1";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0hcbyv8czymhwz5q9rwig7kkhlhik6y080bls736f3wsbqnnirc2";
++    sha256 = "109b41pjrc1b4slw6sx1lakdhrc46x829vczzk4bz3j15kcszg54";
+   };
+ 
+   nativeBuildInputs = [
