@@ -1,17 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 245.6 -> 245.7
-Date: Wed, 05 Aug 2020 06:06:13 +0000
-Message-ID: <94681.c668999445@nixpkgs.nixlore.dev>
-In-Reply-To: <94681@nixpkgs.nixlore.dev>
-References: <94681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
+Date: Wed, 05 Aug 2020 06:12:50 +0000
+Message-ID: <94637.rc465495754@nixpkgs.nixlore.dev>
+In-Reply-To: <94637.patch.175995986337@nixpkgs.nixlore.dev>
+References: <94637@nixpkgs.nixlore.dev> <94637.patch.175995986337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94681#issuecomment-668999445
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r465495754
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This reverts the temporary revert from https://github.com/NixOS/nixpkgs/pull/94699.~~
+> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+> @@ -251,7 +251,7 @@ postInstall() {
+>      fi
+>  
+>      if type "install_name_tool"; then
+> -        for i in "${!outputLib}"/lib/*.*.dylib; do
+> +        for i in "${!outputLib}"/lib/*.*.dylib "${!outputLib}"/lib/*.so.[0-9]; do
 
-We'd need to first merge the revert from master into staging, to properly rebase this. Let's just undo the revert once this has trickled through staging.
+Is it a bug in gcc buildsystem that they install libgccjit as .so file?
