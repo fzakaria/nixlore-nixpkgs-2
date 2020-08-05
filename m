@@ -1,18 +1,33 @@
-From: "solna86" <solna86@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xinit: startx upstream script creates a buggy X environment and requires patching
-Date: Wed, 05 Aug 2020 20:09:30 +0000
-Message-ID: <94375.c669475503@nixpkgs.nixlore.dev>
-In-Reply-To: <94375@nixpkgs.nixlore.dev>
-References: <94375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wpa_supplicant: add configFile option
+Date: Wed, 05 Aug 2020 20:45:52 +0000
+Message-ID: <94473.c669498291@nixpkgs.nixlore.dev>
+In-Reply-To: <94473@nixpkgs.nixlore.dev>
+References: <94473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94375#issuecomment-669475503
-X-GitHub-Login: solna86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94473#issuecomment-669498291
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a starting point for further discussion, it would be useful to get some answers to these questions:
+The module (and also your change unfortunately) seem to be attempts to work around the merging behavior of the module system that can end up in unintuitive situations (for instance if `configFile` and e.g. `networks` is declared, a "conflicting options"-error will be thrown with your change). Instead, I'd prefer an approach like this:
 
-- What `~/.xinitrc` do you use?
-- What minimal `~/.xinitrc` should work across distributions with minimal modifications?
+* `wpa_supplicant.service` always uses `/etc/wpa_supplicant.conf` (or sth. similar) by default.
+* The default config file is declared like this in the module:
+
+   ``` nix
+   {
+     environment.etc."wpa_supplicant.conf".text = ''
+       # code to generate `wpa_supplicant.conf`
+     '';
+   }
+   ```
+* Now you can override the config file on your own e.g. like this:
+
+  ``` nix
+  { lib, ... }: {
+    environment.etc."wpa_supplicant.conf" = lib.mkForce { source = /path/to/your/wpa_supplicant.conf; };
+  }
+  ```
