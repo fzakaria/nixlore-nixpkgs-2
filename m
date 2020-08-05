@@ -1,17 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.tokenizers fails to build, possibly since the last rustc update?
-Date: Wed, 05 Aug 2020 09:42:07 +0000
-Message-ID: <94682.c669094150@nixpkgs.nixlore.dev>
-In-Reply-To: <94682@nixpkgs.nixlore.dev>
-References: <94682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dokuwiki: drop SSL forcing and document incompatibility
+Date: Wed, 05 Aug 2020 09:54:43 +0000
+Message-ID: <94609.merged.1596621283@nixpkgs.nixlore.dev>
+In-Reply-To: <94609@nixpkgs.nixlore.dev>
+References: <94609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94682#issuecomment-669094150
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94609
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the bug report (still hoping for Hydra notifications some day)! The linked PR should fix this issue.
-
-I am also working on some other PRs to make transformers work on Linux/AArch64 and Darwin/x86_64.
+Merged into master as 0bc37f7cb40dfde509000b22a9e8f5c231d5250e.
