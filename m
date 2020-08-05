@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: 3.34.1 -> 3.36.3
-Date: Wed, 05 Aug 2020 19:33:59 +0000
-Message-ID: <94656.c669440642@nixpkgs.nixlore.dev>
-In-Reply-To: <94656@nixpkgs.nixlore.dev>
-References: <94656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-web, element-desktop: 1.7.2 -> 1.7.3
+Date: Wed, 05 Aug 2020 19:56:08 +0000
+Message-ID: <94745.r461977991@nixpkgs.nixlore.dev>
+In-Reply-To: <94745@nixpkgs.nixlore.dev>
+References: <94745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94656#issuecomment-669440642
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94745#pullrequestreview-461977991
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried this on my machine and it locks up with plymouth. So I think it needs to be hardcoded.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
