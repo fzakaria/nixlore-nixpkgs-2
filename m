@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: make squashfs compression easily configurable
-Date: Wed, 05 Aug 2020 18:24:38 +0000
-Message-ID: <94660.merged.1596651878@nixpkgs.nixlore.dev>
-In-Reply-To: <94660@nixpkgs.nixlore.dev>
-References: <94660@nixpkgs.nixlore.dev>
+Subject: Re: elementary-files fails to build blocking nixos-20.03 (through pantheon nixos vm test)
+Date: Wed, 05 Aug 2020 18:28:25 +0000
+Message-ID: <94707.c669369293@nixpkgs.nixlore.dev>
+In-Reply-To: <94707@nixpkgs.nixlore.dev>
+References: <94707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94660
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94707#issuecomment-669369293
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9a3e0a8cb8d6c470a53dfc3ad8e5083c36e186d.
+The ping from bfb78aa didn't arrive?  EDIT: the rest here was all cross-linked, I believe.
