@@ -1,34 +1,42 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vala: 0.48.1 -> 0.48.7
-Date: Wed, 05 Aug 2020 12:10:02 +0000
-Message-ID: <94711.patch.dfcad011a5de@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] elementary-files: build with vala_0_48;
+Date: Wed, 05 Aug 2020 12:10:03 +0000
+Message-ID: <94711.patch.97b464628268@nixpkgs.nixlore.dev>
 In-Reply-To: <94711@nixpkgs.nixlore.dev>
 References: <94711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94711/commits/dfcad011a5de2723ca5a22111091ea78eadf1a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94711/commits/97b4646282688c64e12baf7b430d03106669d3f2
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vala/-/blob/0.48.7/NEWS
+fixes #94707
 ---
- pkgs/development/compilers/vala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index d826855e65cf..b9a7449ee96a 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -123,8 +123,8 @@ in rec {
-   };
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index b545a69e4247..940b46ddba3b 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -49,7 +49,9 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   vala_0_48 = generic {
--    version = "0.48.1";
--    sha256 = "61c5TAqQj/Y2I9F54J+h6dazjTHH61l9MCFInyl+cdQ=";
-+    version = "0.48.7";
-+    sha256 = "0lswkb7gj0chas9n3l3dbrm9l71hs77adhvm2v600id2ipi37pi8";
-   };
+   elementary-dock = callPackage ./apps/elementary-dock { };
  
-   vala = vala_0_46;
+-  elementary-files = callPackage ./apps/elementary-files { };
++  elementary-files = callPackage ./apps/elementary-files {
++    vala = vala_0_48;
++  };
+ 
+   elementary-feedback = callPackage ./apps/elementary-feedback { };
+ 
+@@ -199,6 +201,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   ### ALIASES
+ 
+   inherit (pkgs) vala; # added 2019-10-10
++  inherit (pkgs) vala_0_48; #added for issue #94707
+ 
+   cerbere = throw "Cerbere is now obsolete https://github.com/elementary/cerbere/releases/tag/2.5.1.";
+ 
