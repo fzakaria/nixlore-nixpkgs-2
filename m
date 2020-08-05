@@ -1,28 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] borgbackup: Allow backup of data streams
-Date: Wed, 05 Aug 2020 20:18:17 +0000
-Message-ID: <94685.rc465979377@nixpkgs.nixlore.dev>
-In-Reply-To: <94685.patch.617717839282@nixpkgs.nixlore.dev>
-References: <94685@nixpkgs.nixlore.dev> <94685.patch.617717839282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.4.3 -> 0.4.4
+Date: Wed, 05 Aug 2020 20:19:34 +0000
+Message-ID: <94705.c669481462@nixpkgs.nixlore.dev>
+In-Reply-To: <94705@nixpkgs.nixlore.dev>
+References: <94705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685#discussion_r465979377
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94705#issuecomment-669481462
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -243,6 +255,16 @@ in {
-> [...]
-> +            description = ''
-> +              Backup the stdout of this program instead of filesystem paths.
-> +              You must set <option>paths</option> to <literal>-</literal>
-> +              to use this option.
-> +            '';
-> +            example = "/path/to/createZFSsend.sh";
-> +          };
-> +
-
-Setting `cfg.backupCommand` only makes sense in combination with `cfg.paths == ["-"
-].`. It would be nice to add an assertion to check that.
+After looking at the [changelog](https://github.com/neovim/neovim/commit/ee77d8665ffe327a2158354021bbbcb772b3521a) which is basically a list of bugfixes, I think that we should backport this to 20.03.
