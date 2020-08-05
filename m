@@ -1,23 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: 3.2.1 -> 3.3.0
-Date: Wed, 05 Aug 2020 07:40:07 +0000
-Message-ID: <94248.rc465534008@nixpkgs.nixlore.dev>
-In-Reply-To: <94248.rc465335785@nixpkgs.nixlore.dev>
-References: <94248@nixpkgs.nixlore.dev> <94248.rc465335785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gitea: update service configuration
+Date: Wed, 05 Aug 2020 08:10:13 +0000
+Message-ID: <94291.rc465550727@nixpkgs.nixlore.dev>
+In-Reply-To: <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
+References: <94291@nixpkgs.nixlore.dev> <94291.patch.31ce2636a421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94248#discussion_r465534008
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94291#discussion_r465550727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -39,7 +39,7 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs =
->      [ cycler dateutil numpy pyparsing tornado freetype kiwisolver
-> -      libpng mock pytz ]
-> +      libpng mock pytz pillow ]
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -162,6 +162,44 @@ in
+> [...]
+> +
+> +        clonePort = mkOption {
+> +          type = types.int;
+> +          default = 22;
+> +          example = 2222;
+> +          description = ''
+> +            SSH port displayed in clone URL.
+> +            The option is required to configure a service that is behind NAT.
 
-Fixed, sorry. I've caught some sort of a cold, so brain isn't working right half the time :(
+```suggestion
+            The option is required to configure a service when the external visible port differs from the local listening port i.e. if port forwarding is used.
+```
