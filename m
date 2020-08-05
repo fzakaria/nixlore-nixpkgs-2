@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtg: init at 0.4.0 (Getting Things GNOME)
-Date: Wed, 05 Aug 2020 07:30:11 +0000
-Message-ID: <94686.rc465529064@nixpkgs.nixlore.dev>
-In-Reply-To: <94686.patch.bca02ca6862d@nixpkgs.nixlore.dev>
-References: <94686@nixpkgs.nixlore.dev> <94686.patch.bca02ca6862d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 245.6 -> 245.7
+Date: Wed, 05 Aug 2020 07:30:22 +0000
+Message-ID: <94681.r461408509@nixpkgs.nixlore.dev>
+In-Reply-To: <94681@nixpkgs.nixlore.dev>
+References: <94681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94686#discussion_r465529064
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94681#pullrequestreview-461408509
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gtg/default.nix b/pkgs/applications/office/gtg/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  pname = "gtg";
-> +  version = "0.4";
-> +
-> +  src = fetchFromGitHub {
-> +      owner = "getting-things-gnome";
-> +      repo = "gtg";
-> +      rev = "6623731f301c1b9c7b727e009f4a6462ad381c68";
-> +      sha256 = "14gxgg4nl0ki3dn913041jpyfhxsj90fkd55z6mmpyklhr8mwss1";
+Approved.
 
-Too much indentation.
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
