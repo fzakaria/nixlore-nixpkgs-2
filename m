@@ -1,23 +1,27 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Wed, 05 Aug 2020 14:05:39 +0000
-Message-ID: <94637.rc465751708@nixpkgs.nixlore.dev>
-In-Reply-To: <94637.rc465495754@nixpkgs.nixlore.dev>
-References: <94637@nixpkgs.nixlore.dev> <94637.rc465495754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
+Date: Wed, 05 Aug 2020 14:23:07 +0000
+Message-ID: <94659.rc465764638@nixpkgs.nixlore.dev>
+In-Reply-To: <94659.rc465362893@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev> <94659.rc465362893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r465751708
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#discussion_r465764638
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-> @@ -251,7 +251,7 @@ postInstall() {
->      fi
->  
->      if type "install_name_tool"; then
-> -        for i in "${!outputLib}"/lib/*.*.dylib; do
-> +        for i in "${!outputLib}"/lib/*.*.dylib "${!outputLib}"/lib/*.so.[0-9]; do
+> diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "grafana";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0hp10qgalglsdhh6z6v4azh2hsr89mdrv1g5lssfl5jyink409yd";
+> +  };
+> +
+> +  vendorSha256 = "15x8fqz2d2793ivgxpd9jyr34njzi1xpyxdlfyj1b01n2vr3xg4m";
+> +
 
-Yep, looks like it. They still make weird linux-soname based assumptions around how the structure works, but I think we could just set this as a make variable (or patch it) to fix. Probably the better way to fix it!
+Done !
