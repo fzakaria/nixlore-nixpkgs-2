@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-containers: init at 1.11.2
-Date: Wed, 05 Aug 2020 05:39:05 +0000
-Message-ID: <93526.rc465484590@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 05:39:47 +0000
+Message-ID: <93526.rc465484819@nixpkgs.nixlore.dev>
 In-Reply-To: <93526.rc465472468@nixpkgs.nixlore.dev>
 References: <93526@nixpkgs.nixlore.dev> <93526.rc465472468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465484590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465484819
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    nativeBuildInputs = [ pkgconfig go ];
 
-oh, then this is just oddly constructed.
+if you think its good, then go ahead and merge. Not terrible, just unusual structure from upstream
