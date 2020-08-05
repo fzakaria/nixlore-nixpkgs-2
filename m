@@ -1,17 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnunet{,-gtk}: bump to 0.13.1
-Date: Wed, 05 Aug 2020 08:07:26 +0000
-Message-ID: <94689.c669048319@nixpkgs.nixlore.dev>
-In-Reply-To: <94689@nixpkgs.nixlore.dev>
-References: <94689@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications segfaults
+Date: Wed, 05 Aug 2020 08:10:50 +0000
+Message-ID: <94645.c669049899@nixpkgs.nixlore.dev>
+In-Reply-To: <94645@nixpkgs.nixlore.dev>
+References: <94645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94689#issuecomment-669048319
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94645#issuecomment-669049899
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look good, weird localization behaviour of gnunet-fs-gtk seems to be gone, too.
-
-Anybody against moving me as maintainer to default.nix and also inherit over to gtk.nix? Doesn't seem to make sense to just maintain one of the two when they even share the version number.
+Can you share your font configuration?
