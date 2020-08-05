@@ -1,31 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
-Date: Wed, 05 Aug 2020 08:19:18 +0000
-Message-ID: <93725.rc465555730@nixpkgs.nixlore.dev>
-In-Reply-To: <93725.patch.89021b9a1888@nixpkgs.nixlore.dev>
-References: <93725@nixpkgs.nixlore.dev> <93725.patch.89021b9a1888@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 08:25:14 +0000
+Message-ID: <93725.rc465559334@nixpkgs.nixlore.dev>
+In-Reply-To: <93725.patch.57510bf522c9@nixpkgs.nixlore.dev>
+References: <93725@nixpkgs.nixlore.dev> <93725.patch.57510bf522c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r465555730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r465559334
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/alsa-profiles-use-libdir.patch b/pkgs/development/libraries/pipewire/alsa-profiles-use-libdir.patch
-> @@ -0,0 +1,13 @@
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -25,17 +27,75 @@ in {
 > [...]
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -53,7 +53,7 @@ endif
-> + 
-> + spa_plugindir = join_paths(pipewire_libdir, spa_name)
-> + 
-> +-alsadatadir = join_paths(pipewire_datadir, 'alsa-card-profile', 'mixer')
-> ++alsadatadir = join_paths(pipewire_libdir, 'alsa-card-profile', 'mixer')
+>      systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
+> -  };
+>  
+> +    sound.extraConfig = mkIf cfg.alsa.enable ''
+> +      pcm_type.pipewire {
+> +        libs.native = ${pkgs.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
+> +        ${optionalString enable32BitAlsaPlugins
+> +          "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;"}
 
-Can we just change the output instead of the whole path so it is less confusing. For example using:
+Would it make sense to add the paths to `passthru` inside pipewire so that we could add tests ensuring the files exist like we did [in fwupd](https://github.com/NixOS/nixpkgs/blob/8e2b14aceb1d40c7e8b84c03a7c78955359872bb/pkgs/os-specific/linux/firmware/fwupd/default.nix#L279-L304)?
 
-```suggestion
-+alsadatadir = join_paths(pipewire_libdir, '..', 'share', 'alsa-card-profile', 'mixer')
-```
+Full-fledged tests would be even better but that is even more work.
