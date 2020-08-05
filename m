@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceship-prompt: install prompt_spaceship_setup
-Date: Wed, 05 Aug 2020 12:59:12 +0000
-Message-ID: <94604.c669178383@nixpkgs.nixlore.dev>
-In-Reply-To: <94604@nixpkgs.nixlore.dev>
-References: <94604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-still: use icu64
+Date: Wed, 05 Aug 2020 13:27:03 +0000
+Message-ID: <94712.merged.1596634023@nixpkgs.nixlore.dev>
+In-Reply-To: <94712@nixpkgs.nixlore.dev>
+References: <94712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94604#issuecomment-669178383
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94712
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sry I confused both.
+Merged into master as 0aebcb9b6e356894d2ce6a89a63c0bad7d5f6c6e.
