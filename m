@@ -1,46 +1,37 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/agetty: allow overriding the login program
-Date: Wed, 05 Aug 2020 05:22:39 +0000
-Message-ID: <94698.patch.85049ef22fec@nixpkgs.nixlore.dev>
-In-Reply-To: <94698@nixpkgs.nixlore.dev>
-References: <94698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "linux: Init 5.8"
+Date: Wed, 05 Aug 2020 05:31:12 +0000
+Message-ID: <94699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94698/commits/85049ef22fec04443604f957598496170ce7812c
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94699
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/ttys/getty.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+This reverts commit 3a8cbea4f7398ddd705b9b72b58bc0b6e0cced91.
 
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index 8345dfabeb7e..7cf2ff87da26 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.getty;
- 
-   baseArgs = [
--    "--login-program" "${pkgs.shadow}/bin/login"
-+    "--login-program" "${cfg.loginProgram}"
-   ] ++ optionals (cfg.autologinUser != null) [
-     "--autologin" cfg.autologinUser
-   ] ++ optionals (cfg.loginOptions != null) [
-@@ -39,6 +39,14 @@ in
-         '';
-       };
- 
-+      loginProgram = mkOption {
-+        type = types.path;
-+        default = "${pkgs.shadow}/bin/login";
-+        description = ''
-+          Path to the login binary executed by agetty.
-+        '';
-+      };
-+
-       loginOptions = mkOption {
-         type = types.nullOr types.str;
-         default = null;
+This breaks systemd; We need to apply the systemd upgrade first.
+
+fixes: https://github.com/NixOS/nixpkgs/issues/94678
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94699
+base-commit: 2cef95290772858759002dfc571ff50de683d099
