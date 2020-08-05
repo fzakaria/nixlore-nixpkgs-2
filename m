@@ -1,24 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: 1.7.0 -> 2.2.0
-Date: Wed, 05 Aug 2020 06:34:33 +0000
-Message-ID: <94694.c669008956@nixpkgs.nixlore.dev>
-In-Reply-To: <94694@nixpkgs.nixlore.dev>
-References: <94694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add build action
+Date: Wed, 05 Aug 2020 06:47:48 +0000
+Message-ID: <94658.c669013806@nixpkgs.nixlore.dev>
+In-Reply-To: <94658@nixpkgs.nixlore.dev>
+References: <94658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94694#issuecomment-669008956
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94658#issuecomment-669013806
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check audit ssh-server worked. Audit client configuration - not worked:
-```
-ssh-audit --port 8022 --client-audit --timeout=300
-# general
-(gen) banner: SSH-2.0-OpenSSH_8.0
-(gen) software: OpenSSH 8.0
+> We may want to see about getting the required status checks working if we're going to start adding more actions.
 
-[exception] error reading packet (empty)
-
-```
+I don't think with the current CI infrastructure we will get required status checks, @grahamc was concerned about the availability of ofborg. The `Wait for ofborg` action improves the situation because if ofborg is down users will get an indication for that. This can be further improved if ofborg would create one succeeding check even before the evaluation finishes and also create the evaluation checks before it actually start the evaluation. The current check api is buggy with w.r.t. external checks and only exposes finished checks and not pending one, I also tried web scraping however github only exposes CI status to logged in users...
