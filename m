@@ -1,22 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
-Date: Wed, 05 Aug 2020 16:59:53 +0000
-Message-ID: <94454.rc465871799@nixpkgs.nixlore.dev>
-In-Reply-To: <94454.patch.e50e89e1a854@nixpkgs.nixlore.dev>
-References: <94454@nixpkgs.nixlore.dev> <94454.patch.e50e89e1a854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: init at 0.5.2
+Date: Wed, 05 Aug 2020 17:01:03 +0000
+Message-ID: <94462.c669312145@nixpkgs.nixlore.dev>
+In-Reply-To: <94462@nixpkgs.nixlore.dev>
+References: <94462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#discussion_r465871799
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94462#issuecomment-669312145
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql-wal-receiver.nix b/nixos/tests/postgresql-wal-receiver.nix
-> @@ -28,6 +28,9 @@ let
->      meta.maintainers = with maintainers; [ pacien ];
->  
->      machine = { ... }: {
-> +      systemd.tmpfiles.rules = [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe add a comment on why this is necessary.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/246
