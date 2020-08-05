@@ -1,31 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/smartd: fix description for docbook
-Date: Wed, 05 Aug 2020 23:09:04 +0000
-Message-ID: <94757.patch.76afba9c2294@nixpkgs.nixlore.dev>
-In-Reply-To: <94757@nixpkgs.nixlore.dev>
-References: <94757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wire-desktop: linux 3.18.2925 -> 3.19.2928, mac 3.18.3728 -> 3.19.3799
+Date: Wed, 05 Aug 2020 23:15:41 +0000
+Message-ID: <94758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94757/commits/76afba9c2294594b0dd87850928f89946ebcfa67
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94758
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/smartd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
-index 8388527a268d..a3612be3cc23 100644
---- a/nixos/modules/services/monitoring/smartd.nix
-+++ b/nixos/modules/services/monitoring/smartd.nix
-@@ -135,7 +135,7 @@ in
-             type = types.str;
-             description = ''
-               Sender of the notification messages.
--              Acts as the value of <literal>email</email> in the emails' <literal>From: ... <email></literal> field.
-+              Acts as the value of <literal>email</literal> in the emails' <literal>From: ... </literal> field.
-             '';
-           };
- 
+Version bump
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94758
+base-commit: 1506ebb148b3c39bace1f664c305e0b41db63280
