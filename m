@@ -1,25 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtg: init at 0.4.0 (Getting Things GNOME)
-Date: Wed, 05 Aug 2020 01:08:21 +0000
-Message-ID: <94686.r461273545@nixpkgs.nixlore.dev>
-In-Reply-To: <94686@nixpkgs.nixlore.dev>
-References: <94686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.dask-gateway: init at 0.8.0
+Date: Wed, 05 Aug 2020 01:18:06 +0000
+Message-ID: <94693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94686#pullrequestreview-461273545
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94693
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 94686 [1](https://github.com/Mic92/nixpkgs-review)  1 package failed to build:
-- python27Packages.liblarch  3 packages built:
-- gtg
-- python37Packages.liblarch
-- python38Packages.liblarch
+Looking at creating dask-gateway nixos service for hpc computations. Need package to exist first.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94693
+base-commit: 35c702cc40b770e1072cc7e7cb88594f0680dafd
