@@ -1,19 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc-{8.8.3, 8.8.4, 8.10.1}: fix typos
-Date: Wed, 05 Aug 2020 00:17:56 +0000
-Message-ID: <94430.r461259065@nixpkgs.nixlore.dev>
-In-Reply-To: <94430@nixpkgs.nixlore.dev>
-References: <94430@nixpkgs.nixlore.dev>
+Subject: Re: plasma5 + i3 ignore qt theme settings
+Date: Wed, 05 Aug 2020 07:21:08 +0000
+Message-ID: <94482.c669027486@nixpkgs.nixlore.dev>
+In-Reply-To: <94482@nixpkgs.nixlore.dev>
+References: <94482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94430#pullrequestreview-461259065
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482#issuecomment-669027486
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'd be happy to merge this in, especially if @domenkozar signs off.
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+No, I used the KDE settings.
