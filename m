@@ -1,15 +1,24 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recursive: 1.052 -> 1.053
-Date: Wed, 05 Aug 2020 06:32:31 +0000
-Message-ID: <94639.merged.1596609151@nixpkgs.nixlore.dev>
-In-Reply-To: <94639@nixpkgs.nixlore.dev>
-References: <94639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: 1.7.0 -> 2.2.0
+Date: Wed, 05 Aug 2020 06:34:33 +0000
+Message-ID: <94694.c669008956@nixpkgs.nixlore.dev>
+In-Reply-To: <94694@nixpkgs.nixlore.dev>
+References: <94694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94639
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94694#issuecomment-669008956
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b0fd2105ccff94d8c64c0deb9ec17dcf3563097.
+Check audit ssh-server worked. Audit client configuration - not worked:
+```
+ssh-audit --port 8022 --client-audit --timeout=300
+# general
+(gen) banner: SSH-2.0-OpenSSH_8.0
+(gen) software: OpenSSH 8.0
+
+[exception] error reading packet (empty)
+
+```
