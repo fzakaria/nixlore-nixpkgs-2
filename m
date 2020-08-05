@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: init at 0.5.2
-Date: Wed, 05 Aug 2020 17:01:03 +0000
-Message-ID: <94462.c669312145@nixpkgs.nixlore.dev>
-In-Reply-To: <94462@nixpkgs.nixlore.dev>
-References: <94462@nixpkgs.nixlore.dev>
+Subject: Re: Cannot change to ad2p bluetooth profile with pipewire
+Date: Wed, 05 Aug 2020 18:07:24 +0000
+Message-ID: <94223.c669348361@nixpkgs.nixlore.dev>
+In-Reply-To: <94223@nixpkgs.nixlore.dev>
+References: <94223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94462#issuecomment-669312145
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94223#issuecomment-669348361
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/246
+It turns out pipewire doesn't support ad2p yet which is why this problem arises.
+A temporary workround is to build pipewire without bluetooth support with the following overlay:
+```
+self: super: {
+  pipewire = super.pipewire.overrideAttrs (attrs: {
+    mesonFlags = attrs.mesonFlags ++ [
+      "-Dbluez5=false"
+      "-Dbluez-backend-native=false"
+      "-Dbluez-backend-ofono=false"
+    ];
+  });
+};
+```
+Then bluetooth works as normal and you can still do all the wayland screen sharing stuff
