@@ -1,35 +1,30 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice-still: use icu64
-Date: Wed, 05 Aug 2020 12:43:07 +0000
-Message-ID: <94712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-still: use icu64
+Date: Wed, 05 Aug 2020 12:43:08 +0000
+Message-ID: <94712.patch.6f1ba0c281ce@nixpkgs.nixlore.dev>
+In-Reply-To: <94712@nixpkgs.nixlore.dev>
+References: <94712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94712/commits/6f1ba0c281ce4e812b30ca770a36621eac2dab07
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The libreoffice build is currently failing on master. Bisecting revealed #93482 as the cause.
-
-[hydra nixpkgs:trunk](https://hydra.nixos.org/eval/1604481?filter=libreoffice&compare=1604451&full=)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94712
-base-commit: 4d0349d3b8bfcfb34a46b80d1fabc535a4623d94
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 039e9f805f8f..029ce4770953 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21080,6 +21080,7 @@ in
+   libreoffice-still = lowPrio (callPackage ../applications/office/libreoffice/wrapper.nix {
+     libreoffice = callPackage ../applications/office/libreoffice
+       (libreoffice-args // {
++        icu = icu64;
+         variant = "still";
+       });
+   });
