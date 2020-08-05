@@ -1,15 +1,37 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Qt applications segfaults
-Date: Wed, 05 Aug 2020 08:10:50 +0000
-Message-ID: <94645.c669049899@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 08:15:37 +0000
+Message-ID: <94645.c669052134@nixpkgs.nixlore.dev>
 In-Reply-To: <94645@nixpkgs.nixlore.dev>
 References: <94645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94645#issuecomment-669049899
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94645#issuecomment-669052134
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you share your font configuration?
+```nix
+{
+  fonts.fontconfig.enable = true;
+  fonts.fonts = with pkgs; [
+    corefonts
+    terminus_font
+    dejavu_fonts
+    source-code-pro
+    source-sans-pro
+    source-serif-pro
+    lato
+    liberastika
+    paratype-pt-sans
+    paratype-pt-mono
+    paratype-pt-serif
+    material-icons
+    font-awesome-ttf
+    roboto
+  ];
+}
+```
+
+There's `/etc/fonts/2.11/fonts.conf`: https://gist.github.com/suhr/6f22f133b406aecd3321185495591799
