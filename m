@@ -1,17 +1,20 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "heapslip" <heapslip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spacenav: init package and module
-Date: Wed, 05 Aug 2020 21:45:16 +0000
-Message-ID: <94234.c669529301@nixpkgs.nixlore.dev>
-In-Reply-To: <94234@nixpkgs.nixlore.dev>
-References: <94234@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Wed, 05 Aug 2020 23:25:47 +0000
+Message-ID: <94073.c669595582@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234#issuecomment-669529301
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-669595582
+X-GitHub-Login: heapslip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also added a service, which is currently run as root :( but I couldn't get it working otherwise.
+> You can use fontconfig from older nixpkgs commit: `nix run -f https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz fontconfig -c fc-cache -f`.
+> 
+> But if Firefox still crashes, something else must be going on.
 
-It also turns out it works as a joystick out of the box, if you disable the mouse functionality, in which case you can just use the joystick input for OpenSCAD, though sadly not for blender.
+It all works fine now, thank you for your effort!
+Should I close the issue?
