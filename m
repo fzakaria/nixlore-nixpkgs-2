@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchurl: allow empty hash
-Date: Tue, 04 Aug 2020 16:14:39 +0000
-Message-ID: <89885.c668689788@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 22:18:48 +0000
+Message-ID: <89885.c669550059@nixpkgs.nixlore.dev>
 In-Reply-To: <89885@nixpkgs.nixlore.dev>
 References: <89885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89885#issuecomment-668689788
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89885#issuecomment-669550059
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baloo note there is also 
-```
-error: --- TypeError ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix
-in file: /nix/store/5zl5wpzvsg2f0vczimzxhspk6bn4brgx-source/pkgs/build-support/fetchzip/default.nix (17:2)
-
-anonymous function at /nix/store/5zl5wpzvsg2f0vczimzxhspk6bn4brgx-source/pkgs/build-support/fetchurl/boot.nix:5:1 called with unexpected argument 'recursiveHash'
-```
-
-I wish Nixpkgs would evaluate cleanly.
+@FRidh good catch!
