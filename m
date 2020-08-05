@@ -1,36 +1,55 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] build elementary-files with vala 0.48
-Date: Wed, 05 Aug 2020 12:10:00 +0000
-Message-ID: <94711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vala_0_48: init at 0.48.1
+Date: Wed, 05 Aug 2020 12:10:01 +0000
+Message-ID: <94711.patch.3e5f7e898e21@nixpkgs.nixlore.dev>
+In-Reply-To: <94711@nixpkgs.nixlore.dev>
+References: <94711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94711/commits/3e5f7e898e2168dffa2aadc5c8093fe499f74853
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #94707
-
-There is probably a more elegant way to do it but this was the one with the least impact I could find.
-
-ping @vcunat
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94711
-base-commit: d5fee0a57a4d0f63f2de695b9283c1e2a8080162
+ pkgs/development/compilers/vala/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 4f64138cb781..d826855e65cf 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -36,6 +36,8 @@ let
+ 
+         "0.46" = ./disable-graphviz-0.46.1.patch;
+ 
++        "0.48" = ./disable-graphviz-0.46.1.patch;
++
+       }.${lib.versions.majorMinor version} or (throw "no graphviz patch for this version of vala");
+ 
+     disableGraphviz = lib.versionAtLeast version "0.38" && !withGraphviz;
+@@ -120,5 +122,10 @@ in rec {
+     sha256 = "07fv895sp9wq74b20qig7hic0r4ynrr5pfaqba02r44xb794fy0s";
+   };
+ 
++  vala_0_48 = generic {
++    version = "0.48.1";
++    sha256 = "61c5TAqQj/Y2I9F54J+h6dazjTHH61l9MCFInyl+cdQ=";
++  };
++
+   vala = vala_0_46;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c8e7253a87d..b33ce1372e97 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8988,6 +8988,7 @@ in
+     vala_0_40
+     vala_0_44
+     vala_0_46
++    vala_0_48
+     vala;
+ 
+   wcc = callPackage ../development/compilers/wcc { };
