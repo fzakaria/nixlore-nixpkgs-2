@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-containers: init at 1.11.2
-Date: Wed, 05 Aug 2020 04:56:11 +0000
-Message-ID: <93526.rc465472468@nixpkgs.nixlore.dev>
-In-Reply-To: <93526.patch.3447d8ce1a3f@nixpkgs.nixlore.dev>
-References: <93526@nixpkgs.nixlore.dev> <93526.patch.3447d8ce1a3f@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 05:02:05 +0000
+Message-ID: <93526.rc465474083@nixpkgs.nixlore.dev>
+In-Reply-To: <93526.rc465472468@nixpkgs.nixlore.dev>
+References: <93526@nixpkgs.nixlore.dev> <93526.rc465472468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465472468
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465474083
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    nativeBuildInputs = [ pkgconfig go ];
 
-is this a go package? I would probably use `buildGoPackage`, seeing as they still haven't converted to using go modules
+It won't be easy to make this work with with our go builders.
