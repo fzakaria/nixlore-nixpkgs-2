@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parsedmarc: init at 6.10.0
-Date: Wed, 05 Aug 2020 04:33:55 +0000
-Message-ID: <92836.r461326548@nixpkgs.nixlore.dev>
-In-Reply-To: <92836@nixpkgs.nixlore.dev>
-References: <92836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notifymuch: Init at 0.1
+Date: Wed, 05 Aug 2020 13:44:40 +0000
+Message-ID: <92797.c669202098@nixpkgs.nixlore.dev>
+In-Reply-To: <92797@nixpkgs.nixlore.dev>
+References: <92797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92836#pullrequestreview-461326548
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797#issuecomment-669202098
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors.
-
-```
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+/status awaiting_changes
