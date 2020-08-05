@@ -1,15 +1,22 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: 3.1.3 -> 3.2.1
-Date: Wed, 05 Aug 2020 16:17:23 +0000
-Message-ID: <94496.merged.1596644243@nixpkgs.nixlore.dev>
-In-Reply-To: <94496@nixpkgs.nixlore.dev>
-References: <94496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
+Date: Wed, 05 Aug 2020 16:59:53 +0000
+Message-ID: <94454.rc465871799@nixpkgs.nixlore.dev>
+In-Reply-To: <94454.patch.e50e89e1a854@nixpkgs.nixlore.dev>
+References: <94454@nixpkgs.nixlore.dev> <94454.patch.e50e89e1a854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94496
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#discussion_r465871799
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4143bc504e9026e9f8661aef97ad2d8b092861b.
+> diff --git a/nixos/tests/postgresql-wal-receiver.nix b/nixos/tests/postgresql-wal-receiver.nix
+> @@ -28,6 +28,9 @@ let
+>      meta.maintainers = with maintainers; [ pacien ];
+>  
+>      machine = { ... }: {
+> +      systemd.tmpfiles.rules = [
+
+Maybe add a comment on why this is necessary.
