@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing desktop file for vim
-Date: Tue, 04 Aug 2020 21:04:39 +0000
-Message-ID: <89431.c668824696@nixpkgs.nixlore.dev>
-In-Reply-To: <89431@nixpkgs.nixlore.dev>
-References: <89431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eliot-tree: init at 19.0.1
+Date: Wed, 05 Aug 2020 13:08:57 +0000
+Message-ID: <89271.c669183324@nixpkgs.nixlore.dev>
+In-Reply-To: <89271@nixpkgs.nixlore.dev>
+References: <89271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89431#issuecomment-668824696
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89271#issuecomment-669183324
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do see `vim_configurable`'s desktop file in current latest unstable channels.
+LGTM
+
+Things tested:
+* Build eliot on Python 3.6, 3.7, 3.8.
+* Build & use eliot-tree on a Ubuntu installation.
