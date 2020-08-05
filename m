@@ -1,89 +1,131 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rust: add 1.44.0
-Date: Wed, 05 Aug 2020 17:35:38 +0000
-Message-ID: <94746.patch.39498eb92545@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rust-cbindgen_0_14_1 -> rust-cbindgen_latest: 0.14.1 -> 0.14.3
+Date: Wed, 05 Aug 2020 17:35:39 +0000
+Message-ID: <94746.patch.3a9edda794bd@nixpkgs.nixlore.dev>
 In-Reply-To: <94746@nixpkgs.nixlore.dev>
 References: <94746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746/commits/39498eb9254558110484096e9261b11cd33045b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746/commits/3a9edda794bd6356efec2c78a2758740e25fa86c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thunderbird and Firefox don't build with 1.41 (or 1.45 for that matter)
+firefox 79 requires this version
 
-based on 1f9cd4cf0a9eb66da7a777d8de2cfdacb795d57d
+based on dc5a3f9f138fd115c83f822cfc50233073bc9c45
 ---
- pkgs/development/compilers/rust/1_44.nix | 30 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  5 +++-
- 2 files changed, 34 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/rust/1_44.nix
+ .../networking/browsers/firefox/common.nix    |  4 +--
+ .../tools/rust/cbindgen/0_14_1.nix            | 29 -------------------
+ .../tools/rust/cbindgen/0_14_3.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 32 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/cbindgen/0_14_1.nix
+ create mode 100644 pkgs/development/tools/rust/cbindgen/0_14_3.nix
 
-diff --git a/pkgs/development/compilers/rust/1_44.nix b/pkgs/development/compilers/rust/1_44.nix
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 7db7c7addfe2..506b5c70b921 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -53,7 +53,7 @@
+ 
+ # dependencies requires for stable backports
+ 
+-, rust-cbindgen_0_14_1
++, rust-cbindgen_latest
+ 
+ ## other
+ 
+@@ -100,7 +100,7 @@ let
+ 
+ nss_pkg = if lib.versionAtLeast ffversion "74" then nss_latest else nss;
+ sqlite_pkg = if lib.versionAtLeast ffversion "74" then sqlite_3_31_1 else sqlite;
+-rust-cbindgen_pkg = if lib.versionAtLeast ffversion "77" then rust-cbindgen_0_14_1 else rust-cbindgen;
++rust-cbindgen_pkg = if lib.versionAtLeast ffversion "77" then rust-cbindgen_latest else rust-cbindgen;
+ 
+ in
+ 
+diff --git a/pkgs/development/tools/rust/cbindgen/0_14_1.nix b/pkgs/development/tools/rust/cbindgen/0_14_1.nix
+deleted file mode 100644
+index d96c4148ae73..000000000000
+--- a/pkgs/development/tools/rust/cbindgen/0_14_1.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, Security }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "rust-cbindgen";
+-  version = "0.14.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "eqrion";
+-    repo = "cbindgen";
+-    rev = "v${version}";
+-    sha256 = "0dphy7w4lgyjmj1rbj99pdql1dnfkmic78iz1jglyy6z6p3za3qj";
+-  };
+-
+-  cargoSha256 = "13fb8cdg6r0g5jb3vaznvv5aaywrnsl2yp00h4k8028vl8jwwr79";
+-
+-  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+-
+-  checkFlags = [
+-    # https://github.com/eqrion/cbindgen/issues/338
+-    "--skip test_expand"
+-  ];
+-
+-  meta = with stdenv.lib; {
+-    description = "A project for generating C bindings from Rust code";
+-    homepage = https://github.com/eqrion/cbindgen;
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ andir ];
+-  };
+-}
+diff --git a/pkgs/development/tools/rust/cbindgen/0_14_3.nix b/pkgs/development/tools/rust/cbindgen/0_14_3.nix
 new file mode 100644
-index 000000000000..b7d438b65ed9
+index 000000000000..04e07e587d7f
 --- /dev/null
-+++ b/pkgs/development/compilers/rust/1_44.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib
-+, buildPackages
-+, newScope, callPackage
-+, CoreFoundation, Security
-+, llvmPackages_5
-+, pkgsBuildTarget, pkgsBuildBuild
-+} @ args:
++++ b/pkgs/development/tools/rust/cbindgen/0_14_3.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, rustPlatform, Security }:
 +
-+import ./default.nix {
-+  rustcVersion = "1.44.1";
-+  rustcSha256 = "0ww4z2v3gxgn3zddqzwqya1gln04p91ykbrflnpdbmcd575n8bky";
++rustPlatform.buildRustPackage rec {
++  pname = "rust-cbindgen";
++  version = "0.14.3";
 +
-+  # Note: the version MUST be one version prior to the version we're
-+  # building
-+  bootstrapVersion = "1.43.1";
-+
-+  # fetch hashes by running `print-hashes.sh 1.44.1`
-+  bootstrapHashes = {
-+    i686-unknown-linux-gnu = "0626fa8a6a2387021413d740543f7496656d81115e2284e4ef73217128398990";
-+    x86_64-unknown-linux-gnu = "25cd71b95bba0daef56bad8c943a87368c4185b90983f4412f46e3e2418c0505";
-+    arm-unknown-linux-gnueabihf = "16b9c4861565a195323d144fd0f54c0ae794ee3d2a867682f8aedbdacaad5a6c";
-+    armv7-unknown-linux-gnueabihf = "0c32a5958a358a031e6ca52074cfd45256688dc334db315199f5dbbf7562e5b1";
-+    aarch64-unknown-linux-gnu = "fbb612387a64c9da2869725afffc1f66a72d6e7ba6667ba717cd52c33080b7fb";
-+    x86_64-apple-darwin = "e1c3e1426a9e615079159d6b619319235e3ca7b395e7603330375bfffcbb7003";
++  src = fetchFromGitHub {
++    owner = "eqrion";
++    repo = "cbindgen";
++    rev = "v${version}";
++    sha256 = "0pw55334i10k75qkig8bgcnlsy613zw2p5j4xyz8v71s4vh1a58j";
 +  };
 +
-+  selectRustPackage = pkgs: pkgs.rust_1_44;
-+}
++  cargoSha256 = "1avdpfsylf7cdsyk0sj8xyfamj07dqxivxxwshsfckrzhizdqm50";
 +
-+(builtins.removeAttrs args [ "fetchpatch" ])
++  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
++
++  checkFlags = [
++    # https://github.com/eqrion/cbindgen/issues/338
++    "--skip test_expand"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "A project for generating C bindings from Rust code";
++    homepage = https://github.com/eqrion/cbindgen;
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ andir ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c8e7253a87d..a7b81cfea80c 100644
+index a7b81cfea80c..7de1cc206d7b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8778,6 +8778,9 @@ in
-     inherit (darwin) apple_sdk;
+@@ -8883,7 +8883,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
  
-+  rust_1_44 = callPackage ../development/compilers/rust/1_44.nix {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+  };
-   rust_1_41_0 = callPackage ../development/compilers/rust/1_41_0.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-  rust-cbindgen_0_14_1 = callPackage ../development/tools/rust/cbindgen/0_14_1.nix {
++  rust-cbindgen_latest = callPackage ../development/tools/rust/cbindgen/0_14_3.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
-@@ -8786,6 +8789,7 @@ in
-   };
-   rust = rust_1_41_0;
  
-+  rustPackages_1_44 = rust_1_44.packages.stable;
-   rustPackages_1_41_0 = rust_1_41_0.packages.stable;
-   rustPackages_1_38_0 = rust_1_38_0.packages.stable;
-   rustPackages = rustPackages_1_41_0;
-@@ -21810,7 +21814,6 @@ in
- 
-   thunderbird = callPackage ../applications/networking/mailreaders/thunderbird {
-     inherit (gnome2) libIDL;
--    inherit (rustPackages_1_38_0) cargo rustc;
-     libpng = libpng_apng;
-     gtk3Support = true;
-   };
