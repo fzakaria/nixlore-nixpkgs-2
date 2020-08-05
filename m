@@ -1,34 +1,75 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.dask-gateway: init at 0.8.0
-Date: Wed, 05 Aug 2020 01:18:06 +0000
-Message-ID: <94693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.dask-gateway: init at 0.8.0
+Date: Wed, 05 Aug 2020 01:18:07 +0000
+Message-ID: <94693.patch.799ec5e9dd1a@nixpkgs.nixlore.dev>
+In-Reply-To: <94693@nixpkgs.nixlore.dev>
+References: <94693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94693/commits/799ec5e9dd1ad14e1d13002428cf97237fd90c7d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Looking at creating dask-gateway nixos service for hpc computations. Need package to exist first.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94693
-base-commit: 35c702cc40b770e1072cc7e7cb88594f0680dafd
+ .../python-modules/dask-gateway/default.nix   | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dask-gateway/default.nix
+
+diff --git a/pkgs/development/python-modules/dask-gateway/default.nix b/pkgs/development/python-modules/dask-gateway/default.nix
+new file mode 100644
+index 000000000000..8a4fe9e263a5
+--- /dev/null
++++ b/pkgs/development/python-modules/dask-gateway/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++, dask
++, distributed
++}:
++
++buildPythonPackage rec {
++  pname = "dask-gateway";
++  # update dask-gateway lock step with dask-gateway-server
++  version = "0.8.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "519818f3598ddd726882c5a6bf7053941613d8517b80e8a2c28467e30d57da9b";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    dask
++    distributed
++  ];
++
++  # tests requires cluster for testing
++  doCheck = false;
++
++  pythonImportsCheck = [ "dask_gateway" ];
++
++  meta = with lib; {
++    description = "A client library for interacting with a dask-gateway server";
++    homepage = "https://gateway.dask.org/";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b17ab8c7bd2c..8a03e7445035 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2733,6 +2733,8 @@ in {
+ 
+   dask = callPackage ../development/python-modules/dask { };
+ 
++  dask-gateway = callPackage ../development/python-modules/dask-gateway { };
++
+   dask-glm = callPackage ../development/python-modules/dask-glm { };
+ 
+   dask-image = callPackage ../development/python-modules/dask-image { };
