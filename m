@@ -1,37 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/gitea: starts with a installation wizzard instead of beeing fully provisioned.
-Date: Wed, 05 Aug 2020 19:17:33 +0000
-Message-ID: <94751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
+Date: Wed, 05 Aug 2020 19:21:23 +0000
+Message-ID: <94659.rc465949878@nixpkgs.nixlore.dev>
+In-Reply-To: <94659.rc465362893@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev> <94659.rc465362893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94751
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#discussion_r465949878
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When updating the system configuration with nixops, a file is created `/var/data/gitea/custom/conf/app.ini` with this configuration:
-```
-[security]
-INTERNAL_TOKEN = ...
-```
-**To Reproduce**
-Rarely reproduced
+> diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "grafana";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0hp10qgalglsdhh6z6v4azh2hsr89mdrv1g5lssfl5jyink409yd";
+> +  };
+> +
+> +  vendorSha256 = "15x8fqz2d2793ivgxpd9jyr34njzi1xpyxdlfyj1b01n2vr3xg4m";
+> +
 
-**Notify maintainers**
-@aanderse @c0deaddict @Mic92 @kolaente
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.11-hardened, NixOS, 20.09.git.48d464cf76c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre236408.43dd81b3fe8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-It is possible to remove preStart section ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94751
+Effectively ! I check on the code source and `main.commit` didn't exist.
