@@ -1,75 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.itemloaders: init at 1.0.1
-Date: Wed, 05 Aug 2020 04:06:16 +0000
-Message-ID: <94697.patch.0c68a1de3979@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.scrapy: 2.2.1 -> 2.3.0
+Date: Wed, 05 Aug 2020 04:06:17 +0000
+Message-ID: <94697.patch.fdbe3ddce3af@nixpkgs.nixlore.dev>
 In-Reply-To: <94697@nixpkgs.nixlore.dev>
 References: <94697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94697/commits/0c68a1de397935139f31b4bd2cdad6df7cd7a00d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94697/commits/fdbe3ddce3afb0a2af3e69f0ac6f0b5d84f145a9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/itemloaders/default.nix    | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/itemloaders/default.nix
+ pkgs/development/python-modules/scrapy/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/itemloaders/default.nix b/pkgs/development/python-modules/itemloaders/default.nix
-new file mode 100644
-index 000000000000..0c891a861342
---- /dev/null
-+++ b/pkgs/development/python-modules/itemloaders/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, isPy27
-+, w3lib
-+, parsel
-+, jmespath
-+, itemadapter
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "itemloaders";
-+  version = "1.0.1";
-+
-+  disabled = isPy27;
-+
-+  # Tests not included in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "scrapy";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0frs0s876ddha844vhnhhiggyk3qbhhngrwkvgg3c0mrnn282f6k";
-+  };
-+
-+  propagatedBuildInputs = [ w3lib parsel jmespath itemadapter ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  meta = with lib; {
-+    description = "Base library for scrapy's ItemLoader";
-+    homepage = "https://github.com/scrapy/itemloaders";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d1936056863..e8869085d277 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -900,6 +900,8 @@ in {
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index 177531e64f77..db91528da632 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -24,10 +24,11 @@
+ , pytest-twisted
+ , botocore
+ , itemadapter
++, itemloaders
+ }:
  
-   itemadapter = callPackage ../development/python-modules/itemadapter { };
+ buildPythonPackage rec {
+-  version = "2.2.1";
++  version = "2.3.0";
+   pname = "Scrapy";
  
-+  itemloaders = callPackage ../development/python-modules/itemloaders { };
-+
-   iterm2 = callPackage ../development/python-modules/iterm2 { };
+   disabled = isPy27;
+@@ -57,22 +58,24 @@ buildPythonPackage rec {
+     zope_interface
+     protego
+     itemadapter
++    itemloaders
+   ];
  
-   janus = callPackage ../development/python-modules/janus { };
+   LC_ALL = "en_US.UTF-8";
+ 
+   # Disable doctest plugin—enabled in the shipped pytest.ini—because it causes pytest to hang
+   # Ignore proxy tests because requires mitmproxy
++  # Ignore utils_display tests because it requires pygments
+   # Ignore test_retry_dns_error because tries to resolve an invalid dns and weirdly fails with "Reactor was unclean"
+   # Ignore xml encoding test on darwin because lxml can't find encodings https://bugs.launchpad.net/lxml/+bug/707396
+   checkPhase = ''
+     substituteInPlace pytest.ini --replace "--doctest-modules" ""
+-    pytest --ignore=tests/test_linkextractors_deprecated.py --ignore=tests/test_proxy_connect.py --deselect tests/test_crawl.py::CrawlTestCase::test_retry_dns_error ${lib.optionalString stdenv.isDarwin "--deselect tests/test_utils_iterators.py::LxmlXmliterTestCase::test_xmliter_encoding"}
++    pytest --ignore=tests/test_linkextractors_deprecated.py --ignore=tests/test_proxy_connect.py --ignore=tests/test_utils_display.py --deselect tests/test_crawl.py::CrawlTestCase::test_retry_dns_error ${lib.optionalString stdenv.isDarwin "--deselect tests/test_utils_iterators.py::LxmlXmliterTestCase::test_xmliter_encoding"}
+   '';
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6a09beb5190bfdee2d72cf261822eae5d92fe8a86ac9ee1f55fc44b4864ca583";
++    sha256 = "b4d08cdacb615563c291d053ef1ba2dc08d9d4b6d81578684eaa1cf7b832f90c";
+   };
+ 
+   postInstall = ''
