@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
-Date: Wed, 05 Aug 2020 21:32:41 +0000
-Message-ID: <94454.rc466016603@nixpkgs.nixlore.dev>
-In-Reply-To: <94454.rc466012279@nixpkgs.nixlore.dev>
-References: <94454@nixpkgs.nixlore.dev> <94454.rc466012279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: init at 0.5.2
+Date: Wed, 05 Aug 2020 21:43:22 +0000
+Message-ID: <94462.c669528287@nixpkgs.nixlore.dev>
+In-Reply-To: <94462@nixpkgs.nixlore.dev>
+References: <94462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#discussion_r466016603
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94462#issuecomment-669528287
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -615,6 +615,17 @@ services.dokuwiki."mywiki" = {
-> [...]
->  };
-> +</programlisting>
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +      The <xref linkend="opt-services.postgresql.dataDir"/> option is now set to <literal>"/var/lib/postgresql/${cfg.package.psqlSchema}"</literal> regardless of your
-> +      <literal>stateVersion</literal>. Users with an existing postgresql install that have a <literal>stateVersion</literal> of <literal>17.09</literal> or below
-
-Good catch, thanks!
+Thank you very much.
