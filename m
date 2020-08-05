@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-containers: init at 1.11.2
-Date: Wed, 05 Aug 2020 05:02:05 +0000
-Message-ID: <93526.rc465474083@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2020 05:07:54 +0000
+Message-ID: <93526.rc465475617@nixpkgs.nixlore.dev>
 In-Reply-To: <93526.rc465472468@nixpkgs.nixlore.dev>
 References: <93526@nixpkgs.nixlore.dev> <93526.rc465472468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465474083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93526#discussion_r465475617
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    nativeBuildInputs = [ pkgconfig go ];
 
-It won't be easy to make this work with with our go builders.
+v2 is in alpha, it switches to monorepo so this will need a significant rewrite anyway for the update.
