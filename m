@@ -1,27 +1,22 @@
-From: "ptrhlm" <ptrhlm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanji-stroke-order-font: 4.002 -> 4.003
-Date: Wed, 05 Aug 2020 17:59:51 +0000
-Message-ID: <94747.rc465906041@nixpkgs.nixlore.dev>
-In-Reply-To: <94747.patch.a52e20c50313@nixpkgs.nixlore.dev>
-References: <94747@nixpkgs.nixlore.dev> <94747.patch.a52e20c50313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.03] Firefox 79
+Date: Wed, 05 Aug 2020 17:59:54 +0000
+Message-ID: <94746.rc465906087@nixpkgs.nixlore.dev>
+In-Reply-To: <94746.rc465897567@nixpkgs.nixlore.dev>
+References: <94746@nixpkgs.nixlore.dev> <94746.rc465897567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94747#discussion_r465906041
-X-GitHub-Login: ptrhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746#discussion_r465906087
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/kanji-stroke-order-font/default.nix b/pkgs/data/fonts/kanji-stroke-order-font/default.nix
-> @@ -1,19 +1,19 @@
-> [...]
->  let
-> -  version = "4.002";
-> +  version = "4.003";
->  in fetchzip {
->    name = "kanji-stroke-order-font-${version}";
->  
-> -  url = "https://sites.google.com/site/nihilistorguk/KanjiStrokeOrders_v${version}.zip?attredirects=0";
-> +  url = "https://drive.google.com/uc?export=download&id=1gd5vUzwgfUSggn8ZbEG2m03x3bbwYPfL";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19242,6 +19249,7 @@ in
+>    firefoxPackages = recurseIntoAttrs (callPackage ../applications/networking/browsers/firefox/packages.nix {
+>      callPackage = pkgs.newScope {
+>        inherit (gnome2) libIDL;
+> +      inherit (rustPackages_1_44) cargo rustc;
 
-Unfortunately, the font is now distributed through Google Drive or Dropbox. I don't know if nixpkgs accepts such sources. Should I mirror the font somewhere?
+Idk why I did it that way. I did it the other way now. Seems like a no-op `firefox`. `firefox-esr-78` still gets rebuilt, because of the nss/nspr bump, `firefox-esr-68` shouldn't be touched by this.
