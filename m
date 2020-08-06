@@ -1,20 +1,15 @@
-From: "funketh" <funketh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discord was updated and no longer works (again)
-Date: Thu, 06 Aug 2020 17:57:16 +0000
-Message-ID: <94806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: 1.8.0_242 -> 1.8.0_265
+Date: Thu, 06 Aug 2020 18:01:04 +0000
+Message-ID: <94789.c670087240@nixpkgs.nixlore.dev>
+In-Reply-To: <94789@nixpkgs.nixlore.dev>
+References: <94789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94806
-X-GitHub-Login: funketh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94789#issuecomment-670087240
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically the exact same issue as this: #54003 (discord released update 0.0.11 and older versions no longer work).
-Has there been any success in trying to contact discord about this?
-
-And I was wondering, surely there is also other (proprietary) software which forces you to update (I don't know any that does but it seems plausible for programs which require network communication).
-So don't we need a solution to this delayed updating in general?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94806
+Is this the same as #94573 ?
