@@ -1,58 +1,60 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] openxray: 558 -> 730
-Date: Thu, 06 Aug 2020 07:03:28 +0000
-Message-ID: <94773.patch.b41f79fe8418@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] adlplug, opnplug: 1.0.1 -> 1.0.2
+Date: Thu, 06 Aug 2020 07:03:29 +0000
+Message-ID: <94773.patch.29bdfffddb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <94773@nixpkgs.nixlore.dev>
 References: <94773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94773/commits/b41f79fe8418dab0d5aff6a6a08b8649f8a46acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94773/commits/29bdfffddb9b028789aab8a95a61b991c48075db
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openxray/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/adlplug/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
-index 9e38852a02a5..fe2e978c4cc4 100644
---- a/pkgs/games/openxray/default.nix
-+++ b/pkgs/games/openxray/default.nix
-@@ -3,13 +3,13 @@
- , pcre, makeWrapper }:
+diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
+index bc626cbad114..7dcc13eb96d5 100644
+--- a/pkgs/applications/audio/adlplug/default.nix
++++ b/pkgs/applications/audio/adlplug/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, libjack2, alsaLib
+ , freetype, libX11, libXrandr, libXinerama, libXext, libXcursor
+-, fetchpatch
++, fetchpatch, fmt
+ , adlplugChip ? "-DADLplug_CHIP=OPL3"
+ , pname ? "ADLplug" }:
  
- let
--  version = "558";
-+  version = "730-july-preview";
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitHub {
-     owner = "OpenXRay";
-     repo = "xray-16";
-     rev = version;
--    sha256 = "1wnkx9g0ww4f5pljrb0wzs054jzkig1i5hlz1p509rfvnhc50afp";
-+    sha256 = "1nish3sbpk0hsag7r4nyx8j6pl9mlgx58v8dhzg2vwj2q32isyb2";
+     owner = "jpcima";
+     repo = "ADLplug";
+     rev = "v${version}";
+-    sha256 = "0n9srdlgl1j528ap5xmllrqs1w6ibc5yf9sphvl1q9kjnizxrs2c";
++    sha256 = "0mqx4bzri8s880v7jwd24nb93m5i3aklqld0b3h0hjnz0lh2qz0f";
      fetchSubmodules = true;
    };
  
-@@ -40,7 +40,6 @@ in stdenv.mkDerivation rec {
+@@ -25,13 +25,13 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-   hardeningDisable = [ "format" ];
-   cmakeFlags = [ "-DCMAKE_INCLUDE_PATH=${cryptopp}/include/cryptopp" ];
--  installFlags = [ "DESTDIR=${placeholder "out"}" ];
+-  cmakeFlags = [ adlplugChip ];
++  cmakeFlags = [ adlplugChip "-DADLplug_USE_SYSTEM_FMT=ON" ];
  
    buildInputs = [
-     glew freeimage liblockfile openal cryptopp libtheora SDL2 lzo
-@@ -54,11 +53,6 @@ in stdenv.mkDerivation rec {
-   '';
+     libjack2 alsaLib freetype libX11 libXrandr libXinerama libXext
+     libXcursor
+   ];
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ cmake pkgconfig fmt ];
  
-   postInstall = ''
--    mv $out/var/empty/* $out
--    install -Dm755 $out/games/xr_3da $out/bin/xr_3da
--    install -Dm644 $src/License.txt $out/share/licenses/openxray/License.txt
--    rm -r $out/var $out/games
--
-     # needed because of SDL_LoadObject library loading code
-     wrapProgram $out/bin/xr_3da \
-       --prefix LD_LIBRARY_PATH : $out/lib
+   meta = with stdenv.lib; {
+     description = "OPL3 and OPN2 FM Chip Synthesizer";
