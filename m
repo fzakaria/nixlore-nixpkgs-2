@@ -1,21 +1,32 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
-Date: Thu, 06 Aug 2020 12:22:41 +0000
-Message-ID: <94783.c669894428@nixpkgs.nixlore.dev>
-In-Reply-To: <94783@nixpkgs.nixlore.dev>
-References: <94783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pahole: 1.16 -> 1.17
+Date: Thu, 06 Aug 2020 12:26:23 +0000
+Message-ID: <94786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#issuecomment-669894428
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94786
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh completely agree. 
+###### Motivation for this change
+Update version (which broke due to changes in dependencies).
 
-Also some context about what jupyterhub is since I had some misconceptions about it as well. Jupyterhub has the unfortunate name of "jupyter" in it because it is not restricted to the python/jupyter ecosystem. It is really a standard way to `authenticate` users, `spawn` given services for those users, and manage those resources for the user. It supports authentication via ldap, oauth, pam, and othre. It `spawns` services for users RStudio, jupyter, and running desktop applications (think legacy windows applications running with wine at national labs) https://github.com/yuvipanda/jupyter-desktop-server. 
+###### Things done
 
-Also I have no plan to work on getting jupyterlab extensions working here but I do want to be able to support kernels in the many different languages.
+- [x ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-cc: @kristoff3r, @MMesch, @guaraqe (hope I didn't leave anyone else out)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94786
+base-commit: 7dce0fff9ccc5a9068ce5864a2bedbf05ba2278b
