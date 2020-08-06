@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] medfile: 4.0.0 -> 4.1.0
-Date: Thu, 06 Aug 2020 16:51:04 +0000
-Message-ID: <94801.patch.274d667703f7@nixpkgs.nixlore.dev>
-In-Reply-To: <94801@nixpkgs.nixlore.dev>
-References: <94801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyp2mat: init at 0.0.17
+Date: Thu, 06 Aug 2020 16:52:29 +0000
+Message-ID: <94765.rc466549808@nixpkgs.nixlore.dev>
+In-Reply-To: <94765.rc466142799@nixpkgs.nixlore.dev>
+References: <94765@nixpkgs.nixlore.dev> <94765.rc466142799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94801/commits/274d667703f7822f0d2d866ab1476c9607e2fc19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94765#discussion_r466549808
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/medfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/hyp2mat/default.nix b/pkgs/applications/science/electronics/hyp2mat/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "hyp2mat";
+> +  version = "0.0.17";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "koendv";
+> +    repo = "hyp2mat";
+> +    rev = version;
 
-diff --git a/pkgs/development/libraries/medfile/default.nix b/pkgs/development/libraries/medfile/default.nix
-index 7a5688a1b71f..246bdb1480c0 100644
---- a/pkgs/development/libraries/medfile/default.nix
-+++ b/pkgs/development/libraries/medfile/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "medfile";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchurl {
-     url = "http://files.salome-platform.org/Salome/other/med-${version}.tar.gz";
--    sha256 = "017h9p0x533fm4gn6pwc8kmp72rvqmcn6vznx72nkkl2b05yjx54";
-+    sha256 = "1khzclkrd1yn9mz3g14ndgpsbj8j50v8dsjarcj6kkn9zgbbazc4";
-   };
- 
-   enableParallelBuilding = true;
+I've gone ahead and made the other change and pushed it up. I'm holding off on this one until I hear back from you. If you know it's the right thing to do, I'm happy to make the change. But, I am curious to know why my build still appears to work. Moreover, I've been [told to do the opposite](https://github.com/NixOS/nixpkgs/pull/92879#pullrequestreview-446830865) in the past. [Here](https://github.com/whitequark/libfx2/releases) are the releases for that library.
