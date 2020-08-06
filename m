@@ -1,20 +1,19 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord was updated and no longer works (again)
-Date: Thu, 06 Aug 2020 22:02:02 +0000
-Message-ID: <94806.c670213407@nixpkgs.nixlore.dev>
-In-Reply-To: <94806@nixpkgs.nixlore.dev>
-References: <94806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 22:08:48 +0000
+Message-ID: <94804.rc466712546@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc466600234@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc466600234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94806#issuecomment-670213407
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466712546
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you're impatient you can build discord off of git repo.
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/deploy-keys.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/deploy-keys.nix
+> @@ -0,0 +1,73 @@
+> +{ config, lib, options, pkgs, ... }:
 
-To install discord from latest master to your profile, run
-```
-nix-env -f https://github.com/NixOS/nixpkgs/archive/master.tar.gz -iA discord
-```
+I've made it opt-in and the options now serve the dual purpose of documenting the default location for these files.
