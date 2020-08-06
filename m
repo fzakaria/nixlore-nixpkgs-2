@@ -1,15 +1,19 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: openjdk: 8u242b08 -> 8u265b01
-Date: Thu, 06 Aug 2020 23:49:34 +0000
-Message-ID: <94573.closed.1596757774@nixpkgs.nixlore.dev>
-In-Reply-To: <94573@nixpkgs.nixlore.dev>
-References: <94573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl2ps: make cmake a native build input
+Date: Thu, 06 Aug 2020 23:49:35 +0000
+Message-ID: <94815.r462949843@nixpkgs.nixlore.dev>
+In-Reply-To: <94815@nixpkgs.nixlore.dev>
+References: <94815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94573
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94815#pullrequestreview-462949843
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Looks good to me.  :+1:
+
+Reviewed-by: twhitehead <twhitehead@users.noreply.github.com>
