@@ -1,73 +1,59 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.jupyter-c-kernel: init at 1.2.2
-Date: Thu, 06 Aug 2020 12:04:07 +0000
-Message-ID: <94783.patch.45b6a179259d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.bash_kernel: refactor pinning bash package
+Date: Thu, 06 Aug 2020 12:04:08 +0000
+Message-ID: <94783.patch.86b458a70c6b@nixpkgs.nixlore.dev>
 In-Reply-To: <94783@nixpkgs.nixlore.dev>
 References: <94783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/45b6a179259df167f32fe4bd83a07f958707131e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/86b458a70c6bd95904a576f2969efedd08018f05
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jupyter-c-kernel/default.nix              | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyter-c-kernel/default.nix
+ pkgs/development/python-modules/bash_kernel/default.nix | 7 +++++++
+ pkgs/top-level/python-packages.nix                      | 4 +++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-c-kernel/default.nix b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
-new file mode 100644
-index 000000000000..0cc232bd7064
---- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ipykernel
-+, gcc
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jupyter-c-kernel";
-+  version = "1.2.2";
-+
-+  src = fetchPypi {
-+    pname = "jupyter_c_kernel";
-+    inherit version;
-+    sha256 = "e4b34235b42761cfc3ff08386675b2362e5a97fb926c135eee782661db08a140";
-+  };
-+
+diff --git a/pkgs/development/python-modules/bash_kernel/default.nix b/pkgs/development/python-modules/bash_kernel/default.nix
+index 191f03426746..9ac72a21fa7d 100644
+--- a/pkgs/development/python-modules/bash_kernel/default.nix
++++ b/pkgs/development/python-modules/bash_kernel/default.nix
+@@ -6,6 +6,7 @@
+ , isPy27
+ , python
+ , pexpect
++, bash
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,6 +27,12 @@ buildPythonPackage rec {
+     })
+   ];
+ 
 +  postPatch = ''
-+    substituteInPlace jupyter_c_kernel/kernel.py \
-+      --replace "'gcc'" "'${gcc}/bin/gcc'"
++    substituteInPlace bash_kernel/kernel.py \
++      --replace "'bash'" "'${bash}/bin/bash'" \
++      --replace "\"bash\"" "'${bash}/bin/bash'"
 +  '';
 +
-+  propagatedBuildInputs = [ ipykernel ];
-+
-+  # no tests in repository
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Minimalistic C kernel for Jupyter";
-+    homepage = "https://github.com/brendanrius/jupyter-c-kernel/";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
+   propagatedBuildInputs = [ ipykernel pexpect ];
+ 
+   # no tests
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6229154b3257..d59ef53af274 100644
+index d59ef53af274..d41f56d52cba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3299,6 +3299,8 @@ in {
+@@ -509,7 +509,9 @@ in {
  
-   jupyter = callPackage ../development/python-modules/jupyter { };
+   baselines = callPackage ../development/python-modules/baselines { };
  
-+  jupyter-c-kernel = callPackage ../development/python-modules/jupyter-c-kernel { };
-+
-   jupyter_console = if pythonOlder "3.5" then
-        callPackage ../development/python-modules/jupyter_console/5.nix { }
-      else
+-  bash_kernel = callPackage ../development/python-modules/bash_kernel { };
++  bash_kernel = callPackage ../development/python-modules/bash_kernel {
++    inherit (pkgs) bash;
++  };
+ 
+   bashlex = callPackage ../development/python-modules/bashlex { };
+ 
