@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeApplications.okteta: 0.26.3 -> 0.26.4
-Date: Thu, 06 Aug 2020 19:29:16 +0000
-Message-ID: <94816.patch.048e885b29de@nixpkgs.nixlore.dev>
-In-Reply-To: <94816@nixpkgs.nixlore.dev>
-References: <94816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Backport discord
+Date: Thu, 06 Aug 2020 19:35:07 +0000
+Message-ID: <94817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94816/commits/048e885b29deeeaa61d717f7bd176ee68f1666c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94817
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/okteta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+backport #94811  #94814
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index b9d92409198b..382fcd44257e 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
-@@ -4,11 +4,11 @@
- 
- mkDerivation rec {
-   pname = "okteta";
--  version = "0.26.3";
-+  version = "0.26.4";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "1454844s76skk18gpcf56y9pkmffs7p4z09ggmy37ifzf7yk1p19";
-+    sha256 = "00qgzm5mqx0j8f0fznhnw76l9pjyw3lxirvy8ssq59nqqjbb08pg";
-   };
- 
-   nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/94817
+3 packages built:
+discord discord-canary discord-ptb
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94817
+base-commit: e23e05452c67ce406debffa831290fb3abaabf0e
