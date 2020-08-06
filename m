@@ -1,228 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/jupyterhub: init service
-Date: Thu, 06 Aug 2020 12:04:05 +0000
-Message-ID: <94783.patch.ecae67eb4021@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.systemdspawner: init at 0.14
+Date: Thu, 06 Aug 2020 12:04:06 +0000
+Message-ID: <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
 In-Reply-To: <94783@nixpkgs.nixlore.dev>
 References: <94783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/ecae67eb402157c387938b28c8f7365fa6ecfcf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/85f051d48f96897a0b43fc88dc3c266ef99fd0ea
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../development/jupyterhub/default.nix        | 190 ++++++++++++++++++
- 2 files changed, 191 insertions(+)
- create mode 100644 nixos/modules/services/development/jupyterhub/default.nix
+ .../development/jupyterhub/default.nix        |  4 +-
+ .../jupyterhub-systemdspawner/default.nix     | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 43 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bc4af404b722..1802fc4bbdc5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -331,6 +331,7 @@
-   ./services/development/bloop.nix
-   ./services/development/hoogle.nix
-   ./services/development/jupyter/default.nix
-+  ./services/development/jupyterhub/default.nix
-   ./services/development/lorri.nix
-   ./services/editors/emacs.nix
-   ./services/editors/infinoted.nix
 diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
-new file mode 100644
-index 000000000000..3e2d0979214b
---- /dev/null
+index 3e2d0979214b..be6aaed93ac6 100644
+--- a/nixos/modules/services/development/jupyterhub/default.nix
 +++ b/nixos/modules/services/development/jupyterhub/default.nix
-@@ -0,0 +1,190 @@
-+{ config, lib, pkgs, ... }:
+@@ -67,8 +67,8 @@ in {
+         this is a python file.
+       '';
+       example = literalExample ''
+-         c.SystemdSpawner.memory = "8G"
+-         c.SystemdSpawner.cpus = "2"
++         c.SystemdSpawner.mem_limit = '8G'
++         c.SystemdSpawner.cpu_limit = 2.0
+       '';
+     };
+ 
+diff --git a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+new file mode 100644
+index 000000000000..dc38acc66f7c
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, jupyterhub
++, tornado
++, bash
++}:
 +
-+with lib;
++buildPythonPackage rec {
++  pname = "jupyterhub-systemdspawner";
++  version = "0.14";
 +
-+let
-+
-+  cfg = config.services.jupyterhub;
-+
-+  kernels = (pkgs.jupyter-kernel.create  {
-+    definitions = if cfg.kernels != null
-+      then cfg.kernels
-+      else  pkgs.jupyter-kernel.default;
-+  });
-+
-+  jupyterhubConfig = pkgs.writeText "jupyterhub_config.py" ''
-+    c.JupyterHub.bind_url = "http://${cfg.host}:${toString cfg.port}"
-+
-+    c.JupyterHub.authentication_class = "${cfg.authentication}"
-+    c.JupyterHub.spawner_class = "${cfg.spawner}"
-+
-+    c.SystemdSpawner.default_url = '/lab'
-+    c.SystemdSpawner.cmd = "${cfg.jupyterlabEnv}/bin/jupyterhub-singleuser"
-+    c.SystemdSpawner.environment = {
-+      'JUPYTER_PATH': '${kernels}'
-+    }
-+
-+    ${cfg.extraConfig}
-+  '';
-+in {
-+  meta.maintainers = with maintainers; [ costrouc ];
-+
-+  options.services.jupyterhub = {
-+    enable = mkEnableOption "Jupyterhub development server";
-+
-+    authentication = mkOption {
-+      type = types.str;
-+      default = "jupyterhub.auth.PAMAuthenticator";
-+      description = ''
-+        Jupyterhub authentication to use
-+
-+        There are many authenticators available including: oauth, pam,
-+        ldap, kerberos, etc.
-+      '';
-+    };
-+
-+    spawner = mkOption {
-+      type = types.str;
-+      default = "systemdspawner.SystemdSpawner";
-+      description = ''
-+        Jupyterhub spawner to use
-+
-+        There are many spawners available including: local process,
-+        systemd, docker, kubernetes, yarn, batch, etc.
-+      '';
-+    };
-+
-+    extraConfig = mkOption {
-+      type = types.lines;
-+      default = "";
-+      description = ''
-+        Extra contents appended to the jupyterhub configuration
-+
-+        Jupyterhub configuration is a normal python file using
-+        Traitlets. https://jupyterhub.readthedocs.io/en/stable/getting-started/config-basics.html. The
-+        base configuration of this module was designed to have sane
-+        defaults for configuration but you can override anything since
-+        this is a python file.
-+      '';
-+      example = literalExample ''
-+         c.SystemdSpawner.memory = "8G"
-+         c.SystemdSpawner.cpus = "2"
-+      '';
-+    };
-+
-+    jupyterhubEnv = mkOption {
-+      type = types.package;
-+      default = (pkgs.python3.withPackages (p: with p; [
-+        jupyterhub
-+        jupyterhub-systemdspawner
-+      ]));
-+      description = ''
-+        Python environment to run jupyterhub
-+
-+        Customizing will affect the packages available in the hub and
-+        proxy. This will allow packages to be available for the
-+        extraConfig that you may need. This will not normally need to
-+        be changed.
-+      '';
-+    };
-+
-+    jupyterlabEnv = mkOption {
-+      type = types.package;
-+      default = (pkgs.python3.withPackages (p: with p; [
-+        jupyterhub
-+        jupyterlab
-+      ]));
-+      description = ''
-+        Python environment to run jupyterlab
-+
-+        Customizing will affect the packages available in the
-+        jupyterlab server and the default kernel provided. This is the
-+        way to customize the jupyterlab extensions and jupyter
-+        notebook extensions. This will not normally need to
-+        be changed.
-+      '';
-+    };
-+
-+    kernels = mkOption {
-+      type = types.nullOr (types.attrsOf(types.submodule (import ../jupyter/kernel-options.nix {
-+        inherit lib;
-+      })));
-+
-+      default = null;
-+      example = literalExample ''
-+        {
-+          python3 = let
-+            env = (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
-+                    ipykernel
-+                    pandas
-+                    scikitlearn
-+                  ]));
-+          in {
-+            displayName = "Python 3 for machine learning";
-+            argv = [
-+              "''${env.interpreter}"
-+              "-m"
-+              "ipykernel_launcher"
-+              "-f"
-+              "{connection_file}"
-+            ];
-+            language = "python";
-+            logo32 = "''${env}/''${env.sitePackages}/ipykernel/resources/logo-32x32.png";
-+            logo64 = "''${env}/''${env.sitePackages}/ipykernel/resources/logo-64x64.png";
-+          };
-+        }
-+      '';
-+      description = ''
-+        Declarative kernel config
-+
-+        Kernels can be declared in any language that supports and has
-+        the required dependencies to communicate with a jupyter server.
-+        In python's case, it means that ipykernel package must always be
-+        included in the list of packages of the targeted environment.
-+      '';
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 8000;
-+      description = ''
-+        Port number Jupyterhub will be listening on
-+      '';
-+    };
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "0.0.0.0";
-+      description = ''
-+        Bind IP JupyterHub will be listening on
-+      '';
-+    };
-+
-+    stateDirectory = mkOption {
-+      type = types.str;
-+      default = "jupyterhub";
-+      description = ''
-+        Directory for jupyterhub state (token + database)
-+      '';
-+    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "080dd9cd9292266dad35d1efc7aa1af0ed6993d15eadc79bd959d1ee273d1923";
 +  };
 +
-+  config = mkMerge [
-+    (mkIf cfg.enable  {
-+      systemd.services.jupyterhub = {
-+        description = "Jupyterhub development server";
-+
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+
-+        serviceConfig = {
-+          Restart = "always";
-+          ExecStart = "${cfg.jupyterhubEnv}/bin/jupyterhub --config ${jupyterhubConfig}";
-+          User = "root";
-+          StateDirectory = cfg.stateDirectory;
-+          WorkingDirectory = "/var/lib/${cfg.stateDirectory}";
-+        };
-+      };
-+    })
++  propagatedBuildInputs = [
++    jupyterhub
++    tornado
 +  ];
++
++  postPatch = ''
++    substituteInPlace systemdspawner/systemd.py \
++      --replace "/bin/bash" "${bash}/bin/bash"
++
++    substituteInPlace systemdspawner/systemdspawner.py \
++      --replace "/bin/bash" "${bash}/bin/bash"
++  '';
++
++  meta = with lib; {
++    description = "JupyterHub Spawner using systemd for resource isolation";
++    homepage = "https://github.com/jupyterhub/systemdspawner";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f5a435174db2..6229154b3257 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4481,6 +4481,10 @@ in {
+ 
+   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
+ 
++  jupyterhub-systemdspawner = callPackage ../development/python-modules/jupyterhub-systemdspawner {
++    inherit (pkgs) bash;
++  };
++
+   kaggle = callPackage ../development/python-modules/kaggle { };
+ 
+   keyring = if isPy3k then
