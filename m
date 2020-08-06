@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-wlrobs: 20200111 -> 20200622
-Date: Thu, 06 Aug 2020 18:30:54 +0000
-Message-ID: <94400.c670101421@nixpkgs.nixlore.dev>
-In-Reply-To: <94400@nixpkgs.nixlore.dev>
-References: <94400@nixpkgs.nixlore.dev>
+Subject: Re: `iris` mesa driver segfaults
+Date: Thu, 06 Aug 2020 18:30:58 +0000
+Message-ID: <94444.c670101539@nixpkgs.nixlore.dev>
+In-Reply-To: <94444@nixpkgs.nixlore.dev>
+References: <94444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94400#issuecomment-670101421
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94444#issuecomment-670101539
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. I don't have the ability to test obs with wayland, however.
+@primeos Hmm, why is it then that launching `chromium` as provided by cachix from https://github.com/colemickens/nixpkgs-chromium starts with `failed to load driver: iris` if it is provided by default on unstable?
