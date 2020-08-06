@@ -1,33 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runc: 1.0.0-rc91 -> 1.0.0-rc92
-Date: Thu, 06 Aug 2020 05:31:42 +0000
-Message-ID: <94770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runc: 1.0.0-rc91 -> 1.0.0-rc92
+Date: Thu, 06 Aug 2020 05:31:43 +0000
+Message-ID: <94770.patch.830e1e073f72@nixpkgs.nixlore.dev>
+In-Reply-To: <94770@nixpkgs.nixlore.dev>
+References: <94770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94770/commits/830e1e073f721866ac9957eedb97efa6ea6e8998
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/opencontainers/runc/releases/tag/v1.0.0-rc92
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94770
-base-commit: e31a4679d502cb4ea07236eca8faba1ce1dc67b9
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index a8d63a0ca40c..ecd282d6f7d9 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoPackage rec {
+   pname = "runc";
+-  version = "1.0.0-rc91";
++  version = "1.0.0-rc92";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "1hg3hbbjsz76q1piz86q8la6dym86d65xd7h6q12krfmwd2lbhkw";
++    sha256 = "0r4zbxbs03xr639r7848282j1ybhibfdhnxyap9p76j5w8ixms94";
+   };
+ 
+   goPackagePath = "github.com/opencontainers/runc";
