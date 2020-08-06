@@ -1,33 +1,28 @@
-From: "stephenwithph" <stephenwithph@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add stephenwithph
-Date: Thu, 06 Aug 2020 04:47:19 +0000
-Message-ID: <94769.patch.d87095b1d878@nixpkgs.nixlore.dev>
-In-Reply-To: <94769@nixpkgs.nixlore.dev>
-References: <94769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapr-cli: init at 0.9.0
+Date: Thu, 06 Aug 2020 04:57:42 +0000
+Message-ID: <94761.rc466146353@nixpkgs.nixlore.dev>
+In-Reply-To: <94761.patch.cb3ba43e4305@nixpkgs.nixlore.dev>
+References: <94761@nixpkgs.nixlore.dev> <94761.patch.cb3ba43e4305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94769/commits/d87095b1d878239e22db1c75a7dadbc256b170bc
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94761#discussion_r466146353
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/tools/dapr/cli/default.nix b/pkgs/development/tools/dapr/cli/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +let
+> +  pname = "dapr";
+> +  version = "0.9.0";
+> +  sha256 = "1vdbh5pg3j7kqqqhhf4d9xfzbpqmjc4x373sk43pb05prg4w71s7";
+> +  vendorSha256 = "19qcpd5i60xmsr8m8mx16imm5falkqcgqpwpx3clfvqxjyflglpp";
+> +in buildGoModule {
+> +  pname = pname;
+> +  name = "${pname}-${version}";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f1a62d022270..602d432a2ef8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9283,4 +9283,10 @@
-     github = "fzakaria";
-     githubId = 605070;
-   };
-+  stephenwithph = {
-+    name = "stephenwithph";
-+    email = "stephenwithph@users.noreply.github.com";
-+    github = "stephenwithph";
-+    githubId = 2990492;
-+  };
- }
+```suggestion
+```
