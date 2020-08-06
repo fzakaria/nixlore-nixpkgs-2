@@ -1,22 +1,26 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] antimicro 2.3 -> antimicroX 3.0
-Date: Thu, 06 Aug 2020 15:28:56 +0000
-Message-ID: <91776.rc466496608@nixpkgs.nixlore.dev>
-In-Reply-To: <91776.rc466495499@nixpkgs.nixlore.dev>
-References: <91776@nixpkgs.nixlore.dev> <91776.rc466495499@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2020 15:41:26 +0000
+Message-ID: <91776.r462642002@nixpkgs.nixlore.dev>
+In-Reply-To: <91776@nixpkgs.nixlore.dev>
+References: <91776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91776#discussion_r466496608
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91776#pullrequestreview-462642002
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -42,6 +42,7 @@ mapAliases ({
->    aircrackng = aircrack-ng; # added 2016-01-14
->    alienfx = throw "alienfx has been removed."; # added 2019-12-08
->    ammonite-repl = ammonite; # added 2017-05-02
-> +  antimicro = throw "antimicro has been removed as it was broken, see antimicroX instead.";
+Approved.
 
-Yes of course, thank you for ensuring regularity :)
+LGTM
+
+Result of `nixpkgs-review pr 91776` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- antimicroX
+
+Approved by package maintainer @jb55.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
