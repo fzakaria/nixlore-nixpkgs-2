@@ -1,27 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Thu, 06 Aug 2020 21:54:13 +0000
-Message-ID: <94804.rc466706972@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.rc466597788@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.rc466597788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-jade1: 1.7 -> 1.8
+Date: Thu, 06 Aug 2020 21:56:17 +0000
+Message-ID: <94823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466706972
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94823
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-> @@ -0,0 +1,211 @@
-> [...]
-> +      type = types.path;
-> +      default = "/var/lib/hercules-ci-agent";
-> +      description = "State directory (secrets, work directory, etc) for agent";
-> +    };
-> +    user = mkOption {
-> +      description = "Unix system user that runs the agent service";
-> +      type = types.str;
-> +    };
+###### Motivation for this change
 
-This means I can't automatically turn of the user creation, but that seems to be the norm. Trying to do it results in infinite recursions.
+Update to version [1.8](https://github.com/madmaxms/theme-jade-1/releases/tag/v1.8).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94823
+base-commit: d7f0530a150c5a02489d5ffe6bbe193af5659a11
