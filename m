@@ -1,32 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger: fix build on darwin
-Date: Thu, 06 Aug 2020 03:16:34 +0000
-Message-ID: <94766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger: fix build on darwin
+Date: Thu, 06 Aug 2020 03:16:35 +0000
+Message-ID: <94766.patch.744d43f8ef10@nixpkgs.nixlore.dev>
+In-Reply-To: <94766@nixpkgs.nixlore.dev>
+References: <94766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94766/commits/744d43f8ef10c11c1c28650d8215635a27a6fb2a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/94755
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94766
-base-commit: a52725dc6240e9967c706d8b5c31229bc619030f
+ pkgs/applications/office/ledger/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+index 543545de2631..a0a558f5ed8e 100644
+--- a/pkgs/applications/office/ledger/default.nix
++++ b/pkgs/applications/office/ledger/default.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DBUILD_DOCS:BOOL=ON"
+     (lib.optionalString usePython "-DUSE_PYTHON=true")
++  ] ++ lib.optionals (usePython && stdenv.isDarwin) [
++    # Fix python lookup on Darwin. Not necessary after
++    # https://github.com/NixOS/nixpkgs/pull/94090 lands in master
++    "-DPython_ROOT_DIR=${python}"
+   ];
+ 
+   # by default, it will query the python interpreter for it's sitepackages location
