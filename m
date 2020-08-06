@@ -1,22 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Thu, 06 Aug 2020 18:07:45 +0000
-Message-ID: <94804.rc466594719@nixpkgs.nixlore.dev>
-In-Reply-To: <94804@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mamba: init at 1.3
+Date: Thu, 06 Aug 2020 18:09:57 +0000
+Message-ID: <94615.rc466595924@nixpkgs.nixlore.dev>
+In-Reply-To: <94615.patch.ccd76df5b994@nixpkgs.nixlore.dev>
+References: <94615@nixpkgs.nixlore.dev> <94615.patch.ccd76df5b994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466594719
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94615#discussion_r466595924
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -647,6 +648,7 @@ in
->        paperless = 315;
->        #mailman = 316;  # removed 2019-08-30
->        zigbee2mqtt = 317;
-> +      hercules-ci-agent = 318;
+> diff --git a/pkgs/applications/audio/mamba/default.nix b/pkgs/applications/audio/mamba/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1rjy7l9sx8xvk64s29g0jrrirm5h2qg0pdvvz4i1kkbs7nasnjm5";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [
+> +    xorg.libX11 xorg.libpthreadstubs cairo libjack2 pcre libXdmcp libsigcxx liblo
 
-Do we need to allocate a uid and gid, or can we make use of `DynamicUser=yes` here?
+Can you format your contributions with nixpkgs-fmt?
+(i.e. `nix run -f channel:nixos-unstable nixpkgs-fmt -c nixpkgs-fmt pkgs/applications/audio/mamba/default.nix`)
