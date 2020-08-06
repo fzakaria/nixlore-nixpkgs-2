@@ -1,22 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Thu, 06 Aug 2020 19:06:04 +0000
-Message-ID: <94804.rc466625907@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.rc466594719@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.rc466594719@nixpkgs.nixlore.dev>
+Subject: Re: Discord was updated and no longer works (again)
+Date: Thu, 06 Aug 2020 19:09:13 +0000
+Message-ID: <94806.c670140575@nixpkgs.nixlore.dev>
+In-Reply-To: <94806@nixpkgs.nixlore.dev>
+References: <94806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466625907
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94806#issuecomment-670140575
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -647,6 +648,7 @@ in
->        paperless = 315;
->        #mailman = 316;  # removed 2019-08-30
->        zigbee2mqtt = 317;
-> +      hercules-ci-agent = 318;
+I don't think we can do anything about that without Discord support. Currently when new version of Discord is being released the old one is immediately disabled. Discord could have gave time for distributions to update, but they don't. Compare with say Signal Desktop (another application that automatically disables old versions) which actually gives time for the package to be properly updated.
 
-I don't think static allocation is strictly necessary. `DynamicUser` doesn't seem to be an option because it is not compatible with setuid workers. Although those aren't implemented yet, going back and forth will require the migration of state directories, twice.
+Could a bot automatically update Discord versions? Sure, but there is no real value in doing so. Discord versions in nixpkgs get updated quickly, and you would still need to wait for Hydra to build release.
