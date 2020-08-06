@@ -1,40 +1,228 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/jupyterhub: init service
-Date: Thu, 06 Aug 2020 12:04:04 +0000
-Message-ID: <94783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/jupyterhub: init service
+Date: Thu, 06 Aug 2020 12:04:05 +0000
+Message-ID: <94783.patch.ecae67eb4021@nixpkgs.nixlore.dev>
+In-Reply-To: <94783@nixpkgs.nixlore.dev>
+References: <94783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/ecae67eb402157c387938b28c8f7365fa6ecfcf4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-I work at Quansight and we do a lot of python data science deployments with jupyterhub and related tooling that allows for scalable data science environments. This will be my first contributed nixos module so I am happy for feedback. The goal is to have an opinionated standard jupyterhub deployment (with `extraConfig` option so that you can do what you want). This opinionated service will use pam for authentication and systemd for launching processes for users. Though I will design this in mind so it is easily extensible to add oauth authentication for users and changing the spawner to use Docker, Kubernetes, etc.
-
-Once we have this component in place I see some interesting comparisons with this nixos module and https://tljh.jupyter.org/en/latest/ and https://zero-to-jupyterhub.readthedocs.io/en/latest/. I want to make reproducible data science environments. From using tooling such as terraform and ansible a lot for these types of deployments I am excited to see if we could replace those tools with this using nixops for example. Anyways that should be enough motiviation as to why I think this PR is important.
-
-Things needing to be done for this PR to be complete:
-  - [X] get jupyterhub service running
-  - [x] provide entry hooks for customizing jupyterlab being run and the possibilty for multiple kernels (thanks to the nixos/jupyter module I will likely be using that).
-  - [ ] add a nixos test for jupyterhub: authentication with server, demonstrate launching jupyterlab instance, and running python commands 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94783
-base-commit: 0c3b48b7f66012a8c5aea10ba9af73d788c54124
+ nixos/modules/module-list.nix                 |   1 +
+ .../development/jupyterhub/default.nix        | 190 ++++++++++++++++++
+ 2 files changed, 191 insertions(+)
+ create mode 100644 nixos/modules/services/development/jupyterhub/default.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bc4af404b722..1802fc4bbdc5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -331,6 +331,7 @@
+   ./services/development/bloop.nix
+   ./services/development/hoogle.nix
+   ./services/development/jupyter/default.nix
++  ./services/development/jupyterhub/default.nix
+   ./services/development/lorri.nix
+   ./services/editors/emacs.nix
+   ./services/editors/infinoted.nix
+diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
+new file mode 100644
+index 000000000000..3e2d0979214b
+--- /dev/null
++++ b/nixos/modules/services/development/jupyterhub/default.nix
+@@ -0,0 +1,190 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.jupyterhub;
++
++  kernels = (pkgs.jupyter-kernel.create  {
++    definitions = if cfg.kernels != null
++      then cfg.kernels
++      else  pkgs.jupyter-kernel.default;
++  });
++
++  jupyterhubConfig = pkgs.writeText "jupyterhub_config.py" ''
++    c.JupyterHub.bind_url = "http://${cfg.host}:${toString cfg.port}"
++
++    c.JupyterHub.authentication_class = "${cfg.authentication}"
++    c.JupyterHub.spawner_class = "${cfg.spawner}"
++
++    c.SystemdSpawner.default_url = '/lab'
++    c.SystemdSpawner.cmd = "${cfg.jupyterlabEnv}/bin/jupyterhub-singleuser"
++    c.SystemdSpawner.environment = {
++      'JUPYTER_PATH': '${kernels}'
++    }
++
++    ${cfg.extraConfig}
++  '';
++in {
++  meta.maintainers = with maintainers; [ costrouc ];
++
++  options.services.jupyterhub = {
++    enable = mkEnableOption "Jupyterhub development server";
++
++    authentication = mkOption {
++      type = types.str;
++      default = "jupyterhub.auth.PAMAuthenticator";
++      description = ''
++        Jupyterhub authentication to use
++
++        There are many authenticators available including: oauth, pam,
++        ldap, kerberos, etc.
++      '';
++    };
++
++    spawner = mkOption {
++      type = types.str;
++      default = "systemdspawner.SystemdSpawner";
++      description = ''
++        Jupyterhub spawner to use
++
++        There are many spawners available including: local process,
++        systemd, docker, kubernetes, yarn, batch, etc.
++      '';
++    };
++
++    extraConfig = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        Extra contents appended to the jupyterhub configuration
++
++        Jupyterhub configuration is a normal python file using
++        Traitlets. https://jupyterhub.readthedocs.io/en/stable/getting-started/config-basics.html. The
++        base configuration of this module was designed to have sane
++        defaults for configuration but you can override anything since
++        this is a python file.
++      '';
++      example = literalExample ''
++         c.SystemdSpawner.memory = "8G"
++         c.SystemdSpawner.cpus = "2"
++      '';
++    };
++
++    jupyterhubEnv = mkOption {
++      type = types.package;
++      default = (pkgs.python3.withPackages (p: with p; [
++        jupyterhub
++        jupyterhub-systemdspawner
++      ]));
++      description = ''
++        Python environment to run jupyterhub
++
++        Customizing will affect the packages available in the hub and
++        proxy. This will allow packages to be available for the
++        extraConfig that you may need. This will not normally need to
++        be changed.
++      '';
++    };
++
++    jupyterlabEnv = mkOption {
++      type = types.package;
++      default = (pkgs.python3.withPackages (p: with p; [
++        jupyterhub
++        jupyterlab
++      ]));
++      description = ''
++        Python environment to run jupyterlab
++
++        Customizing will affect the packages available in the
++        jupyterlab server and the default kernel provided. This is the
++        way to customize the jupyterlab extensions and jupyter
++        notebook extensions. This will not normally need to
++        be changed.
++      '';
++    };
++
++    kernels = mkOption {
++      type = types.nullOr (types.attrsOf(types.submodule (import ../jupyter/kernel-options.nix {
++        inherit lib;
++      })));
++
++      default = null;
++      example = literalExample ''
++        {
++          python3 = let
++            env = (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
++                    ipykernel
++                    pandas
++                    scikitlearn
++                  ]));
++          in {
++            displayName = "Python 3 for machine learning";
++            argv = [
++              "''${env.interpreter}"
++              "-m"
++              "ipykernel_launcher"
++              "-f"
++              "{connection_file}"
++            ];
++            language = "python";
++            logo32 = "''${env}/''${env.sitePackages}/ipykernel/resources/logo-32x32.png";
++            logo64 = "''${env}/''${env.sitePackages}/ipykernel/resources/logo-64x64.png";
++          };
++        }
++      '';
++      description = ''
++        Declarative kernel config
++
++        Kernels can be declared in any language that supports and has
++        the required dependencies to communicate with a jupyter server.
++        In python's case, it means that ipykernel package must always be
++        included in the list of packages of the targeted environment.
++      '';
++    };
++
++    port = mkOption {
++      type = types.port;
++      default = 8000;
++      description = ''
++        Port number Jupyterhub will be listening on
++      '';
++    };
++
++    host = mkOption {
++      type = types.str;
++      default = "0.0.0.0";
++      description = ''
++        Bind IP JupyterHub will be listening on
++      '';
++    };
++
++    stateDirectory = mkOption {
++      type = types.str;
++      default = "jupyterhub";
++      description = ''
++        Directory for jupyterhub state (token + database)
++      '';
++    };
++  };
++
++  config = mkMerge [
++    (mkIf cfg.enable  {
++      systemd.services.jupyterhub = {
++        description = "Jupyterhub development server";
++
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++
++        serviceConfig = {
++          Restart = "always";
++          ExecStart = "${cfg.jupyterhubEnv}/bin/jupyterhub --config ${jupyterhubConfig}";
++          User = "root";
++          StateDirectory = cfg.stateDirectory;
++          WorkingDirectory = "/var/lib/${cfg.stateDirectory}";
++        };
++      };
++    })
++  ];
++}
