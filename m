@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk8: 1.8.0_242 -> 1.8.0_265
-Date: Thu, 06 Aug 2020 18:01:04 +0000
-Message-ID: <94789.c670087240@nixpkgs.nixlore.dev>
-In-Reply-To: <94789@nixpkgs.nixlore.dev>
-References: <94789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 18:07:45 +0000
+Message-ID: <94804.rc466594719@nixpkgs.nixlore.dev>
+In-Reply-To: <94804@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94789#issuecomment-670087240
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466594719
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the same as #94573 ?
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -647,6 +648,7 @@ in
+>        paperless = 315;
+>        #mailman = 316;  # removed 2019-08-30
+>        zigbee2mqtt = 317;
+> +      hercules-ci-agent = 318;
+
+Do we need to allocate a uid and gid, or can we make use of `DynamicUser=yes` here?
