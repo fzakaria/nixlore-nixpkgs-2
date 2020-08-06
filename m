@@ -1,36 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] discord-canary: 0.0.105 -> 0.0.106
-Date: Thu, 06 Aug 2020 19:35:10 +0000
-Message-ID: <94817.patch.6bfe568bcede@nixpkgs.nixlore.dev>
-In-Reply-To: <94817@nixpkgs.nixlore.dev>
-References: <94817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 19:35:47 +0000
+Message-ID: <94804.rc466641340@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc466600234@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc466600234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94817/commits/6bfe568bcedeadbb1635454ddd76296ac57f5909
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466641340
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fbbe30a44e31db059cd95de6046c01879f8c3dd)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/deploy-keys.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/deploy-keys.nix
+> @@ -0,0 +1,73 @@
+> +{ config, lib, options, pkgs, ... }:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d76fbd640880..d2107ae008b8 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.102";
-+    version = "0.0.106";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "1zl53vprkwbkfn3v0lddpp1swignqjxksi4qxl5zqj7482j372a4";
-+      sha256 = "1bqlf7iixdy6c7lhbva4lizvhd6w0xqn69izxcy26wk35xcqgfh8";
-     };
-   };
- }.${branch}
+I'm not sure if I understand correctly, because it's not really reading as much as writing nixops configuration.
+Are you suggesting to provide options such that
+
+    services.hercules-ci-agent.nixops.clusterJoinToken.keyFile = ./cluster-join-token;
+    services.hercules-ci-agent.nixops.binaryCachesJson.keyFile = ./binary-caches.json;
+
+cause the appropriate NixOps configs to be set?
+
+Or do you disapprove of the entire concept of setting NixOps options for the user? I do think this is a rather nice possibility with NixOS/NixOps to make things a bit easier to set up.
