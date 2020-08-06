@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfdump: 1.6.20 -> 1.6.21
-Date: Thu, 06 Aug 2020 18:18:25 +0000
-Message-ID: <94807.patch.41a8932ba098@nixpkgs.nixlore.dev>
-In-Reply-To: <94807@nixpkgs.nixlore.dev>
-References: <94807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_13: 1.13.14 -> 1.13.15
+Date: Thu, 06 Aug 2020 18:18:45 +0000
+Message-ID: <94808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94807/commits/41a8932ba0989447e9c49af6051ef313399a9ef7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94808
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nfdump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/nfdump/default.nix b/pkgs/tools/networking/nfdump/default.nix
-index 22d84a7f6999..11ba442393dd 100644
---- a/pkgs/tools/networking/nfdump/default.nix
-+++ b/pkgs/tools/networking/nfdump/default.nix
-@@ -2,7 +2,7 @@
- , autoconf, automake, libtool, pkg-config
- , bzip2, libpcap, flex, yacc }:
- 
--let version = "1.6.20"; in
-+let version = "1.6.21"; in
- 
- stdenv.mkDerivation {
-   pname = "nfdump";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-     owner = "phaag";
-     repo = "nfdump";
-     rev = "v${version}";
--    sha256 = "06pywhymb92l0kac9djjpvlwrn1c7bxs3wm5yzrlaf815175ar3c";
-+    sha256 = "1ifxnpyzyn8nd6n44pjcw0rwck392nzj1gwa4zzqvvgzj477m6ha";
-   };
- 
-   nativeBuildInputs = [ autoconf automake flex libtool pkg-config yacc ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94808
+base-commit: a4e77ce9cff170dbb2e49be7c9442a76bf49950e
