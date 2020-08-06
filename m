@@ -1,237 +1,82 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yasr: use patch file extension
-Date: Thu, 06 Aug 2020 01:19:28 +0000
-Message-ID: <94762.patch.2c9623ee0315@nixpkgs.nixlore.dev>
-In-Reply-To: <94762@nixpkgs.nixlore.dev>
-References: <94762@nixpkgs.nixlore.dev>
+Subject: Raspberry PI 3: occasional ethernet hangs
+Date: Thu, 06 Aug 2020 01:28:00 +0000
+Message-ID: <94763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94762/commits/2c9623ee0315477220c3cd4570ed37176c681e8d
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94763
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../yasr/10_fix_openpty_forkpty_declarations  | 25 -------------------
- .../10_fix_openpty_forkpty_declarations.patch | 25 +++++++++++++++++++
- pkgs/applications/audio/yasr/20_maxpathlen    | 11 --------
- .../audio/yasr/20_maxpathlen.patch            | 11 ++++++++
- pkgs/applications/audio/yasr/30_conf          | 18 -------------
- pkgs/applications/audio/yasr/30_conf.patch    | 18 +++++++++++++
- .../audio/yasr/40_dectalk_extended_chars      | 14 -----------
- .../yasr/40_dectalk_extended_chars.patch      | 14 +++++++++++
- pkgs/applications/audio/yasr/default.nix      |  8 +++---
- 9 files changed, 72 insertions(+), 72 deletions(-)
- delete mode 100644 pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations
- create mode 100644 pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations.patch
- delete mode 100644 pkgs/applications/audio/yasr/20_maxpathlen
- create mode 100644 pkgs/applications/audio/yasr/20_maxpathlen.patch
- delete mode 100644 pkgs/applications/audio/yasr/30_conf
- create mode 100644 pkgs/applications/audio/yasr/30_conf.patch
- delete mode 100644 pkgs/applications/audio/yasr/40_dectalk_extended_chars
- create mode 100644 pkgs/applications/audio/yasr/40_dectalk_extended_chars.patch
+**Describe the bug**
+About once per month, my raspberry pi 3 running kernel 5.4.50 falls off the network when its ethernet driver seemingly hangs.
 
-diff --git a/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations b/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations
-deleted file mode 100644
-index f575af5ecd31..000000000000
---- a/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations
-+++ /dev/null
-@@ -1,25 +0,0 @@
--Disable openpty() and forkpty() prototypes when needed.
----- a/yasr/yasr.h
--+++ b/yasr/yasr.h
--@@ -308,8 +308,10 @@ extern void opt_set(int num, void *val);
-- extern void opt_queue_empty(int ll);
-- extern void opt_write(FILE * fp);
-- 
--+#ifndef HAVE_OPENPTY
-- /* openpty.c prototypes */
-- extern int openpty(int *, int *, char *, struct termios *, struct winsize *);
--+#endif
-- 
-- /* cfmakeraw.c prototypes */
-- extern void cfmakeraw(struct termios *);
--@@ -317,8 +319,10 @@ extern void cfmakeraw(struct termios *);
-- /* login_tty.c prototypes */
-- extern int login_tty(int);
-- 
--+#ifndef HAVE_FORKPTY
-- /* forkpty.c prototypes */
-- extern int forkpty(int *, char *, struct termios *, struct winsize *);
--+#endif
-- 
-- /* tbc - Would it be more efficient to ensure that "blank" grids always held
--    ascii 0x20 rather than ascii 0x00? */
-diff --git a/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations.patch b/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations.patch
-new file mode 100644
-index 000000000000..f575af5ecd31
---- /dev/null
-+++ b/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations.patch
-@@ -0,0 +1,25 @@
-+Disable openpty() and forkpty() prototypes when needed.
-+--- a/yasr/yasr.h
-++++ b/yasr/yasr.h
-+@@ -308,8 +308,10 @@ extern void opt_set(int num, void *val);
-+ extern void opt_queue_empty(int ll);
-+ extern void opt_write(FILE * fp);
-+ 
-++#ifndef HAVE_OPENPTY
-+ /* openpty.c prototypes */
-+ extern int openpty(int *, int *, char *, struct termios *, struct winsize *);
-++#endif
-+ 
-+ /* cfmakeraw.c prototypes */
-+ extern void cfmakeraw(struct termios *);
-+@@ -317,8 +319,10 @@ extern void cfmakeraw(struct termios *);
-+ /* login_tty.c prototypes */
-+ extern int login_tty(int);
-+ 
-++#ifndef HAVE_FORKPTY
-+ /* forkpty.c prototypes */
-+ extern int forkpty(int *, char *, struct termios *, struct winsize *);
-++#endif
-+ 
-+ /* tbc - Would it be more efficient to ensure that "blank" grids always held
-+    ascii 0x20 rather than ascii 0x00? */
-diff --git a/pkgs/applications/audio/yasr/20_maxpathlen b/pkgs/applications/audio/yasr/20_maxpathlen
-deleted file mode 100644
-index 386c6cbf22bd..000000000000
---- a/pkgs/applications/audio/yasr/20_maxpathlen
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/yasr/config.c.orig	2011-11-28 03:56:58.764995828 +0100
--+++ a/yasr/config.c	2011-11-28 03:57:00.048967703 +0100
--@@ -60,7 +60,7 @@
--   int args, arg[16], *argp;
--   int i, key, ln = 0, mode = 0;
--   char *home, *ptr, *s;
---  char confname[MAXPATHLEN];
--+  char confname[strlen(PACKAGE_DATA_DIR) + 10 + 1];
-- 
--   if ((home = getenv("HOME")) != NULL)
--   {
-diff --git a/pkgs/applications/audio/yasr/20_maxpathlen.patch b/pkgs/applications/audio/yasr/20_maxpathlen.patch
-new file mode 100644
-index 000000000000..386c6cbf22bd
---- /dev/null
-+++ b/pkgs/applications/audio/yasr/20_maxpathlen.patch
-@@ -0,0 +1,11 @@
-+--- a/yasr/config.c.orig	2011-11-28 03:56:58.764995828 +0100
-++++ a/yasr/config.c	2011-11-28 03:57:00.048967703 +0100
-+@@ -60,7 +60,7 @@
-+   int args, arg[16], *argp;
-+   int i, key, ln = 0, mode = 0;
-+   char *home, *ptr, *s;
-+-  char confname[MAXPATHLEN];
-++  char confname[strlen(PACKAGE_DATA_DIR) + 10 + 1];
-+ 
-+   if ((home = getenv("HOME")) != NULL)
-+   {
-diff --git a/pkgs/applications/audio/yasr/30_conf b/pkgs/applications/audio/yasr/30_conf
-deleted file mode 100644
-index 98e959f55f31..000000000000
---- a/pkgs/applications/audio/yasr/30_conf
-+++ /dev/null
-@@ -1,18 +0,0 @@
--diff --git a/yasr.conf b/yasr.conf
--index 1e07fc6..72f5922 100644
----- a/yasr.conf
--+++ b/yasr.conf
--@@ -59,11 +59,11 @@ synthesizer=emacspeak server
-- #synthesizer=speech dispatcher
-- #synthesizer port=S0
-- #synthesizer port=l0
---synthesizer port=|/usr/local/bin/eflite
--+synthesizer port=|eflite
-- # Below line appropriate for Speech Dispatcher in its default configuration
-- #synthesizer port=127.0.0.1:6560
-- key echo=off
---shell=/bin/bash
--+shell=/bin/sh
-- special=off
-- up and down arrows=speak line
-- DisableKey=6925
-diff --git a/pkgs/applications/audio/yasr/30_conf.patch b/pkgs/applications/audio/yasr/30_conf.patch
-new file mode 100644
-index 000000000000..98e959f55f31
---- /dev/null
-+++ b/pkgs/applications/audio/yasr/30_conf.patch
-@@ -0,0 +1,18 @@
-+diff --git a/yasr.conf b/yasr.conf
-+index 1e07fc6..72f5922 100644
-+--- a/yasr.conf
-++++ b/yasr.conf
-+@@ -59,11 +59,11 @@ synthesizer=emacspeak server
-+ #synthesizer=speech dispatcher
-+ #synthesizer port=S0
-+ #synthesizer port=l0
-+-synthesizer port=|/usr/local/bin/eflite
-++synthesizer port=|eflite
-+ # Below line appropriate for Speech Dispatcher in its default configuration
-+ #synthesizer port=127.0.0.1:6560
-+ key echo=off
-+-shell=/bin/bash
-++shell=/bin/sh
-+ special=off
-+ up and down arrows=speak line
-+ DisableKey=6925
-diff --git a/pkgs/applications/audio/yasr/40_dectalk_extended_chars b/pkgs/applications/audio/yasr/40_dectalk_extended_chars
-deleted file mode 100644
-index cc1f0af86065..000000000000
---- a/pkgs/applications/audio/yasr/40_dectalk_extended_chars
-+++ /dev/null
-@@ -1,14 +0,0 @@
--Index: yasr-0.6.9/yasr/tts.c
--===================================================================
----- yasr-0.6.9.orig/yasr/tts.c	2008-02-03 00:10:07.000000000 +1100
--+++ yasr-0.6.9/yasr/tts.c	2012-02-05 10:59:06.059007839 +1100
--@@ -281,6 +281,9 @@
--   char *p = synth[tts.synth].unspeakable;
-- 
--   if (ch < 32) return 1;
--+  /* characters with high bit set cause DECTALK to crash */
--+  if (tts.synth == TTS_DECTALK && ch & 0x80)
--+    return 1;
--   while (*p)
--   {
--     if (*p++ == ch) return 1;
-diff --git a/pkgs/applications/audio/yasr/40_dectalk_extended_chars.patch b/pkgs/applications/audio/yasr/40_dectalk_extended_chars.patch
-new file mode 100644
-index 000000000000..cc1f0af86065
---- /dev/null
-+++ b/pkgs/applications/audio/yasr/40_dectalk_extended_chars.patch
-@@ -0,0 +1,14 @@
-+Index: yasr-0.6.9/yasr/tts.c
-+===================================================================
-+--- yasr-0.6.9.orig/yasr/tts.c	2008-02-03 00:10:07.000000000 +1100
-++++ yasr-0.6.9/yasr/tts.c	2012-02-05 10:59:06.059007839 +1100
-+@@ -281,6 +281,9 @@
-+   char *p = synth[tts.synth].unspeakable;
-+ 
-+   if (ch < 32) return 1;
-++  /* characters with high bit set cause DECTALK to crash */
-++  if (tts.synth == TTS_DECTALK && ch & 0x80)
-++    return 1;
-+   while (*p)
-+   {
-+     if (*p++ == ch) return 1;
-diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
-index 68423197f3c8..fed2ee0d8f75 100644
---- a/pkgs/applications/audio/yasr/default.nix
-+++ b/pkgs/applications/audio/yasr/default.nix
-@@ -11,10 +11,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
--    ./10_fix_openpty_forkpty_declarations
--    ./20_maxpathlen
--    ./30_conf
--    ./40_dectalk_extended_chars
-+    ./10_fix_openpty_forkpty_declarations.patch
-+    ./20_maxpathlen.patch
-+    ./30_conf.patch
-+    ./40_dectalk_extended_chars.patch
-   ]; # taken from the debian yasr package
- 
-   meta = {
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Run 5.4.50 on a raspberry pi 3 for a month, maybe two months, using wired ethernet networking
+2. Wait for it to fail
+3. look at the call trace
+
+```
+kernel: ------------[ cut here ]------------
+kernel: NETDEV WATCHDOG: eth0 (smsc95xx): transmit queue 0 timed out
+kernel: WARNING: CPU: 0 PID: 5933 at net/sched/sch_generic.c:447 dev_watchdog+0x384/0x390
+kernel: Modules linked in: xt_MASQUERADE nf_conntrack_netlink nfnetlink xfrm_user xfrm_algo xt_addrtype br_netfilter overlay 8021q garp mrp bcm2835_v4l2(C) videobuf2_vmalloc videobuf2_memops videobuf2_v4l2 videobuf2_common videodev mc snd_bcm2835(C) raspberrypi_cpufreq vc4 brcmfmac cec drm_kms_helper brcmutil hci_uart btbcm drm cfg80211 bluetooth smsc95xx cp210x usbserial usbnet uas raspberrypi_hwmon clk_raspberrypi ecdh_generic pwm_bcm2835 rfkill bcm2835_thermal vchiq(C) i2c_bcm2835 ecc bcm2835_rng bcm2835_dma rng_core crct10dif_ce uio_pdrv_genirq uio xt_comment ip6table_nat iptable_nat nf_nat xt_conntrack nf_conntrack nf_defrag_ipv4 libcrc32c ip6t_rpfilter ipt_rpfilter ip6table_raw iptable_raw xt_pkttype nf_log_ipv6 nf_log_ipv4 nf_log_common xt_LOG xt_tcpudp ip6table_filter ip6_tables iptable_filter sch_fq_codel tap macvlan bridge stp llc ip_tables x_tables ipv6 nf_defrag_ipv6 dm_mod
+kernel: CPU: 0 PID: 5933 Comm: python3 Tainted: G        WC        5.4.50 #1-NixOS
+kernel: Hardware name: Raspberry Pi 3 Model B (DT)
+kernel: pstate: 40000005 (nZcv daif -PAN -UAO)
+kernel: pc : dev_watchdog+0x384/0x390
+kernel: lr : dev_watchdog+0x384/0x390
+kernel: sp : ffff800010003d50
+kernel: x29: ffff800010003d50 x28: 0000000000000140 
+kernel: x27: 00000000ffffffff x26: ffff8000119e3018 
+kernel: x25: 0000000000000000 x24: 0000000000000000 
+kernel: x23: 0000000000000001 x22: ffff000033155000 
+kernel: x21: ffff000033155478 x20: ffff800012017000 
+kernel: x19: 0000000000000000 x18: 0000000000000000 
+kernel: x17: 0000000000000000 x16: 0000000000000000 
+kernel: x15: ffff0000323c6800 x14: ffffffffffffffff 
+kernel: x13: 000000000001c7c0 x12: ffff8000122fd000 
+kernel: x11: ffff800012042000 x10: 0000000000000000 
+kernel: x9 : 0000000000000004 x8 : 00000000000004e0 
+kernel: x7 : 0000000000000001 x6 : 0000000000000001 
+kernel: x5 : ffff000038380288 x4 : 0000000000000001 
+kernel: x3 : ffff000038380288 x2 : 0000000000000007 
+kernel: x1 : 5d48ea4df7d3e800 x0 : 0000000000000000 
+kernel: Call trace:
+kernel:  dev_watchdog+0x384/0x390
+kernel:  call_timer_fn+0x3c/0x178
+kernel:  __run_timers.part.0+0x29c/0x348
+kernel:  run_timer_softirq+0x40/0x78
+kernel:  __do_softirq+0x138/0x334
+kernel:  irq_exit+0xc0/0xe0
+kernel:  __handle_domain_irq+0x70/0xc0
+kernel:  bcm2836_arm_irqchip_handle_irq+0x74/0xd8
+kernel:  el0_irq_naked+0x4c/0x54
+kernel: ---[ end trace 2847cdab3c558078 ]---
+```
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.4.54, NixOS, 20.03.2685.977000f149b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2685.977000f149b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94763
