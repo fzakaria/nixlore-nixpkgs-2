@@ -1,19 +1,32 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "elkowar" <elkowar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mamba: init at 1.3
-Date: Thu, 06 Aug 2020 18:33:14 +0000
-Message-ID: <94615.r462742871@nixpkgs.nixlore.dev>
-In-Reply-To: <94615@nixpkgs.nixlore.dev>
-References: <94615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pipr: init at 0.0.12
+Date: Thu, 06 Aug 2020 18:35:35 +0000
+Message-ID: <94810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94615#pullrequestreview-462742871
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94810
+X-GitHub-Login: elkowar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+https://github.com/elkowar/pipr
 
-Thanks for your contribution.
+###### Things done
 
-Currently I don't have a system with JACK as audio system and can only see a working interface when starting mamba.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94810
+base-commit: 0a84375ddb9c41fb5ffa9bf9785debcec84b0614
