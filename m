@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `iris` mesa driver segfaults
-Date: Thu, 06 Aug 2020 07:03:38 +0000
-Message-ID: <94444.c669746550@nixpkgs.nixlore.dev>
-In-Reply-To: <94444@nixpkgs.nixlore.dev>
-References: <94444@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Thu, 06 Aug 2020 08:27:02 +0000
+Message-ID: <94073.c669789267@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94444#issuecomment-669746550
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-669789267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current mesa in auto mode prints
-> Gallium drivers: r300 r600 radeonsi nouveau virgl svga swrast iris
-
-so in your place I'd remove the `hardware.opengl.package` definition to avoid possible interaction with override in the commit that you're testing.
+I would leave it open for visibility. We also need to decide if we consider this an issue that should be fixed in NixOS by generating a cache for old fontconfig too.
