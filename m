@@ -1,36 +1,36 @@
-From: "ldesgoui" <ldesgoui@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] discord: 0.0.10 -> 0.0.11
-Date: Thu, 06 Aug 2020 19:35:08 +0000
-Message-ID: <94817.patch.688b9fe2e1be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] discord-ptb: 0.0.20 -> 0.0.21
+Date: Thu, 06 Aug 2020 19:35:09 +0000
+Message-ID: <94817.patch.aad66b9dc955@nixpkgs.nixlore.dev>
 In-Reply-To: <94817@nixpkgs.nixlore.dev>
 References: <94817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94817/commits/688b9fe2e1be411181e6f230050d84a8ffb7d969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94817/commits/aad66b9dc955a892fb29f0829a6f161aad623641
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ded6c3db4ef5a2c50c033eeed7cd8c688369c137)
+(cherry picked from commit 76ee4f6dbc20080d5ddd95bd22402fb809d30522)
 ---
  .../networking/instant-messengers/discord/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index ab15cbb22af4..a06784690d7b 100644
+index a06784690d7b..d76fbd640880 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -7,10 +7,10 @@ in {
-     pname = "discord";
-     binaryName = "Discord";
-     desktopName = "Discord";
--    version = "0.0.10";
-+    version = "0.0.11";
+@@ -17,10 +17,10 @@ in {
+     pname = "discord-ptb";
+     binaryName = "DiscordPTB";
+     desktopName = "Discord PTB";
+-    version = "0.0.18";
++    version = "0.0.21";
      src = fetchurl {
-       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--      sha256 = "0kx92i8naqr3algmyy3wyzbh8146z7gigxwf1nbpg1gl16wlplaq";
-+      sha256 = "1saqwigi1gjgy4q8rgnwyni57aaszi0w9vqssgyvfgzff8fpcx54";
+       url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-      sha256 = "1v9xph7shpmabwysbc08qqlkydzgsir8rwarrjf01xmpcpyia17g";
++      sha256 = "1i164wpi07d45w19i7l5hs47crc29k3plg4y9kc97x75rhh4xym1";
      };
    };
-   ptb = callPackage ./base.nix rec {
+   canary = callPackage ./base.nix rec {
