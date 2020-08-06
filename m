@@ -1,28 +1,23 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: apply patch to fix incompatibilites with python 3.8
-Date: Thu, 06 Aug 2020 22:42:05 +0000
-Message-ID: <94692.rc466723953@nixpkgs.nixlore.dev>
-In-Reply-To: <94692.patch.d55276d7c6c7@nixpkgs.nixlore.dev>
-References: <94692@nixpkgs.nixlore.dev> <94692.patch.d55276d7c6c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 22:42:29 +0000
+Message-ID: <94804.rc466724098@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc466594719@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc466594719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94692#discussion_r466723953
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466724098
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -190,6 +190,11 @@ in pythonPackages.buildPythonApplication rec {
->        url = "https://github.com/beetbox/beets/commit/d43d54e21cde97f57f19486925ab56b419254cc8.patch";
->        sha256 = "13n2gzmcgfi0m2ycl2r1hpczgksplnkc3y6b66vg57rx5y8nnv5c";
->      })
-> +
-> +    # Fixes 548 tests due to breaking changes to the ast module
-> +    # https://github.com/beetbox/beets/pull/3621
-> +    # Can be dropped after 1.4.9
-> +    ./compatibility-with-breaking-changes-to-the-ast-modul.patch
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -647,6 +648,7 @@ in
+>        paperless = 315;
+>        #mailman = 316;  # removed 2019-08-30
+>        zigbee2mqtt = 317;
+> +      hercules-ci-agent = 318;
 
-```suggestion
-    ./compatibility-with-breaking-changes-to-the-ast-module.patch
-```
+setuid workers seem to be a valid usecase for not using `DynamicUser` - but there's no need for static uid allocation.
+Please only create the user using `users.users.hercuies-ci-agent` (without at static uid), and only if it's not the default.
