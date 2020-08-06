@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_skaffold:_1.12.1_=E2=86=92_1.13.1?=
-Date: Thu, 06 Aug 2020 17:13:48 +0000
-Message-ID: <94802.c670061451@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2020 17:14:06 +0000
+Message-ID: <94802.c670061647@nixpkgs.nixlore.dev>
 In-Reply-To: <94802@nixpkgs.nixlore.dev>
 References: <94802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94802#issuecomment-670061451
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94802#issuecomment-670061647
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/249
+/marvin opt-in
+/status needs_reviewer
