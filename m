@@ -1,94 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.systemdspawner: init at 0.14
-Date: Thu, 06 Aug 2020 12:04:06 +0000
-Message-ID: <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.jupyter-c-kernel: init at 1.2.2
+Date: Thu, 06 Aug 2020 12:04:07 +0000
+Message-ID: <94783.patch.45b6a179259d@nixpkgs.nixlore.dev>
 In-Reply-To: <94783@nixpkgs.nixlore.dev>
 References: <94783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/85f051d48f96897a0b43fc88dc3c266ef99fd0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783/commits/45b6a179259df167f32fe4bd83a07f958707131e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/jupyterhub/default.nix        |  4 +-
- .../jupyterhub-systemdspawner/default.nix     | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+ .../jupyter-c-kernel/default.nix              | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-c-kernel/default.nix
 
-diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
-index 3e2d0979214b..be6aaed93ac6 100644
---- a/nixos/modules/services/development/jupyterhub/default.nix
-+++ b/nixos/modules/services/development/jupyterhub/default.nix
-@@ -67,8 +67,8 @@ in {
-         this is a python file.
-       '';
-       example = literalExample ''
--         c.SystemdSpawner.memory = "8G"
--         c.SystemdSpawner.cpus = "2"
-+         c.SystemdSpawner.mem_limit = '8G'
-+         c.SystemdSpawner.cpu_limit = 2.0
-       '';
-     };
- 
-diff --git a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+diff --git a/pkgs/development/python-modules/jupyter-c-kernel/default.nix b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
 new file mode 100644
-index 000000000000..dc38acc66f7c
+index 000000000000..0cc232bd7064
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, jupyterhub
-+, tornado
-+, bash
++, ipykernel
++, gcc
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jupyterhub-systemdspawner";
-+  version = "0.14";
++  pname = "jupyter-c-kernel";
++  version = "1.2.2";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "080dd9cd9292266dad35d1efc7aa1af0ed6993d15eadc79bd959d1ee273d1923";
++    pname = "jupyter_c_kernel";
++    inherit version;
++    sha256 = "e4b34235b42761cfc3ff08386675b2362e5a97fb926c135eee782661db08a140";
 +  };
 +
-+  propagatedBuildInputs = [
-+    jupyterhub
-+    tornado
-+  ];
-+
 +  postPatch = ''
-+    substituteInPlace systemdspawner/systemd.py \
-+      --replace "/bin/bash" "${bash}/bin/bash"
-+
-+    substituteInPlace systemdspawner/systemdspawner.py \
-+      --replace "/bin/bash" "${bash}/bin/bash"
++    substituteInPlace jupyter_c_kernel/kernel.py \
++      --replace "'gcc'" "'${gcc}/bin/gcc'"
 +  '';
 +
++  propagatedBuildInputs = [ ipykernel ];
++
++  # no tests in repository
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "JupyterHub Spawner using systemd for resource isolation";
-+    homepage = "https://github.com/jupyterhub/systemdspawner";
-+    license = licenses.bsd3;
++    description = "Minimalistic C kernel for Jupyter";
++    homepage = "https://github.com/brendanrius/jupyter-c-kernel/";
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f5a435174db2..6229154b3257 100644
+index 6229154b3257..d59ef53af274 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4481,6 +4481,10 @@ in {
+@@ -3299,6 +3299,8 @@ in {
  
-   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
+   jupyter = callPackage ../development/python-modules/jupyter { };
  
-+  jupyterhub-systemdspawner = callPackage ../development/python-modules/jupyterhub-systemdspawner {
-+    inherit (pkgs) bash;
-+  };
++  jupyter-c-kernel = callPackage ../development/python-modules/jupyter-c-kernel { };
 +
-   kaggle = callPackage ../development/python-modules/kaggle { };
- 
-   keyring = if isPy3k then
+   jupyter_console = if pythonOlder "3.5" then
+        callPackage ../development/python-modules/jupyter_console/5.nix { }
+      else
