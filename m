@@ -1,36 +1,27 @@
-From: "s1341" <s1341@github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pahole: 1.16 -> 1.17
-Date: Thu, 06 Aug 2020 12:26:24 +0000
-Message-ID: <94786.patch.3f1eb9524c24@nixpkgs.nixlore.dev>
-In-Reply-To: <94786@nixpkgs.nixlore.dev>
-References: <94786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
+Date: Thu, 06 Aug 2020 12:29:20 +0000
+Message-ID: <94783.rc466376276@nixpkgs.nixlore.dev>
+In-Reply-To: <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
+References: <94783@nixpkgs.nixlore.dev> <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94786/commits/3f1eb9524c249c1512e5e23d2124277cc2b2aaa3
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#discussion_r466376276
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/pahole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +      type = types.str;
+> +      default = "";
+> +      description = ''
+> +        Extra contents appended to the jupyterhub configuration
+> +      '';
+> +    };
+> +
+> +    packages = mkOption {
 
-diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
-index 8541c7a307a2..bb88862a8e8e 100644
---- a/pkgs/development/tools/misc/pahole/default.nix
-+++ b/pkgs/development/tools/misc/pahole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pahole";
--  version = "1.16";
-+  version = "1.17";
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
-     rev = "v${version}";
--    sha256 = "1gfc9v4dgs811v1zjk0d9hsgmizllw2hibc83ykmakzysimaxsy3";
-+    sha256 = "13dxsmhpf9n2wqggf4gd6f12rm0vhv0q96jd50gkvaxzzvgpzzbc";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+It's unlikely that users need to change this so it may not need to be public. Regardless, consider calling it `jupyterhubEnv` where the default is `python3.withPackages(ps: with ps; [ jupyterhub jupyter-systemdspawner])`. This makes clearer that the packages are of the same Python packages set.
