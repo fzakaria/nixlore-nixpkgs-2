@@ -1,60 +1,45 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] adlplug, opnplug: 1.0.1 -> 1.0.2
-Date: Thu, 06 Aug 2020 07:03:29 +0000
-Message-ID: <94773.patch.29bdfffddb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ArchiSteamFarm: 4.2.3.3 -> 4.2.3.6
+Date: Thu, 06 Aug 2020 07:03:30 +0000
+Message-ID: <94773.patch.eaf6ef8f006f@nixpkgs.nixlore.dev>
 In-Reply-To: <94773@nixpkgs.nixlore.dev>
 References: <94773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94773/commits/29bdfffddb9b028789aab8a95a61b991c48075db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94773/commits/eaf6ef8f006f99462716a0ed250985a05f1dd329
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/adlplug/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/ArchiSteamFarm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
-index bc626cbad114..7dcc13eb96d5 100644
---- a/pkgs/applications/audio/adlplug/default.nix
-+++ b/pkgs/applications/audio/adlplug/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, libjack2, alsaLib
- , freetype, libX11, libXrandr, libXinerama, libXext, libXcursor
--, fetchpatch
-+, fetchpatch, fmt
- , adlplugChip ? "-DADLplug_CHIP=OPL3"
- , pname ? "ADLplug" }:
+diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+index 71404e735476..e5121ce6e7d9 100644
+--- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
++++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "ArchiSteamFarm";
+-  version = "4.2.3.3";
++  version = "4.2.3.6";
  
-   src = fetchFromGitHub {
-     owner = "jpcima";
-     repo = "ADLplug";
-     rev = "v${version}";
--    sha256 = "0n9srdlgl1j528ap5xmllrqs1w6ibc5yf9sphvl1q9kjnizxrs2c";
-+    sha256 = "0mqx4bzri8s880v7jwd24nb93m5i3aklqld0b3h0hjnz0lh2qz0f";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/${version}/ASF-generic.zip";
+-    sha256 = "0v69rrs5fr1n5llfx42xkiish52al7kb36fjy3ng0j9qfp3g8pj7";
++    sha256 = "1a8baxrb8czndxxi16md1nyl2snfx215yvrygdpcblgngkp2z2y9";
    };
  
-@@ -25,13 +25,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  cmakeFlags = [ adlplugChip ];
-+  cmakeFlags = [ adlplugChip "-DADLplug_USE_SYSTEM_FMT=ON" ];
- 
-   buildInputs = [
-     libjack2 alsaLib freetype libX11 libXrandr libXinerama libXext
-     libXcursor
-   ];
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ cmake pkgconfig fmt ];
+   nativeBuildInputs = [ unzip makeWrapper jq ];
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+       --run "[ -d config ] || cp --no-preserve=mode -r $dist/config ." \
+       --run "[ -d logs ] || cp --no-preserve=mode -r $dist/logs ." \
+       --run "[ -d plugins ] || cp --no-preserve=mode -r $dist/plugins ." \
+-      --run "[ -d www ] || ln -sf $dist/www ."
++      --run "ln -sf $dist/www ."
+   '';
  
    meta = with stdenv.lib; {
-     description = "OPL3 and OPN2 FM Chip Synthesizer";
