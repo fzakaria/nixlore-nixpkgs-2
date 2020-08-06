@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building grocy fails on nixos-unstable
-Date: Thu, 06 Aug 2020 16:08:40 +0000
-Message-ID: <94798.c670023901@nixpkgs.nixlore.dev>
-In-Reply-To: <94798@nixpkgs.nixlore.dev>
-References: <94798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update most packages I maintain
+Date: Thu, 06 Aug 2020 16:12:44 +0000
+Message-ID: <94773.merged.1596730364@nixpkgs.nixlore.dev>
+In-Reply-To: <94773@nixpkgs.nixlore.dev>
+References: <94773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94798#issuecomment-670023901
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94773
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`grocy` itself builds, `phpPackages.intl` is the problem.
-cc @NixOS/php
+Merged into master as c0583cbf6288e229cbfe6c77e42bb1632ffb6cc4.
