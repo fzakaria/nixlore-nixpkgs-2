@@ -1,24 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.binwalk: add dependencies
-Date: Thu, 06 Aug 2020 19:47:08 +0000
-Message-ID: <94268.rc466647304@nixpkgs.nixlore.dev>
-In-Reply-To: <94268.rc463503538@nixpkgs.nixlore.dev>
-References: <94268@nixpkgs.nixlore.dev> <94268.rc463503538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frotz: 2.44 -> 2.52
+Date: Thu, 06 Aug 2020 19:53:05 +0000
+Message-ID: <94464.merged.1596743585@nixpkgs.nixlore.dev>
+In-Reply-To: <94464@nixpkgs.nixlore.dev>
+References: <94464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94268#discussion_r466647304
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94464
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-> @@ -29,7 +31,7 @@ buildPythonPackage {
->      sha256 = "1bxgj569fzwv6jhcbl864nmlsi9x1k1r20aywjxc8b9b1zgqrlvc";
->    };
->  
-> -  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
-> +  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract cramfsswap cramfsprogs lzma pycrypto ]
->    ++ stdenv.lib.optional visualizationSupport pyqtgraph;
-
-Poke @Mic92 , @jonringer .
+Merged into master as 679c0849b55f4d05c13cdf1de012106f1dc9fb47.
