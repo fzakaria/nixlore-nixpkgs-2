@@ -1,30 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Thu, 06 Aug 2020 19:12:01 +0000
-Message-ID: <94804.rc466629014@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.rc466597354@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.rc466597354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discord-{ptb,canary}: bump
+Date: Thu, 06 Aug 2020 19:12:05 +0000
+Message-ID: <94814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466629014
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94814
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-> @@ -0,0 +1,211 @@
-> [...]
-> +  inherit (lib) mkOption mkIf types filterAttrs literalExample;
-> +
-> +  cfg =
-> +    config.services.hercules-ci-agent;
-> +
-> +  format = pkgs.formats.toml {};
-> +
-> +  checkNix =
+###### Motivation for this change
+follow up to: #94811
 
-I would like to avoid depending on unreleased versions, which is why I've created the option to apply a minimal patch on the released version.
-Deriving this information from options only seems a bit risky. For example if the user has their own patched Nix, how do we check that it's ok?
+###### Things done
 
-It's only a temporary solution. Once 2.4 is released, I'm happy to reduce this to a simple eval-only check.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94814
+base-commit: ded6c3db4ef5a2c50c033eeed7cd8c688369c137
