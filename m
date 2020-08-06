@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfrotz: init at 2.52
-Date: Thu, 06 Aug 2020 18:49:08 +0000
-Message-ID: <94463.c670131424@nixpkgs.nixlore.dev>
-In-Reply-To: <94463@nixpkgs.nixlore.dev>
-References: <94463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.104 -> 0.0.105
+Date: Thu, 06 Aug 2020 18:49:33 +0000
+Message-ID: <94143.c670131651@nixpkgs.nixlore.dev>
+In-Reply-To: <94143@nixpkgs.nixlore.dev>
+References: <94143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94463#issuecomment-670131424
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94143#issuecomment-670131651
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sfrotz
+ #94212 got merged (thanks anyway sorry for not getting here faster)
