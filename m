@@ -1,34 +1,70 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "stephenwithph" <stephenwithph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyenv: init at 1.2.20
-Date: Thu, 06 Aug 2020 04:47:17 +0000
-Message-ID: <94769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyenv: init at 1.2.20
+Date: Thu, 06 Aug 2020 04:47:18 +0000
+Message-ID: <94769.patch.8a1fe8a8a493@nixpkgs.nixlore.dev>
+In-Reply-To: <94769@nixpkgs.nixlore.dev>
+References: <94769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94769/commits/8a1fe8a8a493fb42d6f2df7018dd46b9d02cd71d
 X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[pyenv](https://github.com/pyenv/pyenv) is a _pure shell_ (i.e., it does not depend on Python) Python version manager. Spiritually, it is similar to [rbenv](https://github.com/rbenv/rbenv). The anticipated use case is to ease Python development when one is already using nixpkgs to configure one's system.
-
-Of note, this PR does for `pyenv` what #89433 does for `rbenv`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94769
-base-commit: e31a4679d502cb4ea07236eca8faba1ce1dc67b9
+ pkgs/development/tools/pyenv/default.nix | 31 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/pyenv/default.nix
+
+diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
+new file mode 100644
+index 000000000000..9c3b1b708989
+--- /dev/null
++++ b/pkgs/development/tools/pyenv/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchgit, pkgs }:
++
++stdenv.mkDerivation rec {
++  pname = "pyenv";
++  version = "1.2.20";
++
++  src = fetchgit {
++    url = "https://github.com/pyenv/pyenv.git";
++    rev = "c52d26d8dbc7a0f9c7d4d4f8886fe5d1f7dbd563";
++    sha256 = "1jpi761cnkaxvrk4ym2mb47sdvfbkpa81skhx94ivi13slbm0dzq";
++  };
++
++  buildInputs = [ pkgs.bash ];
++
++  buildPhase = "true";
++  installPhase = ''
++    cp -r ${src} $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Simple Python version management";
++    longDescription = ''
++      pyenv lets you easily switch between multiple versions of Python.
++    '';
++    homepage = "https://github.com/pyenv/pyenv";
++    changelog = "https://github.com/pyenv/pyenv/blob/master/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = [ maintainers.stephenwithph ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9eee817b2634..2f24e5243737 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9940,6 +9940,8 @@ in
+   pipewire = callPackage ../development/libraries/pipewire {};
+   pipewire_0_2 = callPackage ../development/libraries/pipewire/0.2.nix {};
+ 
++  pyenv = callPackage ../development/tools/pyenv {};
++
+   pyradio = callPackage ../applications/radio/pyradio {};
+ 
+   pyrex = pyrex095;
