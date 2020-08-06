@@ -1,24 +1,40 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: Added option `sandbox` to be able to disable systemd sanboxing
-Date: Thu, 06 Aug 2020 06:21:28 +0000
-Message-ID: <94756.c669727568@nixpkgs.nixlore.dev>
-In-Reply-To: <94756@nixpkgs.nixlore.dev>
-References: <94756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.timepp: unstable-2019-03-30 -> unstable-2020-03-15
+Date: Thu, 06 Aug 2020 06:24:05 +0000
+Message-ID: <94771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94756#issuecomment-669727568
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94771
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse 
-```
-Aug 04 13:52:40 nixos systemd[14745]: gitea.service: Executing: /nix/store/404wfnlg9dvlzphd955zlqfclsaa31aj-gitea-1.11.8-bin/bin/gitea web
-Aug 04 13:52:40 nixos systemd[1]: gitea.service: Failed to read oom_kill field of memory.events cgroup attribute: No such file or directory
-Aug 04 13:52:40 nixos systemd[1]: gitea.service: Child 14745 belongs to gitea.service.
-Aug 04 13:52:40 nixos systemd[1]: gitea.service: Main process exited, code=dumped, status=31/SYS
-Aug 04 13:52:40 nixos systemd[1]: gitea.service: Failed with result 'core-dump'.
-```
+###### Motivation for this change
+This update is supposed to unbreak the package.
 
-Since I already separate my services via lxd containers I don't see the point in additionally sandbox it via systemd.
+###### Things done
+
+~~I didn't test the extension yet. I'll do it soon.~~
+
+3.32 failed to load with the latest Gnome.
+
+2020-03-15 loads but there seem to be a [bunch of bugs](https://github.com/zagortenay333/timepp__gnome/issues?q=is%3Aopen+is%3Aissue).
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/kx1qhzmpffzpib6ivvbqjvrs1db1v767-gnome-shell-extension-timepp-3.32  35.8M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94771
+base-commit: e31a4679d502cb4ea07236eca8faba1ce1dc67b9
