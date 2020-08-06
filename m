@@ -1,15 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyp2mat: init at 0.0.17
-Date: Thu, 06 Aug 2020 17:43:48 +0000
-Message-ID: <94765.merged.1596735828@nixpkgs.nixlore.dev>
-In-Reply-To: <94765@nixpkgs.nixlore.dev>
-References: <94765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mamba: init at 1.3
+Date: Thu, 06 Aug 2020 17:44:46 +0000
+Message-ID: <94615.rc466581713@nixpkgs.nixlore.dev>
+In-Reply-To: <94615.patch.ccd76df5b994@nixpkgs.nixlore.dev>
+References: <94615@nixpkgs.nixlore.dev> <94615.patch.ccd76df5b994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94765
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94615#discussion_r466581713
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be66239cfa96590bfe11179b2db1cec156c8b79e.
+> diff --git a/pkgs/applications/audio/mamba/default.nix b/pkgs/applications/audio/mamba/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchFromGitHub, xorg, cairo, libjack2, pcre, libXdmcp, libsigcxx, liblo, pkgconfig }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "Mamba";
+
+Please follow https://nixos.org/nixpkgs/manual/#sec-package-naming and convert pname to lowercase and specify repo accordingly.
