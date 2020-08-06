@@ -1,13 +1,13 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sfrotz: init at 2.52
-Date: Thu, 06 Aug 2020 18:51:43 +0000
-Message-ID: <94463.rc466618231@nixpkgs.nixlore.dev>
-In-Reply-To: <94463.patch.5efc22d2b92a@nixpkgs.nixlore.dev>
-References: <94463@nixpkgs.nixlore.dev> <94463.patch.5efc22d2b92a@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2020 19:13:47 +0000
+Message-ID: <94463.rc466629951@nixpkgs.nixlore.dev>
+In-Reply-To: <94463.rc466613990@nixpkgs.nixlore.dev>
+References: <94463@nixpkgs.nixlore.dev> <94463.rc466613990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94463#discussion_r466618231
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94463#discussion_r466629951
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/sfrotz/default.nix b/pkgs/games/sfrotz/default.nix
 > @@ -0,0 +1,72 @@
 > [...]
-> +      formats are supported when packaged in Blorb container files or optionally
-> +      from individual files.
-> +    '';
-> +    homepage = "https://davidgriffith.gitlab.io/frotz/";
-> +    changelog = "https://gitlab.com/DavidGriffith/frotz/-/raw/${version}/NEWS";
-> +    license = licenses.gpl2;
-> +    maintainers = with stdenv.lib.maintainers; [ ddelabru ];
-> +    platforms = platforms.all;
+> +  libsndfile,
+> +  libvorbis,
+> +  pkg-config,
+> +  SDL2,
+> +  SDL2_mixer,
+> +  stdenv,
+> +  zlib
+> +}:
 
-ofborg fails this on Darwin. If it's supposed to work, but doesn't, we should at the very least add a broken clause for darwin, otherwise adjust this to `platforms.linux` :-)
+Thanks, changed this.
