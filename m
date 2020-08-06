@@ -1,15 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.03] Firefox 79
-Date: Thu, 06 Aug 2020 13:33:31 +0000
-Message-ID: <94746.merged.1596720811@nixpkgs.nixlore.dev>
-In-Reply-To: <94746@nixpkgs.nixlore.dev>
-References: <94746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk8: 1.8.0_242 -> 1.8.0_265
+Date: Thu, 06 Aug 2020 13:40:55 +0000
+Message-ID: <94789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94746
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94789
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as e23e05452c67ce406debffa831290fb3abaabf0e.
+Note that a `-ga` tag hasn't appeared in the aarch64 repo, so I had to use `b01`.  :-/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94789
+base-commit: be42a66cd30e6bc957d919a9afbb0eb83adb6c26
