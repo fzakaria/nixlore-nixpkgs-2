@@ -1,33 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: add .desktop file
-Date: Thu, 06 Aug 2020 21:19:21 +0000
-Message-ID: <94821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio: add .desktop file
+Date: Thu, 06 Aug 2020 21:19:22 +0000
+Message-ID: <94821.patch.6dbeed2d1d35@nixpkgs.nixlore.dev>
+In-Reply-To: <94821@nixpkgs.nixlore.dev>
+References: <94821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94821/commits/6dbeed2d1d355b16145255a18321eacd32d93852
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a desktop file for factorio.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94821
-base-commit: 1404b73c7041b19e6aaf4cee364ae3cb0f234299
+ pkgs/games/factorio/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index d8770addf660..fb69b9d3819e 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper
++{ stdenv, fetchurl, makeWrapper, makeDesktopItem
+ , alsaLib, libpulseaudio, libX11, libXcursor, libXinerama, libXrandr, libXi, libGL
+ , libSM, libICE, libXext, factorio-utils
+ , releaseType
+@@ -45,6 +45,16 @@ let
+     Note the ultimate "_" is replaced with "-" in the --name arg!
+   '';
+ 
++  desktopItem = makeDesktopItem {
++    name = "factorio";
++    desktopName = "Factorio";
++    comment = "A game in which you build and maintain factories.";
++    exec = "factorio";
++    icon = "factorio";
++    type = "Application";
++    categories = "Game";
++  };
++
+   branch = if experimental then "experimental" else "stable";
+ 
+   # NB `experimental` directs us to take the latest build, regardless of its branch;
+@@ -148,6 +158,11 @@ let
+       patchelf \
+         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+         $out/bin/factorio
++
++      mkdir -p $out/share/icons/hicolor/{64x64,128x128}/apps
++      cp -a data/core/graphics/factorio-icon.png $out/share/icons/hicolor/64x64/apps/factorio.png
++      cp -a data/core/graphics/factorio-icon@2x.png $out/share/icons/hicolor/128x128/apps/factorio.png
++      ln -s ${desktopItem}/share/applications $out/share/
+     '';
+ 
+     meta = {
