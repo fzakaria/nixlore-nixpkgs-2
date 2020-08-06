@@ -1,40 +1,66 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luajit_2_0, luajit_2_1: 2.1.0-2020-03-20 -> 2.1.0-2020-08-05
-Date: Thu, 06 Aug 2020 13:48:41 +0000
-Message-ID: <94790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luajit_2_0, luajit_2_1: 2.1.0-2020-03-20 -> 2.1.0-2020-08-05
+Date: Thu, 06 Aug 2020 13:48:42 +0000
+Message-ID: <94790.patch.3fcd7415a742@nixpkgs.nixlore.dev>
+In-Reply-To: <94790@nixpkgs.nixlore.dev>
+References: <94790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94790/commits/3fcd7415a742a87c3a3937f51df65679bb7e6210
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-2.0 changes: https://github.com/LuaJIT/LuaJIT/compare/e613105..2211f6f
-Mostly bugfixes.
-
-2.1 changes: https://github.com/LuaJIT/LuaJIT/compare/9143e86..10ddae7
-Lot of bugfixes, optimizations and modernization. For me the most interesting commits:
-*  https://github.com/LuaJIT/LuaJIT/commit/1a4ff1311740aa6c85f7a9101b6aa9bfaafa3f8e (Optimize table length computation with hinting.)
-* https://github.com/LuaJIT/LuaJIT/commit/a44f53acf53603e7d9b88352de035b1804be4e88 (Use a securely seeded global PRNG for the VM.)
-* https://github.com/LuaJIT/LuaJIT/commit/ff34b48ddd6f2b3bdd26d6088662a214ba6b0288 (Redesign and harden string interning.)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94790
-base-commit: be42a66cd30e6bc957d919a9afbb0eb83adb6c26
+ pkgs/development/interpreters/luajit/2.0.nix     | 6 +++---
+ pkgs/development/interpreters/luajit/2.1.nix     | 6 +++---
+ pkgs/development/interpreters/luajit/default.nix | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
+index 3f0fa7303ebb..e96a7c604c70 100644
+--- a/pkgs/development/interpreters/luajit/2.0.nix
++++ b/pkgs/development/interpreters/luajit/2.0.nix
+@@ -1,10 +1,10 @@
+ { self, callPackage, lib }:
+ callPackage ./default.nix {
+   inherit self;
+-  version = "2.0.5-2020-03-20";
+-  rev = "e613105";
++  version = "2.0.5-2020-08-05";
++  rev = "2211f6f";
+   isStable = true;
+-  sha256 = "0k843z90s4hi0qhri6ixy8sv21nig8jwbznpqgqg845ji530kqj7";
++  sha256 = "01adxmknq2xyb3w9sn8ilnar8181h7ksd9i80yrsbwzix5lwkn6m";
+   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
+     platforms = with lib; filter (p: p != "aarch64-linux")
+       (platforms.linux ++ platforms.darwin);
+diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
+index b5a7894e98d9..f08bbd0e9724 100644
+--- a/pkgs/development/interpreters/luajit/2.1.nix
++++ b/pkgs/development/interpreters/luajit/2.1.nix
+@@ -1,8 +1,8 @@
+ { self, callPackage }:
+ callPackage ./default.nix {
+   inherit self;
+-  version = "2.1.0-2020-03-20";
+-  rev = "9143e86";
++  version = "2.1.0-2020-08-05";
++  rev = "10ddae7";
+   isStable = false;
+-  sha256 = "1zw1yr0375d6jr5x20zvkvk76hkaqamjynbswpl604w6r6id070b";
++  sha256 = "1lmjs0gz9vgbhh5f45jvvibpj7f3sz81r8cz4maln9yhc67f2zmk";
+ }
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 9bc76c44937f..9658186b9c09 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -104,6 +104,6 @@ stdenv.mkDerivation rec {
+     homepage    = "http://luajit.org";
+     license     = licenses.mit;
+     platforms   = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ thoughtpolice smironov vcunat andir ];
++    maintainers = with maintainers; [ thoughtpolice smironov vcunat andir lblasc ];
+   } // extraMeta;
+ }
