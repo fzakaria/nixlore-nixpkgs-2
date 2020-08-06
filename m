@@ -1,35 +1,39 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marble: switch from qtwebkit to qtwebengine
-Date: Thu, 06 Aug 2020 22:32:30 +0000
-Message-ID: <94826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marble: switch from qtwebkit to qtwebengine
+Date: Thu, 06 Aug 2020 22:32:31 +0000
+Message-ID: <94826.patch.f3c31c1f356c@nixpkgs.nixlore.dev>
+In-Reply-To: <94826@nixpkgs.nixlore.dev>
+References: <94826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94826/commits/f3c31c1f356c03487e0d5ba24a488b9282294160
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Switch marble from qtwebkit to the more modern qtwebengine.
-
-https://github.com/NixOS/nixpkgs/issues/53079
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94826
-base-commit: 8cf93f2623a0866f88d41723d2af217e3acadcd8
+ pkgs/applications/kde/marble.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+index b02e29e33513..f690e453361b 100644
+--- a/pkgs/applications/kde/marble.nix
++++ b/pkgs/applications/kde/marble.nix
+@@ -1,6 +1,6 @@
+ { mkDerivation, lib
+ , extra-cmake-modules, kdoctools
+-, qtscript, qtsvg, qtquickcontrols, qtwebkit
++, qtscript, qtsvg, qtquickcontrols, qtwebengine
+ , krunner, shared-mime-info, kparts, knewstuff
+ , gpsd, perl
+ }:
+@@ -11,7 +11,7 @@ mkDerivation {
+   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools perl ];
+   propagatedBuildInputs = [
+-    qtscript qtsvg qtquickcontrols qtwebkit shared-mime-info krunner kparts
++    qtscript qtsvg qtquickcontrols qtwebengine shared-mime-info krunner kparts
+     knewstuff gpsd
+   ];
+   preConfigure = ''
