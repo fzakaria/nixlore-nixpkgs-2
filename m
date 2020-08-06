@@ -1,22 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgloader: Use OpenSSL 1.0.2 (incompatible with OpenSSL 1.1)
-Date: Wed, 05 Aug 2020 23:18:16 +0000
-Message-ID: <89533.c669593293@nixpkgs.nixlore.dev>
-In-Reply-To: <89533@nixpkgs.nixlore.dev>
-References: <89533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
+Date: Thu, 06 Aug 2020 10:55:02 +0000
+Message-ID: <89444.rc466330765@nixpkgs.nixlore.dev>
+In-Reply-To: <89444.rc451369689@nixpkgs.nixlore.dev>
+References: <89444@nixpkgs.nixlore.dev> <89444.rc451369689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89533#issuecomment-669593293
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444#discussion_r466330765
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package should perhaps be marked as broken until the compatibility issue with OpenSSL 1.1 is fixed upstream.
+> diff --git a/nixos/modules/services/misc/pinnwand.nix b/nixos/modules/services/misc/pinnwand.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +    config = mkOption {
+> +      type = types.uniq types.attrs;
+> +      description = ''
+> +        Your <filename>pinnwand.toml</filename> as a Nix attribute set. Look up
+> +        possible options in the <link xlink:href="https://github.com/supakeen/pinnwand/blob/master/pinnwand.toml-example">pinnwand.toml-example</link>.
+> +      '';
+> +      default = {
 
-In the meantime, users can still use the program by running something like:
-```
-NIXPKGS_ALLOW_BROKEN=1 \
-NIXPKGs_ALLOW_INSECURE=1 \
-nix-shell -p 'pgloader.override { openssl = openssl_1_0_2; }'
-```
+The values given are the default values and the config file is merged with the default config, so no option is lost.
