@@ -1,12 +1,12 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] discord-ptb: 0.0.20 -> 0.0.21
-Date: Thu, 06 Aug 2020 19:12:06 +0000
-Message-ID: <94814.patch.416f76128feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] discord-canary: 0.0.105 -> 0.0.106
+Date: Thu, 06 Aug 2020 19:12:07 +0000
+Message-ID: <94814.patch.8b35779c2de2@nixpkgs.nixlore.dev>
 In-Reply-To: <94814@nixpkgs.nixlore.dev>
 References: <94814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94814/commits/416f76128feb83f53ee7cbce8684f11b9fd7938a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94814/commits/8b35779c2de27397031ebfe0e32ccdd904f8ea27
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 595f5691832b..643e32cbd649 100644
+index 643e32cbd649..b10e2ed1a1db 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -17,10 +17,10 @@ in {
-     pname = "discord-ptb";
-     binaryName = "DiscordPTB";
-     desktopName = "Discord PTB";
--    version = "0.0.20";
-+    version = "0.0.21";
+@@ -27,10 +27,10 @@ in {
+     pname = "discord-canary";
+     binaryName = "DiscordCanary";
+     desktopName = "Discord Canary";
+-    version = "0.0.105";
++    version = "0.0.106";
      src = fetchurl {
-       url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--      sha256 = "0wn2qdv0a4n59xl451y7fcq11klp2g63qwx40qkshllvnf5lzzsx";
-+      sha256 = "1i164wpi07d45w19i7l5hs47crc29k3plg4y9kc97x75rhh4xym1";
+       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-      sha256 = "1jc2zr8q33ras5mkifg19kcxpb84vsqx01rj66w62hsjw1nsbidg";
++      sha256 = "1bqlf7iixdy6c7lhbva4lizvhd6w0xqn69izxcy26wk35xcqgfh8";
      };
    };
-   canary = callPackage ./base.nix rec {
+ }.${branch}
