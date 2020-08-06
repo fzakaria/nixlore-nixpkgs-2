@@ -1,36 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.grpcio-tools: 1.29.0 -> 1.31.0
-Date: Thu, 06 Aug 2020 02:09:04 +0000
-Message-ID: <94764.patch.1a3967a4093f@nixpkgs.nixlore.dev>
-In-Reply-To: <94764@nixpkgs.nixlore.dev>
-References: <94764@nixpkgs.nixlore.dev>
+Subject: Re: Ledger 3.2.1 fails to build on Darwin
+Date: Thu, 06 Aug 2020 02:21:56 +0000
+Message-ID: <94755.c669644045@nixpkgs.nixlore.dev>
+In-Reply-To: <94755@nixpkgs.nixlore.dev>
+References: <94755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94764/commits/1a3967a4093f7f50e8db83d567061ac2196cfa73
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94755#issuecomment-669644045
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks. I don't need to work around it particularly, more interested in identifying a fix. I think the issue is that it's somehow picking up the system python:
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index 4b28e07a6cee..37ffc8beca55 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.29.0";
-+  version = "1.31.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0f681c1ebd5472b804baa391b16dc59d92b065903999566f4776bfbd010bcec9";
-+    sha256 = "3b08cbd3f4d5b60e3bff8f859e6e03db739967a684268164abc940415e23ca51";
-   };
- 
-   enableParallelBuilding = true;
+```
+-- Found Python: /System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7
+```
+
+so probably some of the `cmake` handling is broken, and indeed there are a few suspicious portions in the output I pasted, e.g.
+```
+fixing cmake files...
+grep: Invalid range end
+```
+and subsequently:
+```
+CMake Warning (dev) at /nix/store/039xvnxlvkz45miz3p8yvm3kj2jbkp84-cmake-3.18.0/share/cmake-3.18/Modules/FindPython/Support.cmake:1211 (message):
+  FindPython: last: invalid value for 'CMAKE_FIND_FRAMEWORK'.  'FIRST',
+  'LAST' or 'NEVER' expected.  'FIRST' will be used instead.
+Call Stack (most recent call first):
+  /nix/store/039xvnxlvkz45miz3p8yvm3kj2jbkp84-cmake-3.18.0/share/cmake-3.18/Modules/FindPython.cmake:415 (include)
+  CMakeLists.txt:61 (find_package)
+```
