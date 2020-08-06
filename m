@@ -1,19 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: fix setup script
-Date: Thu, 06 Aug 2020 18:12:41 +0000
-Message-ID: <94805.r462762933@nixpkgs.nixlore.dev>
-In-Reply-To: <94805@nixpkgs.nixlore.dev>
-References: <94805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 18:13:10 +0000
+Message-ID: <94804.rc466597646@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.patch.346a1b0ec608@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.patch.346a1b0ec608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94805#pullrequestreview-462762933
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466597646
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +        If you set this to false, please keep up with the change log.
+> +      '';
+> +    };
+> +    baseDirectory = mkOption {
+> +      type = types.path;
+> +      default = "/var/lib/hercules-ci-agent";
+> +      description = "State directory (secrets, work directory, etc) for agent";
+> +    };
 
-@bachp sorry for the hassle. I'm a bit confused how the test successfully completed with this mistake... :thinking: Thanks for catching and fixing :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Can you use `StateDirectory=` in the unit?
