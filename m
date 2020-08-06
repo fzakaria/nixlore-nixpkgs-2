@@ -1,32 +1,36 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "s1341" <s1341@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pahole: 1.16 -> 1.17
-Date: Thu, 06 Aug 2020 12:26:23 +0000
-Message-ID: <94786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pahole: 1.16 -> 1.17
+Date: Thu, 06 Aug 2020 12:26:24 +0000
+Message-ID: <94786.patch.3f1eb9524c24@nixpkgs.nixlore.dev>
+In-Reply-To: <94786@nixpkgs.nixlore.dev>
+References: <94786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94786/commits/3f1eb9524c249c1512e5e23d2124277cc2b2aaa3
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version (which broke due to changes in dependencies).
-
-###### Things done
-
-- [x ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94786
-base-commit: 7dce0fff9ccc5a9068ce5864a2bedbf05ba2278b
+ pkgs/development/tools/misc/pahole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
+index 8541c7a307a2..bb88862a8e8e 100644
+--- a/pkgs/development/tools/misc/pahole/default.nix
++++ b/pkgs/development/tools/misc/pahole/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pahole";
+-  version = "1.16";
++  version = "1.17";
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
+     rev = "v${version}";
+-    sha256 = "1gfc9v4dgs811v1zjk0d9hsgmizllw2hibc83ykmakzysimaxsy3";
++    sha256 = "13dxsmhpf9n2wqggf4gd6f12rm0vhv0q96jd50gkvaxzzvgpzzbc";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
