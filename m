@@ -1,27 +1,26 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Thu, 06 Aug 2020 23:06:38 +0000
-Message-ID: <94804.rc466732014@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.patch.346a1b0ec608@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.patch.346a1b0ec608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebkit: 5.212-alpha-01-26-2018 -> 5.212.0-alpha4
+Date: Thu, 06 Aug 2020 23:09:30 +0000
+Message-ID: <94825.c670234617@nixpkgs.nixlore.dev>
+In-Reply-To: <94825@nixpkgs.nixlore.dev>
+References: <94825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466732014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94825#issuecomment-670234617
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-> @@ -0,0 +1,207 @@
-> [...]
-> +    };
-> +
-> +  patchedNix = lib.mkIf (!lib.versionAtLeast pkgs.nix.version "2.4.0") (
-> +    if lib.versionAtLeast pkgs.nix.version "2.4pre"
-> +    then lib.warn "Hercules CI Agent module will not patch 2.4 pre-release. Make sure it includes (equivalently) PR #3043, commit d048577909 or is no older than 2020-03-13." pkgs.nix
-> +    else pkgs.nix.overrideAttrs (
-> +      o: {
-> +        patches = (o.patches or []) ++ [ ./issue-3398-path-info-cache-ttls-backport-2.3.patch ];
+This returns a 404 for me:
 
-[If this stays](https://github.com/NixOS/nixpkgs/pull/94804/files#r466724842), it should be `fetchpatch`ed, instead of shipped inside nixpkgs.
+```
+trying https://github.com/qtwebkit/qtwebkit/archive/qtwebkit-20.09.git.4fe5107376fM.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   150  100   150    0     0    672      0 --:--:-- --:--:-- --:--:--   672
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download source from any mirror
+builder for '/nix/store/54dqiywlv490j37ygz8gl5wd6b3cmgbj-source.drv' failed with exit code 1
+```
