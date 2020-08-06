@@ -1,27 +1,26 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyp2mat: init at 0.0.17
-Date: Thu, 06 Aug 2020 06:42:30 +0000
-Message-ID: <94765.rc466178958@nixpkgs.nixlore.dev>
-In-Reply-To: <94765.rc466143336@nixpkgs.nixlore.dev>
-References: <94765@nixpkgs.nixlore.dev> <94765.rc466143336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-sql-exporter: init at 0.3.0
+Date: Thu, 06 Aug 2020 06:44:18 +0000
+Message-ID: <94673.rc466179726@nixpkgs.nixlore.dev>
+In-Reply-To: <94673.rc466017143@nixpkgs.nixlore.dev>
+References: <94673@nixpkgs.nixlore.dev> <94673.rc466017143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94765#discussion_r466178958
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94673#discussion_r466179726
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/hyp2mat/default.nix b/pkgs/applications/science/electronics/hyp2mat/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  configureFlags = [ "--enable-library" ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Import Hyperlynx Boardsim files to openEMS, an open source 3D full-wave electromagnetic field solver";
-> +    homepage = https://github.com/koendv/hyp2mat;
-> +    license = licenses.gpl3;
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sql.nix b/nixos/modules/services/monitoring/prometheus/exporters/sql.nix
+> @@ -0,0 +1,28 @@
+> +{ config, lib, pkgs, options }:
+> +with lib;
+> +let
+> +  cfg = config.services.prometheus.exporters.sql;
+> +in
+> +{
+> +  extraOpts = {
+> +    configFile = lib.mkOption {
 
-Thanks for catching that!
+"Overriding a single option" does not really work for sql_exporter as it *requires* a config, unlike some other exporters. However, it should not be too hard to add options according to [the config schema](https://github.com/justwatchcom/sql_exporter#configuration) and have an assertion that either `configFile` or `jobs` be present.
