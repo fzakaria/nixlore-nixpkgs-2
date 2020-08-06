@@ -1,54 +1,27 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gl2ps: make cmake a native build input
-Date: Thu, 06 Aug 2020 19:12:15 +0000
-Message-ID: <94815.patch.deb0a6ce6e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <94815@nixpkgs.nixlore.dev>
-References: <94815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Thu, 06 Aug 2020 19:14:09 +0000
+Message-ID: <94804.rc466630137@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc466597646@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc466597646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94815/commits/deb0a6ce6e2add99b24bdd93f534bf703004e56e
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466630137
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gl2ps/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +        If you set this to false, please keep up with the change log.
+> +      '';
+> +    };
+> +    baseDirectory = mkOption {
+> +      type = types.path;
+> +      default = "/var/lib/hercules-ci-agent";
+> +      description = "State directory (secrets, work directory, etc) for agent";
+> +    };
 
-diff --git a/pkgs/development/libraries/gl2ps/default.nix b/pkgs/development/libraries/gl2ps/default.nix
-index 85a9944fcf7b..172531f9dc7c 100644
---- a/pkgs/development/libraries/gl2ps/default.nix
-+++ b/pkgs/development/libraries/gl2ps/default.nix
-@@ -1,17 +1,27 @@
--{ stdenv, fetchurl, cmake
--, zlib, libGL, libGLU, libpng, freeglut }:
-+{ stdenv
-+, fetchurl
-+, cmake
-+, zlib
-+, libGL
-+, libGLU
-+, libpng
-+, freeglut
-+}:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.2";
-   pname = "gl2ps";
-+  version = "1.4.2";
- 
-   src = fetchurl {
-     url = "http://geuz.org/gl2ps/src/${pname}-${version}.tgz";
-     sha256 = "1sgzv547h7hrskb9qd0x5yp45kmhvibjwj2mfswv95lg070h074d";
-   };
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     cmake
-+  ];
-+
-+  buildInputs = [
-     zlib
-     libGL
-     libGLU
+This maps to an entry in the config file. I suppose I could derive `StateDirectory` from it, but I'm not sure what would be the benefit of doing so.
