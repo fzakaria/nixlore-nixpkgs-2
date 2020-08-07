@@ -1,36 +1,73 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] go_1_14: 1.14.7 -> 1.14.8
-Date: Fri, 07 Aug 2020 12:10:29 +0000
-Message-ID: <94862.patch.eef56567c480@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] pythonPackages.httpcore: init at 0.10.2
+Date: Fri, 07 Aug 2020 12:10:30 +0000
+Message-ID: <94862.patch.e98facbda324@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/eef56567c4808729d918384ff671a88c8dba0630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/e98facbda3249fd112f66addb4816ea05ea223b0
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/httpcore/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpcore/default.nix
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index 0bf972ff80f2..4cd281872307 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -31,11 +31,11 @@ in
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+new file mode 100644
+index 000000000000..9ac9b76d2e36
+--- /dev/null
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, isPy27
++, h11
++, sniffio
++}:
++
++buildPythonPackage rec {
++  pname = "httpcore";
++  version = "0.10.2";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "encode";
++    repo = pname;
++    rev = version;
++    sha256 = "00gn8nfv814rg6fj7xv97mrra3fvx6fzjcgx9y051ihm6hxljdsi";
++  };
++
++  propagatedBuildInputs = [ h11 sniffio ];
++
++  # tests require pythonic access to mitmproxy, which isn't (yet?) packaged as
++  # a pythonPackage.
++  doCheck = false;
++  pythonImportsCheck = [ "httpcore" ];
++
++  meta = with stdenv.lib; {
++    description = "A minimal HTTP client";
++    homepage = "https://github.com/encode/httpcore";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d6ce5710f8ab..27cb1517baa5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2683,6 +2683,8 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.7";
-+  version = "1.14.8";
+   httpbin = callPackage ../development/python-modules/httpbin { };
  
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "1qrhdjdzi1knchk1wmlaqgkqhxkq2niw14b931rhqrk36m1r4hq6";
-+    sha256 = "0sp3ss9mqcysc3h7ynwxhdjq4g0id9y6liakwy2cy27mapxi79nr";
-   };
++  httpcore = callPackage ../development/python-modules/httpcore { };
++
+   http-ece = callPackage ../development/python-modules/http-ece { };
  
-   # perl is used for testing go vet
+   httplib2 = callPackage ../development/python-modules/httplib2 { };
