@@ -1,33 +1,77 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] etesync-dav: loosen radicale version bounds
-Date: Fri, 07 Aug 2020 12:10:07 +0000
-Message-ID: <94862.patch.3d3eef24ae06@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.cirq: unbreak
+Date: Fri, 07 Aug 2020 12:10:08 +0000
+Message-ID: <94862.patch.ab525faf054d@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/3d3eef24ae0604a42f7b369b5c5903d5805c55ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/ab525faf054d42eb18b7c7f899e8df057b6b63ce
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Remove unneeded test disables.
+Add changelog.
+Unpin most python dependencies.
 ---
- pkgs/applications/misc/etesync-dav/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/cirq/default.nix           | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
-index a27e6e485163..5e3a85c3b93f 100644
---- a/pkgs/applications/misc/etesync-dav/default.nix
-+++ b/pkgs/applications/misc/etesync-dav/default.nix
-@@ -9,6 +9,10 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "1q8h89hqi4kxphn1g5nbcia0haz5k57is9rycwaabm55mj9s9fah";
-   };
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index 83fc0d371c1d..21f9c5446c39 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -48,6 +48,15 @@ buildPythonPackage rec {
+     })
+   ];
  
 +  postPatch = ''
-+    substituteInPlace setup.py --replace "Radicale==" "Radicale>="
++    substituteInPlace requirements.txt \
++      --replace "freezegun~=0.3.15" "freezegun" \
++      --replace "matplotlib~=3.0" "matplotlib" \
++      --replace "networkx~=2.4" "networkx" \
++      --replace "numpy~=1.16, < 1.19" "numpy" \
++      --replace "protobuf~=3.12.0" "protobuf"
 +  '';
 +
-   propagatedBuildInputs = with python3Packages; [
-     etesync
-     flask
+   propagatedBuildInputs = [
+     freezegun
+     google_api_core
+@@ -64,7 +73,7 @@ buildPythonPackage rec {
+   ];
+ 
+   doCheck = true;
+-  # pythonImportsCheck = [ "cirq" "cirq.Ciruit" ];  # cirq's importlib hook doesn't work here
++  # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
+   dontUseSetuptoolsCheck = true;
+   checkInputs = [
+     pytestCheckHook
+@@ -78,16 +87,10 @@ buildPythonPackage rec {
+ 
+   pytestFlagsArray = [
+     "--ignore=dev_tools"  # Only needed when developing new code, which is out-of-scope
++    "--benchmark-disable" # Don't need to run benchmarks when packaging.
+   ];
+   disabledTests = [
+-    "test_serialize_sympy_constants"  # fails due to small error in pi (~10e-7)
+-    "test_convert_to_ion_gates" # fails due to rounding error, 0.75 != 0.750...2
+-
+-    # Newly disabled tests on cirq 0.8
+-    # TODO: test & figure out why failing
+-    "engine_job_test"
+-    "test_health"
+-    "test_run_delegation"
++    "test_convert_to_ion_gates" # fails on some systems due to rounding error, 0.75 != 0.750...2
+   ] ++ lib.optionals stdenv.isAarch64 [
+     # Seem to fail due to math issues on aarch64?
+     "expectation_from_wavefunction"
+@@ -97,6 +100,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits.";
+     homepage = "https://github.com/quantumlib/cirq";
++    changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ drewrisinger ];
+   };
