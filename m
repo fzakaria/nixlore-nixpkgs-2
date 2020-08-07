@@ -1,38 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.dash: 1.13.3 -> 1.14.0
-Date: Fri, 07 Aug 2020 07:24:58 +0000
-Message-ID: <94851.patch.e63675ca50c0@nixpkgs.nixlore.dev>
-In-Reply-To: <94851@nixpkgs.nixlore.dev>
-References: <94851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
+Date: Fri, 07 Aug 2020 07:27:03 +0000
+Message-ID: <94804.rc466869284@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc466731770@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc466731770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94851/commits/e63675ca50c0209bcecf303f03278abf1b8e4b8c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466869284
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/gc.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/gc.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +let
+> +
+> +  inherit (lib) types mkIf mkOption;
+> +  cfg = config.services.hercules-ci-agent;
+> +
+> +in
+> +{
+> +  options.services.hercules-ci-agent = {
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 3757ff47408a..eed9864d5c8f 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "1.13.3";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "131p725rc731ynksp12h9j1faq3vl51d5p64ln22r7zx4pvahss5";
-+    sha256 = "1f7gal9x0bjsmwxlbvlkwfwz1cyyg5d0n6jh4399wkjilpd966d5";
-   };
- 
-   propagatedBuildInputs = [
+If it's required for correct operation, why not assert some of the `nix.gc` options being set, and exposing the `--max-freed` option in the `nix.gc` namespace (and module) as an option?
+
+You shouldn't cross boundaries of this module, and it's something useful for all NixOS users, not just people configuring the `hercules-ci-agent`.
