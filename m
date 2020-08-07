@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jupyterhub, jupyter-telemetry: 1.0.0 -> 1.1.0, init at 0.1.0
-Date: Fri, 07 Aug 2020 18:05:45 +0000
-Message-ID: <94866.c670641589@nixpkgs.nixlore.dev>
-In-Reply-To: <94866@nixpkgs.nixlore.dev>
-References: <94866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: enable qt gui support
+Date: Fri, 07 Aug 2020 18:06:59 +0000
+Message-ID: <94877.c670642073@nixpkgs.nixlore.dev>
+In-Reply-To: <94877@nixpkgs.nixlore.dev>
+References: <94877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94866#issuecomment-670641589
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94877#issuecomment-670642073
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related: #94783
+`nixpkgs-review` succeeds, but `lib/libvtkGUISupportQt-8.2.so.1` is already present in the output of `vtkWithQt5` on master (more generally the results of `find result -name '*GUI*'` are identical), so it seems like this option is already implied by `VTK_Group_Qt` in the current version of VTK?
