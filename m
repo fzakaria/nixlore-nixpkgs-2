@@ -1,63 +1,52 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] nixos/systemd: support adding and overriding tmpfiles.d via environment.etc (#96766)
-Date: Fri, 07 Aug 2020 12:09:34 +0000
-Message-ID: <94862.patch.1a68e21d474c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_024/100]_git-town:_7.3.0_=E2=86=92_7.4.0?=
+Date: Fri, 07 Aug 2020 12:09:35 +0000
+Message-ID: <94862.patch.c66477beacdd@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/1a68e21d474c5d6005812459c9bce28168625384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/c66477beacdd86b9710237a94412466797221ff9
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the user to configure systemd tmpfiles.d via
-`environment.etc."tmpfiles.d/X.conf".text = "..."`, which after #93073
-causes permission denied (with new X.conf):
-
-```
-ln: failed to create symbolic link '/nix/store/...-etc/etc/tmpfiles.d/X.conf': Permission denied
-builder for '/nix/store/...-etc.drv' failed with exit code 1
-```
-
-or collision between environment.etc and systemd-default-tmpfiles
-packages (with existing X.conf, such as tmp.conf):
-
-```
-duplicate entry tmpfiles.d/tmp.conf -> /nix/store/...-etc-tmp.conf
-mismatched duplicate entry /nix/store/...-systemd-246/example/tmpfiles.d/tmp.conf <-> /nix/store/...-etc-tmp.conf
-builder for '/nix/store/...-etc.drv' failed with exit code 1
-```
-
-Fixes #96755
 ---
- nixos/modules/system/boot/systemd.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/git-town/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 10343df70aa3..f6c23c9b900e 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1006,7 +1006,7 @@ in
-       "sysctl.d/50-coredump.conf".source = "${systemd}/example/sysctl.d/50-coredump.conf";
-       "sysctl.d/50-default.conf".source = "${systemd}/example/sysctl.d/50-default.conf";
+diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
+index 7a8b16c55e0d..34548abd818b 100644
+--- a/pkgs/tools/misc/git-town/default.nix
++++ b/pkgs/tools/misc/git-town/default.nix
+@@ -2,23 +2,22 @@
  
--      "tmpfiles.d".source = pkgs.symlinkJoin {
-+      "tmpfiles.d".source = (pkgs.symlinkJoin {
-         name = "tmpfiles.d";
-         paths = map (p: p + "/lib/tmpfiles.d") cfg.tmpfiles.packages;
-         postBuild = ''
-@@ -1016,8 +1016,10 @@ in
-               exit 1
-             )
-           done
--        '';
--      };
-+        '' + concatMapStrings (name: optionalString (hasPrefix "tmpfiles.d/" name) ''
-+          rm -f $out/${removePrefix "tmpfiles.d/" name}
-+        '') config.system.build.etc.targets;
-+      }) + "/*";
+ buildGoPackage rec {
+   pname = "git-town";
+-  version = "7.3.0";
+-
+-  goPackagePath = "github.com/Originate/git-town";
++  version = "7.4.0";
  
-       "systemd/system-generators" = { source = hooks "generators" cfg.generators; };
-       "systemd/system-shutdown" = { source = hooks "shutdown" cfg.shutdown; };
++  goPackagePath = "github.com/git-town/git-town";
+   src = fetchFromGitHub {
+-    owner = "Originate";
++    owner = "git-town";
+     repo = "git-town";
+     rev = "v${version}";
+-    sha256 = "166g9i79hqga8k5wvs0b84q6rqniizzsd39v37s9w16axgdrm6nb";
++    sha256 = "05s2hp4xn0bs3y6rgqkpgz0k8q8yfpwkw5m8vwim95hk6n41ps18";
+   };
+ 
+-  buildFlagsArray = [ "-ldflags=-X github.com/Originate/git-town/src/cmd.version=v${version} -X github.com/Originate/git-town/src/cmd.buildDate=nix" ];
++  buildFlagsArray = [ "-ldflags=-X github.com/git-town/git-town/src/cmd.version=v${version} -X github.com/git-town/git-town/src/cmd.buildDate=nix" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Generic, high-level git support for git-flow workflows";
+     homepage = "http://www.git-town.com/";
+-    maintainers = [ maintainers.allonsy ];
++    maintainers = [ maintainers.allonsy maintainers.blaggacao ];
+     license = licenses.mit;
+   };
+ }
