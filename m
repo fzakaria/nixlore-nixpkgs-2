@@ -1,33 +1,71 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cgal: add patch so include files can be found by dependent packages
-Date: Fri, 07 Aug 2020 16:22:38 +0000
-Message-ID: <94875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgal: add patch so include files can be found by dependent packages
+Date: Fri, 07 Aug 2020 16:22:39 +0000
+Message-ID: <94875.patch.dd25bb756a30@nixpkgs.nixlore.dev>
+In-Reply-To: <94875@nixpkgs.nixlore.dev>
+References: <94875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94875/commits/dd25bb756a305df1b0476ad192446135cbc3fe61
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See [this issue](https://github.com/NixOS/nixpkgs/issues/61276).
-
-###### Things done
-Add patch so include files can be found by dependent packages.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94875
-base-commit: 9bae9409ac3683c97fbec4936df0f412f68e91e6
+ pkgs/development/libraries/CGAL/cgal_path.patch | 15 +++++++++++++++
+ pkgs/development/libraries/CGAL/default.nix     | 12 ++++++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/CGAL/cgal_path.patch
+
+diff --git a/pkgs/development/libraries/CGAL/cgal_path.patch b/pkgs/development/libraries/CGAL/cgal_path.patch
+new file mode 100644
+index 000000000000..68eec5fbb21f
+--- /dev/null
++++ b/pkgs/development/libraries/CGAL/cgal_path.patch
+@@ -0,0 +1,15 @@
++--- Installation/cmake/modules/CGALConfig_install.cmake.in.original	2019-07-10 10:39:12.377022659 -0700
+++++ Installation/cmake/modules/CGALConfig_install.cmake.in	2019-07-10 10:47:24.310154928 -0700
++@@ -45,9 +45,9 @@
++ set(CGAL_SHARED_LINKER_FLAGS_DEBUG_INIT   "@CMAKE_SHARED_LINKER_FLAGS_DEBUG@" )
++ set(CGAL_BUILD_TYPE_INIT                  "@CMAKE_BUILD_TYPE@" )
++
++-set(CGAL_INCLUDE_DIRS  "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_INC_DIR@" )
++-set(CGAL_MODULES_DIR   "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_CMAKE_DIR@" )
++-set(CGAL_LIBRARIES_DIR "${CGAL_INSTALL_PREFIX}/@CGAL_INSTALL_LIB_DIR@" )
+++set(CGAL_INCLUDE_DIRS  "@CGAL_INSTALL_INC_DIR@" )
+++set(CGAL_MODULES_DIR   "@CGAL_INSTALL_CMAKE_DIR@" )
+++set(CGAL_LIBRARIES_DIR "@CGAL_INSTALL_LIB_DIR@" )
++
++ # If CGAL_ImageIO is built, tell if it was linked with Zlib.
++ set(CGAL_ImageIO_USE_ZLIB                 "@CGAL_ImageIO_USE_ZLIB@" )
+diff --git a/pkgs/development/libraries/CGAL/default.nix b/pkgs/development/libraries/CGAL/default.nix
+index 16a643e2a7ff..62f11a7a725b 100644
+--- a/pkgs/development/libraries/CGAL/default.nix
++++ b/pkgs/development/libraries/CGAL/default.nix
+@@ -1,8 +1,14 @@
+-{ stdenv, fetchFromGitHub, cmake, boost, gmp, mpfr }:
++{ stdenv
++, fetchFromGitHub
++, cmake
++, boost
++, gmp
++, mpfr
++}:
+ 
+ stdenv.mkDerivation rec {
++  pname = "cgal";
+   version = "5.0.2";
+-  name = "cgal-" + version;
+ 
+   src = fetchFromGitHub {
+     owner = "CGAL";
+@@ -16,6 +22,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ boost gmp mpfr ];
+   nativeBuildInputs = [ cmake ];
+ 
++  patches = [ ./cgal_path.patch ];
++
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
