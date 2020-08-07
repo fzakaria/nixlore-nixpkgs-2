@@ -1,25 +1,31 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 0.17.1 -> 1.0.0
-Date: Fri, 07 Aug 2020 19:28:18 +0000
-Message-ID: <94849.rc467229664@nixpkgs.nixlore.dev>
-In-Reply-To: <94849.rc467134812@nixpkgs.nixlore.dev>
-References: <94849@nixpkgs.nixlore.dev> <94849.rc467134812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: 0.15.0 -> 0.22.0
+Date: Fri, 07 Aug 2020 19:34:25 +0000
+Message-ID: <94890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94849#discussion_r467229664
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94890
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -32,28 +48,28 @@ in stdenv.mkDerivation rec {
->      sha256 = "1xl7z0vwbn5iycg7amka9jd6hxd8nmfk7nahi4p9w2bnw9f0wcrl";
->    };
->  
-> +  ARROW_MIMALLOC_URL = fetchurl {
+###### Motivation for this change
 
-See https://arrow.apache.org/docs/cpp/api/memory.html?highlight=jemalloc#memory-pools.
-jemalloc is still the default, but it is possible to use mimalloc as well. User code gets to choose.
+###### Things done
 
-mimalloc support is disabled by default, but enabling it doesn't hurt.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94890
+base-commit: adcaeef3840e05cd3207db829ca8ecb98d8a2285
