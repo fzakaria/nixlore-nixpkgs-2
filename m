@@ -1,22 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: 0.16.3 -> 0.16.3.1
-Date: Fri, 07 Aug 2020 07:12:37 +0000
-Message-ID: <94415.r463084415@nixpkgs.nixlore.dev>
-In-Reply-To: <94415@nixpkgs.nixlore.dev>
-References: <94415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pivx: 4.1.1 -> 4.2.0
+Date: Fri, 07 Aug 2020 07:15:02 +0000
+Message-ID: <94546.r463085707@nixpkgs.nixlore.dev>
+In-Reply-To: <94546@nixpkgs.nixlore.dev>
+References: <94546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94415#pullrequestreview-463084415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94546#pullrequestreview-463085707
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+pivxd fails
 
-LGTM
+```
+https://github.com/NixOS/nixpkgs/pull/94546
+1 package failed to build:
+pivxd
 
-Result of nixpkgs-review pr 94415 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- giada
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+1 package built:
+pivx
+``
