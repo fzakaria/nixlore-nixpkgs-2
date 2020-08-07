@@ -1,27 +1,30 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Fri, 07 Aug 2020 22:18:42 +0000
-Message-ID: <94892.rc467309929@nixpkgs.nixlore.dev>
-In-Reply-To: <94892.rc467304673@nixpkgs.nixlore.dev>
-References: <94892@nixpkgs.nixlore.dev> <94892.rc467304673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dconf2nix: init at 0.5.0
+Date: Fri, 07 Aug 2020 22:20:06 +0000
+Message-ID: <94891.rc467310289@nixpkgs.nixlore.dev>
+In-Reply-To: <94891.patch.04989d7f8b6b@nixpkgs.nixlore.dev>
+References: <94891@nixpkgs.nixlore.dev> <94891.patch.04989d7f8b6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467309929
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891#discussion_r467310289
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-> @@ -1,24 +1,95 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3218,6 +3218,12 @@
 > [...]
-> +    sha256 = {
-> +      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
-> +      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
-> +    }.${system} or throwSystem;
-> +
-> +in
-> +
-> +assert !acceptLicense -> throw ''
+>      name = "Joris Guyonvarch";
+>    };
+> +  gvolpe = {
+> +    email = "volpegabriel@gmail.com";
+> +    github = "gvolpe";
+> +    githubId = 443978;
+> +    name = "Gabriel Volpe";
+> +  };
 
-I'm open to a better way to do this. All I want is a way to visually warn a user and instruct them on how to fix the issue.
+Please make this into a separate commit:
+```
+maintainers: add <name>
+```
