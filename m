@@ -1,15 +1,30 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk8: 1.8.0_242 -> 1.8.0_265
-Date: Fri, 07 Aug 2020 13:05:40 +0000
-Message-ID: <94789.c670506383@nixpkgs.nixlore.dev>
-In-Reply-To: <94789@nixpkgs.nixlore.dev>
-References: <94789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.10 -> 0.11
+Date: Fri, 07 Aug 2020 13:27:51 +0000
+Message-ID: <94857.r463311297@nixpkgs.nixlore.dev>
+In-Reply-To: <94857@nixpkgs.nixlore.dev>
+References: <94857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94789#issuecomment-670506383
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94857#pullrequestreview-463311297
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we should backport this to 20.03 as well.
+Approved.
+
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds locally
+* [x] Minimally tested all updates. Got segmentation faults, but that's probably because I'm testing on WSL vs NixOS, but version numbers showed correctly.
+
+Minor issue: the following error showed for the ``discord-canary`` attribute when launching: 
+```
+./result-2/bin/DiscordCanary: error while loading shared libraries: libdrm.so.2: cannot open shared object file: No such file or directory. 
+```
+Not sure if the cause is WSL, or if the Nix derivation will need changed in future to reference an external library.
+
+NOTE: this doesn't build properly with ``nix-review``, so tested by checking out the PR & building.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
