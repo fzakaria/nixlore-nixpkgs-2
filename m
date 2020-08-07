@@ -1,43 +1,32 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 0.17.1 -> 1.0.0
-Date: Fri, 07 Aug 2020 21:07:08 +0000
-Message-ID: <94849.rc467269089@nixpkgs.nixlore.dev>
-In-Reply-To: <94849.rc467134178@nixpkgs.nixlore.dev>
-References: <94849@nixpkgs.nixlore.dev> <94849.rc467134178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
+Date: Fri, 07 Aug 2020 21:07:15 +0000
+Message-ID: <94783.rc467269117@nixpkgs.nixlore.dev>
+In-Reply-To: <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
+References: <94783@nixpkgs.nixlore.dev> <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94849#discussion_r467269089
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#discussion_r467269117
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -32,28 +48,28 @@ in stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
+> @@ -0,0 +1,182 @@
 > [...]
-> -    ./jemalloc-disable-shared.patch
->    ];
-> 
-> +  # Properly exported static targets. Remove at the next version bump.
-> +  postPatch = ''
-> +    pushd ..
-> +    patch -p1 < ${static-utf8proc-patch}
-> +    patch -p1 < ${static-targets-patch}
+> +    };
+> +
+> +    jupyterhubEnv = mkOption {
+> +      type = types.package;
+> +      default = (pkgs.python3.withPackages (p: with p; [
+> +        pkgs.python3Packages.jupyterhub
+> +        pkgs.python3Packages.jupyterhub-systemdspawner
+> +      ]));
 
-I just tried
-```
-    stripLen = 1;
-    extraPrefix = "../";
-```
-But that fails. `patch` does not seem to like the parent-ref:
-```
-...
-can't find file to patch at input line 72
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|--- a/../python/manylinux1/build_arrow.sh
-|+++ b/../python/manylinux1/build_arrow.sh
---------------------------
-...
+```suggestion
+      default = (pkgs.python3.withPackages (p: with p; [
+        jupyterhub
+        jupyterhub-systemdspawner
+      ]));
 ```
