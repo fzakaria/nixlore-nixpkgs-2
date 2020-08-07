@@ -1,41 +1,44 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "yoctocell" <attocell.name@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pantalaimon: 0.6.5 -> 0.7.0
-Date: Fri, 07 Aug 2020 12:10:26 +0000
-Message-ID: <94862.patch.634d40434998@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] gitAndTools.gita: 0.10.9 -> 0.10.10
+Date: Fri, 07 Aug 2020 12:10:27 +0000
+Message-ID: <94862.patch.008f45f5916d@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/634d40434998badc215a6de6252c718a1e5809eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/008f45f5916dd0fe3d9a591833fb92dce92dc777
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/matrix-org/pantalaimon/blob/0.7.0/CHANGELOG.md
 ---
- .../networking/instant-messengers/pantalaimon/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/git-and-tools/gita/default.nix        | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-index d58688565fdf..a751501376ff 100644
---- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/gita/default.nix b/pkgs/applications/version-management/git-and-tools/gita/default.nix
+index 5fe6b34fd3b5..3e07a93458b7 100644
+--- a/pkgs/applications/version-management/git-and-tools/gita/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gita/default.nix
+@@ -9,11 +9,11 @@
+ }:
  
  buildPythonApplication rec {
-   pname = "pantalaimon";
--  version = "0.6.5";
-+  version = "0.7.0";
+-  version = "0.10.9";
++  version = "0.10.10";
+   pname = "gita";
  
-   disabled = pythonOlder "3.6";
+   src = fetchFromGitHub {
+-    sha256 = "0wilyf4nnn2jyxrfqs8krya3zvhj6x36szsp9xhb6h08g1ihzp5i";
++    sha256 = "0k7hicncbrqvhmpq1w3v1309bqij6izw31xs8xcb8is85dvi754h";
+     rev = "v${version}";
+     repo = "gita";
+     owner = "nosarthur";
+@@ -45,6 +45,7 @@ buildPythonApplication rec {
  
-@@ -19,7 +19,7 @@ buildPythonApplication rec {
-     owner = "matrix-org";
-     repo = pname;
-     rev = version;
--    sha256 = "1pjrq71fkpvsc79nwhxhwjkqvqhj5wsnnwvsgslghaajdaw3n6wd";
-+    sha256 = "0cx8sqajf5lh8w61yy1l6ry67rv1b45xp264zkw3s7ip80i4ylb2";
-   };
+   postInstall = ''
+     installShellCompletion --bash --name gita ${src}/.gita-completion.bash
++    installShellCompletion --zsh --name gita ${src}/.gita-completion.zsh
+   '';
  
-   propagatedBuildInputs = [
+   meta = with lib; {
