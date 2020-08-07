@@ -1,23 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pandas: 1.0.5 -> 1.1.0
-Date: Fri, 07 Aug 2020 17:16:06 +0000
-Message-ID: <94841.r463475214@nixpkgs.nixlore.dev>
-In-Reply-To: <94841@nixpkgs.nixlore.dev>
-References: <94841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Fri, 07 Aug 2020 17:17:40 +0000
+Message-ID: <94881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94841#pullrequestreview-463475214
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+mcom needs the file utility when attaching document with `mcom -attach bla.txt`.
 
-LGTM
+###### Things done
+I wrapped mcom to add `file` to `PATH`.
 
-Result of nixpkgs-review pr 94841 [1](https://github.com/Mic92/nixpkgs-review)  4 packages marked as broken and skipped:
-- python37Packages.qasm2image  - python37Packages.trackpy  - python38Packages.qasm2image  - python38Packages.trackpy  207 packages failed to build:
-- apache-airflow (python37Packages.apache-airflow)  - cq-editor  - csvs-to-sqlite (python38Packages.csvs-to-sqlite)  - mlflow-server  - python37Packages.Quandl (python37Packages.quandl)  - python37Packages.acoustics  - python37Packages.aplpy  - python37Packages.apptools  - python37Packages.arviz  - python37Packages.atomman  - python37Packages.awkward  - python37Packages.batchgenerators  - python37Packages.bkcharts  - python37Packages.caffe  - python37Packages.cirq  - python37Packages.cnvkit  - python37Packages.colorcet  - python37Packages.csvs-to-sqlite  - python37Packages.cufflinks  - python37Packages.dask  - python37Packages.dask-glm  - python37Packages.dask-image  - python37Packages.dask-jobqueue  - python37Packages.dask-ml  - python37Packages.dask-mpi  - python37Packages.dask-xgboost  - python37Packages.datashader  - python37Packages.dftfit  - python37Packages.distributed  - python37Packages.drms  - python37Packages.duckdb  - python37Packages.envisage  - python37Packages.fastparquet  - python37Packages.flammkuchen  - python37Packages.geopandas  - python37Packages.glymur  - python37Packages.google_cloud_automl  - python37Packages.google_cloud_bigquery  - python37Packages.google_cloud_monitoring  - python37Packages.graspy  - python37Packages.heudiconv  - python37Packages.hickle  - python37Packages.holoviews  - python37Packages.hvplot  - python37Packages.ibis-framework  - python37Packages.image-match  - python37Packages.imagecorruptions  - python37Packages.imbalanced-learn  - python37Packages.imgaug  - python37Packages.intake  - python37Packages.ipydatawidgets  - python37Packages.lammps-cython  - python37Packages.mask-rcnn  - python37Packages.mayavi  - python37Packages.mesa  - python37Packages.mlflow  - python37Packages.nbsmoke  - python37Packages.nilearn  - python37Packages.nipype  - python37Packages.optuna  - python37Packages.osmnx  - python37Packages.osmpythontools  - python37Packages.pandas  - python37Packages.partd  - python37Packages.phik  - python37Packages.pims  - python37Packages.pvlib  - python37Packages.pyarrow  - python37Packages.pybids  - python37Packages.pyfftw  - python37Packages.pymatgen  - python37Packages.pymatgen-lammps  - python37Packages.pymc3  - python37Packages.pytrends  - python37Packages.pywick  - python37Packages.qiskit  - python37Packages.qiskit-aer  - python37Packages.qiskit-aqua  - python37Packages.qiskit-ibmq-provider  - python37Packages.qiskit-ignis  - python37Packages.qiskit-terra  - python37Packages.rpy2  - python37Packages.runway-python  - python37Packages.scikit-bio  - python37Packages.scikitimage  - python37Packages.seaborn  - python37Packages.skorch  - python37Packages.sparse  - python37Packages.spectral-cube  - python37Packages.spyder-kernels_0_5  - python37Packages.spyder_3  - python37Packages.statsmodels  - python37Packages.streamz  - python37Packages.stumpy  - python37Packages.stytra  - python37Packages.sumo  - python37Packages.sunpy  - python37Packages.tablib  - python37Packages.tensorly  - python37Packages.traittypes  - python37Packages.uproot  - python37Packages.uproot-methods  - python37Packages.vega  - python37Packages.vega_datasets  - python37Packages.vidstab  - python37Packages.wrf-python  - python37Packages.xarray  - python37Packages.xgboost  - python38Packages.Quandl (python38Packages.quandl)  - python38Packages.acoustics  - python38Packages.aplpy  - python38Packages.apptools  - python38Packages.atomman  - python38Packages.awkward  - python38Packages.batchgenerators  - python38Packages.bkcharts  - python38Packages.caffe  - python38Packages.cirq  - python38Packages.cnvkit  - python38Packages.colorcet  - python38Packages.cufflinks  - python38Packages.dask  - python38Packages.dask-glm  - python38Packages.dask-image  - python38Packages.dask-jobqueue  - python38Packages.dask-ml  - python38Packages.dask-mpi  - python38Packages.dask-xgboost  - python38Packages.datashader  - python38Packages.dftfit  - python38Packages.distributed  - python38Packages.drms  - python38Packages.duckdb  - python38Packages.envisage  - python38Packages.fastparquet  - python38Packages.flammkuchen  - python38Packages.geopandas  - python38Packages.glymur  - python38Packages.google_cloud_automl  - python38Packages.google_cloud_bigquery  - python38Packages.google_cloud_monitoring  - python38Packages.graspy  - python38Packages.hickle  - python38Packages.holoviews  - python38Packages.hvplot  - python38Packages.image-match  - python38Packages.imagecorruptions  - python38Packages.imbalanced-learn  - python38Packages.imgaug  - python38Packages.intake  - python38Packages.ipydatawidgets  - python38Packages.lammps-cython  - python38Packages.mayavi  - python38Packages.mesa  - python38Packages.mlflow  - python38Packages.nbsmoke  - python38Packages.nilearn  - python38Packages.nipype  - python38Packages.osmnx  - python38Packages.osmpythontools  - python38Packages.pandas  - python38Packages.partd  - python38Packages.phik  - python38Packages.pims  - python38Packages.pvlib  - python38Packages.pyarrow  - python38Packages.pybids  - python38Packages.pyfftw  - python38Packages.pymatgen  - python38Packages.pymatgen-lammps  - python38Packages.pytrends  - python38Packages.pywick  - python38Packages.qiskit  - python38Packages.qiskit-aer  - python38Packages.qiskit-aqua  - python38Packages.qiskit-ibmq-provider  - python38Packages.qiskit-ignis  - python38Packages.qiskit-terra  - python38Packages.rpy2  - python38Packages.runway-python  - python38Packages.scikit-bio  - python38Packages.scikitimage  - python38Packages.seaborn  - python38Packages.skorch  - python38Packages.sparse  - python38Packages.spectral-cube  - python38Packages.spyder-kernels_0_5  - python38Packages.spyder_3  - python38Packages.statsmodels  - python38Packages.streamz  - python38Packages.stumpy  - python38Packages.stytra  - python38Packages.sumo  - python38Packages.sunpy  - python38Packages.tablib  - python38Packages.tensorly  - python38Packages.traittypes  - python38Packages.uproot  - python38Packages.uproot-methods  - python38Packages.vega  - python38Packages.vega_datasets  - python38Packages.vidstab  - python38Packages.wrf-python  - python38Packages.xarray  - python38Packages.xgboost  - tebreak  - visidata
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94881
+base-commit: dbe5d0cd03ffbd27419f2ca3f6496d36ff87c76f
