@@ -1,31 +1,38 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "Greg Roodt" <greg@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argo: 2.9.4 -> 2.9.5
-Date: Fri, 07 Aug 2020 02:44:51 +0000
-Message-ID: <94838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argo: 2.9.4 -> 2.9.5
+Date: Fri, 07 Aug 2020 02:44:52 +0000
+Message-ID: <94838.patch.d525a689bd7d@nixpkgs.nixlore.dev>
+In-Reply-To: <94838@nixpkgs.nixlore.dev>
+References: <94838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94838/commits/d525a689bd7d2335b7dbd21ef126731e18ac797c
 X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94838
-base-commit: 1365b9ac700aabe8dc959e9897bc1376e416c553
+ pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index e2c7436a8ac1..3dc96f5a5e3d 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "argo";
+-  version = "2.9.4";
++  version = "2.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "v${version}";
+-    sha256 = "156102xqwmsq3g9jammfib0ri22a0nzk96zrv5774gidjvy2xb55";
++    sha256 = "1x44mgvnbn47a33xnhnh9bxxvj1vsr32lvh9bq6w5hpmxb7qbq4f";
+   };
+ 
+   vendorSha256 = "1vqmzz76lcwwnw89n4lyg4jjf7wbdgn9sdzwsgrjwkj8ax7d48cv";
