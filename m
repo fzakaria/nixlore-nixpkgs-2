@@ -1,22 +1,33 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
-Date: Fri, 07 Aug 2020 19:49:02 +0000
-Message-ID: <94880.c670684929@nixpkgs.nixlore.dev>
-In-Reply-To: <94880@nixpkgs.nixlore.dev>
-References: <94880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dconf2nix: init at 0.5.0
+Date: Fri, 07 Aug 2020 20:17:56 +0000
+Message-ID: <94891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#issuecomment-670684929
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan
-> Have we received an explicit permission to use official branding for Thunderbird specifically?
+###### Motivation for this change
 
-In this issue: https://github.com/NixOS/nixpkgs/issues/31843 @sylvestre approves the nix-related changes for Firefox and states that the situation is similar to that of Debian. In the same post he shares this link: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=815006 where he have made this statement: "= About Icedove/Thunderbird =
-Similar discussions with the icedove maintainers have just started to do the same
-for this package."
+To make the [dconf2nix](https://github.com/gvolpe/dconf2nix) package available on Nixpkgs.
 
-If that's not enough I could reach out to him.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94891
+base-commit: b87c7ec3b47941f26cfca9047a8f68f848b6b413
