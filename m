@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-elpi: 1.4.1 -> 1.5.1
-Date: Fri, 07 Aug 2020 23:51:43 +0000
-Message-ID: <94904.c670788187@nixpkgs.nixlore.dev>
-In-Reply-To: <94904@nixpkgs.nixlore.dev>
-References: <94904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add gvolpe
+Date: Fri, 07 Aug 2020 23:54:29 +0000
+Message-ID: <94900.c670788733@nixpkgs.nixlore.dev>
+In-Reply-To: <94900@nixpkgs.nixlore.dev>
+References: <94900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94904#issuecomment-670788187
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94900#issuecomment-670788733
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_11.coq-elpi coqPackages_8_11.hierarchy-builder
+it should be in the same pr but a new commit not a separate pr
