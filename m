@@ -1,20 +1,64 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Status of packaging the Deepin Desktop Environment (DDE)
-Date: Fri, 07 Aug 2020 18:42:00 +0000
-Message-ID: <94870.c670655783@nixpkgs.nixlore.dev>
-In-Reply-To: <94870@nixpkgs.nixlore.dev>
-References: <94870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add test for firejail
+Date: Fri, 07 Aug 2020 18:47:32 +0000
+Message-ID: <94878.rc467211265@nixpkgs.nixlore.dev>
+In-Reply-To: <94878.patch.15c53cf0fa87@nixpkgs.nixlore.dev>
+References: <94878@nixpkgs.nixlore.dev> <94878.patch.15c53cf0fa87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94870#issuecomment-670655783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94878#discussion_r467211265
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I didn't read closely this point
+> diff --git a/nixos/tests/firejail.nix b/nixos/tests/firejail.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +        mkdir my-secrets && echo s3cret > my-secrets/secret
+> +
+> +        echo publ1c > public
+> +
+> +        mkdir -p .config/firejail
+> +        echo 'blacklist ''${HOME}/my-secrets' > .config/firejail/globals.local
+> +      '';
+> +    };
 
-> Recently upstream released applications (like deepin-terminal, deepin-editor, etc.) do not run well outside of DDE anymore.
+some whitespace to group the attributes would be very nice
 
-Yeah, I think I have an idea as to what the issue there is, but it sounds like it would be better to just remove them entirely.
-As I understand it, you maintain actually a large amount of DE related infrastructure in nixpkgs, so I think it would probably the best choice for you to drop this particular project in its entirety.
+```suggestion
+    imports = [ ./common/user-account.nix ];
+    
+    programs.firejail = {
+      enable = true;
+      wrappedBinaries = {
+        bash-jailed  = "${pkgs.bash}/bin/bash";
+      };
+    };
+    
+    systemd.services.setupFirejailTest = {
+      wantedBy = [ "multi-user.target" ];
+      before = [ "multi-user.target" ];
+      environment = {
+        HOME = "/home/alice";
+      };
+      
+      unitConfig = {
+        type = "oneshot";
+        RemainAfterExit = true;
+        user = "alice";
+      };
+      
+      script = ''
+        cd $HOME
+
+        mkdir .password-store && echo s3cret > .password-store/secret
+        mkdir my-secrets && echo s3cret > my-secrets/secret
+
+        echo publ1c > public
+
+        mkdir -p .config/firejail
+        echo 'blacklist ''${HOME}/my-secrets' > .config/firejail/globals.local
+      '';
+    };
+```
