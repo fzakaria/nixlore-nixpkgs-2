@@ -1,53 +1,32 @@
-From: "davidak" <git@davidak.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] limesurvey: 3.17.12+190823 -> 3.23.0+200813
-Date: Fri, 07 Aug 2020 12:09:17 +0000
-Message-ID: <94862.patch.de1c05439d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] gst_all_1.gst-validate: use correct gstreamer
+Date: Fri, 07 Aug 2020 12:09:18 +0000
+Message-ID: <94862.patch.4c82b0ce33f0@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/de1c05439d0b9ec95f5021e25fdc990dec17816c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/4c82b0ce33f095f9d02bc6f44d9ed6916298ef8b
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes at least 17 CVEs
-also adds test to package
+previously it was using the legacy one
 ---
- pkgs/servers/limesurvey/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gstreamer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
-index 218630180876..5f5db310bf3f 100644
---- a/pkgs/servers/limesurvey/default.nix
-+++ b/pkgs/servers/limesurvey/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchFromGitHub, writeText }:
-+{ stdenv, fetchFromGitHub, writeText, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "limesurvey";
--  version = "3.17.12+190823";
-+  version = "3.23.0+200813";
- 
-   src = fetchFromGitHub {
-     owner = "LimeSurvey";
-     repo = "LimeSurvey";
-     rev = version;
--    sha256 = "1i7jpxndrbya5ggl4babscwzmxx4c0jwri5kpl7h2ihqrn90m4b5";
-+    sha256 = "0r260z40g6b2bsfzxgfwdffbs17bl784xsc67n7q8222rs601hxf";
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index 94d71760a7f8..e7e11db61298 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -23,7 +23,7 @@ rec {
+     inherit gst-plugins-base gstreamer gst-plugins-bad;
    };
  
-   phpConfig = writeText "config.php" ''
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
+-  gst-validate = callPackage ./validate { inherit gst-plugins-base; };
++  gst-validate = callPackage ./validate { inherit gstreamer gst-plugins-base; };
  
-+  passthru.tests = {
-+    smoke-test = nixosTests.limesurvey;
-+  };
-+
-   meta = with stdenv.lib; {
-     description = "Open source survey application";
-     license = licenses.gpl2;
+   # note: gst-python is in ./python/default.nix - called under pythonPackages
+ }
