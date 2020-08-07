@@ -1,62 +1,79 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.dask: 2.14.0 -> 2.22.0
-Date: Fri, 07 Aug 2020 20:54:52 +0000
-Message-ID: <94894.patch.f99c382de97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.streamz: 0.5.2 -> 0.5.4
+Date: Fri, 07 Aug 2020 20:54:53 +0000
+Message-ID: <94894.patch.eacb35128485@nixpkgs.nixlore.dev>
 In-Reply-To: <94894@nixpkgs.nixlore.dev>
 References: <94894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894/commits/f99c382de97a05c1d773c18b9a13b453df1da36a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894/commits/eacb35128485cb40209bce6bf8da84da4a2312d3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/streamz/default.nix        | 33 +++++++------------
+ 1 file changed, 11 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 1b3a08aa9975..9c03f6d71654 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -11,11 +11,12 @@
- , dill
- , pandas
- , partd
-+, pytest_xdist
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index 9bbc312b183b..0bdb109ce901 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -1,38 +1,26 @@
+ { lib, buildPythonPackage, fetchPypi, fetchpatch
+-, tornado
+-, toolz
+-, zict
+-, six
+-, pytest
+-, networkx
+-, distributed
+ , confluent-kafka
++, distributed
++, flaky
+ , graphviz
++, networkx
++, pytest
+ , requests
++, six
++, toolz
++, tornado
++, zict
  }:
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "2.14.0";
-+  version = "2.22.0";
+   pname = "streamz";
+-  version = "0.5.2";
++  version = "0.5.4";
  
-   disabled = pythonOlder "3.5";
- 
-@@ -23,13 +24,16 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "0kj46pwzvdw8ii1h45y48wxvjid89yp4cfak2h4b8z8xic73fqgj";
-+    sha256 = "08nvxj81cz9x92dh2gbmm4imkr8cfljfi2hxkballv2ygwcbzg8g";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "127rpdjgkcyjifmkqbhmqfbzlgi32n54rybrdxja610qr906y40c";
++    sha256 = "1vzmwnj12ij0cqhggys2dqv3b0v935yfzhcjwl5jw206vlla22bw";
    };
  
-   checkInputs = [
-     pytestCheckHook
-+    pytest_xdist # takes >10mins to run single-threaded
-   ];
- 
-+  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
-+
-   dontUseSetuptoolsCheck = true;
- 
+-  patches = [
+-    # fix networkx rename issue of GiGraph.node -> DiGraph.nodes, remove on next bump
+-    ( fetchpatch {
+-      url = "https://github.com/python-streamz/streamz/commit/f8b7bdb6bcb9dd107677e82e755ff4695bf0c4be.patch";
+-      sha256 = "1b2frp0j369gf55plxk2pigblhsc44m0rm9az01y83cjlcm26x2s";
+-    })
+-    # also, fix networkx rename issue of GiGraph.node -> DiGraph.nodes, remove on next bump
+-    ( fetchpatch {
+-      url = "https://github.com/python-streamz/streamz/commit/f7603f4cbea54f1548885881206a3ca9d6e52250.patch";
+-      sha256 = "1125kqiaz6b3cifz0yk1zrkxj5804lfzl4kc58jhqajv8rsrbs45";
+-    })
+-  ];
+-
    propagatedBuildInputs = [
-@@ -55,6 +59,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     "test_argwhere_str"
-     "test_count_nonzero_str"
-+    "rolling_methods"  # floating percision error ~0.1*10^8 small
-   ];
- 
-   meta = {
+     networkx
+     tornado
+@@ -44,6 +32,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     confluent-kafka
+     distributed
++    flaky
+     graphviz
+     pytest
+     requests
