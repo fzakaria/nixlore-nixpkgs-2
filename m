@@ -1,27 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dask-gateway: init at 0.8.0
-Date: Fri, 07 Aug 2020 18:12:07 +0000
-Message-ID: <94693.rc467195234@nixpkgs.nixlore.dev>
-In-Reply-To: <94693.rc466111814@nixpkgs.nixlore.dev>
-References: <94693@nixpkgs.nixlore.dev> <94693.rc466111814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: enable qt gui support
+Date: Fri, 07 Aug 2020 18:12:12 +0000
+Message-ID: <94877.c670644247@nixpkgs.nixlore.dev>
+In-Reply-To: <94877@nixpkgs.nixlore.dev>
+References: <94877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94693#discussion_r467195234
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94877#issuecomment-670644247
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-gateway/default.nix b/pkgs/development/python-modules/dask-gateway/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  ];
-> +
-> +  # tests not included with sdist and requires cluster for testing
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "A client library for interacting with a dask-gateway server";
-> +    homepage = https://gateway.dask.org/;
-
-done.
+@bcdarwin thanks for the review and it seems you're right. Thanks for spotting that. I had originally written this PR for an earlier version of the derivation that didn't provide the Qt GUI support. Closing this.
