@@ -1,40 +1,40 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] dash: Fix cross build
-Date: Fri, 07 Aug 2020 12:10:17 +0000
-Message-ID: <94862.patch.a47d059689df@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] signal-desktop: 1.34.5 -> 1.35.1
+Date: Fri, 07 Aug 2020 12:10:18 +0000
+Message-ID: <94862.patch.9c6f11f89dec@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/a47d059689df48f07f466d719e5e6f26fe4f1e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/9c6f11f89decaf93f2910515a93a80d494a176b6
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/dash/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index f9dd578ad98b..3f344f673f16 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -1,4 +1,4 @@
--{ autoreconfHook, lib, stdenv, fetchurl }:
-+{ stdenv, buildPackages, autoreconfHook, fetchurl }:
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 69a95b3459b7..c4eef754cd42 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -25,7 +25,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "1.34.5"; # Please backport all updates to the stable channel.
++  version = "1.35.1"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "dash-0.5.11.1";
-@@ -11,8 +11,9 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "1s8nksrkfivsf9r460ifxsf8l7bnc1zix5yj39kvnx0mbync8lg1";
++    sha256 = "1nxj7h8yrp2sbxxd49q9xdh1zsqixcd01i83lr492f4322cg1yjf";
+   };
  
-   # Temporary fix until a proper one is accepted upstream
--  patches = lib.lists.optional stdenv.isDarwin ./0001-fix-dirent64-et-al-on-darwin.patch;
--  nativeBuildInputs = lib.lists.optional stdenv.isDarwin autoreconfHook;
-+  patches = stdenv.lib.optional stdenv.isDarwin ./0001-fix-dirent64-et-al-on-darwin.patch;
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin autoreconfHook;
- 
-   meta = with stdenv.lib; {
-     homepage = "http://gondor.apana.org.au/~herbert/dash/";
+   nativeBuildInputs = [
