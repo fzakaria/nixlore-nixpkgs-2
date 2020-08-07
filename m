@@ -1,33 +1,42 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] packet-cli: 0.0.7 -> 0.0.8
-Date: Fri, 07 Aug 2020 05:04:35 +0000
-Message-ID: <94847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] packet-cli: 0.0.7 -> 0.0.8
+Date: Fri, 07 Aug 2020 05:04:36 +0000
+Message-ID: <94847.patch.e4f471da9723@nixpkgs.nixlore.dev>
+In-Reply-To: <94847@nixpkgs.nixlore.dev>
+References: <94847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94847/commits/e4f471da97235b168e5a67b8a9d455b1b9f50c89
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-packet-cli: update to latest
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94847
-base-commit: 9764d44517bc560ce14b821ddd191a449f02aa30
+ pkgs/development/tools/packet-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/packet-cli/default.nix b/pkgs/development/tools/packet-cli/default.nix
+index 40561671c593..aeb54c2212df 100644
+--- a/pkgs/development/tools/packet-cli/default.nix
++++ b/pkgs/development/tools/packet-cli/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "packet-cli";
+-  version = "0.0.7";
++  version = "0.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "packethost";
+     repo = pname;
+     rev = version;
+-    sha256 = "1ixdqq0xwy2l2m1w93rzqw5gfrzw7w03r42qab3n733m4jkf4ni1";
++    sha256 = "0ys6zyhyi65g0sj15pb6rslgbjgkh73y32gc0yvhfd6xmgzaxpxf";
+   };
+ 
+-  vendorSha256 = "10praxaiscxq4v3zknrabldxl7rpklkr5wdlwa5lxsx0if8mrvp7";
++  vendorSha256 = "1h9p3hrr61hwkhkh4qbw0ld3hd5xi75qm8rwfrpz5z06jba1ll25";
+ 
+   meta = with stdenv.lib; {
+     description = "Official Packet CLI";
