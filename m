@@ -1,43 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] bandwhich: 0.16.0 -> 0.17.0
-Date: Fri, 07 Aug 2020 12:10:51 +0000
-Message-ID: <94862.patch.aadbc1980475@nixpkgs.nixlore.dev>
-In-Reply-To: <94862@nixpkgs.nixlore.dev>
-References: <94862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] thunderbird, thunderbird-bin: 68.10.0 -> 68.11.0, 78.1.0 -> 78.1.1 [High security fixes]
+Date: Fri, 07 Aug 2020 12:23:41 +0000
+Message-ID: <94863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/aadbc19804752b93cf7fa77654907fa75daa1eaf
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94863
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/imsnif/bandwhich/releases/tag/0.17.0
----
- pkgs/tools/networking/bandwhich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/bandwhich/default.nix b/pkgs/tools/networking/bandwhich/default.nix
-index 31efdaddb740..7e815c6ccf07 100644
---- a/pkgs/tools/networking/bandwhich/default.nix
-+++ b/pkgs/tools/networking/bandwhich/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bandwhich";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "imsnif";
-     repo = pname;
-     rev = version;
--    sha256 = "074bgdgv6flg5xjzk7sxgqsy89ygnx7swhaqz75vvrcpx9ldysvz";
-+    sha256 = "0fhy3zys41bkpjmvhkxf413004hvv2kngcgf4819mw22w14zfvgr";
-   };
- 
--  cargoSha256 = "0aq3k64g04l03h42cnnpljqffkkl1gdg6r5rqi237h0jrhci8c7w";
-+  cargoSha256 = "015ff049xb699gig0cwr5i7n8hgw1316dkdpnqd4843h54x7bp5y";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+78.1.1:
+
+- Bug fixes and changes.
+
+https://www.thunderbird.net/en-US/thunderbird/78.1.1/releasenotes/
+
+68.11.0:
+
+- High security fixes
+- Other fix
+
+https://www.thunderbird.net/en-US/thunderbird/68.11.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-35/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested `thunderbird-78`, `thunderbird-bin-78`, and `thunderbird-bin`. I'm building `thunderbird`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94863
+base-commit: 96d00ea0d9860b8bfba816b8ed21a98175a6a961
