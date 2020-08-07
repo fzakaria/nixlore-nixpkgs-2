@@ -1,34 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Status of packaging the Deepin Desktop Environment (DDE)
-Date: Fri, 07 Aug 2020 14:50:25 +0000
-Message-ID: <94870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocclr: fix build (no OpenCL library is required)
+Date: Fri, 07 Aug 2020 14:53:38 +0000
+Message-ID: <94871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94870
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94871
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some time ago I have started an effort to package the Deepin Desktop Environment for NixOS, with the help of @worldofpeace. It has been a difficult task. In the following I comment some aspects of it.
+###### Motivation for this change
 
-- Packaging for NixOS is incomplete, missing basically a module service for the deepin desktop and bug fixes.
-- It depends on KWin, which still does not work when launched from DDE.
-- There are too many things to fix related to upstream assumptions about Filesystem Hierarchy Standard (FHS) compliance when packaging for NixOS.
-- Upstream develops for both a proprietary linux distribution ([UOS](https://en.wikipedia.org/wiki/Unity_Operating_System)) and a free one ([Deepin Linux)](https://www.deepin.org/en/), clearly prioritizing the first one.
-- Upstream releases are of poor quality in general, many times with serious bugs, and without a distinction between stable and unstable versions.
-- There was a hiatus in upstream releases from middle 2019 to about April 2020, as upstream were focusing only in UOS.
-- Packages already in nixpkgs are now too old, and many of them are broken.
-- Recently upstream released applications (like deepin-terminal, deepin-editor, etc.) do not run well outside of DDE anymore.
-- It seems that only Archlinux is currently trying to keep their distribution of DDE up to date.
+rocclr builds fail since CMake was upgraded to 3.18. This version
+introduces the REQUIRED option of find_library. However rocclr only
+needs OpenCL headers. This change makes finding an OpenCL library
+optional again.
 
-It has taken too much of my time to try to evolve DDE on NixOS. As I have no expertise on Qt development, the issue of making KWin work for DDE seems too difficult also.
+###### Things done
 
-Considering all of this, I am inclined to abandon this project and remove the packages from nixpkgs.
-
-I would like to know what other NixOS developers think about this situation. What directions should we follow?
-
-cc @worldofpeace @jtojnar @ttuegel
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94870
+GitHub: https://github.com/NixOS/nixpkgs/pull/94871
+base-commit: 066c604eec6089e25aa5c4cc933decebdf8aa626
