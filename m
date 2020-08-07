@@ -1,15 +1,23 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus: 9.2 -> 10.0
-Date: Fri, 07 Aug 2020 11:22:56 +0000
-Message-ID: <94860.merged.1596799376@nixpkgs.nixlore.dev>
-In-Reply-To: <94860@nixpkgs.nixlore.dev>
-References: <94860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: enable c++ bindings
+Date: Fri, 07 Aug 2020 11:48:00 +0000
+Message-ID: <94829.rc466990000@nixpkgs.nixlore.dev>
+In-Reply-To: <94829.rc466940202@nixpkgs.nixlore.dev>
+References: <94829@nixpkgs.nixlore.dev> <94829.rc466940202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94829#discussion_r466990000
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96d00ea0d9860b8bfba816b8ed21a98175a6a961.
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+> @@ -14,6 +14,8 @@
+>  # Enable libfabric support (necessary for Omnipath networks) on x86_64 linux
+>  , fabricSupport ? stdenv.isLinux && stdenv.isx86_64
+>  
+> +# enable C++ bindings
+> +, enableCpp ? false
+
+It is OK to enable it per default. Let's remove the conditional here and always enable it on Linux.
