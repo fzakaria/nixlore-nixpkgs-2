@@ -1,32 +1,38 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmpi: enable c++ bindings
-Date: Fri, 07 Aug 2020 00:15:55 +0000
-Message-ID: <94829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmpi: enable C++ bindings
+Date: Fri, 07 Aug 2020 00:15:56 +0000
+Message-ID: <94829.patch.3f13e1af0d18@nixpkgs.nixlore.dev>
+In-Reply-To: <94829@nixpkgs.nixlore.dev>
+References: <94829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94829/commits/3f13e1af0d1874a258b7ec09f7f862e687058719
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Part of [this pr](https://github.com/NixOS/nixpkgs/pull/69262). @jonringer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94829
-base-commit: 066c604eec6089e25aa5c4cc933decebdf8aa626
+ pkgs/development/libraries/openmpi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index 61e3165dd3f8..d6f23a9060ff 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -13,7 +13,6 @@
+ 
+ # Enable libfabric support (necessary for Omnipath networks) on x86_64 linux
+ , fabricSupport ? stdenv.isLinux && stdenv.isx86_64
+-
+ }:
+ 
+ assert !cudaSupport || cudatoolkit != null;
+@@ -59,6 +58,7 @@ in stdenv.mkDerivation rec {
+       "--with-libnl=${libnl.dev}"
+       "--with-pmix=${pmix}"
+       "--with-pmix-libdir=${pmix}/lib"
++      "--enable-mpi-cxx"
+     ] ++ lib.optional enableSGE "--with-sge"
+     ++ lib.optional enablePrefix "--enable-mpirun-prefix-by-default"
+     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
