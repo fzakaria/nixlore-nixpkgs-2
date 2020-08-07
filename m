@@ -1,81 +1,148 @@
-From: "toonn" <toonn@toonn.io>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] joypixels: Use updated font for macOS
-Date: Fri, 07 Aug 2020 20:20:25 +0000
-Message-ID: <94892.patch.196c828153ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] joypixels: run install hooks
+Date: Fri, 07 Aug 2020 20:20:26 +0000
+Message-ID: <94892.patch.5902a08028d4@nixpkgs.nixlore.dev>
 In-Reply-To: <94892@nixpkgs.nixlore.dev>
 References: <94892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/196c828153ff15c18c7fe8635407d30afbb206c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/5902a08028d420966fe8b713a26bf10353b947dc
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some back and forth with JoyPixels they agreed to creating a
-version of their font for macOS that does not use the exact same name as
-the Apple Color Emoji default font.
-
-This naming collision meant it was impossible to configure applications
-to use the JoyPixels emoji font unless you disabled the Apple Color
-Emoji font using Font Book. Which meant the JoyPixels font could either
-replace the Apple Color Emoji font completely or only fill in the gaps
-in that font (on my system "hot face" isn't in the system font) but not
-be used entirely for specific apps or be used with the system font as a
-back up.
+Also clean up formatting.
 ---
- pkgs/data/fonts/joypixels/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/data/fonts/joypixels/default.nix | 95 +++++++++++++++------------
+ 1 file changed, 52 insertions(+), 43 deletions(-)
 
 diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-index 128fd69ced15..037e76315ce9 100644
+index 037e76315ce9..c19a55400fcb 100644
 --- a/pkgs/data/fonts/joypixels/default.nix
 +++ b/pkgs/data/fonts/joypixels/default.nix
-@@ -8,16 +8,12 @@ let inherit (stdenv.hostPlatform.parsed) kernel;
-       darwin = rec {
-         systemTag =  "nix-darwin";
-         capitalized = systemTag;
--        ext = "ttc";
--        fontFile = "Apple%20Color%20Emoji.ttc";
--        name = "joypixels-apple-color-emoji.ttc";
-+        fontFile = "JoyPixels-SBIX.ttf";
-       };
-     }.${kernel.name} or rec {
-         systemTag = "nixos";
-         capitalized = "NixOS";
--        ext = "ttf";
-         fontFile = "joypixels-android.ttf";
--        name = fontFile;
-       };
+@@ -1,55 +1,58 @@
+-{ stdenv, fetchurl, config
++{ stdenv
++, fetchurl
++, config
+ , acceptLicense ? config.joypixels.acceptLicense or false
+ }:
  
-     joypixels-free-license = with systemSpecific; {
-@@ -46,7 +42,7 @@ let inherit (stdenv.hostPlatform.parsed) kernel;
-       configuration.nix:
-         nixpkgs.config.allowUnfree = true;
-         nixpkgs.config.joypixels.acceptLicense = true;
--      
-+
-       config.nix:
-         allowUnfree = true;
-         joypixels.acceptLicense = true;
-@@ -63,17 +59,17 @@ stdenv.mkDerivation rec {
+-let inherit (stdenv.hostPlatform.parsed) kernel;
++let
++  inherit (stdenv.hostPlatform.parsed) kernel;
  
-   src = assert !acceptLicense -> throwLicense;
-     with systemSpecific; fetchurl {
--      inherit name;
-+      name = fontFile;
-       url = "https://cdn.joypixels.com/distributions/${systemTag}/font/${version}/${fontFile}";
-       sha256 = {
--        darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
-+        darwin = "1s1dibgpv4lc9cwbgykgwjxxhg2rbn5g9fyd10r6apj9xhfn8cyn";
-       }.${kernel.name} or "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
+-    systemSpecific = {
+-      darwin = rec {
+-        systemTag =  "nix-darwin";
+-        capitalized = systemTag;
+-        fontFile = "JoyPixels-SBIX.ttf";
+-      };
+-    }.${kernel.name} or rec {
+-        systemTag = "nixos";
+-        capitalized = "NixOS";
+-        fontFile = "joypixels-android.ttf";
+-      };
+-
+-    joypixels-free-license = with systemSpecific; {
+-      spdxId = "LicenseRef-JoyPixels-Free-6.0";
+-      fullName = "JoyPixels Free License Agreement 6.0";
+-      url = "https://cdn.joypixels.com/distributions/${systemTag}/license/free-license.pdf";
+-      free = false;
++  systemSpecific = {
++    darwin = rec {
++      systemTag =  "nix-darwin";
++      capitalized = systemTag;
++      fontFile = "JoyPixels-SBIX.ttf";
      };
++  }.${kernel.name} or rec {
++    systemTag = "nixos";
++    capitalized = "NixOS";
++    fontFile = "joypixels-android.ttf";
++  };
  
+-    joypixels-license-appendix = with systemSpecific; {
+-      spdxId = "LicenseRef-JoyPixels-NixOS-Appendix";
+-      fullName = "JoyPixels ${capitalized} License Appendix";
+-      url = "https://cdn.joypixels.com/distributions/${systemTag}/appendix/joypixels-license-appendix.pdf";
+-      free = false;
+-    };
++  joypixels-free-license = with systemSpecific; {
++    spdxId = "LicenseRef-JoyPixels-Free-6.0";
++    fullName = "JoyPixels Free License Agreement 6.0";
++    url = "https://cdn.joypixels.com/distributions/${systemTag}/license/free-license.pdf";
++    free = false;
++  };
+ 
+-    throwLicense = throw ''
+-      Use of the JoyPixels font requires acceptance of the license.
+-        - ${joypixels-free-license.fullName} [1]
+-        - ${joypixels-license-appendix.fullName} [2]
++  joypixels-license-appendix = with systemSpecific; {
++    spdxId = "LicenseRef-JoyPixels-NixOS-Appendix";
++    fullName = "JoyPixels ${capitalized} License Appendix";
++    url = "https://cdn.joypixels.com/distributions/${systemTag}/appendix/joypixels-license-appendix.pdf";
++    free = false;
++  };
+ 
+-      You can express acceptance by setting acceptLicense to true in your
+-      configuration. Note that this is not a free license so it requires allowing
+-      unfree licenses.
++  throwLicense = throw ''
++    Use of the JoyPixels font requires acceptance of the license.
++      - ${joypixels-free-license.fullName} [1]
++      - ${joypixels-license-appendix.fullName} [2]
+ 
+-      configuration.nix:
+-        nixpkgs.config.allowUnfree = true;
+-        nixpkgs.config.joypixels.acceptLicense = true;
++    You can express acceptance by setting acceptLicense to true in your
++    configuration. Note that this is not a free license so it requires allowing
++    unfree licenses.
+ 
+-      config.nix:
+-        allowUnfree = true;
+-        joypixels.acceptLicense = true;
++    configuration.nix:
++      nixpkgs.config.allowUnfree = true;
++      nixpkgs.config.joypixels.acceptLicense = true;
+ 
+-      [1]: ${joypixels-free-license.url}
+-      [2]: ${joypixels-license-appendix.url}
+-    '';
++    config.nix:
++      allowUnfree = true;
++      joypixels.acceptLicense = true;
++
++    [1]: ${joypixels-free-license.url}
++    [2]: ${joypixels-license-appendix.url}
++  '';
+ 
+ in
+ 
+@@ -69,7 +72,11 @@ stdenv.mkDerivation rec {
    dontUnpack = true;
  
    installPhase = with systemSpecific; ''
--    install -Dm644 $src $out/share/fonts/truetype/joypixels.${ext}
-+    install -Dm644 $src $out/share/fonts/truetype/${fontFile}
++    runHook preInstall
++
+     install -Dm644 $src $out/share/fonts/truetype/${fontFile}
++
++    runHook postInstall
    '';
  
    meta = with stdenv.lib; {
+@@ -80,8 +87,10 @@ stdenv.mkDerivation rec {
+       of files ranging from png, svg, iconjar, sprites, and fonts.
+     '';
+     homepage = "https://www.joypixels.com/fonts";
+-    license = let free-license = joypixels-free-license;
+-                  appendix = joypixels-license-appendix;
++    license =
++      let
++        free-license = joypixels-free-license;
++        appendix = joypixels-license-appendix;
+       in with systemSpecific; {
+         spdxId = "LicenseRef-JoyPixels-Free-6.0-with-${capitalized}-Appendix";
+         fullName = "${free-license.fullName} with ${appendix.fullName}";
