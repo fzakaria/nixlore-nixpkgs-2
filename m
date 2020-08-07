@@ -1,37 +1,33 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tahoe-LAFS 1.13.0 won't install, broken package
-Date: Fri, 07 Aug 2020 02:20:44 +0000
-Message-ID: <94834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackags.plaid-python: 4.0.0 -> 6.0.0
+Date: Fri, 07 Aug 2020 02:26:17 +0000
+Message-ID: <94835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94834
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94835
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**error: txaio-20.4.1 not supported for interpreter python2.7**
-**during nixos-rebuild switch**
+Tested end-to-end with my plaid python scripts.
 
-**Notify maintainers**
+###### Motivation for this change
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.51, NixOS, 20.09pre234242.c71518e75bf (Nightingale)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre234242.c71518e75bf"`
- - channels(k): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94834
+GitHub: https://github.com/NixOS/nixpkgs/pull/94835
+base-commit: 1365b9ac700aabe8dc959e9897bc1376e416c553
