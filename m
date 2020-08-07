@@ -1,157 +1,59 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] pitivi: clean up
-Date: Fri, 07 Aug 2020 12:09:37 +0000
-Message-ID: <94862.patch.34c2ad14745e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] chromedriver: 83.0.4103.39 -> 85.0.4183.87
+Date: Fri, 07 Aug 2020 12:09:38 +0000
+Message-ID: <94862.patch.895f0ce8104c@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/34c2ad14745e98bf49d178eff21832a0c51fbda8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/895f0ce8104cfeb7846e63863bd6fed568387a66
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* format with nixpkgs-fmt
-* use pkg-config instead of pkgconfig alias
-* reorder attributes
-* move version inside the mkDerivation
+New dependency: libxcb
 ---
- pkgs/applications/video/pitivi/default.nix | 95 ++++++++++++++++------
- 1 file changed, 72 insertions(+), 23 deletions(-)
+ .../tools/selenium/chromedriver/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
-index 276c2fa787f2..a2b295facad8 100644
---- a/pkgs/applications/video/pitivi/default.nix
-+++ b/pkgs/applications/video/pitivi/default.nix
-@@ -1,12 +1,25 @@
--{ stdenv, fetchFromGitHub, fetchurl, pkgconfig, intltool, itstool, python3, wrapGAppsHook
--, python3Packages, gst_all_1, gtk3
--, gobject-introspection, librsvg, gnome3, libnotify, gsound
--, meson, ninja, gsettings-desktop-schemas
-+{ stdenv
-+, fetchFromGitHub
-+, fetchurl
-+, pkg-config
-+, intltool
-+, itstool
-+, python3
-+, wrapGAppsHook
-+, python3Packages
-+, gst_all_1
-+, gtk3
-+, gobject-introspection
-+, librsvg
-+, gnome3
-+, libnotify
-+, gsound
-+, meson
-+, ninja
-+, gsettings-desktop-schemas
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 8aad3230003e..fc743d560168 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, fetchurl, cairo, fontconfig, freetype, gdk-pixbuf, glib
+ , glibc, gtk2, libX11, makeWrapper, nspr, nss, pango, unzip, gconf
+-, libXi, libXrender, libXext
++, libxcb, libXi, libXrender, libXext
  }:
- 
  let
--  version = "0.999";
--
-   # gst-transcoder will eventually be merged with gstreamer (according to
-   # gst-transcoder 1.8.0 release notes). For now the only user is pitivi so we
-   # don't bother exposing the package to all of nixpkgs.
-@@ -19,20 +32,30 @@ let
-       rev = version;
-       sha256 = "16skiz9akavssii529v9nr8zd54w43livc14khdyzv164djg9q8f";
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "149p43zaz45malmff1274r2bwjcyjwsdickivk3pd0mvnjbfid2r";
++      sha256 = "0absr1fp2h87gpyw6jxj2f08sbhkkh3pf13145hfyzdvajj5rfjy";
      };
--    nativeBuildInputs = [ pkgconfig meson ninja gobject-introspection python3 ];
--    buildInputs = with gst_all_1; [ gstreamer gst-plugins-base ];
-+    nativeBuildInputs = [
-+      pkg-config
-+      meson
-+      ninja
-+      gobject-introspection
-+      python3
-+    ];
-+    buildInputs = with gst_all_1; [
-+      gstreamer
-+      gst-plugins-base
-+    ];
+ 
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "1xpyqxpsz3r653ls67s6alv4g2vr4lxf29gyxc162ikywyrx80nr";
++      sha256 = "1p9k92fgyx0xis6r50vhcpx3iws2gaspq3dnpigglv3bj9yg8zvi";
+     };
    };
  
- in python3Packages.buildPythonApplication rec {
--  name = "pitivi-${version}";
-+  pname = "pitivi";
-+  version = "0.999";
-+
-+  format = "other";
+@@ -23,12 +23,12 @@ let
+     cairo fontconfig freetype
+     gdk-pixbuf glib gtk2 gconf
+     libX11 nspr nss pango libXrender
+-    gconf libXext libXi
++    gconf libxcb libXext libXi
+   ];
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "83.0.4103.39";
++  version = "85.0.4183.87";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/pitivi/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/pitivi/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "0mxp2p4gg976fp1vj3rb5rmpl5mqfzncm9vw2719irl32f1qlvyb";
-   };
- 
--  format = "other";
--
-   patches = [
-     # By default, the build picks up environment variables like PYTHONPATH
-     # and saves them to the generated binary. This would make the build-time
-@@ -40,24 +63,50 @@ in python3Packages.buildPythonApplication rec {
-     ./prevent-closure-contamination.patch
-   ];
- 
--  postPatch = ''
--    patchShebangs ./getenvvar.py
--  '';
--
--  nativeBuildInputs = [ meson ninja pkgconfig intltool itstool python3 wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    intltool
-+    itstool
-+    python3
-+    wrapGAppsHook
-+  ];
- 
-   buildInputs = [
--    gobject-introspection gtk3 librsvg gnome3.gnome-desktop gsound
-+    gobject-introspection
-+    gtk3
-+    librsvg
-+    gnome3.gnome-desktop
-+    gsound
-     gnome3.adwaita-icon-theme
--    gsettings-desktop-schemas libnotify
-+    gsettings-desktop-schemas
-+    libnotify
-     gst-transcoder
-   ] ++ (with gst_all_1; [
--    gstreamer gst-editing-services
--    gst-plugins-base (gst-plugins-good.override { gtkSupport = true; })
--    gst-plugins-bad gst-plugins-ugly gst-libav gst-validate
-+    gstreamer
-+    gst-editing-services
-+    gst-plugins-base
-+    (gst-plugins-good.override { gtkSupport = true; })
-+    gst-plugins-bad
-+    gst-plugins-ugly
-+    gst-libav
-+    gst-validate
-   ]);
- 
--  pythonPath = with python3Packages; [ pygobject3 gst-python pyxdg numpy pycairo matplotlib dbus-python ];
-+  pythonPath = with python3Packages; [
-+    pygobject3
-+    gst-python
-+    pyxdg
-+    numpy
-+    pycairo
-+    matplotlib
-+    dbus-python
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs ./getenvvar.py
-+  '';
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
