@@ -1,65 +1,40 @@
-From: "Jason O'Conal" <lovek323@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] goreplay: init at 1.1.0
-Date: Fri, 07 Aug 2020 12:10:43 +0000
-Message-ID: <94862.patch.2eacb6035357@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] recursive: 1.062 -> 1.064
+Date: Fri, 07 Aug 2020 12:10:44 +0000
+Message-ID: <94862.patch.4adac63234d5@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/2eacb60353575d49a9a4da29fb382aeea75711a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/4adac63234d55ae6e6f153fed391ab529668d7d1
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/goreplay/default.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/networking/goreplay/default.nix
+ pkgs/data/fonts/recursive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/goreplay/default.nix b/pkgs/tools/networking/goreplay/default.nix
-new file mode 100644
-index 000000000000..3daa6a983b24
---- /dev/null
-+++ b/pkgs/tools/networking/goreplay/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub, libpcap }:
-+
-+buildGoPackage rec {
-+  pname = "goreplay";
-+  version = "1.1.0";
-+  rev = "v${version}";
-+
-+  goPackagePath = "github.com/buger/goreplay";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner  = "buger";
-+    repo   = "goreplay";
-+    sha256 = "07nsrx5hwmk6l8bqp48gqk40i9bxf0g4fbmpqbngx6j5f7lpbk2n";
-+  };
-+
-+  buildInputs = [ libpcap ];
-+
-+  meta = {
-+    homepage = "https://github.com/buger/goreplay";
-+    license = stdenv.lib.licenses.lgpl3Only;
-+    description = "GoReplay is an open-source tool for capturing and replaying live HTTP traffic.";
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = with stdenv.lib.maintainers; [ lovek323 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ea6814f75e4..f14dbf973a67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4062,6 +4062,8 @@ in
+diff --git a/pkgs/data/fonts/recursive/default.nix b/pkgs/data/fonts/recursive/default.nix
+index 9fc4b46c9522..39d63e7dd990 100644
+--- a/pkgs/data/fonts/recursive/default.nix
++++ b/pkgs/data/fonts/recursive/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
  
-   gopro = callPackage ../tools/video/gopro { };
+ let
+-  version = "1.062";
++  version = "1.064";
+ in
+ fetchzip {
+   name = "recursive-${version}";
+@@ -15,7 +15,7 @@ fetchzip {
+     unzip -j $downloadedFile \*.woff2 -d $out/share/fonts/woff2
+   '';
  
-+  goreplay = callPackage ../tools/networking/goreplay { };
-+
-   gource = callPackage ../applications/version-management/gource { };
+-  sha256 = "06qilfa0c897shh7m7rpwia02nay8cjwnizzzba27ylzy5pwd96r";
++  sha256 = "1pbrqk848nkaambvsz0n8f88xdm8hyib83in27rmal739qh9d1z6";
  
-   govc = callPackage ../tools/virtualization/govc { };
+   meta = with lib; {
+     homepage = "https://recursive.design/";
