@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
-Date: Fri, 07 Aug 2020 18:27:58 +0000
-Message-ID: <93421.r463518846@nixpkgs.nixlore.dev>
-In-Reply-To: <93421@nixpkgs.nixlore.dev>
-References: <93421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbrola: init at 3.3
+Date: Fri, 07 Aug 2020 21:14:20 +0000
+Message-ID: <93401.c670716028@nixpkgs.nixlore.dev>
+In-Reply-To: <93401@nixpkgs.nixlore.dev>
+References: <93401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421#pullrequestreview-463518846
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93401#issuecomment-670716028
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I very much prefer a solution that gets a proper release onto Hackage. Overriding the `src` attribute of a released package is really a lost resort kind-of solution that I'd rather avoid.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/250
