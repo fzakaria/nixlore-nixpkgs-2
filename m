@@ -1,28 +1,32 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor: refactor jruby to allow multiple versions
-Date: Fri, 07 Aug 2020 16:32:57 +0000
-Message-ID: <94876.rc467146591@nixpkgs.nixlore.dev>
-In-Reply-To: <94876.patch.1846317dc9c0@nixpkgs.nixlore.dev>
-References: <94876@nixpkgs.nixlore.dev> <94876.patch.1846317dc9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: enable qt gui support
+Date: Fri, 07 Aug 2020 16:33:57 +0000
+Message-ID: <94877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94876#discussion_r467146591
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94877
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-> @@ -1,63 +1,26 @@
-> [...]
-> -    maintainers = [ maintainers.fzakaria ];
-> -  };
-> -};
-> -in jruby.overrideAttrs (oldAttrs: {
-> -  passthru = oldAttrs.passthru // {
-> -    devEnv = callPackage ../ruby/dev.nix {
-> -      ruby = jruby;
-> -    };
+###### Motivation for this change
+Part of [this PR](https://github.com/NixOS/nixpkgs/pull/69262). @jonringer
 
-This is unnecessary and inlined within the generic builder.
-It relies on "self" to be self-referential to the ruby it's building.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94877
+base-commit: b9bf9c9236ae949d393746c2a915ee57d21815a5
