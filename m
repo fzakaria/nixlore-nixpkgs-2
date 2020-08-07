@@ -1,41 +1,81 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] oh-my-zsh: 2020-08-31 -> 2020-09-02
-Date: Fri, 07 Aug 2020 12:10:10 +0000
-Message-ID: <94862.patch.f9bf64f0c4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] rustup: add zlib as runtime dependency Fixes https://github.com/NixOS/nixpkgs/issues/92946.
+Date: Fri, 07 Aug 2020 12:10:11 +0000
+Message-ID: <94862.patch.b2679e8b4166@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/f9bf64f0c4ab3b0eeb7bc65950090272606f2547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/b2679e8b4166c9fc08ca9a27b0ceb8f874842904
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/tools/rust/rustup/default.nix | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index b8a3a7c5fdc7..25bb91a84e22 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -4,15 +4,15 @@
- { stdenv, fetchFromGitHub }:
+diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+index a51975b85caa..e5ef80b87ee4 100644
+--- a/pkgs/development/tools/rust/rustup/default.nix
++++ b/pkgs/development/tools/rust/rustup/default.nix
+@@ -1,7 +1,13 @@
+ { stdenv, lib, runCommand, patchelf
+-, fetchFromGitHub, rustPlatform
++, fetchFromGitHub, rustPlatform, makeWrapper
+ , pkgconfig, curl, zlib, Security, CoreServices }:
  
- stdenv.mkDerivation rec {
--  version = "2020-08-31";
-+  version = "2020-09-02";
-   pname = "oh-my-zsh";
--  rev = "a7f5170d68c0b75a9864763a90ac11e51ec67c81";
-+  rev = "7256c03ce1c54bd08ecab954c91a0231386556a6";
++let
++  libPath = lib.makeLibraryPath [
++    zlib # libz.so.1
++  ];
++in
++
+ rustPlatform.buildRustPackage rec {
+   pname = "rustup";
+   version = "1.22.1";
+@@ -15,7 +21,7 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "03k1918cakqmg3x7kkiffdz1zwd86bipypkfigq3pgalh5zkyny9";
-+    sha256 = "0sp9np1kh0h0wdqhn871zibsd7jkp0hjjih8n88wcsbqhggmp95q";
-   };
+   cargoSha256 = "0ghjrx7y25s6rjp06h0iyv4195x7daj57bqza01i1j4hm5nkhqhi";
  
-   installPhase = ''
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ makeWrapper pkgconfig ];
+ 
+   buildInputs = [
+     curl zlib
+@@ -24,19 +30,13 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = [ "--features no-self-update" ];
+ 
+   patches = lib.optionals stdenv.isLinux [
+-    (let
+-      libPath = lib.makeLibraryPath [
+-        zlib # libz.so.1
+-      ];
+-    in
+-      (runCommand "0001-dynamically-patchelf-binaries.patch" { CC=stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
+-       export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
+-       substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
+-         --subst-var patchelf \
+-         --subst-var dynamicLinker \
+-         --subst-var libPath
++    (runCommand "0001-dynamically-patchelf-binaries.patch" { CC=stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
++     export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
++     substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
++       --subst-var patchelf \
++       --subst-var dynamicLinker \
++       --subst-var libPath
+     '')
+-    )
+   ];
+ 
+   doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
+@@ -53,6 +53,8 @@ rustPlatform.buildRustPackage rec {
+     done
+     popd
+ 
++    wrapProgram $out/bin/rustup --prefix "LD_LIBRARY_PATH" : "${libPath}"
++
+     # tries to create .rustup
+     export HOME=$(mktemp -d)
+     mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
