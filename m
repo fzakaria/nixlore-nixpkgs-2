@@ -1,33 +1,30 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v4l-utils: fix by patchShebangs on cec-gen.pl
-Date: Fri, 07 Aug 2020 05:04:56 +0000
-Message-ID: <94848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v4l-utils: fix by patchShebangs on cec-gen.pl
+Date: Fri, 07 Aug 2020 05:04:57 +0000
+Message-ID: <94848.patch.3a2d677b0b56@nixpkgs.nixlore.dev>
+In-Reply-To: <94848@nixpkgs.nixlore.dev>
+References: <94848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94848/commits/3a2d677b0b5691f898bab5ef6767e5b3d793d3cd
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Fixes #94846.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94848
-base-commit: 9764d44517bc560ce14b821ddd191a449f02aa30
+ pkgs/os-specific/linux/v4l-utils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
+index 6a46db0dbac6..2c9b395949aa 100644
+--- a/pkgs/os-specific/linux/v4l-utils/default.nix
++++ b/pkgs/os-specific/linux/v4l-utils/default.nix
+@@ -41,6 +41,7 @@ in stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs utils/cec-ctl/msg2ctl.pl
++    patchShebangs utils/libcecutil/cec-gen.pl
+   '';
+ 
+   meta = with stdenv.lib; {
