@@ -1,61 +1,56 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] joypixels: Refactor to special-case darwin
-Date: Fri, 07 Aug 2020 20:20:19 +0000
-Message-ID: <94892.patch.c5249d1e9da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] joypixels: Switch on kernel.name rather than system
+Date: Fri, 07 Aug 2020 20:20:20 +0000
+Message-ID: <94892.patch.f9f1cbbffa34@nixpkgs.nixlore.dev>
 In-Reply-To: <94892@nixpkgs.nixlore.dev>
 References: <94892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/c5249d1e9da68cdaadb4dd98378e02a0bc7911c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/f9f1cbbffa34e8486ec5df6d4413f68ec79388a3
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifying the system-specific variables for x86_64-darwin and
-x86_64-linux is too restrictive, excluding for example i686-linux.
-Since macOS seems to be the odd one out we can special-case only
-x86_64-darwin.
+x86_64-darwin is too specific because macOS runs on multiple
+architectures.
 ---
- pkgs/data/fonts/joypixels/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/data/fonts/joypixels/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-index 2b39595f0e16..fba838bb65b4 100644
+index fba838bb65b4..f4df27c70aa1 100644
 --- a/pkgs/data/fonts/joypixels/default.nix
 +++ b/pkgs/data/fonts/joypixels/default.nix
-@@ -4,8 +4,6 @@
+@@ -2,17 +2,17 @@
+ , acceptLicense ? config.joypixels.acceptLicense or false
+ }:
  
- let inherit (stdenv.hostPlatform) system;
+-let inherit (stdenv.hostPlatform) system;
++let inherit (stdenv.hostPlatform.parsed) kernel;
  
--    throwSystem = throw "Unsupported system: ${system}";
--
      systemSpecific = {
-       x86_64-darwin = rec {
+-      x86_64-darwin = rec {
++      darwin = rec {
          systemTag =  "nix-darwin";
-@@ -14,14 +12,13 @@ let inherit (stdenv.hostPlatform) system;
+         capitalized = systemTag;
+         ext = "ttc";
          fontFile = "Apple%20Color%20Emoji.ttc";
          name = "joypixels-apple-color-emoji.ttc";
        };
--      x86_64-linux = rec {
-+    }.${system} or rec {
+-    }.${system} or rec {
++    }.${kernel.name} or rec {
          systemTag = "nix-os";
          capitalized = "NixOS";
          ext = "ttf";
-         fontFile = "joypixels-android.ttf";
-         name = fontFile;
-       };
--    }.${system} or throwSystem;
- 
-     joypixels-free-license = with systemSpecific; {
-       spdxId = "LicenseRef-JoyPixels-Free-6.0";
-@@ -59,8 +56,7 @@ stdenv.mkDerivation rec {
+@@ -55,8 +55,8 @@ stdenv.mkDerivation rec {
+     inherit name;
      url = "https://cdn.joypixels.com/distributions/${systemTag}/font/${version}/${fontFile}";
      sha256 = {
-       x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
--      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
--    }.${system} or throwSystem;
-+    }.${system} or "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
+-      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
+-    }.${system} or "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
++      darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
++    }.${kernel.name} or "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
    };
  
    dontUnpack = true;
