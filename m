@@ -1,63 +1,97 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] hackage2nix: update list of broken packages to fix evaluation errors
-Date: Fri, 07 Aug 2020 15:28:06 +0000
-Message-ID: <94872.patch.9613e64f6722@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ghc-{8.8.3, 8.8.4, 8.10.1}: fix typos
+Date: Fri, 07 Aug 2020 15:28:07 +0000
+Message-ID: <94872.patch.7b3dbe3dd38f@nixpkgs.nixlore.dev>
 In-Reply-To: <94872@nixpkgs.nixlore.dev>
 References: <94872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94872/commits/9613e64f67226c2cb5b50c4805edd74eefc1396b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94872/commits/7b3dbe3dd38f55617358c977644f50dae0fcbf82
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix.yaml          | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/ghc/8.10.1.nix | 4 ++--
+ pkgs/development/compilers/ghc/8.8.3.nix  | 8 ++++----
+ pkgs/development/compilers/ghc/8.8.4.nix  | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 4a737ab1bed0..586415a1db83 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3747,6 +3747,7 @@ broken-packages:
-   - chart-histogram
-   - Chart-simple
-   - chart-svg
-+  - chart-svg-various
-   - chart-unit
-   - chatter
-   - chatty-text
-@@ -7617,6 +7618,7 @@ broken-packages:
-   - mDNSResponder-client
-   - mdp
-   - mealstrom
-+  - mealy
-   - MeanShift
-   - Measure
-   - mecab
-@@ -8663,6 +8665,8 @@ broken-packages:
-   - postgresql-simple-sop
-   - postgresql-simple-typed
-   - postgresql-syntax
-+  - postgresql-tx-query
-+  - postgresql-tx-squeal
-   - postgresql-typed
-   - postgresql-typed-lifted
-   - postgrest-ws
-@@ -9336,6 +9340,7 @@ broken-packages:
-   - SCalendar
-   - scalendar
-   - scalp-webhooks
-+  - scalpel-search
-   - scan-vector-machine
-   - scc
-   - scenegraph
-@@ -10166,6 +10171,7 @@ broken-packages:
-   - taskell
-   - TaskMonad
-   - tasty-auto
-+  - tasty-bdd
-   - tasty-fail-fast
-   - tasty-groundhog-converters
-   - tasty-hedgehog-coverage
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index 9da80fa5c207..727fc91451e2 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -24,7 +24,7 @@
+   enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
+ 
+   # aarch64 outputs otherwise exceed 2GB limit
+-, enableProfiliedLibs ? !stdenv.targetPlatform.isAarch64
++, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
+ 
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+@@ -68,7 +68,7 @@ let
+     HADDOCK_DOCS = NO
+     BUILD_SPHINX_HTML = NO
+     BUILD_SPHINX_PDF = NO
+-  '' + stdenv.lib.optionalString (!enableProfiliedLibs) ''
++  '' + stdenv.lib.optionalString (!enableProfiledLibs) ''
+     GhcLibWays = "v dyn"
+   '' + stdenv.lib.optionalString enableRelocatedStaticLibs ''
+     GhcLibHcOpts += -fPIC
+diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
+index c22327efce36..aa4c378f200b 100644
+--- a/pkgs/development/compilers/ghc/8.8.3.nix
++++ b/pkgs/development/compilers/ghc/8.8.3.nix
+@@ -23,6 +23,9 @@
+ , # If enabled, use -fPIC when compiling static libs.
+   enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
+ 
++  # aarch64 outputs otherwise exceed 2GB limit
++, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
++
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+   enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
+@@ -30,9 +33,6 @@
+ , # Whether to build terminfo.
+   enableTerminfo ? !stdenv.targetPlatform.isWindows
+ 
+-  # aarch64 outputs otherwise exceed 2GB limit
+-, enableProfiliedLibs ? !stdenv.targetPlatform.isAarch64
+-
+ , # What flavour to build. An empty string indicates no
+   # specific flavour and falls back to ghc default values.
+   ghcFlavour ? stdenv.lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+@@ -68,7 +68,7 @@ let
+     HADDOCK_DOCS = NO
+     BUILD_SPHINX_HTML = NO
+     BUILD_SPHINX_PDF = NO
+-  '' + stdenv.lib.optionalString (!enableProfiliedLibs) ''
++  '' + stdenv.lib.optionalString (!enableProfiledLibs) ''
+     GhcLibWays = "v dyn"
+   '' + stdenv.lib.optionalString enableRelocatedStaticLibs ''
+     GhcLibHcOpts += -fPIC
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 515ff2d646b8..60c0f2cdd9d1 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -24,7 +24,7 @@
+   enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
+ 
+   # aarch64 outputs otherwise exceed 2GB limit
+-, enableProfiliedLibs ? !stdenv.targetPlatform.isAarch64
++, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
+ 
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+@@ -68,7 +68,7 @@ let
+     HADDOCK_DOCS = NO
+     BUILD_SPHINX_HTML = NO
+     BUILD_SPHINX_PDF = NO
+-  '' + stdenv.lib.optionalString (!enableProfiliedLibs) ''
++  '' + stdenv.lib.optionalString (!enableProfiledLibs) ''
+     GhcLibWays = "v dyn"
+   '' + stdenv.lib.optionalString enableRelocatedStaticLibs ''
+     GhcLibHcOpts += -fPIC
