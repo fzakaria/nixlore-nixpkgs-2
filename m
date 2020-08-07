@@ -1,31 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: audacity: segmentation fault during startup
-Date: Fri, 07 Aug 2020 12:58:17 +0000
-Message-ID: <94865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: 1.8.0_242 -> 1.8.0_265
+Date: Fri, 07 Aug 2020 13:03:34 +0000
+Message-ID: <94789.r463294126@nixpkgs.nixlore.dev>
+In-Reply-To: <94789@nixpkgs.nixlore.dev>
+References: <94789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94865
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94789#pullrequestreview-463294126
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-audacity crashes during start up. Last time it did make it to the "send bug report" form, but crashed when closing it.
+Approved.
 
-**Metadata**
-Crashes with nixpkgs at 2d6cbbe4627f6fe4a179c681537b0a3e4f59b732.
-At 20.03 it works fine though.
-
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: audacity
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94865
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
