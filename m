@@ -1,83 +1,110 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] joypixels: Add proper license
-Date: Fri, 07 Aug 2020 20:20:16 +0000
-Message-ID: <94892.patch.cd255a375e4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] joypixels: Refactor to group system-specific variables
+Date: Fri, 07 Aug 2020 20:20:17 +0000
+Message-ID: <94892.patch.a880ab2e98d9@nixpkgs.nixlore.dev>
 In-Reply-To: <94892@nixpkgs.nixlore.dev>
 References: <94892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/cd255a375e4e0ed2aee9ca964f0e52d37b12c872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892/commits/a880ab2e98d935ab2b77c4c0ca82b3fd8358a988
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The JoyPixels font comes with a license which requires explicit
-acceptance by the user.
 ---
- pkgs/data/fonts/joypixels/default.nix | 34 +++++++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/joypixels/default.nix | 58 ++++++++++++---------------
+ 1 file changed, 25 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-index 561ea4abce22..3385209880f2 100644
+index 3385209880f2..eb9bc5cf910d 100644
 --- a/pkgs/data/fonts/joypixels/default.nix
 +++ b/pkgs/data/fonts/joypixels/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, acceptLicense ? false }:
+@@ -4,47 +4,35 @@ let inherit (stdenv.hostPlatform) system;
  
- let inherit (stdenv.hostPlatform) system;
+     throwSystem = throw "Unsupported system: ${system}";
  
-@@ -29,6 +29,17 @@ let inherit (stdenv.hostPlatform) system;
-       x86_64-linux = "ttf";
+-    systemTag = {
+-      x86_64-darwin = "nix-darwin";
+-      x86_64-linux = "nix-os";
+-    }.${system} or throwSystem;
+-
+-    capitalized = {
+-      x86_64-darwin = systemTag;
+-      x86_64-linux = "NixOS";
+-    }.${system} or throwSystem;
+-
+-    fontFile = {
+-      x86_64-darwin = "Apple%20Color%20Emoji.ttc";
+-      x86_64-linux = "joypixels-android.ttf";
+-    }.${system} or throwSystem;
+-
+-    name = {
+-      x86_64-darwin = "joypixels-apple-color-emoji.ttc";
+-      x86_64-linux = fontFile;
+-    }.${system} or throwSystem;
+-
+-    ext = {
+-      x86_64-darwin = "ttc";
+-      x86_64-linux = "ttf";
++    systemSpecific = {
++      x86_64-darwin = rec {
++        systemTag =  "nix-darwin";
++        capitalized = systemTag;
++        ext = "ttc";
++        fontFile = "Apple%20Color%20Emoji.ttc";
++        name = "joypixels-apple-color-emoji.ttc";
++      };
++      x86_64-linux = rec {
++        systemTag = "nix-os";
++        capitalized = "NixOS";
++        ext = "ttf";
++        fontFile = "joypixels-android.ttf";
++        name = fontFile;
++      };
      }.${system} or throwSystem;
  
-+    joypixels-free-license = {
-+      spdxId = "LicenseRef-JoyPixels-Free-6.0";
-+      fullName = "JoyPixels Free License Agreement 6.0";
-+      url = "https://cdn.joypixels.com/distributions/${systemTag}/license/free-license.pdf";
-+    };
-+    joypixels-license-appendix = {
-+      spdxId = "LicenseRef-JoyPixels-NixOS-Appendix";
-+      fullName = "JoyPixels ${capitalized} License Appendix";
-+      url = "https://cdn.joypixels.com/distributions/${systemTag}/appendix/joypixels-license-appendix.pdf";
-+    };
+-    joypixels-free-license = {
++    joypixels-free-license = with systemSpecific; {
+       spdxId = "LicenseRef-JoyPixels-Free-6.0";
+       fullName = "JoyPixels Free License Agreement 6.0";
+       url = "https://cdn.joypixels.com/distributions/${systemTag}/license/free-license.pdf";
+     };
+-    joypixels-license-appendix = {
 +
-     sha256 = {
-       x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
-       x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
-@@ -36,6 +47,18 @@ let inherit (stdenv.hostPlatform) system;
++    joypixels-license-appendix = with systemSpecific; {
+       spdxId = "LicenseRef-JoyPixels-NixOS-Appendix";
+       fullName = "JoyPixels ${capitalized} License Appendix";
+       url = "https://cdn.joypixels.com/distributions/${systemTag}/appendix/joypixels-license-appendix.pdf";
+     };
  
+-    sha256 = {
+-      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
+-      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
+-    }.${system} or throwSystem;
+-
  in
  
-+assert !acceptLicense -> throw ''
-+  Use of the JoyPixels font requires acceptance of the license.
-+    - ${joypixels-free-license.fullName} [1]
-+    - ${joypixels-license-appendix.fullName} [2]
-+
-+  You can express acceptance by overriding acceptLicense:
-+    (joypixels.override { acceptLicense = true; })
-+
-+  [1]: ${joypixels-free-license.url}
-+  [2]: ${joypixels-license-appendix.url}
-+'';
-+
- stdenv.mkDerivation rec {
+ assert !acceptLicense -> throw ''
+@@ -63,14 +51,18 @@ stdenv.mkDerivation rec {
    pname = "joypixels";
    version = "6.0.0";
-@@ -59,7 +82,14 @@ stdenv.mkDerivation rec {
-       of files ranging from png, svg, iconjar, sprites, and fonts.
-     '';
-     homepage = "https://www.joypixels.com/fonts";
--    license = licenses.unfree;
-+    license = let free-license = joypixels-free-license;
-+                  appendix = joypixels-license-appendix;
-+      in {
-+        spdxId = "LicenseRef-JoyPixels-Free-6.0-with-${capitalized}-Appendix";
-+        fullName = "${free-license.fullName} with ${appendix.fullName}";
-+        url = free-license.url;
-+        appendixUrl = appendix.url;
-+      };
-     maintainers = with maintainers; [ toonn jtojnar ];
+ 
+-  src = fetchurl {
+-    inherit name sha256;
++  src = with systemSpecific; fetchurl {
++    inherit name;
+     url = "https://cdn.joypixels.com/distributions/${systemTag}/font/${version}/${fontFile}";
++    sha256 = {
++      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
++      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
++    }.${system} or throwSystem;
    };
- }
+ 
+   dontUnpack = true;
+ 
+-  installPhase = ''
++  installPhase = with systemSpecific; ''
+     install -Dm644 $src $out/share/fonts/truetype/joypixels.${ext}
+   '';
+ 
