@@ -1,37 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cfgv: 3.1.0 -> 3.2.0
-Date: Fri, 07 Aug 2020 04:40:12 +0000
-Message-ID: <94845.patch.5b47d968010c@nixpkgs.nixlore.dev>
-In-Reply-To: <94845@nixpkgs.nixlore.dev>
-References: <94845@nixpkgs.nixlore.dev>
+Subject: v4l-utils is broken on unstable
+Date: Fri, 07 Aug 2020 05:02:24 +0000
+Message-ID: <94846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94845/commits/5b47d968010cd1b35bd4b4927cd4e150075fa68b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94846
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cfgv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+```
+error: --- Error --- build-remote
+build of '/nix/store/x4nz3kqn24vlz257hm8mnsvrn6ggfsrs-v4l-utils-1.20.0.drv' on 'ssh://root@nixos' failed: builder for '/nix/store/x4nz3kqn24vlz257hm8mnsvrn6ggfsrs-v4l-utils-1.20.0.drv' failed with exit code 2
+error: --- Error --------------------------------------------------------------------------------------------------------------------------------------- nix
+builder for '/nix/store/x4nz3kqn24vlz257hm8mnsvrn6ggfsrs-v4l-utils-1.20.0.drv' failed with exit code 1; last 10 log lines:
+  ../../utils/libcecutil/cec-gen.pl ../../include/linux/cec.h ../../utils/libcecutil/cec-htng.h ../../include/linux/cec-funcs.h ../../utils/libcecutil/cec-htng-funcs.h
+  /nix/store/j8vysakw78bpgngba32hfwwikqda9yx2-bash-4.4-p23/bin/bash: ../../utils/libcecutil/cec-gen.pl: /usr/bin/perl: bad interpreter: No such file or directory
+  make[3]: *** [Makefile:782: gen.intermediate] Error 126
+  make[3]: Leaving directory '/build/v4l-utils-1.20.0/utils/libcecutil'
+  make[2]: *** [Makefile:482: all-recursive] Error 1
+  make[2]: Leaving directory '/build/v4l-utils-1.20.0/utils'
+  make[1]: *** [Makefile:591: all-recursive] Error 1
+  make[1]: Leaving directory '/build/v4l-utils-1.20.0'
+  make: *** [Makefile:518: all] Error 2
+  builder for '/nix/store/x4nz3kqn24vlz257hm8mnsvrn6ggfsrs-v4l-utils-1.20.0.drv' failed with exit code 2
+error: --- Error --------------------------------------------------------------------------------------------------------------------------------------- nix
+1 dependencies of derivation '/nix/store/2544nk822aa38adwvdgk8kc1zyxf1wgd-system-path.drv' failed to build
 
-diff --git a/pkgs/development/python-modules/cfgv/default.nix b/pkgs/development/python-modules/cfgv/default.nix
-index e1b3dfc8e2b1..ab9a97729a1d 100644
---- a/pkgs/development/python-modules/cfgv/default.nix
-+++ b/pkgs/development/python-modules/cfgv/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "cfgv";
--  version = "3.1.0";
-+  version = "3.2.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c8e8f552ffcc6194f4e18dd4f68d9aef0c0d58ae7e7be8c82bee3c5e9edfa513";
-+    sha256 = "cf22deb93d4bcf92f345a5c3cd39d3d41d6340adc60c78bbbd6588c384fda6a1";
-   };
- 
-   propagatedBuildInputs = [ six ];
+```
+
+`  /nix/store/j8vysakw78bpgngba32hfwwikqda9yx2-bash-4.4-p23/bin/bash: ../../utils/libcecutil/cec-gen.pl: /usr/bin/perl: bad interpreter: No such file or directory`
+
+we need another `patchShebangs`. PR incoming...
+
+I'm on 8e2b14aceb1d40c7e8b84c03a7c78955359872bb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94846
