@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: apply RFC0042 and harden the service
-Date: Fri, 07 Aug 2020 13:40:18 +0000
-Message-ID: <92106.merged.1596807618@nixpkgs.nixlore.dev>
-In-Reply-To: <92106@nixpkgs.nixlore.dev>
-References: <92106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adns: 1.5.1 -> 1.5.2
+Date: Fri, 07 Aug 2020 13:54:15 +0000
+Message-ID: <92178.c670528402@nixpkgs.nixlore.dev>
+In-Reply-To: <92178@nixpkgs.nixlore.dev>
+References: <92178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92106
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92178#issuecomment-670528402
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e879d83e38030fd37787ecbb01d5bddc5678c8ff.
+Superseded by f5f485e23156a06941cad9ad0481b06025fbd0d3
