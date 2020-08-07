@@ -1,81 +1,41 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] numworks-udev-rules: init on 02/09/2020
-Date: Fri, 07 Aug 2020 12:10:09 +0000
-Message-ID: <94862.patch.e5bb747c9d91@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] oh-my-zsh: 2020-08-31 -> 2020-09-02
+Date: Fri, 07 Aug 2020 12:10:10 +0000
+Message-ID: <94862.patch.f9bf64f0c4ab@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/e5bb747c9d915498a292decde4f74efa58cd2332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/f9bf64f0c4ab3b0eeb7bc65950090272606f2547
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../50-numworks-calculator.rules              |  2 ++
- .../linux/numworks-udev-rules/default.nix     | 21 +++++++++++++++++++
- .../linux/numworks-udev-rules/update.sh       |  3 +++
- pkgs/top-level/all-packages.nix               |  2 ++
- 4 files changed, 28 insertions(+)
- create mode 100644 pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
- create mode 100644 pkgs/os-specific/linux/numworks-udev-rules/default.nix
- create mode 100755 pkgs/os-specific/linux/numworks-udev-rules/update.sh
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules b/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
-new file mode 100644
-index 000000000000..ab07de99718b
---- /dev/null
-+++ b/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
-@@ -0,0 +1,2 @@
-+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a291", TAG+="uaccess"
-+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"
-diff --git a/pkgs/os-specific/linux/numworks-udev-rules/default.nix b/pkgs/os-specific/linux/numworks-udev-rules/default.nix
-new file mode 100644
-index 000000000000..4a123b202730
---- /dev/null
-+++ b/pkgs/os-specific/linux/numworks-udev-rules/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "numworks-udev-rules";
-+  version = "unstable-2020-08-31";
-+
-+  udevRules = ./50-numworks-calculator.rules;
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    install -Dm 644 "${udevRules}" "$out/lib/udev/rules.d/50-numworks-calculator.rules"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Udev rules for Numworks calculators";
-+    homepage = "https://numworks.com";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ shamilton ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/numworks-udev-rules/update.sh b/pkgs/os-specific/linux/numworks-udev-rules/update.sh
-new file mode 100755
-index 000000000000..3949f6fd8f41
---- /dev/null
-+++ b/pkgs/os-specific/linux/numworks-udev-rules/update.sh
-@@ -0,0 +1,3 @@
-+#!/bin/sh
-+
-+wget -O 50-numworks-calculator.rules "https://workshop.numworks.com/files/drivers/linux/50-numworks-calculator.rules"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 363d2aa84b01..b12776d3bce6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2151,6 +2151,8 @@ in
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index b8a3a7c5fdc7..25bb91a84e22 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -4,15 +4,15 @@
+ { stdenv, fetchFromGitHub }:
  
-   numatop = callPackage ../os-specific/linux/numatop { };
+ stdenv.mkDerivation rec {
+-  version = "2020-08-31";
++  version = "2020-09-02";
+   pname = "oh-my-zsh";
+-  rev = "a7f5170d68c0b75a9864763a90ac11e51ec67c81";
++  rev = "7256c03ce1c54bd08ecab954c91a0231386556a6";
  
-+  numworks-udev-rules = callPackage ../os-specific/linux/numworks-udev-rules { };
-+
-   iio-sensor-proxy = callPackage ../os-specific/linux/iio-sensor-proxy { };
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "03k1918cakqmg3x7kkiffdz1zwd86bipypkfigq3pgalh5zkyny9";
++    sha256 = "0sp9np1kh0h0wdqhn871zibsd7jkp0hjjih8n88wcsbqhggmp95q";
+   };
  
-   ipvsadm = callPackage ../os-specific/linux/ipvsadm { };
+   installPhase = ''
