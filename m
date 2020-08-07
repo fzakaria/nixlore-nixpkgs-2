@@ -1,15 +1,19 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
-Date: Fri, 07 Aug 2020 19:04:47 +0000
-Message-ID: <94880.c670667053@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2020 19:05:52 +0000
+Message-ID: <94880.r463548591@nixpkgs.nixlore.dev>
 In-Reply-To: <94880@nixpkgs.nixlore.dev>
 References: <94880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#issuecomment-670667053
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#pullrequestreview-463548591
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak @lovesegfault Done
+Approved.
+
+Let's land this!
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
