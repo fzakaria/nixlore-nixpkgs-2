@@ -1,33 +1,63 @@
-From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
+From: =?utf-8?q?Guillaume_Ch=C3=A9rel?= <guillaume.cherel@iscpif.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mblaze: fix mcom to use file utility.
-Date: Fri, 07 Aug 2020 17:17:40 +0000
-Message-ID: <94881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Wrap mcom to add dependencies to PATH.
+Date: Fri, 07 Aug 2020 17:17:41 +0000
+Message-ID: <94881.patch.6dde14306092@nixpkgs.nixlore.dev>
+In-Reply-To: <94881@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881/commits/6dde14306092e81b58fc9b2b9082d138ab311cd8
 X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-mcom needs the file utility when attaching document with `mcom -attach bla.txt`.
-
-###### Things done
-I wrapped mcom to add `file` to `PATH`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94881
-base-commit: dbe5d0cd03ffbd27419f2ca3f6496d36ff87c76f
+ .../networking/mailreaders/mblaze/default.nix | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+index 2ac32f34304f..4e5f15f459fe 100644
+--- a/pkgs/applications/networking/mailreaders/mblaze/default.nix
++++ b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+@@ -1,10 +1,12 @@
+-{ stdenv, lib, fetchFromGitHub, installShellFiles, libiconv, ruby ? null }:
++{ coreutils, fetchFromGitHub, fetchpatch, file, gawk, gnugrep, gnused
++, installShellFiles, less, lib, libiconv, makeWrapper, nano, stdenv, ruby ? null
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mblaze";
+   version = "1.0";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
+   buildInputs = [ ruby ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   src = fetchFromGitHub {
+@@ -20,6 +22,25 @@ stdenv.mkDerivation rec {
+     installShellCompletion contrib/_mblaze
+   '' + lib.optionalString (ruby != null) ''
+     install -Dt $out/bin contrib/msuck contrib/mblow
++
++    # The following wrappings are used to preserve the executable
++    # names (the value of $0 in a script). The script mcom is
++    # designed to be run directly or via symlinks such as mrep. Using
++    # symlinks changes the value of $0 in the script, and makes it
++    # behave differently. When using the wrapProgram tool, the resulting
++    # wrapper breaks this behaviour. The following wrappers preserve it.
++
++    mkdir -p $out/wrapped
++    for x in mcom mbnc mfwd mrep
++    do
++      mv $out/bin/$x $out/wrapped
++      makeWrapper $out/wrapped/$x $out/bin/$x \
++        --argv0 $out/bin/$x \
++        --prefix PATH : $out/bin \
++        --prefix PATH : ${lib.makeBinPath [
++          coreutils file gawk gnugrep gnused
++        ]}
++    done
+   '';
+ 
+   meta = with lib; {
