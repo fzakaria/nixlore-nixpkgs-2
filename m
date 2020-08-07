@@ -1,33 +1,50 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackags.plaid-python: 4.0.0 -> 6.0.0
-Date: Fri, 07 Aug 2020 02:26:17 +0000
-Message-ID: <94835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackags.plaid-python: 4.0.0 -> 6.0.0
+Date: Fri, 07 Aug 2020 02:26:18 +0000
+Message-ID: <94835.patch.6350ea25385d@nixpkgs.nixlore.dev>
+In-Reply-To: <94835@nixpkgs.nixlore.dev>
+References: <94835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94835/commits/6350ea25385d6cf83a459235cc46df7038ad5e94
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tested end-to-end with my plaid python scripts.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94835
-base-commit: 1365b9ac700aabe8dc959e9897bc1376e416c553
+ pkgs/development/python-modules/plaid-python/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
+index 3556db7ddb8d..96e733560472 100644
+--- a/pkgs/development/python-modules/plaid-python/default.nix
++++ b/pkgs/development/python-modules/plaid-python/default.nix
+@@ -1,15 +1,16 @@
+ { lib, buildPythonPackage, fetchPypi, requests, pytest }:
+ 
+ buildPythonPackage rec {
+-  version = "4.0.0";
++  version = "6.0.0";
+   pname = "plaid-python";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2bf91e4c1054c920ec8911038f86efdc76067bf6b55a9787bd846129ce01ff4a";
++    sha256 = "0a0ay39k50hbxxaxz09m2azz5c08yqki2gincziv6g381yrlj68s";
+   };
+ 
+   checkInputs = [ pytest ];
++
+   # Integration tests require API keys and internet access
+   checkPhase = "py.test -rxs ./tests/unit";
+ 
+@@ -18,6 +19,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python client library for the Plaid API and Link";
+     homepage = "https://github.com/plaid/plaid-python";
++    changelog = "https://github.com/plaid/plaid-python/blob/master/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bhipple ];
+   };
