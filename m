@@ -1,15 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Apply patch for CVE-2019-20907
-Date: Fri, 07 Aug 2020 14:28:04 +0000
-Message-ID: <94703.c670544832@nixpkgs.nixlore.dev>
-In-Reply-To: <94703@nixpkgs.nixlore.dev>
-References: <94703@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: libnids-1.24: 1 advisory
+Date: Fri, 07 Aug 2020 14:32:51 +0000
+Message-ID: <94721.c670547057@nixpkgs.nixlore.dev>
+In-Reply-To: <94721@nixpkgs.nixlore.dev>
+References: <94721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94703#issuecomment-670544832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94721#issuecomment-670547057
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh better?
+They got the CVE wrong first and then corrected it: https://nvd.nist.gov/vuln/detail/CVE-2010-0751#VulnChangeHistorySection
