@@ -1,51 +1,69 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.stumpy: 1.0 -> 1.4
-Date: Fri, 07 Aug 2020 20:54:54 +0000
-Message-ID: <94894.patch.658466126a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.dask-image: 0.2.0 -> 0.3.0
+Date: Fri, 07 Aug 2020 20:54:55 +0000
+Message-ID: <94894.patch.fd00dfbdec3b@nixpkgs.nixlore.dev>
 In-Reply-To: <94894@nixpkgs.nixlore.dev>
 References: <94894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894/commits/658466126a356378246eda50f79ec1265d15068d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894/commits/fd00dfbdec3bb1ec980373f5e57fd853229c46b1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stumpy/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/dask-image/default.nix     | 24 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stumpy/default.nix b/pkgs/development/python-modules/stumpy/default.nix
-index 4c26a62060e6..3ace2e925cbb 100644
---- a/pkgs/development/python-modules/stumpy/default.nix
-+++ b/pkgs/development/python-modules/stumpy/default.nix
-@@ -14,14 +14,14 @@
- , codecov
+diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
+index 48a6a73af676..f119cf2b0b8b 100644
+--- a/pkgs/development/python-modules/dask-image/default.nix
++++ b/pkgs/development/python-modules/dask-image/default.nix
+@@ -1,25 +1,43 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , dask
+ , numpy, toolz # dask[array]
+ , scipy
+ , pims
+ , pytest
++, pytest-flake8
+ , scikitimage
  }:
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "stumpy";
--  version = "1.0";
-+  version = "1.4";
+ buildPythonPackage rec {
+-  version = "0.2.0";
++  version = "0.3.0";
+   pname = "dask-image";
  
-   src = fetchFromGitHub {
-     owner = "TDAmeritrade";
-     repo = "stumpy";
--    rev = "115e477c1eec9291ab7c1fd8da30d67a70854f8e"; # no git version tag
-+    rev = "v${version}";
-     sha256 = "0s2s3y855jjwdb7p55zx8lknplz58ghpw547yzmqisacr968b67w";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "bece2ea347f963dc0168c7d5fdfd11e51b47d9c857d3bc56144d7c146964a23f";
++    sha256 = "15svy8y57i30878pijyd0pxn10bnk7ffmmgwva5rpip4b7grsgv0";
    };
  
-@@ -42,8 +42,9 @@ buildPythonPackage {
-     codecov
-   ];
+-  checkInputs = [ pytest scikitimage ];
++  nativeBuildInputs = [ pytest-flake8 ];
+   propagatedBuildInputs = [ dask numpy toolz scipy pims ];
++  checkInputs = [
++    pytest
++    scikitimage
++  ];
++
++  # ignore errors from newer versions of flake8
++  prePatch = ''
++    substituteInPlace setup.cfg \
++      --replace "docs/conf.py,versioneer.py" \
++        "docs/conf.py,versioneer.py,dask_image/ndfilters/_utils.py"
++  '';
++
++  # scikit.external is not exported
++  checkPhase = ''
++    pytest --ignore=tests/test_dask_image/
++  '';
  
-+  # ignore changed numpy operations
-   checkPhase = ''
--    pytest
-+    pytest -k 'not allc'
-   '';
- 
-   meta = with lib; {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/dask/dask-image";
