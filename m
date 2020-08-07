@@ -1,77 +1,81 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.cirq: unbreak
-Date: Fri, 07 Aug 2020 12:10:08 +0000
-Message-ID: <94862.patch.ab525faf054d@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] numworks-udev-rules: init on 02/09/2020
+Date: Fri, 07 Aug 2020 12:10:09 +0000
+Message-ID: <94862.patch.e5bb747c9d91@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/ab525faf054d42eb18b7c7f899e8df057b6b63ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/e5bb747c9d915498a292decde4f74efa58cd2332
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unneeded test disables.
-Add changelog.
-Unpin most python dependencies.
 ---
- .../python-modules/cirq/default.nix           | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../50-numworks-calculator.rules              |  2 ++
+ .../linux/numworks-udev-rules/default.nix     | 21 +++++++++++++++++++
+ .../linux/numworks-udev-rules/update.sh       |  3 +++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
+ create mode 100644 pkgs/os-specific/linux/numworks-udev-rules/default.nix
+ create mode 100755 pkgs/os-specific/linux/numworks-udev-rules/update.sh
 
-diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
-index 83fc0d371c1d..21f9c5446c39 100644
---- a/pkgs/development/python-modules/cirq/default.nix
-+++ b/pkgs/development/python-modules/cirq/default.nix
-@@ -48,6 +48,15 @@ buildPythonPackage rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "freezegun~=0.3.15" "freezegun" \
-+      --replace "matplotlib~=3.0" "matplotlib" \
-+      --replace "networkx~=2.4" "networkx" \
-+      --replace "numpy~=1.16, < 1.19" "numpy" \
-+      --replace "protobuf~=3.12.0" "protobuf"
+diff --git a/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules b/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
+new file mode 100644
+index 000000000000..ab07de99718b
+--- /dev/null
++++ b/pkgs/os-specific/linux/numworks-udev-rules/50-numworks-calculator.rules
+@@ -0,0 +1,2 @@
++SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a291", TAG+="uaccess"
++SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"
+diff --git a/pkgs/os-specific/linux/numworks-udev-rules/default.nix b/pkgs/os-specific/linux/numworks-udev-rules/default.nix
+new file mode 100644
+index 000000000000..4a123b202730
+--- /dev/null
++++ b/pkgs/os-specific/linux/numworks-udev-rules/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "numworks-udev-rules";
++  version = "unstable-2020-08-31";
++
++  udevRules = ./50-numworks-calculator.rules;
++  dontUnpack = true;
++
++  installPhase = ''
++    install -Dm 644 "${udevRules}" "$out/lib/udev/rules.d/50-numworks-calculator.rules"
 +  '';
 +
-   propagatedBuildInputs = [
-     freezegun
-     google_api_core
-@@ -64,7 +73,7 @@ buildPythonPackage rec {
-   ];
++  meta = with stdenv.lib; {
++    description = "Udev rules for Numworks calculators";
++    homepage = "https://numworks.com";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ shamilton ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/os-specific/linux/numworks-udev-rules/update.sh b/pkgs/os-specific/linux/numworks-udev-rules/update.sh
+new file mode 100755
+index 000000000000..3949f6fd8f41
+--- /dev/null
++++ b/pkgs/os-specific/linux/numworks-udev-rules/update.sh
+@@ -0,0 +1,3 @@
++#!/bin/sh
++
++wget -O 50-numworks-calculator.rules "https://workshop.numworks.com/files/drivers/linux/50-numworks-calculator.rules"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 363d2aa84b01..b12776d3bce6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2151,6 +2151,8 @@ in
  
-   doCheck = true;
--  # pythonImportsCheck = [ "cirq" "cirq.Ciruit" ];  # cirq's importlib hook doesn't work here
-+  # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
-   dontUseSetuptoolsCheck = true;
-   checkInputs = [
-     pytestCheckHook
-@@ -78,16 +87,10 @@ buildPythonPackage rec {
+   numatop = callPackage ../os-specific/linux/numatop { };
  
-   pytestFlagsArray = [
-     "--ignore=dev_tools"  # Only needed when developing new code, which is out-of-scope
-+    "--benchmark-disable" # Don't need to run benchmarks when packaging.
-   ];
-   disabledTests = [
--    "test_serialize_sympy_constants"  # fails due to small error in pi (~10e-7)
--    "test_convert_to_ion_gates" # fails due to rounding error, 0.75 != 0.750...2
--
--    # Newly disabled tests on cirq 0.8
--    # TODO: test & figure out why failing
--    "engine_job_test"
--    "test_health"
--    "test_run_delegation"
-+    "test_convert_to_ion_gates" # fails on some systems due to rounding error, 0.75 != 0.750...2
-   ] ++ lib.optionals stdenv.isAarch64 [
-     # Seem to fail due to math issues on aarch64?
-     "expectation_from_wavefunction"
-@@ -97,6 +100,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits.";
-     homepage = "https://github.com/quantumlib/cirq";
-+    changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ drewrisinger ];
-   };
++  numworks-udev-rules = callPackage ../os-specific/linux/numworks-udev-rules { };
++
+   iio-sensor-proxy = callPackage ../os-specific/linux/iio-sensor-proxy { };
+ 
+   ipvsadm = callPackage ../os-specific/linux/ipvsadm { };
