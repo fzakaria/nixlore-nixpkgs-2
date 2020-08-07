@@ -1,59 +1,98 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] chromedriver: 83.0.4103.39 -> 85.0.4183.87
-Date: Fri, 07 Aug 2020 12:09:38 +0000
-Message-ID: <94862.patch.895f0ce8104c@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] surge: init at 1.6.6
+Date: Fri, 07 Aug 2020 12:09:39 +0000
+Message-ID: <94862.patch.f68e68497fa6@nixpkgs.nixlore.dev>
 In-Reply-To: <94862@nixpkgs.nixlore.dev>
 References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/895f0ce8104cfeb7846e63863bd6fed568387a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862/commits/f68e68497fa6e44a6b7e6e24be918eb94e4025c4
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency: libxcb
 ---
- .../tools/selenium/chromedriver/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/surge/default.nix | 59 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/audio/surge/default.nix
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 8aad3230003e..fc743d560168 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -1,17 +1,17 @@
- { stdenv, fetchurl, cairo, fontconfig, freetype, gdk-pixbuf, glib
- , glibc, gtk2, libX11, makeWrapper, nspr, nss, pango, unzip, gconf
--, libXi, libXrender, libXext
-+, libxcb, libXi, libXrender, libXext
- }:
- let
-   allSpecs = {
-     x86_64-linux = {
-       system = "linux64";
--      sha256 = "149p43zaz45malmff1274r2bwjcyjwsdickivk3pd0mvnjbfid2r";
-+      sha256 = "0absr1fp2h87gpyw6jxj2f08sbhkkh3pf13145hfyzdvajj5rfjy";
-     };
+diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
+new file mode 100644
+index 000000000000..014134c43fb7
+--- /dev/null
++++ b/pkgs/applications/audio/surge/default.nix
+@@ -0,0 +1,59 @@
++{ stdenv, fetchFromGitHub, premake5, pkgconfig, cmake
++,cairo, libxkbcommon, libxcb, xcb-util-cursor, xcbutilkeysyms, ncurses, which, getopt
++,python, gnome3, lato }:
++
++stdenv.mkDerivation rec {
++  pname = "surge";
++  version = "1.6.6";
++
++  src = fetchFromGitHub {
++    owner = "surge-synthesizer";
++    repo = pname;
++    rev = "release_${version}";
++    sha256 = "0al021f516ybhnp3lhqx8i6c6hpfaw3gqfwwxx3lx3hh4b8kjfjw";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ premake5 pkgconfig cmake ncurses which getopt python ];
++
++  buildInputs = [  cairo libxkbcommon libxcb xcb-util-cursor xcbutilkeysyms gnome3.zenity lato ];
++
++  buildFlags = [ "config=release_x64" ];
++
++  enableParallelBuilding = true;
++
++  patchPhase = ''
++    patchShebangs build-linux.sh
++    substituteInPlace src/common/SurgeStorage.cpp --replace "/usr/share/Surge" "$out/share/surge"
++    substituteInPlace src/linux/UserInteractionsLinux.cpp --replace 'execlp("zenity"' 'execlp("${gnome3.zenity}/bin/zenity"'
++    substituteInPlace src/common/gui/PopupEditorDialog.cpp --replace zenity ${gnome3.zenity}/bin/zenity
++  '';
++
++  configurePhase = ''
++      ./build-linux.sh premake
++      python scripts/linux/emit-vector-piggy.py .
++    '';
++
++  installPhase = ''
++    mkdir -p $out/lib/lv2
++    cp -r target/lv2/Release/Surge.lv2/ $out/lib/lv2
++    mkdir -p $out/lib/vst
++    cp target/vst3/Release/Surge.so $out/lib/vst
++    mkdir -p $out/share/surge
++    cp -r resources/data/* $out/share/surge/
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    ./build-linux.sh build -p headless
++    ./target/headless/Release/Surge/Surge-Headless
++  '';
++
++  meta = with stdenv.lib; {
++    description = "LV2 & VST Synthesizer plug-in (previously released as Vember Audio Surge)";
++    homepage = "https://surge-synthesizer.github.io";
++    license = licenses.gpl3;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ magnetophon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85a8dadf4d99..49c7c45ae274 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23135,6 +23135,8 @@ in
  
-     x86_64-darwin = {
-       system = "mac64";
--      sha256 = "1xpyqxpsz3r653ls67s6alv4g2vr4lxf29gyxc162ikywyrx80nr";
-+      sha256 = "1p9k92fgyx0xis6r50vhcpx3iws2gaspq3dnpigglv3bj9yg8zvi";
-     };
-   };
+   surf-display = callPackage ../desktops/surf-display { };
  
-@@ -23,12 +23,12 @@ let
-     cairo fontconfig freetype
-     gdk-pixbuf glib gtk2 gconf
-     libX11 nspr nss pango libXrender
--    gconf libXext libXi
-+    gconf libxcb libXext libXi
-   ];
- in
- stdenv.mkDerivation rec {
-   pname = "chromedriver";
--  version = "83.0.4103.39";
-+  version = "85.0.4183.87";
++  surge = callPackage ../applications/audio/surge { };
++
+   sunvox = callPackage ../applications/audio/sunvox { };
  
-   src = fetchurl {
-     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
+   swh_lv2 = callPackage ../applications/audio/swh-lv2 { };
