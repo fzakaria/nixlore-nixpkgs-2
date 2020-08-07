@@ -1,32 +1,62 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.dask: 2.14.0 -> 2.22.0
-Date: Fri, 07 Aug 2020 20:54:51 +0000
-Message-ID: <94894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.dask: 2.14.0 -> 2.22.0
+Date: Fri, 07 Aug 2020 20:54:52 +0000
+Message-ID: <94894.patch.f99c382de97a@nixpkgs.nixlore.dev>
+In-Reply-To: <94894@nixpkgs.nixlore.dev>
+References: <94894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894/commits/f99c382de97a05c1d773c18b9a13b453df1da36a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix dask for: #94841
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94894
-base-commit: c9c957d47605b6080b4ba83262107bc4aa0360b8
+ pkgs/development/python-modules/dask/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 1b3a08aa9975..9c03f6d71654 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -11,11 +11,12 @@
+ , dill
+ , pandas
+ , partd
++, pytest_xdist
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "2.14.0";
++  version = "2.22.0";
+ 
+   disabled = pythonOlder "3.5";
+ 
+@@ -23,13 +24,16 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    sha256 = "0kj46pwzvdw8ii1h45y48wxvjid89yp4cfak2h4b8z8xic73fqgj";
++    sha256 = "08nvxj81cz9x92dh2gbmm4imkr8cfljfi2hxkballv2ygwcbzg8g";
+   };
+ 
+   checkInputs = [
+     pytestCheckHook
++    pytest_xdist # takes >10mins to run single-threaded
+   ];
+ 
++  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
++
+   dontUseSetuptoolsCheck = true;
+ 
+   propagatedBuildInputs = [
+@@ -55,6 +59,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     "test_argwhere_str"
+     "test_count_nonzero_str"
++    "rolling_methods"  # floating percision error ~0.1*10^8 small
+   ];
+ 
+   meta = {
