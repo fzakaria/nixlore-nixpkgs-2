@@ -1,51 +1,36 @@
-From: "Jaka Hudoklin" <jaka@x-truder.net>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libvirtd: use polkit for auth
-Date: Fri, 07 Aug 2020 11:53:13 +0000
-Message-ID: <94861.patch.b24f640d2307@nixpkgs.nixlore.dev>
-In-Reply-To: <94861@nixpkgs.nixlore.dev>
-References: <94861@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
+Date: Fri, 07 Aug 2020 12:09:11 +0000
+Message-ID: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94861/commits/b24f640d2307b19040eab30760bdc34d4a075b3f
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 056ab3d27898cf4483bb48dbc9b5b28e9f320341)
----
- nixos/modules/virtualisation/libvirtd.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 5f7e98e80ea0..aac306dbf870 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -7,10 +7,8 @@ let
-   cfg = config.virtualisation.libvirtd;
-   vswitch = config.virtualisation.vswitch;
-   configFile = pkgs.writeText "libvirtd.conf" ''
--    unix_sock_group = "libvirtd"
--    unix_sock_rw_perms = "0770"
--    auth_unix_ro = "none"
--    auth_unix_rw = "none"
-+    auth_unix_ro = "polkit"
-+    auth_unix_rw = "polkit"
-     ${cfg.extraConfig}
-   '';
-   qemuConfigFile = pkgs.writeText "qemu.conf" ''
-@@ -269,5 +267,14 @@ in {
- 
-     # https://libvirt.org/daemons.html#monolithic-systemd-integration
-     systemd.sockets.libvirtd.wantedBy = [ "sockets.target" ];
-+
-+    security.polkit.extraConfig = ''
-+      polkit.addRule(function(action, subject) {
-+        if (action.id == "org.libvirt.unix.manage" &&
-+          subject.isInGroup("libvirtd")) {
-+          return polkit.Result.YES;
-+        }
-+      });
-+    '';
-   };
- }
+Basic module to enable configuring and enabling packetbeat to send
+packet data to elasticsearch. Modeled after the journalbeat service.
+
+We have the packetbeat package in nixpkgs for some time, but no module, so I decided to make a basic one. I decided to make the configuration for flows and protocols their separate config values, so that if all you want to modify is general settings and outputs, you don't have to copy the entire default config and maintain it yourself.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94862
+base-commit: 039056386d5f5f14bf7ebba5df47ab8d741a887e
