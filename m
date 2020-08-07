@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokalise2: init at 2.6.0
-Date: Fri, 07 Aug 2020 04:56:21 +0000
-Message-ID: <93546.rc466820614@nixpkgs.nixlore.dev>
-In-Reply-To: <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
-References: <93546@nixpkgs.nixlore.dev> <93546.patch.5dac01f4e663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apparmor: fix and improve the service
+Date: Fri, 07 Aug 2020 06:27:53 +0000
+Message-ID: <93457.rc466846178@nixpkgs.nixlore.dev>
+In-Reply-To: <93457.patch.fb6d63f3fdd9@nixpkgs.nixlore.dev>
+References: <93457@nixpkgs.nixlore.dev> <93457.patch.fb6d63f3fdd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93546#discussion_r466820614
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93457#discussion_r466846178
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> diff --git a/nixos/modules/security/apparmor/profiles.nix b/nixos/modules/security/apparmor/profiles.nix
+> @@ -0,0 +1,315 @@
+> [...]
+> +  '';
+> +  "abstractions/kerberosclient" = ''
+> +    include ${pkgs.apparmor-profiles}/etc/apparmor.d/abstractions/kerberosclient
+> +    ${etcRule {path="krb5.keytab"; mode="rk";}}
+> +    ${etcRule "krb5.conf"}
+> +    ${etcRule "krb5.conf.d"}
+> +    ${etcRule {path="krb5.conf.d"; trail="/*";}}
 > +
-> +buildGoModule rec {
-> +  pname = "lokalise2-cli";
-> +  version = "2.6.0";
-> +
-> +  goPackagePath = "github.com/lokalise/lokalise-cli-2-go";
 
-this doesn't get used with `buildGoModule`
+I see CI is complaining that the four spaces on this blank line should be deleted.
