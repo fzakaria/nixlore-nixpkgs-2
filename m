@@ -1,32 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
-Date: Fri, 07 Aug 2020 21:07:15 +0000
-Message-ID: <94783.rc467269117@nixpkgs.nixlore.dev>
-In-Reply-To: <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
-References: <94783@nixpkgs.nixlore.dev> <94783.patch.85f051d48f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow openfortivpn to be used on Darwin
+Date: Fri, 07 Aug 2020 21:20:11 +0000
+Message-ID: <94895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#discussion_r467269117
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94895
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
-> @@ -0,0 +1,182 @@
-> [...]
-> +    };
-> +
-> +    jupyterhubEnv = mkOption {
-> +      type = types.package;
-> +      default = (pkgs.python3.withPackages (p: with p; [
-> +        pkgs.python3Packages.jupyterhub
-> +        pkgs.python3Packages.jupyterhub-systemdspawner
-> +      ]));
+###### Motivation for this change
+I use a variation of this derivation on Darwin for a long time. The key difference is the `platforms` metadata which restricts the software to Linux only (which is not true).
 
-```suggestion
-      default = (pkgs.python3.withPackages (p: with p; [
-        jupyterhub
-        jupyterhub-systemdspawner
-      ]));
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)1
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94895
+base-commit: c9c957d47605b6080b4ba83262107bc4aa0360b8
