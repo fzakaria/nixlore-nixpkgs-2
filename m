@@ -1,33 +1,74 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Adding two jupyterhub spawners: dockerspawner, batchspawner
-Date: Fri, 07 Aug 2020 22:41:50 +0000
-Message-ID: <94901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.batchspawer: init at 1.0.0
+Date: Fri, 07 Aug 2020 22:41:51 +0000
+Message-ID: <94901.patch.0fd8478b54da@nixpkgs.nixlore.dev>
+In-Reply-To: <94901@nixpkgs.nixlore.dev>
+References: <94901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94901/commits/0fd8478b54dac2a54660291cf79844ba81deb79f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In my work to create a jupyterhub nixos service I also wanted to provide modules that will allow for more spawning formats. Especially since my first use of the nixos jupyterhub service is to run a reproducible slurm cluster (which requires batchspawner).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94901
-base-commit: c9c957d47605b6080b4ba83262107bc4aa0360b8
+ .../python-modules/batchspawner/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/batchspawner/default.nix
+
+diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
+new file mode 100644
+index 000000000000..ebf24fb9d7ba
+--- /dev/null
++++ b/pkgs/development/python-modules/batchspawner/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, jupyterhub
++, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "batchspawner";
++  version = "1.0.0";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "jupyterhub";
++    repo = "batchspawner";
++    rev = "v${version}";
++    sha256 = "0yn312sjfjpjjfciagbczfmqprk2fj4lbb3vsbzj17p948acq5w2";
++  };
++
++  propagatedBuildInputs = [
++    jupyterhub
++  ];
++
++  # tests require a job scheduler e.g. slurm, pbs, etc.
++  doCheck = false;
++
++  pythonImportCheck = [ "batchspawner" ];
++
++  meta = with lib; {
++    description = "A spawner for Jupyterhub to spawn notebooks using batch resource managers";
++    homepage = "https://jupyter.org";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5e36c715d234..e5b40a11a1a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5437,6 +5437,8 @@ in {
+ 
+   babelgladeextractor = callPackage ../development/python-modules/babelgladeextractor { };
+ 
++  batchspawner = callPackage ../development/python-modules/batchspawner { };
++
+   pybfd = callPackage ../development/python-modules/pybfd { };
+ 
+   pybigwig = callPackage ../development/python-modules/pybigwig { };
