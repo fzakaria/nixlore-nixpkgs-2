@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix by patchShebangs on cec-gen.pl
-Date: Fri, 07 Aug 2020 05:25:30 +0000
-Message-ID: <94848.merged.1596777930@nixpkgs.nixlore.dev>
-In-Reply-To: <94848@nixpkgs.nixlore.dev>
-References: <94848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] packet-cli: 0.0.7 -> 0.0.8
+Date: Fri, 07 Aug 2020 05:40:19 +0000
+Message-ID: <94847.c670336345@nixpkgs.nixlore.dev>
+In-Reply-To: <94847@nixpkgs.nixlore.dev>
+References: <94847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94848
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94847#issuecomment-670336345
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43811430b16d072db3f02adead4d74dd9f9045c8.
+I think this tool's binary is meant to be `packet`. In the interest of backward compatibility, I added another commit that symlinked `packet`to the existing `packet-cli`.
