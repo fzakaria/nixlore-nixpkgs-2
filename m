@@ -1,64 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add test for firejail
-Date: Fri, 07 Aug 2020 18:47:32 +0000
-Message-ID: <94878.rc467211265@nixpkgs.nixlore.dev>
-In-Reply-To: <94878.patch.15c53cf0fa87@nixpkgs.nixlore.dev>
-References: <94878@nixpkgs.nixlore.dev> <94878.patch.15c53cf0fa87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jupyterhub, jupyter-telemetry: 1.0.0 -> 1.1.0, init at 0.1.0
+Date: Fri, 07 Aug 2020 18:49:16 +0000
+Message-ID: <94866.rc467212011@nixpkgs.nixlore.dev>
+In-Reply-To: <94866.rc467203635@nixpkgs.nixlore.dev>
+References: <94866@nixpkgs.nixlore.dev> <94866.rc467203635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94878#discussion_r467211265
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94866#discussion_r467212011
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/firejail.nix b/nixos/tests/firejail.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/development/python-modules/jupyter-telemetry/default.nix b/pkgs/development/python-modules/jupyter-telemetry/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +        mkdir my-secrets && echo s3cret > my-secrets/secret
+> +, jsonschema
+> +, ruamel_yaml
+> +, traitlets
+> +}:
 > +
-> +        echo publ1c > public
-> +
-> +        mkdir -p .config/firejail
-> +        echo 'blacklist ''${HOME}/my-secrets' > .config/firejail/globals.local
-> +      '';
-> +    };
+> +buildPythonPackage rec {
+> +  pname = "jupyter_telemetry";
+> +  version = "0.1.0";
 
-some whitespace to group the attributes would be very nice
+I noticed two things: https://github.com/jupyter/telemetry/blob/341f34421d73f11ec5538da8b04a52eb632f7511/setup.py#L33
 
-```suggestion
-    imports = [ ./common/user-account.nix ];
-    
-    programs.firejail = {
-      enable = true;
-      wrappedBinaries = {
-        bash-jailed  = "${pkgs.bash}/bin/bash";
-      };
-    };
-    
-    systemd.services.setupFirejailTest = {
-      wantedBy = [ "multi-user.target" ];
-      before = [ "multi-user.target" ];
-      environment = {
-        HOME = "/home/alice";
-      };
-      
-      unitConfig = {
-        type = "oneshot";
-        RemainAfterExit = true;
-        user = "alice";
-      };
-      
-      script = ''
-        cd $HOME
+and 
 
-        mkdir .password-store && echo s3cret > .password-store/secret
-        mkdir my-secrets && echo s3cret > my-secrets/secret
+https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/development/python-modules/jupyterhub/default.nix#L57
 
-        echo publ1c > public
-
-        mkdir -p .config/firejail
-        echo 'blacklist ''${HOME}/my-secrets' > .config/firejail/globals.local
-      '';
-    };
-```
+It seems like these is more appropriate?
