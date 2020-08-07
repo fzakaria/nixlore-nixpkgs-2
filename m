@@ -1,27 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Fri, 07 Aug 2020 22:02:06 +0000
-Message-ID: <94892.rc467304673@nixpkgs.nixlore.dev>
-In-Reply-To: <94892.patch.5902a08028d4@nixpkgs.nixlore.dev>
-References: <94892@nixpkgs.nixlore.dev> <94892.patch.5902a08028d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] radare2: 4.2.0 -> 4.5.0
+Date: Fri, 07 Aug 2020 22:05:07 +0000
+Message-ID: <94897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467304673
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94897
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-> @@ -1,24 +1,95 @@
-> [...]
-> +    sha256 = {
-> +      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
-> +      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
-> +    }.${system} or throwSystem;
-> +
-> +in
-> +
-> +assert !acceptLicense -> throw ''
+(cherry picked from commit c4a784bbf43119d5fa925e2524d2586088dd5397)
 
-This is a bit abusive of an `assert`, since it's not really made for this. But I guess it works, and it's pretty simple, so why not
+###### Motivation for this change
+
+fixes https://github.com/NixOS/nixpkgs/issues/94739
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94897
+base-commit: 4364ff933ebec0ef856912b182f4f9272aa7f98f
