@@ -1,22 +1,15 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf2nix: init at 0.5.0
-Date: Fri, 07 Aug 2020 20:50:18 +0000
-Message-ID: <94891.c670707483@nixpkgs.nixlore.dev>
-In-Reply-To: <94891@nixpkgs.nixlore.dev>
-References: <94891@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: radare2-4.4.0: 1 advisory [9.6]
+Date: Fri, 07 Aug 2020 20:52:35 +0000
+Message-ID: <94739.c670708277@nixpkgs.nixlore.dev>
+In-Reply-To: <94739@nixpkgs.nixlore.dev>
+References: <94739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891#issuecomment-670707483
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94739#issuecomment-670708277
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, I'm not a trusted user: https://gist.github.com/GrahamcOfBorg/755c9a6d20cccee353811b1df5fb430a 
-
-```
-nix-env failed:
-warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
-```
-
-If there's anything I should fix, I'd appreciate any help :pray:
+An alternative would be to apply the [patch referenced in the CVE](https://github.com/radareorg/radare2/commit/04edfa82c1f3fa2bc3621ccdad2f93bdbf00e4f9)
