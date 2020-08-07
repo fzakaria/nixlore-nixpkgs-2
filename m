@@ -1,17 +1,22 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.merlin-extend:_0.4_=E2=86=92_0.6?=
-Date: Fri, 07 Aug 2020 20:40:23 +0000
-Message-ID: <94854.r463598265@nixpkgs.nixlore.dev>
-In-Reply-To: <94854@nixpkgs.nixlore.dev>
-References: <94854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dconf2nix: init at 0.5.0
+Date: Fri, 07 Aug 2020 20:50:18 +0000
+Message-ID: <94891.c670707483@nixpkgs.nixlore.dev>
+In-Reply-To: <94891@nixpkgs.nixlore.dev>
+References: <94891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94854#pullrequestreview-463598265
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891#issuecomment-670707483
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Apparently, I'm not a trusted user: https://gist.github.com/GrahamcOfBorg/755c9a6d20cccee353811b1df5fb430a 
 
-Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
+```
+nix-env failed:
+warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
+```
+
+If there's anything I should fix, I'd appreciate any help :pray:
