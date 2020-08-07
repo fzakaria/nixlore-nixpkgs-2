@@ -1,29 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Fri, 07 Aug 2020 07:27:03 +0000
-Message-ID: <94804.rc466869284@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.rc466731770@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.rc466731770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dash*: bump
+Date: Fri, 07 Aug 2020 07:36:36 +0000
+Message-ID: <94851.c670377112@nixpkgs.nixlore.dev>
+In-Reply-To: <94851@nixpkgs.nixlore.dev>
+References: <94851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r466869284
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94851#issuecomment-670377112
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/gc.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/gc.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +let
-> +
-> +  inherit (lib) types mkIf mkOption;
-> +  cfg = config.services.hercules-ci-agent;
-> +
-> +in
-> +{
-> +  options.services.hercules-ci-agent = {
+python2 failure is from cryptography==3
 
-If it's required for correct operation, why not assert some of the `nix.gc` options being set, and exposing the `--max-freed` option in the `nix.gc` namespace (and module) as an option?
+```
+https://github.com/NixOS/nixpkgs/pull/94851
+1 package failed to build:
+python27Packages.dash
 
-You shouldn't cross boundaries of this module, and it's something useful for all NixOS users, not just people configuring the `hercules-ci-agent`.
+11 packages built:
+python27Packages.dash-core-components python27Packages.dash-renderer python27Packages.dash-table python37Packages.dash python37Packages.dash-core-components python37Packages.dash-renderer python37Packages.dash-table python38Packages.dash python38Packages.dash-core-components python38Packages.dash-renderer python38Packages.dash-table
+```
