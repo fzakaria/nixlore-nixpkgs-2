@@ -1,33 +1,58 @@
-From: "thongpv87" <thongpv87@users.noreply.github.com>
+From: "Pham Van Thong" <thongpv87@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add ibus-bamboo engine for ibus input method
-Date: Fri, 07 Aug 2020 17:25:24 +0000
-Message-ID: <94882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add ibus-bamboo engine for ibus input method
+Date: Fri, 07 Aug 2020 17:25:25 +0000
+Message-ID: <94882.patch.373171e7a027@nixpkgs.nixlore.dev>
+In-Reply-To: <94882@nixpkgs.nixlore.dev>
+References: <94882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94882/commits/373171e7a02712bf74dcb2bbdfb18fac5687964a
 X-GitHub-Login: thongpv87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add Vietnamese input method to NixOS
-
-###### Things done
-Add package `ibus-bamboo`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94882
-base-commit: 8af72d55305fe1e0ba8657a2b69fb20ca347fc9a
+ .../ibus-engines/ibus-bamboo/default.nix      | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+new file mode 100644
+index 000000000000..4b2d6418a58a
+--- /dev/null
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+@@ -0,0 +1,33 @@
++{ fetchFromGitHub, stdenv, go, xorg, gnused }:
++stdenv.mkDerivation
++{
++  pname = "ibus-bamboo";
++  version = "v0.6.5";
++
++  src = fetchFromGitHub {
++    owner = "BambooEngine";
++    repo = "ibus-bamboo";
++    rev = "3f4c148228c239c80d787cca207604f6acd95660";
++    sha256= "00fs9mlcvyrybm356q7yl5g2s03j6drsgc82qkx5hx73i56pyd0j";
++  };
++
++  nativeBuildInputs = [ gnused ];
++  buildInputs = [ go xorg.libX11 xorg.libXtst xorg.libXi ];
++
++  patchPhase = "sed -i 's|PREFIX=/usr|PREFIX=|' Makefile";
++  buildPhase = "GOCACHE=$NIX_BUILD_TOP/gocache make build";
++  installPhase = "DESTDIR=$out GOCACHE=$NIX_BUILD_TOP/gocache make install";
++  fixupPhase = ''
++    sed -i "s|/usr/lib/ibus-engine-bamboo|$out/lib/ibus-engine-bamboo|" $out/share/ibus/component/bamboo.xml
++    sed -i "s|/usr/share/ibus-bamboo|$out/share/ibus-bamboo|" $out/share/ibus/component/bamboo.xml
++    sed -i "s|>Bamboo<|>bamboo<|" $out/share/ibus/component/bamboo.xml
++  '';
++
++  meta = with stdenv.lib; {
++    isIbusEngine = true;
++    description = "IBus interface to the vietnamese input method";
++    homepage = "https://github.com/BambooEngine";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
++}
