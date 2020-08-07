@@ -1,32 +1,30 @@
-From: "bwolf" <bwolf@users.noreply.github.com>
+From: "Marcus Geiger" <git013@teufelsgraben.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Allow openfortivpn to be used on Darwin
-Date: Fri, 07 Aug 2020 21:20:11 +0000
-Message-ID: <94895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow openfortivpn to be used on Darwin
+Date: Fri, 07 Aug 2020 21:20:12 +0000
+Message-ID: <94895.patch.00037f13b9ab@nixpkgs.nixlore.dev>
+In-Reply-To: <94895@nixpkgs.nixlore.dev>
+References: <94895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94895/commits/00037f13b9abfcd44081acec6d2a1cda505d6050
 X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use a variation of this derivation on Darwin for a long time. The key difference is the `platforms` metadata which restricts the software to Linux only (which is not true).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)1
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94895
-base-commit: c9c957d47605b6080b4ba83262107bc4aa0360b8
+ pkgs/tools/networking/openfortivpn/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+index a5e46c6bc575..40fc9e906625 100644
+--- a/pkgs/tools/networking/openfortivpn/default.nix
++++ b/pkgs/tools/networking/openfortivpn/default.nix
+@@ -29,6 +29,6 @@ in stdenv.mkDerivation {
+     homepage = "https://github.com/adrienverge/openfortivpn";
+     license = stdenv.lib.licenses.gpl3;
+     maintainers = [ stdenv.lib.maintainers.madjar ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
+   };
+ }
