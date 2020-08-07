@@ -1,31 +1,40 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ghc-8.10.x: update override for optics-core
-Date: Fri, 07 Aug 2020 15:28:10 +0000
-Message-ID: <94872.patch.b38e6cf1c69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] haskell-lsp-test: update override to the latest version
+Date: Fri, 07 Aug 2020 15:28:11 +0000
+Message-ID: <94872.patch.f50a34bbef30@nixpkgs.nixlore.dev>
 In-Reply-To: <94872@nixpkgs.nixlore.dev>
 References: <94872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94872/commits/b38e6cf1c69a6f6e205b82fcfa501c250f07ee23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94872/commits/f50a34bbef30f08ec80ad54ecded822379c2a362
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 60d740212c4b..f2dd8942b8c7 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -69,7 +69,7 @@ self: super: {
-   # Use the latest version to fix the build.
-   dhall = self.dhall_1_34_0;
-   lens = self.lens_4_19_2;
--  optics-core = self.optics-core_0_3;
-+  optics-core = self.optics-core_0_3_0_1;
-   repline = self.repline_0_4_0_0;
-   singletons = self.singletons_2_7;
-   th-desugar = self.th-desugar_1_11;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c32cda5ee09d..4740cf142442 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1336,7 +1336,7 @@ self: super: {
+         })).override {
+           # we are faster than stack here
+           hie-bios = dontCheck self.hie-bios_0_6_1;
+-          lsp-test = dontCheck self.lsp-test_0_11_0_3;
++          lsp-test = dontCheck self.lsp-test_0_11_0_4;
+         });
+ 
+   haskell-language-server = (overrideCabal super.haskell-language-server
+@@ -1356,7 +1356,7 @@ self: super: {
+       ghcide = self.hls-ghcide;
+       # we are faster than stack here
+       hie-bios = dontCheck self.hie-bios_0_6_1;
+-      lsp-test = dontCheck self.lsp-test_0_11_0_3;
++      lsp-test = dontCheck self.lsp-test_0_11_0_4;
+     };
+ 
+   # https://github.com/kowainik/policeman/issues/57
