@@ -1,15 +1,23 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocclr: fix build (no OpenCL library is required)
-Date: Fri, 07 Aug 2020 15:38:44 +0000
-Message-ID: <94871.c670578272@nixpkgs.nixlore.dev>
-In-Reply-To: <94871@nixpkgs.nixlore.dev>
-References: <94871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: enable c++ bindings
+Date: Fri, 07 Aug 2020 15:44:02 +0000
+Message-ID: <94829.rc467120222@nixpkgs.nixlore.dev>
+In-Reply-To: <94829.rc466940202@nixpkgs.nixlore.dev>
+References: <94829@nixpkgs.nixlore.dev> <94829.rc466940202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94871#issuecomment-670578272
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94829#discussion_r467120222
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something I noticed when fixing this in the overlay is that there is a warning or error printed by the `cmake` `setup-hook.sh`. It can be fixed by setting a variable in the derivation, but it’s a bit worrying. I fixed it in the overlay, but I’ll back out my changes to adopt yours regarding this fix and ping you on a PR for just that change.
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+> @@ -14,6 +14,8 @@
+>  # Enable libfabric support (necessary for Omnipath networks) on x86_64 linux
+>  , fabricSupport ? stdenv.isLinux && stdenv.isx86_64
+>  
+> +# enable C++ bindings
+> +, enableCpp ? false
+
+Thanks for the review! I've made the change.
