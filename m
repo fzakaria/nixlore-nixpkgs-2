@@ -1,40 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "notgne2" <notgne2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql11Packages.pgrouting: 3.0.1 -> 3.0.2
-Date: Fri, 07 Aug 2020 01:29:54 +0000
-Message-ID: <94832.patch.846baaa1cdc5@nixpkgs.nixlore.dev>
-In-Reply-To: <94832@nixpkgs.nixlore.dev>
-References: <94832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osu-lazer: 2020.801.0 -> 2020.806.0
+Date: Fri, 07 Aug 2020 02:14:51 +0000
+Message-ID: <94833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94832/commits/846baaa1cdc58e941b63966e62fc44bc4bf2b8cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94833
+X-GitHub-Login: notgne2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index 7a50c45ae69b..79e0e052122f 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgrouting";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   nativeBuildInputs = [ cmake perl ];
-   buildInputs = [ postgresql boost ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner  = "pgRouting";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "13dis8yy559lkq54bdn34mllwr2yxwayqh6ff9lyd4f8hpj2ra7c";
-+    sha256 = "10ij3ww0081wc81jzvmkgl8r3qpqp7lcsi9pgn62bqd1c8dw88yg";
-   };
- 
-   installPhase = ''
+Bump version.
+
+While testing, I also discovered that this build of osu-lazer was unable to play multiplayer, due to some unusual and presumably misinformed hash/tamper check of a game component (`osu.Game.dll`), so I've made a patch to hardcode it to a hash from their appimage (the version itself appears to be irrelevant), though I can integrate the process of acquiring this hash into the Nix derivation if necessary.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94833
+base-commit: 1365b9ac700aabe8dc959e9897bc1376e416c553
