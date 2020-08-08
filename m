@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: chroot: export STEAM_LD_LIBRARY_PATH
-Date: Sat, 08 Aug 2020 11:56:35 +0000
-Message-ID: <94269.r463798635@nixpkgs.nixlore.dev>
-In-Reply-To: <94269@nixpkgs.nixlore.dev>
-References: <94269@nixpkgs.nixlore.dev>
+Subject: Re: MESA-LOADER: failed to open $driver
+Date: Sat, 08 Aug 2020 13:47:47 +0000
+Message-ID: <94315.c670931182@nixpkgs.nixlore.dev>
+In-Reply-To: <94315@nixpkgs.nixlore.dev>
+References: <94315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94269#pullrequestreview-463798635
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94315#issuecomment-670931182
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-rebuild-fails-because-bash-is-broken-dependency-issue-in-libpthread-so-0-undefined-symbol-nanosleep-nocancel/8494/3
