@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gophernotes: init at 0.7.1
-Date: Sat, 08 Aug 2020 13:46:05 +0000
-Message-ID: <94902.c670931020@nixpkgs.nixlore.dev>
-In-Reply-To: <94902@nixpkgs.nixlore.dev>
-References: <94902@nixpkgs.nixlore.dev>
+Subject: Re: Some builds fail with invalid gcc flag "-Xarch_x86_64" (Linux+CMake+PCH)
+Date: Sat, 08 Aug 2020 13:55:56 +0000
+Message-ID: <94905.c670932011@nixpkgs.nixlore.dev>
+In-Reply-To: <94905@nixpkgs.nixlore.dev>
+References: <94905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94902#issuecomment-670931020
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94905#issuecomment-670932011
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gophernotes
+I've pushed e7987936c1b28b0de3d774731bc26cde47c24c44 as a temporary quick-fix for the `tdesktop` build.
