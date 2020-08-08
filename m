@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute: 5.7.0 -> 5.8.0
-Date: Sat, 08 Aug 2020 20:51:40 +0000
-Message-ID: <94965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute: 5.7.0 -> 5.8.0
+Date: Sat, 08 Aug 2020 20:51:41 +0000
+Message-ID: <94965.patch.4b7846e25b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <94965@nixpkgs.nixlore.dev>
+References: <94965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94965/commits/4b7846e25b5d1f79495f5459584613f3f54ceecf
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,33 @@ File changes (additions/removals):
 +share/man/man8/tc-gate.8.gz
 
 [0]: https://marc.info/?l=linux-netdev&m=159681449423365
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94965
-base-commit: 924ea649df8fb20789b381727cbbba46ab72f6e3
+ pkgs/os-specific/linux/iproute/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 3ac79464ac4b..a9fcf455ee43 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -5,16 +5,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.7.0";
++  version = "5.8.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "088gs56iqhdlpw1iqjwrss4zxd4zbl2wl8s2implrrdajjxcfpbj";
++    sha256 = "0vk4vickrpahdhl3zazr2qn2bf99v5549ncirjpwiy4h0a4izkfg";
+   };
+ 
+   preConfigure = ''
+     # Don't try to create /var/lib/arpd:
+     sed -e '/ARPDDIR/d' -i Makefile
++    # TODO: Drop temporary version fix for 5.8 (53159d81) once 5.9 is out:
++    substituteInPlace include/version.h \
++      --replace "v5.7.0-77-gb687d1067169" "5.8.0"
+   '';
+ 
+   outputs = [ "out" "dev" ];
