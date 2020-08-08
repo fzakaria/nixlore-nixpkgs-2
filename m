@@ -1,12 +1,12 @@
 From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corerad: 0.2.7 -> 0.2.8
-Date: Sat, 08 Aug 2020 18:27:50 +0000
-Message-ID: <94953.patch.1bc5456e2583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/corerad: use SIGHUP to restart the service
+Date: Sat, 08 Aug 2020 18:27:51 +0000
+Message-ID: <94953.patch.2d26e6c60f83@nixpkgs.nixlore.dev>
 In-Reply-To: <94953@nixpkgs.nixlore.dev>
 References: <94953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94953/commits/1bc5456e25837cfc3a2f4b4db52b5e9050a9ad7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94953/commits/2d26e6c60f8367d00dac11131f2aff079d6a770b
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matt Layher <mdlayher@gmail.com>
 ---
- pkgs/tools/networking/corerad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/corerad.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-index 2b1e94d2c19b..2e0753279d1c 100644
---- a/pkgs/tools/networking/corerad/default.nix
-+++ b/pkgs/tools/networking/corerad/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "corerad";
--  version = "0.2.7";
-+  version = "0.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "mdlayher";
-     repo = "corerad";
-     rev = "v${version}";
--    sha256 = "073hjbwra8ihh11ha5ajqq2r98cc5li4k0xs4p4s055q197zj3aa";
-+    sha256 = "053rihi8lqai3z837ddi441yl41lsg1zj9gl62s9vbjmq5l11fjh";
+diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
+index 1c414c53a983..d90a5923bc62 100644
+--- a/nixos/modules/services/networking/corerad.nix
++++ b/nixos/modules/services/networking/corerad.nix
+@@ -81,6 +81,7 @@ in {
+         NotifyAccess = "main";
+         ExecStart = "${getBin cfg.package}/bin/corerad -c=${cfg.configFile}";
+         Restart = "on-failure";
++        RestartKillSignal = "SIGHUP";
+       };
+     };
    };
- 
--  vendorSha256 = "19hp8xqr50v8h9vblihalvkb9ll8c0v4p071j9j1zkbjhnb07rca";
-+  vendorSha256 = "1ra4yfplmgzxzs1nlbm0izg339fjnkfrw071y8w4m6q6wnzdhljb";
- 
-   # Since the tarball pulled from GitHub doesn't contain git tag information,
-   # we fetch the expected tag's timestamp from a file in the root of the
