@@ -1,29 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "elliottvillars" <elliottvillars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dask: 2.14.0 -> 2.22.0
-Date: Sat, 08 Aug 2020 22:59:15 +0000
-Message-ID: <94894.c670982695@nixpkgs.nixlore.dev>
-In-Reply-To: <94894@nixpkgs.nixlore.dev>
-References: <94894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.hdlparse: init at 1.0.4
+Date: Sat, 08 Aug 2020 23:17:03 +0000
+Message-ID: <94973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894#issuecomment-670982695
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94973
+X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc we don't have a good mechanism to notify build failures yet
+###### Motivation for this change
 
-Temporary solution, create a .nix file with the packages you care about, then attempt to build them periodically:
-```
-$ NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz nix build -f packages.nix
-[18.8 MiB DL]
-[15:25:30] jon@jon-desktop /home/jon/projects/nixpkgs (bzip2-1.0.8-staging)
-$ cat packages.nix
-with import <nixpkgs> { };
+###### Things done
 
-[
-  python3Packages.dask
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-]
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94973
+base-commit: 3c7fe5bb6a93d6290b9169a5ffc24ed8c721c2d4
