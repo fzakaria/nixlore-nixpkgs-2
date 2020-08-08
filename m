@@ -1,31 +1,26 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
-Date: Sat, 08 Aug 2020 09:23:25 +0000
-Message-ID: <94659.rc467417297@nixpkgs.nixlore.dev>
-In-Reply-To: <94659.patch.ddc91f6fdca7@nixpkgs.nixlore.dev>
-References: <94659@nixpkgs.nixlore.dev> <94659.patch.ddc91f6fdca7@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2020 09:34:47 +0000
+Message-ID: <94659.r463791329@nixpkgs.nixlore.dev>
+In-Reply-To: <94659@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#discussion_r467417297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#pullrequestreview-463791329
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
-> +
-> +  meta = with lib; {
-> +    description = "Flexible, reusable and concise configuration for Kubernetes";
-> +    homepage = "https://github.com/grafana/tanka/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ mikefaille ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+Changes requested.
 
-Any reason to suspect that this doesn't work on other Unixes?
+I think this can be enabled for all Unix platforms.
 
-```suggestion
-    platforms = platforms.unix;
+Also, it seems that the `tk` command supports bash completions. Would be nice to add them as well. Something like the following in `postInstall` should work (untested):
+
 ```
+echo "complete -C $out/bin/tk tk" > tk.bash
+installShellCompletion tk.bash
+```
+
+(And add `installShellFiles` to `nativeBuildInputs`).
