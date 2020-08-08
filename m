@@ -1,38 +1,19 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.43 -> 2.4.46
-Date: Sat, 08 Aug 2020 01:07:31 +0000
-Message-ID: <94912.patch.a0057fc0108d@nixpkgs.nixlore.dev>
-In-Reply-To: <94912@nixpkgs.nixlore.dev>
-References: <94912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] radare2: 4.2.0 -> 4.5.0
+Date: Sat, 08 Aug 2020 01:17:57 +0000
+Message-ID: <94897.r463705234@nixpkgs.nixlore.dev>
+In-Reply-To: <94897@nixpkgs.nixlore.dev>
+References: <94897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94912/commits/a0057fc0108ddc8396f3149524a1a655cf068599
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94897#pullrequestreview-463705234
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6302eb2bfb7796dc93d5943000ea91d9eb4277a4)
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 2fba3c03e707..0aa172a0310d 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
- 
- stdenv.mkDerivation rec {
--  version = "2.4.43";
-+  version = "2.4.46";
-   pname = "apache-httpd";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "0hqgw47r3p3521ygkkqs8s30s5crm683081avj6330gwncm6b5x4";
-+    sha256 = "1sj1rwgbcjgkzac3ybjy7j68c9b3dv3ap71m48mrjhf6w7vds3kl";
-   };
- 
-   # FIXME: -dev depends on -doc
+Builds/works.
+
+Reviewed-by: cab404 <cab404@users.noreply.github.com>
