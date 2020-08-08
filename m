@@ -1,22 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dask-gateway: init at 0.8.0
-Date: Sat, 08 Aug 2020 20:33:02 +0000
-Message-ID: <94693.r463825721@nixpkgs.nixlore.dev>
-In-Reply-To: <94693@nixpkgs.nixlore.dev>
-References: <94693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.8-hdlparse: Init at 1.0.4
+Date: Sat, 08 Aug 2020 20:33:38 +0000
+Message-ID: <94961.rc467501824@nixpkgs.nixlore.dev>
+In-Reply-To: <94961.patch.5379f74b4c35@nixpkgs.nixlore.dev>
+References: <94961@nixpkgs.nixlore.dev> <94961.patch.5379f74b4c35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94693#pullrequestreview-463825721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94961#discussion_r467501824
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
+> @@ -0,0 +1,22 @@
+> +{stdenv,buildPythonPackage, fetchPypi}:
+> +
+> +buildPythonPackage rec {
+> +	pname = "hdlparse";
+> +	version = "1.0.4";
 
-LGTM
+```suggestion
+	version = "1.0.4";
 
-Result of nixpkgs-review pr 94693 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- python37Packages.dask-gateway  - python37Packages.dask-gateway-server  - python38Packages.dask-gateway  - python38Packages.dask-gateway-server
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
