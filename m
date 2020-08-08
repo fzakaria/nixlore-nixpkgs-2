@@ -1,30 +1,29 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Sat, 08 Aug 2020 22:41:33 +0000
-Message-ID: <94892.rc467511483@nixpkgs.nixlore.dev>
-In-Reply-To: <94892.rc467510789@nixpkgs.nixlore.dev>
-References: <94892@nixpkgs.nixlore.dev> <94892.rc467510789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vend: Use nix-community fork of vend.
+Date: Sat, 08 Aug 2020 22:46:06 +0000
+Message-ID: <94574.c670981680@nixpkgs.nixlore.dev>
+In-Reply-To: <94574@nixpkgs.nixlore.dev>
+References: <94574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467511483
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94574#issuecomment-670981680
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-> @@ -1,24 +1,90 @@
-> [...]
-> +      x86_64-darwin = rec {
-> +        systemTag =  "nix-darwin";
-> +        capitalized = systemTag;
-> +        ext = "ttc";
-> +        fontFile = "Apple%20Color%20Emoji.ttc";
-> +        name = "joypixels-apple-color-emoji.ttc";
-> +      };
-> +      x86_64-linux = rec {
+I've checked a few packages and the upstream replacements seems to work.
 
-How about the following?
-```
-{ x86_64-darwin = { ... }; }.${system} or { ... } # The NixOS version of the arguments.
-```
+Upstream has also removed `fatih/color` which was the only dependency. https://github.com/nomad-software/vend/commit/bb65beea4dcfb4b8f825843ef1f58cb0bd298347
+
+Assuming that the upstream version is suitable for us to use I think we could just pin the version and disable the update bot.
+
+Adding a warning should be sufficient to prevent accidental upgrades in the event someone does try to bump it manually.
+
+___
+
+Update:
+
+Upstream `vend` works for the original six packages and only two of them need hash changes.
+
+However it breaks `telegraf`.
