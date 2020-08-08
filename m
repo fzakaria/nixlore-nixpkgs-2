@@ -1,20 +1,53 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "jnoortheen" <jnoortheen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: add patch so include files can be found by dependent packages
-Date: Sat, 08 Aug 2020 18:36:01 +0000
-Message-ID: <94875.c670960091@nixpkgs.nixlore.dev>
-In-Reply-To: <94875@nixpkgs.nixlore.dev>
-References: <94875@nixpkgs.nixlore.dev>
+Subject: not able to open desktop application entries
+Date: Sat, 08 Aug 2020 18:38:59 +0000
+Message-ID: <94954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94875#issuecomment-670960091
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94954
+X-GitHub-Login: jnoortheen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does your commit give me `cgal-4.14.2`?
+**Describe the bug**
+I have installed `nix` on `Manjaro OS` with KDE desktop. I have installed `megasync` from nixpkgs and added following to `~/.profile`
+```
+if [ -e ~/.nix-profile/etc/profile.d/nix.sh ]
+then 
+	source ~/.nix-profile/etc/profile.d/nix.sh
+fi # added by Nix installer
+export XDG_DATA_DIRS=$HOME/.nix-profile/share:"${XDG_DATA_DIRS:-/usr/local/share/:/usr/share/}"
+```
+now the application entry appears in launcher. When I try to open it,
+![image](https://user-images.githubusercontent.com/6702219/89717399-fd58bf00-d9d3-11ea-8ada-aabdf083542f.png)
+![image](https://user-images.githubusercontent.com/6702219/89717403-05b0fa00-d9d4-11ea-8d15-da09bd7ecc9e.png)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install nix on any other OS and install a gui application
+2. update ~/.profile entry
+3. try to launch that gui app from that desktop's launcher
+
+**Expected behavior**
+The application should be launched
+
+**Additional context**
+nix version: 2.3.7
+
+**Notify maintainers**
+
+**Metadata**
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.7.9-1-MANJARO, Manjaro Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(noor): `"nixpkgs-20.09pre234914.e6d81a9b89e"`
+ - nixpkgs: `/home/noor/.nix-defexpr/channels/nixpkgs`
 
 ```
-nix-repl> ((import (fetchTarball https://github.com/matthuszagh/nixpkgs/archive/dd25bb756a305df1b0476ad192446135cbc3fe61.tar.gz) {}).cgal)               
-«derivation /nix/store/536gxaa45zqkkahfzh0lkm8n19k4yr7l-cgal-4.14.2.drv»
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94954
