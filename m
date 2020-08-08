@@ -1,62 +1,22 @@
-From: "Elliott Villars" <elliottvillars@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.hdlparse: init at 1.0.4
-Date: Sat, 08 Aug 2020 23:17:05 +0000
-Message-ID: <94973.patch.41f932576862@nixpkgs.nixlore.dev>
-In-Reply-To: <94973@nixpkgs.nixlore.dev>
-References: <94973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: relax cryptography dependency
+Date: Sat, 08 Aug 2020 23:17:16 +0000
+Message-ID: <94967.r463832168@nixpkgs.nixlore.dev>
+In-Reply-To: <94967@nixpkgs.nixlore.dev>
+References: <94967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94973/commits/41f932576862fc3c4dcfb6c0b80cc15dbd34d010
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94967#pullrequestreview-463832168
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
----
- .../python-modules/hdlparse/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/hdlparse/default.nix
+Approved.
 
-diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
-new file mode 100644
-index 000000000000..4257f9b2e9a2
---- /dev/null
-+++ b/pkgs/development/python-modules/hdlparse/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "hdlparse";
-+  version = "1.0.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fb6230ed1e7a04a8f82f8d3fb59791d0751ae35e5b8e58dbbf2cbcf100d0d0f2";
-+  };
-+
-+  #This module does not contain any tests.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://kevinpt.github.io/hdlparse/";
-+    description = "Rudimentary parser for VHDL and Verilog";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ elliottvillars ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab337750184f..aec29224981c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -858,6 +858,8 @@ in {
- 
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
- 
-+  hdlparse = callPackage ../development/python-modules/hdlparse { };
-+
-   hiyapyco = callPackage ../development/python-modules/hiyapyco { };
- 
-   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
+LGTM
+
+Result of nixpkgs-review pr 94967 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- home-assistant  - python37Packages.hass-nabucasa  - python38Packages.hass-nabucasa
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
