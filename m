@@ -1,15 +1,15 @@
-From: "elliottvillars" <elliottvillars@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.8-hdlparse: Init at 1.0.4
-Date: Sat, 08 Aug 2020 21:19:51 +0000
-Message-ID: <94961.closed.1596921591@nixpkgs.nixlore.dev>
-In-Reply-To: <94961@nixpkgs.nixlore.dev>
-References: <94961@nixpkgs.nixlore.dev>
+Subject: Re: SSSD Login Failed
+Date: Sat, 08 Aug 2020 21:27:06 +0000
+Message-ID: <94744.c670975565@nixpkgs.nixlore.dev>
+In-Reply-To: <94744@nixpkgs.nixlore.dev>
+References: <94744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94961
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94744#issuecomment-670975565
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is missing some information on how your sssd is configured. Can you provide a minimal test case, maybe as a VM test to reproduce?
