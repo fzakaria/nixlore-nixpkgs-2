@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-blis: init at 2.2
-Date: Sat, 08 Aug 2020 18:01:25 +0000
-Message-ID: <93052.merged.1596909685@nixpkgs.nixlore.dev>
-In-Reply-To: <93052@nixpkgs.nixlore.dev>
-References: <93052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
+Date: Sat, 08 Aug 2020 18:50:29 +0000
+Message-ID: <92782.rc467493418@nixpkgs.nixlore.dev>
+In-Reply-To: <92782.patch.a2c7bd3c7c6a@nixpkgs.nixlore.dev>
+References: <92782@nixpkgs.nixlore.dev> <92782.patch.a2c7bd3c7c6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93052
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r467493418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57d4c67fb8988306f807102480ad69a6d8480f92.
+> diff --git a/pkgs/tools/system/netdata/mosquitto.nix b/pkgs/tools/system/netdata/mosquitto.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchFromGitHub, c-ares, cmake, libwebsockets_3_2, openssl }:
+
+Could you add some comment how does this differ from mosquitto 1.6.10 from nixpkgs and why it cannot be used?
