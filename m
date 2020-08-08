@@ -1,27 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
-Date: Sat, 08 Aug 2020 16:09:20 +0000
-Message-ID: <94880.rc467479291@nixpkgs.nixlore.dev>
-In-Reply-To: <94880.rc467452831@nixpkgs.nixlore.dev>
-References: <94880@nixpkgs.nixlore.dev> <94880.rc467452831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 20.1.4 -> 20.1.5
+Date: Sat, 08 Aug 2020 16:19:51 +0000
+Message-ID: <94889.merged.1596903591@nixpkgs.nixlore.dev>
+In-Reply-To: <94889@nixpkgs.nixlore.dev>
+References: <94889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#discussion_r467479291
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94889
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-> @@ -60,25 +60,29 @@
-> [...]
->  
-> -, # If you want the resulting program to call itself "Thunderbird" instead
-> -# of "Earlybird" or whatever, enable this option.  However, those
-> -# binaries may not be distributed without permission from the
-> -# Mozilla Foundation, see
-> -# http://www.mozilla.org/foundation/trademarks/.
-> -enableOfficialBranding ? false
-> +, # As stated by Sylvestre Ledru (@sylvestre) on Nov 22, 2017 at
-
-These are not addressed in your PR. Did you forget to (force) push?
+Merged into staging as 924ea649df8fb20789b381727cbbba46ab72f6e3.
