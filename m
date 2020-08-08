@@ -1,45 +1,43 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] corerad: 0.2.7 -> 0.2.8
-Date: Sat, 08 Aug 2020 18:27:49 +0000
-Message-ID: <94953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] corerad: 0.2.7 -> 0.2.8
+Date: Sat, 08 Aug 2020 18:27:50 +0000
+Message-ID: <94953.patch.1bc5456e2583@nixpkgs.nixlore.dev>
+In-Reply-To: <94953@nixpkgs.nixlore.dev>
+References: <94953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94953/commits/1bc5456e25837cfc3a2f4b4db52b5e9050a9ad7a
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New CoreRAD release, special handling of SIGHUP.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Builds and runs, tests continue to pass:
-```
-$ ./result/bin/corerad -h
-CoreRAD v0.2.8 BETA (2020-08-08)
-flags:
-  -c string
-        path to configuration file (default "corerad.toml")
-  -init
-        write out a default configuration file to "corerad.toml" and exit
-```
-/cc @jonringer @marsam @zowoq (thanks for help on previous PRs!)
-
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94953
-base-commit: a81e873f4e6677e130531f89e326e1b30797e49c
+ pkgs/tools/networking/corerad/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index 2b1e94d2c19b..2e0753279d1c 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "corerad";
+-  version = "0.2.7";
++  version = "0.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "mdlayher";
+     repo = "corerad";
+     rev = "v${version}";
+-    sha256 = "073hjbwra8ihh11ha5ajqq2r98cc5li4k0xs4p4s055q197zj3aa";
++    sha256 = "053rihi8lqai3z837ddi441yl41lsg1zj9gl62s9vbjmq5l11fjh";
+   };
+ 
+-  vendorSha256 = "19hp8xqr50v8h9vblihalvkb9ll8c0v4p071j9j1zkbjhnb07rca";
++  vendorSha256 = "1ra4yfplmgzxzs1nlbm0izg339fjnkfrw071y8w4m6q6wnzdhljb";
+ 
+   # Since the tarball pulled from GitHub doesn't contain git tag information,
+   # we fetch the expected tag's timestamp from a file in the root of the
