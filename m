@@ -1,32 +1,50 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "afreakk" <laderud@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grobi: 0.5.1 -> 0.6.0
-Date: Sat, 08 Aug 2020 12:17:43 +0000
-Message-ID: <94940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grobi: 0.5.1 -> 0.6.0
+Date: Sat, 08 Aug 2020 12:17:44 +0000
+Message-ID: <94940.patch.bf61d722aadd@nixpkgs.nixlore.dev>
+In-Reply-To: <94940@nixpkgs.nixlore.dev>
+References: <94940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94940/commits/bf61d722aadd853beaef30de85f20fb69d46f102
 X-GitHub-Login: afreakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Use the newest version of grobi, now with vertical configuration of monitors.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94940
-base-commit: ea39525ae75516f5bedde6567a42de0643b6bdd7
+ pkgs/tools/X11/grobi/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/X11/grobi/default.nix b/pkgs/tools/X11/grobi/default.nix
+index a2cca87edc08..111d064ad887 100644
+--- a/pkgs/tools/X11/grobi/default.nix
++++ b/pkgs/tools/X11/grobi/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage }:
++{ stdenv, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoPackage {
+-  version = "0.5.1";
++buildGoModule rec {
++  version = "0.6.0";
+   pname = "grobi";
+ 
+-  goPackagePath = "github.com/fd0/grobi";
+-
+   src = fetchFromGitHub {
+-    rev = "5ddc167b9e4f84755a515828360abda15c54b7de";
++    rev = "v${version}";
+     owner = "fd0";
+     repo = "grobi";
+-    sha256 = "0iyxidq60pf6ki52f8fffplf10nl8w9jx1b7igg98csnc6iqxh89";
++    sha256 = "032lvnl2qq9258y6q1p60lfi7qir68zgq8zyh4khszd3wdih7y3s";
+   };
+ 
+-   meta = with stdenv.lib; {
++  vendorSha256 = "1ibwx5rbxkygfx78j3g364dmbwwa5b34qmzq3sqcbrsnv8rzrwvj";
++
++  meta = with stdenv.lib; {
+     homepage = "https://github.com/fd0/grobi";
+     description = "Automatically configure monitors/outputs for Xorg via RANDR";
+     license = with licenses; [ bsd2 ];
