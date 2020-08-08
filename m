@@ -1,19 +1,31 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "elliottvillars" <elliottvillars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
-Date: Sat, 08 Aug 2020 19:11:32 +0000
-Message-ID: <94862.c670963535@nixpkgs.nixlore.dev>
-In-Reply-To: <94862@nixpkgs.nixlore.dev>
-References: <94862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.8-hdlparse: Init at 1.0.4
+Date: Sat, 08 Aug 2020 19:17:37 +0000
+Message-ID: <94956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#issuecomment-670963535
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956
+X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bit of a rough sketch but what about something like [this](https://github.com/NixOS/nixpkgs/compare/master...aanderse:packetbeat)?
+###### Motivation for this change
 
-Well, I've merged your suggestion and fixed it up a bit, however I cannot get it to evaluate. It would seem like there is something wrong with the lib.formats.yaml.generate call, I get the following error message:
-`error: value is a function while a set was expected, at /home/lejonet/sources/builddirs/lejonet-nixpkgs/nixos/modules/services/logging/packetbeat.nix:149:20`
-Thus I cannot test if it'll work or not, even tho I very much prefer the module to be in this way. Its also a matter of it generating a config file that packetbeat accepts.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94956
+base-commit: 60747a54c4a8f7c183197349d1ba02e26c4383bc
