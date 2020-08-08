@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adding two jupyterhub spawners: dockerspawner, batchspawner
-Date: Sat, 08 Aug 2020 06:06:12 +0000
-Message-ID: <94901.merged.1596866772@nixpkgs.nixlore.dev>
-In-Reply-To: <94901@nixpkgs.nixlore.dev>
-References: <94901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.torch:_0.9b_=E2=86=92_0.10?=
+Date: Sat, 08 Aug 2020 06:06:40 +0000
+Message-ID: <94922.c670830188@nixpkgs.nixlore.dev>
+In-Reply-To: <94922@nixpkgs.nixlore.dev>
+References: <94922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94901
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94922#issuecomment-670830188
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcde3405199e5fcb344c6d93f37e2e2fb849d7ad.
+@GrahamcOfBorg build  ocamlPackages.torch
