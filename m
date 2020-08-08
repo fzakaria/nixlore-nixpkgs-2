@@ -1,23 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hcoord: fix build
-Date: Sat, 08 Aug 2020 13:51:50 +0000
-Message-ID: <93469.c670931602@nixpkgs.nixlore.dev>
-In-Reply-To: <93469@nixpkgs.nixlore.dev>
-References: <93469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apparmor: fix and improve the service
+Date: Sat, 08 Aug 2020 14:16:21 +0000
+Message-ID: <93457.rc467469266@nixpkgs.nixlore.dev>
+In-Reply-To: <93457.rc467368145@nixpkgs.nixlore.dev>
+References: <93457@nixpkgs.nixlore.dev> <93457.rc467368145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93469#issuecomment-670931602
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93457#discussion_r467469266
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this still suffers from the fixed-output derivation problem, and we still don't want to override the source of the upstream tarball.
+> diff --git a/nixos/modules/security/apparmor-suid.nix b/nixos/modules/security/apparmor-suid.nix
+> @@ -21,29 +21,39 @@ with lib;
+> [...]
+>          capability setuid,
+>          network inet raw,
+> 
+> -        ${pkgs.stdenv.cc.libc.out}/lib/*.so mr,
+> -        ${pkgs.libcap.lib}/lib/libcap.so* mr,
+> -        ${pkgs.attr.out}/lib/libattr.so* mr,
+> -
+> +        ${getLib pkgs.stdenv.cc.cc}/lib/*.so* mr,
 
-> But it would've helped me to see my reasoning stated above being addressed
-
-From your original PR message, it seemed like your reasoning was the following:
-
-> For some reason the build fails when the change is applied with appendPatch
-
-The "for some reason" part doesn't sound like a valid reason not to use `appendPatch`.  If you don't understand why something doesn't work, definitely freel free to ask us for advice how to get it to work.  (A detailed description of what you tried and what error messages you get makes it easier to help you as well!)
+Then this path wouldn't be relevant or exist, so the rule is harmless anyway, no?
