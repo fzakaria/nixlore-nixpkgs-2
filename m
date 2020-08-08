@@ -1,61 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gitlab: 13.0.9 -> 13.0.12
-Date: Sat, 08 Aug 2020 21:51:12 +0000
-Message-ID: <94970.patch.16ec57b36ea8@nixpkgs.nixlore.dev>
-In-Reply-To: <94970@nixpkgs.nixlore.dev>
-References: <94970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nix-kernel: init at 0.1
+Date: Sat, 08 Aug 2020 22:04:46 +0000
+Message-ID: <94948.rc467508789@nixpkgs.nixlore.dev>
+In-Reply-To: <94948.rc467501455@nixpkgs.nixlore.dev>
+References: <94948@nixpkgs.nixlore.dev> <94948.rc467501455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94970/commits/16ec57b36ea8443458cab00240f9f0838c77e358
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94948#discussion_r467508789
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30309e1d62dcefefbf8fa69bfede1e197bacc8eb)
----
- pkgs/applications/version-management/gitlab/data.json     | 8 ++++----
- .../version-management/gitlab/gitaly/default.nix          | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/nix-kernel/default.nix b/pkgs/development/python-modules/nix-kernel/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, pexpect
+> +, notebook
+> +, nix
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "nix-kernel";
+> +  version = "0.1";
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 851853d808ca..fe211d1b87f1 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,11 +1,11 @@
- {
--  "version": "13.0.9",
--  "repo_hash": "0rzby1q4vy59cs9ghnx29f6gflmz9114yh5yia0kdikiyky95rsx",
-+  "version": "13.0.12",
-+  "repo_hash": "0m9pn1alxdib9ppf878wf186bvn0llik7vcpqijzcdzc18q9cldq",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v13.0.9-ee",
-+  "rev": "v13.0.12-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "13.0.9",
-+    "GITALY_SERVER_VERSION": "13.0.12",
-     "GITLAB_PAGES_VERSION": "1.18.0",
-     "GITLAB_SHELL_VERSION": "13.2.0",
-     "GITLAB_WORKHORSE_VERSION": "8.31.2"
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index ab5c3df3811c..72630bbeaed9 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -19,14 +19,14 @@ let
-       };
-   };
- in buildGoPackage rec {
--  version = "13.0.9";
-+  version = "13.0.12";
-   pname = "gitaly";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "0bw3g1c3ji78grh6fs4qq64hq1s4z2da5f18zbkac41hkkqbf1in";
-+    sha256 = "00jzrib8f51b3wkl0zy9a9cr5j9kp6cmm49vxm27zgxpyz8k1axw";
-   };
- 
-   # Fix a check which assumes that hook files are writeable by their
+done.
