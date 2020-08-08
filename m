@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoneminder: 1.34.9 -> 1.34.16
-Date: Sat, 08 Aug 2020 19:34:33 +0000
-Message-ID: <93192.c670965704@nixpkgs.nixlore.dev>
-In-Reply-To: <93192@nixpkgs.nixlore.dev>
-References: <93192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apparmor: fix and improve the service
+Date: Sat, 08 Aug 2020 19:46:10 +0000
+Message-ID: <93457.rc467497972@nixpkgs.nixlore.dev>
+In-Reply-To: <93457.rc467368145@nixpkgs.nixlore.dev>
+References: <93457@nixpkgs.nixlore.dev> <93457.rc467368145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93192#issuecomment-670965704
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93457#discussion_r467497972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Do you have motioneye working on NixOS?
+> diff --git a/nixos/modules/security/apparmor-suid.nix b/nixos/modules/security/apparmor-suid.nix
+> @@ -21,29 +21,39 @@ with lib;
+> [...]
+>          capability setuid,
+>          network inet raw,
+> 
+> -        ${pkgs.stdenv.cc.libc.out}/lib/*.so mr,
+> -        ${pkgs.libcap.lib}/lib/libcap.so* mr,
+> -        ${pkgs.attr.out}/lib/libattr.so* mr,
+> -
+> +        ${getLib pkgs.stdenv.cc.cc}/lib/*.so* mr,
+
+I don't think we have a statically linked ping.
