@@ -1,31 +1,62 @@
-From: "elliottvillars" <elliottvillars@users.noreply.github.com>
+From: "Elliott Villars" <elliottvillars@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.8-hdlparse: Init at 1.0.4
-Date: Sat, 08 Aug 2020 19:17:37 +0000
-Message-ID: <94956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.8-hdlparse: init at 1.0.4
+Date: Sat, 08 Aug 2020 19:17:38 +0000
+Message-ID: <94956.patch.df9a62f3dde4@nixpkgs.nixlore.dev>
+In-Reply-To: <94956@nixpkgs.nixlore.dev>
+References: <94956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956/commits/df9a62f3dde4259b9dc5a6d71da7dea693379346
 X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94956
-base-commit: 60747a54c4a8f7c183197349d1ba02e26c4383bc
+ .../python-modules/hdlparse/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hdlparse/default.nix
+
+diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
+new file mode 100644
+index 000000000000..d56558181229
+--- /dev/null
++++ b/pkgs/development/python-modules/hdlparse/default.nix
+@@ -0,0 +1,22 @@
++{stdenv,buildPythonPackage, fetchPypi}:
++
++buildPythonPackage rec {
++	pname = "hdlparse";
++	version = "1.0.4";
++	src = fetchPypi {
++		inherit pname version;
++		sha256 = "fb6230ed1e7a04a8f82f8d3fb59791d0751ae35e5b8e58dbbf2cbcf100d0d0f2";
++	};
++
++#This module does not contain any tests.
++	doCheck = false;
++	meta = with stdenv.lib; {
++		homepage = https://kevinpt.github.io/hdlparse/;
++		description = "Hdlparse is a simple package implementing a rudimentary parser for VHDL and Verilog.";
++		license = licenses.mit;
++		maintainers = with maintainers; [
++			Necryotiks
++		];
++	};
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a8e100883cbd..ac0fd5c7ac34 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -858,6 +858,8 @@ in {
+ 
+   hdmedians = callPackage ../development/python-modules/hdmedians { };
+ 
++  hdlparse = callPackage ../development/python-modules/hdlparse { };
++
+   hiyapyco = callPackage ../development/python-modules/hiyapyco { };
+ 
+   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
