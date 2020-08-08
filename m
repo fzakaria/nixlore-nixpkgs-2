@@ -1,31 +1,35 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-gitignore: filter-out .git
-Date: Sat, 08 Aug 2020 19:27:39 +0000
-Message-ID: <94960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-gitignore: filter-out .git
+Date: Sat, 08 Aug 2020 19:27:40 +0000
+Message-ID: <94960.patch.a5a383a389bf@nixpkgs.nixlore.dev>
+In-Reply-To: <94960@nixpkgs.nixlore.dev>
+References: <94960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94960/commits/a5a383a389bfcaf8b0c3ac038cf8701d9e14dda9
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #94959
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94960
-base-commit: 7741f925f16e26ab9c601291337e3efb46d00dec
+ pkgs/build-support/nix-gitignore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
+index 28ee6bad5540..5d7b945bf1b1 100644
+--- a/pkgs/build-support/nix-gitignore/default.nix
++++ b/pkgs/build-support/nix-gitignore/default.nix
+@@ -148,10 +148,10 @@ in rec {
+       '');
+ 
+   withGitignoreFile = patterns: root:
+-    lib.toList patterns ++ [(root + "/.gitignore")];
++    lib.toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
+ 
+   withRecursiveGitignoreFile = patterns: root:
+-    lib.toList patterns ++ [(compileRecursiveGitignore root)];
++    lib.toList patterns ++ [ ".git" ] ++ [(compileRecursiveGitignore root)];
+ 
+   # filterSource derivatives
+ 
