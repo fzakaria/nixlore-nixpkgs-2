@@ -1,15 +1,34 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dask: 2.14.0 -> 2.22.0
-Date: Sat, 08 Aug 2020 21:31:12 +0000
-Message-ID: <94894.c670975934@nixpkgs.nixlore.dev>
-In-Reply-To: <94894@nixpkgs.nixlore.dev>
-References: <94894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: relax cryptography dependency
+Date: Sat, 08 Aug 2020 21:33:43 +0000
+Message-ID: <94967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94894#issuecomment-670975934
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I would love to help with this review and also help with in general the scientific/data python stack maintinance. For me the hardest part is knowing how I should and can help with keeping these packages up to date and cleaning them up. Should I just follow e.g. https://hydra.nixos.org/eval/1605243?filter=python38Packages&compare=1605209&full=#tabs-still-fail? What is the way you would recommend way of maintaining? At this point my github notifications are useless since I have way too many notifications (or I just need to be using a better tool for notifications). Also I realize that I contribute a lot of python packages to nixpkgs which does cause a maintenance burden and I would like to help with that.
+###### Motivation for this change
+
+Both the `home-assistant` and `python3Packages.hass-nabucasa` package broke when cryptography was updated to 3.0 in 434a0111f6a7618a7024b637c5496ea261b23016.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - `home-assistant`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94967
+base-commit: 3cece2b33b43ad2766b25053ed43d8fc8eca914a
