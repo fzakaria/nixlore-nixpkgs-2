@@ -1,27 +1,19 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
-Date: Sat, 08 Aug 2020 19:09:07 +0000
-Message-ID: <94880.rc467494923@nixpkgs.nixlore.dev>
-In-Reply-To: <94880.rc467452831@nixpkgs.nixlore.dev>
-References: <94880@nixpkgs.nixlore.dev> <94880.rc467452831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
+Date: Sat, 08 Aug 2020 19:11:32 +0000
+Message-ID: <94862.c670963535@nixpkgs.nixlore.dev>
+In-Reply-To: <94862@nixpkgs.nixlore.dev>
+References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#discussion_r467494923
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#issuecomment-670963535
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-> @@ -60,25 +60,29 @@
-> [...]
->  
-> -, # If you want the resulting program to call itself "Thunderbird" instead
-> -# of "Earlybird" or whatever, enable this option.  However, those
-> -# binaries may not be distributed without permission from the
-> -# Mozilla Foundation, see
-> -# http://www.mozilla.org/foundation/trademarks/.
-> -enableOfficialBranding ? false
-> +, # As stated by Sylvestre Ledru (@sylvestre) on Nov 22, 2017 at
+> A bit of a rough sketch but what about something like [this](https://github.com/NixOS/nixpkgs/compare/master...aanderse:packetbeat)?
 
-I've force pushed now.
+Well, I've merged your suggestion and fixed it up a bit, however I cannot get it to evaluate. It would seem like there is something wrong with the lib.formats.yaml.generate call, I get the following error message:
+`error: value is a function while a set was expected, at /home/lejonet/sources/builddirs/lejonet-nixpkgs/nixos/modules/services/logging/packetbeat.nix:149:20`
+Thus I cannot test if it'll work or not, even tho I very much prefer the module to be in this way. Its also a matter of it generating a config file that packetbeat accepts.
