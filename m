@@ -1,54 +1,24 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf2nix: init at 0.5.0
-Date: Sat, 08 Aug 2020 16:48:32 +0000
-Message-ID: <94891.c670949690@nixpkgs.nixlore.dev>
-In-Reply-To: <94891@nixpkgs.nixlore.dev>
-References: <94891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Sat, 08 Aug 2020 16:51:04 +0000
+Message-ID: <94881.rc467483085@nixpkgs.nixlore.dev>
+In-Reply-To: <94881.rc467480784@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev> <94881.rc467480784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891#issuecomment-670949690
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#discussion_r467483085
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to follow how `spago` is built but now I'm no longer sure how to build it locally. `nix-build -A dconf2nix` no longer works due to having some dependencies in the new `default.nix` (more or less copied from `spago`s):
+> diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+> @@ -26,6 +28,7 @@ stdenv.mkDerivation rec {
+>      install -Dm644 -t $out/share/zsh/site-functions contrib/_mblaze
+>    '' + lib.optionalString (ruby != null) ''
+>      install -Dt $out/bin contrib/msuck contrib/mblow
+> +    wrapProgram $out/bin/mcom --prefix PATH : ${lib.makeBinPath [ file ]}
 
-```nix
-{ haskell, haskellPackages, lib, runCommand }:
+Thanks for the heads-up about my email adress, I registered it to github.
 
-let
-  dconf2nix =
-    haskell.lib.justStaticExecutables
-      (haskell.lib.overrideCabal haskellPackages.dconf2nix (oldAttrs: {
-        maintainers = (oldAttrs.maintainers or []) ++ [
-          lib.maintainers.cdepillabout
-        ];
-      }));
-in
-
-dconf2nix.overrideAttrs (oldAttrs: {
-  passthru = (oldAttrs.passthru or {}) // {
-    updateScript = ./update.sh;
-
-    # These tests can be run with the following command.  The tests access the
-    # network, so they cannot be run in the nix sandbox.  sudo is needed in
-    # order to change the sandbox option.
-    #
-    # $ sudo nix-build -A dconf2nix.passthru.tests --option sandbox relaxed
-    #
-    tests =
-      runCommand
-        "dconf2nix-tests"
-        {
-          __noChroot = true;
-          nativeBuildInputs = [
-            dconf2nix
-          ];
-        }
-        ''
-          dconf2nix -v
-        '';
-  };
-})
-```
+I was just thinking about what you're saying in your second comment. I put a [question](https://discourse.nixos.org/t/how-to-test-the-result-of-a-build-in-a-pure-environment/8497) on discourse.nixos.org about that. Do you know of a way to run an executable that results from a nix-build in a "pure" environment, where only the executable dependencies are present and none of the executables that I have installed in my user space?
