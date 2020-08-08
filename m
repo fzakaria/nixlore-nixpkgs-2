@@ -1,27 +1,30 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wg-bond: init at 0.2.0
-Date: Sat, 08 Aug 2020 17:25:32 +0000
-Message-ID: <94864.rc467486182@nixpkgs.nixlore.dev>
-In-Reply-To: <94864.rc467485112@nixpkgs.nixlore.dev>
-References: <94864@nixpkgs.nixlore.dev> <94864.rc467485112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helio-workstation: 2.2 -> 3.1
+Date: Sat, 08 Aug 2020 17:29:41 +0000
+Message-ID: <94950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94864#discussion_r467486182
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94950
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wg-bond/default.nix b/pkgs/applications/networking/wg-bond/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +      lib.makeBinPath [ wireguard-tools ]
-> +    }
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Wireguard configuration manager";
-> +    homepage = "https://gitlab.com/cab404/wg-bond";
-> +    license = licenses.gpl3;
 
-I would probably prefer to make it GPLv3 only, and upgrade manually in the future. At least for this release.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94950
+base-commit: 770ecb1d3134a7b0e4469eb790836bd837c9f675
