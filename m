@@ -1,15 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] saga: 7.6.3 -> 7.7.0
-Date: Sat, 08 Aug 2020 13:10:15 +0000
-Message-ID: <94619.c670927444@nixpkgs.nixlore.dev>
-In-Reply-To: <94619@nixpkgs.nixlore.dev>
-References: <94619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: init at 0.11.0
+Date: Sat, 08 Aug 2020 13:11:04 +0000
+Message-ID: <94899.rc467463694@nixpkgs.nixlore.dev>
+In-Reply-To: <94899.patch.8315778d5d7e@nixpkgs.nixlore.dev>
+References: <94899@nixpkgs.nixlore.dev> <94899.patch.8315778d5d7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94619#issuecomment-670927444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94899#discussion_r467463694
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @7c6f434c, I forgot to tick in my head comment that saga should be totally functional. I have also tested all reverse deps of `libsvm` and `dxflib` which I touched (most of them are marked as broken).
+> diff --git a/pkgs/development/arduino/arduino-cli/default.nix b/pkgs/development/arduino/arduino-cli/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  };
+> +
+> +# buildFHSUserEnv is needed because the arduino-cli downloads compiler
+> +# toolchains from the internet that have their interpreters pointed at
+> +# /lib64/ld-linux-x86-64.so.2
+> +in buildFHSUserEnv {
+> +  name = pkg.name;
+
+```suggestion
+  inherit (pkg) name meta;
+```
