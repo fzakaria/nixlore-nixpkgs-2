@@ -1,34 +1,32 @@
-From: "Elliott Villars" <elliottvillars@gmail.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.8-hdlparse: init at 1.0.4
-Date: Sat, 08 Aug 2020 19:17:39 +0000
-Message-ID: <94956.patch.61a07487c7f9@nixpkgs.nixlore.dev>
-In-Reply-To: <94956@nixpkgs.nixlore.dev>
-References: <94956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: 1.14 -> 1.15.1
+Date: Sat, 08 Aug 2020 19:19:54 +0000
+Message-ID: <94957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956/commits/61a07487c7f9a76f60fd4592f03bd08b93b42d14
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94957
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
----
- pkgs/development/python-modules/hdlparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/Genymobile/scrcpy/releases/tag/v1.15
 
-diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
-index d56558181229..73ee7c1b6ce5 100644
---- a/pkgs/development/python-modules/hdlparse/default.nix
-+++ b/pkgs/development/python-modules/hdlparse/default.nix
-@@ -14,8 +14,8 @@ buildPythonPackage rec {
- 		homepage = https://kevinpt.github.io/hdlparse/;
- 		description = "Hdlparse is a simple package implementing a rudimentary parser for VHDL and Verilog.";
- 		license = licenses.mit;
--		maintainers = with maintainers; [
--			Necryotiks
-+		maintainers = with maintainers; [	
-+			elliottvillars
- 		];
- 	};
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94957
+base-commit: 60747a54c4a8f7c183197349d1ba02e26c4383bc
