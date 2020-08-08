@@ -1,12 +1,12 @@
 From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
-Date: Sat, 08 Aug 2020 12:51:34 +0000
-Message-ID: <94862.rc467462147@nixpkgs.nixlore.dev>
-In-Reply-To: <94862.rc467458614@nixpkgs.nixlore.dev>
-References: <94862@nixpkgs.nixlore.dev> <94862.rc467458614@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2020 12:53:18 +0000
+Message-ID: <94862.rc467462277@nixpkgs.nixlore.dev>
+In-Reply-To: <94862.rc467458849@nixpkgs.nixlore.dev>
+References: <94862@nixpkgs.nixlore.dev> <94862.rc467458849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#discussion_r467462147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#discussion_r467462277
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,185 @@
 > [...]
 > +        description = ''
-> +          Directory below <literal>/var/lib/</literal> to store packetbeat's
-> +          own logs and other data. This directory will be created automatically
-> +          using systemd's StateDirectory mechanism.
+> +          Configuration of how packetbeat should handle flows. See
+> +          <link xlink:href='https://www.elastic.co/guide/en/beats/packetbeat/current/configuration-flows.html'/>
+> +          for all available configuration options.
 > +        '';
 > +      };
 > +
-> +      configFlows = mkOption {
+> +      configProtocols = mkOption {
 
-It is just yaml, this was a quick way of getting the module usable. My plan was to first get something usable, then refactor it to be smart too.
+Not impossible, its purely yaml it needs to generate, so a structured type would probably fit. As said in other comments, this was a quick way to getting it usable.
