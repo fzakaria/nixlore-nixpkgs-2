@@ -1,27 +1,31 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "elliottvillars" <elliottvillars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us fails to start
-Date: Sat, 08 Aug 2020 19:31:00 +0000
-Message-ID: <94958.c670965386@nixpkgs.nixlore.dev>
-In-Reply-To: <94958@nixpkgs.nixlore.dev>
-References: <94958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3.8-hdlparse: Init at 1.0.4
+Date: Sat, 08 Aug 2020 19:31:47 +0000
+Message-ID: <94961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94958#issuecomment-670965386
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94961
+X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: after a quick `nix-channel --update` and `home-manager switch`, and now when I launch zoom simply nothing happens:
-```
-~/dev 
-❯ zoom-us
+###### Motivation for this change
 
-~/dev 
-❯ echo $?   
-0
+###### Things done
 
-~/dev 
-❯ 
-```
-But there's no window that opens, no new app in the tray, nothing as far as I can tell... Same story with the `zoom` executable.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94961
+base-commit: 8e52c2a63ebdffa37fe287035de5759098de6bc5
