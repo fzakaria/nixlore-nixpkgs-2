@@ -1,120 +1,337 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/biboumi: init
-Date: Sat, 08 Aug 2020 02:33:14 +0000
-Message-ID: <94917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/biboumi: init
+Date: Sat, 08 Aug 2020 02:33:15 +0000
+Message-ID: <94917.patch.f33329677676@nixpkgs.nixlore.dev>
+In-Reply-To: <94917@nixpkgs.nixlore.dev>
+References: <94917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94917/commits/f33329677676258c6e7bffe1a1554dd5c56cd447
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To use Biboumi, an XMPP to IRC gateway: https://biboumi.louiz.org/
-
-###### Things done
-- [X] Update `biboumi` to its latest release: 8.5
-- [X] Add `services.biboumi`
-- [X] Make `systemd-analyze security biboumi` return `OK`
-- [X] Leveraging [freeformType](https://github.com/NixOS/nixpkgs/pull/82743) on `services.biboumi.settings`.
-```
-  NAME                                                        DESCRIPTION                                                                   EXPOSURE
-✗ PrivateNetwork=                                             Service has access to the host's network                                           0.5
-✓ User=/DynamicUser=                                          Service runs under a transient non-root user identity                                 
-✓ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service cannot change UID/GID identities/capabilities                                 
-✓ CapabilityBoundingSet=~CAP_SYS_ADMIN                        Service has no administrator privileges                                               
-✓ CapabilityBoundingSet=~CAP_SYS_PTRACE                       Service has no ptrace() debugging abilities                                           
-✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                              0.3
-✓ RestrictNamespaces=~CLONE_NEWUSER                           Service cannot create user namespaces                                                 
-✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                                                
-✓ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service cannot change file ownership/access mode/capabilities                         
-✓ CapabilityBoundingSet=~CAP_(DAC_*|FOWNER|IPC_OWNER)         Service cannot override UNIX file/IPC permission checks                               
-✓ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has no network configuration privileges                                       
-✓ CapabilityBoundingSet=~CAP_RAWIO                            Service has no raw I/O access                                                         
-✓ CapabilityBoundingSet=~CAP_SYS_MODULE                       Service cannot load kernel modules                                                    
-✓ CapabilityBoundingSet=~CAP_SYS_TIME                         Service processes cannot change the system clock                                      
-✗ DeviceAllow=                                                Service has a device ACL with some special devices                                 0.1
-✗ IPAddressDeny=                                              Service does not define an IP address whitelist                                    0.2
-✓ KeyringMode=                                                Service doesn't share key material with other services                                
-✓ NoNewPrivileges=                                            Service processes cannot acquire new privileges                                       
-✓ NotifyAccess=                                               Service child processes cannot alter service state                                    
-✓ PrivateDevices=                                             Service has no access to hardware devices                                             
-✓ PrivateMounts=                                              Service cannot install system mounts                                                  
-✓ PrivateTmp=                                                 Service has no access to other software's temporary files                             
-✗ PrivateUsers=                                               Service has access to other users                                                  0.2
-✓ ProtectClock=                                               Service cannot write to the hardware clock or system clock                            
-✓ ProtectControlGroups=                                       Service cannot modify the control group file system                                   
-✓ ProtectHome=                                                Service has no access to home directories                                             
-✓ ProtectKernelLogs=                                          Service cannot read from or write to the kernel log ring buffer                       
-✓ ProtectKernelModules=                                       Service cannot load or read kernel modules                                            
-✓ ProtectKernelTunables=                                      Service cannot alter kernel tunables (/proc/sys, …)                                   
-✓ ProtectSystem=                                              Service has strict read-only access to the OS file hierarchy                          
-✓ RestrictAddressFamilies=~AF_PACKET                          Service cannot allocate packet sockets                                                
-✓ RestrictSUIDSGID=                                           SUID/SGID file creation by service is restricted                                      
-✓ SystemCallArchitectures=                                    Service may execute system calls only with native ABI                                 
-✓ SystemCallFilter=~@clock                                    System call whitelist defined for service, and @clock is not included                 
-✓ SystemCallFilter=~@debug                                    System call whitelist defined for service, and @debug is not included                 
-✓ SystemCallFilter=~@module                                   System call whitelist defined for service, and @module is not included                
-✓ SystemCallFilter=~@mount                                    System call whitelist defined for service, and @mount is not included                 
-✓ SystemCallFilter=~@raw-io                                   System call whitelist defined for service, and @raw-io is not included                
-✓ SystemCallFilter=~@reboot                                   System call whitelist defined for service, and @reboot is not included                
-✓ SystemCallFilter=~@swap                                     System call whitelist defined for service, and @swap is not included                  
-✗ SystemCallFilter=~@privileged                               System call whitelist defined for service, and @privileged is included             0.2
-✓ SystemCallFilter=~@resources                                System call whitelist defined for service, and @resources is not included             
-✗ AmbientCapabilities=                                        Service process receives ambient capabilities                                      0.1
-✓ CapabilityBoundingSet=~CAP_AUDIT_*                          Service has no audit subsystem access                                                 
-✓ CapabilityBoundingSet=~CAP_KILL                             Service cannot send UNIX signals to arbitrary processes                               
-✓ CapabilityBoundingSet=~CAP_MKNOD                            Service cannot create device nodes                                                    
-✗ CapabilityBoundingSet=~CAP_NET_(BIND_SERVICE|BROADCAST|RAW) Service has elevated networking privileges                                         0.1
-✓ CapabilityBoundingSet=~CAP_SYSLOG                           Service has no access to kernel logging                                               
-✓ CapabilityBoundingSet=~CAP_SYS_(NICE|RESOURCE)              Service has no privileges to change resource use parameters                           
-✓ RestrictNamespaces=~CLONE_NEWCGROUP                         Service cannot create cgroup namespaces                                               
-✓ RestrictNamespaces=~CLONE_NEWIPC                            Service cannot create IPC namespaces                                                  
-✓ RestrictNamespaces=~CLONE_NEWNET                            Service cannot create network namespaces                                              
-✓ RestrictNamespaces=~CLONE_NEWNS                             Service cannot create file system namespaces                                          
-✓ RestrictNamespaces=~CLONE_NEWPID                            Service cannot create process namespaces                                              
-✓ RestrictRealtime=                                           Service realtime scheduling access is restricted                                      
-✓ SystemCallFilter=~@cpu-emulation                            System call whitelist defined for service, and @cpu-emulation is not included         
-✓ SystemCallFilter=~@obsolete                                 System call whitelist defined for service, and @obsolete is not included              
-✓ RestrictAddressFamilies=~AF_NETLINK                         Service cannot allocate netlink sockets                                               
-✓ RootDirectory=/RootImage=                                   Service has its own root directory/image                                              
-✓ SupplementaryGroups=                                        Service has no supplementary groups                                                   
-✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                                       
-✓ CapabilityBoundingSet=~CAP_SYS_BOOT                         Service cannot issue reboot()                                                         
-✓ Delegate=                                                   Service does not maintain its own delegated control group subtree                     
-✓ LockPersonality=                                            Service cannot change ABI personality                                                 
-✓ MemoryDenyWriteExecute=                                     Service cannot create writable executable memory mappings                             
-✓ RemoveIPC=                                                  Service user cannot leave SysV IPC objects around                                     
-✓ RestrictNamespaces=~CLONE_NEWUTS                            Service cannot create hostname namespaces                                             
-✓ UMask=                                                      Files created by service are accessible only by service's own user by default         
-✓ CapabilityBoundingSet=~CAP_LINUX_IMMUTABLE                  Service cannot mark files immutable                                                   
-✓ CapabilityBoundingSet=~CAP_IPC_LOCK                         Service cannot lock memory into RAM                                                   
-✓ CapabilityBoundingSet=~CAP_SYS_CHROOT                       Service cannot issue chroot()                                                         
-✓ ProtectHostname=                                            Service cannot change system host/domainname                                          
-✓ CapabilityBoundingSet=~CAP_BLOCK_SUSPEND                    Service cannot establish wake locks                                                   
-✓ CapabilityBoundingSet=~CAP_LEASE                            Service cannot create file leases                                                     
-✓ CapabilityBoundingSet=~CAP_SYS_PACCT                        Service cannot use acct()                                                             
-✓ CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG                   Service cannot issue vhangup()                                                        
-✓ CapabilityBoundingSet=~CAP_WAKE_ALARM                       Service cannot program timers that wake up the system                                 
-✗ RestrictAddressFamilies=~AF_UNIX                            Service may allocate local sockets                                                 0.1
-
-→ Overall exposure level for biboumi.service: 1.5 OK 🙂
-```
-Note that `✗ PrivateUsers=` is due to the need for `AmbientCapabilities=CAP_NET_BIND_SERVICE` (See https://bugs.archlinux.org/task/65921 ) . If Biboumi's upstream were to support a systemd's socket for the identd port, `PrivateUsers=true` would likely be doable.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94917
-base-commit: 765d0371a85b99a7e20a2c7c6a1f7cb7107d0bc3
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/biboumi.nix | 269 ++++++++++++++++++
+ pkgs/servers/xmpp/biboumi/default.nix         |   7 +-
+ 3 files changed, 272 insertions(+), 5 deletions(-)
+ create mode 100644 nixos/modules/services/networking/biboumi.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2c89bed9c9c3..ca32aab07ca1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -588,6 +588,7 @@
+   ./services/networking/atftpd.nix
+   ./services/networking/avahi-daemon.nix
+   ./services/networking/babeld.nix
++  ./services/networking/biboumi.nix
+   ./services/networking/bind.nix
+   ./services/networking/bitcoind.nix
+   ./services/networking/autossh.nix
+diff --git a/nixos/modules/services/networking/biboumi.nix b/nixos/modules/services/networking/biboumi.nix
+new file mode 100644
+index 000000000000..66ddca93d818
+--- /dev/null
++++ b/nixos/modules/services/networking/biboumi.nix
+@@ -0,0 +1,269 @@
++{ config, lib, pkgs, options, ... }:
++with lib;
++let
++  cfg = config.services.biboumi;
++  inherit (config.environment) etc;
++  rootDir = "/run/biboumi/mnt-root";
++  stateDir = "/var/lib/biboumi";
++  settingsFile = pkgs.writeText "biboumi.cfg" (
++    generators.toKeyValue {
++      mkKeyValue = k: v:
++        if v == null then ""
++        else generators.mkKeyValueDefault {} "=" k v;
++    } cfg.settings);
++  need_CAP_NET_BIND_SERVICE = cfg.settings.identd_port != 0 && cfg.settings.identd_port < 1024;
++in
++{
++  options = {
++    services.biboumi = {
++      enable = mkEnableOption "the Biboumi XMPP gateway to IRC";
++
++      settings = mkOption {
++        description = ''
++          See <link xlink:href="https://lab.louiz.org/louiz/biboumi/blob/8.5/doc/biboumi.1.rst">biboumi 8.5</link>
++          for documentation.
++        '';
++        default = {};
++        type = types.submodule {
++          freeformType = with types;
++            (attrsOf (nullOr (oneOf [str int bool]))) // {
++              description = "settings option";
++            };
++          options.admin = mkOption {
++            type = with types; listOf str;
++            default = [];
++            example = ["admin@example.org"];
++            apply = concatStringsSep ":";
++            description = ''
++              The bare JID of the gateway administrator. This JID will have more
++              privileges than other standard users, for example some administration
++              ad-hoc commands will only be available to that JID.
++            '';
++          };
++          options.ca_file = mkOption {
++            type = types.path;
++            default = "/etc/ssl/certs/ca-certificates.crt";
++            description = ''
++              Specifies which file should be used as the list of trusted CA
++              when negociating a TLS session.
++            '';
++          };
++          options.db_name = mkOption {
++            type = with types; either path str;
++            default = "${stateDir}/biboumi.sqlite";
++            description = ''
++              The name of the database to use.
++            '';
++            example = "postgresql://user:secret@localhost";
++          };
++          options.hostname = mkOption {
++            type = types.str;
++            example = "biboumi.example.org";
++            description = ''
++              The hostname served by the XMPP gateway.
++              This domain must be configured in the XMPP server
++              as an external component.
++            '';
++          };
++          options.identd_port = mkOption {
++            type = types.port;
++            default = 113;
++            example = 0;
++            description = ''
++              The TCP port on which to listen for identd queries.
++            '';
++          };
++          options.log_level = mkOption {
++            type = types.ints.between 0 3;
++            default = 1;
++            description = ''
++              Indicate what type of log messages to write in the logs.
++              0 is debug, 1 is info, 2 is warning, 3 is error.
++            '';
++          };
++          options.password = mkOption {
++            type = with types; nullOr str;
++            description = ''
++              The password used to authenticate the XMPP component to your XMPP server.
++              This password must be configured in the XMPP server,
++              associated with the external component on
++              <link linkend="opt-services.biboumi.settings.hostname">hostname</link>.
++
++              Set it to null and use <link linkend="opt-services.biboumi.credentialsFile">credentialsFile</link>
++              if you do not want this password to go into the Nix store.
++            '';
++          };
++          options.persistent_by_default = mkOption {
++            type = types.bool;
++            default = false;
++            description = ''
++              Whether all rooms will be persistent by default:
++              the value of the “persistent” option in the global configuration of each
++              user will be “true”, but the value of each individual room will still
++              default to false. This means that a user just needs to change the global
++              “persistent” configuration option to false in order to override this.
++            '';
++          };
++          options.policy_directory = mkOption {
++            type = types.path;
++            default = "${pkgs.biboumi}/etc/biboumi";
++            description = ''
++              A directory that should contain the policy files,
++              used to customize Botan’s behaviour
++              when negociating the TLS connections with the IRC servers.
++            '';
++          };
++          options.port = mkOption {
++            type = types.port;
++            default = 5347;
++            description = ''
++              The TCP port to use to connect to the local XMPP component.
++            '';
++          };
++          options.realname_customization = mkOption {
++            type = types.bool;
++            default = true;
++            description = ''
++              Whether the users will be able to use
++              the ad-hoc commands that lets them configure
++              their realname and username.
++            '';
++          };
++          options.realname_from_jid = mkOption {
++            type = types.bool;
++            default = false;
++            description = ''
++              Whether the realname and username of each biboumi
++              user will be extracted from their JID.
++              Otherwise they will be set to the nick
++              they used to connect to the IRC server.
++            '';
++          };
++          options.xmpp_server_ip = mkOption {
++            type = types.str;
++            default = "127.0.0.1";
++            description = ''
++              The IP address to connect to the XMPP server on.
++              The connection to the XMPP server is unencrypted,
++              so the biboumi instance and the server should
++              normally be on the same host.
++            '';
++          };
++        };
++      };
++
++      credentialsFile = mkOption {
++        type = types.path;
++        description = ''
++          Path to a configuration file to be merged with the settings.
++          Beware not to surround "=" with spaces when setting biboumi's options in this file.
++          Useful to merge a file which is better kept out of the Nix store
++          because it contains sensible data like
++          <link linkend="opt-services.biboumi.settings.password">password</link>.
++        '';
++        default = "/dev/null";
++        example = "/run/keys/biboumi.cfg";
++      };
++
++      openFirewall = mkEnableOption "opening of the identd port in the firewall";
++    };
++  };
++
++  config = mkIf cfg.enable {
++    networking.firewall = mkIf (cfg.openFirewall && cfg.settings.identd_port != 0)
++      { allowedTCPPorts = [ cfg.settings.identd_port ]; };
++
++    systemd.services.biboumi = {
++      description = "Biboumi, XMPP to IRC gateway";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        Type = "notify";
++        # Biboumi supports systemd's watchdog.
++        WatchdogSec = 20;
++        Restart = "always";
++        # Use "+" because credentialsFile may not be accessible to User= or Group=.
++        ExecStartPre = [("+" + pkgs.writeShellScript "biboumi-prestart" ''
++          set -eux
++          cat ${settingsFile} '${cfg.credentialsFile}' |
++          install -m 644 /dev/stdin /run/biboumi/biboumi.cfg
++        '')];
++        ExecStart = "${pkgs.biboumi}/bin/biboumi /run/biboumi/biboumi.cfg";
++        ExecReload = "${pkgs.coreutils}/bin/kill -USR1 $MAINPID";
++        # Firewalls needing opening for output connections can still do that
++        # selectively for biboumi with:
++        # users.users.biboumi.isSystemUser = true;
++        # and, for example:
++        # networking.nftables.ruleset = ''
++        #   add rule inet filter output meta skuid biboumi tcp accept
++        # '';
++        DynamicUser = true;
++        RootDirectory = rootDir;
++        RootDirectoryStartOnly = true;
++        InaccessiblePaths = [ "-+${rootDir}" ];
++        RuntimeDirectory = [ "biboumi" (removePrefix "/run/" rootDir) ];
++        RuntimeDirectoryMode = "700";
++        StateDirectory = "biboumi";
++        StateDirectoryMode = "700";
++        MountAPIVFS = true;
++        UMask = "0066";
++        BindPaths = [
++          stateDir
++          # This is for Type="notify"
++          # See https://github.com/systemd/systemd/issues/3544
++          "/run/systemd/notify"
++          "/run/systemd/journal/socket"
++        ];
++        BindReadOnlyPaths = [
++          builtins.storeDir
++          "/etc"
++        ];
++        # The following options are only for optimizing:
++        # systemd-analyze security biboumi
++        AmbientCapabilities = [ (optionalString need_CAP_NET_BIND_SERVICE "CAP_NET_BIND_SERVICE") ];
++        CapabilityBoundingSet = [ (optionalString need_CAP_NET_BIND_SERVICE "CAP_NET_BIND_SERVICE") ];
++        # ProtectClock= adds DeviceAllow=char-rtc r
++        DeviceAllow = "";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateNetwork = mkDefault false;
++        PrivateTmp = true;
++        # PrivateUsers=true breaks AmbientCapabilities=CAP_NET_BIND_SERVICE
++        # See https://bugs.archlinux.org/task/65921
++        PrivateUsers = !need_CAP_NET_BIND_SERVICE;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        # AF_UNIX is for /run/systemd/notify
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallFilter = [
++          "@system-service"
++          # Groups in @system-service which do not contain a syscall
++          # listed by perf stat -e 'syscalls:sys_enter_*' biboumi biboumi.cfg
++          # in tests, and seem likely not necessary for biboumi.
++          # To run such a perf in ExecStart=, you have to:
++          # - AmbientCapabilities="CAP_SYS_ADMIN"
++          # - mount -o remount,mode=755 /sys/kernel/debug/{,tracing}
++          "~@aio" "~@chown" "~@ipc" "~@keyring" "~@resources" "~@setuid" "~@timer"
++        ];
++        SystemCallArchitectures = "native";
++        SystemCallErrorNumber = "EPERM";
++      };
++    };
++  };
++
++  meta.maintainers = with maintainers; [ julm ];
++}
+diff --git a/pkgs/servers/xmpp/biboumi/default.nix b/pkgs/servers/xmpp/biboumi/default.nix
+index e1cec51e4ab0..257d94f4a733 100644
+--- a/pkgs/servers/xmpp/biboumi/default.nix
++++ b/pkgs/servers/xmpp/biboumi/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "biboumi";
+-  version = "8.3";
++  version = "8.5";
+ 
+   src = fetchurl {
+     url = "https://git.louiz.org/biboumi/snapshot/biboumi-${version}.tar.xz";
+-    sha256 = "0896f52nh8vd0idkdznv3gj6wqh1nqhjbwv0m560f0h62f01vm7k";
++    sha256 = "0rn9p99iqdyvxjzjq9w0ra7pkk0mngjy65nlg3hqfdw8kq9mv5qf";
+   };
+ 
+   louiz_catch = fetchgit {
+@@ -24,10 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt --replace /etc/biboumi $out/etc/biboumi
+-    substituteInPlace unit/biboumi.service.cmake --replace /bin/kill ${coreutils}/bin/kill
+     cp $louiz_catch/single_include/catch.hpp tests/
+-    # echo "policy_directory=$out/etc/biboumi" >> conf/biboumi.cfg
+-    # TODO include conf/biboumi.cfg as example somewhere
+   '';
+ 
+   enableParallelBuilding = true;
