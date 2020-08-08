@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: init at 0.11.0
-Date: Sat, 08 Aug 2020 13:11:28 +0000
-Message-ID: <94899.r463802291@nixpkgs.nixlore.dev>
-In-Reply-To: <94899@nixpkgs.nixlore.dev>
-References: <94899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gophernotes: init at 0.7.1
+Date: Sat, 08 Aug 2020 13:39:12 +0000
+Message-ID: <94902.rc467465887@nixpkgs.nixlore.dev>
+In-Reply-To: <94902.rc467341046@nixpkgs.nixlore.dev>
+References: <94902@nixpkgs.nixlore.dev> <94902.rc467341046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94899#pullrequestreview-463802291
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94902#discussion_r467465887
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passes `nixpkgs-review` build and `--help` + more commands tests.
+> diff --git a/pkgs/applications/editors/gophernotes/default.nix b/pkgs/applications/editors/gophernotes/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "1ylqf1sx0h2kixnq9f3prn3sha43q3ybd5ay57yy5z79qr8zqvxs";
+> +
+> +  meta = with lib; {
+> +    description = "Go kernel for Jupyter notebooks";
+> +    homepage = "https://github.com/gopherdata/gophernotes";
+> +    license = licenses.asl20;
+
+Thanks! Fixed.
