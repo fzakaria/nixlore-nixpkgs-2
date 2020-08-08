@@ -1,31 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlformat: add marsam to maintainers
-Date: Sat, 08 Aug 2020 01:07:14 +0000
-Message-ID: <94911.patch.07e74acd0fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <94911@nixpkgs.nixlore.dev>
-References: <94911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpd: 2.4.43 -> 2.4.46 [20.03 backport]
+Date: Sat, 08 Aug 2020 01:07:30 +0000
+Message-ID: <94912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94911/commits/07e74acd0fa3ffa2167dbb5afe5b58a501c6ec17
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94912
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/ocamlformat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(cherry picked from commit 6302eb2bfb7796dc93d5943000ea91d9eb4277a4)
 
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-index 1da46b5cfb2a..069f0471595d 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-@@ -29,7 +29,7 @@ with ocamlPackages; buildDunePackage rec {
-   meta = {
-     homepage = "https://github.com/ocaml-ppx/ocamlformat";
-     description = "Auto-formatter for OCaml code";
--    maintainers = [ lib.maintainers.Zimmi48 ];
-+    maintainers = [ lib.maintainers.Zimmi48 lib.maintainers.marsam ];
-     license = lib.licenses.mit;
-   };
- }
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/94910 for details.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94912
+base-commit: 4364ff933ebec0ef856912b182f4f9272aa7f98f
