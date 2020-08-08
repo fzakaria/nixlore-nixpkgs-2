@@ -1,52 +1,41 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/redmine mercurial integration is broken
-Date: Sat, 08 Aug 2020 17:14:52 +0000
-Message-ID: <94949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.ijavascript: init at 5.2.0
+Date: Sat, 08 Aug 2020 17:18:53 +0000
+Message-ID: <94945.c670952676@nixpkgs.nixlore.dev>
+In-Reply-To: <94945@nixpkgs.nixlore.dev>
+References: <94945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94949
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94945#issuecomment-670952676
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Browsing a hg (mercurial) repository in a redmine project does not work. No repo functionality works when hg is used.
+Result of `nixpkgs-review pr 94945` [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Make use of the redmine module
-2. Add a local hg repo to which redmine has access.
-3. In redmine, go to the project settings page and add the local hg repo
-4. Click the added repo name, or click on the "repository" tab of the project
+  1 package failed to build:
+- joplin
 
-Now you get to see a 404 page.
+  11 packages built:
+- lumo
 
-**Expected behavior**
-Normally you should be able to browse the repository.
+- mastodon-bot
 
-**Logs**
-This issue happens both in the current nixos release and in the unstable, but with different errors:
-_In release 20.03_
-```
-Aug 08 18:07:33 nixos bundle[871]: *** failed to import extension redminehelper from /nix/store/c2za42x86iqk8wrxphl4pc2rkb5kbwxq-redmine-4.1.1/share/redmine/lib/redmine/scm/adapters/mercurial/redminehelper.py: unicode 'rhannotate' found in cmdtable
-Aug 08 18:07:33 nixos bundle[871]: *** (use b'' to make it byte string)
-Aug 08 18:07:33 nixos bundle[871]: hg: unknown command 'rhsummary'
-Aug 08 18:07:33 nixos bundle[871]: (did you mean summary?)
-```
-_In unstable_
-```
-Aug 08 18:30:38 nixos bundle[1133]: *** failed to import extension redminehelper from /nix/store/3sdqxliq5qd15wfzyiclqs5ax1b6ggnc-redmine-4.1.1/share/redmine/lib/redmine/scm/adapters/mercurial/redminehelper.py: module 'cgi' has no attribute 'escape'
-Aug 08 18:30:38 nixos bundle[1133]: hg: unknown command 'rhsummary'
-Aug 08 18:30:38 nixos bundle[1133]: (did you mean summary?)
-```
+- postcss-cli
 
-**Additional context**
-The python hg script that is shipped with redmine (redminehelper.py) seems to be incompatible with the python version is being used when it is called.
-Possible related upstream bug: https://www.redmine.org/issues/33784
+- redoc-cli
 
-**Notify maintainers**
-@aanderse
+- vimPlugins.coc-git
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/94949
+- vimPlugins.coc-java
+
+- vimPlugins.coc-prettier
+
+- vimPlugins.coc-stylelint
+
+- vimPlugins.coc-tsserver
+
+- vimPlugins.coc-vetur
+
+- wasm-text-gen
