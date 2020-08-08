@@ -1,39 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: fix grep in setupHook
-Date: Sat, 08 Aug 2020 15:43:38 +0000
-Message-ID: <94943.patch.cec26d639178@nixpkgs.nixlore.dev>
-In-Reply-To: <94943@nixpkgs.nixlore.dev>
-References: <94943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.8.0 -> 2.9.0
+Date: Sat, 08 Aug 2020 15:51:27 +0000
+Message-ID: <94944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94943/commits/cec26d63917870ced3968d8de92f42661ff0e5a3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94944
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This produced a warning:
+###### Motivation for this change
+Updating Ledger Live to the latest version.
 
-> grep: Invalid range end
+###### Things done
 
-In a [], - has to come last.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reported-by: Daniël de Kok <me@danieldk.eu>
-Fixes: 75fdc1ced6c
 ---
- pkgs/development/tools/build-managers/cmake/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 73f24a9a2054..6ae560c56453 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -77,7 +77,7 @@ cmakeConfigurePhase() {
-         fi
-         # The argument sometimes contains garbage or variable interpolation.
-         # When that is the case, let’s fall back to the derivation name.
--        if [[ -z "$shareDocName" ]] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-+]'; then
-+        if [[ -z "$shareDocName" ]] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_+-]'; then
-             if [[ -n "${pname-}" ]]; then
-                 shareDocName="$pname"
-             else
+GitHub: https://github.com/NixOS/nixpkgs/pull/94944
+base-commit: 82a8b3c7a859016399a3a2c139839867a6ebe739
