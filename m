@@ -1,34 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ec2: remove dependency on NIX_PATH
-Date: Sat, 08 Aug 2020 07:50:35 +0000
-Message-ID: <94925.patch.8940202d8226@nixpkgs.nixlore.dev>
-In-Reply-To: <94925@nixpkgs.nixlore.dev>
-References: <94925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Explicitly require Polkit in the libvirtd module in the form of an assertion
+Date: Sat, 08 Aug 2020 08:00:25 +0000
+Message-ID: <94926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94925/commits/8940202d8226664448db0bd8ee2e72bfb84a6ada
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94926
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required when migrating to flakes
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+See #87576 and #94861. The libvirtd module requires Polkit, this just adds an assertion.
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 36f3e7af873d..b09f4ca47a3f 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -63,8 +63,8 @@ in {
-     fsType = "ext4";
-     configFile = pkgs.writeText "configuration.nix"
-       ''
--        {
--          imports = [ <nixpkgs/nixos/modules/virtualisation/amazon-image.nix> ];
-+        { modulesPath, ... }: {
-+          imports = [ "''${modulesPath}/virtualisation/amazon-image.nix" ];
-           ${optionalString config.ec2.hvm ''
-             ec2.hvm = true;
-           ''}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94926
+base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
