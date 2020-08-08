@@ -1,38 +1,59 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kicad: reenable scriptingSupport
-Date: Sat, 08 Aug 2020 10:30:00 +0000
-Message-ID: <94934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kicad: use hash rather than date for package names
+Date: Sat, 08 Aug 2020 10:30:01 +0000
+Message-ID: <94934.patch.43a6b7b88621@nixpkgs.nixlore.dev>
+In-Reply-To: <94934@nixpkgs.nixlore.dev>
+References: <94934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94934/commits/43a6b7b8862161c4da71818e17a8476c2e206b06
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#94108 fixed the wxPython dependency, this is probably required for #88923
+to prevent duplication when just the date changes
 
-###### Things done
-- reenable ScriptingSupport
-- change the components to use the hash of their source for the name, instead of the version/date
-  - so that i don't get duplicates if i update after midnight
-  - the final package still has the version/date in the name
-- update kicad-unstable (quite a few new fixes and features)
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  `kicad-small`: from `711685672` to `1114861552`
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+kicad.libraries should be fixed output derivations?
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94934
-base-commit: 940549c59680804e4c1ff922251da06532dde978
+ pkgs/applications/science/electronics/kicad/base.nix      | 2 +-
+ pkgs/applications/science/electronics/kicad/libraries.nix | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+index b7ab5fa70d99..2fd4c122041c 100644
+--- a/pkgs/applications/science/electronics/kicad/base.nix
++++ b/pkgs/applications/science/electronics/kicad/base.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   i18n = libraries.i18n;
+ 
+   pname = "kicad-base";
+-  version = "${versions.${baseName}.kicadVersion.version}";
++  version = "${builtins.substring 0 10 versions.${baseName}.kicadVersion.src.rev}";
+ 
+   src = fetchFromGitLab (
+     {
+diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
+index 4dde2a0a1226..91ce30de5f02 100644
+--- a/pkgs/applications/science/electronics/kicad/libraries.nix
++++ b/pkgs/applications/science/electronics/kicad/libraries.nix
+@@ -15,7 +15,9 @@ let
+   mkLib = name:
+     stdenv.mkDerivation {
+       pname = "kicad-${name}";
+-      version = "${version}";
++      # Use the revision instead of `version` (which is an ISO 8601 date)
++      # to prevent duplicating the library when just the date changed
++      version = "${builtins.substring 0 10 libSources.${name}.rev}";
+       src = fetchFromGitHub (
+         {
+           owner = "KiCad";
+@@ -50,7 +52,7 @@ in
+   i18n = let name = "i18n"; in
+     stdenv.mkDerivation {
+       pname = "kicad-${name}";
+-      version = "${version}";
++      version = "${builtins.substring 0 10 libSources.${name}.rev}";
+       src = fetchFromGitLab (
+         {
+           group = "kicad";
