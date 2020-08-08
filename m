@@ -1,61 +1,32 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] the-powder-toy: 94.1 -> 95.0
-Date: Sat, 08 Aug 2020 00:59:31 +0000
-Message-ID: <94908.patch.f20d864c9f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <94908@nixpkgs.nixlore.dev>
-References: <94908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxc: 4.0.3 -> 4.0.4
+Date: Sat, 08 Aug 2020 00:59:49 +0000
+Message-ID: <94909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94908/commits/f20d864c9f7e470a91e6b6e7cf270014f3d3bedd
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94909
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/the-powder-toy/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+###### Motivation for this change
+https://discuss.linuxcontainers.org/t/lxc-4-0-4-lts-has-been-released/8624
 
-diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
-index 72b4bf20383a..af392eca8d8f 100644
---- a/pkgs/games/the-powder-toy/default.nix
-+++ b/pkgs/games/the-powder-toy/default.nix
-@@ -1,21 +1,24 @@
--{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL2, lua, fftwFloat, zlib, bzip2 }:
-+
-+{ stdenv, fetchFromGitHub, scons, pkgconfig, SDL2, lua, fftwFloat,
-+  zlib, bzip2, curl, darwin }:
- 
- stdenv.mkDerivation rec {
-   pname = "the-powder-toy";
--  version = "94.1";
-+  version = "95.0";
- 
-   src = fetchFromGitHub {
--    owner = "ThePowderToy";
-+    owner = "The-Powder-Toy";
-     repo = "The-Powder-Toy";
-     rev = "v${version}";
--    sha256 = "0w3i4zjkw52qbv3s9cgcwxrdbb1npy0ka7wygyb76xcb17bj0l0b";
-+    sha256 = "18rp2g1mj0gklra06wm9dm57h73hmm301npndh0y8ap192i5s8sa";
-   };
- 
-   nativeBuildInputs = [ scons pkgconfig ];
- 
--  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 ];
-+  propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin
-+    [ darwin.apple_sdk.frameworks.Cocoa ];
- 
--  sconsFlags = "--tool=";
-+  buildInputs = [ SDL2 lua fftwFloat zlib bzip2 curl ];
- 
-   installPhase = ''
-     install -Dm 755 build/powder* "$out/bin/powder"
-@@ -28,6 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://powdertoy.co.uk/";
-     platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar siraben ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94909
+base-commit: 3735c9ef908eceaf348215c7669870945eb3262a
