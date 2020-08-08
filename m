@@ -1,51 +1,54 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helio-workstation: 2.2 -> 3.1
-Date: Sat, 08 Aug 2020 17:29:42 +0000
-Message-ID: <94950.patch.74d28193d313@nixpkgs.nixlore.dev>
-In-Reply-To: <94950@nixpkgs.nixlore.dev>
-References: <94950@nixpkgs.nixlore.dev>
+Subject: fetchFromGithub fails with `fatal: reference is not a tree`
+Date: Sat, 08 Aug 2020 17:35:44 +0000
+Message-ID: <94951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94950/commits/74d28193d313a1058570083536e40b52f84c5ed0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94951
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/helio-workstation/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+```
+error: --- Error --- nix-daemon
+builder for '/nix/store/j0792kyxfki3pkwczyjvgbl31rdyqd8v-source.drv' failed with exit code 1; last 10 log lines:
+   * [new tag]         v1.3.1     -> v1.3.1
+   * [new tag]         v1.3.2     -> v1.3.2
+   * [new tag]         v1.3.3     -> v1.3.3
+   * [new tag]         v1.4.0     -> v1.4.0
+   * [new tag]         v1.5.0     -> v1.5.0
+   * [new tag]         v2.0.0     -> v2.0.0
+   * [new tag]         v2.0.1     -> v2.0.1
+   * [new tag]         v2.1.0     -> v2.1.0
+  fatal: reference is not a tree: 29030f55ca518bb1be5113ab0a8e134772024a9d
+  Unable to checkout 29030f55ca518bb1be5113ab0a8e134772024a9d from https://github.com/peterrudenko/hopscotch-map.git.
+error: --- Error ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix-build
+error: --- Error --- nix-daemon
+1 dependencies of derivation '/nix/store/ai2lk98dn6imair70q29f261blsgq743-helio-workstation-3.1.drv' failed to build
+```
 
-diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
-index 3ada3224e33e..5fbfdc787eb7 100644
---- a/pkgs/applications/audio/helio-workstation/default.nix
-+++ b/pkgs/applications/audio/helio-workstation/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helio-workstation";
--  version = "2.2";
-+  version = "3.1";
- 
-   src = fetchFromGitHub {
-     owner = "helio-fm";
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "16iwj4mjs1nm8dlk70q97svp3vkcgs7hdj9hfda9h67acn4a8vvk";
-+    sha256 = "10pna4k43g648gapviykq2zk82iwy5rqff4lbfh5vzxqpg5v4ma6";
-   };
- 
-   buildInputs = [
-@@ -22,7 +22,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
- 
--  preBuild = "cd Projects/LinuxMakefile";
-+  preBuild = ''
-+    cd Projects/LinuxMakefile
-+    substituteInPlace Makefile --replace alsa "alsa jack"
-+  '';
-   buildFlags = [ "CONFIG=Release64" ];
- 
-   installPhase = ''
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Clone https://github.com/NixOS/nixpkgs/pull/94950
+2. `nix-build -A helio-workstation`
+
+**Expected behavior**
+`fetchFromGithub` should successful pull the source code.
+
+**Metadata**
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.11, NixOS, 20.09.20200805.8e2b14a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(root): `"nixos-20.09pre237279.8e2b14aceb1, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+My `flake.lock`: https://gist.github.com/suhr/297987502513837fe6142adde4acfd69
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94951
