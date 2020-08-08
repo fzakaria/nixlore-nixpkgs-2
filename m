@@ -1,27 +1,27 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
-Date: Sat, 08 Aug 2020 14:09:22 +0000
-Message-ID: <94659.rc467468569@nixpkgs.nixlore.dev>
-In-Reply-To: <94659.rc467417297@nixpkgs.nixlore.dev>
-References: <94659@nixpkgs.nixlore.dev> <94659.rc467417297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
+Date: Sat, 08 Aug 2020 14:12:28 +0000
+Message-ID: <94783.rc467468900@nixpkgs.nixlore.dev>
+In-Reply-To: <94783.rc467346089@nixpkgs.nixlore.dev>
+References: <94783@nixpkgs.nixlore.dev> <94783.rc467346089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#discussion_r467468569
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#discussion_r467468900
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
+> @@ -0,0 +1,184 @@
 > [...]
-> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
 > +
-> +  meta = with lib; {
-> +    description = "Flexible, reusable and concise configuration for Kubernetes";
-> +    homepage = "https://github.com/grafana/tanka/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ mikefaille ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+> +        There are many spawners available including: local process,
+> +        systemd, docker, kubernetes, yarn, batch, etc.
+> +      '';
+> +    };
+> +
+> +    extraConfig = mkOption {
+> +      type = types.str;
 
-Done !
+changed. Thanks!
