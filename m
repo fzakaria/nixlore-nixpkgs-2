@@ -1,41 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some builds fail with invalid gcc flag "-Xarch_x86_64" (Linux+CMake+PCH)
-Date: Sat, 08 Aug 2020 00:48:54 +0000
-Message-ID: <94905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazelisk: 1.5.0 -> 1.6.0
+Date: Sat, 08 Aug 2020 00:49:26 +0000
+Message-ID: <94906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94905
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94906
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
 
-Building of `tdesktop-2.2.0` (Telegram Desktop) on my NixOS unstable system fails with the message:
-```
-g++: error: unrecognized command line option '-Xarch_x86_64'; did you mean '-march=x86-64'?
-```
-**Notify maintainers**
+###### Motivation for this change
+https://github.com/bazelbuild/bazelisk/releases/tag/v1.6.0
 
-@primeos @abbradar
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.12, NixOS, 20.09.git.4254de4a41f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre237279.8e2b14aceb1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: tdesktop
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94905
+GitHub: https://github.com/NixOS/nixpkgs/pull/94906
+base-commit: 3735c9ef908eceaf348215c7669870945eb3262a
