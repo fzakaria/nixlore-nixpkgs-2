@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Sat, 08 Aug 2020 22:31:44 +0000
-Message-ID: <94892.rc467510789@nixpkgs.nixlore.dev>
-In-Reply-To: <94892.patch.5902a08028d4@nixpkgs.nixlore.dev>
-References: <94892@nixpkgs.nixlore.dev> <94892.patch.5902a08028d4@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2020 22:41:33 +0000
+Message-ID: <94892.rc467511483@nixpkgs.nixlore.dev>
+In-Reply-To: <94892.rc467510789@nixpkgs.nixlore.dev>
+References: <94892@nixpkgs.nixlore.dev> <94892.rc467510789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467510789
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467511483
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +      x86_64-linux = rec {
 
-Could this be made generic? There are more and more people who use NixOS on ARM devices (e.g. `aarch64-linux`). Similarly Apple is switching to ARM too.
+How about the following?
+```
+{ x86_64-darwin = { ... }; }.${system} or { ... } # The NixOS version of the arguments.
+```
