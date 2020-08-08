@@ -1,29 +1,27 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wg-bond: init at 0.2.0
-Date: Sat, 08 Aug 2020 19:02:56 +0000
-Message-ID: <94864.rc467494389@nixpkgs.nixlore.dev>
-In-Reply-To: <94864.rc467485112@nixpkgs.nixlore.dev>
-References: <94864@nixpkgs.nixlore.dev> <94864.rc467485112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
+Date: Sat, 08 Aug 2020 19:09:07 +0000
+Message-ID: <94880.rc467494923@nixpkgs.nixlore.dev>
+In-Reply-To: <94880.rc467452831@nixpkgs.nixlore.dev>
+References: <94880@nixpkgs.nixlore.dev> <94880.rc467452831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94864#discussion_r467494389
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#discussion_r467494923
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wg-bond/default.nix b/pkgs/applications/networking/wg-bond/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -60,25 +60,29 @@
 > [...]
-> +      lib.makeBinPath [ wireguard-tools ]
-> +    }
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Wireguard configuration manager";
-> +    homepage = "https://gitlab.com/cab404/wg-bond";
-> +    license = licenses.gpl3;
+>  
+> -, # If you want the resulting program to call itself "Thunderbird" instead
+> -# of "Earlybird" or whatever, enable this option.  However, those
+> -# binaries may not be distributed without permission from the
+> -# Mozilla Foundation, see
+> -# http://www.mozilla.org/foundation/trademarks/.
+> -enableOfficialBranding ? false
+> +, # As stated by Sylvestre Ledru (@sylvestre) on Nov 22, 2017 at
 
->  I would also recommend switching to that as soon as possible,
-
-I've added that to this milestone — thanks for the tip)
+I've force pushed now.
