@@ -1,32 +1,59 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrcpy: 1.14 -> 1.15.1
-Date: Sat, 08 Aug 2020 19:19:54 +0000
-Message-ID: <94957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrcpy: 1.14 -> 1.15.1
+Date: Sat, 08 Aug 2020 19:19:55 +0000
+Message-ID: <94957.patch.931c56771934@nixpkgs.nixlore.dev>
+In-Reply-To: <94957@nixpkgs.nixlore.dev>
+References: <94957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94957/commits/931c56771934bde6923af443b7cfe694629208cc
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Genymobile/scrcpy/releases/tag/v1.15
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94957
-base-commit: 60747a54c4a8f7c183197349d1ba02e26c4383bc
+ pkgs/misc/scrcpy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+index 2f0d184402fc..adebcbd633db 100644
+--- a/pkgs/misc/scrcpy/default.nix
++++ b/pkgs/misc/scrcpy/default.nix
+@@ -5,15 +5,15 @@
+ , fetchpatch
+ 
+ , platform-tools
+-, ffmpeg_3
++, ffmpeg
+ , SDL2
+ }:
+ 
+ let
+-  version = "1.14";
++  version = "1.15.1";
+   prebuilt_server = fetchurl {
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    sha256 = "082n57a9lw39lfjxybgim09qf0id9m0rpfb3zmqng58fp2i1h6qx";
++    sha256 = "1hrp2rfwl06ff2b2i12ccka58l1brvn6xqgm1f38k36s61mbs1py";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1w06gsvgjdbpb9lvvhpjwmysxjl0daiigjfh3cxfgz88447bgw7j";
++    sha256 = "0ijar1cycj42p39cgpnwdwr6nz5pyr6vacr1gvc0f6k92pl8vr13";
+   };
+ 
+   # postPatch:
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper meson ninja pkg-config ];
+ 
+-  buildInputs = [ ffmpeg_3 SDL2 ];
++  buildInputs = [ ffmpeg SDL2 ];
+ 
+   # Manually install the server jar to prevent Meson from "fixing" it
+   preConfigure = ''
