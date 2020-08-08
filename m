@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipyard: init at 0.1.17
-Date: Sat, 08 Aug 2020 12:26:36 +0000
-Message-ID: <94561.r463800046@nixpkgs.nixlore.dev>
-In-Reply-To: <94561@nixpkgs.nixlore.dev>
-References: <94561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: init at v0.11.1
+Date: Sat, 08 Aug 2020 12:39:48 +0000
+Message-ID: <94659.rc467461235@nixpkgs.nixlore.dev>
+In-Reply-To: <94659.rc467417297@nixpkgs.nixlore.dev>
+References: <94659@nixpkgs.nixlore.dev> <94659.rc467417297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94561#pullrequestreview-463800046
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94659#discussion_r467461235
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
+> +
+> +  meta = with lib; {
+> +    description = "Flexible, reusable and concise configuration for Kubernetes";
+> +    homepage = "https://github.com/grafana/tanka/";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ mikefaille ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-Passes `nixpkgs-review` build and `--help` test.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+BSD systems works for Nix ?
