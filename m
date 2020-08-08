@@ -1,12 +1,12 @@
 From: "Elliott Villars" <elliottvillars@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.8-hdlparse: init at 1.0.4
-Date: Sat, 08 Aug 2020 19:17:38 +0000
-Message-ID: <94956.patch.df9a62f3dde4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.8-hdlparse: init at 1.0.4
+Date: Sat, 08 Aug 2020 19:17:39 +0000
+Message-ID: <94956.patch.61a07487c7f9@nixpkgs.nixlore.dev>
 In-Reply-To: <94956@nixpkgs.nixlore.dev>
 References: <94956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956/commits/df9a62f3dde4259b9dc5a6d71da7dea693379346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94956/commits/61a07487c7f9a76f60fd4592f03bd08b93b42d14
 X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
 ---
- .../python-modules/hdlparse/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/hdlparse/default.nix
+ pkgs/development/python-modules/hdlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
-new file mode 100644
-index 000000000000..d56558181229
---- /dev/null
+index d56558181229..73ee7c1b6ce5 100644
+--- a/pkgs/development/python-modules/hdlparse/default.nix
 +++ b/pkgs/development/python-modules/hdlparse/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv,buildPythonPackage, fetchPypi}:
-+
-+buildPythonPackage rec {
-+	pname = "hdlparse";
-+	version = "1.0.4";
-+	src = fetchPypi {
-+		inherit pname version;
-+		sha256 = "fb6230ed1e7a04a8f82f8d3fb59791d0751ae35e5b8e58dbbf2cbcf100d0d0f2";
-+	};
-+
-+#This module does not contain any tests.
-+	doCheck = false;
-+	meta = with stdenv.lib; {
-+		homepage = https://kevinpt.github.io/hdlparse/;
-+		description = "Hdlparse is a simple package implementing a rudimentary parser for VHDL and Verilog.";
-+		license = licenses.mit;
-+		maintainers = with maintainers; [
-+			Necryotiks
-+		];
-+	};
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8e100883cbd..ac0fd5c7ac34 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -858,6 +858,8 @@ in {
- 
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
- 
-+  hdlparse = callPackage ../development/python-modules/hdlparse { };
-+
-   hiyapyco = callPackage ../development/python-modules/hiyapyco { };
- 
-   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
+@@ -14,8 +14,8 @@ buildPythonPackage rec {
+ 		homepage = https://kevinpt.github.io/hdlparse/;
+ 		description = "Hdlparse is a simple package implementing a rudimentary parser for VHDL and Verilog.";
+ 		license = licenses.mit;
+-		maintainers = with maintainers; [
+-			Necryotiks
++		maintainers = with maintainers; [	
++			elliottvillars
+ 		];
+ 	};
+ }
