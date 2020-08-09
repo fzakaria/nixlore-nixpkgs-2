@@ -1,33 +1,79 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.stdpp:_1.2.1_=E2=86=92_1.4.0;_coqPackag?= =?utf-8?q?es.iris:_3.2.0_=E2=86=92_3.3.0?=
-Date: Sun, 09 Aug 2020 05:38:30 +0000
-Message-ID: <94987@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.stdpp:_1.2.1_=E2=86=92_1.4.0?=
+Date: Sun, 09 Aug 2020 05:38:31 +0000
+Message-ID: <94987.patch.46bf3d96a1da@nixpkgs.nixlore.dev>
+In-Reply-To: <94987@nixpkgs.nixlore.dev>
+References: <94987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94987/commits/46bf3d96a1dae6cd8212af33890090b35957ae52
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for Coq ≥ 8.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+coqPackages.iris: 3.2.0 → 3.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94987
-base-commit: debf9a3f0bda5477b8765b7c78e0e8393d7fb416
+ pkgs/development/coq-modules/iris/default.nix  | 6 +++---
+ pkgs/development/coq-modules/stdpp/default.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/iris/default.nix b/pkgs/development/coq-modules/iris/default.nix
+index 0718e518b35c..6826e07d613e 100644
+--- a/pkgs/development/coq-modules/iris/default.nix
++++ b/pkgs/development/coq-modules/iris/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitLab, coq, stdpp }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.2.0";
++  version = "3.3.0";
+   name = "coq${coq.coq-version}-iris-${version}";
+   src = fetchFromGitLab {
+     domain = "gitlab.mpi-sws.org";
+     owner = "iris";
+     repo = "iris";
+     rev = "iris-${version}";
+-    sha256 = "10dfi7qx6j5w6kbmbrf05xh18jwxr9iz5g7y0f6157msgvl081xs";
++    sha256 = "0az4gkp5m8sq0p73dlh0r7ckkzhk7zkg5bndw01bdsy5ywj0vilp";
+   };
+ 
+   buildInputs = [ coq ];
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   passthru = {
+-    compatibleCoqVersions = v: builtins.elem v [ "8.7" "8.8" "8.9" "8.10" ];
++    compatibleCoqVersions = v: builtins.elem v [ "8.9" "8.10" "8.11" "8.12" ];
+   };
+ 
+ }
+diff --git a/pkgs/development/coq-modules/stdpp/default.nix b/pkgs/development/coq-modules/stdpp/default.nix
+index 3ba99e87ffb6..28917e73f29f 100644
+--- a/pkgs/development/coq-modules/stdpp/default.nix
++++ b/pkgs/development/coq-modules/stdpp/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "coq${coq.coq-version}-stdpp-${version}";
+-  version = "1.2.1";
++  version = "1.4.0";
+   src = fetchFromGitLab {
+     domain = "gitlab.mpi-sws.org";
+     owner = "iris";
+     repo = "stdpp";
+     rev = "coq-stdpp-${version}";
+-    sha256 = "1lczybg1jq9drbi8nzrlb0k199x4n07aawjwfzrl3qqc0w8kmvdz";
++    sha256 = "1m6c7ibwc99jd4cv14v3r327spnfvdf3x2mnq51f9rz99rffk68r";
+   };
+ 
+   buildInputs = [ coq ];
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   passthru = {
+-    compatibleCoqVersions = v: builtins.elem v [ "8.7" "8.8" "8.9" "8.10" ];
++    compatibleCoqVersions = v: builtins.elem v [ "8.8" "8.9" "8.10" "8.11" "8.12" ];
+   };
+ 
+ }
