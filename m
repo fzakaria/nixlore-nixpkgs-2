@@ -1,16 +1,32 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm: 3.34.1 -> 3.36.3
-Date: Sun, 09 Aug 2020 11:24:14 +0000
-Message-ID: <94656.c671039838@nixpkgs.nixlore.dev>
-In-Reply-To: <94656@nixpkgs.nixlore.dev>
-References: <94656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sun, 09 Aug 2020 11:26:38 +0000
+Message-ID: <94610.c671040094@nixpkgs.nixlore.dev>
+In-Reply-To: <94610@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94656#issuecomment-671039838
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-671040094
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I have hardcoded the path to plymouth binary within the `fix-paths.patch`
-@jtojnar I am adding keyutils to the dependencies right now.
+> Thanks for the review, I've committed the suggestions.
+> 
+> I'm a bit confused about the `grahamcofborg-eval` failure (`This PR does not cleanly list package outputs after merging.`), with the error message:
+> 
+> ```
+> nix-env failed:
+> warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
+> error: stack overflow (possible infinite recursion)
+> ```
+> 
+> I'm not sure what in this change triggers this, or what I can do to resolve it so advice is appreciated.
+
+I can reproduce this by building the manual:
+
+```console
+$ nix-build nixos/release.nix -A manual
+error: stack overflow (possible infinite recursion)
+```
