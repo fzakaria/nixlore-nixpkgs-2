@@ -1,49 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.azure-core: fix tests
-Date: Sun, 09 Aug 2020 00:14:46 +0000
-Message-ID: <94976.patch.c25b48f72520@nixpkgs.nixlore.dev>
-In-Reply-To: <94976@nixpkgs.nixlore.dev>
-References: <94976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.psutil: 5.7.0 -> 5.7.2
+Date: Sun, 09 Aug 2020 00:16:34 +0000
+Message-ID: <94977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94976/commits/c25b48f72520d65c5e66d07f8f6f3c5207950c66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94977
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-core/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+noticed it was out of date
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index a2b33942826e..aaa8afabd60f 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -4,6 +4,8 @@
- , mock
- , msrest
- , pytest
-+, pytest-asyncio
-+, pytest-trio
- , pytestCheckHook
- , requests
- , six
-@@ -33,13 +35,16 @@ buildPythonPackage rec {
-     mock
-     msrest
-     pytest
-+    pytest-trio
-+    pytest-asyncio
-     pytestCheckHook
-     trio
-     typing-extensions
-   ];
- 
-   pytestFlagsArray = [ "tests/" ];
--  disabledTests = [ "response" "request" "timeout" ];
-+  # disable tests which touch network
-+  disabledTests = [ "aiohttp" "multipart_send" "response" "request" "timeout" ];
- 
-   meta = with lib; {
-     description = "Microsoft Azure Core Library for Python";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94977
+base-commit: bba261c785a0aa49dedf6143b4b2e43b5690103f
