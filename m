@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-libflame: init at 2.2
-Date: Sun, 09 Aug 2020 20:18:03 +0000
-Message-ID: <94991.merged.1597004283@nixpkgs.nixlore.dev>
-In-Reply-To: <94991@nixpkgs.nixlore.dev>
-References: <94991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Font joypixels emoji
+Date: Sun, 09 Aug 2020 20:19:12 +0000
+Message-ID: <94892.rc467624515@nixpkgs.nixlore.dev>
+In-Reply-To: <94892.rc467510789@nixpkgs.nixlore.dev>
+References: <94892@nixpkgs.nixlore.dev> <94892.rc467510789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94991
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467624515
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 593ec809b9f616f2f0dddc2765a96993c0cb8f0f.
+> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
+> @@ -1,24 +1,90 @@
+> [...]
+> +      x86_64-darwin = rec {
+> +        systemTag =  "nix-darwin";
+> +        capitalized = systemTag;
+> +        ext = "ttc";
+> +        fontFile = "Apple%20Color%20Emoji.ttc";
+> +        name = "joypixels-apple-color-emoji.ttc";
+> +      };
+> +      x86_64-linux = rec {
+
+You can switch on `stdenv.hostPlatform.parsed.kernel.name` instead. This is `linux` for any Linux and `darwin` for macOS
