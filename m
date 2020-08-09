@@ -1,17 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.45.0 -> 1.45.2
-Date: Sun, 09 Aug 2020 18:36:47 +0000
-Message-ID: <94931.c671086466@nixpkgs.nixlore.dev>
-In-Reply-To: <94931@nixpkgs.nixlore.dev>
-References: <94931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sun, 09 Aug 2020 18:37:02 +0000
+Message-ID: <94610.c671086492@nixpkgs.nixlore.dev>
+In-Reply-To: <94610@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94931#issuecomment-671086466
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-671086492
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Firefox and Thunderbird still don’t build with 1.45.x.
+Ah, the reason seems to be here:
 
-Should we start keeping onto older rustc versions?
+```
+ldapAttrsType = types.submodule {
+  children = mkOption {
+    # If I replace this with just types.attrs, the error does not occur
+    type = types.attrsOf ldapAttrsType;
+  };
+};
+```
+
+Is there a way to override the documentation type for this case, so it doesn't go into the infinite recursion here?
