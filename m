@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geekbench5: add compute benchmark support
-Date: Sat, 08 Aug 2020 09:34:53 +0000
-Message-ID: <89124.rc467422737@nixpkgs.nixlore.dev>
-In-Reply-To: <89124.patch.b778f0c0055c@nixpkgs.nixlore.dev>
-References: <89124@nixpkgs.nixlore.dev> <89124.patch.b778f0c0055c@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2020 02:01:37 +0000
+Message-ID: <89124.rc467524815@nixpkgs.nixlore.dev>
+In-Reply-To: <89124.rc467422737@nixpkgs.nixlore.dev>
+References: <89124@nixpkgs.nixlore.dev> <89124.rc467422737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89124#discussion_r467422737
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89124#discussion_r467524815
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s ${vulkan-loader}/lib/libvulkan.so $out/lib/
 > +    ln -s ${vulkan-loader}/lib/libvulkan.so.1 $out/lib/
 
-Only noticing this after merging: Do you specify version 1 on purpose, or should this maybe link all versions instead?
+That's what geekbench5 tried to open: https://github.com/NixOS/nixpkgs/issues/87990#issuecomment-635540959
+
+the opencl issue don't look related to a library missing https://github.com/NixOS/nixpkgs/issues/94982
+
+do you think it could be an improvement?
