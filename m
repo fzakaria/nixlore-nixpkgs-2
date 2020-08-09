@@ -1,91 +1,31 @@
-From: "sucrecacao" <sucrecacao@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Makefile can't find library Imlib2
-Date: Sun, 09 Aug 2020 03:12:03 +0000
-Message-ID: <94984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdrop: 2018-11-13 -> 2020-05-14
+Date: Sun, 09 Aug 2020 03:27:34 +0000
+Message-ID: <94985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94984
-X-GitHub-Login: sucrecacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94985
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After installing `imlib2` though nix-env, the `c` program using imlib doesn't compile because the librairy is missing
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use a c file using the imlib2 librairy, in my case suckless' `slock` with the  "blur pixel screen" patch
-2. install imlib2:
-`nix-env -i imlib2`
-3. compile and get:
-```
-slock.c:21:10: fatal error: Imlib2.h: No such file or directory
- #include <Imlib2.h>
-```
-**Expected behavior**
-the program compile
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-run `locate Imlib2`:
-```
-/nix/store/b8sf50n71dp15h7mymd309414mw63ins-imlib2-1.6.1/lib/libImlib2.la
-/nix/store/b8sf50n71dp15h7mymd309414mw63ins-imlib2-1.6.1/lib/libImlib2.so
-/nix/store/b8sf50n71dp15h7mymd309414mw63ins-imlib2-1.6.1/lib/libImlib2.so.1
-/nix/store/b8sf50n71dp15h7mymd309414mw63ins-imlib2-1.6.1/lib/libImlib2.so.1.6.1
-/nix/store/kp4niwja5159js9c0hgmk308j8qfjscw-imlib2-1.6.1-dev/include/Imlib2.h
-/usr/lib/x86_64-linux-gnu/libImlib2.so.1
-/usr/lib/x86_64-linux-gnu/libImlib2.so.1.5.1
-```
-runing `cat config.mk`:
-```# slock version
-VERSION = 1.4
-
-# Customize below to fit your system
-
-# paths
-PREFIX = /usr/local
-MANPREFIX = ${PREFIX}/share/man
-
-X11INC = /usr/X11R6/include
-X11LIB = /usr/X11R6/lib
-
-# includes and libs
-INCS = -I. -I/usr/include -I${X11INC} -I/usr/lib/x86_64-linux-gnu
-LIBS = -L/usr/lib -lc -lcrypt -L${X11LIB} -lX11 -lXext -lXrandr -lImlib2
-
-# flags
-CPPFLAGS = -DVERSION=\"${VERSION}\" -D_DEFAULT_SOURCE -DHAVE_SHADOW_H
-CFLAGS = -std=c99 -pedantic -Wall -Ofast ${INCS} ${CPPFLAGS}
-LDFLAGS = -s ${LIBS}
-COMPATSRC = explicit_bzero.c
-
-# On OpenBSD and Darwin remove -lcrypt from LIBS
-#LIBS = -L/usr/lib -lc -L${X11LIB} -lX11 -lXext -lXrandr
-# On *BSD remove -DHAVE_SHADOW_H from CPPFLAGS
-# On NetBSD add -D_NETBSD_SOURCE to CPPFLAGS
-#CPPFLAGS = -DVERSION=\"${VERSION}\" -D_BSD_SOURCE -D_NETBSD_SOURCE
-# On OpenBSD set COMPATSRC to empty
-#COMPATSRC =
-
-# compiler and linker
-CC = cc
-```
-**Notify maintainers**
-Spencer Whitt <sw@swhitt.me>
-@spwhitt
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
--> take too long to funish
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+The simplest way to to test that it works is  to run `tdrop -a auto_hide && <command> && tdrop -a auto_show`, where `<command>` is some GUI app. It'll hide a terminal window, open a GUI app and when you close the app, it'll show the same terminal window.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/94984
+GitHub: https://github.com/NixOS/nixpkgs/pull/94985
+base-commit: 8f862179f53b3165bf0b1842ad904e264440f3cc
